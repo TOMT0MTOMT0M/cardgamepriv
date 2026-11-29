@@ -19,5 +19,6 @@
 - [ ] Hugo lance Gemini sur une licence et dépose l'Excel dans `donnees/` → Claude fait les étapes 2 et 3.
 - Rangement par thème deviné sans vérifier le catalogue (Digimon et Yu-Gi-Oh en Jeux vidéo, peut-être plutôt en animés) : à confirmer par Hugo.
 - Pour chaque licence : ajouter les cartes dans `donnees/`, régénérer via `scripts/make-*.py`, ne jamais changer les ids de `scripts/data/*-ids.json`, garder la curation (retraits Bruel / Ménès / Depardieu, renotations).
+- [ ] (29/11, Hugo) Final Fantasy : plus de personnages, et plusieurs épisodes (pas qu'un seul Final Fantasy) — noté dans `EN-COURS.md` (`036dc8a`).
 - Dessins animés : proposer un système de familles (peu de cartes par thème, tri à revoir).
 - Images : ne pas faire confiance aux URL fournies par Gemini ou un Excel sans les vérifier.
