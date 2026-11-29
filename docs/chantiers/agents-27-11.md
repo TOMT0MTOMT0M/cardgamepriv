@@ -22,7 +22,13 @@ Demande de Tom : « plusieurs agents opus high, toutes les tâches qui ne demand
 
 ## À vérifier par Tom
 - Lien V3 au téléphone : liste de la section « Lots V3 des agents » d'`EN-COURS.md`.
-- Version des joueurs : feuille « Vendre » au téléphone, pas de notification la nuit, texte des doublons le 01/12.
+- Version des joueurs : feuille « Vendre » au téléphone, pas de notification la nuit (vérifiés par Hugo le 29/11), texte des doublons le 01/12.
+- (29/11) Les 5 défauts de `verifs` corrigés : Jubelle 099/101 (Summoners War), indication du bas d'une carte ouverte en grand sur 1 ligne (390 px), badge « V3 — test » absent du tiroir Filtres, bouton Amis du Classement dès la 1re ouverture ; labo 047 (rangée « Actuel ») au prochain patch joueurs.
+
+## Correctifs du 29/11 (Hugo + Claude, `c7ad0e1`, EN LIGNE sur le lien V3)
+- Albums numérotés seuls : 11 avaient des trous (cartes retirées) → renumérotés 1..N dans l'ordre à l'installation du catalogue (`themesCore.ts`), ancien n° gardé en `numSeed` pour la graine du rendu (`cardData.ts`) : dessins identiques, numéros changés sur ces 11 albums (tuiles recalculées seules, la clé contient le n°).
+- Visionneuse : `.v-hint` 10 px, sur une ligne au téléphone (`style.css`). Labo 047 : planche calée sous `.toolbar`. Badge « V3 — test » (`canal.ts`, `v2gate.ts`), masqué par `body:has(.f-drawer-open)` (`chat.css`). Classement : `backend.onChange` redessine quand le filtre Amis doit apparaître (`leaderboard.ts`).
+- Vérifié : typecheck OK, `check:i18n` = 0, `test:server` 65 fichiers / 373 tests (1 sauté) ; catalogue : 0 trou, 0 doublon de n°. Rendu non vu à l'écran.
 
 ## Reste
-- Coder Pression, Cône, Fatigue (une session par ouverture, avis au téléphone) ; cosmétiques des nouveaux paliers ; éclats `op-fly` ; 5 petits défauts de `verifs` ; licences ; remesurer le coût Convex le 28/11 ; supprimer les 12 worktrees des agents.
+- Coder Pression, Cône, Fatigue (une session par ouverture, avis au téléphone) ; cosmétiques des nouveaux paliers ; éclats `op-fly` ; licences ; remesurer le coût Convex le 28/11 ; supprimer les 12 worktrees des agents.
