@@ -17,7 +17,7 @@ export function mountCanalBadge() {
   document.body.classList.add('canal-v2');
   const b = document.createElement('div');
   b.className = 'canal-badge';
-  b.textContent = 'V2 — test';
+  b.textContent = 'V3 — test'; // (29/11) la branche v2 porte la V3 (la V2 est en ligne chez les joueurs)
   b.title = `build ${BUILD_ID}`;
   b.setAttribute('aria-hidden', 'true');
   document.body.append(b);

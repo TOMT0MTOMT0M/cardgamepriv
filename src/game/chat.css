@@ -269,6 +269,8 @@ body:has(.f-drawer-open) .chat { display: none; }
 /* ═════ LE RESTE DE L'INTERFACE FAIT DE LA PLACE AU COIN BAS-DROIT */
 /* badge « V2 — test » : en bas à gauche (il était dans le coin du chat) */
 body.chat-on .canal-badge { right: auto; left: max(10px, env(safe-area-inset-left)); }
+/* (29/11) tiroir Filtres ouvert (téléphone) : le badge chevauchait sa recherche */
+body:has(.f-drawer-open) .canal-badge { display: none; }
 /* « remonter » (collection) : juste au-dessus du lanceur */
 body.chat-on .to-top { right: max(16px, env(safe-area-inset-right)); bottom: calc(72px + env(safe-area-inset-bottom)); }
 /* pages qui défilent : la dernière ligne peut remonter au-dessus du lanceur */

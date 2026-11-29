@@ -411,7 +411,7 @@ export function cardById(id: string): CardData {
       element: '',
       universe: 'monde' as any,
       subject: 'image',
-      seed: 10000 + e.num * 37,
+      seed: 10000 + (e.numSeed ?? e.num) * 37,
       rarity: e.rarity,
       palette: IMAGE_PALETTE,
       set: e.subthemeId as any,

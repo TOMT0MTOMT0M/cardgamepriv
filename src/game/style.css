@@ -454,6 +454,8 @@ body.card-open .views { pointer-events: none; }
 }
 .v-hint { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); text-align: center; font: 400 12px var(--mono); letter-spacing: 0.12em; color: var(--ink-3); text-transform: uppercase; transition: opacity var(--dur-lente); }
 .viewer-spun .v-hint { opacity: 0; }
+/* (29/11) 390 px : « GLISSE POUR TOURNER · TOUCHE DEUX FOIS POUR ZOOMER » passait sur 2 lignes et chevauchait la ligne d'infos */
+@media (max-width: 600px) { .v-hint { padding: 0 16px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 /* zoom d'inspection : la fiche texte s'efface pour laisser voir la carte */
 .v-info, .v-pos { transition: opacity var(--dur-standard); }
 .viewer-zoomed .v-info, .viewer-zoomed .v-pos, .viewer-zoomed .v-hint { opacity: 0; }

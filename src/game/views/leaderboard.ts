@@ -156,6 +156,12 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
   }
 
   onUniqueTitles(() => el.isConnected && render());
+  // (29/11) amis chargés après le 1er affichage : le filtre n'apparaissait qu'en revenant sur la page — redessine
+  // seulement quand sa visibilité change (onChange tombe souvent)
+  backend.onChange((st) => {
+    const can = !!st.user?.id && st.social.ready && st.social.friends.length > 0;
+    if (el.isConnected && can === filtEl.hidden) render();
+  });
   function render() {
     requestAnimationFrame(markOvf);
     renderSeason();

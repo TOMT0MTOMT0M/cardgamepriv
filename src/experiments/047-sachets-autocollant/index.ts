@@ -246,6 +246,9 @@ export default function create(): Experiment {
   function layout() {
     if (!stage) return;
     const W = ctx.width, H = ctx.height;
+    // (29/11) 390 px : la barre d'outils passe sur 2 lignes → la planche se cale sous son vrai bas (sinon « Actuel » dessous)
+    const bar = document.querySelector('.toolbar')?.getBoundingClientRect();
+    if (board && bar && board.offsetParent) board.style.top = `${Math.max(58, Math.ceil(bar.bottom - (board.offsetParent as HTMLElement).getBoundingClientRect().top + 8))}px`;
     const top = board && !board.hidden ? Math.min(H * 0.62, board.getBoundingClientRect().bottom - ctx.canvas.getBoundingClientRect().top + 6) : 56;
     const bottom = H - 74;
     const cam = stage.camera;
