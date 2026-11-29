@@ -119,6 +119,8 @@ export const fr = {
   'coll.dens.m': 'Cartes moyennes',
   'coll.dens.s': 'Petites cartes',
   'coll.dupsT': 'Seulement les cartes que tu as en plusieurs exemplaires',
+  'coll.wantedOnly': 'Je veux',
+  'coll.noWanted': 'Aucun album ni famille dans tes envies. Ouvre une famille ou un album et touche « Je veux ».',
   'coll.albumWant': 'Je veux l’album',
   'coll.albumWanted': 'Album voulu',
   'coll.famWant': 'Je veux la famille',

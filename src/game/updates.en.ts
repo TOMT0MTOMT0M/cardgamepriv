@@ -26,6 +26,15 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '29 Nov', title: '♥ “Wanted” filter, Baldur’s Gate 3 is now 6★', tag: 'amélioré',
+        points: [
+          '♥ Collection → Albums: the “♥ Wanted” button shows only the albums and families in your wishes, across all themes.',
+          '✨ Baldur’s Gate 3 goes from 5★ to 6★.',
+          '🎾 Gaël Monfils goes from 4★ to 5★.',
+          'If you already own these cards, they follow their new rarity.',
+        ],
+      },
+      {
         date: '28 Nov', title: '🔧 Night notifications, selling on phones', tag: 'corrigé',
         points: [
           '🌙 No more notifications in the middle of the night: between 11 pm and 8 am, they wait until 8 am, as promised in the settings. The roulette reminder also shows the right draw time.',

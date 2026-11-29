@@ -126,6 +126,8 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   let albumSort: AlbumSort = 'progress';
   let query = '';
   let albumQuery = '';
+  /** (v2.1.44) vue Albums réduite aux familles et albums marqués « Je veux », tous thèmes confondus */
+  let wantOnly = false;
   let page = 0;
   /** cartes par page, recalculée à chaque rendu de la grille (`perPage`) */
   let per = PAGE;
@@ -217,6 +219,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       <div class="al-bar">
         <input class="search al-search" type="search" placeholder="${tr('coll.searchAlbum')}" autocomplete="off" spellcheck="false" aria-label="${tr('coll.searchAlbumA')}">
         <div class="seg al-sort" aria-label="${tr('coll.albumSort')}"><button data-s="progress">${tr('coll.inProgress')}</button><button data-s="completion">${tr('coll.completion')}</button><button data-s="group">${tr('coll.byGroup')}</button><button data-s="alpha">A → Z</button></div>
+        <button class="chip al-wanted" type="button" aria-pressed="false"></button>
         <span class="al-count"></span>
       </div>
       <div class="al-grid"></div>
@@ -299,6 +302,13 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       render();
     }),
   );
+  q('.al-wanted').addEventListener('click', () => {
+    wantOnly = !wantOnly;
+    famId = null;
+    shell.sfx.tick(wantOnly ? 1.3 : 0.9, 0.05);
+    render();
+    toTop();
+  });
   el.querySelectorAll<HTMLButtonElement>('.al-sort button').forEach((b) =>
     b.addEventListener('click', () => {
       albumSort = b.dataset.s as AlbumSort;
@@ -642,6 +652,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   }
   function goAlbums() {
     mode = 'albums';
+    if (wantOnly) famId = null;
     subId = null;
     render();
     toTop();
@@ -712,6 +723,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
         theme = t;
         star = null;
         famId = null;
+        wantOnly = false;
         alSearch.value = '';
         albumQuery = '';
         // les Bébous : 8 cartes, pas d'albums → directement la grille
@@ -897,6 +909,11 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const a = tg.closest<HTMLButtonElement>('.album');
     if (!a || a.disabled) return;
     if (a.dataset.fam) {
+      // depuis « Voulus », la famille peut être d'un autre thème : on y va, filtre coupé
+      if (wantOnly) {
+        theme = ALL_THEMES.find((t) => t.id === a.dataset.th) ?? theme;
+        wantOnly = false;
+      }
       famId = a.dataset.fam;
       shell.sfx.tick(1.2, 0.04);
       render();
@@ -1062,6 +1079,34 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     }
     return frag;
   }
+  /** (v2.1.44) « Voulus » : les familles et albums en « Je veux », rangés par thème */
+  function renderWanted(mine: Map<string, PlayerCard>, keys: string[]) {
+    albumIo?.disconnect();
+    alGrid.replaceChildren();
+    alGrid.classList.remove('grouped');
+    alGrid.classList.toggle('searching', !!keys.length);
+    q('.al-count').textContent = '';
+    if (!keys.length) {
+      alGrid.append(h('div', 'empty', tr('coll.noWanted')));
+      return;
+    }
+    for (const t of ALL_THEMES) {
+      const tiles: HTMLElement[] = [];
+      for (const v of subthemeViews(t)) {
+        if (!v.group || !keys.includes(`g:${v.id.slice(6)}`)) continue;
+        const tile = familyTile(v, mine);
+        tile.dataset.th = t.id;
+        tiles.push(tile);
+      }
+      for (const s of t.subthemes) if (keys.includes(`s:${s.id}`)) tiles.push(albumTile(s, mine, true));
+      if (!tiles.length) continue;
+      const sec = h('section', 'al-ths');
+      const box = h('div', 'al-grid al-inner');
+      box.append(...tiles);
+      sec.append(h('h3', 'al-th', `<b>${esc(t.label)}</b>`), box);
+      alGrid.append(sec);
+    }
+  }
   /** Tuile d'une FAMILLE (groupe d'albums) : la meilleure carte de la famille, ses sous-familles, sa progression. */
   function familyTile(v: SubthemeView, mine: Map<string, PlayerCard>): HTMLElement {
     let have = 0, total = 0;
@@ -1094,7 +1139,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     if (sig !== albumMemoSig) ((albumMemoSig = sig), statMemo.clear(), coverMemo.clear());
     if (cSig !== coverMemoSig) ((coverMemoSig = cSig), coverMemo.clear());
     const opened = openGroups.get(theme.id);
-    const key = `${theme.id}|${famId ?? '*'}|${albumSort}|${albumQuery}|${sig}|${cSig}|${opened ? [...opened].join(',') : '-'}|${pins.join(',')}|${recents.join(',')}|${albumQuery ? backend.state.wishlist.length : ''}`;
+    const key = `${theme.id}|${famId ?? '*'}|${albumSort}|${albumQuery}|${sig}|${cSig}|${opened ? [...opened].join(',') : '-'}|${pins.join(',')}|${recents.join(',')}|${albumQuery ? backend.state.wishlist.length : ''}|${wantOnly}|${backend.state.wishFams.join(',')}`;
     // rien n'a changé (une envie, un retour de la visionneuse…) : on garde la mosaïque telle quelle
     if (key === albumKey && alGrid.childElementCount) return;
     albumKey = key;
@@ -1102,9 +1147,15 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     // des albums à part entière, mêlés aux familles)
     // (patch v2.1.30) « Par groupe » servait à chercher dans un thème : la recherche couvre maintenant les 5 thèmes
     el.querySelector<HTMLElement>('.al-sort [data-s="group"]')!.hidden = true;
-    q('.al-sort').hidden = !!albumQuery;
+    const wanted = backend.state.wishFams.filter(famKeyValid);
+    const wBtn = q<HTMLButtonElement>('.al-wanted');
+    wBtn.hidden = !!albumQuery || !backend.state.user;
+    wBtn.textContent = `♥ ${tr('coll.wantedOnly')}${wanted.length ? ` ${wanted.length}` : ''}`;
+    setOn(wBtn, wantOnly);
+    q('.al-sort').hidden = !!albumQuery || wantOnly;
     alGrid.classList.remove('searching');
     if (albumQuery) return renderSearch(mine);
+    if (wantOnly) return renderWanted(mine, wanted);
     if (!nameIdx) (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300)))(() => void buildIdx());
     if (!famId) {
       const views = subthemeViews(theme).filter((v) => v.cards.length || !v.group);
