@@ -86,6 +86,15 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '29 nov.', title: '♥ Filtre « Je veux », Baldur’s Gate 3 en 6★', tag: 'amélioré',
+        points: [
+          '♥ Collection → Albums : le bouton « ♥ Je veux » n’affiche que les albums et familles que tu as mis dans tes envies, tous thèmes confondus.',
+          '✨ Baldur’s Gate 3 passe de 5★ à 6★.',
+          '🎾 Gaël Monfils passe de 4★ à 5★.',
+          'Si tu as déjà ces cartes, elles suivent leur nouvelle rareté.',
+        ],
+      },
+      {
         // (v2.1.43) défauts trouvés par les vérifs du 27/11 (notifications de nuit, feuille de vente, texte des doublons)
         date: '28 nov.', title: '🔧 Notifications la nuit, vente au téléphone', tag: 'corrigé',
         points: [

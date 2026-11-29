@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 544 étoiles · 17 noms · 35 albums déplacés · 1859 cartes déplacées · 848 nouvelles cartes · 123 retirées (44 transférées à leur double)
+ * 546 étoiles · 17 noms · 35 albums déplacés · 1859 cartes déplacées · 848 nouvelles cartes · 123 retirées (44 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -38,6 +38,7 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "jv-angry-birds-angry-birds": "legendary",
   "jv-animal-crossing-keke-laglisse": "epic",
   "jv-animal-crossing-resetti": "legendary",
+  "jv-baldur-s-gate-baldur-s-gate-3": "mythic",
   "jv-battle-royale-and-fps-online-dayz": "epic",
   "jv-battle-royale-and-fps-online-paladins": "epic",
   "jv-battle-royale-and-fps-online-pubg": "epic",
@@ -431,6 +432,7 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "spt-flandre": "epic",
   "spt-frank-lampard": "mythic",
   "spt-fredy-montero": "epic",
+  "spt-gael-monfils": "legendary",
   "spt-gala": "legendary",
   "spt-gary-neville": "epic",
   "spt-gennaro-gattuso": "legendary",

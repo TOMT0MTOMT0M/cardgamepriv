@@ -118,6 +118,8 @@ export const en: PartOf<typeof fr> = {
   'coll.dens.m': 'Medium cards',
   'coll.dens.s': 'Small cards',
   'coll.dupsT': 'Only cards you own more than once',
+  'coll.wantedOnly': 'Wanted',
+  'coll.noWanted': 'No album or family in your wishes yet. Open a family or an album and tap “I want”.',
   'coll.albumWant': 'I want the album',
   'coll.albumWanted': 'Album wanted',
   'coll.famWant': 'I want the family',
