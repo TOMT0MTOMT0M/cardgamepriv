@@ -44,6 +44,11 @@
 - 15 pistes chiffrées, rien de codé. 1 GB/mois n'est pas tenable sans changer le jeu : au × 24, les abonnements de base coûtent déjà ≈ 40 Mo/jour. Paquets : A (rien de visible) ≈ 240 Mo/jour ≈ 1,4 $/mois ; B ≈ 145 ; C ≈ 105 ; aujourd'hui ≈ 590 (≈ 3,7 $/mois, sauvegardes comprises).
 - **Choix de Tom : paquet A** (pistes 1 à 7 + 8 allégé), patchs live ; d'abord 2 + 5 (code du jeu seul), puis 1, 3, 4, 6, 7, 8. Piste 9 (un booster = une mutation) en V3.
 
+## Alerte d'usage (29/11, Hugo + Claude)
+- Fait : alerte e-mail `warning` sur prod (`woozy-cod-950`) — Database I/O > **1 GB/jour** ; ne coupe rien. Vérifié par `npx convex deployment usage-limits list --deployment prod` (1 GB, active, non déclenchée).
+- Pièges : sans `--deployment prod`, la CLI vise le déploiement `dev` ; `--limit` n'accepte que des entiers (en GB), d'où 1 au lieu des 0,5 prévus.
+- À vérifier par Tom : l'e-mail d'alerte arrive bien au compte de l'équipe le jour où ça dépasse (sinon tableau de bord → Usage).
+
 ## Reste
 - [x] Boosters (v2.1.25-26) : −45 % d'I/O mesuré, `myTrades` −85 % (tableau ci-dessus).
 - [x] Session Convex n°3 : pistes dans `convex-pistes.md`, paquet A choisi.
