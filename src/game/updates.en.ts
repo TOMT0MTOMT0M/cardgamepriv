@@ -50,6 +50,16 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎬 155 actors, directors and creators join', tag: 'nouveau',
+        points: [
+          '🌟 Tom Cruise, Robert Downey Jr., Scarlett Johansson, Zendaya, Sean Connery, Vin Diesel, Pedro Pascal, Meryl Streep…',
+          '🎥 Behind the camera: Spielberg, Nolan, Kubrick, Cameron, Tim Burton, Luc Besson, George Lucas.',
+          '😂 From France: Gad Elmaleh, Alexandre Astier, Pierre Niney, Éric Judor, Ramzy Bedia, Florence Foresti…',
+          '📺 YouTube: Rémi Gaillard, Anyme, Le Rire Jaune, AmineMaTue, Ultia, Sidemen.',
+          '✨ 36 of them are 6★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎄 A clearer Advent calendar', tag: 'amélioré',
         points: [
           '🎄 The tree now lies flat: it no longer tilts under your finger.',

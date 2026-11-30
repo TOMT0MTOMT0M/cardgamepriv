@@ -39,10 +39,10 @@ BASE = 17471  # lignes du tri de base (Tri-etoiles-popculture.xlsx)
 #   Patch-pop-ajouts-11-11.xlsx (11/11/2026) : rééquilibrage 1★–4★ — 1 843 personnages d'animés + 1 136 chansons (N° 17535 → 20513)
 #   Patch-pop-ajouts-23-11.xlsx (23/11/2026) : Rocket (Galactik Football) 6★ (N° 20514)
 #   Patch-pop-ajouts-30-11.xlsx (30/11/2026) : 264 artistes oubliés, lot 1 Musique (N° 20756 → 21019)
-PATCHES = ['Patch-pop-berserk.xlsx', 'Patch-pop-chansons-11-11.xlsx', 'Patch-pop-ajouts-11-11.xlsx', 'Patch-pop-ajouts-23-11.xlsx', 'Patch-pop-ajouts-30-11.xlsx']
+PATCHES = ['Patch-pop-berserk.xlsx', 'Patch-pop-chansons-11-11.xlsx', 'Patch-pop-ajouts-11-11.xlsx', 'Patch-pop-ajouts-23-11.xlsx', 'Patch-pop-ajouts-30-11.xlsx', 'Patch-pop-ajouts-30-11-lot5.xlsx']
 TOTAL = 20514  # BASE + patchs
 # numéros des patchs APRÈS la couche Etoiles (20515 → 20755 = ses ajouts Pop, numérotés à la suite de TOTAL par themesCore) : aucune carte renumérotée
-LATER = range(20756, 21020)
+LATER = list(range(20756, 21020)) + list(range(21055, 21207))  # trou 21020 → 21054 : héros du lot 3 (couche Etoiles)
 
 # ── blocs d'affichage. Ids de groupe : ceux des anciens sous-thèmes vides du thème (films, series, anime, musique,
 # youtubeurs) pour garder les liens d'avant, + dessins / stars.

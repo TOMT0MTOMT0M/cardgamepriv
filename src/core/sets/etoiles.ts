@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 637 étoiles · 17 noms · 36 albums déplacés · 2429 cartes déplacées · 883 nouvelles cartes · 215 retirées (58 transférées à leur double)
+ * 637 étoiles · 17 noms · 36 albums déplacés · 2429 cartes déplacées · 886 nouvelles cartes · 215 retirées (58 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -4110,4 +4110,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["tortues-ninja", "pop-raphael-tortues-ninja", "Raphael", 5, "raphael-tortues-ninja.jpg", "c"],
   ["tortues-ninja", "pop-shredder-tortues-ninja", "Shredder", 4, "shredder-tortues-ninja.jpg", "c"],
   ["vice-versa", "pop-anxiete-vice-versa", "Anxiété", 3, "anxiete-vice-versa.jpg", "c"],
+  ["youtube-fr", "pop-le-rire-jaune", "Le Rire Jaune", 5, "le-rire-jaune-r2611301700.jpg", "c"],
+  ["youtube-fr", "pop-terracid", "Terracid", 3, "", ""],
+  ["youtube-monde", "pop-caseoh", "CaseOh", 3, "", ""],
 ];
