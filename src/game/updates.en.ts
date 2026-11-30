@@ -26,6 +26,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎄 Tonight 10 pm: the Christmas update', tag: 'nouveau',
+        points: [
+          '⏸️ The game takes a break from 8 pm to 10 pm (Paris time) to install V3. Your collection is kept: cards, coins, boosters, achievements.',
+          '📺 During the break, the release screen shows everything: the TV Pack (limited booster for one week, its rules and rates), the new boosters, the new achievements and the unique album titles.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🖼️ Better care for your 6★ artwork', tag: 'amélioré',
         points: [
           '🖼️ Every 6★ pulled now goes past the team: if its artwork isn’t good enough, a better one arrives in the next patch.',

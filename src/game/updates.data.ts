@@ -61,6 +61,13 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎄 Ce soir 22 h : sortie de la MAJ de Noël', tag: 'nouveau',
+        points: [
+          '⏸️ Le jeu fait une pause de 20 h à 22 h pour installer la V3. Ta collection est gardée : cartes, pièces, boosters, succès.',
+          '📺 Pendant la pause, l’écran de sortie présente tout : le Pack Télé (booster du moment pendant une semaine, ses règles et ses taux), les nouveaux boosters, les nouveaux succès et les titres uniques d’albums.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🖼️ Les images de tes 6★ mieux suivies', tag: 'amélioré',
         points: [
           '🖼️ Chaque 6★ tirée passe sous les yeux de l’équipe : si son image n’est pas à la hauteur, une meilleure arrive au patch suivant.',

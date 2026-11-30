@@ -110,6 +110,26 @@ export const setLaunch = internalMutation({
   },
 });
 
+/**
+ * (30/11, v2.1.60) PAUSE PROGRAMMÉE — pose le compte à rebours plus tard, toute seule : à `from`, `setLaunch({ at })`
+ * (le jeu se couvre de l'écran de sortie jusqu'à `at`). Sortie de la MAJ de Noël : pause de 20 h à 22 h.
+ *   npx convex run launch:planLaunch '{"from":"2026-11-30T20:00:00+01:00","at":"2026-11-30T22:00:00+01:00"}'
+ * Annuler avant `from` : tableau de bord Convex → Schedules ; après : `launch:setLaunch '{"at":null}'`.
+ */
+export const planLaunch = internalMutation({
+  args: { from: v.union(v.string(), v.number()), at: v.union(v.string(), v.number()) },
+  handler: async (ctx, { from, at }): Promise<string> => {
+    const f = typeof from === 'number' ? from : Date.parse(from);
+    const a = typeof at === 'number' ? at : Date.parse(at);
+    if (!Number.isFinite(f)) throw new ConvexError(fe('launch.2', { p0: String(from) }));
+    if (!Number.isFinite(a)) throw new ConvexError(fe('launch.2', { p0: String(at) }));
+    if (a <= f) throw new ConvexError(fe('launch.2', { p0: `${String(at)} <= ${String(from)}` }));
+    const id: string = await ctx.scheduler.runAt(f, internal.launch.setLaunch, { at: a });
+    const fmt = (ms: number) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'full', timeStyle: 'short' }).format(ms);
+    return `Pause programmée : de ${fmt(f)} à ${fmt(a)} (heure de Paris), début dans ${Math.round((f - Date.now()) / 60000)} min — tâche ${id}.`;
+  },
+});
+
 /** Comptes gardés : par nom (comme les autres commandes admin), un seul joueur par nom, et forcément de l'équipe. */
 async function resolveKeep(ctx: MutationCtx, names: string[]) {
   const users = await ctx.db.query('users').collect();
