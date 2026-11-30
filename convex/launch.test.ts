@@ -202,4 +202,24 @@ describe('ouverture 07/11 : bannissement, pot de la roulette, visite guidée', (
     expect((await me()).staff).toBe(false);
     vi.unstubAllEnvs();
   });
+
+  test('(30/11) tour V3 : compte neuf = visite guidée seule ; joueur d\'avant = tour une fois, qui vaut aussi pour la V2', async () => {
+    const t = convexTest(schema, modules);
+    const { token } = await t.mutation(internal.accounts.createPw, { loginKey: 'neo', displayName: 'Neo', pwHash: 's1$a$b' });
+    await t.mutation(api.users.markGuideSeen, { sessionToken: token });
+    expect((await t.query(api.users.me, { sessionToken: token }))!.v3TourSeen).toBe(true);
+    // joueur d'avant, qui n'avait même pas vu le tour V2 : le tour V3 le remplace
+    await player(t, 'magizz', { guideSeenAt: 1 });
+    const me = async () => (await t.query(api.users.me, { sessionToken: 'tok-magizz' }))!;
+    expect((await me()).v3TourSeen).toBe(false);
+    expect((await me()).v2TourSeen).toBe(false);
+    await t.mutation(api.users.markV3TourSeen, { sessionToken: 'tok-magizz' });
+    expect((await me()).v3TourSeen).toBe(true);
+    expect((await me()).v2TourSeen).toBe(true);
+    // une seconde marque ne change rien (pas d'écriture)
+    await t.mutation(api.users.markV3TourSeen, { sessionToken: 'tok-magizz' });
+    expect((await me()).v3TourSeen).toBe(true);
+    await t.mutation(internal.admin.resetV3Tour, { name: 'magizz' });
+    expect((await me()).v3TourSeen).toBe(false);
+  });
 });

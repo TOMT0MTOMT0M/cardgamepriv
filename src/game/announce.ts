@@ -39,7 +39,8 @@ export function armAnnounce(backend: GameBackend) {
     if (!s.user) return; // pas encore connecté : on attend
     // compte tout neuf : la visite guidée d'abord, l'annonce ne le concerne pas
     // (13/11) joueur d'avant la V2 : le tour des nouveautés (views/guide.ts) finit sur la page des mises à jour
-    if (!forced && (!s.user.guideSeen || !s.user.v2TourSeen || document.querySelector('.gd'))) return finish();
+    // (30/11) idem pour le tour des nouveautés V3 (views/guide.ts : `gd-run` posé dès qu'il démarre)
+    if (!forced && (!s.user.guideSeen || !s.user.v2TourSeen || s.user.v3TourSeen === false || document.querySelector('.gd') || document.body.classList.contains('gd-run'))) return finish();
     // connexion, ouverture d'un booster : on réessaie un peu plus tard
     if (document.querySelector('.lc, .lg-veil') || document.body.classList.contains('opening')) {
       clearTimeout(timer);

@@ -81,6 +81,8 @@ export function meView(user: Doc<'users'>, now: number) {
     guideSeen: !!user.guideSeenAt,
     /** (13/11) tour des nouveautés V2 déjà joué */
     v2TourSeen: !!user.v2TourSeenAt,
+    /** (30/11) tour des nouveautés V3 déjà joué (views/guide.ts, armV3Tour) */
+    v3TourSeen: !!user.v3TourSeenAt,
     /** (15/11) déjà amené d'office à « Personnaliser mon profil » */
     atelierSeen: !!user.atelierSeenAt,
     /** (13/11) testeur du lien V2 (variable V2_TESTERS du staging : pseudos séparés par des virgules) — pas l'équipe */
@@ -254,7 +256,8 @@ export const markGuideSeen = mutation({
     const u = await requireUser(ctx, sessionToken);
     // (13/11) un compte tout neuf a sa visite guidée : le tour des nouveautés V2 ne le concerne pas
     // (15/11) ni le passage d'office par « Personnaliser » : il n'a encore rien à équiper
-    if (!u.guideSeenAt) await ctx.db.patch(u._id, { guideSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now(), atelierSeenAt: u.atelierSeenAt ?? Date.now() });
+    // (30/11) ni le tour des nouveautés V3
+    if (!u.guideSeenAt) await ctx.db.patch(u._id, { guideSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now(), v3TourSeenAt: u.v3TourSeenAt ?? Date.now(), atelierSeenAt: u.atelierSeenAt ?? Date.now() });
   },
 });
 
@@ -278,6 +281,15 @@ export const markV2TourSeen = mutation({
   handler: async (ctx, { sessionToken }) => {
     const u = await requireUser(ctx, sessionToken);
     if (!u.v2TourSeenAt) await ctx.db.patch(u._id, { v2TourSeenAt: Date.now() });
+  },
+});
+
+/** (30/11) Le tour des nouveautés V3 a démarré : il ne se rejouera plus sur ce compte (il remplace aussi celui de la V2). */
+export const markV3TourSeen = mutation({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, { sessionToken }) => {
+    const u = await requireUser(ctx, sessionToken);
+    if (!u.v3TourSeenAt) await ctx.db.patch(u._id, { v3TourSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now() });
   },
 });
 

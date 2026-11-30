@@ -1374,7 +1374,7 @@ async function boot() {
   // le compte tel qu'il arrive (tour V2 pas encore marqué « vu ») pour leur laisser la place
   // (20/11) titres uniques : détenteurs suivis, réclamation automatique à 100 %, cérémonie (uniqueTitle.ts)
   armUniqueTitles(backend, () => (shell.sfx.thump(0.5), shell.sfx.chime(5, 0.14), shell.sfx.shimmer(5, 2.4, 0.1)));
-  void Promise.all([import('./atelierOnce'), import('./views/guide')]).then(([a, m]) => (a.armAtelierOnce(backend), m.armGuide(backend), m.armV2Tour(backend)));
+  void Promise.all([import('./atelierOnce'), import('./views/guide')]).then(([a, m]) => (a.armAtelierOnce(backend), m.armGuide(backend), m.armV3Tour(backend))); // (30/11) le tour V3 remplace celui de la V2
 
   // en tâche de fond : miniatures de la collection, puis les modules des autres pages (navigation instantanée)
   setTimeout(() => {

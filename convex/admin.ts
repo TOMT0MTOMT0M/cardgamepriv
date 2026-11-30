@@ -282,6 +282,19 @@ export const resetV2Tour = internalMutation({
 });
 
 /**
+ * (30/11) Rejouer le tour des nouveautés V3 :
+ *   npx convex run admin:resetV3Tour '{"name":"magizz"}'
+ */
+export const resetV3Tour = internalMutation({
+  args: { name: v.string() },
+  handler: async (ctx, { name }) => {
+    const u = await findUser(ctx, name);
+    await ctx.db.patch(u._id, { v3TourSeenAt: undefined });
+    return `${u.displayName} : le tour des nouveautés V3 se relancera à sa prochaine visite.`;
+  },
+});
+
+/**
  * (15/11) Ramener un joueur d'office à « Personnaliser mon profil » à sa prochaine visite :
  *   npx convex run admin:resetAtelier '{"name":"magizz"}'
  */

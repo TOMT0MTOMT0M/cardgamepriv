@@ -184,6 +184,8 @@ export default defineSchema({
     guideSeenAt: v.optional(v.number()),
     /** (13/11) tour des nouveautés V2 déjà joué (joueurs d'avant la V2 — views/guide.ts, armV2Tour) */
     v2TourSeenAt: v.optional(v.number()),
+    /** (30/11) tour des nouveautés V3 déjà joué (views/guide.ts, armV3Tour) */
+    v3TourSeenAt: v.optional(v.number()),
     /** (15/11) amené d'office, une fois, à « Personnaliser mon profil » (src/game/atelierOnce.ts) ; absent = pas encore */
     atelierSeenAt: v.optional(v.number()),
     /** (20/11, convex/avent.ts) CALENDRIER DE L'AVENT : cases ouvertes, par année (« 2026 » → [1, 2, 5]) ; absent = aucune */

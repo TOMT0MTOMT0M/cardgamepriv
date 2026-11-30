@@ -16,6 +16,8 @@ import { REFERRAL } from '../../core/referral';
 type Step = {
   /** onglet à toucher d'abord (data-r de la navigation, '' = boutique) */
   nav?: string;
+  /** (30/11) bouton à toucher ensuite dans la page (sous-onglet…) : le premier présent de la liste */
+  click?: string[];
   /** élément montré (projecteur + curseur) : le premier visible de la liste (téléphone / ordinateur diffèrent) */
   target?: string[];
   label: string;
@@ -48,6 +50,25 @@ const V2_STEPS = (name: string): Step[] => [
   { nav: 'classement', target: ['.lb-boards [data-b="season"]'], label: t('gd.seasons'), text: t('gd.seasonsD') },
   { nav: 'profil', target: ['.nf-box'], label: t('gd.notifs'), text: t('gd.notifsD') },
   { nav: 'maj', label: t('gd.all'), text: t('gd.allD'), end: true },
+];
+
+/**
+ * (30/11, sortie de la V3) TOUR DES NOUVEAUTÉS V3 — les plus gros changements ET comment s'en servir, pour que les joueurs
+ * les moins à l'aise apprennent : chaque bulle reste jusqu'au toucher de « Suivant » (lecture à son rythme).
+ */
+const V3_STEPS = (name: string): Step[] => [
+  { label: t('gd.v3'), text: t('gd.v3D', { name }) },
+  { nav: '', target: ['.ev-band'], label: t('gd.tv'), text: t('gd.tvD') },
+  { target: ['.packs-row', '.open-btn'], label: t('gd.packs'), text: t('gd.packsD') },
+  { nav: 'succes', target: ['.sc-grid'], label: t('gd.sc'), text: t('gd.scD') },
+  { target: ['.sc-op-mark', '.sc-grid'], label: t('gd.op'), text: t('gd.opD') },
+  { click: ['.sc-tabs [data-tab="albums"]'], target: ['.ut-sec', '.sc-tabs [data-tab="albums"]'], label: t('gd.ut'), text: t('gd.utD') },
+  { nav: 'echanges', click: ['button[role="tab"][data-z="acheter"]'], target: ['button[role="tab"][data-z="acheter"]'], label: t('gd.buy'), text: t('gd.buyD') },
+  { target: ['button[role="tab"][data-z="vendre"]'], label: t('gd.sell'), text: t('gd.sellD') },
+  { target: ['button[role="tab"][data-z="activite"]'], label: t('gd.act'), text: t('gd.actD') },
+  { nav: 'amis', label: t('gd.fr'), text: t('gd.frD') },
+  { nav: 'evenement', label: t('gd.av'), text: t('gd.avD') },
+  { nav: 'maj', label: t('gd.v3All'), text: t('gd.v3AllD'), end: true },
 ];
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -102,9 +123,38 @@ export function armV2Tour(backend: GameBackend) {
   check();
 }
 
+/**
+ * (30/11) Tour des nouveautés V3, d'office, une fois : comptes qui ont déjà eu la visite guidée et pas encore ce tour
+ * (`v3TourSeen === false` : un serveur d'avant la V3 ne l'envoie pas, rien n'est forcé). Il remplace celui de la V2 (le
+ * serveur marque les deux). Attend la fin de l'écran de sortie (.lc). `?tourv3` le rejoue sans rien marquer (démo comprise).
+ */
+export function armV3Tour(backend: GameBackend) {
+  const forced = new URLSearchParams(location.search).has('tourv3');
+  let started = false;
+  let timer = 0;
+  const check = () => {
+    if (started) return;
+    const s = backend.state;
+    if (!forced && !(s.mode === 'online' && s.user && s.user.guideSeen && s.user.v3TourSeen === false)) return;
+    if (document.querySelector('.lc, .lg-veil, .gd') || document.body.classList.contains('opening')) {
+      clearTimeout(timer);
+      timer = window.setTimeout(check, 1000);
+      return;
+    }
+    started = true;
+    // (announce.ts) l'annonce de la V3 ne passe pas devant : le tour finit lui-même sur la page des mises à jour
+    document.body.classList.add('gd-run');
+    if (!forced) void backend.markV3TourSeen?.();
+    setTimeout(() => void run(V3_STEPS(firstName(s.user?.name)), { skippable: false, manual: true, go: t('gd.v3Go'), label: t('gd.v3Tour') }), 900);
+  };
+  backend.onChange(check);
+  check();
+}
+
 const firstName = (name?: string) => (name ?? '').replace(/^Bébou\s+/i, '').split(/\s+/)[0] || 'toi';
 
-async function run(steps: Step[], opts: { skippable: boolean; go: string; label: string }) {
+/** `manual` (30/11, tour V3) : chaque bulle attend le toucher de « Suivant » (ou Entrée / →) au lieu d'avancer seule. */
+async function run(steps: Step[], opts: { skippable: boolean; go: string; label: string; manual?: boolean }) {
   closePanels();
   closeLayers();
   if (location.hash.replace(/^#\/?/, '') !== '') navigate('#/');
@@ -123,9 +173,12 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
   let alive = true;
   let finish: () => void = () => {};
   const done = new Promise<void>((r) => (finish = r));
+  // bouton du bas : « Suivant » (mode manuel) puis, au dernier écran, le bouton de fin
+  let onGo: () => void = () => stop();
   const stop = () => {
     if (!alive) return;
     alive = false;
+    document.body.classList.remove('gd-run');
     root.classList.add('out');
     setTimeout(() => root.remove(), 380);
     window.removeEventListener('keydown', onKey);
@@ -133,14 +186,21 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
     finish();
   };
   // (13/11) tour V2 : pas d'Échap, pas de « Passer » — seul le dernier écran se ferme (bouton ou toucher)
-  const onKey = (e: KeyboardEvent) => opts.skippable && e.key === 'Escape' && stop();
+  const onKey = (e: KeyboardEvent) => {
+    if (opts.skippable && e.key === 'Escape') stop();
+    else if (opts.manual && (e.key === 'Enter' || e.key === 'ArrowRight') && !goBtn.hidden) {
+      e.preventDefault();
+      onGo();
+    }
+  };
   const onDown = (e: PointerEvent) => !tip.contains(e.target as Node) && stop();
   window.addEventListener('keydown', onKey);
   root.querySelector('.gd-skip')?.addEventListener('click', () => {
     stop();
     navigate('#/');
   });
-  root.querySelector('.gd-go')!.addEventListener('click', stop);
+  const goBtn = root.querySelector<HTMLButtonElement>('.gd-go')!;
+  goBtn.addEventListener('click', () => onGo());
   requestAnimationFrame(() => root.classList.add('on'));
 
   // le curseur part du coin bas-droit
@@ -214,6 +274,24 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
       await sleep(450);
       if (!alive) break;
     }
+    // 1 bis. (30/11) bouton à toucher dans la page (sous-onglet) : le curseur y va, le touche
+    if (st.click) {
+      const c = st.click.map((q) => document.querySelector<HTMLElement>(q)).find(Boolean) ?? null;
+      if (c && !visible(c)) {
+        (c as HTMLElement).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        await sleep(450);
+      }
+      if (!alive) break;
+      if (c && visible(c)) {
+        const r = c.getBoundingClientRect();
+        light(r);
+        await moveTo(r.left + r.width / 2, r.top + r.height / 2);
+        await tap();
+        c.click();
+        await sleep(450);
+        if (!alive) break;
+      }
+    }
     // 2. élément montré (ou bulle seule) ; (13/11) présent mais hors de l'écran (fiche plus bas) : on y fait défiler
     const off = (st.target ?? []).map((q) => document.querySelector<HTMLElement>(q)).find((e) => e && !visible(e));
     if (off && !(st.target ?? []).some((q) => visible(document.querySelector(q)))) {
@@ -226,7 +304,8 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
     light(rect);
     tip.querySelector('.gd-l')!.textContent = st.label;
     tip.querySelector('.gd-t')!.innerHTML = esc(st.text);
-    tip.querySelector<HTMLElement>('.gd-go')!.hidden = !st.end;
+    goBtn.hidden = !st.end && !opts.manual;
+    goBtn.textContent = st.end ? opts.go : t('gd.next');
     place(rect);
     if (rect) await moveTo(rect.left + rect.width / 2, rect.top + rect.height / 2);
     else await moveTo(innerWidth / 2 + 60, innerHeight * 0.55 + 70);
@@ -235,12 +314,18 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
     if (rect && i > 0) await tap();
     if (st.end) {
       // dernier écran : la page redevient touchable — toucher « Ouvrir » (ou n'importe où) termine la visite
+      onGo = () => stop();
       root.classList.add('last');
       setTimeout(() => alive && document.addEventListener('pointerdown', onDown, { capture: true }), 50);
-      await Promise.race([done, sleep(12000)]);
+      // (tour V3, à son rythme) pas de fermeture d'office au bout de 12 s : le joueur termine lui-même
+      await Promise.race([done, ...(opts.manual ? [] : [sleep(12000)])]);
       break;
     }
-    await sleep(Math.min(2900, 900 + st.text.length * 20));
+    if (opts.manual) {
+      // (30/11) à son rythme : la bulle reste jusqu'au toucher de « Suivant »
+      await Promise.race([done, new Promise<void>((r) => (onGo = r))]);
+      onGo = () => stop();
+    } else await sleep(Math.min(2900, 900 + st.text.length * 20));
   }
   stop();
 }
