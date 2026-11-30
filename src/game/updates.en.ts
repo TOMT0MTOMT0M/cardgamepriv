@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '📺 717 TV cards', tag: 'nouveau',
+        points: [
+          '📺 A new “Television” group in Pop Culture: 717 cards, 12 albums (Koh-Lanta, Fort Boyard, reality TV, game shows, talent shows, hosts, channels…), including 74 × 6★.',
+          '🗳️ Your answers to the TV survey helped pick the cards.',
+        ],
+      },
+      {
         date: '30 Nov', title: '♛ Album achievements: two filters', tag: 'amélioré',
         points: ['♛ In Achievements → Album achievements: “Leading” shows the titles you already hold or whose race you lead, “♥ I want” those of your wanted albums.'],
       },

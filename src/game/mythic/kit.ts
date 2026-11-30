@@ -92,7 +92,7 @@ export interface SceneCtx {
 /** un accent par famille (DA : base noir/blanc, la couleur = l'information) */
 export const ACCENTS: Record<string, string> = {
   'jeux-video': '#8fd3ff', lol: '#ffd36b', cs: '#ff8a4d', valorant: '#ff5c7a',
-  anime: '#ffffff', musique: '#c86bff', series: '#9ad8ff', films: '#ffd9a8', dessins: '#ffe66b', stars: '#ffe4b5', youtubeurs: '#ff4d4d',
+  anime: '#ffffff', musique: '#c86bff', series: '#9ad8ff', tele: '#9ad8ff', films: '#ffd9a8', dessins: '#ffe66b', stars: '#ffe4b5', youtubeurs: '#ff4d4d',
   foot: '#6bffb8', collectifs: '#ffb347', olympiques: '#ff6b6b', combat: '#ff3b30', raquettes: '#d9ff3a', glisse: '#bfe9ff', meca: '#ff2a1a', precision: '#8fe6c8', esport: '#6bc8ff', coulisses: '#c9a64a',
   animaux: '#7dff8a', lieux: '#6bc8ff', nourriture: '#ffc46b', voitures: '#ffffff', ardeche: '#6bc8ff',
 };

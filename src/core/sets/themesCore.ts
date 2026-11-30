@@ -477,9 +477,11 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   const byId = new Map(subs.map((s) => [s.id, s]));
   for (const [themeId, id, label, code, group, at] of ETOILES_SUBS) {
     if (byId.has(id)) continue;
-    const kin = subs.find((x) => x.themeId === themeId && x.group?.id === group);
+    // (30/11) groupe « Télé » de la Pop : absent de popculture.ts, créé ici avec son premier album
+    const own = subs.find((x) => x.themeId === themeId && x.group?.id === group);
+    const kin = own ?? (group === 'tele' ? subs.find((x) => x.themeId === themeId && x.group && x.size) : undefined);
     if (!kin) continue;
-    const st: SubTheme = { id, label, themeId, code, artDir: kin.artDir, cards: [], group: kin.group, ...(kin.size ? { size: kin.size } : {}) };
+    const st: SubTheme = { id, label, themeId, code, artDir: kin.artDir, cards: [], group: own ? own.group : { id: 'tele', label: 'Télé' }, ...(kin.size ? { size: kin.size } : {}) };
     const i = at ? subs.findIndex((x) => x.id === at) : -1;
     if (i >= 0) subs.splice(i, 0, st);
     else subs.splice(subs.map((x) => x.themeId).lastIndexOf(themeId) + 1, 0, st);
