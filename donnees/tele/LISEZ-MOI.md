@@ -13,3 +13,5 @@ Wikimedia : ≈ 10 requêtes par minute sans compte, ne pas accélérer. `CHOISI
 **Images (30/11)** : `choix.json` = choix de Hugo, `choix-auto.json` = choix de Claude (« attente » = rien de juste), `cadres.json` = cadrages forcés. `telecharge` puis `python scripts/tele/recadre.py <yunet.onnx>` : 717 cartes plein cadre dans `cartes/` (hors git, sur le PC de Hugo) ; 19 en attente d'image. Reste : valider les planches, ranger en albums, créer les cartes.
 
 **Créées (30/11)** : `albums.py` + `installe.py` → base Etoiles, groupe « Télé » de la Pop, 12 albums, ids `pop-tele-…`.
+
+**19 cartes 4★ / 5★ en attente d'image** : `EN-ATTENTE.md`.

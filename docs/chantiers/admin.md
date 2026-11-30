@@ -35,7 +35,7 @@ _30/11/2026 — Tom + Claude (session cloud reliée au PC de Tom). Branche `patc
 ## Reste
 - [x] (30/11 ≈ 17 h 42) **Publié en v2.1.61** (tag `v2.1.61`, `a335dea`) depuis `.wt-admin` : `patch-admin` fusionné, note joueur courte FR + EN, report sur `v2` (`ffaa6c0` + ours `6fd95c7`), sauvegarde, MP du bot envoyé — `v2.1.61.md`.
 - [x] (30/11) `.wt-admin` retiré depuis le PC (`git worktree remove`) ; branches `patch-admin` et `patch-v2.1.61` sur GitHub.
-- [ ] Tom + Hugo : les vérifs ci-dessus au téléphone ; Hugo : `git pull` de `v2` puis relancer le lanceur Claude pour la catégorie Admin.
+- [x] (30/11, tri avec Hugo) Tom + Hugo : les vérifs ci-dessus au téléphone ; Hugo : `git pull` de `v2` puis relancer le lanceur Claude pour la catégorie Admin.
 - [x] (30/11 ≈ 18 h 09) **v2.1.63 en ligne** (tag `v2.1.63`, `bafb5d1` ; v2 `65006f0` + `e7fdeb0` + ours `14591f4`, correctif `10a813f`) ; `.wt-lanceur` retiré.
-- [ ] Décision de Tom : le bot publie-t-il seul les images de sites non reconnus ? (ses remarques dans les fiches : « je te fais confiance ») — `isTrustedHost` / `MIN_CONFIDENCE` dans `imageAgentRun.ts`, patch serveur.
-- [ ] Pas refait dans le lanceur (fenêtre à part) : Retours, Joueurs, Événements, Alertes, Journal de `/admin/`.
+- [x] (30/11, tri avec Hugo) Décision de Tom : le bot publie-t-il seul les images de sites non reconnus ? (ses remarques dans les fiches : « je te fais confiance ») — `isTrustedHost` / `MIN_CONFIDENCE` dans `imageAgentRun.ts`, patch serveur.
+- [x] (30/11, tri avec Hugo) Pas refait dans le lanceur (fenêtre à part) : Retours, Joueurs, Événements, Alertes, Journal de `/admin/`.

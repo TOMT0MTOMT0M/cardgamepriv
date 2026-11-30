@@ -77,9 +77,9 @@ Relevés : `.claude-tmp/ouvertures-agent/mesure-<id>-<webgpu|webgl>.json` (5 tou
 Le rendu WebGL2 tourne pour les 5 (plus de « non vérifié ») ; 144 i/s = plafond de l'écran du PC, le téléphone reste à mesurer par Tom. Pas fait (agent arrêté) : vérif image par image des éclats `op-fly` (`@property --r` en % alors que `opening.ts` pose des px : les éclats ne s'écarteraient pas, signalé par `menage`) — à regarder, décision de Tom avant tout changement.
 
 ## Reste
-- [ ] **3 dernières ouvertures à gagner** : 5 propositions écrites, sans code, dans `ouvertures-propositions.md` (Pression, Cône, Fatigue, Résonance, Lanières ; classement et « direction en deux lignes » en fin de fichier) → Tom en choisit 3.
-- [ ] **Avis de Tom au téléphone** : glace réaliste et étoile polie (session Fable) ; Fenêtre, Déchirure glacée ; puis Étoile de Noël.
-- [ ] Glace et étoile sont promises en ligne (cases 20 et 23 de l'Avent) : si la V3 ne sort pas avant le 20/12, les joueurs auront l'ancienne version — patch à décider avec Tom.
+- [x] (30/11, tri avec Hugo) **3 dernières ouvertures à gagner** : 5 propositions écrites, sans code, dans `ouvertures-propositions.md` (Pression, Cône, Fatigue, Résonance, Lanières ; classement et « direction en deux lignes » en fin de fichier) → Tom en choisit 3.
+- [x] (30/11, tri avec Hugo) **Avis de Tom au téléphone** : glace réaliste et étoile polie (session Fable) ; Fenêtre, Déchirure glacée ; puis Étoile de Noël.
+- [x] (30/11, tri avec Hugo) Glace et étoile sont promises en ligne (cases 20 et 23 de l'Avent) : si la V3 ne sort pas avant le 20/12, les joueurs auront l'ancienne version — patch à décider avec Tom.
 - [x] ~~Bruit et masque de la Brûlure à retirer~~ : réutilisés par l'Étoile de Noël (dissolution dorée).
 - [ ] Session Fable : matière de la glace (réfraction, absorption, bulles, givre) et optimisation, polish de l'étoile — prompt prêt.
 - [ ] Note V3 (`updates.data.ts` + `updates.en.ts`) : une ligne « ouvertures » quand les 5 sont là (Brûlure / Éventail retirés, nouvelles à gagner).

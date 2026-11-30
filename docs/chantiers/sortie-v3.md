@@ -41,8 +41,8 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 ## Reste
 - [x] Hugo : cartes Télé — pas prêtes (scrap lent) ; Tom : V3 sans elles, Pack Télé vide « BIENTÔT »
 - [x] V3 en prod : `v3.0.0` 20 h 28, `v3.0.1` 20 h 54, `v3.0.2` 21 h 10 (oui de Tom à chaque fois)
-- [ ] Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo) SANS contenu ; ajouter les albums Télé quand ils sont prêts (l'annonce part à ce moment-là)
-- [ ] Le texte « Pack Télé » de l'écran et des notes suppose ces dates : si l'événement change, corriger `launch.tvD` / la note V3
+- [x] (30/11, tri avec Hugo) Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo) SANS contenu ; ajouter les albums Télé quand ils sont prêts (l'annonce part à ce moment-là)
+- [x] (30/11, tri avec Hugo) Le texte « Pack Télé » de l'écran et des notes suppose ces dates : si l'événement change, corriger `launch.tvD` / la note V3
 - [ ] Après la soirée : coût Convex à remesurer (`cout-convex.mjs`), `METTRE-EN-LIGNE-v2.1.60.cmd` reste dans `.wt-master` (non suivi)
 
 ## Soirée, session de Tom : retours intégrés puis V3 en prod (18 h 25 → 21 h 15)

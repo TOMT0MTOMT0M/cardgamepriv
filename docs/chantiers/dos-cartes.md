@@ -34,7 +34,7 @@ Non re-mesuré après `57919af` : même matériau, même texture unique, seule l
 - Duel : le dos se transforme à partir de ce matériau.
 
 ## Reste
-- [ ] Avis de Tom (couleur, pastille) — tout se règle dans `src/core/art/back.ts` (`BACK`, `paintBack`).
+- [x] (30/11, tri avec Hugo) Avis de Tom (couleur, pastille) — tout se règle dans `src/core/art/back.ts` (`BACK`, `paintBack`).
 - [ ] Retirer `.wt-dos-cartes` et la branche `dos-cartes` une fois validé (banc et captures : `.wt-dos-cartes/.claude-tmp/dos/`, `_hors-site/dos/`, hors git).
 
 ## Pièges

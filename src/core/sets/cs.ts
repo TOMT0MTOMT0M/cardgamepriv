@@ -2,10 +2,10 @@
  * Sous-thème « Skins CS » (CS:GO / CS2, thème GAMING) — données pures, AUCUN import (partagé avec convex/cardsCatalog.ts).
  *
  * Source : SPEC-THEME-CSGO.md (02/11/2026) + `Tri-etoiles-csgo.xlsx` (colonne « Étoiles finales (VALIDÉ) »).
- * 1 107 cartes = 485 skins d'armes (prix ≥ 10 €) + 428 couteaux ★ + 94 gants ★ + 100 stickers (les plus chers).
+ * 1 109 cartes = 485 skins d'armes (prix ≥ 10 €) + 428 couteaux ★ + 94 gants ★ + 102 stickers (les plus chers).
  * 1 skin = 1 carte (ni StatTrak™, ni Souvenir, phases Doppler regroupées). Noms anglais (marché Steam) ; le « ★ » des
  * couteaux/gants et le préfixe « Sticker | » sont retirés du nom affiché (le type le dit déjà).
- * Répartition : 296 × 1★ · 223 × 2★ · 314 × 3★ · 125 × 4★ · 103 × 5★ · 46 × 6★ (aucun couteau ni gant sous 3★).
+ * Répartition : 296 × 1★ · 223 × 2★ · 314 × 3★ · 125 × 4★ · 103 × 5★ · 48 × 6★ (aucun couteau ni gant sous 3★).
  *
  * Illustrations : public/art/cs/<id>.png, téléchargées une fois (scripts/make-gaming-skins.py cs …), recadrées sur leur
  * contenu ; armes et couteaux larges pivotés de 32° (canon vers le haut) comme Valorant.
@@ -16,7 +16,7 @@ export type CsRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | '
 export type CsKind = 'weapon' | 'knife' | 'gloves' | 'sticker';
 
 export interface CsEntry {
-  /** numéro de carte (1..1107) */
+  /** numéro de carte (1..1109) */
   num: number;
   /** id ByMykel/CSGO-API (« skin-… », « sticker-… ») */
   id: string;
@@ -30,7 +30,7 @@ export interface CsEntry {
   grade: string;
 }
 
-export const CS_INFO = { id: 'cs', label: 'Skins CS', code: 'CS', size: 1107, artDir: 'art/cs' } as const;
+export const CS_INFO = { id: 'cs', label: 'Skins CS', code: 'CS', size: 1109, artDir: 'art/cs' } as const;
 
 const R = { c: 'common', u: 'uncommon', r: 'rare', e: 'epic', l: 'legendary', m: 'mythic' } as const;
 const K = { w: 'weapon', k: 'knife', g: 'gloves', s: 'sticker' } as const;
@@ -1144,6 +1144,8 @@ const RAW: Array<[number, string, string, keyof typeof R, keyof typeof K, string
   [1105, 'sticker-118', "Winged Defuser", 'u', 's', "", "High Grade"],
   [1106, 'sticker-11453', "xertioN (Gold, Ranked) | Cologne 2026", 'r', 's', "", "Extraordinary"],
   [1107, 'sticker-2162', "Xyp9x (Gold) | Krakow 2017", 'u', 's', "", "Extraordinary"],
+  [1108, 'sticker-60', "iBUYPOWER (Holo) | Katowice 2014", 'm', 's', "", "Remarkable"],
+  [1109, 'sticker-76', "Titan (Holo) | Katowice 2014", 'm', 's', "", "Remarkable"],
 ];
 
 export const CS: CsEntry[] = RAW.map(([num, id, name, r, k, weapon, grade]) => ({ num, id, name, rarity: R[r], kind: K[k], weapon, grade }));
