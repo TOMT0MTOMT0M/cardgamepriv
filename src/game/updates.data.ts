@@ -61,6 +61,16 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎬 155 acteurs, réalisateurs et créateurs arrivent', tag: 'nouveau',
+        points: [
+          '🌟 Tom Cruise, Robert Downey Jr., Scarlett Johansson, Zendaya, Sean Connery, Vin Diesel, Pedro Pascal, Meryl Streep…',
+          '🎥 Derrière la caméra : Spielberg, Nolan, Kubrick, Cameron, Tim Burton, Luc Besson, George Lucas.',
+          '😂 En France : Gad Elmaleh, Alexandre Astier, Pierre Niney, Éric Judor, Ramzy Bedia, Florence Foresti…',
+          '📺 YouTube : Rémi Gaillard, Anyme, Le Rire Jaune, AmineMaTue, Ultia, Sidemen.',
+          '✨ 36 sont des 6★.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎄 Calendrier de l’Avent plus lisible', tag: 'amélioré',
         points: [
           '🎄 Le sapin est posé à plat : il ne s’incline plus sous le doigt.',
