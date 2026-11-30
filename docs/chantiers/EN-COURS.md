@@ -9,10 +9,10 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
-| Hugo + Claude | racine / `v2` | Télé + stickers Katowice (patch après v3.0.7) | fait sur `v2`, attend `/patch` de Hugo — `tele.md` |
+| Hugo + Claude | racine / `v2` | Télé + stickers Katowice (patch après v3.0.7) | v3.0.8 EN LIGNE 23 h 28 — `v3.0.8.md` |
 | Hugo + Claude | racine / `v2` | contenu : oublis lots 5 à 7, cohérence, images, licences | voir « Reste à faire » — `oublis.md`, `coherence-themes.md`, `licences.md` |
 | Tom + Claude | racine / `v2` | 3 ouvertures à coder (Pression, Cône, Fatigue) | choisies, pas commencées — `ouvertures-propositions.md` |
-| Tom + Claude | en ligne (`v3.0.3`, `v3.0.4`) | récap et saison 0 | contrôle à minuit — `recap-saison-0.md` |
+| Tom + Claude | en ligne (`v3.0.3`, `v3.0.4`) | récap et saison 0 | saison 1 ouverte à 0 h, contrôlée — `recap-saison-0.md` |
 | Tom + Claude | en ligne (`v2.1.57`) | réparateur d'images automatique | 4 images à trancher, clé API à renouveler — `images-auto.md` |
 | Tom + Claude | racine / `v2` | agent Claude, lanceur pleine page | attend la clé ; lanceur à relancer chez Tom — `agent-claude.md`, `outils-lanceur.md` |
 
@@ -21,15 +21,15 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste, cases cochées et détails compris : `archive/reste-a-faire-30-11.md`._
 
 ### Au 01/12
-- [ ] **Après 0 h** : `npx convex run seasons:board '{}'` → `current.key` = `2026-12` ; `seasons:status` = `true` ; récap saison 0 calculé (`recap-saison-0.md`)
-- [ ] **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
+- [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps
+- [x] (01/12, Hugo : « tout est bon pour la saison 1 ») **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
 
 ### Jeu (V3)
 - [ ] Coder les 3 ouvertures choisies par Tom : **Pression, Cône, Fatigue** (`ouvertures-propositions.md` ; succès `world-150`, `full-15`, `streak-21`), puis note « ouvertures » FR + EN quand les 5 sont là
 - [ ] Cosmétiques à créer : titres niveau 5, cadre 30 000 cartes, fond 25 000 doublons, badge 365 jours
 
 ### Contenu (Hugo)
-- [ ] Publier (`/patch`) : Télé (3 titres 6★, TPMP) et 2 stickers Katowice 2014 6★, prêts sur `v2`
+- [x] v3.0.8 en ligne (30/11 23 h 28) : Télé (3 titres 6★, TPMP), 2 stickers Katowice 2014 6★ — Hugo regarde en jeu
 - [ ] Télé : 19 cartes 4★ / 5★ sans image (`donnees/tele/EN-ATTENTE.md`)
 - [ ] Télé : séries de fiction (Nos chers voisins, Soda, Ici tout commence, Demain nous appartient)
 - [ ] Musiques 6★ : téléréalité au cas par cas (Hugo) ; 11 jeux sans morceau officiel (Mario, Ace Attorney, Animal Crossing, Donkey Kong, Half-Life, Metroid, Dofus, BioShock, Counter-Strike, Pummel Party, Summoners War)
@@ -38,6 +38,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Jeux vidéo : familles dont le jeu et les personnages sont séparés (Elden Ring, Cyberpunk, BioShock, Hades, Apex…), cartes mal rangées (KOTOR, GoldenEye, Angry Birds 2)
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
+- [ ] **Audit de cohérence** : étoiles, noms, doublons appliqués sur `v2`, à publier (`/patch`) ; reste 45 oublis à créer, images au fil des tirages — `coherence-01-12.md`
 - [ ] Cohérence restante : intrus sans album, noms en « ? », étoiles absurdes, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md`, `oublis.md`
 - [ ] Licences à étoffer / scraper par l'Excel Gemini (`licences.md`)
   - Mangas / animés : Blue Lock, Demon Slayer, Détective Conan, Eyeshield 21, Haikyu, My Hero Academia, Seven Deadly Sins, Sailor Moon, Solo Leveling, Sword Art Online, Tokyo Ghoul

@@ -12,7 +12,7 @@
  */
 import { fe } from './errors';
 import type { RarityId } from './rarity';
-import { SLOT_WEIGHTS, rollStar } from './dropRates';
+import { rollStar, type StarRarityId } from './dropRates';
 import { CARD_STARS } from './economy';
 import { THEMES, type CatalogEntry } from './sets/themes';
 import type { PackChoice } from './games';
@@ -27,8 +27,11 @@ export const PRESSE_DAILY = 20;
 export const presseStar = (bet: number) => Math.round(bet * PRESSE_RATE);
 /** Valeur de la pièce : étoiles cumulées × valeur d'une étoile. */
 export const presseValue = (bet: number, cards: Array<{ rarity: RarityId | string }>) => presseStar(bet) * cards.reduce((a, c) => a + (CARD_STARS[c.rarity as RarityId] ?? 0), 0);
+
+/** (01/12) poids de la Presse, figés : les taux des boosters ont baissé, l’avantage de la maison (5 à 10 %) ne bouge pas. */
+export const PRESSE_WEIGHTS: Record<StarRarityId, number> = { common: 58.25, uncommon: 27, rare: 10, epic: 3.5, legendary: 1, mythic: 0.25 };
 /** Probabilité que la prochaine frappe fende la pièce, sachant la dernière carte. */
-export const presseRisk = (last: RarityId | string | undefined) => (last ? (SLOT_WEIGHTS[last as keyof typeof SLOT_WEIGHTS] ?? 0) / 100 : 0);
+export const presseRisk = (last: RarityId | string | undefined) => (last ? (PRESSE_WEIGHTS[last as keyof typeof PRESSE_WEIGHTS] ?? 0) / 100 : 0);
 /** La frappe `i` (≥ 1) fend-elle la pièce ? */
 export const presseCracks = (strip: Array<{ rarity: string }>, i: number) => i > 0 && strip[i].rarity === strip[i - 1].rarity;
 
@@ -66,7 +69,7 @@ export function presseStrip(album: PackChoice, rand: () => number): Array<{ card
   const all = p.get('*')!;
   const out: Array<{ cardId: string; cardName: string; rarity: RarityId }> = [];
   for (let i = 0; i < PRESSE_STRIKES; i++) {
-    const r = rollStar(SLOT_WEIGHTS, rand) as RarityId;
+    const r = rollStar(PRESSE_WEIGHTS, rand) as RarityId;
     const list = own?.get(r)?.length ? own.get(r)! : all.get(r)!;
     const c = list[Math.floor(rand() * list.length)];
     out.push({ cardId: c.id, cardName: c.name, rarity: r });

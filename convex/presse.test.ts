@@ -7,7 +7,7 @@ import { describe, expect, test } from 'vitest';
 import { api } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
-import { SLOT_WEIGHTS } from '../src/core/dropRates';
+import { PRESSE_WEIGHTS } from '../src/core/presse';
 import { CARD_STARS } from '../src/core/economy';
 import { PRESSE_DAILY, PRESSE_RATE, PRESSE_STRIKES, presseStar, presseStrip } from '../src/core/presse';
 
@@ -33,7 +33,7 @@ describe('règles pures', () => {
     const strip = presseStrip({ kind: 'bebou' }, Math.random);
     expect(strip).toHaveLength(PRESSE_STRIKES);
     // programmation dynamique : meilleure décision (encaisser / frapper) à chaque état
-    const p = Object.entries(SLOT_WEIGHTS).map(([r, w]) => ({ s: CARD_STARS[r as keyof typeof CARD_STARS], w: w / 100 }));
+    const p = Object.entries(PRESSE_WEIGHTS).map(([r, w]) => ({ s: CARD_STARS[r as keyof typeof CARD_STARS], w: w / 100 }));
     const memo = new Map<string, number>();
     const V = (last: number, P: number, k: number): number => {
       const key = `${last}|${P}|${k}`;

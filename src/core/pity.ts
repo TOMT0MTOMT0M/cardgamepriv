@@ -3,7 +3,7 @@
  *
  * Règle du groupe (3 nov.) : **200 boosters consécutifs sans 6★ → le 201e contient un 6★ sûr**. Le compteur repart à
  * zéro dès qu'une Mythique (ou une Secrète, encore au-dessus) tombe, forcée ou non. Calibrage : 200 boosters secs sous
- * « 1 sur 40 » ≈ 0,66 % des joueurs — la pity ne sert qu'aux vrais malchanceux, elle ne change pas les odds affichées.
+ * « 1 sur 63 » (01/12) ≈ 4 % des séries — la pity ne sert qu'aux vrais malchanceux, elle ne change pas les odds affichées.
  * Le compteur est global au joueur (tous boosters confondus) : il avance au TIRAGE (preparePack), pas à la révélation.
  */
 export const PITY_LIMIT = 200;

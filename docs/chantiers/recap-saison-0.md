@@ -39,6 +39,6 @@ final), « jours de connexion » = **jours où le joueur a obtenu une carte**.
 - Au téléphone : défilement, toucher, 6★ avec leurs vraies images, résumé lisible.
 
 ## Reste
-- [ ] Contrôle à minuit (sinon `seasonRecap:build` à la main, voir plus haut).
+- [x] (01/12 0 h 02 : OK) Contrôle à minuit (sinon `seasonRecap:build` à la main, voir plus haut).
 - Limite connue : `packOpens` gardés 2 jours → jours joués comptés par les dates de la collection (un jour sans carte nouvelle ni retirée échappe au compte).
 - `v3.0.2` (autre session, 21 h 10) était partie SANS ce code alors que Git la compte : piège noté dans `EN-COURS.md`.

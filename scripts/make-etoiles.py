@@ -172,10 +172,14 @@ MANUAL_REMAP = {
     'pop-tous-les-cris-les-sos': 'pop-tous-les-cris-les-s-o-s',
     'pop-sos-d-un-terrien-en-detresse': 'pop-s-o-s-d-un-terrien-en-detresse',
     'pop-a-w-a': 'pop-awa',
+    # (01/12) audit de cohérence
+    'pop-wankil-studio': 'pop-wankil',
 }
 
+# (01/12) déjà remboursée (REFUND_30_11, convex/purgedCards.ts) : reste retirée sans transfert, même si sa jumelle a baissé
+NO_REMAP = {'spt-yuliya-yefimova'}
 # (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
-SAME_STARS = {'spt-bayern-munich'}
+SAME_STARS = {'spt-bayern-munich', 'pop-wankil-studio'}
 
 
 def fold(s):
@@ -252,7 +256,7 @@ def main():
             if len(c) > 1:
                 c = [x for x in c if B[x][2] == a['theme']] or c
         # transfert seulement vers une carte d'étoiles égales ou inférieures (jamais un cadeau d'étoiles)
-        if len(c) == 1 and (k in SAME_STARS or B[c[0]][1] <= R.index(a['rarity'])):
+        if k not in NO_REMAP and len(c) == 1 and (k in SAME_STARS or B[c[0]][1] <= R.index(a['rarity'])):
             remap[k] = c[0]
         purge.append(k)
     # nouveaux sous-thèmes : à la place du sous-thème qui leur donne le plus de cartes, sinon dans l'ordre alphabétique
