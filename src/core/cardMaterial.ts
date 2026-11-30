@@ -89,6 +89,8 @@ export interface LayerOptions {
 
 /** biais de niveau de détail des calques couleur (audit 06/11) — voir cardLayers */
 export const MIP_BIAS = float(-0.5);
+/** (30/11) gain de l'illustration sur la carte 3D, pour retrouver la luminosité de la vignette 2D (voir cardLayers) */
+export const ART_GAIN = 1.15;
 
 /**
  * Preset « DOUBLE FACE » (07/11, carte KCDQ Teto) : de face, la première illustration ; en penchant la carte vers la
@@ -144,6 +146,12 @@ export function cardLayers(art: CardArt, depths: LayerDepths = DEFAULT_DEPTHS, u
   let col: N = bg.rgb.mul(ao);
   col = mix(col, sj.rgb.mul(mix(float(0.7), float(1), ao)), sj.a);
   col = mix(col, fg.rgb, fg.a);
+  // (30/11, Tom + Hugo : « l'image de la carte en 3D est plus sombre que dans la collection ») la face est éclairée
+  // (lumière clé 1,2 / π + environnement, vernis) puis compressée par NeutralToneMapping (−0,04 sur tous les tons) :
+  // l'illustration perdait ≈ 15 % de lumière face à la vignette 2D. Gain sur l'ILLUSTRATION seulement (fond, sujet,
+  // premier plan) ; le cadre de rareté, mélangé juste après, ne bouge pas. Les hautes lumières restent compressées
+  // par le tone mapping (pas de blanc brûlé).
+  col = col.mul(ART_GAIN);
   const win = fr.a.oneMinus();
   col = mix(col, fr.rgb, fr.a);
   return { color: col, window: win, frame: fr, bg, subject: sj, fg, masks, fx, view: V, uvAt, ao, ...(lens ? { lens } : {}) };
