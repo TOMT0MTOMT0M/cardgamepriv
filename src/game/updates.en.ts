@@ -26,6 +26,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🖼️ Reported images now fix themselves', tag: 'amélioré',
+        points: [
+          '🔎 Tap 🖼 under a card whose image looks wrong: within minutes it’s checked and, if needed, replaced by a better image for everyone.',
+          '🔁 If the new one isn’t right either, you can report it too.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🌍 177 new World cards and 2 albums', tag: 'nouveau',
         points: [
           '🍓 New Fruits & vegetables album (under Food) and new Transport album: Titanic, Concorde, TGV, Rafale…',

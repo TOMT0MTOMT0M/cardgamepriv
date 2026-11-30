@@ -44,6 +44,7 @@ const langP = initLang();
 import { DUR, EASING, bindMotionVars } from '../core/motion';
 bindMotionVars();
 import { installMorph } from '../core/morph';
+import { watchAutoFixes } from './autoFixLoad';
 installMorph();
 
 /**
@@ -63,6 +64,8 @@ let serverDown = () => false;
 // Catalogue complet (37 088 cartes, ~700 Ko compressés) hors du premier téléchargement : il arrive pendant le
 // démarrage de la 3D et il est installé avant le backend — tout ce qui lit le catalogue vient après (themesCore.ts)
 const catalogP = import('../core/sets/catalogBig').then(installCatalog);
+// (30/11) images corrigées par le réparateur automatique (index dans R2, lu en même temps que le catalogue)
+if (ONLINE) watchAutoFixes(import.meta.env.VITE_CONVEX_URL as string);
 // (lancé tout de suite : le téléchargement se fait pendant le démarrage de la 3D, plus bas)
 const backendP: Promise<GameBackend> = ONLINE
   ? catalogP.then(() => import('./onlineBackend')).then((m) => ((serverDown = m.serverDown), m.createOnlineBackend()))

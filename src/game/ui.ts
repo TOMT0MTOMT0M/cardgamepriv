@@ -4,6 +4,7 @@ import { rarity, type RarityId } from '../core/rarity';
 import { siteUrl } from '../core/siteRoot';
 import { artPath, catalogEntry, hasArt, isWonderId, subthemeById, thumbPath, wonderCapturePath, type CatalogEntry } from '../core/sets/themes';
 import { jvThumbSvg } from '../core/art/jvTitle';
+import { autoFixOf } from '../core/art/autoFix';
 import { observeRealCard } from './cardImages';
 import { haptics } from '../core/haptics';
 import type { GameBackend } from './backend';
@@ -557,19 +558,34 @@ export function imageReportButton(backend: GameBackend, cardId: string, page: st
   wrap.append(r, b);
   return wrap;
 }
+/**
+ * (30/11) image que le joueur voit : celle posée par le réparateur automatique (src/core/art/autoFix.ts) ou celle du
+ * catalogue. Le signalement est retenu PAR IMAGE (« id|fichier ») : une fois l'image remplacée, le joueur peut
+ * signaler la nouvelle si elle ne va pas non plus. Les anciens signalements (id seul) ne valent que pour l'image du catalogue.
+ */
+const shownFile = (cardId: string) => {
+  const e = catalogEntry(cardId);
+  return e ? (autoFixOf(cardId, e.file)?.f ?? e.file) : '';
+};
+const isReported = (cardId: string) => {
+  const e = catalogEntry(cardId);
+  const fixed = !!e && !!autoFixOf(cardId, e.file);
+  return imgReported.has(`${cardId}|${shownFile(cardId)}`) || (!fixed && imgReported.has(cardId));
+};
 function reportButton(backend: GameBackend, cardId: string, page: string): HTMLElement {
-  const done = imgReported.has(cardId);
+  const done = isReported(cardId);
   const b = h('button', `va va-img${done ? ' on' : ''}`);
   b.title = done ? tr('img.alreadyReported') : tr('img.reportTitle');
   b.setAttribute('aria-pressed', String(done));
   b.innerHTML = `🖼 <span>${done ? tr('img.reported') : tr('img.report')}</span>`;
   b.addEventListener('click', async (ev) => {
     ev.stopPropagation();
-    if (imgReported.has(cardId)) return toast(tr('img.alreadyToast'), 'info');
+    if (isReported(cardId)) return toast(tr('img.alreadyToast'), 'info');
     haptics.pulse(8);
+    const shown = shownFile(cardId);
     try {
-      await backend.submitSuggestion({ kind: 'design', cardId, text: tr('img.reportLabel', { name: catalogEntry(cardId)?.name ?? cardId }), page }, null);
-      imgReported.add(cardId);
+      await backend.submitSuggestion({ kind: 'design', cardId, text: tr('img.reportLabel', { name: catalogEntry(cardId)?.name ?? cardId }), page, shown }, null);
+      imgReported.add(`${cardId}|${shown}`);
       try {
         localStorage.setItem(IMG_REPORTED_KEY, JSON.stringify([...imgReported]));
       } catch {

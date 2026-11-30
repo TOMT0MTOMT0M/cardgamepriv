@@ -4,6 +4,7 @@ import { mutation, query } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
 import { requireUser } from './auth';
 import { catalogCard } from './cardsCatalog';
+import { enqueueImageReport } from './imageAgent';
 
 /**
  * SUGGESTIONS (onglet du jeu, 04/11) — les joueurs nous écrivent au lieu de nous le dire à l'oral :
@@ -37,6 +38,8 @@ export const submit = mutation({
     screenshot: v.optional(v.id('_storage')),
     category: v.optional(v.string()),
     meta: v.optional(v.object({ page: v.optional(v.string()), ua: v.optional(v.string()) })),
+    /** (30/11) signalement d'image : fichier que le joueur voyait (remplacement automatique ou catalogue) */
+    shown: v.optional(v.string()),
   },
   handler: async (ctx, a) => {
     const user = await requireUser(ctx, a.sessionToken);
@@ -58,6 +61,11 @@ export const submit = mutation({
       if (!/^image\//.test(meta.contentType ?? '') || meta.size > IMG_MAX) await drop('Image refusée : une capture (PNG, JPG, WebP, GIF) de 6 Mo au plus.');
     }
     const now = Date.now();
+    // (30/11) image signalée → file du réparateur automatique (convex/imageAgent.ts) ; déjà remplacée depuis → rangée tout de suite
+    const auto =
+      a.kind === 'design' && a.cardId
+        ? await enqueueImageReport(ctx, { cardId: a.cardId, userId: user._id, shown: a.shown?.slice(0, 300), reportsToday: today.filter((s) => s.kind === 'design' && s.cardId).length + 1 })
+        : {};
     await ctx.db.insert('suggestions', {
       userId: user._id,
       kind: a.kind,
@@ -66,7 +74,8 @@ export const submit = mutation({
       imageUrl: a.kind === 'design' || a.kind === 'ajout' ? imageUrl : undefined,
       screenshot: a.screenshot,
       category: a.kind === 'ajout' ? a.category?.trim().slice(0, 40) || undefined : undefined,
-      status: 'nouvelle',
+      status: auto.done ? 'traitee' : 'nouvelle',
+      ...(auto.done ? { adminNote: auto.done } : {}),
       meta: a.meta ? { page: a.meta.page?.slice(0, 200), ua: a.meta.ua?.slice(0, 300) } : undefined,
       createdAt: now,
       updatedAt: now,

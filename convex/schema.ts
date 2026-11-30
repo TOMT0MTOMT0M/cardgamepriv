@@ -689,7 +689,108 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index('by_status', ['status', 'createdAt'])
-    .index('by_user', ['userId', 'createdAt']),
+    .index('by_user', ['userId', 'createdAt'])
+    // (30/11) signalements d'une carte (réparateur d'images automatique : convex/imageAgent.ts)
+    .index('by_card', ['cardId', 'status']),
+
+  /**
+   * (30/11) RÉPARATEUR D'IMAGES AUTOMATIQUE — convex/imageAgent.ts (file, mémoire) + convex/imageAgentRun.ts (agent Claude).
+   * Une fiche par carte signalée (bouton 🖼 « Image à revoir ») : file d'attente, passages de l'agent, coût.
+   * attente → encours → remplacee | gardee (image jugée bonne) | doute (rien touché, MP à Tom) | echec (erreur technique).
+   */
+  imageJobs: defineTable({
+    cardId: v.string(),
+    status: v.union(v.literal('attente'), v.literal('encours'), v.literal('remplacee'), v.literal('gardee'), v.literal('doute'), v.literal('echec')),
+    /** signalements arrivés depuis le dernier passage de l'agent ; auteurs (20 derniers) */
+    pending: v.number(),
+    reporters: v.array(v.id('users')),
+    /** passages de l'agent sur cette carte, remplacements automatiques faits */
+    runs: v.number(),
+    fixes: v.number(),
+    /** pas avant (file d'attente, nouvel essai après une erreur passagère) */
+    nextAt: v.number(),
+    /** bail du passage en cours (un passage planté est repris par la tâche programmée) */
+    leaseUntil: v.optional(v.number()),
+    runStartedAt: v.optional(v.number()),
+    /** erreurs passagères d'affilée (API saturée, réseau) : 4 → echec */
+    retries: v.optional(v.number()),
+    /** remplacement re-signalé à analyser (leçon) avant le prochain essai */
+    reflectFix: v.optional(v.id('imageFixes')),
+    /** consigne de Tom (fiche « Relancer ») */
+    hint: v.optional(v.string()),
+    diagnosis: v.optional(v.string()),
+    note: v.optional(v.string()),
+    /** coût cumulé (dollars) */
+    cost: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index('by_card', ['cardId'])
+    .index('by_status', ['status', 'nextAt']),
+
+  /**
+   * (30/11) Images posées par le réparateur. Le jeu les lit dans R2 (art/auto/fixes-<déploiement>.json, aucune lecture
+   * Convex côté joueur) et ne les applique que si le catalogue a toujours `prev` pour la carte : une ré-illustration à la
+   * main (Hugo, reillustrer.py) passe donc toujours devant.
+   */
+  imageFixes: defineTable({
+    cardId: v.string(),
+    /** chemins sous art/ (« auto/pop-x-a2611301630.jpg », « auto/thumbs/….webp ») et fichier du catalogue remplacé */
+    file: v.string(),
+    thumb: v.string(),
+    prev: v.string(),
+    /** 'c' image pleine, 'i' artwork détouré (fond transparent) */
+    art: v.union(v.literal('c'), v.literal('i')),
+    /** 'proposee' : préparée mais pas en ligne (source non reconnue, confiance moyenne) — Tom la publie d'un toucher */
+    state: v.union(v.literal('active'), v.literal('confirmee'), v.literal('validee'), v.literal('resignalee'), v.literal('annulee'), v.literal('remplacee'), v.literal('proposee')),
+    diagnosis: v.string(),
+    rationale: v.string(),
+    provenance: v.string(),
+    source: v.string(),
+    sourcePage: v.optional(v.string()),
+    /** leçons suivies (renforcées si l'image tient, revues sinon) */
+    lessons: v.array(v.id('imageLessons')),
+    /** raison donnée par Tom (fiche) ou texte du joueur qui a re-signalé */
+    feedback: v.optional(v.string()),
+    cost: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index('by_card', ['cardId', 'createdAt'])
+    .index('by_state', ['state', 'createdAt']),
+
+  /**
+   * (30/11) MÉMOIRE du réparateur : leçons courtes, par portée ('tout', 'theme:sport', 'groupe:<id>', 'sub:<id>'),
+   * pesées par l'expérience (+ quand une image tient, − quand elle est re-signalée ou annulée).
+   */
+  imageLessons: defineTable({
+    text: v.string(),
+    scope: v.string(),
+    weight: v.number(),
+    origin: v.union(v.literal('amorce'), v.literal('echec'), v.literal('annulation'), v.literal('verif'), v.literal('succes'), v.literal('consigne'), v.literal('fusion')),
+    wins: v.number(),
+    fails: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index('by_scope', ['scope', 'weight']),
+
+  /** (30/11) état du réparateur (un seul document) : pause (crédits, clé), compteurs du jour et du mois, secret des liens */
+  imageAgent: defineTable({
+    pausedUntil: v.optional(v.number()),
+    pauseReason: v.optional(v.string()),
+    pauseNotified: v.optional(v.boolean()),
+    day: v.string(),
+    runsToday: v.number(),
+    costToday: v.number(),
+    month: v.string(),
+    costMonth: v.number(),
+    secret: v.string(),
+    seeded: v.boolean(),
+    lastConsolidated: v.optional(v.number()),
+    /** index des remplacements dans R2 : version voulue / version publiée (la tâche de 15 min republie si en retard) */
+    indexRev: v.optional(v.number()),
+    indexPublished: v.optional(v.number()),
+  }),
 
   /**
    * NOTIFICATIONS PUSH (V2) : un abonnement par appareil (navigateur), lié au joueur. `prefs` = ce que le joueur veut

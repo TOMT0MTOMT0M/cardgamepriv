@@ -1,6 +1,7 @@
 import { httpRouter } from 'convex/server';
 import { httpAction } from './_generated/server';
 import { internal } from './_generated/api';
+import { ficheGet, fichePost, journalGet, journalPost } from './imageAgentHttp';
 
 const http = httpRouter();
 
@@ -221,5 +222,11 @@ http.route({
     });
   }),
 });
+
+// (30/11) réparateur d'images automatique : fiche d'une carte (liens des MP du bot) et journal — convex/imageAgentHttp.ts
+http.route({ path: '/images-auto/fiche', method: 'GET', handler: ficheGet });
+http.route({ path: '/images-auto/fiche', method: 'POST', handler: fichePost });
+http.route({ path: '/images-auto', method: 'GET', handler: journalGet });
+http.route({ path: '/images-auto', method: 'POST', handler: journalPost });
 
 export default http;

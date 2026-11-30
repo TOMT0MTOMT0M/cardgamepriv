@@ -26,5 +26,8 @@ crons.interval('saisons : fin du mois', { hours: 1 }, internal.seasons.tick, {})
 // (26/11, coût Convex) rétention : boosters ouverts et fil d'activité de plus de 30 jours retirés, par petits lots
 // (convex/migrations.ts, purgeOld — aussi relancée à chaque mise en ligne)
 crons.daily('retention : boosters ouverts de plus de 2 jours, fil de plus de 30 jours', { hourUTC: 4, minuteUTC: 30 }, internal.migrations.purgeOld, {});
+// (30/11) réparateur d'images automatique (convex/imageAgent.ts) : passages plantés repris, pause levée, file relancée,
+// images tenues 14 jours confirmées, mémoire fusionnée quand elle grossit (lit quelques documents par index : coût négligeable)
+crons.interval('images auto : file et memoire', { minutes: 15 }, internal.imageAgent.tick, {});
 
 export default crons;

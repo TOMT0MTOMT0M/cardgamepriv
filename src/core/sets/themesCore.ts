@@ -1,5 +1,6 @@
 import { PURGE_08_11, PURGE_15_11, PURGE_23_11, PURGE_BRUEL, RENAME_15_11, RERATE_08_11, RERATE_11_11, RERATE_13_11, RERATE_15_11, RERATE_17_11, RERATE_20_11, RERATE_23_11, RESUB_13_11, RESUB_15_11 } from './curation';
 import { artV } from '../artRev';
+import { autoFixOf } from '../art/autoFix';
 import { msgRef, str } from '../msgRefs';
 /**
  * Registre des THÈMES — données pures, sans three.js : partagé par le client (boutique, collection, échanges) et par
@@ -664,16 +665,21 @@ export function themeTagline(t: ThemeInfo): string {
 /** Dénominateur du numéro d'une carte de ce sous-thème (« 025/151 », « 152/1025 »). */
 export const numberingSize = (st: SubTheme) => st.size ?? st.cards.length;
 
-/** La carte a-t-elle une illustration ? (sinon : design typographique, cf. art/jvTitle.ts) */
-export const hasArt = (e: CatalogEntry) => e.file !== '';
+/** La carte a-t-elle une illustration ? (sinon : design typographique, cf. art/jvTitle.ts) — (30/11) ou une image posée par le réparateur */
+export const hasArt = (e: CatalogEntry) => e.file !== '' || !!autoFixOf(e.id, e.file);
 
 /** Illustration pleine définition (chemin relatif à la racine du site). */
 /** dossier des illustrations d'une carte — (07/11) jamais d'exception : une carte au sous-thème inconnu ne doit pas
  *  faire tomber toute la collection (repli sur le dossier des Bébous, image manquante = silhouette) */
 const artDirOf = (e: CatalogEntry) => e.dir ?? subthemeById(e.subthemeId)?.artDir ?? BEBOUS_INFO.artDir;
 export function artPath(e: CatalogEntry): string {
+  // (30/11) image corrigée par le réparateur automatique (src/core/art/autoFix.ts) : nouvelle adresse, nouveau cache
+  const fix = autoFixOf(e.id, e.file);
+  if (fix) return artV(`art/${fix.f}`);
   return artV(`${artDirOf(e)}/${e.file}`);
 }
+/** (30/11) type d'illustration en vigueur : celui de l'image corrigée s'il y en a une, sinon celui du catalogue */
+export const artKindOf = (e: CatalogEntry): CatalogEntry['art'] => autoFixOf(e.id, e.file)?.a ?? e.art;
 
 /**
  * (retours live 04) Merveilles (`mrv-…`) : miniature = CAPTURE STATIQUE de leur design 3D (cadre + diorama, outil
@@ -686,6 +692,8 @@ const WONDER_CAPTURES_EN = true;
 
 /** Miniature WebP (grilles de collection, échanges) — générée par scripts/make-thumbs.mjs. */
 export function thumbPath(e: CatalogEntry): string {
+  const fix = autoFixOf(e.id, e.file);
+  if (fix) return artV(`art/${fix.t}`);
   return artV(`${artDirOf(e)}/thumbs/${e.file.replace(/\.(png|jpe?g)$/i, '.webp')}`);
 }
 

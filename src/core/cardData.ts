@@ -10,7 +10,8 @@ import { VALORANT, VALORANT_INFO, valorantCardId, valorantClass, valorantFile } 
 import { LOL, LOL_INFO, lolCardId, lolFile, lolIsChampion } from './sets/lol';
 import { lolLine } from './sets/lolLines';
 import { CS, CS_INFO, csCardId, csClass, csFile } from './sets/cs';
-import { artPath, catalogEntry, hasArt, onCatalogLang, subthemeById } from './sets/themes';
+import { artKindOf, artPath, catalogEntry, hasArt, onCatalogLang, subthemeById } from './sets/themes';
+import { onAutoFixes } from './art/autoFix';
 
 /** `image` = illustration bitmap (champ `image`), les autres sont peints procéduralement (art/subjects.ts). */
 export type SubjectKind = 'monolith' | 'moth' | 'sigil' | 'tower' | 'serpent' | 'bloom' | 'eye' | 'stag' | 'image' | 'jvtitle';
@@ -378,6 +379,10 @@ onCatalogLang(() => {
     }
   }
 });
+// (30/11) images corrigées par le réparateur automatique arrivées (src/core/art/autoFix.ts) : ces cartes sont à refaire
+onAutoFixes((ids) => {
+  for (const id of ids) if (!LAB_IDS.has(id)) CARD_BY_ID.delete(id);
+});
 // (les ids ne se recoupent pas d'un set à l'autre : préfixes propres à chaque set)
 for (const id of Object.keys(CARD_SETS) as CardSetId[]) if (!LAZY_SETS.includes(id)) indexSet(id);
 /** Groupe du catalogue (`SubTheme.group.id`) → set du labo qui a sa propre version de la carte. */
@@ -424,7 +429,7 @@ export function cardById(id: string): CardData {
       const fam = subthemeById(e.subthemeId)?.label ?? '';
       Object.assign(cd, { universe: e.kind ? 'jv' : e.themeId === 'sport' ? 'sport' : e.themeId === 'pop' ? 'pop' : 'monde', uniName: fam, jvKind: e.kind, typeLabel: e.label || undefined, year: e.year || undefined, seed: 20000 + hashId(e.id) });
       if (!hasArt(e)) Object.assign(cd, { subject: 'jvtitle', image: undefined });
-      else if (e.art === 'c') cd.cover = true;
+      else if (artKindOf(e) === 'c') cd.cover = true;
       else cd.fit = 0.92;
     }
     CARD_BY_ID.set(id, cd);
