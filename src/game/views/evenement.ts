@@ -7,7 +7,6 @@ import {
   ADVENT_DAYS,
   ADVENT_LAST_DAY,
   ADVENT_LAYOUT,
-  ADVENT_REWARDS,
   adventDay,
   adventPhase,
   adventReward,
@@ -28,10 +27,9 @@ import { createAventMusic } from '../aventMusic';
 
 /**
  * ONGLET ÉVÉNEMENT (#/evenement, 20/11) : ce qui est temporaire, au même endroit.
- *  1. le CALENDRIER DE L'AVENT (src/core/avent.ts) : un vrai calendrier en relief — 24 volets d'acier brossé montés
- *     sur charnière (CSS 3D), qui s'inclinent sous le doigt / la souris ; un volet ouvert pivote sur sa tranche gauche
- *     et laisse voir la niche éclairée et son cadeau. La case du jour laisse filtrer la lumière ; la 24 est à part,
- *     plus grande : le God Pack ;
+ *  1. le CALENDRIER DE L'AVENT (src/core/avent.ts) : un sapin de 24 volets montés sur charnière (CSS 3D), posé à
+ *     plat (v2.1.54) ; un volet ouvert pivote sur sa tranche gauche, s'efface et laisse voir la niche éclairée et son
+ *     cadeau. La case du jour laisse filtrer la lumière ; la 24 est l'étoile au sommet : le God Pack ;
  *  2. le BOOSTER DU MOMENT (src/core/events.ts), quand il y en a un : un raccourci vers la boutique.
  * Mode test (équipe, démo) : une réglette simule le jour de décembre, « Tout refermer » remet les 24 cases.
  * Aucune requête en plus : les cases ouvertes arrivent avec l'économie (`EcoSnapshot.advent`).
@@ -58,17 +56,15 @@ export function createEvenementView(backend: GameBackend, shell: Shell): Eveneme
         <div class="av-top"><div><b class="av-t">${tr('av.title')}</b><span class="av-sub">${tr('av.sub')}</span></div><div class="av-tr"><button class="av-mus" type="button" aria-pressed="false"></button><div class="av-status"></div></div></div>
         <a class="av-godbar" href="#/" hidden></a>
         <div class="av-stage"><div class="av-board"><div class="av-grid"><i class="av-tree" aria-hidden="true"></i></div></div></div>
-        <div class="av-rail" aria-label="${tr('av.rail')}"></div>
+        <div class="av-rail" aria-hidden="true"><i class="av-rail-bar"><i></i></i></div>
         <div class="av-dbg" hidden></div>
       </section>
       <p class="evt-none muted" hidden>${tr('evt.none')}</p>
     </div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const grid = q('.av-grid');
-  const stage = q('.av-stage');
-  const board = q('.av-board');
   const statusEl = q('.av-status');
-  const railEl = q('.av-rail');
+  const railFill = q('.av-rail-bar > i');
   const dbgEl = q('.av-dbg');
   const godBar = q<HTMLAnchorElement>('.av-godbar');
   const packEl = q<HTMLAnchorElement>('.evt-pack');
@@ -157,14 +153,8 @@ export function createEvenementView(backend: GameBackend, shell: Shell): Eveneme
     else if (phase === 'over') statusEl.innerHTML = `<span>${tr('av.over')}</span>${count}`;
     else statusEl.innerHTML = `<span>${t <= ADVENT_DAYS ? tr('av.day', { n: t }) : tr('av.catchUp')}</span>${count}`;
     el.querySelector('.av')!.setAttribute('data-phase', phase);
-    // (v2.1.13) cosmétiques de Noël : chacun donné par SA case, allumé une fois la case ouverte
-    const got = opened();
-    railEl.innerHTML = `<i class="av-rail-bar"><i style="--p:${(done / ADVENT_DAYS).toFixed(4)}"></i></i>${ADVENT_REWARDS.flatMap((r, i) =>
-      cosOf(r).map((x) => {
-        const n = i + 1;
-        return `<span class="av-step${got.includes(n) ? ' on' : ''}" style="--at:${(n / ADVENT_DAYS).toFixed(4)}" title="${esc(`${tr(`av.k.${x.kind}` as MsgKey)} « ${x.c!.label} » · ${tr('av.railN', { n })}`)}"><i>${icon(COS_ICON[x.kind] ?? 'badge', 14)}</i><b>${n}</b><em>${esc(x.c!.label)}</em></span>`; // i18n-ok (guillemets)
-      }),
-    ).join('')}`;
+    // (v2.1.54, retours Tom) la barre d'avancement seule : la liste des cosmétiques de Noël et de leurs cases dévoilait les cadeaux
+    railFill.style.setProperty('--p', (done / ADVENT_DAYS).toFixed(4));
     const gods = backend.eco.snapshot?.advent?.godPacks ?? 0;
     godBar.hidden = gods === 0;
     if (gods) godBar.innerHTML = `<i class="av-ico god">${GOD}</i><span><b>${tr('av.godWait', { n: gods })}</b><small>${tr('av.godD')}</small></span><em>${tr('av.godGo')} →</em>`;
@@ -270,32 +260,7 @@ export function createEvenementView(backend: GameBackend, shell: Shell): Eveneme
     }
   }
 
-  // ── relief : le calendrier s'incline vers le pointeur (une écriture par image, rien quand il ne bouge pas)
-  let tiltRaf = 0;
-  let tx = 0, ty = 0;
-  const applyTilt = () => {
-    tiltRaf = 0;
-    board.style.setProperty('--rx', `${(-ty * 7).toFixed(2)}deg`);
-    board.style.setProperty('--ry', `${(tx * 9).toFixed(2)}deg`);
-    board.style.setProperty('--lx', `${(50 + tx * 40).toFixed(1)}%`);
-    board.style.setProperty('--ly', `${(50 + ty * 40).toFixed(1)}%`);
-  };
-  const setTilt = (x: number, y: number) => {
-    tx = Math.max(-1, Math.min(1, x));
-    ty = Math.max(-1, Math.min(1, y));
-    tiltRaf ||= requestAnimationFrame(applyTilt);
-  };
-  stage.addEventListener('pointermove', (e) => {
-    const r = stage.getBoundingClientRect();
-    board.classList.add('live');
-    setTilt(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
-  });
-  const rest = () => {
-    board.classList.remove('live');
-    setTilt(0, 0);
-  };
-  stage.addEventListener('pointerleave', rest);
-  stage.addEventListener('pointercancel', rest);
+  // (v2.1.54, retours Tom) le sapin est posé à plat : il ne s'incline plus vers le pointeur
 
   // ── neige : une quarantaine de flocons sur un canevas 2D, seulement tant que la page est affichée
   const snow = q<HTMLCanvasElement>('.av-snow');

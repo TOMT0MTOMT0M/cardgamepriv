@@ -32,8 +32,6 @@ export const en: PartOf<typeof fr> = {
   'av.wait': 'Patience: door {n} opens on {n} December.',
   'av.missed': 'Missed door.',
   'av.soon': 'The calendar opens on 1 December.',
-  'av.rail': 'Christmas cosmetics',
-  'av.railN': 'Door {n}',
   'av.k.frame': 'Frame',
   'av.k.banner': 'Banner',
   'av.k.pfx': 'Profile animation',

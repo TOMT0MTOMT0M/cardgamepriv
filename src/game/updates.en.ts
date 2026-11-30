@@ -50,6 +50,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎄 A clearer Advent calendar', tag: 'amélioré',
+        points: [
+          '🎄 The tree now lies flat: it no longer tilts under your finger.',
+          '🎁 No more list of gifts under the tree: each door stays a surprise until you open it.',
+          '🔤 An opened door’s gift now fits entirely inside its door, on phone and PC.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🏆 206 new Sport cards', tag: 'nouveau',
         points: [
           '🎾 Tennis and motorsport: Alcaraz, Sinner, Borg, Leclerc, Norris, George Russell, Rovanperä…',
