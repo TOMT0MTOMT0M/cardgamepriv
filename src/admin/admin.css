@@ -233,3 +233,6 @@ form.panel > * + * { margin-top: 10px; }
   .act.wide { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+/* (30/11) connexion directe sur la page admin */
+.gate .login { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
+.gate .login input { width: 100%; }

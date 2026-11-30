@@ -6,7 +6,7 @@ import { locale, t as tr, lang, type MsgKey } from '../../core/i18n';
 import type { GameBackend } from '../backend';
 import { liveRegen } from '../backend';
 import type { Shell } from '../shell';
-import type { AbuseAlertView, DuelSideView, DuelView, RoyaleView, RouletteView } from '../eco';
+import type { DuelSideView, DuelView, RoyaleView, RouletteView } from '../eco';
 import { CARD_STARS, CARD_VALUE, fmtCoins, stakeValue, type StakeItem } from '../../core/economy';
 import {
   COLOR_STAKE_MULT,
@@ -58,7 +58,8 @@ import '../jeux-motion.css';
 /**
  * ESPACE JEUX (#/jeux) : les vrais jeux seulement — 1v1 Pack Battle, Pack Battle Royale, Roulette à cartes —, avec
  * l'historique de MES PARTIES et le panneau admin (alertes anti-abus). Règles : src/core/games.ts.
- * Pages : #/jeux · #/jeux/duel[/id] · #/jeux/royale[/id] · #/jeux/roulette · #/jeux/historique · #/jeux/admin.
+ * Pages : #/jeux · #/jeux/duel[/id] · #/jeux/royale[/id] · #/jeux/roulette · #/jeux/historique.
+ * (30/11) Le panneau admin (alertes anti-abus) n'est plus ici : page admin, onglet Alertes.
  * Retours live 02 (nettoyage) : ce qui n'est pas un jeu est sorti — la forge est dans la collection (#/collection/forge),
  * les succès ET les primes de complétion dans la page Succès (#/succes, #/succes/primes), les missions de la semaine
  * dans le panneau des missions, l'historique des pièces dans le portefeuille. Les anciennes adresses (#/jeux/forge,
@@ -68,7 +69,7 @@ import '../jeux-motion.css';
  * engage des cartes ou des pièces demande un second toucher (`confirmTap`) avec l'enjeu affiché.
  */
 
-type Sub = '' | 'duel' | 'royale' | 'roulette' | 'historique' | 'admin';
+type Sub = '' | 'duel' | 'royale' | 'roulette' | 'historique';
 
 const starsTxt = (r: RarityId) => (r === 'secret' ? '✷' : '★'.repeat(starCount(r)));
 const ava = (name: string, url?: string) => (url ? `<img class="gm-ava" src="${esc(url)}" alt="">` : `<span class="gm-ava">${esc(name.slice(0, 1))}</span>`);
@@ -320,7 +321,6 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     // les trois jeux (+ l'accueil et l'historique de mes parties) ; forge, succès, primes, missions : ailleurs (retours live 02)
     // (13/11, décision de Tom et Hugo) Défis et La Presse retirés du jeu : les trois jeux seulement
     const tabs: Array<[Sub, string]> = [['', tr('notif.k.games')], ['duel', 'Pack Battle'], ['royale', 'Battle Royale'], ['roulette', 'Roulette'], ['historique', tr('gm.myGames')]]; // i18n-ok
-    if (s?.isAdmin) tabs.push(['admin', 'Admin']); // i18n-ok
     const at = tabs.findIndex(([k]) => k === sub);
     const crumb = at > 0 ? `<i>/</i>${String(at).padStart(2, '0')} ${esc(tabs[at][1])}` : '<i>/</i>3 tables';
     head.innerHTML = `<div class="gm-title"><div><span class="gm-kick">${tr('gm.kick', { crumb })}</span><b>${tr('gm.space')}</b></div>${s ? `<div class="gm-bal"><span class="gm-bal-l">${tr('gm.balance')}</span>${coinsHtml(shownCoins ?? s.coins, 'big')}</div>` : ''}</div>
@@ -1448,38 +1448,6 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   }
 
   // ═════════════════════════════ Admin : alertes anti-abus
-  async function admin() {
-    body.innerHTML = `<div class="gm-panel"><div class="gm-ph"><b>Alertes anti-abus</b><span class="muted">aucun blocage automatique — à trancher à la main</span></div><div class="gm-alerts">…</div></div> <!-- i18n-ok -->
-      <div class="gm-rules muted">Seuils : flux net de valeur A → B (duels, royales, roulette, échanges) &gt; 5 000 sur 30 jours glissants · échanges à plus de 3:1 en valeur, 3 fois ou plus en 30 jours · nouveau compte qui perd ≥ 1 000 contre un ancien · plusieurs comptes sur le même appareil.</div>`; // i18n-ok
-    const box = body.querySelector<HTMLElement>('.gm-alerts')!;
-    const load = async () => {
-      let list: AbuseAlertView[];
-      try {
-        list = await backend.eco.alerts();
-      } catch (e) {
-        box.textContent = errMsg(e);
-        return;
-      }
-      box.innerHTML = list.length ? '' : '<div class="muted">Rien à signaler.</div>'; // i18n-ok
-      for (const a of list) {
-        const r = h('div', `gm-alert k-${a.kind}${a.verdict ? ` v-${a.verdict}` : ''}`);
-        r.innerHTML = `<b>${esc(a.title)}</b><span>${esc(a.detail)}</span>${a.verdict ? `<em>${a.verdict === 'ok' ? 'jugé légitime' : 'à surveiller'}${a.note ? ` — ${esc(a.note)}` : ''}</em>` : ''}<span class="gm-al-acts"><button class="btn-ghost sm" data-v="ok">Légitime</button><button class="btn-ghost sm" data-v="watch">À surveiller</button></span>`; // i18n-ok
-        r.querySelectorAll<HTMLElement>('[data-v]').forEach((b) =>
-          b.addEventListener('click', async () => {
-            const note = prompt('Note (facultatif) :') ?? undefined;
-            try {
-              await backend.eco.review(a.key, b.dataset.v as 'ok' | 'watch', note || undefined);
-              void load();
-            } catch (e) {
-              toast(errMsg(e), 'err');
-            }
-          }),
-        );
-        box.append(r);
-      }
-    };
-    void load();
-  }
 
   // ═════════════════════════════ routeur
   function soon() {
@@ -1500,7 +1468,6 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     else if (sub === 'royale') arg ? royaleRoom(arg) : royaleLobby();
     else if (sub === 'roulette') roulettePage();
     else if (sub === 'historique') void historyPage();
-    else if (sub === 'admin') void admin();
     else hub();
   }
 
@@ -1519,14 +1486,14 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       if (parts[1] === 'defis' || parts[1] === 'presse') return void location.replace('#/jeux');
       const prev = { sub, arg, shown: active && !document.documentElement.classList.contains('vt-pages') };
       active = true;
-      sub = (['duel', 'royale', 'roulette', 'historique', 'admin'].includes(parts[1] ?? '') ? parts[1] : '') as Sub;
+      sub = (['duel', 'royale', 'roulette', 'historique'].includes(parts[1] ?? '') ? parts[1] : '') as Sub;
       arg = parts[2] ?? '';
       // (V3, QOL F) #/jeux/duel/vs/<id> = la création de duel, adversaire choisi (pas une salle)
       challenge = sub === 'duel' && arg === 'vs' ? decodeURIComponent(parts[3] ?? '') : '';
       if (challenge) arg = '';
       // (14/11) d'un écran des Jeux à l'autre : le corps glisse dans le sens de la navigation (View Transitions ;
       // sans elles, ou en mouvement réduit : comme avant). Onglet suivant → depuis la droite ; entrer dans une partie ↓
-      const ORDER: string[] = ['', 'duel', 'royale', 'roulette', 'historique', 'admin'];
+      const ORDER: string[] = ['', 'duel', 'royale', 'roulette', 'historique'];
       const dir = !prev.shown || (prev.sub === sub && prev.arg === arg) ? '' : prev.sub === sub ? (arg ? 'in' : 'out') : ORDER.indexOf(sub) > ORDER.indexOf(prev.sub) ? 'next' : 'prev';
       const root = document.documentElement;
       if (dir && typeof document.startViewTransition === 'function' && !reducedMotion() && !document.hidden) {
