@@ -135,6 +135,7 @@ export function createOnlineBackend(): GameBackend {
             boostUntil: n.user.boostUntil,
             ...(n.user.ev ? { ev: n.user.ev } : {}),
             ...(n.user.evCap ? { evCap: n.user.evCap } : {}),
+            ...(n.user.marketCap ? { marketCap: n.user.marketCap } : {}),
             totalPacksOpened: n.user.totalPacksOpened,
             pityCount: n.user.pityCount ?? 0,
             streak: n.user.streak ?? undefined,
@@ -309,6 +310,9 @@ export function createOnlineBackend(): GameBackend {
     },
     async swapTradeGive(tradeId, cardId) {
       await net.call(api.deals.swapGive, { tradeId: tradeId as Id<'trades'>, cardId });
+    },
+    async giveOptions(toId, get) {
+      return (await net.ask(api.deals.giveOptions, { toUserId: toId as Id<'users'>, get })).options;
     },
     async tradePickOptions(tradeId) {
       return (await net.ask(api.deals.pickOptions, { tradeId: tradeId as Id<'trades'> })).options;

@@ -61,7 +61,7 @@ describe('Forge → vente', () => {
     expect(quickSellPlan(items, new Map(), 10).sell).toEqual([]);
   });
 
-  test('requête groupée : envies de carte et d’album, moi exclu, ceux qui l’ont et les bannis écartés ; rien si 10 ventes', async () => {
+  test('requête groupée : envies de carte et d’album, moi exclu, ceux qui l’ont et les bannis écartés ; rien si plus de place', async () => {
     const { t, u } = await setup();
     await give(t, u.alice.userId, A, 'common', 3);
     await give(t, u.alice.userId, B, 'rare', 2);
@@ -82,7 +82,7 @@ describe('Forge → vente', () => {
     expect(await t.query(api.market.wanted, { cards: [{ cardId: A, rarity: 'common' }] })).toEqual({ open: 0, cards: [] });
   });
 
-  test('vente rapide : au prix conseillé, le reste dans la collection, UNE notification par joueur pour le lot ; 10 ventes au plus', async () => {
+  test('vente rapide : au prix conseillé, le reste dans la collection, UNE notification par joueur pour le lot ; 30 ventes au plus', async () => {
     process.env.VAPID_PUBLIC_KEY = 'test';
     const { t, u } = await setup();
     await give(t, u.alice.userId, A, 'common', 3);
@@ -108,11 +108,15 @@ describe('Forge → vente', () => {
     expect(toBob.payload.title).toBe('alice vend une carte que tu veux');
     expect(toBob.payload.body).toMatch(/\(8 pièces\)/);
 
-    // 10 ventes ouvertes au plus : tout ou rien
+    // 30 ventes ouvertes au plus : tout ou rien
     for (const id of FILL) await give(t, u.alice.userId, id, 'common', 2);
+    // les places prises jusqu’à 7 libres, posées directement
+    await t.run(async (ctx) => {
+      for (let i = 0; i < MARKET_MAX_OPEN - 10; i++) await ctx.db.insert('market', { sellerId: u.alice.userId, cardId: FILL[0], rarity: 'common', mintNumber: 1, price: 5, status: 'open', createdAt: 1 });
+    });
     await expect(t.mutation(api.market.quickSell, { sessionToken: u.alice.token, items: FILL.slice(0, 8).map((cardId) => ({ cardId, rarity: 'common' as const, count: 1 })) })).rejects.toThrow(/⟦(market\.2)[⟧{]/);
-    expect((await t.query(api.market.board, {})).open).toHaveLength(3);
-    await t.mutation(api.market.quickSell, { sessionToken: u.alice.token, items: FILL.slice(0, MARKET_MAX_OPEN - 3).map((cardId) => ({ cardId, rarity: 'common' as const, count: 1 })) });
+    expect((await t.query(api.market.board, {})).open).toHaveLength(MARKET_MAX_OPEN - 7);
+    await t.mutation(api.market.quickSell, { sessionToken: u.alice.token, items: FILL.slice(0, 7).map((cardId) => ({ cardId, rarity: 'common' as const, count: 1 })) });
     expect(await t.query(api.market.wanted, { sessionToken: u.alice.token, cards: [{ cardId: B, rarity: 'rare' }] })).toEqual({ open: MARKET_MAX_OPEN, cards: [] });
   });
 });

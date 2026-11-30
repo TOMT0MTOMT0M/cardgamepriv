@@ -339,6 +339,8 @@ export interface Me {
   ev?: EventStore;
   /** (V3) réserve maximale d'événement : 3, ou 5 pour un abonné ; absent = 3 */
   evCap?: number;
+  /** places de vente au marché (30 ; 50 abonné / admin) */
+  marketCap?: number;
   totalPacksOpened: number;
   /** pity 6★ : boosters d'affilée sans Mythique (src/core/pity.ts) */
   pityCount: number;
@@ -544,6 +546,8 @@ export interface GameBackend {
   forYou(): Promise<ForYou>;
   /** « Demander » en un toucher (1 contre 1, même étoile) : le côté absent est choisi par le serveur */
   quickTrade(toId: string, get?: DealCard, give?: DealCard): Promise<{ get: DealCard; give: DealCard; /** (v2.1.38) ce que je donne est dans ses envies */ theyWant?: boolean; /** ce que je reçois est dans les miennes */ iWant?: boolean }>;
+  /** « Demander » : les doublons que je peux donner à ce joueur contre `get` (ses envies d'abord) */
+  giveOptions(toId: string, get: DealCard): Promise<GiveOption[]>;
   /** le demandeur change sa contrepartie tant que l'autre n'a pas répondu */
   swapTradeGive(tradeId: string, cardId: string): Promise<void>;
   /** « Choisir autre chose » : les doublons proposables du demandeur, même étoile */
@@ -657,7 +661,7 @@ export interface GameBackend {
 }
 
 import type { SurveyAnswer, SurveyResults } from '../core/survey';
-import type { CardPanel, DealCard, ForYou, PickOption } from '../core/deals';
+import type { CardPanel, DealCard, ForYou, PickOption, GiveOption } from '../core/deals';
 import type { MsgParams } from '../core/msgRefs';
 
 /** Suggestions des joueurs (onglet Suggestions, convex/suggestions.ts) */

@@ -118,6 +118,17 @@ export function soldStats(prices: number[]): CardPanel['sold'] {
 }
 export const EMPTY_PANEL: CardPanel = { owners: [], sellers: [], wanters: [], protected: false, reads: 0 };
 
+/** (30/11, Hugo) « Demander » : mes doublons que je peux donner en échange — ceux que l'autre veut d'abord */
+export const GIVE_PICK_MAX = 60;
+export interface GiveOption extends DealCard {
+  /** dans ses envies (carte, album ou famille) */
+  wished: boolean;
+  /** il ne l'a pas encore */
+  lacking: boolean;
+}
+/** ordre d'affichage : ses envies, puis ce qui lui manque, puis le reste (ordre d'origine gardé) */
+export const sortGives = <T extends GiveOption>(l: T[]): T[] => l.sort((a, b) => Number(b.wished) - Number(a.wished) || Number(b.lacking) - Number(a.lacking));
+
 /** Contrepartie que le destinataire peut choisir à la place (« Choisir autre chose »). */
 export interface PickOption extends DealCard {
   /** il ne l'a pas encore */

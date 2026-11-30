@@ -8,6 +8,7 @@ import { convexTest } from 'convex-test';
 import { describe, expect, test, vi } from 'vitest';
 import { api, internal } from './_generated/api';
 import schema from './schema';
+import { MARKET_MAX_OPEN } from '../src/core/market';
 import type { Id } from './_generated/dataModel';
 import { CATALOG_CARDS } from './cardsCatalog';
 import { auctionEndsAt, auctionNextMin } from '../src/core/auctions';
@@ -297,13 +298,17 @@ describe('enchères', () => {
     expect(c.writes).toHaveLength(0);
   });
 
-  test('places de vente partagées : 10 au total entre prix fixe et enchères', async () => {
+  test('places de vente partagées : 30 au total entre prix fixe et enchères', async () => {
     const { t, alice } = await setup();
     for (const c of commons.slice(0, 11)) await give(t, alice.userId, c, 1);
     for (const c of commons.slice(0, 6)) await t.mutation(api.market.sell, { sessionToken: alice.token, cardId: c, rarity: 'common', price: 5 });
     for (const c of commons.slice(6, 10)) await t.mutation(api.auctions.create, { sessionToken: alice.token, cardId: c, rarity: 'common', startPrice: 5, days: 1 });
+    // les 20 places restantes (30 au total), posées directement
+    await t.run(async (ctx) => {
+      for (let i = 0; i < MARKET_MAX_OPEN - 10; i++) await ctx.db.insert('market', { sellerId: alice.userId, cardId: commons[0], rarity: 'common', mintNumber: 1, price: 5, status: 'open', createdAt: 1 });
+    });
     await expect(t.mutation(api.auctions.create, { sessionToken: alice.token, cardId: commons[10], rarity: 'common', startPrice: 5, days: 1 })).rejects.toThrow(ERR('market.2'));
     await expect(t.mutation(api.market.sell, { sessionToken: alice.token, cardId: commons[10], rarity: 'common', price: 5 })).rejects.toThrow(ERR('market.2'));
-    expect((await t.query(api.market.wanted, { sessionToken: alice.token, cards: [] })).open).toBe(10);
+    expect((await t.query(api.market.wanted, { sessionToken: alice.token, cards: [] })).open).toBe(MARKET_MAX_OPEN);
   });
 });

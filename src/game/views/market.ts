@@ -256,7 +256,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     const mine = list0.filter(isMine);
     q('.mk-mine').hidden = mode !== 'sell' || !mine.length;
     // (les enchères ouvertes occupent aussi les places : convex/market.ts `openCount`)
-    q('.mk-mine-n').textContent = mine.length ? `${mine.length}/${MARKET_MAX_OPEN}` : '';
+    q('.mk-mine-n').textContent = mine.length ? `${mine.length}/${backend.state.user?.marketCap ?? MARKET_MAX_OPEN}` : '';
     if (mode === 'sell') {
       syncGrid(gMine, mine.map(itemFor));
       return renderPick();

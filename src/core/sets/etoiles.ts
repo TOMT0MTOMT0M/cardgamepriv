@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 642 étoiles · 17 noms · 36 albums déplacés · 2429 cartes déplacées · 1315 nouvelles cartes · 215 retirées (58 transférées à leur double)
+ * 666 étoiles · 18 noms · 36 albums déplacés · 2429 cartes déplacées · 1315 nouvelles cartes · 215 retirées (58 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -208,8 +208,31 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "jv-uncharted-nathan-drake": "mythic",
   "jv-undertale-deltarune-sans": "mythic",
   "jv-valve-divers-dota-2": "legendary",
+  "jv-warcraft-aile-de-mort": "mythic",
+  "jv-warcraft-alexstrasza": "epic",
+  "jv-warcraft-alleria-coursevent": "rare",
+  "jv-warcraft-anduin-wrynn": "rare",
   "jv-warcraft-arthas-le-roi-liche": "mythic",
+  "jv-warcraft-c-thun": "uncommon",
+  "jv-warcraft-garrosh": "rare",
+  "jv-warcraft-gul-dan": "uncommon",
   "jv-warcraft-illidan": "legendary",
+  "jv-warcraft-jaina": "epic",
+  "jv-warcraft-kil-jaeden": "epic",
+  "jv-warcraft-lames-de-guerre-d-azzinoth": "epic",
+  "jv-warcraft-malygos": "uncommon",
+  "jv-warcraft-marteau-du-destin": "rare",
+  "jv-warcraft-ner-zhul": "rare",
+  "jv-warcraft-onyxia": "epic",
+  "jv-warcraft-sargeras": "epic",
+  "jv-warcraft-sylvanas": "legendary",
+  "jv-warcraft-thrall": "legendary",
+  "jv-warcraft-tyrande-murmevent": "epic",
+  "jv-warcraft-varian": "rare",
+  "jv-warcraft-vol-jin": "common",
+  "jv-warcraft-xal-atath": "epic",
+  "jv-warcraft-yogg-saron": "rare",
+  "jv-warcraft-ysera": "rare",
   "lol-Thresh_0": "mythic",
   "lol-Yasuo_0": "mythic",
   "miam-cafe": "mythic",
@@ -445,6 +468,7 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "pop-sweet-dreams-are-made-of-this": "mythic",
   "pop-sylvester-stallone": "mythic",
   "pop-tainted-love": "mythic",
+  "pop-tarou-sakamoto": "mythic",
   "pop-tayc": "mythic",
   "pop-tej-parker": "epic",
   "pop-telephone-musique-fr": "mythic",
@@ -706,6 +730,7 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
 export const ETOILES_RENAME: Readonly<Record<string, string>> = {
   "ard-grotte-chauvet-2": "Grotte Chauvet",
   "auto-renault-4l-trophy": "Renault 4L Trophy",
+  "jv-warcraft-helene-coursevent": "Vereesa Coursevent",
   "pop-akane-yamana": "Rosie Redd",
   "pop-atsushi-minamisawa": "Doug McArthur",
   "pop-bulma-no-mama": "Madame Briefs",

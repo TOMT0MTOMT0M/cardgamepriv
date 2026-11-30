@@ -28,6 +28,12 @@ export const fr = {
   'cp.reqSentWish': 'Demande envoyée à {to} : {get} contre {give}, une de ses envies ♥. À suivre dans Marché › En cours.', // (v2.1.38)
   'cp.soldAvg': 'vendue en moyenne',
   'cp.openComposer': '{msg}. On ouvre le composeur.',
+  'cp.chooseT': 'Quelle carte tu donnes ?',
+  'cp.chooseSub': 'Contre {get}, à {to}. Ses envies en premier.',
+  'cp.chooseNone': 'Aucun doublon de cette étoile à proposer.',
+  'cp.tagWished': '♥ la veut',
+  'cp.tagLacking': 'lui manque',
+  'cp.tagHas': 'l’a déjà',
   'cp.offered': 'Proposé à {to} : {give} contre {get}.',
   'cp.offeredWish': 'Proposé à {to} : {give} contre {get}, une de tes envies ♥.', // (v2.1.38)
   'cp.playersH': 'Chez les joueurs',

@@ -1362,6 +1362,7 @@
   "pop-wham": ["Wake Me Up Before You Go-Go", "Wham!"]
  },
  "anime": {
+  "sakamoto-days": ["走れSAKAMOTO", "Vaundy"],
   "86": [
    "Kyoukaisen",
    "amazarashi"
@@ -2303,6 +2304,27 @@
   ]
  },
  "screen": {
+  "jv-baldur-s-gate": ["Down by the River", "Borislav Slavov"],
+  "jv-battlefield": ["Battlefield 6 Main Theme", "Henry Jackman", "itunes:1840044403"],
+  "jv-castlevania": ["Vampire Killer", "Konami"],
+  "jv-devil-may-cry": ["Devil Trigger", "Casey Edwards"],
+  "jv-doom": ["BFG Division", "Mick Gordon"],
+  "jv-elden-ring-persos": ["Elden Ring", "Tsukasa Saitoh"],
+  "jv-indes-action-recents": ["Main Title", "Jesse Hopkins", "itunes:1464132144"],
+  "jv-kirby": ["Green Greens", "Kirby Sound Team", "itunes:1403344297"],
+  "jv-les-sims": ["The Sims Theme", "Steve Jablonsky", "itunes:1516530124"],
+  "jv-need-for-speed": ["Nine Thou", "Styles of Beyond"],
+  "jv-pac-man-and-arcades-namco": ["Pac-Man Fever", "Buckner & Garcia"],
+  "jv-persona": ["Last Surprise", "Lyn"],
+  "jv-playstation-divers": ["The First Hunter", "Tsukasa Saitoh", "itunes:983475919"],
+  "jv-ratchet-and-clank": ["Rift Apart", "Mark Mothersbaugh", "itunes:1569269971"],
+  "jv-resident-evil": ["Save Theme", "CAPCOM SOUND TEAM", "itunes:1329345431"],
+  "jv-rocket-league-and-courses": ["circles!", "nekodex"],
+  "jv-retro-arcade": ["Tetris Theme (Korobeiniki)", "London Philharmonic Orchestra", "itunes:472993284"],
+  "jv-square-enix-divers": ["Chrono Trigger", "Yasunori Mitsuda"],
+  "jv-warhammer": ["Brood Tidings", "Nima Fakhrara", "itunes:1764369949"],
+  "jv-tekken": ["STORM RISING", "Bandai Namco Game Music", "itunes:1724888818"],
+  "jv-undertale-deltarune": ["Megalovania", "Toby Fox"],
   "arrowverse": [
    "Setting Up the Lair (Main Theme from “Arrow”)",
    "Blake Neely",

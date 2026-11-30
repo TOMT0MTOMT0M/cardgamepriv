@@ -8,7 +8,7 @@ import { rng } from '../core/ease';
 import { applyRegen, fmtCountdown } from '../core/packRegen';
 import { catalogEntry, BEBOU_PACK, themeById } from '../core/sets/themes';
 import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, marketMax, marketProblem, marketSuggested } from '../core/market';
-import { DEAL_ALTS, DEALS_MAX, PICK_MAX, THEY_WANT_MAX, proposable, rankGives, soldStats, type CardPanel, type Deal, type TheyWant } from '../core/deals';
+import { DEAL_ALTS, DEALS_MAX, PICK_MAX, GIVE_PICK_MAX, sortGives, THEY_WANT_MAX, proposable, rankGives, soldStats, type CardPanel, type Deal, type TheyWant } from '../core/deals';
 import { wantsCard } from '../core/wishFams';
 import { POKEMON_151, pokemonCardId } from '../core/sets/pokemon151';
 import { rarity as rarityOf, type RarityId } from '../core/rarity';
@@ -1060,6 +1060,13 @@ export function createLocalBackend(): GameBackend {
       if ((save.inv[cardKey(c)]?.count ?? 0) - busy < 1) throw new Error(fe('deals.16', { p0: cardName(cardId) }));
       t.offered = [{ ...c, count: 1 }];
       sync();
+    },
+    async giveOptions(toId, get) {
+      await delay(60);
+      const bot = save.bots.find((b) => b.id === toId);
+      if (!bot) return [];
+      const mine = Object.values(save.inv).filter((c) => c.rarity === get.rarity && c.count >= 2 && c.cardId !== get.cardId && !save.tradeProtected?.includes(c.cardId) && !save.wishlist?.includes(c.cardId));
+      return sortGives(mine.map((c) => ({ cardId: c.cardId, rarity: c.rarity, wished: false, lacking: !bot.inv[cardKey(c)] }))).slice(0, GIVE_PICK_MAX);
     },
     async tradePickOptions(tradeId) {
       await delay(60);
