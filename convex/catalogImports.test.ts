@@ -129,6 +129,8 @@ describe('catalogue de cartes côté serveur (audit perf V3 n°10)', () => {
     // (28/11) 31 sur 56 ; avant ce lot : 42 sur 53. À faire baisser, jamais monter sans raison
     // (30/11, patch v2.1.57) 32 : convex/imageAgent.ts (réparateur d'images) lit la fiche de la carte dans le catalogue du
     // serveur — jamais ce qu'envoie le téléphone ; ≈ 100 exécutions par jour (tâche de 15 min, coûts, passages)
-    expect(heavy.length).toBeLessThanOrEqual(32);
+    // (30/11, patch v2.1.63) 33 : convex/lanceurAdmin.ts (réparateur d'images en direct dans le lanceur Claude) lit la fiche
+    // de la carte ; fonctions internes, appelées seulement par l'équipe depuis la CLI (aucun joueur)
+    expect(heavy.length).toBeLessThanOrEqual(33);
   });
 });
