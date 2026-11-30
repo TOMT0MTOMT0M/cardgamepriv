@@ -9,7 +9,15 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 - **V3 (`v2`)** : annonce « 🎄 Version 3 : la mise à jour de Noël » mise en avant, `ANNOUNCE_ID = v3-0-2026-11-30` : la page des mises à jour s'ouvre une fois chez chacun après l'écran (`7f556f8`).
 - **V3 (`v2`) — tour des nouveautés V3** (demande de Tom, 18 h) : d'office une fois par compte, après l'écran de sortie, à son rythme (bouton « Suivant ») ; 12 étapes qui montrent ET expliquent : Pack Télé et sa réserve, sachets par thème, succès à 5 niveaux (« Encaisser »), ouvertures à gagner (« L'utiliser »), titres uniques (le curseur ouvre « Succès d'albums »), Marché Acheter / Vendre + enchères / Mon activité + ♥ envies, amis + « Défier », Avent du 01/12, fin sur les mises à jour. Remplace le tour V2. Champ optionnel `users.v3TourSeenAt` (schéma : la sauvegarde de `publier-patch.cmd` couvre), `users:markV3TourSeen`, `admin:resetV3Tour '{"name":"…"}'` pour le rejouer, `?tourv3` en démo (`cb5ecc6`). Rejoué en entier en démo (390 px), 0 erreur.
 - `package.json` / `package-lock.json` : dépendance `@typescript/typescript-linux-x64` ajoutée par erreur (Linux seulement, utilisée nulle part) annulée — le dossier racine est propre pour `publier-patch.cmd`.
-- Vérifié : typecheck 0, `tsc -p convex` 0, `check:i18n` 0, `test:server` 52 fichiers / 328 tests ; rendu 390 px et 1 280 px (Chrome sans fenêtre), passage à zéro → écran retiré, jeu débloqué, toast « joyeux Noël ».
+
+## Vérifié
+- v2.1.60 (`master`) : typecheck 0, `tsc -p convex` 0, `check:i18n` 0, `test:server` 52 fichiers / 328 tests ; rendu 390 px et 1 280 px (Chrome sans fenêtre), passage à zéro → écran retiré, jeu débloqué, toast « joyeux Noël » ; taux affichés = calcul sur `dropRates.ts` de la V3 ; en ligne : `version.json` = `376837c`, tâche Convex `setLaunch` en attente pour 20:00 (heure de Paris), ouverture à 22:00.
+- V3 (`v2`, `cb5ecc6`) : typecheck 0, `tsc -p convex` 0, `check:i18n` 0, `test:server` 67 fichiers / 408 tests (+ test du tour V3 dans `launch.test.ts`) ; tour joué en entier en démo `?tourv3` (390 px) : 12 étapes, onglets touchés par le curseur, fin sur `#/maj`, 0 erreur.
+
+## Pièges rencontrés
+- Une autre session publiait v2.1.61 en même temps : `master` pris par `.wt-admin` → patch rebasé sur v2.1.61, `merge -s ours` refait sur `v2`. Les numéros sautent (60 publié après 61).
+- Vite lancé depuis la racine surveille `.claude-tmp/` : un profil Chrome rangé là le bloque (« chargement… » sans fin) → profil Chrome dans le dossier temporaire de la session.
+- Chrome sans fenêtre déclare « animations réduites » : la neige y est immobile (voulu), forcer `matchMedia` pour la voir bouger.
 
 ## Déroulé de la soirée
 | Heure | Quoi | Qui |
@@ -29,3 +37,10 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 ## À vérifier par Tom
 - Au téléphone vers 20 h (compte non-équipe ou navigation privée) : l'écran, la musique au premier toucher, la neige, le texte du Pack Télé.
 - Après 22 h : le tour V3 se joue une fois (compte non-équipe), puis la page des mises à jour ; le Pack Télé est dans la boutique. Pour le revoir sur ton compte : `npx convex run admin:resetV3Tour '{"name":"<pseudo>"}'`.
+
+## Reste
+- [ ] Hugo : cartes Télé sur `v2` avant la V3 (toutes les étoiles, 6★ comprises)
+- [ ] ≈ 20 h 30 : V3 en prod (`publier-patch.cmd`, oui de Tom ou Hugo)
+- [ ] Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo)
+- [ ] Le texte « Pack Télé » de l'écran et des notes suppose ces dates : si l'événement change, corriger `launch.tvD` / la note V3
+- [ ] Après la soirée : coût Convex à remesurer (`cout-convex.mjs`), `METTRE-EN-LIGNE-v2.1.60.cmd` reste dans `.wt-master` (non suivi)
