@@ -49,7 +49,7 @@ html, body { font-variant-numeric: tabular-nums; }
 /* pièces encadrées : filet + 8 repères d'angle de 1 px (longueur --cs, animable ; couleur --uk).
    Posés en `background-image` seulement : une teinte d'information en `background-color` reste en place. */
 .progress, .sc-c, .sc-primes, .sc-recap, .am-card, .am-login, .if-entry, .if-sec, .sg-form, .sg-item, .sg-survey,
-.ob-card, .ob-empty, .ob-modal, .pf-panel, .pf-stat, .pf-key, .pf-lb, .pf-cosm, .pf-picker, .lb-pd, .pd, .trade, .matches, .tr-filters, .filters.stuck,
+.ob-card, .ob-empty, .ob-modal, .pf-stat, .pf-key, .pf-lb, .pf-cosm, .pf-picker, .lb-pd, .pd, .trade, .matches, .tr-filters, .filters.stuck,
 .missions-pop, .status-pop, .me-menu, .user-menu, .pack-sheet, .ps-block, .pc-sec, .bd-card, .al-sec, .ow, .lg, .sv, .gpu-lost-box, .gd-tip, .binder-pick {
   --uk: var(--gm-k);
   border-radius: var(--gm-r);
@@ -137,7 +137,7 @@ select, textarea { border-radius: var(--gm-r); }
 .gm-modal-veil, .ob-veil { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(0, 0, 0, 0.82); }
 
 /* ───────────── barres de progression : droites, graduées par le fond */
-.p-bar, .p-bar i, .msn-bar, .msn-bar i, .sc-pb, .sc-pb > i, .pf-k-bar, .pf-rbar, .ps-pb, .ps-pb i, .ps-bb, .ps-bb i, .gauge-bar, .gm-bar, .al-bar, .al-bar i, .sum-prog i, .pf-ach-bar, .pf-ach-bar > i, .l-bar { border-radius: var(--r-pill); }
+.p-bar, .p-bar i, .msn-bar, .msn-bar i, .sc-pb, .sc-pb > i, .pf-k-bar, .ps-pb, .ps-pb i, .ps-bb, .ps-bb i, .gauge-bar, .gm-bar, .al-bar, .al-bar i, .sum-prog i, .pf-ach-bar, .pf-ach-bar > i, .l-bar { border-radius: var(--r-pill); }
 
 @media all {
   .sc-c, .if-entry, .ob-card, .am-card, .pf-stat, .lb-pd, .pd, .sg-item { transition: --cs var(--dur-emphatique) var(--gm-soft), border-color var(--dur-standard); }
@@ -173,7 +173,6 @@ select, textarea { border-radius: var(--gm-r); }
 .pf-stat b, .pf-stat.big b { font-family: var(--title); font-style: normal; font-weight: 600; text-shadow: none; }
 /* chiffres clés : le filet et les repères prennent la couleur du code (progression, succès, 6★) */
 .pf-key { --uk: var(--c); border-color: color-mix(in srgb, var(--c) 32%, transparent); }
-.pf-panel { background-color: var(--gm-fill); }
 
 /* ───────────── en-tête : icônes de droite (mises à jour, tutoriel, suggestions) */
 .nav-extra a { border-radius: var(--r-ctl); }
@@ -486,14 +485,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 .pf-case-sec { --pf-over: 470px; gap: 12px; }
 .pf-case-sec .pf-sec-t { align-items: center; row-gap: 8px; }
 .pf-keys { gap: 14px; margin-top: 0; }
-.pf-panels { gap: 14px; }
-.pf-panel { padding: 16px 18px 10px; }
-.pf-ph { margin-bottom: 10px; }
-.pf-row { min-height: 44px; }
-.pf-rlist { column-gap: 28px; }
-.pf-rr { padding: 9px 0; }
-.pf-rr b { text-align: right; }
-.pf-th { min-height: 42px; }
 .pf-friends-sec { padding-top: 8px; }
 .pf-friends-sec .pf-friends { margin-top: 4px; }
 .pf-account { padding-top: 8px; border-top: 1px solid var(--gm-line); }
@@ -504,9 +495,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
   .pf-case { gap: 6px; padding: 8px 8px 12px; }
   .pf-keys { gap: 8px; }
   .pf-keys .pf-stat { padding: 12px 10px; }
-  .pf-panels { gap: 12px; }
-  .pf-panel { padding: 14px 14px 8px; }
-  .pf-rlist { column-gap: 16px; }
 }
 
 /* ───────────────────────── (V3, lot social) PROFIL : en-tête sur une grille, bannière et animation en calques ─────────
@@ -628,3 +616,41 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
   .summary > * { flex: none; }
   .summary.multi .sum-cards { flex: 0 1 auto; min-height: 96px; grid-auto-rows: max-content; align-content: start; }
 }
+
+/* ── PROFIL (retours de Hugo) : une seule grille. Bannière, tête, onglets, titres et cadres partagent les mêmes bords
+   gauche / droit (0 de marge intérieure sur la tête) ; la barre d'onglets prend toute la largeur et défile
+   horizontalement quand 6 onglets ne tiennent pas (≤ 420 px) ; plus de vide entre onglets et vitrine. */
+.profile .pf-head { padding-inline: 0; }
+.profile .pf-tabs { box-sizing: border-box; width: 100%; max-width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.profile .pf-tabs::-webkit-scrollbar { display: none; }
+.profile .pf-tabs button { flex: 1 0 auto; white-space: nowrap; }
+.profile .pf-tabs button[hidden] { display: none; }
+.profile .pf-wrap { gap: 16px; }
+.profile .pf-pane { gap: 16px; }
+.profile .pf-sec, .profile .pf-tray, .profile .pf-keys { margin-inline: 0; }
+@media (max-width: 600px) {
+  .profile .pf-head { padding-inline: 0; }
+  .profile .pf-tabs button { padding: 8px 12px; letter-spacing: 0.08em; }
+}
+/* onglet Amis : la rangée d'amis passe à la ligne (plus en défilement), comme les autres grilles */
+.pf-friends-sec .pf-friends { flex-wrap: wrap; overflow: visible; margin: 4px 0 0; padding: 0; }
+.pf-friends-none { padding: 4px 0; }
+/* onglet Paramètres : des blocs à filets, un réglage par ligne */
+.pf-set { display: flex; flex-direction: column; gap: 20px; }
+.pf-set-sec { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--gm-line); }
+.pf-set-sec:first-child { padding-top: 0; border-top: 0; }
+.pf-set-t { margin: 0; font: 500 11px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
+.pf-set-seg { display: inline-flex; align-self: flex-start; padding: 2px; border: 1px solid var(--gm-line); border-radius: var(--r-pill); }
+.pf-set-seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); font: 500 12px var(--mono); letter-spacing: 0.08em; }
+.pf-set-seg button[aria-pressed='true'] { background: #fff; color: #000; }
+.pf-set-sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); background: none; color: var(--ink); font: 400 14px var(--mono); text-align: left; }
+.pf-set-sw small { color: var(--ink-3); font-size: 12px; }
+.pf-set-sw i { font-style: normal; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.pf-set-sw[aria-checked='true'] i { color: var(--ink); }
+.pf-set-vol { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
+.pf-set-vol input { flex: 1; min-width: 0; }
+.pf-set-vol b { min-width: 3ch; text-align: right; font: 500 14px var(--mono); }
+.pf-set .pf-account-b { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+/* le cadre de l'avatar garde sa marge d'effets (22 / 14 px à gauche) : on la reprend pour que le rond touche le bord commun */
+.profile .pf-head > .pf-ava-wrap { margin-left: -22px; }
+@media (max-width: 720px) { .profile .pf-head > .pf-ava-wrap { margin-left: -14px; } }
