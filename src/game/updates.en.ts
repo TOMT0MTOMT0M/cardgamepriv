@@ -50,6 +50,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎤 264 artists join Music', tag: 'nouveau',
+        points: [
+          '🇫🇷 75 French artists: GIMS, Aya Nakamura, SDM, Tiakola, Werenoi, David Guetta, DJ Snake, Magic System, Louane, Freeze Corleone, Théodora, Ziak…',
+          '🌍 189 artists from around the world: The Beatles, Rihanna, Taylor Swift, Coldplay, Lady Gaga, The Rolling Stones, Pink Floyd, Billie Eilish, Travis Scott, Amy Winehouse, Mozart…',
+          '✨ 94 of them are 6★, each with its own clip; 95 are 5★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🗂️ Cards in the right albums', tag: 'corrigé',
         points: [
           '🐾 World: birds, fish, insects and reptiles leave “Mammals”; cities and monuments leave “Natural sites”; foreign dishes, snacks, drinks and desserts leave “French dishes”.',
