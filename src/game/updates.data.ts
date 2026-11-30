@@ -61,6 +61,12 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🖼️ Les images de tes 6★ mieux suivies', tag: 'amélioré',
+        points: [
+          '🖼️ Chaque 6★ tirée passe sous les yeux de l’équipe : si son image n’est pas à la hauteur, une meilleure arrive au patch suivant.',
+        ],
+      },
+      {
         date: '30 nov.', title: '📚 23 nouveaux albums Pop Culture', tag: 'nouveau',
         points: [
           '⚔️ Animés : Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki, Reborn!',

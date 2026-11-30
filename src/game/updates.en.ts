@@ -26,6 +26,12 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🖼️ Better care for your 6★ artwork', tag: 'amélioré',
+        points: [
+          '🖼️ Every 6★ pulled now goes past the team: if its artwork isn’t good enough, a better one arrives in the next patch.',
+        ],
+      },
+      {
         date: '30 Nov', title: '📚 23 new Pop Culture albums', tag: 'nouveau',
         points: [
           '⚔️ Anime: Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki K., Reborn!',
