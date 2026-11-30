@@ -3,7 +3,7 @@ import { famCards } from '../core/wishFams';
 import { OPENINGS, type OpeningId } from '../core/cosmetics';
 const RARITY_RANK: Record<string, number> = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, mythic: 5 };
 import type { Id } from '../../convex/_generated/dataModel';
-import { BIG_PULL_RARITIES, EMPTY_MARKET, type BigPull, type GameBackend, type GameState, type SealedPack, type TradeHistoryItem, type TradeView } from './backend';
+import { BIG_PULL_RARITIES, EMPTY_AUCTIONS, EMPTY_MARKET, type BigPull, type GameBackend, type GameState, type SealedPack, type TradeHistoryItem, type TradeView } from './backend';
 import type { PackRequest } from '../core/packRoll';
 import { createOnlineEco } from './ecoOnline';
 import { adoptAccountLang, lang as curLang, langPicked, onLang } from './lang';
@@ -131,18 +131,21 @@ export function createOnlineBackend(): GameBackend {
             packBalance: n.user.packBalance,
             packStored: n.user.packStored ?? n.user.packBalance,
             packRegenAt: n.user.packRegenAt ?? Date.now(),
+            packCap: n.user.packCap,
             boostUntil: n.user.boostUntil,
+            ...(n.user.ev ? { ev: n.user.ev } : {}),
+            ...(n.user.evCap ? { evCap: n.user.evCap } : {}),
             totalPacksOpened: n.user.totalPacksOpened,
             pityCount: n.user.pityCount ?? 0,
             streak: n.user.streak ?? undefined,
             staff: !!n.user.staff,
             guideSeen: !!n.user.guideSeen,
             v2TourSeen: !!n.user.v2TourSeen,
+            v3TourSeen: n.user.v3TourSeen,
             atelierSeen: n.user.atelierSeen,
             tester: !!n.user.tester,
             gamesNoticeAt: n.user.gamesNoticeAt,
             referralNoticeAt: n.user.referralNoticeAt,
-            // (v2.1.34) toutes les ouvertures connues (OPENINGS) : « Déchirure glacée » et « Étoile de Noël » (Avent) étaient ignorées
             openingStyle: OPENINGS.some((o) => o.id === n.user!.openingStyle) ? (n.user.openingStyle as OpeningId) : undefined,
           }
         : null;
@@ -201,6 +204,7 @@ export function createOnlineBackend(): GameBackend {
     login: () => void import('./views/login').then((m) => m.openLogin()),
     markGuideSeen: () => net.markGuideSeen(),
     markV2TourSeen: () => net.markV2TourSeen(),
+    markV3TourSeen: () => net.markV3TourSeen(),
     markAtelierSeen: () => net.markAtelierSeen(),
     logout: () => net.logout(),
     async preparePack(req: PackRequest) {
@@ -221,6 +225,9 @@ export function createOnlineBackend(): GameBackend {
     async revealPack(id) {
       await net.revealPack(id as Id<'packOpens'>);
       shootRevealed([id]);
+    },
+    async buyEventPack(eventId) {
+      await net.buyEventPack(eventId as Id<'packEvents'>);
     },
     async preparePacks(req, count) {
       const packs = await net.preparePacks(packArgs(req), count);
@@ -411,9 +418,6 @@ export function createOnlineBackend(): GameBackend {
     async activity(userId) {
       return (await net.activity(userId as Id<'users'>)).map((a) => ({ id: a._id, kind: a.kind, message: a.message, msgKey: a.msgKey, msgParams: a.msgParams, cardId: a.cardId, cardName: a.cardName, rarity: a.rarity, mintNumber: a.mintNumber, createdAt: a.createdAt }));
     },
-    async signContract(rarity, items) {
-      return await net.signContract(rarity, items);
-    },
     async toggleWishFam(key) {
       state.wishFams = await net.toggleWishFam(key);
       listeners.forEach((fn) => fn(state));
@@ -506,6 +510,29 @@ export function createOnlineBackend(): GameBackend {
     async marketBuy(id, price) {
       await net.call(api.market.buy, { id: id as Id<'market'>, price });
     },
+    // ── (V3) enchères (convex/auctions.ts)
+    watchAuctions: (cb) =>
+      net.watch(
+        api.auctions.board,
+        {},
+        (b) => {
+          const conv = (l: NonNullable<typeof b>['open']) => l.map((a) => ({ ...a, id: a.id as string, sellerId: a.sellerId as string }));
+          cb(b ? { open: conv(b.open), recent: conv(b.recent) } : EMPTY_AUCTIONS);
+        },
+        true,
+        () => cb(EMPTY_AUCTIONS),
+      ),
+    async auctionCreate(cardId, rarity, startPrice, days) {
+      await net.call(api.auctions.create, { cardId, rarity, startPrice, days });
+    },
+    async auctionBid(id, amount) {
+      await net.call(api.auctions.bid, { id: id as Id<'auctions'>, amount });
+    },
+    async auctionCancel(id) {
+      await net.call(api.auctions.cancel, { id: id as Id<'auctions'> });
+    },
+    // ── fin enchères
+    watchWishSales: (cb) => net.watch(api.market.alerts, {}, (rows) => cb(rows ?? []), true, () => cb([])),
     async createListing(items, wanted, note, hours) {
       await net.call(api.listings.create, { items, wanted, note, hours });
     },

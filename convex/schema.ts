@@ -1,6 +1,7 @@
 import { defineSchema, defineTable } from 'convex/server';
 import { v } from 'convex/values';
-import { packKindValidator, rarityValidator } from './cardsCatalog';
+// (audit perf V3 n°10) pas './cardsCatalog' : il charge tout le catalogue, et `schema` est importé par d'autres modules
+import { packKindValidator, rarityValidator } from './cardRarity';
 
 export const rolledCardValidator = v.object({
   cardId: v.string(),
@@ -95,6 +96,18 @@ export default defineSchema({
     bio: v.optional(v.string()),
     /** pity 6★ : boosters d'affilée sans Mythique (src/core/pity.ts) — absent = 0 */
     pityCount: v.optional(v.number()),
+    /**
+     * (V3, piste Convex 9) pity AFFICHÉ tant qu'un booster scellé d'avance n'est pas ouvert : `raw` = pityCount juste
+     * après ce scellage ; tant que pityCount vaut `raw`, le joueur voit `shown` (anti-spoil : une 6★ d'avance ne se devine pas)
+     */
+    pityHold: v.optional(v.object({ raw: v.number(), shown: v.number() })),
+    /** (V3, piste Convex 9) boosters de la réserve normale déjà scellés d'avance (réservés, débités à leur ouverture) */
+    packAhead: v.optional(v.number()),
+    /**
+     * (V3, packs événement) réserve propre du booster d'événement (src/core/events.ts, eventRegen) : événement, réserve
+     * stockée, départ de la recharge (1 / h), boosters scellés d'avance. Absent ou autre id : réserve neuve.
+     */
+    ev: v.optional(v.object({ id: v.id('packEvents'), n: v.number(), at: v.number(), ahead: v.optional(v.number()) })),
     /** « envies » : ids de cartes marquées (fiche booster, échanges) */
     wishlist: v.optional(v.array(v.string())),
     /** (v2.1) familles voulues : `s:<sous-thème>` ou `g:<groupe>` (src/core/wishFams.ts), 10 au plus */
@@ -139,10 +152,6 @@ export default defineSchema({
     /** (25/11) saison 0 : 1 = fini dans le top 3 / au moins 100 boosters ouverts pendant la saison (titres) */
     season0Top: v.optional(v.number()),
     season0Player: v.optional(v.number()),
-    /** (25/11) God packs offerts en attente : le prochain booster tiré en est un (convex/packs.ts) */
-    godPacks: v.optional(v.number()),
-    /** (v2.1.13, convex/avent.ts) CALENDRIER DE L'AVENT : cases ouvertes, par année (« 2026 » → [1, 2, 5]) ; absent = aucune */
-    advent: v.optional(v.record(v.string(), v.array(v.number()))),
     /** appareils vus (id tiré au hasard et gardé dans le navigateur) : signal « deux comptes sur le même appareil » */
     devices: v.optional(v.array(v.string())),
     /** PARRAINAGE (retours live 02, §10 — convex/referrals.ts) : mon code d'invitation (lien `?ref=CODE`) */
@@ -175,8 +184,25 @@ export default defineSchema({
     guideSeenAt: v.optional(v.number()),
     /** (13/11) tour des nouveautés V2 déjà joué (joueurs d'avant la V2 — views/guide.ts, armV2Tour) */
     v2TourSeenAt: v.optional(v.number()),
+    /** (30/11) tour des nouveautés V3 déjà joué (views/guide.ts, armV3Tour) */
+    v3TourSeenAt: v.optional(v.number()),
     /** (15/11) amené d'office, une fois, à « Personnaliser mon profil » (src/game/atelierOnce.ts) ; absent = pas encore */
     atelierSeenAt: v.optional(v.number()),
+    /** (20/11, convex/avent.ts) CALENDRIER DE L'AVENT : cases ouvertes, par année (« 2026 » → [1, 2, 5]) ; absent = aucune */
+    advent: v.optional(v.record(v.string(), v.array(v.number()))),
+    /** (20/11) GOD PACKS offerts en attente (case 24 de l'Avent) : le prochain booster scellé en est un (convex/packs.ts) */
+    godPacks: v.optional(v.number()),
+    /**
+     * (20/11, convex/abo.ts) ABONNEMENT : actif jusqu'à `subUntil` (activé à la main par l'équipe après un paiement Wero) ;
+     * `subSince` : premier mois ; `subAskAt` : le joueur a déclaré avoir payé (en attente d'activation) ; `subRemindJob` :
+     * le rappel programmé 5 jours avant la fin (pour l'annuler quand la date change).
+     */
+    subUntil: v.optional(v.number()),
+    /** (25/11, V3) jour de Paris (AAAA-MM-JJ) de la dernière mise gratuite à la roulette d'un abonné (convex/games.ts) */
+    rouletteFreeDay: v.optional(v.string()),
+    subSince: v.optional(v.number()),
+    subAskAt: v.optional(v.number()),
+    subRemindJob: v.optional(v.id('_scheduled_functions')),
     /** MP de bienvenue du bot Discord (lien de parrainage) déjà tenté : une seule fois, à la première connexion */
     welcomeDmAt: v.optional(v.number()),
   })
@@ -194,6 +220,8 @@ export default defineSchema({
     launchAt: v.optional(v.number()),
     resetAt: v.optional(v.number()),
     lastReset: v.optional(v.any()),
+    /** (20/11) clé `abo` : à qui envoyer le paiement Wero (numéro ou nom, saisi dans le dashboard — jamais dans le code) */
+    weroTo: v.optional(v.string()),
   }).index('by_key', ['key']),
 
   /** Clics sur les liens d'invitation : un par appareil et par code (le compteur « X personnes ont cliqué »). */
@@ -251,6 +279,11 @@ export default defineSchema({
     /** (11/11, événements limités) booster du moment : l'événement et son nom au moment du tirage (packKind 'theme', sans themeId) */
     eventId: v.optional(v.id('packEvents')),
     eventName: v.optional(v.string()),
+    /**
+     * (V3, piste Convex 9) scellé d'avance par `openPack` (le booster suivant du même type) : RÉSERVÉ dans la réserve,
+     * débité à son ouverture ; jamais jeté (anti-reroll), rendu à la prochaine ouverture de ce type
+     */
+    ahead: v.optional(v.boolean()),
     createdAt: v.number(),
     revealedAt: v.optional(v.number()),
   })
@@ -552,10 +585,21 @@ export default defineSchema({
         numbers: v.array(v.number()),
         coins: v.number(),
         cards: v.array(v.object({ cardId: v.string(), rarity: rarityValidator, count: v.number(), mintNumber: v.number() })),
+        /** (25/11, V3) mise gratuite du jour d'un abonné : rien au pot, peut gagner le pot */
+        free: v.optional(v.boolean()),
+        /** (23/11) couleur posée sur ses numéros (mise payée deux fois) : pot de secours si personne n'a le numéro exact */
+        color: v.optional(v.union(v.literal('red'), v.literal('black'), v.literal('green'))),
         createdAt: v.number(),
       }),
     ),
-    result: v.optional(v.object({ number: v.number(), winnerId: v.optional(v.id('users')), winnerName: v.optional(v.string()), potValue: v.number() })),
+    /**
+     * (23/11) RETIRÉ (gardé pour les tirages du staging) — (20/11) MISES COULEUR (src/core/games.ts) : pari en pièces contre la maison, hors du pot, une par joueur et par
+     * tirage. `paid` : pièces rendues au tirage (0 = perdu), posé par `drawRound`. Absent sur les anciens tirages.
+     */
+    colorBets: v.optional(
+      v.array(v.object({ userId: v.id('users'), name: v.string(), color: v.union(v.literal('red'), v.literal('black'), v.literal('green')), coins: v.number(), createdAt: v.number(), paid: v.optional(v.number()) })),
+    ),
+    result: v.optional(v.object({ number: v.number(), winnerId: v.optional(v.id('users')), winnerName: v.optional(v.string()), potValue: v.number(), /** (23/11) gagné par la couleur (pot de secours) */ byColor: v.optional(v.boolean()) })),
     drawnAt: v.optional(v.number()),
     /** (13/11) notification « tirage dans 10 min » déjà envoyée pour cette manche */
     warned: v.optional(v.boolean()),
@@ -616,6 +660,54 @@ export default defineSchema({
     .index('by_buyer', ['buyerId', 'resolvedAt'])
     /** (audit 12/11, décision 10) annonces d'UNE carte (fiche carte) sans relire les 300 dernières annonces */
     .index('by_card_status', ['cardId', 'status']),
+  /**
+   * (V3, C bis) ALERTE ACHETEUR — convex/market.ts : la dernière alerte « une carte que tu veux est en vente » envoyée à
+   * `userId` pour une vente de `sellerId`. Une ligne par (acheteur, vendeur), réécrite : plafond anti-spam (1 par vendeur
+   * et par heure) et pastille du Marché (`market:alerts`). Table nouvelle : rien ne change pour la V2.
+   */
+  wishAlerts: defineTable({
+    userId: v.id('users'),
+    sellerId: v.id('users'),
+    at: v.number(),
+    cardId: v.string(),
+  }).index('by_user_seller', ['userId', 'sellerId']),
+
+  /**
+   * (V3) ENCHÈRES AU MARCHÉ (convex/auctions.ts, règles : src/core/auctions.ts) : UNE carte, mise à prix ≥ sa valeur
+   * de Forge, clôture à 21 h (Paris) le jour d'échéance par la tâche programmée `auctions.closeTick`. La carte quitte
+   * l'inventaire du vendeur à la mise en vente (séquestre, comme `market`) ; les pièces de l'enchérisseur en tête sont
+   * prises à l'offre et rendues quand il est dépassé. Table nouvelle : rien ne change pour les anciens clients.
+   */
+  auctions: defineTable({
+    sellerId: v.id('users'),
+    /** noms recopiés à l'écriture : le tableau (abonné) ne lit QUE cette table, jamais `presence` (battement) ni `users` */
+    sellerName: v.string(),
+    sellerAvatar: v.optional(v.string()),
+    bidderName: v.optional(v.string()),
+    cardId: v.string(),
+    rarity: rarityValidator,
+    mintNumber: v.number(),
+    startPrice: v.number(),
+    /** offre en tête (absente : aucune offre) — ses pièces sont bloquées chez le marché */
+    bid: v.optional(v.number()),
+    bidderId: v.optional(v.id('users')),
+    /** nombre d'offres reçues */
+    bids: v.optional(v.number()),
+    /** `open` · `sold` (gagnée) · `unsold` (close sans offre, carte rendue) · `cancelled` (retirée avant toute offre) */
+    status: v.union(v.literal('open'), v.literal('sold'), v.literal('unsold'), v.literal('cancelled')),
+    createdAt: v.number(),
+    /** fin réelle (21 h Paris, ou plus tard si une offre de dernière minute l'a prolongée) */
+    endsAt: v.number(),
+    /** (28/11) prolongée par une offre des 5 dernières minutes : sa clôture est programmée (`closeAt`) */
+    extended: v.optional(v.boolean()),
+    resolvedAt: v.optional(v.number()),
+  })
+    /** tableau (ouvertes, la plus proche de la fin d'abord) et clôture (ouvertes échues) */
+    .index('by_status_ends', ['status', 'endsAt'])
+    /** mes enchères (places du marché, historique) */
+    .index('by_seller_status', ['sellerId', 'status'])
+    /** celles où je suis en tête / que j'ai gagnées */
+    .index('by_bidder_status', ['bidderId', 'status']),
 
   /**
    * TABLEAU D'OFFRES (retours live 02, lot T — convex/listings.ts) : une ANNONCE = des cartes proposées (verrouillées
@@ -795,6 +887,18 @@ export default defineSchema({
   }),
 
   /**
+   * (V3, notifications) push « une fois par jour » déjà envoyés : une ligne par joueur, clé (`streak`, `daily`, …) et
+   * jour de Paris. Sert de plafond (au plus 1 par clé et par jour) ; lignes de plus de 2 jours purgées par `push:remindTick`.
+   */
+  pushDaily: defineTable({
+    userId: v.id('users'),
+    key: v.string(),
+    day: v.string(),
+  })
+    .index('by_user_key_day', ['userId', 'key', 'day'])
+    .index('by_day', ['day']),
+
+  /**
    * NOTIFICATIONS PUSH (V2) : un abonnement par appareil (navigateur), lié au joueur. `prefs` = ce que le joueur veut
    * recevoir (absent = tout). `failures` : échecs d'envoi consécutifs (abonnement retiré à 3, ou tout de suite sur 404 / 410).
    */
@@ -838,7 +942,10 @@ export default defineSchema({
     bannedAt: v.optional(v.number()),
     /** (14/11, refonte de la personnalisation) ce que les listes montrent du profil : cadre, titre, écriture, couleur (chat, amis) */
     cos: v.optional(v.object({ frame: v.optional(v.string()), title: v.optional(v.string()), titleStyle: v.optional(v.string()), accent: v.optional(v.string()) })),
-  }).index('by_user', ['userId']),
+  })
+    .index('by_user', ['userId'])
+    // (revue 30/11) rappels push « missions / cadeau du jour » (convex/rappels.ts) : joueurs partis depuis 1 à 2 h
+    .index('by_lastSeenAt', ['lastSeenAt']),
   rankRows: defineTable({
     userId: v.id('users'),
     row: v.any(),
@@ -1120,4 +1227,62 @@ export default defineSchema({
   })
     .index('by_user', ['userId', 'createdAt'])
     .index('by_user_status', ['userId', 'status']),
+
+  // ───────────────────────────── (20/11) TITRES UNIQUES (« world first », convex/titres.ts, règles : src/core/uniqueTitles.ts)
+  /**
+   * Une ligne par titre attribué — donc UNE SEULE ligne par `titleId`, pour toujours : le premier joueur qui complète
+   * la collection. L'unicité tient à la mutation `titres:claim` (lecture de l'index `by_title` + insertion dans la même
+   * transaction : deux demandes en même temps ne peuvent pas passer toutes les deux). `name` = pseudo au moment du titre.
+   */
+  uniqueTitles: defineTable({
+    titleId: v.string(),
+    setId: v.string(),
+    userId: v.id('users'),
+    name: v.string(),
+    at: v.number(),
+  })
+    .index('by_title', ['titleId'])
+    .index('by_user', ['userId']),
+  /**
+   * (V3, 30/11) COURSE AUX TITRES (tenue par convex/rankInc.ts `updateRace`, lue par convex/titleRace.ts) : en UN document (`key` 'lead'), le joueur le plus avancé sur
+   * l'album de chaque titre unique (`t` id du titre, `u` joueur, `n` pseudo, `h` cartes, `of` total). Tenu par le cron
+   * du classement (saveRanks) et refreshMyRank à partir des compteurs qu'ils viennent de calculer (`rankInc`) : aucune
+   * collection relue pour lui. Lu par `titleRace:race` (page Succès, onglet albums, à l'ouverture). Vide : pas de meneur affiché.
+   */
+  titleRace: defineTable({
+    key: v.string(),
+    rows: v.array(v.object({ t: v.string(), u: v.id('users'), n: v.string(), h: v.number(), of: v.number() })),
+    at: v.number(),
+  }).index('by_key', ['key']),
+
+  // ───────────────────────────── (20/11) ABONNEMENT (convex/abo.ts, règles : src/core/abo.ts)
+  /** Carte « Bebou » proposée par un abonné (une par joueur, modifiable tant que l'équipe ne l'a pas intégrée). */
+  bebouCards: defineTable({
+    userId: v.id('users'),
+    name: v.string(),
+    title: v.string(),
+    idea: v.string(),
+    media: v.optional(v.id('_storage')),
+    /** new : à lire · ok : retenue · done : intégrée au jeu */
+    status: v.union(v.literal('new'), v.literal('ok'), v.literal('done')),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index('by_user', ['userId']),
+  /** Vote du mois (réservé aux abonnés) : une question, 2 à 6 choix, une date de fin. */
+  aboPolls: defineTable({
+    title: v.string(),
+    options: v.array(v.object({ id: v.string(), label: v.string() })),
+    closesAt: v.number(),
+    closed: v.optional(v.boolean()),
+    byName: v.string(),
+    createdAt: v.number(),
+  }).index('by_closes', ['closesAt']),
+  aboVotes: defineTable({
+    pollId: v.id('aboPolls'),
+    userId: v.id('users'),
+    optionId: v.string(),
+    at: v.number(),
+  })
+    .index('by_poll_user', ['pollId', 'userId'])
+    .index('by_poll', ['pollId']),
 });

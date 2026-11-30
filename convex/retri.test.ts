@@ -28,13 +28,17 @@ describe('nouveau tri : cartes déjà tombées', () => {
       await ctx.db.insert('trades', { fromUserId: a, toUserId: b, offered: [{ cardId: card.id, rarity: old, count: 1 }], requested: [], status: 'declined', createdAt: 0 });
       await ctx.db.insert('listings', { userId: a, items: [{ cardId: card.id, rarity: old, count: 1 }], wanted: [{ cardId: card.id, rarity: old }], status: 'open', createdAt: 0, expiresAt: Date.now() + 86400000 });
       await ctx.db.insert('market', { sellerId: a, cardId: card.id, rarity: old, mintNumber: 4, price: 100, status: 'open', createdAt: 0 });
+      // (revue 30/11) enchère ouverte (carte en séquestre) et enchère terminée (historique)
+      const auction = { sellerId: a, sellerName: 'a', cardId: card.id, rarity: old, mintNumber: 4, startPrice: 100, createdAt: 0, endsAt: Date.now() + 86400000 };
+      await ctx.db.insert('auctions', { ...auction, status: 'open' });
+      await ctx.db.insert('auctions', { ...auction, status: 'sold' });
       return { a, b };
     });
     await t.mutation(internal.migrations.resyncRarities, {});
     const r = await t.mutation(internal.migrations.resyncRaritiesOpen, {});
-    expect(r).toEqual({ trades: 1, listings: 1, offers: 0, market: 1 });
+    expect(r).toEqual({ trades: 1, listings: 1, offers: 0, market: 1, auctions: 1 });
     // idempotente
-    expect(await t.mutation(internal.migrations.resyncRaritiesOpen, {})).toEqual({ trades: 0, listings: 0, offers: 0, market: 0 });
+    expect(await t.mutation(internal.migrations.resyncRaritiesOpen, {})).toEqual({ trades: 0, listings: 0, offers: 0, market: 0, auctions: 0 });
     await t.run(async (ctx) => {
       const inv = await ctx.db.query('inventory').collect();
       expect(inv.map((x) => x.rarity)).toEqual(['mythic']);
@@ -46,6 +50,9 @@ describe('nouveau tri : cartes déjà tombées', () => {
       expect(l.items[0].rarity).toBe('mythic');
       expect(l.wanted![0].rarity).toBe('mythic');
       expect((await ctx.db.query('market').collect())[0].rarity).toBe('mythic');
+      const auctions = await ctx.db.query('auctions').collect();
+      expect(auctions.find((x) => x.status === 'open')!.rarity).toBe('mythic');
+      expect(auctions.find((x) => x.status === 'sold')!.rarity).toBe(old);
       void b;
     });
   });

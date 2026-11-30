@@ -15,8 +15,9 @@ import { ensureCardImages, ensureFonts, generateCardArt, nextFrame, type CardArt
 import { LAB_CARDS, cardById } from '../../core/cardData';
 import { rarity, type RarityId } from '../../core/rarity';
 import { CARD, createCardGeometry } from '../../core/cardModel';
-import { EASE, springCurve } from '../../core/ease';
-import { reducedMotion, DUR } from '../../core/motion';
+import { EASE, springCurve, smoothstep as smooth } from '../../core/ease';
+import { reducedMotion, DUR, SPRING } from '../../core/motion';
+import { haptics } from '../../core/haptics';
 import { buildEdge, buildFace, gameCardArtAsync, themedBacks } from './cardFace';
 import type { WonderVisualInstance } from '../../core/wonderDiorama';
 
@@ -62,7 +63,12 @@ export interface ViewerScene extends Experiment {
    * centre de l'écran, à la largeur `fromW` (px CSS : celle de la doublure 2D de la scène, qui se fond sur elle) ;
    * ensuite elle se retourne en venant à sa place de repos (au lieu du tour d'entrée habituel).
    */
-  show(cardId: string, rarityId: RarityId, opts?: { dir?: 1 | -1; quiet?: boolean; hold?: Promise<void>; fromW?: number }): Promise<void>;
+  /**
+   * `ghost` (V3, lot 02) : une image 2D de la carte vole depuis sa tuile jusqu'à `restRect()` (game/sharedFlight.ts) ;
+   * la carte 3D, prête, attend son arrivée puis apparaît EXACTEMENT là, de face, à l'échelle 1 (pas de tour d'entrée :
+   * c'est la tuile qui est devenue la carte). Ignoré avec `dir` ou `hold`.
+   */
+  show(cardId: string, rarityId: RarityId, opts?: { dir?: 1 | -1; quiet?: boolean; hold?: Promise<void>; fromW?: number; ghost?: Promise<void> }): Promise<void>;
   /** Vrai si le point (NDC −1..1) est sur la carte : un toucher ailleurs ferme la visionneuse (« clic hors zone »). */
   hits(ndcX: number, ndcY: number): boolean;
   /**
@@ -70,7 +76,35 @@ export interface ViewerScene extends Experiment {
    * normalisées (−1..1, y vers le haut) : cible de la tuile qui « grandit » vers la carte 3D. null avant le montage.
    */
   restRect(): { x0: number; y0: number; x1: number; y1: number } | null;
+  /**
+   * (V3, lot 02) où est la carte À CET INSTANT (NDC, boîte englobante : inclinaison, zoom, flottement compris) — départ
+   * du vol retour vers la tuile. null si rien à montrer en 2D : carte cachée, de dos (l'image de la tuile est la face),
+   * couchée (carte horizontale) ou skin CS (gros plan).
+   */
+  cardRect(): { x0: number; y0: number; x1: number; y1: number } | null;
 }
+
+/** (v2.0.2) la carte au repos est relevée de 0,1 (la fiche texte se lit dessous) : `lift` de la boucle, et `restRect` */
+const REST_LIFT = 0.1;
+/**
+ * (V3, lot S2) RETOURNEMENT TIRÉ AU DOIGT. Carte posée DE DOS dans la visionneuse (on l'a fait tourner au doigt jusqu'à
+ * son dos : le glissé s'aimante sur la face la plus proche) : on la retourne en la tirant vers la droite, autour de sa
+ * tranche DROITE (même charnière que l'ouverture, opening.ts `HINGE`) — le bord gauche se soulève vers soi, le droit
+ * reste posé. POINT DUR à HINGE_DETENT_DEG : relâchée avant, elle retombe sur le dos (« pat » sourd) ; le point franchi,
+ * déclic franc (tic + vibration) et, relâchée, elle finit de s'ouvrir. Reprise au doigt à tout instant en plein vol.
+ * Glisser vers la GAUCHE depuis le dos = la rotation libre d'avant.
+ */
+/** angle du point dur (degrés) — À RÉGLER après essai sur téléphone */
+export const HINGE_DETENT_DEG = 58;
+const HINGE_DETENT = (HINGE_DETENT_DEG * Math.PI) / 180;
+/** résistance du point dur (rad) : la carte « retient » jusqu'à HINGE_DETENT, puis rattrape d'un coup (le claquement) */
+const HINGE_HOLD = 0.1;
+/** course du doigt pour un demi-tour, en largeurs de carte à l'écran */
+const HINGE_SPAN = 1.3;
+/** coup de doigt (rad/s) qui ouvre ou referme quel que soit l'angle */
+const HINGE_FLICK = 3.6;
+/** part de la perspective visible quand le bord se soulève (même valeur que l'ouverture : HINGE_PERSP) */
+const HINGE_PERSP = 0.55;
 
 export function createViewerScene(): ViewerScene {
   let ctx: LabContext;
@@ -146,8 +180,53 @@ export function createViewerScene(): ViewerScene {
   let csClose = 1;
   let zoom = 1;
   let lastTap = 0;
-  const lastTilt = { x: 0, y: 0 };
-  let calmSkip = 0;
+  /**
+   * (V3, lot 01) RENDU À LA DEMANDE. Une image n'est calculée que si quelque chose a VRAIMENT changé à l'écran depuis
+   * la dernière : pose de la carte, caméra, halo, étoiles, barres de musique (`sig`, comparé à `drawn`, celle de la
+   * dernière image calculée). Avant : une image sur deux « au calme » — le flottement lent, le zoom qui se pose et
+   * l'inclinaison fine au gyroscope tombaient à 30 i/s (saccade), et la visionneuse ne s'arrêtait jamais (60 → 30 i/s
+   * sur la table). Maintenant : pleine cadence pendant un geste, une image sur deux quand la carte ne fait que flotter
+   * (comme avant), AUCUNE image quand plus rien ne bouge.
+   * Ce qui s'anime TOUT SEUL dans le temps (la carte ne doit jamais se figer) :
+   *  - Merveilles (diorama), skins CS 6★, barres de musique : à chaque image, toujours ;
+   *  - faces de palier ≥ 4 hors photo (reflet « Pokébox » : `time` dans pokeHolo/fx.ts) et halo qui palpite (5★, 6★,
+   *    secrète) : des variations LENTES (dérive de l'arc-en-ciel sur 21 s, pouls de ±18 % sur 4 s) — une image sur deux
+   *    une fois la carte posée, comme avant (le pas d'une image à l'autre est invisible) ;
+   *  - le flottement d'ambiance (balancement + lévitation) : il ne s'arrête jamais (DA : animations toujours actives),
+   *    une image sur deux hors geste comme avant ; une carte simple flotte donc toujours : le « 0 image » vaut pour une
+   *    carte qui ne flotte pas (zoomée tenue, etc.). Pour la batterie, on pourrait le poser après quelques secondes
+   *    sans geste : décision de Tom (changement visible).
+   * Réveil dans la même image (la boucle du shell appelle `update` à chaque image) : toucher, souris, gyroscope, zoom,
+   * timeline, musique ; et une image forcée après un redimensionnement, une autre scène dessinée sur le canvas
+   * (`renderer.info.calls` a bougé : préchauffage, scène jouée par-dessus) ou une pause de la boucle.
+   */
+  const SIG_N = 20;
+  const sig = new Float64Array(SIG_N);
+  const drawn = new Float64Array(SIG_N).fill(NaN);
+  /** plus petit écart qui compte (radians, unités de scène, couleur) : bien sous le pixel, reflets holo compris */
+  const SIG_EPS = 1e-4;
+  let drawnCalls = -1;
+  let drawnW = 0;
+  let drawnH = 0;
+  let lastUpd = 0;
+  /** une image obligatoire (redimensionnement, retour de la scène) */
+  let wake = true;
+  /** préparation hors champ en cours (`show`) : ses deux images DOIVENT être rendues (pipelines construits là) */
+  let warming = 0;
+  /** effets lents seuls (voir plus haut) : une image sur deux */
+  let slowSkip = 0;
+  /** horloge du flottement (s) */
+  let ambT = 0;
+  /** balancement : 1 = libre, 0 = doigt / souris sur la carte (lissé : il ne saute plus au toucher ni au lâcher) */
+  let idleS = 1;
+  const lastNdc = { x: 0, y: 0 };
+  /** inclinaison de référence : un écart de plus de TILT_WAKE = le téléphone a bougé (le bruit du capteur n'y suffit pas) */
+  const tiltRef = { x: 0, y: 0 };
+  const TILT_WAKE = 0.02;
+  /** secondes depuis le dernier mouvement du téléphone */
+  let tiltT = 9;
+  /** la face a un reflet animé dans le temps (palier ≥ 4, hors photo : pokeHolo) */
+  let timeFx = false;
   const setZoom = (z: number) => {
     zoomT = Math.min(1.85, Math.max(1, z));
     document.body.classList.toggle('viewer-zoomed', zoomT > 1.04);
@@ -173,12 +252,115 @@ export function createViewerScene(): ViewerScene {
     stage.camera.updateMatrixWorld();
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const [cx, cy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-      // (pose de repos : centre légèrement relevé, cf. `lift` dans la boucle)
-      corner.set((cx * 0.63) / 2, (cy * 0.88) / 2 + 0.05, 0).project(stage.camera);
+      // (pose de repos : centre relevé de REST_LIFT, comme `lift` dans la boucle — V3 lot 02 : c'était +0,05 depuis la
+      // v2.0.2, la tuile en vol arrivait ≈ 18 px trop bas et la carte 3D « sautait » en prenant le relais)
+      corner.set((cx * 0.63) / 2, (cy * 0.88) / 2 + REST_LIFT, 0).project(stage.camera);
       x0 = Math.min(x0, corner.x); y0 = Math.min(y0, corner.y); x1 = Math.max(x1, corner.x); y1 = Math.max(y1, corner.y);
     }
     return Number.isFinite(x0 + y0 + x1 + y1) ? { x0, y0, x1, y1 } : null;
   }
+
+  function cardRect() {
+    if (!stage || !mesh || !rig.visible || csInstance || art?.landscape || Math.abs(pose.rz) > 0.01) return null;
+    // de dos (rotation libre ou retournement en cours) : la face n'est pas ce qu'on voit
+    if (Math.cos(rig.rotation.y) * Math.cos(rig.rotation.x) < 0.2) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [cx, cy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      corner.set((cx * 0.63) / 2, (cy * 0.88) / 2, 0).applyMatrix4(mesh.matrixWorld).project(stage.camera);
+      x0 = Math.min(x0, corner.x); y0 = Math.min(y0, corner.y); x1 = Math.max(x1, corner.x); y1 = Math.max(y1, corner.y);
+    }
+    return Number.isFinite(x0 + y0 + x1 + y1) ? { x0, y0, x1, y1 } : null;
+  }
+
+  /*
+   * (V3, lot S2) état du retournement tiré au doigt (voir HINGE_DETENT_DEG). `a` : angle de charnière (0 = posée de
+   * dos, π = de face), `v` sa vitesse (rad/s) ; `turn` : demi-tours acquis (0 ou π) — une fois ouverte, la carte reste
+   * de face avec a = 0. `yawOff` : le glissé libre (core/input.ts) garde son angle d'une carte à l'autre ; une nouvelle
+   * carte repart de face (multiple de π le plus proche, retiré).
+   */
+  const hg = { a: 0, v: 0, turn: 0, yawOff: 0, held: false, decided: false, pressed: false, x0: 0, a0: 0, target: -1, armed: true };
+  const hingeReset = () => {
+    hg.a = hg.v = hg.turn = 0;
+    hg.held = hg.decided = false;
+    hg.target = -1;
+    hg.armed = true;
+    hg.yawOff = Math.round(ctx.input.yaw / Math.PI) * Math.PI;
+  };
+  /** (lot S2) une image du retournement tiré : prise au doigt, suivi, point dur, puis ressort vers le dos ou la face */
+  function hinge(dt: number) {
+    const inp = ctx.input;
+    // relâché : sous le point dur la carte retombe sur le dos, au-delà elle finit de s'ouvrir (un coup de doigt franc
+    // décide quel que soit l'angle)
+    if (hg.held && !inp.down) {
+      hg.held = false;
+      if (hg.decided) hg.target = (hg.a >= HINGE_DETENT && hg.v > -HINGE_FLICK) || hg.v > HINGE_FLICK ? Math.PI : 0;
+    }
+    if (!inp.down) hg.pressed = false;
+    else if (!hg.pressed) {
+      hg.pressed = true;
+      // posée de dos et immobile (tour d'entrée fini : st.spin revient à 0 ; angle libre aimanté sur un dos), ou en
+      // train de se retourner : un doigt posé SUR la carte la prend (en plein vol : à l'angle où elle est)
+      const face = st.spin + inp.yaw - hg.yawOff + hg.turn;
+      const onBack = !!mesh && rig.visible && !csInstance && st.spin === 0 && hg.a === 0 && Math.cos(face) < -0.94;
+      if ((onBack || hg.a > 0) && hits(inp.ndcX, inp.ndcY)) {
+        hg.held = true;
+        hg.decided = hg.a > 0;
+        hg.x0 = inp.ndcX;
+        // (angle « doigt » qui donne l'angle actuel à travers le point dur : pas de saut à la reprise)
+        hg.a0 = hg.a;
+        if (hg.a < HINGE_DETENT) for (let i = 0; i < 4; i++) hg.a0 = Math.min(HINGE_DETENT, hg.a + HINGE_HOLD * smooth(HINGE_DETENT - 0.4, HINGE_DETENT, hg.a0));
+        hg.v = 0;
+        hg.target = -1;
+      }
+    }
+    const prev = hg.a;
+    if (hg.held) {
+      const dx = ((inp.ndcX - hg.x0) / 2) * ctx.width; // px CSS
+      // depuis le dos, le premier mouvement décide : vers la droite = on retourne ; vers la gauche = rotation libre
+      if (!hg.decided && Math.abs(dx) > 8) {
+        if (dx > 0) hg.decided = true;
+        else hg.held = false;
+      }
+      if (hg.held && hg.decided) {
+        const r = restRect();
+        const cardPx = r ? ((r.x1 - r.x0) / 2) * ctx.width * zoom : ctx.width * 0.5;
+        const raw = Math.min(Math.PI, Math.max(0, hg.a0 + (dx / Math.max(120, cardPx * HINGE_SPAN)) * Math.PI));
+        // point dur : en approchant, la carte prend du retard sur le doigt ; le point franchi, elle rattrape d'un coup
+        hg.a = raw < HINGE_DETENT ? Math.max(0, raw - HINGE_HOLD * smooth(HINGE_DETENT - 0.4, HINGE_DETENT, raw)) : raw;
+        hg.v = hg.v * 0.6 + ((hg.a - prev) / Math.max(dt, 1 / 240)) * 0.4;
+      }
+    } else if (hg.target >= 0) {
+      // ressort de pose des cartes (motion.ts), sous-pas fixes comme core/ease Spring
+      const { stiffness: k, damping: c } = SPRING.carte;
+      const n = Math.max(1, Math.ceil(dt * 240));
+      const h = dt / n;
+      for (let i = 0; i < n; i++) {
+        hg.v += (k * (hg.target - hg.a) - c * hg.v) * h;
+        hg.a += hg.v * h;
+      }
+      if (hg.target === 0 && hg.a <= 0) {
+        // retombée contre la table : arrêt net, petit son sourd
+        hg.a = hg.v = 0;
+        hg.target = -1;
+        ctx.sfx.pat(0.28);
+      } else if (hg.target > 0 && Math.abs(hg.a - Math.PI) < 0.004 && Math.abs(hg.v) < 0.05) {
+        // ouverte : le demi-tour est acquis, la carte reste de face (même pose : turn + π ≡ a = π)
+        hg.turn = (hg.turn + Math.PI) % (Math.PI * 2);
+        hg.a = hg.v = 0;
+        hg.target = -1;
+      }
+    }
+    // le point dur franchi vers l'ouverture : déclic franc (réarmé en redescendant nettement dessous)
+    if (hg.armed && prev < HINGE_DETENT && hg.a >= HINGE_DETENT) {
+      hg.armed = false;
+      ctx.sfx.tick(1.38, 0.24);
+      haptics.pulse(12);
+    } else if (!hg.armed && hg.a < HINGE_DETENT * 0.88) hg.armed = true;
+    // carte soulevée : la tranche de la pile (game/riffle.ts, DOM au-dessus du canvas) s'efface, la carte passe devant
+    const up = hg.a > 0;
+    if (up !== hingeUp) document.body.classList.toggle('viewer-hinge', (hingeUp = up));
+  }
+  let hingeUp = false;
 
   function clear() {
     if (wonderInstance) {
@@ -201,18 +383,23 @@ export function createViewerScene(): ViewerScene {
     art = null;
     mats = [];
     face = null;
+    timeFx = false;
   }
 
   return {
     hits,
     restRect,
+    cardRect,
     // définition native de l'écran (×3 sur iPhone) : une seule carte, scène légère — c'est l'écran où l'on inspecte
     dprCap: 3,
     /** pour le shell : au repos tant que la carte n'est ni touchée, ni animée, ni zoomée (changement de définition 3D permis) */
-    pacing: () => (tl?.isActive() || ctx.input.down || ctx.input.dragging || Math.abs(zoomT - zoom) > 0.002 ? 'busy' : 'rest'),
+    pacing: () => (tl?.isActive() || ctx.input.down || ctx.input.dragging || hg.target >= 0 || Math.abs(zoomT - zoom) > 0.002 ? 'busy' : 'rest'),
     async show(cardId, rarityId, opts) {
       const my = ++token;
       setZoom(1); // nouvelle carte : on repart sans zoom
+      hingeReset(); // (lot S2) … et de face, sans retournement en cours
+      // (lot 02) vol depuis la tuile : seulement pour une ouverture simple (pas de carte voisine, pas de scène 6★)
+      const ghost = !opts?.dir && !opts?.hold ? opts?.ghost : undefined;
       const cd = cardById(cardId);
       const mobile = ctx.quality === 'mobile';
       // nouvelle ouverture : rien de l'ancienne carte ne s'affiche le temps de préparer la nouvelle
@@ -279,10 +466,24 @@ export function createViewerScene(): ViewerScene {
         const pm = new Mesh(geo, [pf.holo.material, back, pe]);
         pm.frustumCulled = false;
         pm.position.z = camBase + 10;
+        // (audit perf V3 n°6) WebGPU : nœuds de la face (≈ 470) construits AVANT l'image hors champ, par étapes, en rendant
+        // la main entre deux (post.ts `compileObject`) — ils se construisaient d'un bloc dans cette image (110-220 ms au
+        // téléphone à chaque carte ouverte) ; l'image hors champ ne fait plus que l'envoi au GPU
+        if (pipe) {
+          await pipe.compileObject(pm);
+          if (my !== token) {
+            pm.dispatchEvent({ type: 'dispose' } as never);
+            pf.holo.material.dispose();
+            pe.dispose();
+            return nextArt.dispose();
+          }
+        }
         stage.scene.add(pm);
+        warming++; // (rendu à la demande : ces deux images sont calculées même carte immobile)
         // (deux VRAIES images : `nextFrame` de core/art rend seulement la main, sans attendre un rendu ; 120 ms au plus,
         // pour ne pas rester en attente quand rien n'est dessiné — onglet caché)
         await Promise.race([new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))), new Promise<void>((r) => setTimeout(r, 120))]);
+        warming--;
         stage.scene.remove(pm);
         pm.position.z = 0;
         if (my !== token) {
@@ -293,11 +494,27 @@ export function createViewerScene(): ViewerScene {
         }
         pre = { face: pf, edge: pe, mesh: pm };
       }
+      // (lot 02) la carte est prête : elle attend que la tuile en vol soit posée à sa place (`restRect`) pour apparaître
+      // dessous, à l'identique — fermer en plein vol abandonne ici (le fantôme repart vers la tuile)
+      if (ghost) {
+        await ghost;
+        if (my !== token) {
+          if (pre) {
+            pre.mesh.dispatchEvent({ type: 'dispose' } as never);
+            pre.face.holo.material.dispose();
+            pre.edge.dispose();
+          }
+          return nextArt.dispose();
+        }
+      }
       clear();
       rig.visible = true;
       art = nextArt;
       face = pre ? pre.face : buildFace(art, rr.tier, !!cd.photo, cardHasCutout(cd));
       face.holo.uniforms.strength.value = 0.7;
+      // (même règle que createHoloMaterial : reflet pokeHolo hors photo ; paliers 4–5 = illustration-rare,
+      // double-rare-placed, qui lisent `time`)
+      timeFx = !cd.photo && rr.tier >= 4;
 
       if (W) {
         const { edge } = buildEdge('#ffd27a');
@@ -374,6 +591,12 @@ export function createViewerScene(): ViewerScene {
           .to(st, { spin: Math.PI * 2, duration: 1.0, ease: springCurve(0.55, 11), onStart: () => sfx?.whoosh(0.35, 0.08) }, lead + 0.04)
           .call(() => (st.spin = 0), [], lead + 1.04);
         at = lead + 0.82;
+      } else if (ghost) {
+        // (lot 02) la tuile est devenue la carte : déjà à sa place, de face, à l'échelle 1 — pas de tour d'entrée (il
+        // montrait le dos sous l'image de face qui s'efface : la « téléportation » de l'audit 3.3) ; les étoiles s'allument
+        Object.assign(st, { spin: 0, s: 1, z: 0, x: 0, y: 0 });
+        ambT = 0; // flottement à zéro (balancement nul) : la carte 3D se superpose à plat sur l'image 2D
+        at = DUR.rapide() / 1000;
       } else {
         Object.assign(st, { spin: Math.PI, s: 0.85, z: -0.3, x: 0, y: 0 });
         tl.to(st, { z: 0, s: 1, duration: 0.7, ease: EASE.glide }, 0)
@@ -383,7 +606,7 @@ export function createViewerScene(): ViewerScene {
       // (11/11) carte horizontale : elle se couche après son entrée, la caméra prend un peu de recul
       if (art.landscape) {
         const k = landscapeCam();
-        const t0 = dir ? 0.3 : 1.0;
+        const t0 = dir || ghost ? 0.3 : 1.0;
         pose.rz = 0;
         tl.to(pose, { rz: Math.PI / 2, duration: 0.9, ease: springCurve(0.62, 9), onStart: () => sfx?.whoosh(0.28, 0.06) }, t0)
           .to(pose, { cam: k * 1.12, duration: 0.45, ease: EASE.glide }, t0)
@@ -554,13 +777,34 @@ export function createViewerScene(): ViewerScene {
       // « réduire les animations » de l'appareil : halo plus faible et immobile
       const red = reducedMotion();
       halo.k.value = haloT.k * (red ? 0.45 : 1 + haloT.pulse * Math.sin(t * 1.6) * 0.18) * (1 + eqKick.value * eqVis * 0.12);
-      ctx.input.spinEnabled = true; // ici on fait tourner la carte en la glissant (l'ouverture, elle, le coupe)
+      // ici on fait tourner la carte en la glissant (l'ouverture, elle, le coupe) — sauf pendant un retournement tiré
+      ctx.input.spinEnabled = !hg.held;
       // curseur « main » : on attrape la carte pour la faire tourner ; l'indication s'efface après le premier tour
       const cur = ctx.input.dragging ? 'grabbing' : 'grab';
       if (ctx.canvas.style.cursor !== cur) ctx.canvas.style.cursor = cur;
       if (ctx.input.dragging && !document.body.classList.contains('viewer-spun')) document.body.classList.add('viewer-spun');
       const p = ctx.input.pose(0.38);
-      const idle = ctx.input.inside ? 0 : 1;
+      hinge(dt);
+      // gestes : doigt / bouton appuyé, pointeur qui bouge, téléphone qui bouge (gyroscope), zoom, timeline, musique
+      const inp = ctx.input;
+      const tx = inp.tiltX, ty = inp.tiltY;
+      const moved = inp.ndcX !== lastNdc.x || inp.ndcY !== lastNdc.y;
+      lastNdc.x = inp.ndcX;
+      lastNdc.y = inp.ndcY;
+      const tilted = Math.abs(tx - tiltRef.x) + Math.abs(ty - tiltRef.y) > TILT_WAKE;
+      if (tilted) {
+        tiltRef.x = tx;
+        tiltRef.y = ty;
+        tiltT = 0;
+      } else tiltT += dt;
+      const zooming = Math.abs(zoomT - zoom) > 0.002;
+      const anim = !!tl?.isActive();
+      const live = !!wonderInstance || !!csInstance || eqVis > 0.01;
+      // (inclinaison lente : le seuil TILT_WAKE est franchi par à-coups, la pleine cadence tient 0,4 s après chacun)
+      const gesture = inp.down || inp.dragging || moved || tiltT < 0.4 || zooming || anim || live || hg.target >= 0;
+      ambT += dt;
+      idleS += ((inp.inside ? 0 : 1) - idleS) * (1 - Math.exp((-dt * 3000) / DUR.emphatique()));
+      const idle = idleS;
       // (11/11) skin CS 6★ : la carte reste de face, en gros plan ; le geste et le gyroscope tournent le skin dedans
       csClose += ((csInstance ? CS_CLOSE : 1) - csClose) * (1 - Math.exp(-dt * 4));
       if (csInstance) {
@@ -570,31 +814,87 @@ export function createViewerScene(): ViewerScene {
         csInstance.inspect.idle += ((ctx.input.inside || ctx.input.down ? 0 : 1) - csInstance.inspect.idle) * (1 - Math.exp(-dt * 3));
       }
       // un peu au-dessus du centre (la fiche texte se lit dessous) ; zoomée, la carte se recentre : la fiche s'est effacée
-      const lift = 0.1 * Math.max(0, 1 - (zoom - 1) / 0.6); // (v2.0.2) plus haut : les boutons en dessous ne la touchent plus
-      rig.position.set(st.x, lift + st.y + Math.sin(t * 0.9) * 0.006, st.z);
+      const lift = REST_LIFT * Math.max(0, 1 - (zoom - 1) / 0.6); // (v2.0.2) plus haut : les boutons en dessous ne la touchent plus
+      rig.position.set(st.x, lift + st.y + Math.sin(ambT * 0.9) * 0.006, st.z);
       if (csInstance) rig.rotation.set(0, st.spin, 0);
-      else rig.rotation.set(p.x + Math.sin(t * 0.5) * 0.05 * idle, st.spin + p.y + Math.sin(t * 0.37) * 0.18 * idle, 0);
+      else rig.rotation.set(p.x + Math.sin(ambT * 0.5) * 0.05 * idle, st.spin + p.y - hg.yawOff + hg.turn + hg.a + Math.sin(ambT * 0.37) * 0.18 * idle, 0);
       zoom += (zoomT - zoom) * (1 - Math.exp(-dt * 10));
       rig.scale.setScalar(st.s * zoom * csClose);
+      if (hg.a > 1e-4) {
+        // (lot S2) CHARNIÈRE DROITE, même géométrie que l'ouverture (opening.ts, HINGE) : le centre décrit
+        // (w/2)(1 − cos a) en x et (w/2) sin a en z — le bord droit reste posé, le gauche se soulève vers soi ; seconde
+        // moitié : la « main » ramène la carte au centre (sinon elle atterrirait décalée d'une largeur). La perspective
+        // est en partie compensée (HINGE_PERSP) : la carte ne « gonfle » pas vers la caméra.
+        const k = rig.scale.x;
+        const w = (Math.abs(Math.cos(pose.rz)) * CARD.w + Math.abs(Math.sin(pose.rz)) * CARD.h) * k;
+        const u = Math.min(1, Math.max(0, (hg.a / Math.PI - 0.5) * 2));
+        const lz = (w / 2) * Math.sin(hg.a);
+        const depth = Math.max(0.2, stage.camera.position.z - rig.position.z);
+        rig.position.x += (w / 2) * (1 - Math.cos(hg.a)) - w * u * u * (3 - 2 * u);
+        rig.position.z += lz;
+        rig.scale.setScalar(k * (1 - HINGE_PERSP * (1 - Math.max(0.5, (depth - lz) / depth))));
+      }
       if (mesh) mesh.rotation.z = pose.rz;
       if (camBase) stage.camera.position.z = camBase * pose.cam;
       wonderInstance?.update(dt, t);
       csInstance?.update(dt, t);
       /*
-       * (audit 06/11) téléphone, carte au repos (personne ne la touche, pas de zoom en cours, pas d'animation d'entrée,
-       * gyroscope immobile) : une image sur deux — la définition native (×3) coûte ≈ ×2,25 de pixels, et une visionneuse
-       * qui tourne à 60 i/s chauffe le téléphone jusqu'à brider toute la session. Le flottement reste fluide à 30 i/s ;
-       * le moindre geste repasse à 60.
+       * (V3, lot 01 — remplace « une image sur deux au calme », audit 06/11) rendu à la demande, voir `sig` plus haut.
+       * La définition native (×3) coûte ≈ ×2,25 de pixels : une visionneuse qui tourne à 60 i/s sur la table chauffait
+       * le téléphone jusqu'à brider toute la session. Ici, posée et immobile : 0 image.
        */
-      const tx = ctx.input.tiltX, ty = ctx.input.tiltY;
-      const tiltMoving = Math.abs(tx - lastTilt.x) + Math.abs(ty - lastTilt.y) > 0.004;
-      lastTilt.x = tx;
-      lastTilt.y = ty;
-      const calm = ctx.quality === 'mobile' && !ctx.input.down && !ctx.input.dragging && !tiltMoving && !tl?.isActive() && Math.abs(zoomT - zoom) < 0.002 && !wonderInstance && !csInstance;
-      if (!calm) calmSkip = 0;
-      if (!calm || (calmSkip++ & 1) === 0) render();
+      sig[0] = rig.position.x;
+      sig[1] = rig.position.y;
+      sig[2] = rig.position.z;
+      sig[3] = rig.rotation.x;
+      sig[4] = rig.rotation.y;
+      sig[5] = rig.rotation.z;
+      sig[6] = rig.scale.x;
+      sig[7] = mesh ? mesh.rotation.z : 0;
+      sig[8] = stage.camera.position.z;
+      sig[9] = haloT.k; // (sans le pouls : il compte dans les effets lents)
+      sig[10] = halo.color.value.r;
+      sig[11] = halo.color.value.g;
+      sig[12] = halo.color.value.b;
+      sig[13] = eqK.value;
+      sig[14] = face ? (face.lit.value as number) : 0;
+      sig[15] = face ? (face.flash.value as number) : 0;
+      sig[16] = face ? (face.holo.uniforms.strength.value as number) : 0;
+      sig[17] = rig.visible ? 1 : 0;
+      sig[18] = mesh ? mesh.id : -1;
+      sig[19] = csClose;
+      let changed = false;
+      for (let i = 0; i < SIG_N; i++) {
+        // (NaN de départ : toujours « changé »)
+        if (!(Math.abs(sig[i] - drawn[i]) <= SIG_EPS)) {
+          changed = true;
+          break;
+        }
+      }
+      const now = performance.now();
+      const info = ctx.renderer.info;
+      const cv = ctx.canvas;
+      // image forcée : une autre scène (ou un préchauffage) a dessiné depuis notre dernière image, le canvas a changé de
+      // taille, ou la boucle s'est arrêtée (scène quittée puis reprise, onglet caché) — l'image affichée n'est plus la nôtre
+      const forced = wake || warming > 0 || info.calls !== drawnCalls || cv.width !== drawnW || cv.height !== drawnH || now - lastUpd > 250;
+      lastUpd = now;
+      const slow = (rig.visible && timeFx) || (haloT.pulse > 0 && haloT.k > 0.001);
+      // geste en cours : toutes les images ; carte qui ne fait que flotter (ou effets lents seuls) : une image sur deux,
+      // comme avant (le flottement est lent) ; rien ne bouge : aucune
+      let draw = forced || gesture;
+      if (draw) slowSkip = 0;
+      else if (changed || slow) draw = (slowSkip++ & 1) === 0;
+      if (draw) {
+        render();
+        drawn.set(sig);
+        drawnCalls = info.calls;
+        drawnW = cv.width;
+        drawnH = cv.height;
+        wake = false;
+      }
     },
     resize(w, h) {
+      wake = true;
       stage.fit(w, h);
       camBase = stage.camera.position.z;
       // carte couchée déjà posée : la distance suit le nouveau format d'écran

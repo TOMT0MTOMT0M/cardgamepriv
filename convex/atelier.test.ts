@@ -39,7 +39,11 @@ describe('personnalisation du profil — catalogue du 14/11', () => {
       expect(cosmeticsOf(c.need!), c.need).toHaveLength(1);
     }
     // un palier « cosmétique seul » porte toujours un cosmétique (sinon il ne donnerait rien)
-    for (const a of ACHIEVEMENTS) if (a.cos) expect(cosmeticsOf(a.id).length, a.id).toBeGreaterThan(0);
+    // (27/11, V3) sauf, le temps du chantier, les deux succès de la Brûlure et de l'Éventail retirées : ils attendent leur
+    // nouvelle ouverture (docs/chantiers/ouvertures.md) — retirer chaque id de la liste quand son ouverture arrive
+    const PENDING = new Set(['world-150']);
+    for (const a of ACHIEVEMENTS) if (a.cos && !PENDING.has(a.id)) expect(cosmeticsOf(a.id).length, a.id).toBeGreaterThan(0);
+    for (const id of PENDING) expect(cosmeticsOf(id), `${id} a son ouverture : le retirer de PENDING`).toHaveLength(0);
     // les choix par défaut restent à tout le monde
     expect(TITLE_STYLES[0].unlock(zero)).toBe(true);
     expect(BACKGROUNDS[0].unlock(zero)).toBe(true);
@@ -55,9 +59,11 @@ describe('personnalisation du profil — catalogue du 14/11', () => {
     for (const id of ['n-orbite', 'coffre', 'grave']) expect(tierOf(id), id).toBeGreaterThanOrEqual(3);
   });
 
-  test('49 paliers de plus + les 2 de la saison 0 (139 en tout), ids uniques, échelle « Tous les thèmes »', () => {
-    expect(ACHIEVEMENTS).toHaveLength(139);
-    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(139);
+  test('49 paliers de plus (166 en tout), ids uniques, échelle « Tous les thèmes »', () => {
+    // (25/11) + 2 de la saison 0 ; (v2.1.13) les cosmétiques de l'Avent viennent des cases, plus de succès noel26-… ;
+    // (V3, 27/11) + 27 paliers longs (refonte des succès, docs/chantiers/succes.md)
+    expect(ACHIEVEMENTS).toHaveLength(166);
+    expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(166);
     const all = achievementStats({ ...zero, worldUniques: 120, gamingUniques: 30, popUniques: 400, sportUniques: 26 }, emptyEcon());
     expect(all.allThemes).toBe(26);
     expect(achievementDone(ACHIEVEMENTS.find((a) => a.id === 'all-25')!, all)).toBe(true);

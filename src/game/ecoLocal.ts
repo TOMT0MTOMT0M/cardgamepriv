@@ -30,6 +30,8 @@ import {
   ROYALE_MAX,
   ROYALE_MIN,
   betProblem,
+  freeBetProblem,
+  rouletteWinner,
   drawNumber,
   duelProblem,
   duelWinner,
@@ -124,6 +126,7 @@ export function createLocalEco(host: LocalEcoHost) {
       achievements: { stats, claimable: claimableAchievements(stats, s.econ.achievements).map((a) => a.id) },
       isAdmin: true,
       advent: { opened: extras.opened(), godPacks: extras.godPacks() },
+      sub: extras.sub(),
       packShop: { price: PACK_PRICE, left: packBuysLeft(s.econ, missionDay(now)) },
     };
   }
@@ -280,7 +283,9 @@ export function createLocalEco(host: LocalEcoHost) {
     const r = round();
     potOf(r);
     const number = forced ?? drawNumber(Math.random);
-    const bet = r.bets.find((b) => b.numbers.includes(number));
+    // (23/11) numéro exact d'abord, sinon pot de secours à la couleur
+    const win = rouletteWinner(r.bets, number, (b) => b.coins + cardsValue(b.cards));
+    const bet = win?.bet;
     if (bet) {
       giveAll(bet.userId, r.pot.cards);
       if (bet.userId === ME) {
@@ -289,7 +294,7 @@ export function createLocalEco(host: LocalEcoHost) {
       }
       host.feed(fm('f.roulette', { number, name: bet.name, coins: r.pot.coins, cards: r.pot.cards.reduce((a, c) => a + c.count, 0), value: r.pot.value }));
     }
-    d().past.unshift({ id: r.id, day: r.day, result: { number, potValue: r.pot.value, ...(bet ? { winnerId: bet.userId, winnerName: bet.name } : {}) }, drawnAt: Date.now(), bets: r.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers })) });
+    d().past.unshift({ id: r.id, day: r.day, result: { number, potValue: r.pot.value, ...(bet ? { winnerId: bet.userId, winnerName: bet.name, ...(win?.byColor ? { byColor: true } : {}) } : {}) }, drawnAt: Date.now(), bets: r.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers, ...(b.color ? { color: b.color } : {}) })) });
     d().past.length = Math.min(d().past.length, 10);
     newRound(bet ? 0 : r.pot.coins, bet ? [] : r.pot.cards);
   }
@@ -337,8 +342,17 @@ export function createLocalEco(host: LocalEcoHost) {
     act,
   });
 
-  // (v2.1.13) calendrier de l'Avent (ecoLocalExtras.ts)
-  const extras = createLocalExtras({ save: d, coins, grantPacks: (n) => host.grantPacks(n), act });
+  // (20/11) titres uniques + calendrier de l'Avent (ecoLocalExtras.ts)
+  const extras = createLocalExtras({
+    save: d,
+    coins,
+    grantPacks: (n) => host.grantPacks(n),
+    ownedIds: () => host.ownedIds(),
+    bots: () => host.bots(),
+    feed: (m) => host.feed(m),
+    watch,
+    act,
+  });
 
   const backend: EcoBackend = {
     ...jeux.backend,
@@ -513,16 +527,19 @@ export function createLocalEco(host: LocalEcoHost) {
         if (r.players.length < ROYALE_MIN) throw new Error(fe('games.27', { p0: ROYALE_MIN }));
         resolveRoyale(r);
       }),
-    placeBet: (numbers, stake) =>
+    placeBet: (numbers, stake, color, free) =>
       act(() => {
         const r = round();
         const mine = r.bets.find((b) => b.userId === ME);
         const taken = new Set(r.bets.flatMap((b) => b.numbers));
-        const p = betProblem(numbers, stake, taken, mine ? 1 : 0);
+        const today = missionDay(Date.now());
+        const fb = extras.freeBet();
+        const p = free ? freeBetProblem(numbers, stake, taken, mine ? 1 : 0, color, fb.sub, fb.day, today) : betProblem(numbers, stake, taken, mine ? 1 : 0, color);
         if (p) throw new Error(p);
+        if (free) extras.useFreeBet(today);
         checkStake(stake);
         const cards = takeStake(stake);
-        r.bets.push({ userId: ME, name: tr('chat.me'), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards });
+        r.bets.push({ userId: ME, name: tr('chat.me'), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards, ...(free ? { free: true } : {}), ...(color ? { color } : {}) });
         d().econ.gamesPlayed++;
         weekly({ type: 'game', won: false });
         potOf(r);
@@ -543,17 +560,13 @@ export function createLocalEco(host: LocalEcoHost) {
 
   /** Crochets du mode démo : pièces des boosters, missions (jour + semaine). */
   const hooks = {
-    /** (v2.1.13) un god pack offert (case 24 de l'Avent) attend-il ? Le consomme : ce booster en est un. */
+    /** (20/11) un god pack offert (case 24 de l'Avent) attend-il ? Le consomme : ce booster en est un. */
     takeGodPack: () => extras.takeGodPack(),
     adventOpened: () => extras.opened(),
     onPack(kind: 'bebou' | 'theme', label: Msg, cards: Array<{ rarity: string; isNew: boolean }>) {
       coins(rollPackCoins(kind, Math.random), 'pack', label, true, true);
       weekly({ type: 'pack', cards });
       jeux.onPack(cards);
-      emit();
-    },
-    onContract() {
-      weekly({ type: 'contract' });
       emit();
     },
     onTrade() {

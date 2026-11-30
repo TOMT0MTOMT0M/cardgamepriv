@@ -14,7 +14,8 @@ import { PUBLIC_CARD_COUNT, SUBTHEMES, THEMES } from '../src/core/sets/themes';
 import { ACHIEVEMENTS, achievementDone, achievementStats, visibleAchievements } from '../src/core/economy';
 import { econOf } from './econLib';
 import { seenAtOf, syncPresence } from './presence';
-import { INC_CAP, INC_MARGIN_MS, collStats, incDelta, incFromRows, incOf, incUsable, saveInc, type RankInc } from './rankInc';
+import { SEEN_EVERY_MS } from '../src/core/online';
+import { INC_CAP, INC_MARGIN_MS, collStats, incDelta, incFromRows, incOf, incUsable, saveInc, updateRace, type RankInc } from './rankInc';
 
 /**
  * PROFIL (refonte retours du 3 nov.) : identité + cosmétiques (bannière, cadre, titre, badges — débloqués en jouant),
@@ -56,6 +57,8 @@ function rankSigFrom(u: Doc<'users'>, inv: Doc<'inventory'> | null, gone: Doc<'i
     u.displayName, u.avatarUrl ?? '', u.cosmetics ?? null,
     u.totalPacksOpened, u.totalTrades ?? 0, u.totalContracts ?? 0, liveStreak(u), u.wasTop ? 1 : 0, u.seasonPodiums ?? 0, u.seasonWins ?? 0,
     e.earned, e.burned, e.gamesPlayed, e.gamesWon, e.rouletteWins,
+    // (20/11) cases de l'Avent (cosmétiques de Noël) : ajouté seulement s'il y en a — la signature des autres joueurs ne bouge pas
+    ...(adventOpened(u).length ? [adventOpened(u).length] : []),
     // (ajouté seulement quand il existe : la signature des autres joueurs ne change pas, rien n'est recalculé pour eux)
     ...(u.season0Top || u.season0Player ? [u.season0Top ?? 0, u.season0Player ?? 0] : []),
     // (v2.1.13) cases de l'Avent (cosmétiques de Noël) : même principe
@@ -255,6 +258,8 @@ export const refreshMyRank = mutation({
     const rowId = old?._id ?? (await ctx.db.insert('rankRows', { userId: u._id, row, sig, stats, updatedAt: now }));
     await putMeta(ctx, { userId: u._id, rowId, updatedAt: now, sig, hasStats: true, uniques: row.uniques });
     await saveInc(ctx, u._id, inc);
+    // (V3, 30/11) course aux titres uniques : mes compteurs tout juste calculés (convex/rankInc.ts, updateRace)
+    await updateRace(ctx, [{ userId: u._id, name: u.displayName, inc }]);
     return { ok: true, changed: true };
   },
 });
@@ -268,15 +273,20 @@ async function putMeta(ctx: MutationCtx, m: RankMeta) {
 }
 const metaValidator = v.object({ userId: v.id('users'), rowId: v.id('rankRows'), updatedAt: v.number(), sig: v.optional(v.string()), hasStats: v.boolean(), uniques: v.number() });
 
-/** joueur vu depuis le calcul de sa ligne (battement de cœur au plus toutes les 4 min : marge de 5 min) */
-const SEEN_MARGIN_MS = 5 * 60_000;
 /**
- * … et vu il y a moins de 25 min : un geste fait avant de partir (au plus 4 min après sa dernière présence) est vu par
- * un des passages du cron (toutes les 10 min) dans ce délai ; au-delà, inutile de relire son document à chaque passage.
+ * joueur vu depuis le calcul de sa ligne (« vu à » de la présence écrit au plus toutes les 10 min, V3 :
+ * src/core/online.ts — marge de 11 min ; avant : 4 et 5 min)
  */
-const LOOK_MS = 25 * 60_000;
-/** personne n'est passé depuis : le cron ne relit rien de plus (ni lignes ni joueurs) */
-const IDLE_MS = 20 * 60_000;
+const SEEN_MARGIN_MS = SEEN_EVERY_MS + 60_000;
+/**
+ * … et vu il y a moins de 45 min : un geste fait avant de partir (au plus 10 min après sa dernière présence) est vu par
+ * un des passages du cron (toutes les 30 min, V3 ; avant : 10 min et 25 min) dans ce délai ; au-delà, inutile de
+ * relire son document à chaque passage.
+ */
+const CRON_EVERY_MS = 30 * 60_000;
+const LOOK_MS = CRON_EVERY_MS + SEEN_EVERY_MS + 5 * 60_000;
+/** personne n'est passé depuis : le cron ne relit rien de plus (ni lignes ni joueurs) — (V3) 20 → 45 min, même raison */
+const IDLE_MS = LOOK_MS;
 
 /**
  * Joueurs, dernière activité, et date de leur ligne du classement (pour savoir qui recalculer).
@@ -352,8 +362,10 @@ export const saveRanks = internalMutation({
   handler: async (ctx, { rows, drop, init }) => {
     const now = Date.now();
     if (init) for (const m of init) if (!drop.includes(m.rowId)) await putMeta(ctx, m);
+    const gone: Doc<'users'>['_id'][] = [];
     for (const id of drop) {
       const r = await ctx.db.get(id);
+      if (r) gone.push(r.userId);
       const m = r ? await ctx.db.query('rankMeta').withIndex('by_user', (q) => q.eq('userId', r.userId)).first() : (await ctx.db.query('rankMeta').collect()).find((x) => x.rowId === id);
       if (m && m.rowId === id) await ctx.db.delete(m._id);
       if (r) await ctx.db.delete(id);
@@ -369,6 +381,8 @@ export const saveRanks = internalMutation({
       await putMeta(ctx, { userId, rowId, updatedAt: now, sig, hasStats: !!stats, uniques: (row as RankRow).uniques ?? 0 });
       await saveInc(ctx, userId, inc as RankInc | null | undefined);
     }
+    // (V3, 30/11) course aux titres uniques : compteurs tout juste calculés, sans rien relire (convex/rankInc.ts, updateRace)
+    await updateRace(ctx, rows.map((r) => ({ userId: r.userId, name: String((r.row as RankRow | undefined)?.name ?? ''), inc: r.inc as RankInc | null | undefined })), gone);
     if (!moved) return { saved: rows.length, dropped: drop.length };
     // (retours live 6, C15) titre « Numéro un » : le premier en cartes différentes est marqué, définitivement
     // (v2.1.32, piste 8) lu dans le résumé léger (≈ 0,15 Ko par joueur au lieu de ≈ 2 Ko)

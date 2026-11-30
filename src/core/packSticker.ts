@@ -1,5 +1,6 @@
 import { CanvasTexture, Mesh, MeshStandardNodeMaterial, NoColorSpace, type Texture } from 'three/webgpu';
-import { float, mix, normalMap, positionLocal, sin, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
+import { float, fract, mix, normalMap, positionLocal, sin, smoothstep, step, texture, uv, vec2, vec3 } from 'three/tsl';
+import { EVENT_THEMES, eventThemeOf, type EventThemeId } from './events';
 import { makeCanvas, roundRect, type Ctx } from './art/canvas';
 import { FONT_MONO } from './art/frame';
 import { ensureFonts } from './art';
@@ -74,57 +75,50 @@ export const BEBOU_COLORS = {
 export type BebouColor = keyof typeof BEBOU_COLORS;
 
 /**
- * (passe 4, retour de Hugo) BOOSTER DU MOMENT : sa couleur suit le thème de l'événement en cours. La fiche d'un
- * événement du jeu ne porte qu'une teinte `accent` choisie à la main (src/core/events.ts) : cette table dit laquelle
- * prendre pour chaque thème. `logo` : dessin déjà disponible (packCartoon).
+ * (passe 4, retour de Hugo) BOOSTER DU MOMENT : sa couleur suit le thème de l'événement en cours. (27/11, V3) la table
+ * vit dans src/core/events.ts (le dashboard en tire sa palette, le serveur peut la lire) ; `logo` : dessin de packCartoon.
  */
-export const EVENT_THEMES = {
-  tele: { fr: 'Télé', en: 'TV', label: 'Télé', tint: '#8d919b', logo: 'tele' }, // i18n-ok
-  noel: { fr: 'Noël', en: 'Xmas', label: 'Noël', tint: '#c8232c', logo: 'noel' }, // i18n-ok
-  cinema: { fr: 'Cinéma', en: 'Movies', label: 'Ciné', tint: '#8c1d3f', logo: 'pop' }, // i18n-ok
-  jeux: { fr: 'Jeux vidéo', en: 'Video games', label: 'Jeux', tint: '#3b3fd8', logo: 'gaming' }, // i18n-ok
-  foot: { fr: 'Foot', en: 'Football', label: 'Foot', tint: '#1f5fd0', logo: 'sport' }, // i18n-ok
-  voyage: { fr: 'Voyage', en: 'Travel', label: 'Voyage', tint: '#ff5a4d', logo: 'monde' }, // i18n-ok
-} as const satisfies Record<string, { fr: string; en: string; label: string; tint: string; logo: Logo }>;
-export type EventThemeId = keyof typeof EVENT_THEMES;
+export { EVENT_THEMES, type EventThemeId };
 
+// (27/11, V3 — contrôle i18n) `title` : déjà en FR et EN, choisis par la langue du joueur ; `label` : nom moulé (marque,
+// le même dans les deux langues, validé par Hugo) ; `mots` et `variants` : fiche du labo, jamais montrée au joueur
 export const SACHETS: Record<SachetId, SachetLook> = {
   gaming: {
-    title: { fr: 'Gaming', en: 'Gaming' }, label: 'Gaming', tint: '#1b1b21', alloyMix: 0.5, ink: ['#202027', '#0b0b0e', '#5a5a68'], logo: 'gaming', paper: '#f6f4ff', a: '#e6ff3d', b: '#ff4d6d',
-    mots: 'arcade · bidouille · numéroté',
-    variants: { a: { name: 'Borne', by: 'Teenage Engineering' }, b: { name: 'Chambre d’ado', by: 'Brain Dead' } },
+    title: { fr: 'Gaming', en: 'Gaming' }, label: 'Gaming', tint: '#1b1b21', alloyMix: 0.5, ink: ['#202027', '#0b0b0e', '#5a5a68'], logo: 'gaming', paper: '#f6f4ff', a: '#e6ff3d', b: '#ff4d6d', // i18n-ok
+    mots: 'arcade · bidouille · numéroté', // i18n-ok (labo)
+    variants: { a: { name: 'Borne', by: 'Teenage Engineering' }, b: { name: 'Chambre d’ado', by: 'Brain Dead' } }, // i18n-ok (labo)
   },
   pop: {
-    title: { fr: 'Pop culture', en: 'Pop culture' }, label: 'Popculture', tint: '#ff6a1f', alloyMix: 0.4, ink: ['#ff6a1f', '#df4a06', '#ff9950'], logo: 'pop', paper: '#fff6e3', a: '#ff4fa3', b: '#2b2bd6',
-    mots: 'séance · zapping · fan',
-    variants: { a: { name: 'Séance', by: 'Brain Dead' }, b: { name: 'Zapping', by: 'konbini' } },
+    title: { fr: 'Pop culture', en: 'Pop culture' }, label: 'Popculture', tint: '#ff6a1f', alloyMix: 0.4, ink: ['#ff6a1f', '#df4a06', '#ff9950'], logo: 'pop', paper: '#fff6e3', a: '#ff4fa3', b: '#2b2bd6', // i18n-ok
+    mots: 'séance · zapping · fan', // i18n-ok (labo)
+    variants: { a: { name: 'Séance', by: 'Brain Dead' }, b: { name: 'Zapping', by: 'konbini' } }, // i18n-ok (labo)
   },
   sport: {
-    title: { fr: 'Sport & esport', en: 'Sport & esport' }, label: 'Sport', tint: '#ffd60a', alloyMix: 0.4, ink: ['#ffd60a', '#e3b000', '#ffe96b'], logo: 'sport', paper: '#ffffff', a: '#ff4b1f', b: '#141016',
-    mots: 'jour de match · dossard · rebond',
-    variants: { a: { name: 'Dossard', by: 'Studio Feixen + Teenage Engineering' }, b: { name: 'Rebond', by: 'Studio Feixen' } },
+    title: { fr: 'Sport & esport', en: 'Sport & esport' }, label: 'Sport', tint: '#ffd60a', alloyMix: 0.4, ink: ['#ffd60a', '#e3b000', '#ffe96b'], logo: 'sport', paper: '#ffffff', a: '#ff4b1f', b: '#141016', // i18n-ok
+    mots: 'jour de match · dossard · rebond', // i18n-ok (labo)
+    variants: { a: { name: 'Dossard', by: 'Studio Feixen + Teenage Engineering' }, b: { name: 'Rebond', by: 'Studio Feixen' } }, // i18n-ok (labo)
   },
   monde: {
-    title: { fr: 'Le monde', en: 'The world' }, label: 'World', tint: '#a6ee0c', alloyMix: 0.4, ink: ['#a6ee0c', '#86cb00', '#c9ff5e'], logo: 'monde', paper: '#efe1c2', a: '#ff7a1a', b: '#1c2a5e',
-    mots: 'valise · tampon · escale',
-    variants: { a: { name: 'Soute', by: 'Virgil Abloh + Teenage Engineering' }, b: { name: 'Passeport', by: 'Brain Dead' } },
+    title: { fr: 'Le monde', en: 'The world' }, label: 'World', tint: '#a6ee0c', alloyMix: 0.4, ink: ['#a6ee0c', '#86cb00', '#c9ff5e'], logo: 'monde', paper: '#efe1c2', a: '#ff7a1a', b: '#1c2a5e', // i18n-ok
+    mots: 'valise · tampon · escale', // i18n-ok (labo)
+    variants: { a: { name: 'Soute', by: 'Virgil Abloh + Teenage Engineering' }, b: { name: 'Passeport', by: 'Brain Dead' } }, // i18n-ok (labo)
   },
   bebou: {
-    title: { fr: 'Bébou pack', en: 'Bébou pack' }, label: 'Bebou', tint: BEBOU_COLORS.turquoise.tint, alloyMix: 0.4, ink: inkOf(BEBOU_COLORS.turquoise.tint), logo: 'bebou', paper: '#f1e9d8', a: '#f1e9d8', b: '#c9b99a',
-    mots: 'silence · sceau · rare',
-    variants: { a: { name: 'Sceau', by: 'Kenya Hara' }, b: { name: 'Pastille', by: 'Nothing + Kenya Hara' } },
+    title: { fr: 'Bébou pack', en: 'Bébou pack' }, label: 'Bebou', tint: BEBOU_COLORS.turquoise.tint, alloyMix: 0.4, ink: inkOf(BEBOU_COLORS.turquoise.tint), logo: 'bebou', paper: '#f1e9d8', a: '#f1e9d8', b: '#c9b99a', // i18n-ok
+    mots: 'silence · sceau · rare', // i18n-ok (labo)
+    variants: { a: { name: 'Sceau', by: 'Kenya Hara' }, b: { name: 'Pastille', by: 'Nothing + Kenya Hara' } }, // i18n-ok (labo)
   },
   tele: {
-    title: { fr: `Booster du moment · ${EVENT_THEMES.tele.fr}`, en: `Limited booster · ${EVENT_THEMES.tele.en}` }, label: EVENT_THEMES.tele.label, tint: EVENT_THEMES.tele.tint, alloyMix: 0.4, ink: inkOf(EVENT_THEMES.tele.tint), logo: 'tele', paper: '#fffdf5', a: '#ffe500', b: '#141016',
+    title: { fr: `Booster du moment · ${EVENT_THEMES.tele.fr}`, en: `Limited booster · ${EVENT_THEMES.tele.en}` }, label: EVENT_THEMES.tele.label, tint: EVENT_THEMES.tele.tint, alloyMix: 0.4, ink: inkOf(EVENT_THEMES.tele.tint), logo: 'tele', paper: '#fffdf5', a: '#ffe500', b: '#141016', // i18n-ok
     until: { fr: '02/12', en: 'DEC 2' },
-    mots: 'éphémère · daté · bandeau',
-    variants: { a: { name: 'Obi', by: 'konbini + Virgil Abloh' }, b: { name: 'Promo', by: 'konbini' } },
+    mots: 'éphémère · daté · bandeau', // i18n-ok (labo)
+    variants: { a: { name: 'Obi', by: 'konbini + Virgil Abloh' }, b: { name: 'Promo', by: 'konbini' } }, // i18n-ok (labo)
   },
   noel: {
-    title: { fr: `Booster du moment · ${EVENT_THEMES.noel.fr}`, en: `Limited booster · ${EVENT_THEMES.noel.en}` }, label: EVENT_THEMES.noel.label, tint: EVENT_THEMES.noel.tint, alloyMix: 0.4, ink: inkOf(EVENT_THEMES.noel.tint), logo: 'noel', paper: '#fffdf5', a: '#ffe500', b: '#141016',
+    title: { fr: `Booster du moment · ${EVENT_THEMES.noel.fr}`, en: `Limited booster · ${EVENT_THEMES.noel.en}` }, label: EVENT_THEMES.noel.label, tint: EVENT_THEMES.noel.tint, alloyMix: 0.4, ink: inkOf(EVENT_THEMES.noel.tint), logo: 'noel', paper: '#fffdf5', a: '#ffe500', b: '#141016', // i18n-ok
     until: { fr: '26/12', en: 'DEC 26' },
-    mots: 'éphémère · daté · bandeau',
-    variants: { a: { name: 'Obi', by: 'konbini + Virgil Abloh' }, b: { name: 'Promo', by: 'konbini' } },
+    mots: 'éphémère · daté · bandeau', // i18n-ok (labo)
+    variants: { a: { name: 'Obi', by: 'konbini + Virgil Abloh' }, b: { name: 'Promo', by: 'konbini' } }, // i18n-ok (labo)
   },
 };
 export const SACHET_IDS = Object.keys(SACHETS) as SachetId[];
@@ -134,7 +128,15 @@ const TAU = Math.PI * 2;
 const CH = (PACK.crimp / PACK.h) * PH;
 const DISPLAY = FONT_TEXT; // Bold Frame (800 = Bold Frame Two)
 
-/** textes des étiquettes, FR et EN (maquette du labo : passeront par les clés i18n à l'intégration) */
+/**
+ * Textes des étiquettes, FR et EN. (V3, ménage 27/11) GARDÉS ICI, pas dans les dictionnaires i18n, exprès :
+ *  - ce ne sont pas des textes d'interface mais du dessin : chaque mot est calé à la main dans son autocollant (corps,
+ *    approche, largeur max) — une traduction changée dans un dictionnaire déborderait sans que rien ne le signale ;
+ *  - la langue est un PARAMÈTRE (`L`) : le labo 047 montre FR ou EN quelle que soit la langue de l'interface, alors que
+ *    `t()` ne sert que la langue active (le dictionnaire anglais n'est même pas chargé sur un jeu en français) ;
+ *  - le jeu passe déjà la langue du joueur (`gameSachetArt(…, lang())`, opening.ts) : rien n'est en dur côté joueur.
+ * Toile refaite à chaque chargement (aucun cache versionné) : changer un texte ici change le rendu au prochain lancement.
+ */
 const TX = {
   cartes: { fr: 'CARTES', en: 'CARDS' }, // i18n-ok
   cartesMin: { fr: '5 cartes', en: '5 cards' }, // i18n-ok
@@ -181,19 +183,21 @@ interface Stk {
  */
 function stk(w: number, h: number, draw: (g: Ctx, w: number, h: number) => void, o: { cut?: number; cutCol?: string; gloss?: number } = {}): Stk {
   const b = o.cut ?? 0, pad = Math.ceil(b) + 3;
-  const A = makeCanvas(Math.ceil(w + pad * 2), Math.ceil(h + pad * 2));
+  // (audit perf 28/11) toiles en mémoire vive (`readBack`) : collées sur la face du sachet, elle aussi en mémoire vive
+  // (relue par le nom moulé) — une toile accélérée collée là serait relue sur le GPU à chaque collage
+  const A = makeCanvas(Math.ceil(w + pad * 2), Math.ceil(h + pad * 2), true);
   A.g.translate(pad, pad);
   A.g.lineJoin = 'round';
   A.g.lineCap = 'round';
   draw(A.g, w, h);
   const gloss = o.gloss ?? 0.25;
   if (!b) return { c: A.c, gloss };
-  const S = makeCanvas(A.c.width, A.c.height);
+  const S = makeCanvas(A.c.width, A.c.height, true);
   S.g.drawImage(A.c, 0, 0);
   S.g.globalCompositeOperation = 'source-in';
   S.g.fillStyle = o.cutCol ?? '#fff';
   S.g.fillRect(0, 0, S.c.width, S.c.height);
-  const O = makeCanvas(A.c.width, A.c.height);
+  const O = makeCanvas(A.c.width, A.c.height, true);
   for (let i = 0; i < 28; i++) O.g.drawImage(S.c, Math.cos((i / 28) * TAU) * b, Math.sin((i / 28) * TAU) * b);
   O.g.drawImage(S.c, 0, 0);
   O.g.drawImage(A.c, 0, 0);
@@ -220,7 +224,7 @@ interface NameBox {
   bot: number;
 }
 
-function placer(fronts: Ctx[], back: Ctx, mask: Ctx, seed: number, name: NameBox, salt: number): Placer & { flush(): void } {
+function placer(fronts: Ctx[], back: Ctx, mask: Ctx, seed: number, name: NameBox, salt: number, backMask = true): Placer & { flush(): void } {
   const rnd = lcg(seed * 2654435761 + 97);
   // tirage à part pour la morsure (ajouter un autocollant ailleurs ne la déplace pas), salé par le sachet : à graine
   // égale, deux thèmes ne mordent pas au même endroit
@@ -243,7 +247,7 @@ function placer(fronts: Ctx[], back: Ctx, mask: Ctx, seed: number, name: NameBox
     g.restore();
   };
   const silhouette = (s: Stk, col: string) => {
-    const t = makeCanvas(s.c.width, s.c.height);
+    const t = makeCanvas(s.c.width, s.c.height, true);
     t.g.drawImage(s.c, 0, 0);
     t.g.globalCompositeOperation = 'source-in';
     t.g.fillStyle = col;
@@ -275,6 +279,8 @@ function placer(fronts: Ctx[], back: Ctx, mask: Ctx, seed: number, name: NameBox
     back(s, x, y, rot = 0) {
       backs.push(() => {
         stamp(back, s.c, x, y, rot, 1, true);
+        // (jeu) le dos est entièrement imprimé : sa couverture se calcule dans le matériau, le canal B reste à la déchirure
+        if (!backMask) return;
         const sil = silhouette(s, 'rgb(0,0,255)');
         mask.save();
         mask.globalCompositeOperation = 'lighter';
@@ -1384,8 +1390,6 @@ function motif(g: Ctx, id: SachetId, k: SachetLook) {
       // pelouse tondue en bandes, lignes de terrain blanches
       g.fillStyle = dark;
       for (let x = 0; x < PW; x += 128) g.fillRect(x, 0, 64, PH);
-      g.strokeStyle = 'rgba(255,255,255,0.9)';
-      g.lineWidth = 5;
       g.beginPath();
       g.moveTo(0, 258);
       g.lineTo(PW, 258);
@@ -1394,6 +1398,13 @@ function motif(g: Ctx, id: SachetId, k: SachetLook) {
       g.rect(96, 690, PW - 192, 400);
       g.moveTo(cx + 96, 690);
       g.arc(cx, 690, 96, 0, Math.PI, true);
+      // (27/11, V3 — défaut relevé par Tom : blanc sur jaune, les lignes ressortaient peu) un liseré d'herbe sombre
+      // sous la ligne, puis la craie plus large et pleine
+      g.strokeStyle = 'rgba(92,64,0,0.42)';
+      g.lineWidth = 11;
+      g.stroke();
+      g.strokeStyle = '#ffffff';
+      g.lineWidth = 6;
       g.stroke();
       break;
     }
@@ -1501,9 +1512,9 @@ function keyline(g: Ctx, id: SachetId, h: Habillage, k: SachetLook) {
 export interface StickerPackArt extends PackArt {
   /**
    * R = pas de métal sur la face (encre imprimée ou autocollant) · G = brillant (0 papier · ~0,45 encre · 1 vinyle)
-   * · B = pas de métal au dos
+   * · B = pas de métal au dos. (jeu, `film.jeu`) absente : ce masque est rangé dans `masks` (voir `inkSurface`).
    */
-  stickers: Texture;
+  stickers?: Texture;
   /** la face en 2D (vignettes) : relief du nom ombré + autocollants */
   thumb: HTMLCanvasElement;
 }
@@ -1517,7 +1528,22 @@ export async function stickerPackArt(
   variant: StickerVariant,
   L: StickerLang,
   seed = 1,
-  film: { tint?: string; alloyMix?: number; habillage?: Habillage | 'nu'; moment?: EventThemeId } = {},
+  film: {
+    tint?: string;
+    alloyMix?: number;
+    habillage?: Habillage | 'nu';
+    moment?: EventThemeId;
+    /** (jeu, booster du moment) nom moulé de l'événement, sa date de fin, un logo neutre si sa teinte est libre */
+    label?: string;
+    until?: L2;
+    logo?: Logo;
+    /**
+     * (27/11, V3) sachet du JEU : le masque des autocollants est écrit dans `art.masks` (R = encre / autocollant de la
+     * face, G = brillant, B = ligne de déchirure) au lieu d'une texture de plus — la Déchirure et le Retroussé le
+     * reçoivent avec les masques — et les toiles sources sont vidées à l'envoi (`releaseSources`).
+     */
+    jeu?: boolean;
+  } = {},
 ): Promise<StickerPackArt> {
   // `film` : essais du labo — une autre teinte (les étiquettes qui la reprennent suivent), l'habillage imposé ou retiré
   // (`nu` = la passe 1 : autocollants sur l'alu nu). Par défaut : A en bandeau, B en cartouche.
@@ -1525,24 +1551,33 @@ export async function stickerPackArt(
   const ev = film.moment && (id === 'tele' || id === 'noel') ? EVENT_THEMES[film.moment] : null;
   const k: SachetLook = {
     ...SACHETS[id],
-    ...(ev ? { title: { fr: `Booster du moment · ${ev.fr}`, en: `Limited booster · ${ev.en}` }, label: ev.label, tint: ev.tint, ink: inkOf(ev.tint), logo: ev.logo as Logo } : {}),
+    ...(ev ? { title: { fr: `Booster du moment · ${ev.fr}`, en: `Limited booster · ${ev.en}` }, label: ev.label, tint: ev.tint, ink: inkOf(ev.tint), logo: ev.logo as Logo } : {}), // i18n-ok (FR et EN)
     ...(film.tint ? { tint: film.tint, ink: inkOf(film.tint) } : {}),
     ...(film.alloyMix !== undefined ? { alloyMix: film.alloyMix } : {}),
+    ...(film.label ? { label: film.label } : {}),
+    ...(film.until ? { until: film.until } : {}),
+    ...(film.logo ? { logo: film.logo } : {}),
   };
   const hab = film.habillage ?? (variant === 'a' ? 'bandeau' : 'cartouche');
+  const jeu = !!film.jeu;
+  // (jeu, perf téléphone) rend la main entre les étapes (mesuré, CPU ×4 : la pire tâche par sachet passe de 51-61 ms à
+  // moins de 50) — la roue de la boutique reste fluide pendant que les sachets suivants se dessinent en tâche de fond
+  const pause = () => (jeu ? new Promise<void>((r) => setTimeout(r, 0)) : Promise.resolve());
   await ensureFonts();
   await Promise.all(
     [`800 60px ${DISPLAY}`, `700 30px ${DISPLAY}`, `600 30px ${DISPLAY}`, `700 30px ${FONT_LABEL}`, `500 30px ${FONT_MONO}`, `400 40px ${FONT_PACK}`].map((f) => document.fonts.load(f).catch(() => undefined)),
   );
-  const art = await generatePackArt({ name: `autocollant-${id}-${seed}`, ground: k.tint, ground2: k.tint, ink: INK, foil: '#ffffff', accent: k.tint, simple: true, label: k.label, alloyMix: k.alloyMix });
+  const art = await generatePackArt({ name: `autocollant-${id}-${seed}`, ground: k.tint, ground2: k.tint, ink: INK, foil: '#ffffff', accent: k.tint, simple: true, label: k.label, alloyMix: k.alloyMix }, { releaseSources: jeu });
+  await pause();
   const F = art.front.image as HTMLCanvasElement, B = art.back.image as HTMLCanvasElement;
   const thumb = art.thumbFront ?? F;
   const fronts = [F.getContext('2d') as Ctx];
   if (thumb !== F) fronts.push(thumb.getContext('2d') as Ctx);
-  const M = makeCanvas(PW / 2, Math.round(PH / 2));
+  // (jeu) la toile des masques du sachet, pleine définition (ses soudures R / G sont recalculées par le matériau)
+  const M = jeu ? { c: art.masks.image as HTMLCanvasElement, g: (art.masks.image as HTMLCanvasElement).getContext('2d') as Ctx } : makeCanvas(PW / 2, Math.round(PH / 2));
   M.g.fillStyle = '#000';
   M.g.fillRect(0, 0, M.c.width, M.c.height);
-  M.g.scale(0.5, 0.5);
+  if (!jeu) M.g.scale(0.5, 0.5);
   const bg = B.getContext('2d') as Ctx;
   if (hab !== 'nu') {
     // la face : encre partout sauf la réserve derrière le nom moulé (dont l'ombrage reste intact)
@@ -1554,6 +1589,7 @@ export async function stickerPackArt(
     M.g.fillStyle = `rgb(255,${Math.round(INK_GLOSS * 255)},0)`;
     M.g.fill('evenodd');
   }
+  await pause();
   // la boîte des lettres moulées : même police et même réduction que le nom du sachet simple (pack.ts)
   const mg = fronts[0];
   mg.save();
@@ -1566,7 +1602,7 @@ export async function stickerPackArt(
   const name: NameBox = { top: PH * 0.5 - tm.actualBoundingBoxAscent, bot: PH * 0.5 + tm.actualBoundingBoxDescent };
   let salt = variant === 'a' ? 3 : 11;
   for (const ch of id) salt = (salt * 31 + ch.charCodeAt(0)) % 9973;
-  const P = placer(fronts, bg, M.g, seed, name, salt);
+  const P = placer(fronts, bg, M.g, seed, name, salt, !jeu);
   LAYOUTS[id][variant](P, L, k, seed);
   if (hab !== 'nu') {
     // (passe 4) les repères de déchirure ne sont plus imprimés : deux petits autocollants de papier au bout de la ligne
@@ -1574,6 +1610,7 @@ export async function stickerPackArt(
     P.put(sChevron(k, -1), PW - 30, CH + STRIP, 0, { fix: true });
   }
   if (id !== 'tele' && id !== 'noel') P.back(sBackLabel(k, L, seed), cx, PH * 0.6, id === 'bebou' ? 0 : -0.03);
+  await pause();
   if (hab !== 'nu') {
     // le dos : entièrement imprimé (après les autocollants de la face : ils écrasent le canal du dos dans le masque)
     const whole = () => {
@@ -1581,15 +1618,28 @@ export async function stickerPackArt(
       bg.rect(0, CH, PW, PH - 2 * CH);
     };
     printFace(bg, id, k, whole);
-    M.g.save();
-    M.g.globalCompositeOperation = 'lighter';
-    M.g.fillStyle = 'rgb(0,0,255)';
-    M.g.fillRect(0, CH, PW, PH - 2 * CH);
-    M.g.restore();
+    if (!jeu) {
+      M.g.save();
+      M.g.globalCompositeOperation = 'lighter';
+      M.g.fillStyle = 'rgb(0,0,255)';
+      M.g.fillRect(0, CH, PW, PH - 2 * CH);
+      M.g.restore();
+    }
   }
+  await pause();
   P.flush();
   art.front.needsUpdate = true;
   art.back.needsUpdate = true;
+  if (jeu) {
+    // B : la ligne de déchirure, à la même place que dans le sachet simple (pack.ts : 4 px centrés sur CH + 40)
+    M.g.save();
+    M.g.globalCompositeOperation = 'lighter';
+    M.g.fillStyle = 'rgb(0,0,255)';
+    M.g.fillRect(0, CH + STRIP - 2, PW, 4);
+    M.g.restore();
+    art.masks.needsUpdate = true;
+    return { ...art, thumb, inked: true };
+  }
   const stickers = new CanvasTexture(M.c);
   stickers.colorSpace = NoColorSpace;
   return {
@@ -1662,3 +1712,63 @@ function lightMaterials(art: StickerPackArt) {
 
 /** hauteur de la soudure sur la toile (pour le labo) */
 export const STICKER_CRIMP = CH;
+
+// ───────────────────────────────────────────── (27/11, V3) dans le jeu
+
+/** les boosters de la boutique qui ont leur sachet (clés de opening.ts / shop.ts) */
+const GAME_SACHETS: readonly string[] = ['gaming', 'pop', 'sport', 'monde', 'bebou'] satisfies SachetId[];
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']; // i18n-ok (étiquette dateuse, comme « DEC 2 » du labo)
+/** date de fin d'un événement sur l'étiquette dateuse : « 02/12 » · « DEC 2 » */
+function untilOf(endAt: number): L2 {
+  const d = new Date(endAt);
+  return { fr: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`, en: `${MONTHS[d.getMonth()]} ${d.getDate()}` };
+}
+
+/**
+ * Le sachet d'un booster du jeu, variante B (cartouche, décision de Tom et Hugo du 27/11), dans la langue du joueur.
+ * `ev` : le booster du moment — gabarit `moment`, nom moulé = nom de l'événement, teinte et logo de son thème
+ * (`eventThemeOf` : teinte de la palette, sinon le nom), date de fin sur l'étiquette. `null` : clé sans sachet.
+ */
+export async function gameSachetArt(key: string, L: StickerLang, ev?: { name: string; accent: string; endAt?: number } | null): Promise<StickerPackArt | null> {
+  if (ev) {
+    const th = eventThemeOf(ev);
+    let seed = 7;
+    for (const ch of ev.name) seed = (seed * 31 + ch.charCodeAt(0)) % 9973;
+    return stickerPackArt(th === 'noel' ? 'noel' : 'tele', 'b', L, seed + 1, {
+      jeu: true,
+      ...(th ? { moment: th } : { tint: ev.accent, logo: 'bebou' as const }),
+      label: ev.name,
+      ...(ev.endAt ? { until: untilOf(ev.endAt) } : {}),
+    });
+  }
+  return GAME_SACHETS.includes(key) ? stickerPackArt(key as SachetId, 'b', L, 1, { jeu: true }) : null;
+}
+
+/**
+ * (27/11, V3) SURFACE d'un sachet « Autocollant » dans le jeu = la MATIÈRE ALLÉGÉE du labo (passe 2, `lightMaterials`),
+ * lue dans les masques du sachet (`inked`) : R = encre / autocollant de la face, G = brillant ; le dos est imprimé partout
+ * sauf sur les soudures, calculées depuis la hauteur (plus de masque R / G des soudures, ni carte de hauteur, ni grain
+ * du film, ni vernis). `mk` = lecture des masques, `u` = UV, `nrm` = lecture de la carte de normales (plis + nom moulé
+ * sur la face). `crans` : les crans des soudures (l'ancien masque G), pour la fuite de lumière des scènes.
+ */
+export function inkSurface(mk: N, u: N, side: 0 | 1, nrm?: N | null) {
+  const seamV = CH / PH;
+  const seam: N = smoothstep(0.5 - seamV - 0.004, 0.5 - seamV, (u as N).y.sub(0.5).abs());
+  const crans: N = seam.mul(step(fract((u as N).x.mul(PW / 6)), 0.5));
+  const cover: N = side === 0 ? (mk as N).r.mul(seam.oneMinus()) : seam.oneMinus();
+  const gloss: N = side === 0 ? (mk as N).g : float(INK_GLOSS);
+  const rx: N = sin(positionLocal.x.mul(1600)).mul(0.6).mul(seam);
+  const cn: N = nrm ? (nrm as N).xyz.mul(2).sub(1) : vec3(0, 0, 1);
+  return {
+    seam,
+    crans,
+    cover,
+    normal: normalMap(encodeNormal(vec3(cn.x.add(rx), cn.y, cn.z).normalize())) as N,
+    metal: float(1).sub(cover) as N,
+    rough: mix(mix(float(0.3), float(0.44), seam), mix(float(0.82), float(0.38), gloss), cover) as N,
+    /** l'alu se teinte sous le film, l'encre et le papier gardent leur couleur */
+    tint: (col: N): N => mix((col as N).mul(PLASTIC_TINT), col, cover),
+    /** couverture et brillant seuls (mini-boosters de la roue) */
+    gloss,
+  };
+}

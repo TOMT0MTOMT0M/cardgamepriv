@@ -108,8 +108,9 @@ export interface SweepO {
 /**
  * NIVEAUX des sons cuits (tous à −6 dBFS de crête) : étalonnés par mesure (sonie pondérée A, tools/ du chantier son V2)
  * pour qu'un appel `tick(1, 0.25)`, `thump(0.6)`, `chime(2, 0.22)`… garde la place qu'il avait dans le mix.
+ * (27/11) `peel` / `seal` (livre `ouvertures`) : même sonie que `foil` / `tick` à volume égal (mesure 350 Hz–6 kHz).
  */
-const LV = { ui: 0.16, tick: 0.85, air: 1.25, paper: 2.2, foil: 3.2, land: 1.2, thud: 1.5, boom: 1.1, chimeS: 6.5, chimeM: 5.6, chimeL: 6.2, note: 1.9, coin: 2, crack: 3.5 };
+const LV = { ui: 0.16, tick: 0.85, air: 1.25, paper: 2.2, foil: 3.2, land: 1.2, thud: 1.5, boom: 1.1, chimeS: 6.5, chimeM: 5.6, chimeL: 6.2, note: 1.9, coin: 2, crack: 3.5, peel: 3, seal: 0.75 };
 
 /**
  * (11/11) COULEUR SONORE PAR PACK : le même geste, une matière un peu différente selon le booster — alu plus vif et
@@ -892,6 +893,43 @@ export class Sfx {
   }
 
   /**
+   * (27/11) Film qui se DÉCOLLE le long d'un pli (Retroussé) : un morceau de la texture `peel` (livre `ouvertures`,
+   * cuit à la demande). Même API que `tear` ; tant que le livre n'est pas cuit, c'est la déchirure qui joue.
+   */
+  peel(dur = 0.3, vol = 0.05) {
+    const tex = this.bank.get('peel')?.[0];
+    if (tex) {
+      const d = Math.min(dur, tex.duration - 0.2);
+      if (this.play('peel', { vol: vol * LV.peel, dur: d, offset: Math.random() * (tex.duration - d - 0.1), fadeIn: 0.004, rate: vary(0.05) * this.color.foil, wet: 0.05 })) return;
+    }
+    this.tear(dur, vol);
+  }
+
+  /**
+   * (27/11) Une soudure qui cède (Retroussé : verrou, crans latéraux) : crépitements serrés et membrane du film. Même
+   * API que `tick` (`pitch` : hauteur relative), sans son débit limité (la scène espace déjà les claquements) ; tant que
+   * le livre `ouvertures` n'est pas cuit, c'est le tic qui joue.
+   */
+  seal(pitch = 1, vol = 0.25, pan = 0) {
+    const rate = Math.max(0.5, Math.min(2, pitch));
+    if (!this.play('seal', { rate, vol: vol * LV.seal * Math.pow(rate, 0.4), pan, wet: 0.06 })) this.tick(pitch, vol, pan);
+  }
+
+  /**
+   * (27/11) Déchirure glacée (livre `ouvertures`) : la glace se fend sous le doigt (`n` = 1er, 2e toucher : un peu
+   * plus grave et plus fort à chaque fois) ; repli : le craquement de la banque principale.
+   */
+  iceCrack(n = 1, vol = 0.3, pan = 0) {
+    if (!this.play('iceCrack', { rate: 1.08 - 0.08 * n, vol: vol * LV.crack * (0.85 + 0.15 * n), pan, bus: 'reward', wet: 0.18 })) this.crack(vol);
+  }
+  /** le bloc et le sachet gelé éclatent ; repli : craquement + impact */
+  iceShatter(vol = 0.4) {
+    if (this.play('iceShatter', { vol: vol * LV.crack, bus: 'reward', wet: 0.22 })) return;
+    this.crack(vol);
+    this.thump(0.5);
+  }
+
+  /**
    * Impact (pose, payoff), selon la force : « pat » d'une carte (vol < 0,36) · coup feutré (3★–4★) · grand impact
    * (5★–6★). Chacun garde sa couche d'harmoniques 150–700 Hz : le grave « suggéré » qu'un téléphone sait rendre.
    */
@@ -904,12 +942,13 @@ export class Sfx {
   /**
    * Carillon de récompense : bol feutré, plus riche et plus long selon la rareté. `base` est CALÉE sur la gamme (sol
    * pentatonique, transposée pendant la 6★) ; vélocité ±2 dB, jamais de désaccord. 1★ : pas de réverbe.
+   * `pan` −1..1 (V3, lot 10) : position gauche / droite (le Pack Battle fait sonner le camp qui frappe).
    */
-  chime(tier = 2, vol = 0.22, base = 392, at = 0) {
+  chime(tier = 2, vol = 0.22, base = 392, at = 0, pan = 0) {
     const hz = quantize(base, this.transpose);
     const b = hz < 555 ? CHIME_BASES[0] : CHIME_BASES[1];
     const size = tier <= 2 ? 'S' : tier <= 4 ? 'M' : 'L';
-    const ok = this.play(`chime${size}${b}`, { rate: hz / b, vol: vol * LV[`chime${size}`] * varyDb(2), at, vary: false, bus: tier >= 5 ? 'event' : 'reward', wet: tier <= 0 ? 0 : 0.4 });
+    const ok = this.play(`chime${size}${b}`, { rate: hz / b, vol: vol * LV[`chime${size}`] * varyDb(2), at, vary: false, bus: tier >= 5 ? 'event' : 'reward', wet: tier <= 0 ? 0 : 0.4, pan });
     if (!ok) this.chimeSynth(tier, vol, base, at);
   }
 

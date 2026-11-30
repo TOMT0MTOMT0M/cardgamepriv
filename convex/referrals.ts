@@ -1,11 +1,11 @@
 import { fe } from '../src/core/errors';
+import { regenOf } from '../src/core/abo';
 import { v, ConvexError } from 'convex/values';
 import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
 import { getUserByToken, requireUser } from './auth';
 import { notify, scheduleReserveFull } from './push';
 import { patchLive } from './liveUser';
-import { applyRegen } from '../src/core/packRegen';
 import { REFERRAL } from '../src/core/referral';
 import { fm } from '../src/core/msgs';
 
@@ -62,7 +62,7 @@ export async function addPacks(ctx: MutationCtx, userId: Id<'users'>, n: number)
   const u = await ctx.db.get(userId);
   if (!u) return;
   const now = Date.now();
-  const regen = applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil);
+  const regen = regenOf(u, now);
   await ctx.db.patch(userId, { packBalance: regen.balance + n, packRegenAt: regen.regenAt });
   await scheduleReserveFull(ctx, userId);
 }

@@ -7,8 +7,9 @@ import type { Doc, Id } from '../../../convex/_generated/dataModel';
 import type { RarityId } from '../rarity';
 import type { MissionsState } from '../missions';
 import type { StreakState } from '../streak';
-import { InvMirror, shouldRebase } from './invDiff';
-import { clearInv, invKeyOf, loadInv, saveInv, type InvWhy, type KeptInv } from './invStore';
+import { InvMirror, shouldRebase, type InvRow } from './invDiff';
+import { ONLINE_MS } from '../online';
+import { clearInv, invKeyOf, loadFriendInv, loadInv, saveFriendInv, saveInv, type InvWhy, type KeptInv } from './invStore';
 
 /** réponse de `economy.state` */
 export type EcoRaw = NonNullable<(typeof api.economy.state)['_returnType']>;
@@ -47,11 +48,16 @@ export interface MeProfile {
   /** recharge des boosters (src/core/packRegen.ts) : réserve stockée + départ du minuteur */
   packStored?: number;
   packRegenAt?: number;
+  /** (20/11) réserve maximale : 15, ou 20 pour un abonné (src/core/abo.ts) */
+  packCap?: number;
   /** (ouverture 07/11) recharge ×2 jusqu'à cet instant */
   boostUntil?: number;
   nextPackAt?: number | null;
   /** pity 6★ (src/core/pity.ts) */
   pityCount?: number;
+  /** (V3, packs événement) réserve du booster d'événement enregistrée, et sa réserve maximale (3, 5 pour un abonné) */
+  ev?: { id: string; n: number; at: number; ahead?: number };
+  evCap?: number;
   /** envies (ids de cartes) */
   wishlist?: string[];
   wishFams?: string[];
@@ -70,6 +76,8 @@ export interface MeProfile {
   guideSeen?: boolean;
   /** (13/11) tour des nouveautés V2 déjà joué ; testeur du lien V2 */
   v2TourSeen?: boolean;
+  /** (30/11) tour des nouveautés V3 déjà joué ; absent : serveur d'avant, on ne force rien */
+  v3TourSeen?: boolean;
   tester?: boolean;
   /** (15/11) déjà amené d'office à « Personnaliser mon profil » ; absent : serveur d'avant, on ne force rien */
   atelierSeen?: boolean;
@@ -120,6 +128,12 @@ export interface PackRequestArgs {
   eventId?: Id<'packEvents'>;
 }
 
+/** (V3, piste Convex 9) sorte d'un booster (même clé que convex/packs.ts, sortKey) : un booster scellé d'avance par sorte */
+function sortOf(p: { packKind?: 'theme' | 'bebou'; themeId?: string; eventId?: string } | undefined): string {
+  if (p?.eventId) return `e:${p.eventId}`;
+  return (p?.packKind ?? 'bebou') === 'theme' ? `t:${p?.themeId ?? ''}` : 'b';
+}
+
 export interface NetState {
   configured: boolean;
   /** vrai dès la première réponse du serveur (profil) */
@@ -168,8 +182,8 @@ type Listener = (state: NetState) => void;
 /** Profil sans les champs qui changent à chaque battement de cœur sans rien changer à l'écran. */
 const userSig = (u: MeProfile | null) => (u ? JSON.stringify({ ...u, nextDailyClaimAt: 0 }) : '');
 /** Amis sans `lastSeenAt` (change à chaque battement) ni l'ordre qui en découle. */
-/** « en ligne » = vu depuis moins de 6 min (même fenêtre que convex/users.ts, ONLINE_WINDOW_MS) */
-const ONLINE_WINDOW_MS = 6 * 60 * 1000;
+/** « en ligne » = vu depuis moins de 12 min (V3, même fenêtre que le serveur : src/core/online.ts) */
+const ONLINE_WINDOW_MS = ONLINE_MS;
 const friendsSig = (fs: FriendPresence[]) =>
   fs
     .map((f) => JSON.stringify([f._id, f.displayName, f.username, f.avatarUrl ?? '', f.totalPacksOpened, f.online, f.statusText ?? '', f.cos ?? null]))
@@ -187,6 +201,8 @@ if (typeof window !== 'undefined') (window as unknown as { __netEmits?: () => nu
 
 class GameNetClient {
   private client: ConvexClient | null = null;
+  /** démo : adresse du serveur, client créé seulement au premier envoi de diagnostic */
+  private lazyUrl: string | null = null;
   private sessionToken: string | null = null;
   private unsubscribers: Array<() => void> = [];
   /** fil d'activité complet (`feed.recent`) : demandé par le HUD du labo ; le jeu lit `feed.bigPulls` (repli : le fil) */
@@ -237,6 +253,13 @@ class GameNetClient {
 
     const convexUrl = (import.meta.env.VITE_CONVEX_URL as string | undefined)?.trim();
     if (!convexUrl) {
+      return;
+    }
+    // (audit perf 28/11) démo (`?demo`, backend local) : ce module est chargé quand même (diagnostic) — plus de
+    // WebSocket ni d'abonnements pour rien (3 à 5 exécutions serveur par démo lancée, table `presence` lue en entier) ;
+    // le client n'est créé qu'au premier envoi de diagnostic (`pushLabFeedback`)
+    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo')) {
+      this.lazyUrl = convexUrl;
       return;
     }
 
@@ -425,13 +448,9 @@ class GameNetClient {
       this.unsubscribers.push(u);
     }
 
-    // 2. Pre-rolled sealed booster (0ms tear/light-leak ready in RAM)
-    this.unsubscribers.push(
-      this.client.onUpdate(api.packs.getSealedPack, tokenArg, (pack) => {
-        this.state.sealedPack = pack ?? null;
-        this.emit();
-      }),
-    );
+    // 2. Pre-rolled sealed booster (0ms tear/light-leak ready in RAM) — (V3, piste Convex 9) lus UNE fois (plus
+    // d'abonnement : il se relançait deux fois par booster) ; ensuite, chaque mutation des boosters dit ce qui est scellé
+    if (hasToken) void this.loadSealed(tokenArg);
 
     // 2 bis. (ouverture 07/11) compte à rebours + remise à zéro (aussi sans être connecté) ; un serveur qui n'a pas
     // encore cette requête répond par une erreur : on reste sans compte à rebours
@@ -846,6 +865,7 @@ class GameNetClient {
     // 4 min (convex/users.ts, SEEN_EVERY_MS) — 6 appels sur 7 ne servaient à rien. « En ligne » = vu depuis moins de
     // 6 min : il faut un battement au plus toutes les 6 − 4 = 2 min pour qu'un joueur actif ne paraisse jamais
     // hors ligne (une ouverture de booster décale l'écriture suivante) → 110 s, 3 fois moins d'appels.
+    // (V3, piste 10) écriture au plus toutes les 10 min, fenêtre de 12 min (src/core/online.ts) : même écart de 2 min.
     beat();
     this.beatNow = beat;
     this.heartbeatTimer = window.setInterval(beat, 110_000);
@@ -938,6 +958,10 @@ class GameNetClient {
   public async markV2TourSeen() {
     if (this.client && this.sessionToken) await this.client.mutation(api.users.markV2TourSeen, { sessionToken: this.sessionToken }).catch(() => undefined);
   }
+  /** (30/11) tour des nouveautés V3 lancé : plus jamais rejoué sur ce compte */
+  public async markV3TourSeen() {
+    if (this.client && this.sessionToken) await this.client.mutation(api.users.markV3TourSeen, { sessionToken: this.sessionToken }).catch(() => undefined);
+  }
   /** (15/11) amené d'office à « Personnaliser mon profil » : plus jamais sur ce compte */
   public async markAtelierSeen() {
     if (this.client && this.sessionToken) await this.client.mutation(api.users.markAtelierSeen, { sessionToken: this.sessionToken }).catch(() => undefined);
@@ -963,6 +987,8 @@ class GameNetClient {
     clearTimeout(this.invSaveT);
     void clearInv();
     this.state.sealedPack = null;
+    this.ahead.clear();
+    this.series.clear();
     this.setupSubscriptions();
     this.emit();
   }
@@ -999,6 +1025,15 @@ class GameNetClient {
     });
     // un pack scellé non ouvert est rendu tel quel (anti-reroll côté serveur aussi)
     if (this.state.sealedPack) return shape(this.state.sealedPack);
+    // (V3, piste Convex 9) le booster de cette sorte scellé d'avance par l'ouverture précédente : aucun appel
+    const k = sortOf(req);
+    const ahead = this.ahead.get(k);
+    if (ahead) {
+      this.ahead.delete(k);
+      this.state.sealedPack = ahead;
+      this.emit();
+      return shape(ahead);
+    }
     if (!this.client || !this.sessionToken) {
       throw new Error('Non connecté');
     }
@@ -1015,6 +1050,11 @@ class GameNetClient {
   public async preparePacks(req: PackRequestArgs | undefined, count: number): Promise<Doc<'packOpens'>[]> {
     if (!this.client || !this.sessionToken) throw new Error('Non connecté');
     const packs = await this.client.mutation(api.packs.preparePacks, { sessionToken: this.sessionToken, ...(req ?? {}), count });
+    // (piste 9) le serveur range dans la série le booster d'avance de cette sorte : il n'est plus « d'avance »
+    for (const p of packs) {
+      this.series.add(p._id);
+      for (const [k, a] of this.ahead) if (a._id === p._id) this.ahead.delete(k);
+    }
     if (packs[0]) {
       this.state.sealedPack = packs[0];
       this.emit();
@@ -1034,17 +1074,56 @@ class GameNetClient {
   /**
    * Confirms the reveal at the end of the 3D pack opening animation,
    * crediting cards to the binder and broadcasting Rare+/Mythic pulls to friends.
+   * (V3, piste Convex 9) par `openPack` : le crédit scelle aussi d'avance le booster suivant de la même sorte (sauf
+   * pendant une série dont d'autres boosters attendent) ; serveur pas encore à jour : `revealPack`, comme avant.
    */
   public async revealPack(packId?: Id<'packOpens'>) {
     const targetId = packId ?? this.state.sealedPack?._id;
     if (!targetId || !this.client || !this.sessionToken) return null;
-    const revealed = await this.client.mutation(api.packs.revealPack, {
-      sessionToken: this.sessionToken,
-      packId: targetId,
-    });
+    this.series.delete(targetId);
+    let revealed: Doc<'packOpens'>;
+    if (this.openPackOk) {
+      try {
+        const r = await this.client.mutation(api.packs.openPack, { sessionToken: this.sessionToken, packId: targetId, next: this.series.size === 0 });
+        revealed = r.pack;
+        if (r.next && r.next.status === 'sealed') this.ahead.set(sortOf(r.next), r.next);
+      } catch (e) {
+        if (!/Could not find public function/i.test(String((e as Error)?.message ?? e))) throw e;
+        this.openPackOk = false;
+        revealed = await this.client.mutation(api.packs.revealPack, { sessionToken: this.sessionToken, packId: targetId });
+      }
+    } else revealed = await this.client.mutation(api.packs.revealPack, { sessionToken: this.sessionToken, packId: targetId });
     this.forgetSealed([targetId]);
     this.emit();
     return revealed;
+  }
+
+  /** (V3, packs événement) acheter un booster d'événement : il rejoint la réserve de l'événement */
+  public async buyEventPack(eventId: Id<'packEvents'>): Promise<number> {
+    if (!this.client || !this.sessionToken) throw new Error('Non connecté');
+    return (await this.client.mutation(api.packs.buyEventPack, { sessionToken: this.sessionToken, eventId })).packs;
+  }
+
+  /** (V3, piste 9) boosters scellés au démarrage : abandonnés (rouverts d'abord) et scellés d'avance (un par sorte) */
+  private async loadSealed(tokenArg: { sessionToken?: string }) {
+    if (!this.client) return;
+    let rows: Doc<'packOpens'>[];
+    try {
+      rows = await this.client.query(api.packs.sealedMine, tokenArg);
+    } catch {
+      // serveur pas encore à jour : l'ancienne requête, une fois
+      rows = await this.client.query(api.packs.getSealedPack, tokenArg).then((p) => (p ? [p] : [])).catch(() => []);
+    }
+    if (this.sessionToken !== tokenArg.sessionToken) return;
+    // (reconnexion pendant une ouverture : le booster en cours reste le booster en cours)
+    const inUse = this.state.sealedPack && rows.some((p) => p._id === this.state.sealedPack!._id) ? this.state.sealedPack : null;
+    this.ahead.clear();
+    for (const p of rows) if (p.ahead && p._id !== inUse?._id && !this.ahead.has(sortOf(p))) this.ahead.set(sortOf(p), p);
+    const next = inUse ?? rows.find((p) => !p.ahead) ?? null;
+    if (this.state.sealedPack?._id !== next?._id) {
+      this.state.sealedPack = next;
+      this.emit();
+    }
   }
 
   /**
@@ -1053,7 +1132,13 @@ class GameNetClient {
    */
   private forgetSealed(ids: string[]) {
     if (this.state.sealedPack && ids.includes(this.state.sealedPack._id)) this.state.sealedPack = null;
+    for (const id of ids) this.series.delete(id);
+    for (const [k, a] of this.ahead) if (ids.includes(a._id)) this.ahead.delete(k);
   }
+  /** (V3, piste Convex 9) boosters scellés d'avance, un par sorte (`sortOf`) ; boosters d'une série pas encore crédités */
+  private ahead = new Map<string, Doc<'packOpens'>>();
+  private series = new Set<string>();
+  private openPackOk = true;
 
   // ─────────────────────────────── échanges
   private requireToken(): string {
@@ -1064,40 +1149,76 @@ class GameNetClient {
   /** Collection d'un ami (pour composer un échange). */
   public async userCollection(userId: Id<'users'>): Promise<Array<{ cardId: string; rarity: RarityId; count: number; bestMintNumber: number }>> {
     if (!this.client) return [];
-    // (v2.1.32, coût Convex, piste 3) copie par ami gardée le temps de la session, suivie par différence
+    type Out = Array<{ cardId: string; rarity: RarityId; count: number; bestMintNumber: number }>;
+    const client = this.client;
+    // (v2.1.32, coût Convex, piste 3) copie par ami suivie par différence ; (V3) gardée aussi sur l'appareil
+    // (invStore.ts, 10 amis au plus) : rouvrir un profil un autre jour ne relit plus toute la collection (jusqu'à 6,5 Mo)
     try {
-      const kept = this.friendInv.get(userId);
+      const kept = this.friendInv.get(userId) ?? (await this.friendFromDevice(userId));
       if (kept) {
-        const d = await this.client.query(api.inventory.userCollectionSince, { userId, since: kept.since() });
+        const d = await client.query(api.inventory.userCollectionSince, { userId, since: kept.m.since() });
         if (!d.more) {
-          kept.apply(d);
-          return kept.cards as Array<{ cardId: string; rarity: RarityId; count: number; bestMintNumber: number }>;
+          const changed = kept.m.apply(d);
+          this.keepFriend(userId, kept);
+          void saveFriendInv(userId, kept.at, changed ? kept.m.dump() : undefined);
+          return kept.m.cards as Out;
         }
       }
-      const r = await this.client.query(api.inventory.userCollectionSince, { userId });
       const m = new InvMirror();
-      m.reset((r.full ?? []).flat());
-      this.friendInv.delete(userId);
-      this.friendInv.set(userId, m);
-      if (this.friendInv.size > 30) this.friendInv.delete(this.friendInv.keys().next().value!);
-      return m.cards as Array<{ cardId: string; rarity: RarityId; count: number; bestMintNumber: number }>;
+      m.reset(await this.friendFull(userId));
+      const entry = { m, at: Date.now() };
+      this.keepFriend(userId, entry);
+      void saveFriendInv(userId, entry.at, m.dump());
+      return m.cards as Out;
     } catch {
       // serveur d'avant v2.1.32 (mise en ligne en cours)
       const r = await this.client.query(api.inventory.userCollectionSlim, { userId, parts: true });
       return 'parts' in r ? r.parts.flat() : r;
     }
   }
-  private friendInv = new Map<string, InvMirror>();
+  /** copies des collections d'amis ouvertes pendant la session (`at` : dernière lecture complète, filet de 30 jours) */
+  private friendInv = new Map<string, { m: InvMirror; at: number }>();
+  private keepFriend(userId: string, e: { m: InvMirror; at: number }) {
+    this.friendInv.delete(userId);
+    this.friendInv.set(userId, e);
+    if (this.friendInv.size > 30) this.friendInv.delete(this.friendInv.keys().next().value!);
+  }
+  private async friendFromDevice(userId: string): Promise<{ m: InvMirror; at: number } | null> {
+    const s = await loadFriendInv(userId);
+    if (!s) return null;
+    const m = new InvMirror();
+    m.reset(s.rows);
+    return { m, at: s.at };
+  }
+  /**
+   * Collection entière d'un ami : (V3) par pages (`cursor`, convex/inventory.ts USER_PAGE), remises dans l'ordre de
+   * création ; serveur d'avant la V3 (argument inconnu) : en un appel, comme avant.
+   */
+  private async friendFull(userId: Id<'users'>): Promise<InvRow[]> {
+    const client = this.client!;
+    let first;
+    try {
+      first = await client.query(api.inventory.userCollectionSince, { userId, cursor: null });
+    } catch {
+      return ((await client.query(api.inventory.userCollectionSince, { userId })).full ?? []).flat();
+    }
+    const got: Array<InvRow & { t?: number }> = [...(first.page ?? [])];
+    let cursor = first.cursor;
+    let done = first.done ?? true;
+    for (let i = 0; !done && cursor && i < 50; i++) {
+      const p = await client.query(api.inventory.userCollectionSince, { userId, cursor });
+      got.push(...(p.page ?? []));
+      cursor = p.cursor;
+      done = p.done ?? true;
+    }
+    got.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+    return got.map(({ t: _t, ...r }) => r);
+  }
 
   /** (v1.0.9) « Chercher un propriétaire » : joueurs qui possèdent la carte (hors moi). */
   public async cardOwners(cardId: string) {
     if (!this.client) return [];
     return await this.client.query(api.trades.owners, { sessionToken: this.sessionToken ?? undefined, cardId });
-  }
-
-  /** Contrat façon CS:GO : brûle des doublons d'une étoile contre une carte de l'étoile au-dessus (src/core/contracts.ts). */
-  public async signContract(rarity: RarityId, items: Array<{ cardId: string; count: number }>) {
-    return await this.client!.mutation(api.contracts.sign, { sessionToken: this.requireToken(), rarity, items });
   }
 
   public async proposeTrade(toUserId: Id<'users'>, offered: TradeItem[], requested: TradeItem[], note?: string) {
@@ -1209,7 +1330,8 @@ class GameNetClient {
     await this.client!.mutation(api.push.unsubscribe, { sessionToken: this.requireToken(), endpoint });
   }
   public async pushSetPrefs(prefs: string[]) {
-    await this.client!.mutation(api.push.setPrefs, { sessionToken: this.requireToken(), prefs: prefs as never });
+    // (V3) `full` : ces réglages montrent tous les types, la liste fait foi pour les nouveaux (convex/push.ts, PREFS_V3)
+    await this.client!.mutation(api.push.setPrefs, { sessionToken: this.requireToken(), prefs: prefs as never, full: true });
   }
   public async pushTest() {
     return await this.client!.mutation(api.push.sendTest, { sessionToken: this.requireToken() });
@@ -1306,6 +1428,11 @@ class GameNetClient {
     entries: Array<{ id: string; title: string; category: string; vote: number; note: string; updatedAt?: string | null }>;
     meta: { backend?: string; userAgent?: string; quality?: string; dpr?: number };
   }) {
+    // (adresse relue dans import.meta.env, constante au build : sans serveur — comparateur /miroir/ — ce code et la
+    // bibliothèque Convex disparaissent du build)
+    const url = (import.meta.env.VITE_CONVEX_URL as string | undefined)?.trim();
+    if (!url) throw new Error('Serveur non configuré (VITE_CONVEX_URL)');
+    if (!this.client && this.lazyUrl) this.client = new ConvexClient(url);
     if (!this.client) throw new Error('Serveur non configuré (VITE_CONVEX_URL)');
     return await this.client.mutation(api.labFeedback.submit, { ...args, sessionToken: this.sessionToken ?? undefined });
   }

@@ -1,4 +1,5 @@
 import { v, ConvexError } from 'convex/values';
+import { regenOf } from '../src/core/abo';
 import { makeFunctionReference } from 'convex/server';
 import { action, internalMutation, internalQuery, mutation, query, type ActionCtx, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
@@ -9,11 +10,11 @@ import { catalogCard, rarityValidator, RARITY_LABEL, type RarityId } from './car
 import { addCoins, takeCards } from './econLib';
 import { give } from './admin';
 import { addPacks } from './referrals';
-import { applyRegen } from '../src/core/packRegen';
 import { SURVEY_ID } from '../src/core/survey';
 import { seenAtAll, syncPresence } from './presence';
 import { fm } from '../src/core/msgs';
 import { invOf } from './inventory';
+import { ONLINE_MS } from '../src/core/online';
 
 /**
  * DASHBOARD ADMIN (V2, 10/11) — page /admin/ (src/admin/), réservée à l'équipe : Tom et Hugo (users.isAdmin ou
@@ -25,7 +26,7 @@ import { invOf } from './inventory';
  * servent toujours aux lanceurs. Coût : rien en temps réel — le dashboard lit à la demande (bouton « Actualiser »).
  */
 
-const ONLINE_MS = 5 * 60_000;
+// (V3, piste 10) même fenêtre que le jeu (12 min, la présence n'est plus écrite qu'au plus toutes les 10 min)
 const DAY = 86_400_000;
 
 /**
@@ -70,7 +71,7 @@ async function player(ctx: QueryCtx | MutationCtx, id: Id<'users'>) {
   return u;
 }
 
-const packsNow = (u: Doc<'users'>, now: number) => applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil).balance;
+const packsNow = (u: Doc<'users'>, now: number) => regenOf(u, now).balance;
 
 /** Qui suis-je ? null = pas connecté ou pas de l'équipe (la page affiche alors l'écran « accès refusé »). */
 export const whoami = query({

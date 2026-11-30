@@ -1,0 +1,308 @@
+# Noms à ajouter à la main : personnages, objets, candidats, épreuves… qui n'ont pas de page Wikipédia à eux.
+# Une ligne = Nom ; Émission ; Type ; Remarque ; Nom d'usage à l'écran ; Page Wikipédia. Gemini peut remplir CETTE liste : des noms, jamais d'adresses d'images.
+# Un nom déjà trouvé par « liste » n'est pas doublé, il reçoit seulement la remarque.
+Père Fouras ; Fort Boyard ; personnage ;  ; 
+Passe-Partout ; Fort Boyard ; personnage ; demandé en 6★ par tchoupiv2 ; 
+Passe-Muraille ; Fort Boyard ; personnage ;  ; 
+La Boule ; Fort Boyard ; personnage ;  ; 
+Félindra ; Fort Boyard ; personnage ;  ; 
+Claude Dartois ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme et Fhasa ; 
+Teheiura ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; 
+Moundir ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; 
+Freddy Boucher ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Freddy
+Grégoire Delachaux ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Grégoire
+Clémence Castel ; Koh-Lanta ; candidat ; demandée en 6★ par Judepomme ; 
+Jade Handi ; Koh-Lanta ; candidat ; demandée en 6★ par Judepomme ; Jade
+Ugo Lartiche ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Ugo
+Philippe Duron ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme (« Philippe » : gagnant 2010, à confirmer, sinon Philippe Bizet) ; Philippe
+Didier ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 14) ; 
+Patrice et Justine ; L'amour est dans le pré ; candidat ; demandés en 6★ par Judepomme (saison 18) ; 
+Gilou ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 19, Gilles dit Gilou) ; Gilles
+Jean-Louis ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 21) ; 
+Thierry ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saisons 10 et 17) ; 
+Éloi Spinnler ;  ; chef ; demandé en 6★ par Outplay (aucune émission trouvée, pas vu dans Top Chef : plutôt album Chefs ?) ; 
+Karine Le Marchand ;  ;  ; demandée en 6★ par Judepomme ; 
+Mosimann ;  ;  ; demandé en 6★ par Judepomme (« ? ») ; 
+Yann Barthès ;  ;  ; demandé en 6★ par Peluche ; 
+Stéphane Bern ;  ;  ; demandé en 6★ par kuzkette ; 
+Jamy Gourmaud ;  ;  ; demandé en 6★ par Azorod ; 
+Nikos Aliagas ;  ; animateur ;  ; 
+Totem d'immunité ; Koh-Lanta ; objet ;  ; 
+Boule noire ; Motus ; objet ;  ; 
+# Étoffement du 30/11 (idées de Claude)
+Épreuve des poteaux ; Koh-Lanta ; épreuve ;  ; 
+Collier d'immunité ; Koh-Lanta ; objet ;  ; 
+Épreuve d'orientation ; Koh-Lanta ; épreuve ;  ; 
+Conseil de Koh-Lanta ; Koh-Lanta ; lieu ;  ; 
+Tribu rouge ; Koh-Lanta ; tribu ;  ; rouges
+Tribu jaune ; Koh-Lanta ; tribu ;  ; jaunes
+Wendy Gervois ; Koh-Lanta ; candidat ;  ; Wendy
+Sam Haliti ; Koh-Lanta ; candidat ;  ; Sam
+Loïc Riochet ; Koh-Lanta ; candidat ;  ; Loïc
+Coumba Baradji ; Koh-Lanta ; candidat ;  ; 
+Christelle Gauzet ; Koh-Lanta ; candidat ;  ; 
+Alexandra Pornet ; Koh-Lanta ; candidat ;  ; 
+Naoil Tita ; Koh-Lanta ; candidat ;  ; 
+Candice Boisson ; Koh-Lanta ; candidat ;  ; 
+Bertrand Bolle ; Koh-Lanta ; candidat ;  ; Bertrand
+Pascal Salviani ; Koh-Lanta ; candidat ;  ; 
+Clémentine Jullien ; Koh-Lanta ; candidat ;  ; 
+Javier Rodriguez ; Koh-Lanta ; candidat ;  ; 
+Dylan Thiry ; Koh-Lanta ; candidat ;  ; 
+Passe-Temps ; Fort Boyard ; personnage ;  ; 
+Passe-Trappe ; Fort Boyard ; personnage ;  ; 
+Lady Boo ; Fort Boyard ; personnage ;  ; 
+Mister Boo ; Fort Boyard ; personnage ;  ; 
+Blanche ; Fort Boyard ; personnage ;  ; 
+Rouge ; Fort Boyard ; personnage ;  ; 
+Willy Rovelli ; Fort Boyard ; personnage ;  ; 
+Cendrine Dominguez ; Fort Boyard ; animateur ;  ; 
+Salle du trésor ; Fort Boyard ; lieu ;  ; 
+Tigres de Fort Boyard ; Fort Boyard ; personnage ;  ; 
+Boyard ; Fort Boyard ; objet ;  ; 
+Clepsydre ; Fort Boyard ; objet ;  ; 
+Clé de Fort Boyard ; Fort Boyard ; objet ;  ; 
+Camion de C'est pas sorcier ; C'est pas sorcier ; objet ;  ; camion
+Marcel ; C'est pas sorcier ; personnage ;  ; 
+Maquette de C'est pas sorcier ; C'est pas sorcier ; objet ;  ; maquette
+La Voix ; Secret Story ; personnage ;  ; 
+Buzz de Secret Story ; Secret Story ; objet ;  ; 
+Maison des secrets ; Secret Story ; lieu ;  ; 
+Vincent Queijo ; Secret Story ; candidat ;  ; 
+Benoît Dubois ; Secret Story ; candidat ;  ; 
+Émilie Nef Naf ; Secret Story ; candidat ;  ; 
+Senna Hammou ; Secret Story ; candidat ;  ; Senna
+Amélie Neten ; Secret Story ; candidat ;  ; 
+Aurélie Van Daelen ; Secret Story ; candidat ;  ; 
+Ayem Nour ; Secret Story ; candidat ;  ; 
+Leila Ben Khalifa ; Secret Story ; candidat ;  ; 
+Julie Ricci ; Secret Story ; candidat ;  ; 
+Piscine du Loft ; Loft Story ; lieu ;  ; 
+Jean-Édouard Lipa ; Loft Story ; candidat ;  ; 
+Kenza Braiga ; Loft Story ; candidat ;  ; 
+Laure de Lattre ; Loft Story ; candidat ;  ; 
+Christophe Mercy ; Loft Story ; candidat ;  ; 
+Julien Tanti ; Les Marseillais ; candidat ;  ; 
+Jessica Thivenin ; Les Marseillais ; candidat ;  ; 
+Manon Marsault ; Les Marseillais ; candidat ;  ; 
+Thibault Garcia ; Les Marseillais ; candidat ;  ; 
+Maeva Ghennam ; Les Marseillais ; candidat ;  ; 
+Carla Moreau ; Les Marseillais ; candidat ;  ; 
+Kevin Guedj ; Les Marseillais ; candidat ;  ; 
+Paga ; Les Marseillais ; candidat ;  ; 
+Adixia ; Les Marseillais ; candidat ;  ; 
+Nikola Lozina ; Les Marseillais ; candidat ;  ; 
+Shanna Kress ; Les Anges ; candidat ;  ; 
+Thomas Vergara ; Les Anges ; candidat ;  ; 
+Aurélie Dotremont ; Les Anges ; candidat ;  ; 
+Vivian Grimigni ; Les Anges ; candidat ;  ; 
+Milla Jasmine ; Les Princes de l'amour ; candidat ;  ; 
+Illan Castronovo ; La Villa des cœurs brisés ; candidat ;  ; Illan
+Lucie Anak ; La Villa des cœurs brisés ; candidat ;  ; Lucie
+Ève Angeli ; La Ferme Célébrités ; candidat ;  ; 
+Massimo Gargia ; La Ferme Célébrités ; candidat ;  ; 
+Vincent McDoom ; La Ferme Célébrités ; candidat ;  ; 
+Cindy Sander ; Nouvelle Star ; candidat ;  ; 
+Marianne James ; Nouvelle Star ; juré ;  ; 
+Dove Attia ; Nouvelle Star ; juré ;  ; 
+Armande Altaï ; Star Academy ; juré ;  ; 
+Raphaëlle Ricci ; Star Academy ; juré ;  ; 
+Kamel Ouali ; Star Academy ; juré ;  ; 
+Adeline Toniutti ; Star Academy ; juré ;  ; 
+Yanis Marshall ; Star Academy ; juré ;  ; 
+Michael Goldman ; Star Academy ; juré ;  ; 
+Château de Dammarie-les-Lys ; Star Academy ; lieu ;  ; 
+Houcine Camara ; Star Academy ; candidat ;  ; 
+Mario Barravecchia ; Star Academy ; candidat ;  ; 
+Lénie ; Star Academy ; candidat ;  ; 
+Louis Albi ; Star Academy ; candidat ;  ; 
+Fauteuil rouge de The Voice ; The Voice ; objet ;  ; 
+Golden Buzzer ; La France a un incroyable talent ; objet ;  ; 
+Gilbert Rozon ; La France a un incroyable talent ; juré ;  ; 
+Sugar Sammy ; La France a un incroyable talent ; juré ;  ; 
+Éric Antoine ; La France a un incroyable talent ; juré ;  ; 
+Boule à facettes ; Danse avec les stars ; objet ;  ; 
+Chris Marques ; Danse avec les stars ; juré ;  ; 
+Fauve Hautot ; Danse avec les stars ; danseur ;  ; 
+Jean-Marc Généreux ; Danse avec les stars ; juré ;  ; 
+Maxime Dereymez ; Danse avec les stars ; danseur ;  ; 
+Katrina Patchett ; Danse avec les stars ; danseur ;  ; 
+Ghislaine Arabian ; Top Chef ; juré ;  ; 
+Christian Constant ; Top Chef ; juré ;  ; 
+Paul Pairet ; Top Chef ; juré ;  ; 
+Glenn Viel ; Top Chef ; juré ;  ; 
+Stéphanie Le Quellec ; Top Chef ; candidat ;  ; 
+Pierre Augé ; Top Chef ; candidat ;  ; 
+Adrien Cachot ; Top Chef ; candidat ;  ; 
+Boîte noire ; Top Chef ; épreuve ;  ; 
+Couteau de Top Chef ; Top Chef ; objet ;  ; couteau
+Grégory Cuilleron ; Un dîner presque parfait ; candidat ;  ; Grégory
+Drapeau rouge ; Pékin Express ; objet ;  ; drapeau
+Drapeau noir ; Pékin Express ; objet ;  ; 
+Amulette de Pékin Express ; Pékin Express ; objet ;  ; amulette
+Stéphane Rotenberg ; Pékin Express ; animateur ;  ; 
+Vachettes d'Intervilles ; Intervilles ; personnage ;  ; 
+Mur des champions ; Intervilles ; épreuve ;  ; 
+Simone Garnier ; Intervilles ; animateur ;  ; 
+Olivier Chiabodo ; Intervilles ; animateur ;  ; 
+Roue de la fortune ; La Roue de la fortune ; objet ;  ; 
+Victoria Silvstedt ; La Roue de la fortune ; animateur ;  ; 
+Annie Pujol ; La Roue de la fortune ; animateur ;  ; 
+Christian Morin ; La Roue de la fortune ; animateur ;  ; 
+Roue du Juste Prix ; Le Juste Prix ; objet ;  ; 
+Vitrine du Juste Prix ; Le Juste Prix ; objet ;  ; 
+Gérard Vivès ; Le Juste Prix ; animateur ;  ; 
+Appel à un ami ; Qui veut gagner des millions ? ; objet ;  ; 
+50/50 ; Qui veut gagner des millions ? ; objet ;  ; 
+Vote du public ; Qui veut gagner des millions ? ; objet ;  ; public
+Chèque d'un million ; Qui veut gagner des millions ? ; objet ;  ; million
+Étoile mystérieuse ; Les Douze Coups de midi ; objet ;  ; 
+Coup fatal ; Les Douze Coups de midi ; épreuve ;  ; coup
+Émilien ; Les Douze Coups de midi ; candidat ;  ; 
+Paul El Kharrat ; Les Douze Coups de midi ; candidat ;  ; 
+Bruno Hourcade ; Les Douze Coups de midi ; candidat ;  ; 
+Éric ; Les Douze Coups de midi ; candidat ;  ; 
+Zette ; Les Douze Coups de midi ; personnage ;  ; Zette
+Buzzer de Questions pour un champion ; Questions pour un champion ; objet ;  ; finale
+Le quatre à la suite ; Questions pour un champion ; épreuve ;  ; 
+Face-à-face ; Questions pour un champion ; épreuve ;  ; 
+Samuel Étienne ; Questions pour un champion ; animateur ;  ; 
+Bill ; Le Bigdil ; personnage ;  ; 
+Gafettes ; Le Bigdil ; personnage ;  ; 
+Bertrand Renard ; Des chiffres et des lettres ; animateur ;  ; 
+Arielle Boulin-Prat ; Des chiffres et des lettres ; animateur ;  ; 
+Maître Capello ; Les Jeux de 20 heures ; animateur ;  ; 
+Tirage du Loto ; TF1 ; émission ;  ;  ; Loto (France)
+PPD des Guignols ; Les Guignols de l'info ; personnage ;  ; 
+Super Menteur ; Les Guignols de l'info ; personnage ;  ; 
+Monsieur Sylvestre ; Les Guignols de l'info ; personnage ;  ; Sylvestre
+Marionnette de Jacques Chirac ; Les Guignols de l'info ; personnage ;  ; 
+Coco ; Les Minikeums ; personnage ;  ;  ; Les Minikeums
+Nag ; Les Minikeums ; personnage ;  ;  ; Les Minikeums
+Zouzou ; Les Minikeums ; personnage ;  ;  ; Les Minikeums
+Les Musclés ; Club Dorothée ; groupe ;  ;  ; Les Musclés
+Framboisier ; Club Dorothée ; personnage ;  ; 
+Patrick Simpson-Jones ; Club Dorothée ; animateur ;  ; 
+Léonard le renard ; L'Île aux enfants ; personnage ;  ; Léonard ; L'Île aux enfants
+Casimir ; L'Île aux enfants ; personnage ;  ;  ; Casimir (personnage)
+Hippolyte ; L'Île aux enfants ; personnage ;  ; 
+Nounours ; Bonne nuit les petits ; personnage ;  ;  ; Bonne nuit les petits
+Marchand de sable ; Bonne nuit les petits ; personnage ;  ; 
+Nicolas et Pimprenelle ; Bonne nuit les petits ; personnage ;  ; 
+Groucha ; Téléchat ; personnage ;  ;  ; Téléchat
+Lola ; Téléchat ; personnage ;  ;  ; Téléchat
+Hugo ; Hugo Délire ; personnage ;  ; 
+Garcimore ;  ; magicien ;  ; 
+Gérard Majax ; Y a un truc ; magicien ;  ; 
+Geneviève de Fontenay ; Miss France ; personnalité ;  ; 
+Sylvie Tellier ; Miss France ; personnalité ;  ; 
+Concours Miss France ; Miss France ; émission ;  ;  ; Miss France
+Concours Eurovision de la chanson ; Eurovision ; émission ;  ;  ; Concours Eurovision de la chanson
+Les Enfoirés ; Les Restos du cœur ; émission ;  ; 
+Victoires de la musique ; France 2 ; émission ;  ;  ; Victoires de la musique
+NRJ Music Awards ; TF1 ; émission ;  ;  ; NRJ Music Awards
+Évelyne Dhéliat ; Météo ; animateur ;  ; 
+Tatiana Silva ; Météo ; animateur ;  ; 
+Gilles Bouleau ; Journal de 20 heures ; animateur ;  ; 
+Marie-Sophie Lacarrau ; Journal de 13 heures ; animateur ;  ; 
+Jacques Legros ; Journal de 13 heures ; animateur ;  ; 
+Julian Bugier ; Journal de 13 heures ; animateur ;  ; 
+Marina Carrère d'Encausse ; Le Magazine de la santé ; animateur ;  ; 
+Pascal Soetens ; Pascal, le grand frère ; animateur ;  ; 
+William Carnimolla ;  ; animateur ;  ; 
+Emmanuelle Rivassoux ;  ; animateur ;  ; 
+Cauet ; La Méthode Cauet ; animateur ;  ; 
+Cécile de Ménibus ; La Méthode Cauet ; animateur ;  ; 
+Elle est où la poulette ? ;  ; moment culte ;  ; 
+Non mais allô quoi ; Les Anges ; moment culte ;  ; 
+Christophe Salengro ; Groland ; personnage ;  ; 
+Gustave Kervern ; Groland ; personnage ;  ; 
+Michael Kael ; Groland ; personnage ;  ; 
+Omar et Fred ; Le Grand Journal ; groupe ;  ;  ; Omar et Fred
+SAV des émissions ; Le Grand Journal ; émission ;  ;  ; Service après-vente des émissions
+Catherine et Liliane ; Le Petit Journal ; personnage ;  ;  ; Catherine et Liliane
+Les Deschiens ; Nulle part ailleurs ; groupe ;  ;  ; Les Deschiens
+Nicolas Canteloup ; C'est Canteloup ; personnalité ;  ; 
+Marcel Béliveau ; Surprise sur prise ! ; animateur ;  ; 
+Charlotte Le Bon ; Le Grand Journal ; animateur ;  ; 
+Vincent Dedienne ; Quotidien ; personnalité ;  ; 
+Martin Weill ; Quotidien ; personnalité ;  ; 
+Pablo Mira ; Quotidien ; personnalité ;  ; 
+Jean-Michel Maire ; Touche pas à mon poste ! ; chroniqueur ;  ; 
+Kelly Vedovelli ; Touche pas à mon poste ! ; chroniqueur ;  ; 
+Guillaume Genton ; Touche pas à mon poste ! ; chroniqueur ;  ; 
+TF1 ; Chaînes ; chaîne ;  ;  ; TF1
+France 2 ; Chaînes ; chaîne ;  ;  ; France 2
+France 3 ; Chaînes ; chaîne ;  ;  ; France 3
+Canal+ ; Chaînes ; chaîne ;  ;  ; Canal+
+France 5 ; Chaînes ; chaîne ;  ;  ; France 5
+M6 ; Chaînes ; chaîne ;  ;  ; M6
+Arte ; Chaînes ; chaîne ;  ;  ; Arte
+C8 ; Chaînes ; chaîne ;  ;  ; C8 (chaîne de télévision)
+W9 ; Chaînes ; chaîne ;  ;  ; W9
+NRJ 12 ; Chaînes ; chaîne ;  ;  ; NRJ 12
+TMC ; Chaînes ; chaîne ;  ;  ; TMC (chaîne de télévision)
+TFX ; Chaînes ; chaîne ;  ;  ; TFX
+Gulli ; Chaînes ; chaîne ;  ;  ; Gulli
+La Cinq ; Chaînes ; chaîne ;  ;  ; La Cinq
+Antenne 2 ; Chaînes ; chaîne ;  ;  ; Antenne 2
+FR3 ; Chaînes ; chaîne ;  ;  ; France Régions 3
+ORTF ; Chaînes ; chaîne ;  ;  ; Office de radiodiffusion-télévision française
+BFM TV ; Chaînes ; chaîne ;  ;  ; BFM TV
+CNews ; Chaînes ; chaîne ;  ;  ; CNews
+LCI ; Chaînes ; chaîne ;  ;  ; LCI
+CStar ; Chaînes ; chaîne ;  ;  ; CStar
+6ter ; Chaînes ; chaîne ;  ;  ; 6ter
+RMC Découverte ; Chaînes ; chaîne ;  ; 
+La chaîne L'Équipe ; Chaînes ; chaîne ;  ;  ; L'Équipe (chaîne de télévision)
+TV5 Monde ; Chaînes ; chaîne ;  ;  ; TV5Monde
+Canal J ; Chaînes ; chaîne ;  ;  ; Canal J
+Fox Kids ; Chaînes ; chaîne ;  ;  ; Fox Kids (France)
+Jetix ; Chaînes ; chaîne ;  ;  ; Jetix (France)
+Cartoon Network ; Chaînes ; chaîne ;  ;  ; Cartoon Network (France)
+Disney Channel ; Chaînes ; chaîne ;  ;  ; Disney Channel (France)
+Nickelodeon ; Chaînes ; chaîne ;  ;  ; Nickelodeon (France)
+MTV ; Chaînes ; chaîne ;  ;  ; MTV (France)
+MCM ; Chaînes ; chaîne ;  ;  ; MCM (chaîne de télévision)
+Game One ; Chaînes ; chaîne ;  ;  ; Game One
+Nolife ; Chaînes ; chaîne ;  ;  ; Nolife (chaîne de télévision)
+Eurosport ; Chaînes ; chaîne ;  ;  ; Eurosport
+Télétoon+ ; Chaînes ; chaîne ;  ; 
+Tiji ; Chaînes ; chaîne ;  ;  ; TiJi
+Paris Première ; Chaînes ; chaîne ;  ;  ; Paris Première
+Mire de télévision ;  ; objet ;  ;  ; Mire (télévision)
+Télécommande ;  ; objet ;  ;  ; Télécommande
+Téléviseur cathodique ;  ; objet ;  ;  ; Téléviseur
+Télé 7 Jours ;  ; magazine ;  ;  ; Télé 7 jours
+Télé Z ;  ; magazine ;  ;  ; Télé Z
+Télé Loisirs ;  ; magazine ;  ;  ; Télé-Loisirs
+Les Princes de l'amour ; NRJ 12 ; émission ;  ; 
+10 couples parfaits ; TFX ; émission ;  ; 
+Les Reines du shopping ; M6 ; émission ;  ; 
+Nouveau look pour une nouvelle vie ; M6 ; émission ;  ;  ; Nouveau look pour une nouvelle vie
+Belle toute nue ; M6 ; émission ;  ; 
+Maison à vendre ; M6 ; émission ;  ; 
+Incroyables Transformations ; M6 ; émission ;  ; 
+Chasseurs d'appart' ; M6 ; émission ;  ;  ; Chasseurs d'appart'
+Cousu main ; M6 ; émission ;  ;  ; Cousu main
+Bienvenue au camping ; TF1 ; émission ;  ; 
+On a échangé nos mamans ; M6 ; émission ;  ;  ; On a échangé nos mamans
+Enquête exclusive ; M6 ; émission ;  ; 
+Salut les Terriens ! ; Canal+ ; émission ;  ;  ; Salut les Terriens !
+Balance ton post ! ; C8 ; émission ;  ;  ; Balance ton post !
+Toute une histoire ; France 2 ; émission ;  ; 
+Moundir et les apprentis aventuriers ; W9 ; émission ;  ; 
+Splash : Le Grand Plongeon ; TF1 ; émission ;  ;  ; Splash : Le Grand Plongeon
+Total Wipeout ; W9 ; émission ;  ;  ; Total Wipeout
+Carré ViiiP ; TF1 ; émission ;  ; 
+Première Compagnie ; TF1 ; émission ;  ;  ; Première Compagnie
+Crésus ; TF1 ; émission ;  ;  ; Crésus (jeu télévisé)
+Guess My Age ; C8 ; émission ;  ;  ; Guess My Age
+Ushuaïa, le magazine de l'extrême ; TF1 ; émission ;  ;  ; Ushuaïa, le magazine de l'extrême
+La Caméra cachée ;  ; émission ;  ; 
+Le Zapping ; Canal+ ; émission ;  ; 
+Le Vrai Journal ; Canal+ ; émission ;  ;  ; Le Vrai Journal
+Jour de foot ; Canal+ ; émission ;  ;  ; Jour de foot
+L'Équipe du dimanche ; Canal+ ; émission ;  ; 
+Bonne nuit les petits ; ORTF ; émission ;  ; 
+Téléchat ; Antenne 2 ; émission ;  ; 

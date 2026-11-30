@@ -11,10 +11,14 @@ import { gestureButtons, panelStrip, showCardPanel } from './cardPanel';
 import { cardQuery, type CardQuery } from '../../core/cardSearch';
 import { preloadOwned, preloadThumbs } from '../preload';
 import { haptics } from '../../core/haptics';
-import { reducedMotion, DUR, EASING } from '../../core/motion';
+import { DUR, EASING, SPRING, STAGGER } from '../../core/motion';
+import { Spring } from '../../core/ease';
 import { createForge, forgeCount } from './forge';
+import { binderShift } from './binderShift';
 import { GAMES_OPEN } from '../../core/games';
-import { contractsRetired } from '../../core/economy';
+import { createRiffle, ndcToRect } from '../riffle';
+import { dropFlight, liftCard, returnCard } from '../sharedFlight';
+import { paintedCard } from '../cardImages';
 
 /**
  * COLLECTION (refonte, retours du 3 nov. + retours live n°1)
@@ -69,6 +73,8 @@ const densIcon = (n: number) => {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) r += `<rect x="${1 + x * s + 0.6}" y="${1 + y * s + 0.6}" width="${s - 1.2}" height="${s - 1.2}" rx="${n > 3 ? 0.4 : 0.8}"/>`;
   return `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">${r}</svg>`;
 };
+/** (QOL 7) en-tête du tiroir de filtres (téléphone seulement : masqué ailleurs par le CSS) */
+const drawerHead = () => `<div class="f-dr-head"><b>${tr('coll.filters')}</b><button type="button" class="f-dr-x" aria-label="${tr('common.close')}">✕</button></div>`;
 const densSeg = () =>
   `<div class="seg cb-dens" role="group" aria-label="${tr('coll.dens')}">${DENS.map((d, i) => `<button data-d="${d.id}" aria-label="${tr(d.key)}" title="${tr('coll.densT', { r: d.rows, c: d.cols })}">${densIcon(i + 2)}<span>${d.rows}×${d.cols}</span></button>`).join('')}</div>`;
 /** plafonds des classeurs : les mêmes que le serveur (convex/binders.ts : BINDER_MAX, BINDER_CARDS_MAX, cleanName) */
@@ -174,6 +180,9 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const PINS_KEY = 'bebou.coll.pins.v1';
   const RECENT_MAX = 5;
   const PINS_MAX = 12;
+  /** (QOL 4) rangée « Presque finis » : jusqu'à 3 cartes manquantes, 8 albums au plus */
+  const ALMOST_MAX = 3;
+  const ALMOST_ROW = 8;
   const readIds = (k: string): string[] => {
     try {
       const v: unknown = JSON.parse(localStorage.getItem(k) ?? '[]');
@@ -209,10 +218,9 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
 
   el.innerHTML = `
     <div class="coll-head">
-      <div class="coll-switch"><div class="seg coll-views" role="tablist" aria-label="${tr('coll.viewAria')}"><button role="tab" data-v="cards">${tr('coll.cards')}</button><button role="tab" data-v="albums">${tr('coll.albums')}</button><button role="tab" data-v="binders">${tr('coll.binders')}</button><button role="tab" data-v="forge">${tr('coll.forge')}</button><button role="tab" data-v="contrats">${tr('coll.contracts')}</button></div></div>
+      <div class="coll-switch"><div class="seg coll-views" role="tablist" aria-label="${tr('coll.viewAria')}"><button role="tab" data-v="cards">${tr('coll.cards')}</button><button role="tab" data-v="albums">${tr('coll.albums')}</button><button role="tab" data-v="binders">${tr('coll.binders')}</button><button role="tab" data-v="forge">${tr('coll.forge')}</button></div></div>
       <div class="tabs"></div>
-      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-name"></span><button class="va crumb-wish" hidden></button></div>
-      <nav class="crumb-trail" aria-label="${tr('coll.trailA')}" hidden></nav>
+      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button></div>
       <div class="progress"></div>
     </div>
     <div class="albums" hidden>
@@ -224,10 +232,10 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       </div>
       <div class="al-grid"></div>
     </div>
-    <button class="flt-btn" type="button" aria-expanded="false" hidden>${tr('coll.filters')} <b></b></button>
-    <div class="flt-scrim"></div>
+    <button class="f-open" type="button" aria-expanded="false" aria-haspopup="dialog" hidden></button>
+    <div class="f-scrim" hidden></div>
     <div class="filters" hidden>
-      <div class="flt-head"><span>${tr('coll.filters')}</span><button class="flt-x" type="button" aria-label="${tr('common.close')}">✕</button></div>
+      ${drawerHead()}
       <div class="seg">
         <button data-f="all">${tr('coll.f.all')}</button><button data-f="owned">${tr('coll.f.owned')}</button><button data-f="missing">${tr('coll.f.missing')}</button><button data-f="dups">${tr('coll.f.dups')}</button><button data-f="fresh" class="f-fresh" hidden>${tr('coll.f.new')}</button>
       </div>
@@ -237,7 +245,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       <input class="search" type="search" placeholder="${tr('coll.searchPh')}" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="${tr('coll.searchA')}" />
     </div>
     <div class="cards-bar" hidden>
-      <div class="flt-head"><span>${tr('coll.filters')}</span><button class="flt-x" type="button" aria-label="${tr('common.close')}">✕</button></div>
+      ${drawerHead()}
       <div class="seg cb-theme" aria-label="${tr('coll.theme')}"></div>
       <div class="starf cb-stars"></div>
       <button class="chip cb-dups" aria-pressed="false" title="${tr('coll.dupsT')}">${tr('coll.dups')}</button>
@@ -281,6 +289,74 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const headEl = q('.coll-head');
   const toTopBtn = q<HTMLButtonElement>('.to-top');
   const fActive = q('.f-active');
+
+  // ── (QOL 7) téléphone : les barres de filtres (vue Cartes et grille d'un album) deviennent un tiroir qui monte du bas.
+  // Ce sont les MÊMES éléments (le CSS les pose en bas d'écran) : aucune logique dupliquée.
+  const phoneMq = matchMedia('(max-width: 600px)');
+  const fOpenBtn = q<HTMLButtonElement>('.f-open');
+  const fScrim = q('.f-scrim');
+  const drawerBars = [filtersEl, q('.cards-bar')];
+  const activeBar = () => drawerBars.find((b) => !b.hidden) ?? null;
+  let drawerOpen = false;
+  const drawerKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      closeDrawer();
+    }
+  };
+  function closeDrawer(restoreFocus = true) {
+    if (!drawerOpen) return;
+    drawerOpen = false;
+    popLayer(closeDrawer);
+    el.classList.remove('f-drawer-open');
+    fScrim.hidden = true;
+    fOpenBtn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('keydown', drawerKey, true);
+    if (restoreFocus && fOpenBtn.offsetParent) fOpenBtn.focus({ preventScroll: true });
+  }
+  function openDrawer() {
+    if (drawerOpen || !phoneMq.matches || !activeBar()) return;
+    drawerOpen = true;
+    el.classList.add('f-drawer-open');
+    fScrim.hidden = false;
+    fOpenBtn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('keydown', drawerKey, true);
+    pushLayer(closeDrawer);
+    requestAnimationFrame(() => activeBar()?.querySelector<HTMLElement>('.f-dr-x')?.focus({ preventScroll: true }));
+  }
+  fOpenBtn.addEventListener('click', () => (drawerOpen ? closeDrawer() : openDrawer()));
+  fScrim.addEventListener('click', () => closeDrawer());
+  for (const b of drawerBars) b.querySelector('.f-dr-x')!.addEventListener('click', () => closeDrawer());
+  /** role="dialog" seulement quand la barre est un tiroir (téléphone) ; fermé si on repasse en large */
+  const syncDrawerMode = () => {
+    for (const b of drawerBars) {
+      if (phoneMq.matches) {
+        b.setAttribute('role', 'dialog');
+        b.setAttribute('aria-modal', 'true');
+        b.setAttribute('aria-label', tr('coll.filters'));
+      } else {
+        b.removeAttribute('role');
+        b.removeAttribute('aria-modal');
+        b.removeAttribute('aria-label');
+      }
+    }
+    if (!phoneMq.matches) closeDrawer(false);
+  };
+  phoneMq.addEventListener('change', syncDrawerMode);
+  syncDrawerMode();
+  /** nombre de filtres actifs de la vue affichée (le tri et la densité n'en sont pas) */
+  const activeFilterCount = () => {
+    if (mode === 'cards') return [cStar, cTheme, cQuery.trim(), cDups].filter(Boolean).length;
+    return [filter !== 'all', star, query.trim()].filter(Boolean).length;
+  };
+  function syncFilterButton() {
+    const has = !!activeBar();
+    fOpenBtn.hidden = !has;
+    if (!has) return closeDrawer(false);
+    const n = activeFilterCount();
+    fOpenBtn.textContent = n ? `${tr('coll.filters')} (${n})` : tr('coll.filters');
+    fOpenBtn.classList.toggle('has', n > 0);
+  }
 
   // ── filtres / tris
   el.querySelectorAll<HTMLButtonElement>('.filters .seg:not(.sortf, .cb-dens) button').forEach((b) =>
@@ -405,14 +481,23 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       toast(errMsg(err), 'err');
     }
   });
-  let wheelTo: number | null = null;
-  let wheelT = 0;
-  el.addEventListener('wheel', (e) => {
+  // ── (V3, lot 06 + S1) ÉCHAPPEMENT DE LA MOLETTE ─────────────────────────────────────────────────────────────────────
+  /*
+   * Toujours UN cran = UNE rangée (décision de Tom), mais plus de verrou de 450 ms ni de `scrollTo` « smooth » du
+   * navigateur (durée imposée, cible perdue si on retournait la molette pendant le glissement) : la position suit un
+   * ressort amorti court (SPRING.net, ζ ≈ 0,9) qu'on pilote nous-mêmes. Chaque cran ajoute une rangée à la CIBLE, tout de
+   * suite, même en plein mouvement : 10 crans rapides = 10 rangées, d'un seul jet. Toucher, clavier, barre de défilement
+   * ou un autre défilement reprennent la main à tout instant. Pendant le glissement, l'aimantation CSS (scroll-snap) est
+   * suspendue (elle recalerait chaque image) ; à l'arrêt, on est pile sur un cran : elle revient sans rien bouger.
+   * Butée : un tic par rangée posée (sons existants, débit limité par Sfx.tick), puis un fin reflet rasant passe une fois
+   * sur la rangée arrivée sous la barre.
+   */
+  const esc0 = { spring: new Spring(0, SPRING.net.stiffness, SPRING.net.damping), raf: 0, last: 0, wrote: -1, row0: 0, rowH: 0, k: 0, dir: 0 };
+  /** géométrie des crans (lue au cran, la mise en page est alors propre) ; null = pas une grille de tuiles */
+  const notchGeom = (): { row0: number; rowH: number; max: number } | null => {
     const first = grid.firstElementChild as HTMLElement | null;
-    if (e.ctrlKey || grid.hidden || !first?.classList.contains('tile') || el.classList.contains('viewing') || Math.abs(e.deltaY) < 40 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if ((e.target as HTMLElement).closest?.('.binder-pick, .viewer-ui')) return;
-    const cs = getComputedStyle(el);
-    const pad = parseFloat(cs.scrollPaddingTop) || 0;
+    if (grid.hidden || !first?.classList.contains('tile')) return null;
+    const pad = parseFloat(getComputedStyle(el).scrollPaddingTop) || 0;
     // pas d'une rangée = écart entre le haut de deux rangées (la rangée peut être plus haute que la carte)
     let rowH = first.offsetHeight + (parseFloat(getComputedStyle(grid).rowGap) || 0);
     for (let i = 1; i < Math.min(grid.children.length, 12); i++) {
@@ -422,34 +507,110 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
         break;
       }
     }
-    if (rowH < 40) return;
+    if (rowH < 40) return null;
+    return { row0: Math.max(0, grid.offsetTop - pad), rowH, max: el.scrollHeight - el.clientHeight };
+  };
+  /** rang du cran d'une position : -1 = le haut de la page, 0 = 1re rangée calée sous la barre… */
+  const notchOf = (y: number) => (y < esc0.row0 - 2 ? -1 : Math.round((y - esc0.row0) / esc0.rowH));
+  const notchY = (k: number, max: number) => Math.max(0, Math.min(max, k < 0 ? 0 : esc0.row0 + k * esc0.rowH));
+  function escStop() {
+    if (esc0.raf) cancelAnimationFrame(esc0.raf);
+    esc0.raf = 0;
+    el.style.removeProperty('scroll-snap-type');
+  }
+  /** le reflet rasant : une fois, de gauche à droite, sur les cartes posées contre la ligne du cran */
+  function rowSheen() {
+    const line = el.getBoundingClientRect().top + (parseFloat(getComputedStyle(el).scrollPaddingTop) || 0);
+    let col = 0;
+    for (const t of grid.querySelectorAll<HTMLElement>(':scope > .tile')) {
+      const top = t.getBoundingClientRect().top;
+      if (top > line + 3) break;
+      if (top < line - 3) continue;
+      t.querySelector(':scope > .row-sheen')?.remove();
+      const s = h('i', 'row-sheen');
+      s.setAttribute('aria-hidden', 'true');
+      t.append(s);
+      const a = s.animate([{ transform: 'translateX(-60%)' }, { transform: 'translateX(60%)' }], { duration: DUR.standard(), delay: Math.min(STAGGER.max, col++ * STAGGER.serre), easing: EASING.standard, fill: 'both' });
+      a.onfinish = a.oncancel = () => s.remove();
+    }
+  }
+  function escFrame(now: number) {
+    esc0.raf = 0;
+    // quelqu'un d'autre a fait défiler (doigt, barre, clavier, « ↑ », visionneuse…) : il a la main
+    if (Math.abs(el.scrollTop - esc0.wrote) > 2 || grid.hidden || el.classList.contains('viewing') || !el.isConnected) return escStop();
+    const s = esc0.spring;
+    s.update(Math.min(0.064, Math.max(0.001, (now - esc0.last) / 1000)));
+    esc0.last = now;
     const max = el.scrollHeight - el.clientHeight;
-    const row0 = Math.max(0, grid.offsetTop - pad);
-    // crans : le haut de la page, puis chaque rangée calée sous la barre, puis le bas
-    const from = wheelTo ?? el.scrollTop;
-    const k = from < row0 - 2 ? -1 : Math.round((from - row0) / rowH);
-    const nk = k + (e.deltaY > 0 ? 1 : -1);
-    const to = Math.max(0, Math.min(max, nk < 0 ? 0 : row0 + nk * rowH));
+    s.target = Math.min(s.target, max);
+    const done = Math.abs(s.value - s.target) < 0.5 && Math.abs(s.velocity) < 20;
+    const y = done ? s.target : Math.max(0, Math.min(max, s.value));
+    el.scrollTop = y;
+    esc0.wrote = el.scrollTop;
+    // un tic quand une rangée se pose (sens du mouvement), la dernière à l'arrivée
+    const f = (y - esc0.row0) / esc0.rowH;
+    const seat = y < esc0.row0 - 2 ? -1 : esc0.dir > 0 ? Math.floor(f + 0.02) : Math.ceil(f - 0.02);
+    if (seat !== esc0.k && (seat - esc0.k) * esc0.dir > 0) {
+      esc0.k = seat;
+      shell.sfx.tick(esc0.dir > 0 ? 1.08 : 0.94, 0.05);
+    }
+    if (!done) {
+      esc0.raf = requestAnimationFrame(escFrame);
+      return;
+    }
+    escStop();
+    rowSheen();
+  }
+  el.addEventListener('wheel', (e) => {
+    // pavé tactile (petits deltas continus), Ctrl + molette, défilement horizontal : comportement normal
+    const lines = e.deltaMode !== 0; // (Firefox : crans comptés en lignes)
+    if (e.ctrlKey || el.classList.contains('viewing') || (!lines && Math.abs(e.deltaY) < 40) || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return escStop();
+    if ((e.target as HTMLElement).closest?.('.binder-pick, .viewer-ui')) return;
+    const g = notchGeom();
+    if (!g) return escStop();
     e.preventDefault();
-    if (Math.abs(to - el.scrollTop) < 1) return;
-    wheelTo = to;
-    el.scrollTo({ top: to, behavior: 'smooth' });
-    clearTimeout(wheelT);
-    wheelT = window.setTimeout(() => (wheelTo = null), 450);
+    const dir = e.deltaY > 0 ? 1 : -1;
+    const s = esc0.spring;
+    const moving = esc0.raf !== 0;
+    esc0.row0 = g.row0;
+    esc0.rowH = g.rowH;
+    // la cible avance d'un cran depuis la cible en cours (enchaînement), sinon depuis la position calée
+    const k = notchOf(moving ? s.target : el.scrollTop) + dir;
+    const to = notchY(k, g.max);
+    if (!moving) {
+      if (Math.abs(to - el.scrollTop) < 1) return;
+      s.set(el.scrollTop);
+      esc0.k = notchOf(el.scrollTop);
+      esc0.wrote = el.scrollTop;
+      esc0.last = performance.now();
+      el.style.setProperty('scroll-snap-type', 'none');
+      esc0.raf = requestAnimationFrame(escFrame);
+    } else if (dir !== esc0.dir) {
+      // demi-tour en plein glissement : les tics repartent de la rangée qu'on vient de quitter
+      const f = (s.value - esc0.row0) / esc0.rowH;
+      esc0.k = s.value < esc0.row0 - 2 ? -1 : dir > 0 ? Math.floor(f + 0.02) : Math.ceil(f - 0.02);
+    }
+    esc0.dir = dir;
+    s.target = to;
   }, { passive: false });
-  // (v2.1.34) segments du fil d'Ariane : chacun ramène à son niveau (thème = les familles, famille = ses albums)
-  q('.crumb-trail').addEventListener('click', (e) => {
-    const go = (e.target as HTMLElement).closest<HTMLElement>('[data-go]')?.dataset.go;
-    if (!go) return;
-    alSearch.value = '';
-    albumQuery = '';
-    albumKey = '';
-    if (go === 'theme') famId = null;
-    shell.sfx.tick(1.2, 0.04);
+  // le doigt, la souris (barre de défilement) ou le clavier reprennent la main tout de suite
+  for (const ev of ['pointerdown', 'touchstart', 'keydown'] as const) el.addEventListener(ev, () => esc0.raf && escStop(), { passive: true });
+  // (QOL 6) fil d'Ariane d'un album ouvert : thème › [famille] › album ; chaque morceau sauf le dernier est un bouton
+  let trail = false;
+  const midBtn = q<HTMLButtonElement>('.crumb-mid');
+  const sepEls = [...el.querySelectorAll<HTMLElement>('.crumb-sep')];
+  midBtn.addEventListener('click', () => {
+    const g = subId ? subthemeById(subId)?.group : undefined;
+    if (!g) return;
+    famId = g.id;
     goAlbums();
   });
   q('.crumb-back').addEventListener('click', () => {
     if (mode === 'binder') return goBinders();
+    if (trail) {
+      famId = null; // premier morceau : les familles du thème
+      return goAlbums();
+    }
     // niveau d'une famille → les familles du thème ; un album → sa famille (famId déjà posé) ou les familles
     if (mode === 'albums') famId = null;
     else if (!(subId && subthemeById(subId)?.group)) famId = null;
@@ -480,15 +641,18 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   // (v2.0.6, retour de Tom) hauteur de la barre collée (1 ou 2 lignes selon la largeur) : la grille s'y cale — deux
   // rangées entières sous la barre, et le défilement s'arrête au cran d'une rangée (style.css, --bar-h)
   if (typeof ResizeObserver !== 'undefined') {
-    // (v2.1.34) au téléphone les barres sont dans le tiroir (hors du flux) : rien à réserver, et le tiroir ouvert ne compte pas
-    const syncBar = () => el.style.setProperty('--bar-h', matchMedia('(max-width: 600px)').matches ? '0px' : `${Math.max(cardsBar.offsetHeight, filtersEl.offsetHeight) || 60}px`);
+    // téléphone : les barres sont un tiroir hors flux, la barre « collée » est le bouton Filtres
+    const syncBar = () => el.style.setProperty('--bar-h', `${(phoneMq.matches ? fOpenBtn.offsetHeight + 8 : Math.max(cardsBar.offsetHeight, filtersEl.offsetHeight)) || 60}px`);
     const ro = new ResizeObserver(syncBar);
     ro.observe(cardsBar);
     ro.observe(filtersEl);
+    ro.observe(fOpenBtn);
+    phoneMq.addEventListener('change', syncBar);
   }
   // ── (15/11) affichage de la grille : 2×6, 4×8, 6×10 (voir DENS)
   /** colonnes de la grille telle qu'affichée (ordinateur : celles du choix ; téléphone : selon la largeur) */
   const gridCols = () => {
+    if (flipCols !== null && !grid.hidden) return flipCols; // (V3, lot 06) lues en tête de rendu
     if (grid.hidden) return matchMedia('(min-width: 861px)').matches ? DENS.find((d) => d.id === dens)!.cols : 2;
     return Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
   };
@@ -522,6 +686,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     syncDens(); // les colonnes changent ici (CSS) : la taille de page se lit juste après
     shell.sfx.tick(1.2, 0.04);
     if (at !== null) page = Math.floor(at / perPage());
+    flipSkip = true; // (V3, lot 06) la grille se recale juste après (scrollIntoView) : le fondu, pas de FLIP
     render();
     // la carte qui était en haut reste à l'écran : sa rangée se cale sous la barre, au cran ; sur ordinateur, sans dépasser
     // le dernier écran plein de la page (6×10 : la page entière tient, on la montre en entier)
@@ -559,8 +724,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
         if (theme.secret) theme = ALL_THEMES[0];
         goAlbums();
       } else if (v === 'forge') goForge();
-      // (retours live 6, C8) les Contrats : leur page, sous l'onglet Collection
-      else if (v === 'contrats') return void (location.hash = '#/collection/contrats');
       else goBinders();
       shell.sfx.tick(1.2, 0.04);
     }),
@@ -699,24 +862,29 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     toTop();
   }
 
-  let tabCountFor: Map<string, PlayerCard> | null = null;
-  const tabCount = new Map<string, number>();
+  /** (V3, lot 06) comptes de la collection (onglets, progression), refaits seulement quand la collection change */
+  const counts = new Map<string, unknown>();
+  let countsFor: readonly PlayerCard[] | null = null;
+  function countMemo<T>(key: string, f: () => T): T {
+    if (countsFor !== backend.state.collection) {
+      counts.clear();
+      countsFor = backend.state.collection;
+    }
+    if (counts.has(key)) return counts.get(key) as T;
+    const v = f();
+    counts.set(key, v);
+    return v;
+  }
   function renderTabs(mine: Map<string, PlayerCard>) {
     tabs.innerHTML = '';
-    // (patch v2.1.30) comptes par thème gardés tant que la collection ne change pas (≈ 40 000 cartes par rendu, donc
-    // par frappe dans la recherche)
-    if (tabCountFor !== mine) {
-      tabCountFor = mine;
-      tabCount.clear();
-    }
     for (const t of ALL_THEMES) {
       // (audit 12/11, A4-03) compté sans tableau intermédiaire (≈ 37 000 cartes par rendu)
-      let n = tabCount.get(t.id);
-      if (n === undefined) {
-        n = 0;
-        for (const c of t.cards) if (mine.has(c.id)) n++;
-        tabCount.set(t.id, n);
-      }
+      // (V3, lot 06) … et une seule fois par état de la collection : un tri ou un filtre ne le refait plus
+      const n = countMemo(`tab|${t.id}|${t.cards.length}`, () => {
+        let k = 0;
+        for (const c of t.cards) if (mine.has(c.id)) k++;
+        return k;
+      });
       const on = (mode === 'albums' || mode === 'grid') && t === theme;
       const b = h('button', `tab${on ? ' on' : ''}${t.secret ? ' secret' : ''}${t.cards.length ? '' : ' soon'}`, `${esc(t.label)} <span>${t.cards.length ? `${fmtN(n)}/${fmtN(t.cards.length)}` : tr('common.soon')}</span>`);
       b.addEventListener('click', () => {
@@ -750,8 +918,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
         b.innerHTML = tr('coll.forgeTab', { x: nForge ? ` <em>${fmtN(nForge)}</em>` : '' });
         b.setAttribute('aria-label', nForge ? tr('coll.forgeAria', { n: nForge, nf: fmtN(nForge) }) : 'Forge'); // i18n-ok
       }
-      // (v2.1.40) contrats retirés le 01/12 0 h (Paris) : plus d'onglet
-      if (b.dataset.v === 'contrats') b.hidden = contractsRetired(Date.now());
     });
   }
 
@@ -763,21 +929,26 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     progress.hidden = false;
     const inCards = mode === 'cards';
     const ct = inCards && cTheme ? ALL_THEMES.find((t) => t.id === cTheme) : null;
-    const cards = inCards ? (ct ? ct.cards : ALL_THEMES.filter((t) => !t.secret).flatMap((t) => t.cards)) : scope();
     const st = !inCards && subId ? subthemeById(subId) : null;
     const label = inCards ? (ct ? ct.label : tr('coll.inTotal')) : st ? st.label : theme.label;
-    const total = cards.length;
     // (audit 12/11, A4-03) UN passage sur les cartes (jusqu'à 37 000) au lieu de 14 : possédées, doublons, et par étoile
-    let have = 0, dups = 0;
-    const starTot = new Map<string, number>(), starHave = new Map<string, number>();
-    for (const c of cards) {
-      const m = mine.get(c.id);
-      starTot.set(c.rarity, (starTot.get(c.rarity) ?? 0) + 1);
-      if (!m) continue;
-      have++;
-      dups += Math.max(0, (m.count ?? 0) - 1);
-      starHave.set(c.rarity, (starHave.get(c.rarity) ?? 0) + 1);
-    }
+    // (V3, lot 06) mémorisé par état de la collection et par périmètre (la taille des sets suit leur chargement) : un tri
+    // ou un filtre de la grille ne repasse plus sur les 37 000 cartes
+    const scopeKey = inCards ? `c|${ct ? `${ct.id}|${ct.cards.length}` : ALL_THEMES.map((t) => (t.secret ? 0 : t.cards.length)).join(',')}` : `t|${theme.id}|${theme.cards.length}|${subId ?? ''}`;
+    const { total, have, dups, starTot, starHave } = countMemo(`prog|${scopeKey}`, () => {
+      const cards = inCards ? (ct ? ct.cards : ALL_THEMES.filter((t) => !t.secret).flatMap((t) => t.cards)) : scope();
+      let have = 0, dups = 0;
+      const starTot = new Map<string, number>(), starHave = new Map<string, number>();
+      for (const c of cards) {
+        const m = mine.get(c.id);
+        starTot.set(c.rarity, (starTot.get(c.rarity) ?? 0) + 1);
+        if (!m) continue;
+        have++;
+        dups += Math.max(0, (m.count ?? 0) - 1);
+        starHave.set(c.rarity, (starHave.get(c.rarity) ?? 0) + 1);
+      }
+      return { total: cards.length, have, dups, starTot, starHave };
+    });
     const pct = total ? (have / total) * 100 : 0;
     const per = (inCards ? ct?.secret : theme.secret)
       ? ''
@@ -790,7 +961,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const albumsN = inCards || subId ? 0 : theme.subthemes.filter((s) => s.cards.length).length;
     progress.innerHTML = `
       <div class="p-main"><div class="p-pct${total && have === total ? ' full' : ''}">${fmtPct(pct).replace(/\s?%$/, '')}<small>${lang() === 'fr' ? ' %' : '%'}</small></div>
-        <div class="p-txt"><b>${fmtN(have)}</b> ${tr('coll.uniqueOf', { total: fmtN(total), label: esc(label), albums: albumsN ? ` · ${plural(albumsN, 'album')}` : '' })}<br><span>${mine.size === 0 && signedOut() ? (backend.state.ready ? tr('coll.notLogged') : tr('coll.connecting')) : mine.size === 0 ? '' + tr('coll.empty') + ' <a class="p-link" href="#/">' + tr('coll.openFirst') + '</a>' : dups ? (contractsRetired(Date.now()) ? `${plural(dups, 'doublon')} · <a class="p-link" href="#/collection/forge">${tr('coll.toForge')}</a> ${tr('coll.orTrade')}` : `${plural(dups, 'doublon')} · <a class="p-link" href="#/contrats">${tr('coll.burn')}</a> ${tr('coll.orTrade')}`) : total && have === total ? tr('coll.complete') : tr('coll.noDup')}</span></div></div>
+        <div class="p-txt"><b>${fmtN(have)}</b> ${tr('coll.uniqueOf', { total: fmtN(total), label: esc(label), albums: albumsN ? ` · ${plural(albumsN, 'album')}` : '' })}<br><span>${mine.size === 0 && signedOut() ? (backend.state.ready ? tr('coll.notLogged') : tr('coll.connecting')) : mine.size === 0 ? '' + tr('coll.empty') + ' <a class="p-link" href="#/">' + tr('coll.openFirst') + '</a>' : dups ? `${plural(dups, 'doublon')} · <a class="p-link" href="#/collection/forge">${tr('coll.burn')}</a> ${tr('coll.orTrade')}` : total && have === total ? tr('coll.complete') : tr('coll.noDup')}</span></div></div>
       <div class="p-bar"><i data-w="${pct}"></i></div>
       <div class="p-stars">${per}</div>`;
     const bars = [...progress.querySelectorAll<HTMLElement>('[data-w]')];
@@ -1046,8 +1217,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     };
     requestAnimationFrame(next);
   }
-  const ALMOST_MAX = 3;
-  const ALMOST_SHOWN = 15;
   /** (patch v2.1.30, QOL 3) épinglés puis récents, en tête de la vue Albums (niveau des familles) */
   function quickRow(mine: Map<string, PlayerCard>): DocumentFragment {
     const frag = document.createDocumentFragment();
@@ -1057,23 +1226,23 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     };
     const pinned = pins.map(ok).filter((s): s is SubTheme => !!s);
     const recent = recents.filter((id) => !pins.includes(id)).map(ok).filter((s): s is SubTheme => !!s);
-    // (v2.1.34) « presque finis » : 1 à 3 cartes manquantes, tous thèmes, le moins de manquantes puis le plus gros d'abord
-    const left = (s: SubTheme) => albumStat(s, mine).total - albumStat(s, mine).have;
-    const almost: SubTheme[] = [];
-    for (const t of ALL_THEMES) {
-      if (t.secret || t.id.startsWith('bebous')) continue;
-      for (const s of t.subthemes) {
-        const m = left(s);
-        if (m >= 1 && m <= ALMOST_MAX && albumStat(s, mine).have > 0) almost.push(s);
-      }
-    }
-    almost.sort((a, b) => left(a) - left(b) || b.cards.length - a.cards.length || coll().compare(a.label, b.label));
-    for (const [label, list, miss] of [[tr('coll.pinnedAlbums'), pinned, false], [tr('coll.almostAlbums'), almost.slice(0, ALMOST_SHOWN), true], [tr('coll.recentAlbums'), recent, false]] as const) {
+    // (QOL 4) « presque finis » : 1 à 3 cartes manquantes, tous thèmes, les plus proches d'abord (calculé sur l'état déjà en mémoire)
+    const almost = SUBTHEMES.flatMap((s) => {
+      if (!ok(s.id) || themeById(s.themeId)?.secret) return [];
+      const st = albumStat(s, mine);
+      const missing = st.total - st.have;
+      return st.have > 0 && missing >= 1 && missing <= ALMOST_MAX ? [{ s, missing }] : [];
+    })
+      .sort((a, b) => a.missing - b.missing || a.s.label.localeCompare(b.s.label, locale()))
+      .slice(0, ALMOST_ROW)
+      .map((x) => x.s);
+    for (const [label, list] of [[tr('coll.pinnedAlbums'), pinned], [tr('coll.recentAlbums'), recent], [tr('coll.almostDone'), almost]] as const) {
       if (!list.length) continue;
       const sec = h('section', 'al-quick');
       sec.append(h('h3', 'al-th', `<b>${label}</b>`));
       const row = h('div', 'al-row');
-      for (const s of list) row.append(albumTile(s, mine, true, miss ? left(s) : 0));
+      // (v2.1.34, report) « −N » sur les pochettes de la rangée « Presque finis » seulement
+      for (const s of list) row.append(albumTile(s, mine, true, list === almost ? albumStat(s, mine).total - albumStat(s, mine).have : 0));
       sec.append(row);
       frag.append(sec);
     }
@@ -1293,6 +1462,102 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     }
     return t;
   }
+  // ── (V3, lot 06) TUILES RECYCLÉES + FLIP ──────────────────────────────────────────────────────────────────────────
+  /*
+   * Changer de tri, d'étoile, de thème ou de filtre refaisait les 60 tuiles : nouvelles images, vraie carte reposée
+   * après décodage (l'aperçu clignotait une ou deux images), et un `offsetWidth` forcé pour rejouer le fondu de la
+   * grille. Maintenant une carte déjà affichée GARDE sa tuile (même état : exemplaires, nouvelle, envie, langue) ; les
+   * tuiles visibles glissent de leur ancienne place à la nouvelle (FLIP), les nouvelles venues apparaissent en fondu. Un
+   * changement de page (rien en commun à l'écran) garde le fondu de la grille d'avant, sans mise en page forcée.
+   */
+  /** tuiles du dernier rendu, par carte (`id|rareté`) avec leur état ; `poolNext` : celles du rendu en cours */
+  let pool = new Map<string, { t: HTMLElement; sig: string }>();
+  let poolNext = new Map<string, { t: HTMLElement; sig: string }>();
+  /** positions à l'écran AVANT le rendu (lues en tête de `render`, la mise en page est alors propre) */
+  let flipFirst: Map<Element, DOMRect> | null = null;
+  const flipAnims = new Set<Animation>();
+  const gridTiles = () => grid.querySelectorAll<HTMLElement>(':scope > .tile, :scope > .cards-alb > .tile');
+  let flipSkip = false;
+  function flipCapture() {
+    flipFirst = null;
+    const skip = flipSkip;
+    flipSkip = false;
+    if (skip || grid.hidden || !(mode === 'cards' || mode === 'grid')) return;
+    flipCols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const m = new Map<Element, DOMRect>();
+    const vh = innerHeight;
+    for (const t of gridTiles()) {
+      const r = t.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) m.set(t, r);
+    }
+    // un FLIP encore en cours : sa position du moment est la bonne origine, puis on le lâche
+    for (const a of flipAnims) a.cancel();
+    flipAnims.clear();
+    flipFirst = m;
+    // clavier : la tuile qui a le focus le garde si elle reste dans la grille (replaceChildren le lui ôterait)
+    const f = document.activeElement;
+    flipFocus = f instanceof HTMLElement && f.classList.contains('tile') && grid.contains(f) ? f : null;
+  }
+  let flipFocus: HTMLElement | null = null;
+  /** tuile d'une carte : celle du rendu précédent si rien n'a changé pour elle, sinon une neuve */
+  function takeTile(key: string, sig: string, make: () => HTMLElement): HTMLElement {
+    const p = pool.get(key);
+    const t = p && p.sig === sig && !poolNext.has(key) ? p.t : make();
+    if (!poolNext.has(key)) poolNext.set(key, { t, sig });
+    return t;
+  }
+  const tileSig = (e: CatalogEntry, mine: Map<string, PlayerCard>, wish: Set<string> | null) => {
+    const have = mine.get(e.id);
+    return `${lang()}|${have ? have.count : '-'}|${fresh.has(e.id) ? 1 : 0}|${wish?.has(e.id) ? 1 : 0}`;
+  };
+  /** la grille vient d'être refaite (null = pas de grille dans ce rendu) ; true = autre contenu qu'avant */
+  let flipChanged: boolean | null = null;
+  /** colonnes lues en tête de rendu (mise en page propre) : plus de style recalculé de force au milieu du rendu */
+  let flipCols: number | null = null;
+  /**
+   * En fin de `render` (tout le DOM du rendu est posé : une seule mise en page) : les tuiles visibles glissent de leur
+   * ancienne place, les nouvelles entrent en fondu.
+   */
+  function flipPlay() {
+    const first = flipFirst, changed = flipChanged;
+    flipFirst = null;
+    flipChanged = null;
+    flipCols = null;
+    const focus = flipFocus;
+    flipFocus = null;
+    if (changed === null) return;
+    pool = poolNext;
+    poolNext = new Map();
+    if (focus?.isConnected && document.activeElement !== focus && grid.contains(focus)) focus.focus({ preventScroll: true });
+    if (!changed) return;
+    const vh = innerHeight;
+    const enter: HTMLElement[] = [];
+    let kept = 0;
+    if (first?.size) {
+      for (const t of gridTiles()) {
+        const f = first.get(t);
+        const r = t.getBoundingClientRect();
+        if (r.bottom <= 0 || r.top >= vh) continue;
+        if (!f) {
+          enter.push(t);
+          continue;
+        }
+        kept++;
+        const dx = f.left - r.left, dy = f.top - r.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        const a = t.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: DUR.standard(), easing: EASING.standard });
+        flipAnims.add(a);
+        a.onfinish = a.oncancel = () => flipAnims.delete(a);
+      }
+    }
+    // rien en commun à l'écran (autre page, autre album) : le fondu de la grille d'avant (style.css, grid-in)
+    if (!kept) {
+      grid.animate([{ opacity: 0.25, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: DUR.emphatique(), easing: EASING.entree });
+      return;
+    }
+    for (const t of enter) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR.standard(), easing: EASING.entree });
+  }
+
   let shownList: CatalogEntry[] = [];
   let lastKey = '';
   function renderGrid(mine: Map<string, PlayerCard>) {
@@ -1307,21 +1572,17 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     starf.querySelectorAll<HTMLElement>('.chip').forEach((b) => setOn(b, b.dataset.r === star));
     const list = sortList(scope().filter((e) => matches(e, mine)), mine);
     const key = `${theme.id}|${subId}|${filter}|${star}|${sort}|${query}|${page}|${dens}`;
-    if (key !== lastKey) {
-      if (lastKey) {
-        grid.classList.remove('swap');
-        void grid.offsetWidth;
-        grid.classList.add('swap');
-      }
-      lastKey = key;
-    }
+    // (V3, lot 06) contenu changé : FLIP des tuiles gardées (flipPlay) au lieu du fondu rejoué par mise en page forcée
+    const changed = key !== lastKey && !!lastKey;
+    lastKey = key;
     per = perPage();
     const pages = Math.max(1, Math.ceil(list.length / per));
     if (page >= pages) page = pages - 1;
     const wish = wishSet();
     const frag = document.createDocumentFragment();
-    for (const e of list.slice(page * per, (page + 1) * per)) frag.append(tileFor(e, mine, wish));
+    for (const e of list.slice(page * per, (page + 1) * per)) frag.append(takeTile(`${e.id}|${e.rarity}`, tileSig(e, mine, wish), () => tileFor(e, mine, wish)));
     grid.replaceChildren(frag);
+    flipChanged = changed;
     shownList = list;
     preloadThumbs(list.slice(page * per, (page + 1) * per), true); // la page affichée passe devant (PERF2-04)
     renderPager(pages, list.length);
@@ -1442,19 +1703,14 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     else if (cSort === 'alpha') list.sort((a, b) => a.name.localeCompare(b.name, locale()));
     else list.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || a.num - b.num);
     const key = `cards|${cTheme}|${cStar}|${cSort}|${cQuery}|${cDups}|${page}|${dens}`;
-    if (key !== lastKey) {
-      if (lastKey) {
-        grid.classList.remove('swap');
-        void grid.offsetWidth;
-        grid.classList.add('swap');
-      }
-      lastKey = key;
-    }
+    // (V3, lot 06) contenu changé : FLIP des tuiles gardées (flipPlay) au lieu du fondu rejoué par mise en page forcée
+    const changed = key !== lastKey && !!lastKey;
+    lastKey = key;
     per = perPage();
     const pages = Math.max(1, Math.ceil(list.length / per));
     if (page >= pages) page = pages - 1;
     const frag = document.createDocumentFragment();
-    const tile = (e: CatalogEntry) => cardTile(e.id, e.rarity, { owned: true, count: mine.get(e.id)!.count, fresh: fresh.has(e.id) });
+    const tile = (e: CatalogEntry) => takeTile(`${e.id}|${e.rarity}`, tileSig(e, mine, null), () => cardTile(e.id, e.rarity, { owned: true, count: mine.get(e.id)!.count, fresh: fresh.has(e.id) }));
     const slice = list.slice(page * per, (page + 1) * per);
     if (cSort === 'album') {
       // tri par album : un bloc par album (titre au-dessus de ses cartes) ; les petits albums se rangent côte à côte
@@ -1488,10 +1744,11 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
           lastCat = e.subthemeId;
           frag.append(subHead(h('h4', 'cards-sub cards-cat-sub', `${esc(subLabel(e))}<small>${esc(themeById(e.themeId)?.label ?? '')}</small>`), e));
         }
-        frag.append(tileFor(e, mine, wish));
+        frag.append(takeTile(`${e.id}|${e.rarity}`, tileSig(e, mine, wish), () => tileFor(e, mine, wish)));
       }
     }
     grid.replaceChildren(frag);
+    flipChanged = changed;
     shownList = list;
     preloadThumbs(list.slice(page * per, (page + 1) * per), true); // la page affichée passe devant (PERF2-04)
     renderPager(pages, list.length);
@@ -1732,6 +1989,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     let press: { t: HTMLElement; x: number; y: number; id: number; timer: number } | null = null;
     let last: { x: number; y: number } | null = null;
     let edgeRaf = 0;
+    const shift = binderShift(g); // (V3, lot 08) les voisines s'écartent pendant le glisser
     const cancelPress = () => {
       if (!press) return;
       clearTimeout(press.timer);
@@ -1746,6 +2004,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       ghost.style.height = `${r.height}px`;
       document.body.append(ghost);
       drag = { el: t, from: Number(t.dataset.i), ghost, ox: e.clientX - r.left, oy: e.clientY - r.top, id: e.pointerId };
+      shift.begin(drag.from);
       t.classList.add('bd-dragging');
       g.classList.add('dragging');
       try {
@@ -1799,13 +2058,10 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     };
     const hover = (x: number, y: number) => {
       if (!drag) return;
-      drag.ghost.hidden = true;
-      const under = document.elementFromPoint(x, y)?.closest<HTMLElement>('.bd-cards .tile');
-      drag.ghost.hidden = false;
-      const i = under ? Number(under.dataset.i) : -1;
+      const i = shift.pick(x, y);
       if (i !== over) {
         over = i;
-        g.querySelectorAll<HTMLElement>('.tile').forEach((x) => x.classList.toggle('bd-over', Number(x.dataset.i) === i && i !== drag!.from));
+        shift.to(i);
       }
     };
     const move = (e: { clientX: number; clientY: number; pointerId: number }) => {
@@ -1832,7 +2088,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       d.ghost.remove();
       d.el.classList.remove('bd-dragging');
       g.classList.remove('dragging');
-      g.querySelectorAll('.bd-over').forEach((x) => x.classList.remove('bd-over'));
       try {
         g.releasePointerCapture(e.pointerId);
       } catch {
@@ -1840,7 +2095,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       }
       const to = over;
       over = -1;
-      if (e.type === 'pointercancel' || to < 0 || to === d.from) return;
+      if (e.type === 'pointercancel' || to < 0 || to === d.from) return shift.reset();
       const cards = [...b.cards];
       const [it] = cards.splice(d.from, 1);
       cards.splice(to, 0, it);
@@ -1848,6 +2103,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
         await backend.setBinderCards(b.id, cards);
         shell.sfx.tick(1.1, 0.04);
       } catch (err) {
+        shift.reset();
         toast(errMsg(err), 'err');
       }
     };
@@ -1856,6 +2112,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   }
 
   function render() {
+    flipCapture(); // (V3, lot 06) positions des tuiles avant tout changement du DOM
     const mine = owned();
     renderTabs(mine);
     const inCards = mode === 'cards';
@@ -1869,10 +2126,14 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     pager.hidden = !(inGrid || inCards);
     empty.hidden = true;
     fActive.hidden = true;
+    syncFilterButton();
     bindersView.hidden = !inBinders;
     forgeHost.hidden = mode !== 'forge';
     if (inGrid && subId && !theme.secret) noteRecent(subId);
     const famLabel = famId ? SUBTHEMES.find((s) => s.group?.id === famId)?.group?.label ?? '' : '';
+    trail = false;
+    midBtn.hidden = true;
+    for (const s of sepEls) s.hidden = true;
     crumb.hidden = !((inGrid && !theme.secret) || mode === 'binder' || (inAlbums && !!famId && !albumQuery));
     if (inAlbums && famId) {
       q('.crumb-back').textContent = `‹ ${theme.label}`;
@@ -1881,32 +2142,20 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       // (retours 05/11) un album d'une famille revient à sa famille (« ‹ Pokémon »), sinon aux familles du thème
       const g = subId ? subthemeById(subId)?.group : undefined;
       if (g) famId = g.id;
-      q('.crumb-back').textContent = albumQuery ? `‹ ${tr('coll.backSearch')}` : g ? `‹ ${g.label}` : `‹ Albums ${theme.label}`;
+      // (QOL 6) fil d'Ariane cliquable « thème › famille › album » (sans famille : « thème › album »)
+      trail = !!subId && !albumQuery;
+      if (trail) {
+        q('.crumb-back').textContent = theme.label;
+        midBtn.textContent = g?.label ?? '';
+        midBtn.hidden = !g;
+        sepEls[0].hidden = false;
+        sepEls[1].hidden = !g;
+      } else q('.crumb-back').textContent = albumQuery ? `‹ ${tr('coll.backSearch')}` : g ? `‹ ${g.label}` : `‹ Albums ${theme.label}`;
       q('.crumb-name').textContent = subId ? (subthemeById(subId)?.label ?? '') : tr('coll.allOf', { label: theme.label });
     } else if (mode === 'binder') {
       q('.crumb-back').textContent = '‹ Classeurs';
       // le nom est déjà le grand titre du classeur : pas de doublon dans le fil d'Ariane (audit UX3-15)
       q('.crumb-name').textContent = '';
-    }
-    // (v2.1.34) fil d'Ariane cliquable : thème › famille › album (le dernier segment, courant, ne se touche pas)
-    const trail = q('.crumb-trail');
-    const trailSub = inGrid && subId && !theme.secret ? subthemeById(subId) : undefined;
-    trail.hidden = !(trailSub || (inAlbums && famId && !albumQuery));
-    trail.replaceChildren();
-    if (!trail.hidden) {
-      const segs: Array<{ label: string; go?: string }> = [{ label: theme.label, go: 'theme' }];
-      const gl = trailSub ? (trailSub.group?.label ?? '') : famLabel;
-      if (gl) segs.push({ label: gl, go: trailSub ? 'fam' : undefined });
-      if (trailSub) segs.push({ label: trailSub.label });
-      segs.forEach((sg, i) => {
-        if (i) trail.append(h('i', 'ct-sep', '›'));
-        const b = h(sg.go ? 'button' : 'span', `ct-seg${sg.go ? '' : ' cur'}`);
-        b.textContent = sg.label;
-        if (sg.go) b.dataset.go = sg.go;
-        else b.setAttribute('aria-current', 'page');
-        b.title = sg.label;
-        trail.append(b);
-      });
     }
     // (v2.1) « Je veux l'album » / « Je veux la famille » : une seule envie pour toutes les cartes qui manquent
     famKey = inAlbums && famId && !albumQuery ? `g:${famId}` : inGrid && subId && !theme.secret ? `s:${subId}` : null;
@@ -1932,43 +2181,8 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     else if (mode === 'binders') renderBinders(mine);
     else if (mode === 'forge') forge.render();
     else renderBinder(mine);
-    updFltBtn();
+    flipPlay(); // (V3, lot 06)
   }
-
-  // (v2.1.34) FILTRES REPLIÉS AU TÉLÉPHONE (≤ 600 px) : un bouton « Filtres (n) » ouvre les barres de filtres en tiroir ;
-  // ✕, toucher dehors, Échap et la touche retour le ferment. Au PC, la CSS n'y touche pas.
-  const fltBtn = q<HTMLButtonElement>('.flt-btn');
-  let fltOpen = false;
-  function updFltBtn() {
-    const on = mode === 'cards' || mode === 'grid';
-    fltBtn.hidden = !on;
-    if (!on && fltOpen) closeFilters();
-    const n = on ? activeFilters().length + (mode === 'cards' && cDups ? 1 : 0) : 0;
-    fltBtn.classList.toggle('has', n > 0);
-    fltBtn.querySelector('b')!.textContent = n ? `(${n})` : '';
-    fltBtn.setAttribute('aria-expanded', String(fltOpen));
-  }
-  function openFilters() {
-    if (fltOpen) return;
-    fltOpen = true;
-    el.classList.add('flt-on');
-    pushLayer(closeFilters);
-    updFltBtn();
-    el.querySelector<HTMLElement>(':is(.filters, .cards-bar):not([hidden]) .flt-x')?.focus({ preventScroll: true });
-  }
-  function closeFilters() {
-    if (!fltOpen) return;
-    fltOpen = false;
-    popLayer(closeFilters);
-    el.classList.remove('flt-on');
-    updFltBtn();
-    fltBtn.focus({ preventScroll: true });
-  }
-  fltBtn.addEventListener('click', () => (fltOpen ? closeFilters() : openFilters()));
-  el.querySelectorAll('.flt-x, .flt-scrim').forEach((b) => b.addEventListener('click', closeFilters));
-  window.addEventListener('keydown', (e) => {
-    if (fltOpen && e.key === 'Escape') closeFilters();
-  });
 
   // ── carte focus (visionneuse 3D) + actions
   let browse: Array<{ id: string; r: RarityId }> = [];
@@ -2116,71 +2330,47 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     nextBtn.disabled = i >= browse.length - 1;
     hintEl.textContent = matchMedia('(hover: hover)').matches
       ? tr('coll.viewerMouse', { x: browse.length > 1 ? tr('coll.flip') : '' })
-      : tr('coll.viewerTouch');
+      : browse.length > 1 ? tr('coll.viewerTouchRiffle') : tr('coll.viewerTouch');
     navPos.textContent = browse.length > 1 ? `${fmtN(i + 1)} / ${fmtN(browse.length)}` : '';
     const viewer = await getViewer();
     viewerRef = viewer;
     if (!open || at !== i) return;
     shell.setDimmed(false);
     shell.show('viewer');
+    riffle.sync(true); // (V3 S4) la tranche de la pile, contre la carte
     // (V2 fluidité, lot 6) ouverture depuis la grille : la carte de la tuile grandit jusqu'à la place de la carte 3D
     // et tient l'écran pendant que celle-ci se prépare (illustration, calques, textures) — plus d'écran noir
-    const land = first ? flyGhost(b, viewer) : null;
+    // (V3, lot 02 — game/sharedFlight.ts) la carte 3D attend l'arrivée de la tuile et prend sa place à l'identique (de
+    // face, même taille, même endroit : plus de tour d'entrée de dos sous l'image) ; à la fermeture, elle y revient
+    const lift = first ? liftCard(tileOf(b), viewer, shell.renderer.domElement) : undefined;
     // (retours 06/11) pas de son quand on ouvre une carte de la collection
-    void viewer.show(b.id, b.r, dir ? { dir, quiet: true } : { quiet: true }).finally(() => land?.());
+    // (V3 S4) rendu : l'effeuillage garde sa pile à l'écran jusqu'à ce que la carte 3D arrive
+    const shown = viewer.show(b.id, b.r, dir ? { dir, quiet: true } : { quiet: true, ghost: lift?.landed }).finally(() => lift?.settle());
+    void shown.then(() => open && at === i && riffle.sync(true), () => undefined); // (carte posée : la tranche se recale)
+    return shown;
   }
-  /** carte « fantôme » en vol (une seule à la fois) */
-  let ghost: HTMLElement | null = null;
-  const dropGhost = () => {
-    ghost?.remove();
-    ghost = null;
-  };
-  function flyGhost(b: { id: string; r: RarityId }, viewer: ViewerScene): (() => void) | null {
-    dropGhost();
-    if (reducedMotion()) return null;
-    const tile = el.querySelector<HTMLElement>(`.tile.owned.real-on[data-card="${CSS.escape(b.id)}"][data-rarity="${b.r}"]`);
-    const img = tile?.querySelector<HTMLImageElement>('img.real');
-    const to = viewer.restRect();
-    if (!tile || !img?.complete || !img.naturalWidth || !to) return null;
-    const from = tile.getBoundingClientRect();
-    const host = shell.renderer.domElement.getBoundingClientRect();
-    if (!from.width || !host.width) return null;
-    const w = ((to.x1 - to.x0) / 2) * host.width;
-    const h = ((to.y1 - to.y0) / 2) * host.height;
-    const x = host.left + ((to.x0 + 1) / 2) * host.width;
-    const y = host.top + ((1 - to.y1) / 2) * host.height;
-    const g = document.createElement('img');
-    g.className = 'card-ghost';
-    g.alt = '';
-    g.src = img.currentSrc || img.src;
-    g.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
-    document.body.append(g);
-    ghost = g;
-    g.animate([{ transform: 'none' }, { transform: `translate(${x - from.left}px,${y - from.top}px) scale(${w / from.width},${h / from.height})` }], { duration: DUR.emphatique(), easing: EASING.entree, fill: 'forwards' });
-    // la carte 3D est là : le fantôme s'efface (elle fait son tour d'entrée à sa place)
-    return () => {
-      if (ghost !== g) return;
-      const out = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.rapide(), easing: 'linear', fill: 'forwards' });
-      out.onfinish = out.oncancel = () => ghost === g && dropGhost();
-    };
-  }
+  /** la tuile d'une carte dans la grille affichée (null : pas sur cette page, filtrée…) */
+  const tileOf = (b: { id: string; r: RarityId } | undefined) =>
+    b ? el.querySelector<HTMLElement>(`.tile.owned[data-card="${CSS.escape(b.id)}"][data-rarity="${b.r}"]`) : null;
   const step = (d: 1 | -1) => {
     if (!open || !browse[at + d]) return;
     void openCard(at + d, d);
   };
   function closeViewer() {
     if (!open) return;
-    dropGhost();
+    // (lot 02) où est la carte 3D, lu AVANT de quitter la visionneuse (sur téléphone, la quitter libère la carte)
+    const from = viewerRef?.cardRect() ?? null;
     popLayer();
     open = false;
     document.body.classList.remove('card-open');
     el.classList.remove('viewing');
     viewerUi.hidden = true;
     binderPick.hidden = true;
+    riffle.sync(false);
     shell.show(null);
     shell.setDimmed(true);
     const b = browse[at];
-    const tile = b && el.querySelector<HTMLElement>(`.tile.owned[data-card="${CSS.escape(b.id)}"][data-rarity="${b.r}"]`);
+    const tile = tileOf(b);
     tile?.scrollIntoView({ block: 'nearest' });
     if (tile && document.activeElement?.closest('.viewer-ui')) tile.focus({ preventScroll: true });
     // (V2 fluidité, lot 2) la grille n'est refaite que si quelque chose a changé pendant la visionneuse (envies,
@@ -2189,6 +2379,9 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       viewerDirty = false;
       render();
     }
+    // (lot 02) la carte revient se poser sur sa tuile (celle de la carte montrée : ‹ › et l'effeuillage ont pu en changer) ;
+    // tuile absente de la grille affichée : elle file vers « Collection » dans l'en-tête
+    if (b) returnCard({ tile: tileOf(b), fallback: document.querySelector<HTMLElement>('nav a[data-r="collection"]'), from, canvas: shell.renderer.domElement, src: paintedCard(b.id, b.r) });
   }
   viewerUi.querySelector('.close')!.addEventListener('click', closeViewer);
   const prevBtn = viewerUi.querySelector<HTMLButtonElement>('.nav.prev')!;
@@ -2197,6 +2390,31 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const hintEl = viewerUi.querySelector<HTMLElement>('.v-hint')!;
   prevBtn.addEventListener('click', () => step(-1));
   nextBtn.addEventListener('click', () => step(1));
+  /*
+   * (V3, lot S4) EFFEUILLER AU POUCE (game/riffle.ts) : glisser le pouce sur la tranche de la pile, contre le bord droit
+   * de la carte, fait défiler les cartes du classeur / de la grille une à une (5★ / 6★ plus dures à passer) ; on relâche
+   * sur celle qu'on veut. Un toucher simple sur la tranche = un toucher à côté de la carte (ferme, comme avant).
+   */
+  const riffle = createRiffle({
+    host: viewerUi,
+    items: () => browse,
+    at: () => at,
+    rect: () => {
+      const to = viewerRef?.restRect();
+      const host = shell.renderer.domElement.getBoundingClientRect();
+      if (!to || !host.width) return null;
+      // (lot 02) `restRect` suit désormais le relèvement de la carte au repos (`REST_LIFT`) : plus de recalage ici
+      return ndcToRect(to, host);
+    },
+    sfx: shell.sfx,
+    tap: () => {
+      if (!open || performance.now() - openedAt < 450) return;
+      if (!binderPick.hidden) binderPick.hidden = true;
+      else closeViewer();
+    },
+    pick: (i, d) => openCard(i, d),
+    onIndex: (i) => (navPos.textContent = `${fmtN(i + 1)} / ${fmtN(browse.length)}`),
+  });
   window.addEventListener('keydown', (e) => {
     if (!open) return;
     if (e.key === 'Escape') {
@@ -2209,13 +2427,22 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   window.addEventListener('pagehide', () => el.isConnected && saveSeen());
   let sig = '';
   let viewerDirty = false;
+  // (+ exemplaires engagés : la forge et son compteur en dépendent)
+  const sigOf = (st: GameBackend['state']) => `${collectionSig(st)}|${st.wishlist.length}|${st.wishFams.join(',')}|${JSON.stringify(st.binders)}|${JSON.stringify(st.covers)}|${JSON.stringify([...lockedCards(st)])}|${st.ready}`;
+  // (audit perf n°14) page fermée : la signature (collection, classeurs, jaquettes, cartes engagées : plusieurs JSON.stringify) n'est
+  // plus calculée à chaque changement d'état ; la vue est marquée « à refaire » et `enter()` la redessine (toujours, et recale `sig`)
+  let stale = false;
   backend.onChange((st) => {
-    // (+ exemplaires engagés : la forge et son compteur en dépendent)
-    const now = `${collectionSig(st)}|${st.wishlist.length}|${st.wishFams.join(',')}|${JSON.stringify(st.binders)}|${JSON.stringify(st.covers)}|${JSON.stringify([...lockedCards(st)])}|${st.ready}`;
-    if (now === sig) return;
+    if (!el.isConnected) {
+      stale = true;
+      return;
+    }
+    const now = sigOf(st);
+    if (now === sig && !stale) return;
+    stale = false;
     sig = now;
-    if (el.isConnected && !open) render();
-    else if (el.isConnected && open) {
+    if (!open) render();
+    else {
       viewerDirty = true;
       if (browse[at]) renderActions(browse[at]);
     }
@@ -2299,10 +2526,15 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       preloadOwned(mine.keys());
       growBars = true;
       render();
+      // la vue vient d'être refaite à l'état d'aujourd'hui : plus « à refaire »
+      stale = false;
+      sig = sigOf(backend.state);
     },
     leave() {
-      if (open) closeViewer();
-      if (fltOpen) closeFilters();
+      if (open) {
+        closeViewer();
+        dropFlight(); // (on quitte la page : pas de retour vers une grille qui s'en va)
+      }
       saveSeen();
       fresh.clear();
       if (filter === 'fresh') filter = 'all';

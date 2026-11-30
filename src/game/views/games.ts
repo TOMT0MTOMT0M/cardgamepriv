@@ -1,12 +1,18 @@
 import { errText } from '../../core/errors';
+import { subActive } from '../../core/abo';
+import { missionDay } from '../../core/missions';
 import '../../core/i18n/fr/game.views.games'; // (textes de ce module, version anglaise)
-import { locale, t as tr, lang } from '../../core/i18n';
+import { locale, t as tr, lang, type MsgKey } from '../../core/i18n';
 import type { GameBackend } from '../backend';
-import { cardKey, liveRegen, lockedCards } from '../backend';
+import { liveRegen } from '../backend';
 import type { Shell } from '../shell';
 import type { DuelSideView, DuelView, RoyaleView, RouletteView } from '../eco';
 import { CARD_STARS, CARD_VALUE, fmtCoins, stakeValue, type StakeItem } from '../../core/economy';
 import {
+  COLOR_STAKE_MULT,
+  colorLabel,
+  ROULETTE_COLORS,
+  scalePrice,
   DUEL_MAX_PACKS,
   GAMES_OPEN,
   MAX_NUMBERS,
@@ -24,7 +30,9 @@ import {
   packChoiceLabel,
   packChoices,
   potOdds,
+  rouletteColor,
   type GameCard,
+  type RouletteColor,
   type PackChoice,
   type Stake,
 } from '../../core/games';
@@ -38,8 +46,10 @@ import '../games.css';
 import '../casino.css';
 import { createRouletteWheel } from './rouletteWheel';
 import { markRouletteSeen } from './rouletteReplay';
+import { showCardPanel } from './cardPanel';
 import { flip, leave, rollNumber } from '../../core/morph';
-import { reducedMotion } from '../../core/motion';
+import { DUR, EASING, SPRING, reducedMotion } from '../../core/motion';
+import { Spring } from '../../core/ease';
 import { mountGridArt } from './gridArt';
 import { yieldToMain } from '../../core/yieldMain';
 import { cardBeat, flyGain, ruleGauge, stamp } from './gameFx';
@@ -65,7 +75,13 @@ const starsTxt = (r: RarityId) => (r === 'secret' ? '✷' : '★'.repeat(starCou
 const ava = (name: string, url?: string) => (url ? `<img class="gm-ava" src="${esc(url)}" alt="">` : `<span class="gm-ava">${esc(name.slice(0, 1))}</span>`);
 /** heure de tirage : « 20 h » / « 8 pm » */
 const hourLabel = (x: number) => (lang() === 'fr' ? `${x} h` : `${x % 12 || 12} ${x < 12 ? 'am' : 'pm'}`);
-const packChip = (p: PackChoice, i?: number) => `<span class="gm-pack ${p.kind === 'bebou' ? 'bebou' : `t-${p.themeId}`}"${i !== undefined ? ` data-i="${i}"` : ''}>${esc(packChoiceLabel(p).replace(' Pack', ''))}</span>`; // i18n-ok
+const packChip = (p: PackChoice, i?: number) => `<span class="gm-pack ${p.kind === 'bebou' ? 'bebou' : `t-${p.themeId}`}"${i !== undefined ? ` data-i="${i}" title="${tr('gm.changeKind')}"` : ''}>${esc(packChoiceLabel(p).replace(' Pack', ''))}</span>`; // i18n-ok
+/**
+ * (V3, lot social — « moins de texte ») règles d'un jeu : 3 étapes courtes, numérotées, toujours visibles ; le texte
+ * complet replié dessous (« Règles complètes »), pour qui le veut.
+ */
+const rulesSteps = (steps: string[], full: string) =>
+  `<div class="gm-steps"><ol>${steps.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ol><details class="gm-rules-full"><summary>${tr('gm.fullRules')}</summary><p class="gm-rules muted">${full}</p></details></div>`;
 const stakeLine = (s: Stake) => (s.coins || s.cards.length ? `${s.coins ? coinsHtml(s.coins) : ''}${s.cards.length ? ` <span class="gm-cards-n">${plural(s.cards.reduce((a, c) => a + c.count, 0), 'carte')}</span>` : ''} <span class="muted">= ${fmtCoins(stakeValue(s))}</span>` : '<span class="muted">' + tr('gm.noSidePot') + '</span>');
 /** « 2 cartes 4★ + 1 carte 5★ » : ce qu'on engage, par étoile */
 const cardsSummary = (l: Array<{ rarity: RarityId; count: number }>) => {
@@ -73,7 +89,168 @@ const cardsSummary = (l: Array<{ rarity: RarityId; count: number }>) => {
   for (const c of l) m.set(c.rarity, (m.get(c.rarity) ?? 0) + c.count);
   return [...m].sort((a, b) => CARD_VALUE[a[0]] - CARD_VALUE[b[0]]).map(([r, n]) => `${n}×${starsTxt(r)}`).join(' + ');
 };
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/**
+ * (V3, lot 10) HORLOGE DE DUEL du Pack Battle et de la Battle Royale : remplace les `await wait(...)` fixes. Les
+ * attentes comptent en temps de JEU : vitesse 1, ×3,5 tant que le joueur maintient le doigt (ou la touche Espace),
+ * retour au rythme normal dès qu'il relâche — l'attente en cours repart du temps qu'il lui restait, au nouveau rythme.
+ * Les animations confiées par `track` suivent la même vitesse (playbackRate, sans relancer l'animation). `skip`
+ * (bouton « Passer ») termine tout : attentes résolues, animations posées à leur fin.
+ */
+const HOLD_SPEED = 3.5;
+type Pending = { left: number; t0: number; timer: number; res: () => void };
+class BattleClock {
+  speed = 1;
+  skipped: boolean;
+  private pend = new Set<Pending>();
+  private anims = new Set<Animation>();
+  constructor(skipped = false) {
+    this.skipped = skipped;
+  }
+  private arm(p: Pending) {
+    p.t0 = performance.now();
+    p.timer = window.setTimeout(() => {
+      this.pend.delete(p);
+      p.res();
+    }, p.left / this.speed);
+  }
+  /** attente de `ms` en temps de jeu (immédiate après « Passer ») */
+  wait(ms: number): Promise<void> {
+    if (this.skipped || ms <= 0) return Promise.resolve();
+    return new Promise((res) => {
+      const p: Pending = { left: ms, t0: 0, timer: 0, res };
+      this.pend.add(p);
+      this.arm(p);
+    });
+  }
+  setSpeed(s: number) {
+    if (s === this.speed || this.skipped) return;
+    const now = performance.now();
+    for (const p of this.pend) {
+      clearTimeout(p.timer);
+      p.left = Math.max(0, p.left - (now - p.t0) * this.speed);
+    }
+    this.speed = s;
+    for (const p of this.pend) this.arm(p);
+    for (const a of this.anims) a.updatePlaybackRate(s);
+  }
+  /** une animation qui suit l'horloge ; la promesse se résout à sa fin (ou à son annulation) */
+  track(a: Animation): Promise<void> {
+    if (this.skipped) a.finish();
+    else if (this.speed !== 1) a.updatePlaybackRate(this.speed);
+    this.anims.add(a);
+    const done = () => void this.anims.delete(a);
+    return a.finished.then(done, done);
+  }
+  skip() {
+    if (this.skipped) return;
+    this.skipped = true;
+    for (const p of this.pend) {
+      clearTimeout(p.timer);
+      p.res();
+    }
+    this.pend.clear();
+    for (const a of [...this.anims]) a.finish();
+  }
+}
+
+/**
+ * « Maintenir pour accélérer » : doigt (ou clic) maintenu sur la scène ou sur le bouton `.gm-hold`, ou la touche
+ * Espace → ×3,5 ; relâcher (ou faire défiler la page, quitter l'onglet) → rythme normal tout de suite. Renvoie le
+ * nettoyage (écouteurs retirés, bouton enlevé).
+ */
+function holdToSpeed(room: HTMLElement, zones: HTMLElement[], clock: BattleClock): () => void {
+  const btn = room.querySelector<HTMLElement>('.gm-hold');
+  let ptr: number | null = null;
+  let key = false;
+  const sync = () => {
+    const on = (ptr !== null || key) && !clock.skipped;
+    clock.setSpeed(on ? HOLD_SPEED : 1);
+    btn?.classList.toggle('on', on);
+    btn?.setAttribute('aria-pressed', String(on));
+  };
+  const down = (e: PointerEvent) => {
+    if (!e.isPrimary || e.button > 0 || (e.target as Element).closest('a, button:not(.gm-hold), input, select')) return;
+    ptr = e.pointerId;
+    sync();
+  };
+  const up = (e: PointerEvent) => {
+    if (e.pointerId !== ptr) return;
+    ptr = null;
+    sync();
+  };
+  const isField = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest('input, textarea, select, [contenteditable]');
+  const kd = (e: KeyboardEvent) => {
+    if (e.code !== 'Space' || !room.isConnected || isField(e.target)) return;
+    // (pendant la partie, l'Espace ne fait ni défiler la page ni « cliquer » le bouton qui a le focus)
+    e.preventDefault();
+    if (e.repeat || key) return;
+    key = true;
+    sync();
+  };
+  const ku = (e: KeyboardEvent) => {
+    if (e.code !== 'Space' || !key) return;
+    e.preventDefault();
+    key = false;
+    sync();
+  };
+  const reset = () => {
+    ptr = null;
+    key = false;
+    sync();
+  };
+  const menu = (e: Event) => e.preventDefault();
+  const targets = btn ? [...zones, btn] : zones;
+  for (const z of targets) {
+    z.addEventListener('pointerdown', down);
+    z.addEventListener('contextmenu', menu);
+  }
+  window.addEventListener('pointerup', up, true);
+  window.addEventListener('pointercancel', up, true);
+  window.addEventListener('keydown', kd, true);
+  window.addEventListener('keyup', ku, true);
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', reset);
+  return () => {
+    for (const z of targets) {
+      z.removeEventListener('pointerdown', down);
+      z.removeEventListener('contextmenu', menu);
+    }
+    window.removeEventListener('pointerup', up, true);
+    window.removeEventListener('pointercancel', up, true);
+    window.removeEventListener('keydown', kd, true);
+    window.removeEventListener('keyup', ku, true);
+    window.removeEventListener('blur', reset);
+    document.removeEventListener('visibilitychange', reset);
+    btn?.remove();
+  };
+}
+
+/**
+ * Retournement au ressort (SPRING.carte, dépassement ≈ 3 %) : la réponse du ressort est calculée une fois, normalisée
+ * en temps, puis jouée en images clés WAAPI (rotateY seul : composition GPU) sur la durée voulue par la rareté.
+ */
+let springCurve: Array<[t: number, x: number]> | null = null;
+function springFrames(from: number, to: number): Keyframe[] {
+  if (!springCurve) {
+    const s = new Spring(0, SPRING.carte.stiffness, SPRING.carte.damping);
+    s.target = 1;
+    const pts: Array<[number, number]> = [[0, 0]];
+    const dt = 1 / 120;
+    let t = 0;
+    while (t < 3 && !(t > 0.1 && Math.abs(1 - s.value) < 1e-3 && Math.abs(s.velocity) < 1e-2)) {
+      t += dt;
+      pts.push([t, s.update(dt)]);
+    }
+    // une image clé sur 4 suffit (≈ 30 points) ; la dernière posée exactement sur la cible
+    springCurve = pts.filter((_, i) => i % 4 === 0).map(([pt, x]) => [pt / t, x] as [number, number]);
+    springCurve.push([1, 1]);
+  }
+  return springCurve.map(([o, x]) => ({ offset: o, transform: `rotateY(${(from + (to - from) * x).toFixed(2)}deg)` }));
+}
+
+/** l'en-tête d'une partie animée : « Maintenir pour accélérer » + « Passer » */
+const playButtons = () =>
+  `<button type="button" class="btn-ghost sm gm-hold" aria-pressed="false" aria-label="${tr('gm.hold')}" title="${tr('gm.holdT')}"><span class="gm-hold-l">${tr('gm.hold')}</span><span class="gm-hold-s" aria-hidden="true">${tr('gm.holdS')}</span></button><button class="btn-ghost sm gm-skip">${tr('gm.skip')}</button>`;
 /**
  * L'enjeu en fiche lisible d'un coup d'œil (V2, 08/11) : quatre cases Enjeu / Victoire / Défaite / Égalité au lieu
  * d'une phrase à rallonge. Sert au Pack Battle et à la Battle Royale.
@@ -125,11 +302,12 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   /** la page des Jeux est déjà à l'écran (pour animer d'un écran des Jeux à l'autre, pas l'arrivée sur la page) */
   let active = false;
   const packsLeft = () => (backend.state.user ? liveRegen(backend.state.user).balance : 0);
-  const sfx = (k: 'tick' | 'chime' | 'big') => {
+  /** `pan` −1..1 : (V3, lot 10) en duel, le son vient du côté de la carte qui frappe */
+  const sfx = (k: 'tick' | 'chime' | 'big', pan = 0) => {
     try {
-      if (k === 'tick') shell.sfx.tick(1.3, 0.04);
-      else if (k === 'chime') shell.sfx.chime(3, 0.07);
-      else shell.sfx.chime(6, 0.12);
+      if (k === 'tick') shell.sfx.tick(1.3, 0.04, pan);
+      else if (k === 'chime') shell.sfx.chime(3, 0.07, undefined, 0, pan);
+      else shell.sfx.chime(6, 0.12, undefined, 0, pan);
     } catch {
       /* son indisponible */
     }
@@ -238,12 +416,14 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     let ready = false;
     const valueLine = () => {
       const v = stakeValue(st.stake);
+      // (V3, moins de texte) pas de pot annexe, rien à comparer : pas de ligne
+      if (!v && o.target === undefined) return '';
       return `${tr('gm.potValue')} <b>${fmtCoins(v)}</b>${o.target !== undefined ? ` <span class="${Math.abs(v - o.target) <= 0.05 * Math.max(v, o.target) ? 'ok' : 'warn'}">(${tr('gm.facing')} ${fmtCoins(o.target)}, ±5 %)</span>` : ''} <span class="muted">· solde : ${fmtCoins(balance())}</span>`;
     };
     const render = () => {
       host.innerHTML = `<div class="gm-ed"><div class="gm-ed-h">${esc(o.title)}</div>
         <div class="gm-ed-row"><span>${tr('gm.boosters')}</span><span class="gm-packs">${st.packs.map((p, i) => packChip(p, i)).join('')}</span>${o.fixedCount ? '' : `<span class="gm-step"><button class="btn-ghost sm" data-a="-" aria-label="Un booster de moins"${st.packs.length <= 1 ? ' disabled' : ''}>−</button><output aria-live="polite">${st.packs.length}<small>/${DUEL_MAX_PACKS}</small></output><button class="btn-ghost sm" data-a="+" aria-label="${tr('gm.addPack')}"${st.packs.length >= DUEL_MAX_PACKS ? ' disabled' : ''}>+</button></span>`}</div>
-        <div class="muted">${tr('gm.tapPack', { n: packsLeft() })}</div>
+        <div class="muted gm-reserve">${tr('gm.reserveN', { n: packsLeft() })}</div>
         <div class="gm-ed-row"><span>Pot annexe</span><label class="gm-coin-in">${COIN_ICON}<input type="number" min="0" max="${balance()}" step="10" value="${st.stake.coins}" inputmode="numeric" aria-label="${tr('gm.potCoins')}"></label><button class="btn-ghost sm gm-pick">${tr('gm.cardsBtn', { x: st.stake.cards.length ? ` (${st.stake.cards.reduce((a, c) => a + c.count, 0)})` : '' })}</button></div>
         <div class="gm-ed-v">${valueLine()}</div>
         ${st.stake.cards.length ? `<div class="gm-mini-cards">${st.stake.cards.map((c) => `<span class="gm-mc r-${c.rarity}" style="--rc:${rarity(c.rarity).hex}">${starsTxt(c.rarity)} ${esc(cardName(c.cardId))}${c.count > 1 ? ` ×${c.count}` : ''}</span>`).join('')}</div>` : ''}
@@ -296,22 +476,27 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   // ═════════════════════════════ 1v1 Pack Battle
   /** « Remiser un booster » : la mise et l'adversaire du duel qui vient de finir, repris par le lobby */
   let rematch: { opp?: string; packs: PackChoice[] } | null = null;
+  /** (V3, QOL F) « Défier » d'un profil ou de la ligne d'un ami (#/jeux/duel/vs/<id>) : l'adversaire déjà choisi */
+  let challenge = '';
   function duelLobby() {
     body.innerHTML = `<div class="gm-cols"><div class="gm-panel gm-create"></div><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.openDuels')}</b></div><div class="gm-list"></div></div></div>
-      <div class="gm-rules muted">${tr('gm.duelRules')}</div>`;
+      ${rulesSteps([tr('gm.stepDuel1'), tr('gm.stepDuel2'), tr('gm.stepWin')], tr('gm.duelRules'))}`;
     const cr = body.querySelector<HTMLElement>('.gm-create')!;
     const edHost = h('div');
     const friends = backend.state.friends;
-    cr.innerHTML = `<div class="gm-ph"><b>${tr('gm.createDuel')}</b></div>`;
-    cr.append(edHost);
-    const risk = h('div', 'gm-risk');
     // « Remiser un booster » (fin d'un duel) : même nombre de boosters, même adversaire
     const again = rematch;
     rematch = null;
+    const vs = friends.find((f) => f.id === (again?.opp ?? challenge));
+    const opp = vs?.id;
+    cr.innerHTML = `<div class="gm-ph"><b>${vs && !again ? tr('gm.challengeH', { name: esc(vs.name) }) : tr('gm.createDuel')}</b></div>`;
+    cr.classList.toggle('is-vs', !!vs && !again);
+    cr.append(edHost);
+    const risk = h('div', 'gm-risk');
     const st = stakeEditor(edHost, { packs: again?.packs.length ? again.packs : [{ kind: 'bebou' }], stake: { coins: 0, cards: [] } }, { title: again ? tr('gm.newBet') : tr('gm.yourBet'), onChange: () => (risk.innerHTML = riskLine(st)) });
     risk.innerHTML = riskLine(st);
     const foot = h('div', 'gm-ed-foot');
-    foot.innerHTML = `<label>${tr('gm.opponent')} <select class="gm-opp"><option value="">${tr('gm.openToAll')}</option>${friends.map((f) => `<option value="${esc(f.id)}"${again?.opp === f.id ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label><button class="btn-primary gm-go">${again ? tr('gm.relaunch') : tr('gm.create')}</button>`;
+    foot.innerHTML = `<label>${tr('gm.opponent')} <select class="gm-opp"><option value="">${tr('gm.openToAll')}</option>${friends.map((f) => `<option value="${esc(f.id)}"${opp === f.id ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label><button class="btn-primary gm-go">${again ? tr('gm.relaunch') : vs ? tr('gm.challengeGo') : tr('gm.create')}</button>`;
     cr.append(risk, foot);
     foot.querySelector<HTMLButtonElement>('.gm-go')!.addEventListener('click', (e) => {
       const btn = e.currentTarget as HTMLElement;
@@ -471,13 +656,19 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
    * aussi EN GRAND au centre (scène), les petites tuiles en dessous restent le décompte.
    */
   const DUEL_TEMPO = { carte: 480, finale: 760, derniere: 1400, suspense: 2400 };
+  /** (V3, lot 10) position stéréo d'une carte qui frappe (gauche −, droite +) : nette sans quitter l'autre oreille */
+  const DUEL_PAN = 0.6;
+  /** grande carte recto-verso : dos (acier brossé, celui des petites tuiles) et face (la carte tirée) */
+  const big3d = (k: number) => `<div class="gm-big" data-k="${k}"><div class="gm-card3d"><div class="gm-c3-back gm-big-back"></div><div class="gm-c3-face"></div></div></div>`;
 
   async function playDuel(room: HTMLElement, d: DuelView, animate: boolean) {
     const res = d.result!;
     const n = res.packs[0].length * 5;
-    room.innerHTML = `<div class="gm-ph"><a href="#/jeux/duel" class="gm-back">← Duels</a><b>Pack Battle</b>${animate ? '<button class="btn-ghost sm gm-skip">' + tr('gm.skip') + '</button>' : ''}</div><div class="gm-battle"><div class="gm-tug" aria-hidden="true"><span><b>0</b><small>★</small></span><div class="gm-tug-bar"><i></i><em class="gm-lead">${tr('gm.lead')}</em></div><span><b>0</b><small>★</small></span></div><div class="gm-stage"><div class="gm-big" data-k="0"></div><div class="gm-vs-x">VS</div><div class="gm-big" data-k="1"></div></div></div><div class="gm-verdict"></div>`;
+    room.innerHTML = `<div class="gm-ph"><a href="#/jeux/duel" class="gm-back">← Duels</a><b>Pack Battle</b>${animate ? playButtons() : ''}</div><div class="gm-battle"><div class="gm-tug" aria-hidden="true"><span><b>0</b><small>★</small></span><div class="gm-tug-bar"><i></i><em class="gm-lead">${tr('gm.lead')}</em></div><span><b>0</b><small>★</small></span></div><div class="gm-stage">${big3d(0)}<div class="gm-vs-x">VS</div>${big3d(1)}</div></div><div class="gm-verdict"></div>`;
     const bat = room.querySelector<HTMLElement>('.gm-battle')!;
     const bigs = [...bat.querySelectorAll<HTMLElement>('.gm-big')];
+    // (V3, lot 10) la grande carte est un objet recto-verso PERSISTANT qui se retourne (0° = dos, 180° = face)
+    const c3d = bigs.map((b) => ({ el: b.querySelector<HTMLElement>('.gm-card3d')!, face: b.querySelector<HTMLElement>('.gm-c3-face')!, up: false }));
     // rapport de force (barre partagée selon les étoiles) + totaux qui roulent
     const tug = bat.querySelector<HTMLElement>('.gm-tug')!;
     const tugN = [...tug.querySelectorAll<HTMLElement>(':scope > span > b')];
@@ -486,7 +677,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       const a = cols[0].total;
       const b = cols[1].total;
       tugBar.style.setProperty('--p', String(a + b ? a / (a + b) : 0.5));
-      rollNumber(tugN[k], from, cols[k].total, (x) => String(Math.round(x)), 420);
+      rollNumber(tugN[k], from, cols[k].total, (x) => String(Math.round(x)), 420 / clock.speed);
       if (!big) return;
       tug.classList.remove('hit-l', 'hit-r');
       tug.style.setProperty('--hc', hex);
@@ -505,8 +696,11 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       return { el: c, count, gauge, slots: [...slots.children] as HTMLElement[], total: 0 };
     });
     bat.append(cols[0].el, cols[1].el);
-    let skip = !animate;
-    room.querySelector('.gm-skip')?.addEventListener('click', () => (skip = true));
+    const clock = new BattleClock(!animate);
+    const skipped = () => clock.skipped;
+    room.querySelector('.gm-skip')?.addEventListener('click', () => clock.skip());
+    const unhold = animate ? holdToSpeed(room, [bat], clock) : () => undefined;
+    unsubs.push(() => (clock.skip(), unhold()));
     // (14/11) qui mène : l'étiquette « En tête » glisse du côté du meneur, et frappe quand le meneur change
     const lead = tug.querySelector<HTMLElement>('.gm-lead')!;
     let leader = -1;
@@ -517,35 +711,52 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       if (now === leader) return;
       leader = now;
       tug.dataset.lead = now < 0 ? '' : now ? 'r' : 'l';
-      if (now >= 0 && !skip) stamp(lead);
+      if (now >= 0 && !skipped()) stamp(lead);
     };
-    /** une carte : (rare) le dos palpite à la couleur de la rareté, puis retournement d'autant plus long que la carte est rare */
-    const flip = async (k: number, i: number) => {
+    /** rotation de la grande carte `k` de `from` à `to` (degrés) ; sans animation après « Passer » */
+    const turn = (k: number, from: number, to: number, ms: number, spring: boolean): Promise<void> => {
+      const el = c3d[k].el;
+      el.style.transform = `rotateY(${to % 360}deg)`;
+      if (skipped() || !ms) return Promise.resolve();
+      const a = el.animate(spring ? springFrames(from, to) : [{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }], { duration: ms, easing: spring ? 'linear' : EASING.sortie });
+      return clock.track(a);
+    };
+    /**
+     * une carte : la face précédente se retourne sur le dos, (rare) le dos palpite à la couleur de la rareté, puis la
+     * nouvelle face arrive au ressort, d'autant plus lentement que la carte est rare. Renvoie le temps passé à
+     * retourner l'ancienne carte (décompté de la pause qui suit : le rythme entre deux cartes ne change pas).
+     */
+    const flip = async (k: number, i: number): Promise<number> => {
       const card = res.packs[k].flat()[i];
       const stars = CARD_STARS[card.rarity];
       const hex = rarity(card.rarity).hex;
-      const beat = skip ? { pre: 0, flip: 0, hold: 0 } : cardBeat(stars);
+      const beat = skipped() ? { pre: 0, flip: 0, hold: 0 } : cardBeat(stars);
       const sl = cols[k].slots[i];
       const big = bigs[k];
+      const c = c3d[k];
       big.style.setProperty('--rc', hex);
-      if (beat.pre) {
-        big.replaceChildren(h('div', 'gm-big-back'));
-        big.classList.remove('in', 'hot');
+      let hid = 0;
+      if (c.up) {
+        // l'ancienne face part sur le dos (sortie courte) : 180° → 360°, posé ensuite à 0°
+        hid = skipped() ? 0 : DUR.standard();
+        await turn(k, 180, 360, hid, false);
+        c.up = false;
+      }
+      big.classList.remove('hot');
+      // la face cachée reçoit la nouvelle carte pendant que le dos est tourné vers le joueur
+      c.face.replaceChildren(cardTile(card.cardId, card.rarity));
+      if (beat.pre && !skipped()) {
         big.classList.add('charge');
-        await wait(beat.pre);
+        await clock.wait(beat.pre);
         big.classList.remove('charge');
       }
       sl.classList.add('up');
-      // la carte du tirage en grand, au centre (une nouvelle carte remplace la précédente en se retournant)
-      big.replaceChildren(cardTile(card.cardId, card.rarity));
-      big.style.setProperty('--fd', `${beat.flip || 750}ms`);
       big.classList.toggle('hot', stars >= 5);
-      big.classList.remove('in');
-      void big.offsetWidth;
-      big.classList.add('in');
+      c.up = true;
+      void turn(k, 0, 180, beat.flip, true);
       const before = cols[k].total;
       cols[k].total += stars;
-      rollNumber(cols[k].count, before, cols[k].total, (x) => `${Math.round(x)}★`, 420);
+      rollNumber(cols[k].count, before, cols[k].total, (x) => `${Math.round(x)}★`, 420 / clock.speed);
       cols[k].gauge.set(cols[k].total);
       updTug(k, before, hex, stars >= 5);
       updLead();
@@ -553,25 +764,28 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       void cols[k].count.offsetWidth;
       cols[k].count.classList.add('pop');
       if (stars >= 5) sl.classList.add('hot');
-      if (skip) return;
+      if (skipped()) return hid;
       if (stars >= 3) void flyGain(big, tugN[k], `+${stars}★`, hex);
       // (v2.0.6, décision de Tom) plus de flash ni de secousse sur une 6★
-      if (beat.hold) await wait(beat.hold);
+      if (beat.hold) await clock.wait(beat.hold);
+      return hid;
     };
     for (let i = 0; i < n; i++) {
       const last = i === n - 1;
-      if (!skip && last) {
+      if (!skipped() && last) {
         bat.classList.add('suspense');
-        await wait(DUEL_TEMPO.suspense);
+        await clock.wait(DUEL_TEMPO.suspense);
       }
       for (const k of [0, 1]) {
-        await flip(k, i);
-        if (!skip) {
-          sfx(CARD_STARS[res.packs[k].flat()[i].rarity] >= 5 ? 'chime' : 'tick');
-          await wait(last ? DUEL_TEMPO.derniere : i >= n - 5 ? DUEL_TEMPO.finale : DUEL_TEMPO.carte);
+        const hid = await flip(k, i);
+        if (!skipped()) {
+          // le camp qui frappe s'entend de son côté (gauche / droite)
+          sfx(CARD_STARS[res.packs[k].flat()[i].rarity] >= 5 ? 'chime' : 'tick', k ? DUEL_PAN : -DUEL_PAN);
+          await clock.wait((last ? DUEL_TEMPO.derniere : i >= n - 5 ? DUEL_TEMPO.finale : DUEL_TEMPO.carte) - hid);
         }
       }
     }
+    unhold();
     bat.classList.remove('suspense');
     room.querySelector('.gm-skip')?.remove();
     // (v2.0.6) fin : la règle garde le vrai rapport de force (elle ne file plus d'un côté), l'étiquette « En tête » s'efface
@@ -636,14 +850,14 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   // ═════════════════════════════ Battle Royale
   function royaleLobby() {
     body.innerHTML = `<div class="gm-cols"><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.startRoyale')}</b></div><div class="gm-r-new"></div></div><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.gamesWaiting')}</b></div><div class="gm-list"></div></div></div>
-      <div class="gm-rules muted">${tr('gm.royaleRules', { min: ROYALE_MIN, max: ROYALE_MAX, packs: ROYALE_MAX_PACKS })}</div>`;
+      ${rulesSteps([tr('gm.stepRoyale1', { min: ROYALE_MIN, max: ROYALE_MAX }), tr('gm.stepRoyale2'), tr('gm.stepWin')], tr('gm.royaleRules', { min: ROYALE_MIN, max: ROYALE_MAX, packs: ROYALE_MAX_PACKS }))}`;
     let pick: PackChoice = { kind: 'bebou' };
     let count = 1;
     const nw = body.querySelector<HTMLElement>('.gm-r-new')!;
     const drawNew = () => {
       // (08/11) mise multi-boosters : nombre fixé à la création, identique pour tous les joueurs
       const counts = Array.from({ length: ROYALE_MAX_PACKS }, (_, i) => i + 1);
-      nw.innerHTML = `<div class="gm-rcount"><span class="muted">${tr('gm.perPlayer')}</span>${counts.map((n) => `<button class="gm-pack-b gm-rc${n === count ? ' on' : ''}" data-n="${n}" aria-pressed="${n === count}">${n}</button>`).join('')}</div><div class="gm-packs">${packChoices().map((p, i) => `<button class="gm-pack-b${p.kind === pick.kind && p.themeId === pick.themeId ? ' on' : ''}" data-i="${i}">${packChip(p)}</button>`).join('')}</div><button class="btn-primary gm-r-go">${tr('gm.createEach', { packs: plural(count, 'booster') })}</button><div class="muted">${tr('gm.reserveDebit', { n: packsLeft(), d: count })}</div>`;
+      nw.innerHTML = `<div class="gm-rcount"><span class="muted">${tr('gm.perPlayer')}</span>${counts.map((n) => `<button class="gm-pack-b gm-rc${n === count ? ' on' : ''}" data-n="${n}" aria-pressed="${n === count}">${n}</button>`).join('')}</div><div class="gm-packs">${packChoices().map((p, i) => `<button class="gm-pack-b${p.kind === pick.kind && p.themeId === pick.themeId ? ' on' : ''}" data-i="${i}">${packChip(p)}</button>`).join('')}</div><button class="btn-primary gm-r-go">${tr('gm.createEach', { packs: plural(count, 'booster') })}</button><div class="muted gm-reserve">${tr('gm.reserveShort', { n: packsLeft(), d: count })}</div>`;
       nw.querySelectorAll<HTMLElement>('[data-i]').forEach((b) => b.addEventListener('click', () => ((pick = packChoices()[Number(b.dataset.i)]), drawNew())));
       nw.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => b.addEventListener('click', () => ((count = Number(b.dataset.n)), drawNew())));
       nw.querySelector<HTMLElement>('.gm-r-go')!.addEventListener('click', (e) => {
@@ -731,7 +945,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     const res = r.result!;
     const n = royalePackCount(r);
     const per = res.packs[0]?.length ?? n * 5;
-    room.innerHTML = `<div class="gm-ph"><a href="#/jeux/royale" class="gm-back">← Battle Royale</a><b>${tr('gm.royaleTitle', { n: r.players.length, each: n > 1 ? tr('gm.each', { packs: plural(n, 'booster') }) : '' })}</b>${animate ? '<button class="btn-ghost sm gm-skip">' + tr('gm.skip') + '</button>' : ''}</div><div class="gm-royal"></div><div class="gm-verdict"></div>`;
+    room.innerHTML = `<div class="gm-ph"><a href="#/jeux/royale" class="gm-back">← Battle Royale</a><b>${tr('gm.royaleTitle', { n: r.players.length, each: n > 1 ? tr('gm.each', { packs: plural(n, 'booster') }) : '' })}</b>${animate ? playButtons() : ''}</div><div class="gm-royal"></div><div class="gm-verdict"></div>`;
     const g = room.querySelector<HTMLElement>('.gm-royal')!;
     const rows = r.players.map((p, i) => {
       const row = h('div', 'gm-rrow');
@@ -744,13 +958,17 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       row.querySelector('.gm-bh')!.after(gauge.el);
       return { row, count, gauge, rank: row.querySelector<HTMLElement>('.gm-rank')!, slots: [...sl.children] as HTMLElement[], total: 0 };
     });
-    let skip = !animate;
-    room.querySelector('.gm-skip')?.addEventListener('click', () => (skip = true));
+    // (V3, lot 10) même horloge que le Pack Battle : maintenir accélère ×3,5, « Passer » va au classement final
+    const clock = new BattleClock(!animate);
+    const skipped = () => clock.skipped;
+    room.querySelector('.gm-skip')?.addEventListener('click', () => clock.skip());
+    const unhold = animate ? holdToSpeed(room, [g], clock) : () => undefined;
+    unsubs.push(() => (clock.skip(), unhold()));
     for (let i = 0; i < per; i++) {
       const last = i === per - 1;
-      if (!skip && last) {
+      if (!skipped() && last) {
         g.classList.add('suspense');
-        await wait(1400);
+        await clock.wait(1400);
       }
       rows.forEach((x, k) => {
         const c = res.packs[k][i];
@@ -762,9 +980,9 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         const before = x.total;
         x.total += stars;
         x.gauge.set(x.total);
-        if (skip) x.count.textContent = `${x.total}★`;
+        if (skipped()) x.count.textContent = `${x.total}★`;
         else {
-          rollNumber(x.count, before, x.total, (n) => `${Math.round(n)}★`, 420);
+          rollNumber(x.count, before, x.total, (n) => `${Math.round(n)}★`, 420 / clock.speed);
           // (14/11) les belles cartes se voient : « +n★ » vers le total, la rangée s'allume à la couleur de la rareté
           if (stars >= 4) void flyGain(x.slots[i], x.count, `+${stars}★`, hex);
           if (stars >= 5) {
@@ -784,16 +1002,17 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
           rows[k].rank.textContent = `#${rank + 1}`;
           rows[k].row.classList.toggle('lead', rank === 0 && rows[k].total > 0);
         });
-      if (skip) apply();
-      else flip(rows.map((x) => x.row), apply);
+      if (skipped()) apply();
+      else flip(rows.map((x) => x.row), apply, clock.speed > 1 ? { duration: DUR.emphatique() / clock.speed } : {});
       const leadNow = rows.findIndex((x) => x.row.classList.contains('lead'));
-      if (!skip && leadNow >= 0 && leadNow !== leadBefore) stamp(rows[leadNow].rank);
-      if (!skip) {
+      if (!skipped() && leadNow >= 0 && leadNow !== leadBefore) stamp(rows[leadNow].rank);
+      if (!skipped()) {
         sfx('tick');
         // plusieurs boosters : rythme un peu plus soutenu (jusqu'à 25 cartes par joueur)
-        await wait(last ? 900 : per > 5 ? 420 : 650);
+        await clock.wait(last ? 900 : per > 5 ? 420 : 650);
       }
     }
+    unhold();
     g.classList.remove('suspense');
     room.querySelector('.gm-skip')?.remove();
     res.winners.forEach((w) => rows[w].row.classList.add('win'));
@@ -801,7 +1020,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     // (14/11) podium : les trois premières places se marquent
     [...rows].sort((a, b) => b.total - a.total).slice(0, 3).forEach((x, p) => {
       x.row.classList.add(`pod-${p + 1}`);
-      if (!skip) stamp(x.rank);
+      if (!skipped()) stamp(x.rank);
     });
     const names = res.winners.map((w) => r.players[w].name);
     const iWon = res.winners.some((w) => r.players[w].userId === myId());
@@ -812,6 +1031,32 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   }
 
   // ═════════════════════════════ Roulette
+  /** (V3) dernière mise en pièces du joueur, gardée dans ce navigateur : numéro(s), couleur éventuelle, montant payé */
+  const LAST_BET_KEY = 'bebou.roulette.lastBet';
+  type LastBet = { nums: number[]; color: RouletteColor | null; coins: number };
+  function loadLastBet(): LastBet | null {
+    try {
+      const j = JSON.parse(localStorage.getItem(LAST_BET_KEY) ?? 'null') as Partial<LastBet> | null;
+      if (!j || !Array.isArray(j.nums) || !j.nums.length || !j.nums.every((x) => Number.isInteger(x) && x >= 1 && x <= ROULETTE_NUMBERS) || !(typeof j.coins === 'number' && j.coins > 0)) return null;
+      const color = (ROULETTE_COLORS as readonly string[]).includes(j.color ?? '') ? (j.color as RouletteColor) : null;
+      return { nums: j.nums, color, coins: j.coins };
+    } catch {
+      return null;
+    }
+  }
+  /** index du prix de la grille qui donne ce montant pour n numéros (avec la couleur éventuelle), -1 s'il n'existe plus */
+  const lastPayIdx = (l: LastBet, n: number) =>
+    (ROULETTE_PRICES[n as 1] ?? []).findIndex((o) => {
+      const sp = scalePrice(o, l.color ? COLOR_STAKE_MULT : 1);
+      return sp.kind === 'coins' && sp.coins === l.coins;
+    });
+  function saveLastBet(b: LastBet) {
+    try {
+      localStorage.setItem(LAST_BET_KEY, JSON.stringify(b));
+    } catch {
+      /* stockage indisponible : pas de « même mise » */
+    }
+  }
   function roulettePage() {
     body.innerHTML = `<div class="gm-cols wide"><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.table', { n: ROULETTE_NUMBERS })}</b><span class="gm-cd"></span></div><div class="gm-rw"></div><div class="gm-wheel r36"></div><div class="gm-cov" aria-hidden="true"><i></i></div><div class="gm-legend muted"></div></div><div class="gm-panel gm-bet"></div></div><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.pot')}</b><span class="gm-potv"></span></div><div class="gm-pot"></div></div><div class="gm-panel"><div class="gm-ph"><b>${tr('gm.lastDraws')}</b></div><div class="gm-past"></div></div>
       <div class="gm-rules muted">${tr('gm.rouletteRules', { hours: ROULETTE_HOURS.map(hourLabel).join(tr('gm.and')) })}</div>`;
@@ -822,12 +1067,17 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     const sel = new Set<number>();
     let stakeCards: StakeItem[] = [];
     let pay = 0; // façon de payer choisie (index dans la grille du nombre de numéros)
+    /** (23/11) couleur posée sur mes numéros (option : la mise est payée deux fois, pot de secours) */
+    let betColor: RouletteColor | null = null;
+    /** (25/11, V3) la mise gratuite du jour (abonné) est choisie */
+    let useFree = false;
+    const colorName = (c: RouletteColor) => tr(`gm.col.${c}` as MsgKey);
     let cur: RouletteView | null = null;
     /** dernier tirage connu (null = pas encore reçu) : un NOUVEAU tirage fait tourner la bille, même le tout premier */
     let lastPast: string | null = null;
     const cells: HTMLElement[] = [];
     for (let n = 1; n <= ROULETTE_NUMBERS; n++) {
-      const c = h('button', 'gm-num', String(n));
+      const c = h('button', `gm-num c-${rouletteColor(n)}`, String(n));
       c.dataset.n = String(n);
       c.addEventListener('click', () => {
         if (c.classList.contains('taken') || c.classList.contains('mine')) return;
@@ -849,40 +1099,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     }
     const colors = ['#e8927c', '#7fb58a', '#6bb3e0', '#c79be8', '#e0c46b', '#e07a9b', '#8fd0c4', '#d39a6b'];
     const stakeOf = (p: RoulettePrice | undefined) => (p?.kind === 'coins' ? { coins: p.coins, cards: [] } : { coins: 0, cards: stakeCards });
-    // (v2.1.34) « Même mise que la dernière fois » : la dernière mise posée est gardée sur l'appareil (numéro, façon de payer, cartes)
-    const LAST_BET = 'bebou.rouletteBet';
-    const lastBet = (): { nums: number[]; price: RoulettePrice; cards: StakeItem[] } | null => {
-      try {
-        const v = JSON.parse(localStorage.getItem(LAST_BET) ?? 'null');
-        // (relecture) valeur abîmée sur l'appareil : ignorée plutôt que de casser le panneau de mise
-        return v && Array.isArray(v.nums) && v.nums.every(Number.isInteger) && v.price && (v.cards == null || Array.isArray(v.cards)) ? v : null;
-      } catch {
-        return null;
-      }
-    };
-    /** ce qui reste possible de la dernière mise : numéros encore libres, cartes encore possédées et non engagées */
-    const sameBetPlan = () => {
-      const lb = lastBet();
-      if (!lb || cur?.round?.bets.some((b) => b.userId === cur?.me)) return null;
-      const nums = lb.nums.filter((x) => x >= 1 && x <= ROULETTE_NUMBERS && !cells[x - 1]?.classList.contains('taken')).slice(0, MAX_NUMBERS);
-      if (!nums.length) return null;
-      const opts = ROULETTE_PRICES[nums.length as 1];
-      const i = opts.findIndex((o) => (o.kind === 'coins' ? lb.price.kind === 'coins' && o.coins === lb.price.coins : lb.price.kind === 'cards' && o.rarity === lb.price.rarity && o.count === lb.price.count));
-      if (i < 0) return null;
-      let cards: StakeItem[] = [];
-      if (opts[i].kind === 'cards') {
-        const locked = lockedCards(backend.state);
-        cards = (lb.cards ?? []).flatMap((c) => {
-          const own = backend.state.collection.find((x) => cardKey(x) === cardKey(c));
-          const n = own ? Math.min(c.count, own.count - (locked.get(cardKey(own)) ?? 0)) : 0;
-          return n > 0 ? [{ ...c, count: n }] : [];
-        });
-        if (!cards.length) return null;
-      }
-      return { nums, i, cards, price: opts[i] };
-    };
-    const sameBetHtml = (plan: ReturnType<typeof sameBetPlan>) =>
-      plan ? `<button class="btn-ghost sm gm-same">${tr('gm.sameBet', { nums: plan.nums.join(', '), what: plan.price.kind === 'coins' ? tr('gm.coinsN', { n: fmtCoins(plan.price.coins) }) : esc(priceLabel(plan.price)) })}</button>` : '';
+    const colorDot = (c?: RouletteColor) => (c ? `<i class="gm-cdot c-${c}" title="${colorName(c)}"></i>` : '');
     const drawBet = () => {
       const bet = body.querySelector<HTMLElement>('.gm-bet');
       if (!bet) return; // (page quittée pendant l'envoi)
@@ -891,7 +1108,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       const slot = r ? r.day : '';
       if (mine) {
         bet.innerHTML = `<div class="gm-ph"><b>${tr('gm.yourBet')}</b><span class="muted">${esc(slot)}</span></div>
-          <div>${tr('gm.yourNumbers')} <b>${mine.numbers.join(', ')}</b></div>
+          <div>${tr('gm.yourNumbers')} <b>${mine.numbers.join(', ')}</b>${mine.color ? ` <span class="gm-colres c-${mine.color}"><i></i>${tr('gm.col.mine', { color: colorName(mine.color) })}</span>` : ''}</div>
           <div class="gm-ed-v">${tr('gm.inPot', { coins: mine.coins ? coinsHtml(mine.coins) : '', cards: mine.cards.length ? ` ${cardsSummary(mine.cards)}` : '' })}</div>
           <div class="muted">${tr('gm.oneBet', { hours: ROULETTE_HOURS.map(hourLabel).join(' / ') })}</div>
           ${backend.eco.demoDraw ? '<button class="btn-ghost sm gm-draw">' + tr('gm.drawNow') + '</button>' : ''}`;
@@ -900,18 +1117,33 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         return;
       }
       const n = sel.size as 0 | 1;
-      const opts = n ? ROULETTE_PRICES[n] : [];
+      // (25/11, V3) mise gratuite du jour d'un abonné : un numéro, sans couleur ni mise
+      const sb = snap()?.sub;
+      const subOn = subActive({ subUntil: sb?.until });
+      const freeLeft = subOn && sb?.freeDay !== missionDay(Date.now());
+      if (!freeLeft) useFree = false;
+      if (useFree) betColor = null;
+      const opts = n && !useFree ? ROULETTE_PRICES[n] : [];
       if (pay >= opts.length) pay = 0;
-      const p = opts[pay];
-      const stake = stakeOf(p);
+      const mult = betColor ? COLOR_STAKE_MULT : 1;
+      const base = opts[pay];
+      // le prix réellement payé : × 2 avec une couleur sur ses numéros
+      const p = base && scalePrice(base, mult);
+      const stake = useFree ? { coins: 0, cards: [] } : stakeOf(p);
       const bal = snap()?.coins ?? 0;
       const picked = stakeCards.reduce((a, c) => a + c.count, 0);
-      const ok = !!n && !!matchPrice(n, stake) && (p?.kind !== 'coins' || p.coins <= bal);
+      const ok = useFree ? !!n : !!n && !!matchPrice(n, stake, mult) && (p?.kind !== 'coins' || p.coins <= bal);
+      const freeRow = subOn ? `<div class="gm-ed-row gm-free"><span>${tr('gm.free')}</span>${freeLeft ? `<button role="switch" aria-checked="${useFree}" class="btn-ghost sm gm-freebtn${useFree ? ' on' : ''}">${useFree ? '✓ ' : ''}${tr('gm.freeTag')}</button>` : `<span class="muted">${tr('gm.freeUsed')}</span>`}</div>${useFree ? `<div class="muted">${tr('gm.freeSub')}</div>` : ''}` : '';
+      const last = ((l) => (l && lastPayIdx(l, l.nums.length) >= 0 ? l : null))(loadLastBet());
+      const lastBtn = last ? `<button class="btn-ghost sm gm-last" title="${esc(tr('gm.lastBetTitle', { nums: last.nums.join(', '), color: last.color ? ` · ${colorName(last.color)}` : '', coins: fmtCoins(last.coins) }))}"${bal < last.coins || isPending('bet') || last.nums.every((x) => !!cur?.round?.bets.some((b) => b.numbers.includes(x))) ? ' disabled' : ''}>${tr('gm.lastBet')}</button>` : '';
       bet.innerHTML = `<div class="gm-ph"><b>${tr('gm.betBtn')}</b>${slot ? `<span class="muted">${tr('gm.drawOf', { slot: esc(slot) })}</span>` : ''}</div>
-        ${!n ? sameBetHtml(sameBetPlan()) : ''}
+        ${lastBtn}
         <div class="gm-stepl${n ? ' done' : ' cur'}"><i>01</i><span>${n ? `${plural(n, 'numéro')} : <b>${[...sel].sort((a, b) => a - b).join(', ')}</b>` : tr('gm.tapNumbers', { n: MAX_NUMBERS })}</span></div> <!-- i18n-ok -->
         <div class="gm-stepl${n ? (ok ? ' done' : ' cur') : ''}"><i>02</i><span>${tr('gm.payment', { x: p ? ` · <b>${p.kind === 'coins' ? tr('gm.coinsN', { n: fmtCoins(p.coins) }) : esc(priceLabel(p))}</b>` : '' })}</span></div>
-        ${n ? `<div class="seg gm-pay" role="radiogroup" aria-label="${tr('gm.payWith')}">${opts.map((o, i) => `<button role="radio" data-i="${i}" aria-checked="${i === pay}" class="${i === pay ? 'on' : ''}">${o.kind === 'coins' ? `${COIN_ICON}${fmtCoins(o.coins)}` : esc(priceLabel(o))}</button>`).join('')}</div>` : ''}
+        ${n ? freeRow : ''}
+        ${n && !useFree ? `<div class="seg gm-pay" role="radiogroup" aria-label="${tr('gm.payWith')}">${opts.map((o0, i) => { const o = scalePrice(o0, mult); return `<button role="radio" data-i="${i}" aria-checked="${i === pay}" class="${i === pay ? 'on' : ''}">${o.kind === 'coins' ? `${COIN_ICON}${fmtCoins(o.coins)}` : esc(priceLabel(o))}</button>`; }).join('')}</div>
+        <div class="gm-ed-row gm-colpick"><span>${tr('gm.col.opt')}</span><div class="seg" role="radiogroup" aria-label="${tr('gm.col.opt')}"><button role="radio" data-c="" aria-checked="${!betColor}" class="${!betColor ? 'on' : ''}">${tr('gm.col.none')}</button>${ROULETTE_COLORS.map((c) => `<button role="radio" data-c="${c}" aria-checked="${betColor === c}" class="c-${c}${betColor === c ? ' on' : ''}"><i class="gm-cdot c-${c}"></i>${colorName(c)}</button>`).join('')}</div></div>
+        ${betColor ? `<div class="muted gm-colhint">${tr('gm.col.hint', { color: colorLabel(betColor) })}</div>` : ''}` : ''}
         ${p?.kind === 'cards' ? `<div class="gm-ed-row"><span>${esc(priceLabel(p))}</span><button class="btn-ghost sm gm-pick">${picked ? `${picked}/${p.count} choisie${picked > 1 ? 's' : ''} · changer` : tr('gm.pickCards')}</button></div>${picked && picked !== p.count ? `<div class="gm-warn">${tr('gm.exactCards', { n: p.count, stars: starsTxt(p.rarity), picked: starsTxt(p.rarity) })}</div>` : ''}` : ''}
         ${p?.kind === 'coins' ? `<div class="gm-ed-v">${tr('gm.balAfter', { a: coinsHtml(bal), b: coinsHtml(Math.max(0, bal - p.coins)) })}</div>${p.coins > bal ? `<div class="gm-warn">${tr('gm.missing', { n: fmtCoins(p.coins - bal) })}</div>` : ''}` : ''}
         <div class="gm-stepl${ok ? ' cur' : ''}"><i>03</i><span>${tr('gm.betFinal')}</span></div>
@@ -925,19 +1157,46 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
           drawBet();
         }),
       );
-      bet.querySelector('.gm-same')?.addEventListener('click', () => {
-        const plan = sameBetPlan();
-        if (!plan) return;
+      // « Même mise que la dernière fois » : pré-remplit numéro, couleur et mise en pièces ; le joueur confirme lui-même
+      bet.querySelector('.gm-last')?.addEventListener('click', () => {
+        const l = loadLastBet();
+        if (!l) return;
+        const taken = (x: number) => !!cur?.round?.bets.some((b) => b.numbers.includes(x));
+        const nums = l.nums.filter((x) => !taken(x)).slice(0, MAX_NUMBERS);
+        if (!nums.length || (snap()?.coins ?? 0) < l.coins) return;
+        // (relecture 27/11) montant qui n'existe plus dans la grille de prix (ou numéros pris entre-temps) : on ne
+        // pré-remplit rien plutôt que de retomber en silence sur le 1er prix
+        const i = lastPayIdx(l, nums.length);
+        if (i < 0) return;
+        for (const o of sel) cells[o - 1]?.classList.remove('sel');
         sel.clear();
-        cells.forEach((c) => c.classList.remove('sel'));
-        for (const x of plan.nums) {
+        for (const x of nums) {
           sel.add(x);
           cells[x - 1]?.classList.add('sel');
         }
-        pay = plan.i;
-        stakeCards = plan.cards;
+        useFree = false;
+        betColor = l.color;
+        stakeCards = [];
+        pay = i;
+        sfx('tick');
         drawBet();
       });
+      bet.querySelector('.gm-freebtn')?.addEventListener('click', () => {
+        useFree = !useFree;
+        stakeCards = [];
+        sfx('tick');
+        drawBet();
+      });
+      bet.querySelectorAll<HTMLElement>('.gm-colpick [data-c]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const c = (b.dataset.c || null) as RouletteColor | null;
+          if (c === betColor) return;
+          betColor = c;
+          stakeCards = []; // le nombre de cartes à choisir change (× 2)
+          sfx('tick');
+          drawBet();
+        }),
+      );
       bet.querySelector('.gm-pick')?.addEventListener('click', async () => {
         if (p?.kind !== 'cards') return;
         const res = await pickCards(backend, stakeCards, { title: `Roulette : ${priceLabel(p)}`, hint: tr('gm.pickExact', { n: p.count, stars: starsTxt(p.rarity) }), onlyRarity: p.rarity });
@@ -947,20 +1206,21 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       bet.querySelector<HTMLElement>('.gm-place')?.addEventListener('click', (e) => {
         const btn = e.currentTarget as HTMLElement;
         // second toucher, avec ce qui part : pas d'annulation possible avant le tirage
-        if (!confirmTap(btn, `Confirmer ? ${p?.kind === 'coins' ? tr('gm.minusCoins', { n: fmtCoins(p.coins) }) : cardsSummary(stakeCards)}`)) return;
+        if (!confirmTap(btn, `Confirmer ? ${useFree ? tr('gm.free') : p?.kind === 'coins' ? tr('gm.minusCoins', { n: fmtCoins(p.coins) }) : cardsSummary(stakeCards)}`)) return;
         const nums = [...sel];
+        const col = betColor ?? undefined;
+        const free = useFree;
+        const toRemember = !free && p?.kind === 'coins' ? { nums, color: col ?? null, coins: p.coins } : null;
         void guarded('bet', btn, async () => {
           try {
-            await busyButton(btn, backend.eco.placeBet(nums, stake));
-            try {
-              if (p) localStorage.setItem(LAST_BET, JSON.stringify({ nums, price: p, cards: stake.cards }));
-            } catch {
-              /* stockage indisponible */
-            }
+            await busyButton(btn, backend.eco.placeBet(nums, stake, col, free || undefined));
+            if (toRemember) saveLastBet(toRemember);
             sfx('chime');
             toast(tr('gm.betDone', { nums: plural(nums.length, 'numéro'), slot }), 'ok'); // i18n-ok
             sel.clear();
             stakeCards = [];
+            betColor = null;
+            useFree = false;
           } catch (err) {
             toast(errMsg(err), 'err');
           }
@@ -1024,26 +1284,30 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         for (const c of cells) {
           const n = Number(c.dataset.n);
           const o = owner.get(n);
-          c.className = `gm-num${o ? (o.me ? ' mine' : ' taken') : ''}${sel.has(n) && !o ? ' sel' : ''}`;
+          c.className = `gm-num c-${rouletteColor(n)}${o ? (o.me ? ' mine' : ' taken') : ''}${sel.has(n) && !o ? ' sel' : ''}`;
           if (o && sel.has(n)) sel.delete(n);
           c.style.setProperty('--pc', o ? colors[o.i % colors.length] : '');
           c.title = o ? `${n} · ${o.name}` : `${n} · libre`;
         }
         const covered = owner.size;
         body.querySelector<HTMLElement>('.gm-cov > i')?.style.setProperty('--c', String(covered / ROULETTE_NUMBERS));
-        body.querySelector<HTMLElement>('.gm-legend')!.innerHTML = round ? tr('gm.legend', { list: round.bets.map((b, i) => `<span class="gm-lg" style="--pc:${colors[i % colors.length]}">${esc(b.name)} · ${b.numbers.length}</span>`).join(''), covered, max: ROULETTE_NUMBERS, pct: Math.round(potOdds(covered) * 100) }) : '';
+        body.querySelector<HTMLElement>('.gm-legend')!.innerHTML = round ? tr('gm.legend', { list: round.bets.map((b, i) => `<span class="gm-lg" style="--pc:${colors[i % colors.length]}">${esc(b.name)} · ${b.numbers.length}${colorDot(b.color)}</span>`).join(''), covered, max: ROULETTE_NUMBERS, pct: Math.round(potOdds(covered) * 100) }) : '';
         body.querySelector<HTMLElement>('.gm-potv')!.innerHTML = round ? `${coinsHtml(round.pot.coins)} + ${plural(round.pot.cards.reduce((a, c) => a + c.count, 0), 'carte')} = <b>${fmtCoins(round.pot.value)}</b> de valeur` : '';
         const pot = body.querySelector<HTMLElement>('.gm-pot')!;
         pot.replaceChildren();
         if (round) {
-          for (const c of round.houseCards) {
-            const t = cardTile(c.cardId, c.rarity, { mini: true, label: 'offerte' });
+          // (27/11, V3) chaque carte du pot se touche : sa fiche en grand (écouteur délégué sur .gm-pot, plus bas)
+          const potTile = (t: HTMLElement, cardId: string) => {
+            t.setAttribute('role', 'button');
+            t.tabIndex = 0;
+            t.setAttribute('aria-label', tr('gm.potSee', { name: cardName(cardId) }));
             pot.append(t);
-          }
-          for (const c of [...round.carriedCards, ...round.bets.flatMap((b) => b.cards)]) pot.append(cardTile(c.cardId, c.rarity, { mini: true, count: c.count }));
+          };
+          for (const c of round.houseCards) potTile(cardTile(c.cardId, c.rarity, { mini: true, label: 'offerte' }), c.cardId);
+          for (const c of [...round.carriedCards, ...round.bets.flatMap((b) => b.cards)]) potTile(cardTile(c.cardId, c.rarity, { mini: true, count: c.count }), c.cardId);
         }
         body.querySelector<HTMLElement>('.gm-past')!.innerHTML = r.past.length
-          ? r.past.map((p) => `<div class="gm-pastrow"><b class="gm-ball">${p.result?.number ?? '?'}</b><span>${esc(p.day)} · ${p.result?.winnerName ? `<b>${esc(p.result.winnerName)}</b> remporte ${fmtCoins(p.result.potValue)} de valeur` : tr('gm.nobodyCarry', { pot: fmtCoins(p.result?.potValue ?? 0) })}</span></div>`).join('')
+          ? r.past.map((p) => `<div class="gm-pastrow"><b class="gm-ball${p.result?.number ? ` c-${rouletteColor(p.result.number)}` : ''}">${p.result?.number ?? '?'}</b><span>${esc(p.day)} · ${p.result?.winnerName ? `<b>${esc(p.result.winnerName)}</b> remporte ${fmtCoins(p.result.potValue)} de valeur${p.result.byColor ? ` ${tr('gm.col.byColor')}` : ''}` : tr('gm.nobodyCarry', { pot: fmtCoins(p.result?.potValue ?? 0) })}</span></div>`).join('')
           : '<div class="muted">' + tr('gm.noDrawYet') + '</div>';
         drawBet();
         tick();
@@ -1051,7 +1315,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         // tirage vu ici (en direct ou déjà passé) : pas de rejeu à la prochaine connexion (rouletteReplay.ts)
         if (lastPast) markRouletteSeen(lastPast);
         if (prevPast === null) rw.show(r.past[0]?.result?.number ?? null);
-        if (prevPast !== null && lastPast !== prevPast && r.past[0]?.result) void spin(r.past[0].result.number, r.past[0].result.winnerName);
+        if (prevPast !== null && lastPast !== prevPast && r.past[0]?.result) void spin(r.past[0].result.number, r.past[0].result.winnerName, r.past[0].result.byColor);
       }),
     );
     /**
@@ -1060,7 +1324,15 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
      * grand par-dessus la table.
      */
     let spinning = false;
-    async function spin(number: number, winner?: string) {
+    // (27/11, V3) toucher une carte du pot = sa fiche en grand (comme au Marché) ; UN écouteur sur le pot (redessiné à
+    // chaque mise à jour) ; rien ne s'ouvre par-dessus un tirage en cours
+    const potEl = body.querySelector<HTMLElement>('.gm-pot')!;
+    potEl.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLElement>('.tile[data-card]');
+      if (!t || !potEl.contains(t) || spinning) return;
+      showCardPanel(backend, t.dataset.card!);
+    });
+    async function spin(number: number, winner?: string, byColor?: boolean) {
       if (spinning) return;
       spinning = true;
       const N = ROULETTE_NUMBERS;
@@ -1069,11 +1341,23 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       const T = reducedMotion() ? 0 : 5600;
       wheel.classList.add('spinning');
       cells.forEach((c) => c.classList.remove('ball', 'landed'));
-      void rw.spinTo(number, T);
+      // (V3, lot 11) le son suit la bille de la roue (rouletteWheel.ts) : cliquetis sur la piste, choc sec sur un
+      // losange, frettes, pose feutrée dans l'alvéole — la table ne fait plus de tic de son côté
+      void rw.spinTo(number, T, undefined, (s) => {
+        try {
+          if (s.kind === 'track') shell.sfx.tick(1.7, 0.012 + 0.02 * s.force, s.pan);
+          else if (s.kind === 'fret') shell.sfx.tick(1.05, 0.045 * s.force, s.pan);
+          // choc métal : le même « tic » cuit, plus grave et plus fort, hors du débit limité des cliquetis
+          else if (s.kind === 'deflector') {
+            if (!shell.sfx.play('tick', { rate: 0.72, vol: 0.075 * s.force, pan: s.pan, bus: 'feedback', wet: 0.06 })) shell.sfx.tick(0.72, 0.09 * s.force, s.pan);
+          } else shell.sfx.pat(0.2, s.pan);
+        } catch {
+          /* son indisponible */
+        }
+      });
       await new Promise<void>((done) => {
         const t0 = performance.now();
         let at = -1;
-        let lastTick = 0;
         const step = (t: number) => {
           if (!wheel.isConnected) return done();
           const k = T ? Math.min(1, (t - t0) / T) : 1;
@@ -1082,10 +1366,6 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
             if (at >= 0) cells[(start + at) % N].classList.remove('ball');
             at = pos;
             cells[(start + at) % N].classList.add('ball');
-            if (t - lastTick > 55) {
-              sfx('tick');
-              lastTick = t;
-            }
           }
           if (k < 1) requestAnimationFrame(step);
           else done();
@@ -1098,11 +1378,9 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         const over = cells[number % N];
         at0.classList.remove('ball');
         over.classList.add('ball');
-        sfx('tick');
         await new Promise((r) => setTimeout(r, 190));
         over.classList.remove('ball');
         at0.classList.add('ball');
-        sfx('tick');
         await new Promise((r) => setTimeout(r, 120));
       }
       wheel.classList.remove('spinning');
@@ -1127,7 +1405,8 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       if (panel && r && r.bottom > 0 && r.top < innerHeight) {
         const ov = h('div', 'gm-result');
         ov.setAttribute('role', 'status');
-        ov.innerHTML = `<div class="gm-result-n">${number}</div><div class="gm-result-t">${winner ? tr('gm.winsPot', { name: esc(winner) }) : tr('gm.nobodyHad')}</div><div class="gm-result-s">${winner ? tr('gm.potToWinner') : tr('gm.potCarried')}</div>`;
+        // (20/11) la bille prend la couleur du numéro ; (23/11) pot de secours : gagné par la couleur
+        ov.innerHTML = `<div class="gm-result-n c-${rouletteColor(number)}">${number}</div><div class="gm-result-c c-${rouletteColor(number)}">${colorName(rouletteColor(number))}</div><div class="gm-result-t">${winner ? tr('gm.winsPot', { name: esc(winner) }) : tr('gm.nobodyHad')}</div><div class="gm-result-s">${winner ? (byColor ? tr('gm.col.potByColor') : tr('gm.potToWinner')) : tr('gm.potCarried')}</div>`;
         let gone = false;
         const close = () => {
           if (gone) return;
@@ -1209,6 +1488,9 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       active = true;
       sub = (['duel', 'royale', 'roulette', 'historique'].includes(parts[1] ?? '') ? parts[1] : '') as Sub;
       arg = parts[2] ?? '';
+      // (V3, QOL F) #/jeux/duel/vs/<id> = la création de duel, adversaire choisi (pas une salle)
+      challenge = sub === 'duel' && arg === 'vs' ? decodeURIComponent(parts[3] ?? '') : '';
+      if (challenge) arg = '';
       // (14/11) d'un écran des Jeux à l'autre : le corps glisse dans le sens de la navigation (View Transitions ;
       // sans elles, ou en mouvement réduit : comme avant). Onglet suivant → depuis la droite ; entrer dans une partie ↓
       const ORDER: string[] = ['', 'duel', 'royale', 'roulette', 'historique'];

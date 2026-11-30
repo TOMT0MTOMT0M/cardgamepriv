@@ -10,6 +10,7 @@ import schema from './schema';
 import type { Id } from './_generated/dataModel';
 import { ADVENT_DAYS, ADVENT_LAYOUT, ADVENT_REWARDS, ADVENT_YEAR, adventDay, adventEndAt, adventPhase, adventStartAt, adventWaiting, doorState } from '../src/core/avent';
 import { BANNERS, FRAMES, OPENINGS, PROFILE_FX, adventCosmetic, cleanCosmetics, statsFrom } from '../src/core/cosmetics';
+import { PACK_REGEN_MS } from '../src/core/packRegen';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.d.ts']);
 /** midi à Paris, le `d` décembre de l'édition */
@@ -102,6 +103,15 @@ describe('ouverture des cases', () => {
     expect(u.coins).toBe(100 + 2500);
     vi.setSystemTime(Date.UTC(ADVENT_YEAR + 1, 0, 1, 12));
     await expect(t.mutation(api.avent.open, { sessionToken: token, day: 3 })).rejects.toThrow(/terminé/);
+  });
+
+  test('(revue 30/11) abonné : la recharge accumulée va jusqu’à 20 avant les boosters de la case', async () => {
+    vi.setSystemTime(dec(1));
+    const { t, userId, token } = await setup();
+    // réserve à 15, deux recharges gagnées depuis (au-delà de 15 : seulement pour un abonné)
+    await t.run((ctx) => ctx.db.patch(userId, { packBalance: 15, packRegenAt: Date.now() - 2 * PACK_REGEN_MS - 1000, subUntil: Date.now() + 86400000 }));
+    await t.mutation(api.avent.open, { sessionToken: token, day: 1 });
+    expect((await user(t, userId)).packBalance).toBe(17 + 10);
   });
 
   test('case cosmétique : débloque le cadre / l’animation au serveur (profil), pas avant', async () => {

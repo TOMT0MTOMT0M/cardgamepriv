@@ -1,4 +1,5 @@
 import { fe } from '../src/core/errors';
+import { regenOf } from '../src/core/abo';
 import { v, ConvexError } from 'convex/values';
 import { mutation, query, type QueryCtx } from './_generated/server';
 import type { Doc } from './_generated/dataModel';
@@ -7,7 +8,6 @@ import { rarityValidator, type RarityId } from './cardsCatalog';
 import { lockedCards } from './trades';
 import { canModerate } from './suggestions';
 import { addCoins, addForgeCoins, bumpWeekly, coinsOf, econOf } from './econLib';
-import { applyRegen } from '../src/core/packRegen';
 import { touchStreak } from '../src/core/streak';
 import { missionDay } from '../src/core/missions';
 import { statsFrom } from '../src/core/cosmetics';
@@ -35,6 +35,7 @@ import { syncPresence } from './presence';
 import { statsCached } from './profiles';
 import type { PlayerStats } from '../src/core/cosmetics';
 import { fm } from '../src/core/msgs';
+import { awardUniqueTitles } from './titres';
 import { invOf } from './inventory';
 
 /**
@@ -67,7 +68,13 @@ function calendarOf(u: Doc<'users'>, now: number) {
 }
 
 /** Tout ce que l'interface affiche de l'économie (portefeuille, calendrier, missions de la semaine, primes en attente). */
-export async function ecoView(ctx: QueryCtx, u: Doc<'users'>, now: number) {
+/**
+ * `legacy` : ajoute `completions` / `achievements`, des valeurs sûres pour l'onglet resté ouvert sur le client d'avant
+ * le 07/11 (il lisait `economy.state`). (audit perf V3 n°17) `session.get` ne les envoie plus : tous ses clients (depuis
+ * le 12/11, `master` compris) les recalculent avec leur collection et écrasent ces champs (src/game/ecoOnline.ts) —
+ * ≈ 0,45 Ko de moins à chaque écriture sur le joueur.
+ */
+export async function ecoView(ctx: QueryCtx, u: Doc<'users'>, now: number, legacy = true) {
   const econ = econOf(u);
   // (perf 07/11) PLUS de lecture de l'inventaire ici : cette requête était ré-exécutée à chaque écriture sur le joueur
   // (pièces, missions, battement de cœur) et relisait toute sa collection (2e poste de lecture de base du mois).
@@ -81,10 +88,16 @@ export async function ecoView(ctx: QueryCtx, u: Doc<'users'>, now: number) {
     calendar: calendarOf(u, now),
     weekly: { ...currentWeekly(u.weekly as WeeklyState | undefined, u._id, now), resetAt: nextWeekReset(now) },
     // onglet resté ouvert sur l'ancien client : des valeurs sûres (le nouveau client recalcule les vraies)
-    completions: [] as Array<{ id: string; label: string; kind: string; size: number; reward: number }>,
-    achievements: { stats: achievementStats(statsFrom([], achInput), econ), claimable: [] as string[] },
-    // (v2.1.13) calendrier de l'Avent : cases ouvertes cette année, god packs offerts en attente (convex/avent.ts)
+    ...(legacy
+      ? {
+          completions: [] as Array<{ id: string; label: string; kind: string; size: number; reward: number }>,
+          achievements: { stats: achievementStats(statsFrom([], achInput), econ), claimable: [] as string[] },
+        }
+      : {}),
+    // (20/11) calendrier de l'Avent : cases ouvertes cette année, god packs offerts en attente (convex/avent.ts)
     advent: { opened: adventOpened(u), godPacks: u.godPacks ?? 0 },
+    // (20/11) abonnement (convex/abo.ts) : fin du mois payé, demande « j'ai payé » en attente
+    sub: { until: u.subUntil ?? 0, askedAt: u.subAskAt ?? 0, ...(u.rouletteFreeDay ? { freeDay: u.rouletteFreeDay } : {}) },
     isAdmin: !!u.isAdmin,
     // (retours 06/11) modération des suggestions : nombre de nouvelles (pastille du menu)
     isModerator: canModerate(u),
@@ -114,7 +127,7 @@ export const buyPacks = mutation({
     const bought = (econ.shopDay === today ? econ.shopBought ?? 0 : 0) + count;
     await addCoins(ctx, u._id, -count * PACK_PRICE, 'shop', fm('c.shop', { n: count }), { econ: { shopDay: today, shopBought: bought } });
     const fresh = (await ctx.db.get(u._id))!;
-    const regen = applyRegen(fresh.packBalance, fresh.packRegenAt ?? fresh.lastSeenAt, now, fresh.regenBoostUntil);
+    const regen = regenOf(fresh, now);
     await ctx.db.patch(u._id, { packBalance: regen.balance + count, packRegenAt: regen.regenAt });
     return { packs: regen.balance + count, left: packBuysLeft({ ...econ, shopDay: today, shopBought: bought }, today) };
   },
@@ -147,7 +160,7 @@ export const claimCalendar = mutation({
     await addCoins(ctx, u._id, cal.reward.coins, 'calendar', fm('c.calendar', { day: cal.day }), { earned: true, econ: { calendarDay: cal.today } });
     if (cal.reward.packs) {
       const fresh = (await ctx.db.get(u._id))!;
-      const regen = applyRegen(fresh.packBalance, fresh.packRegenAt ?? fresh.lastSeenAt, now, fresh.regenBoostUntil);
+      const regen = regenOf(fresh, now);
       await ctx.db.patch(u._id, { packBalance: regen.balance + cal.reward.packs, packRegenAt: regen.regenAt });
     }
     return { day: cal.day, ...cal.reward };
@@ -238,7 +251,11 @@ export const claimCompletions = mutation({
       earned: true,
       econ: { completions: [...econ.completions, ...sets.map((s) => s.id)] },
     });
-    return { coins: total, sets: sets.map((s) => ({ id: s.id, label: s.label, reward: s.reward })) };
+    // (20/11) titres uniques : la collection vient d'être lue, on en profite (convex/titres.ts ; rien si déjà pris)
+    // (v2.1.32, piste 1) avec `setIds`, seules les cartes des ensembles envoyés sont connues : un titre lié à un autre
+    // ensemble n'est pas vu ici (jamais attribué à tort), `titres:claim` s'en charge
+    const titles = await awardUniqueTitles(ctx, u, owned);
+    return { coins: total, sets: sets.map((s) => ({ id: s.id, label: s.label, reward: s.reward })), titles: titles.map((t) => t.id) };
   },
 });
 
@@ -260,7 +277,7 @@ export const claimAchievements = mutation({
     if (packs) {
       const now = Date.now();
       const fresh = (await ctx.db.get(u._id))!;
-      const regen = applyRegen(fresh.packBalance, fresh.packRegenAt ?? fresh.lastSeenAt, now, fresh.regenBoostUntil);
+      const regen = regenOf(fresh, now);
       await ctx.db.patch(u._id, { packBalance: regen.balance + packs, packRegenAt: regen.regenAt });
     }
     // les pièces gagnées peuvent débloquer « Tirelire » : il sera réclamable au prochain passage

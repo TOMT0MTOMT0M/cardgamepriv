@@ -7,7 +7,9 @@ export { enMsgs } from './en/msgs';
 /** (lot 4) lecture des statuts français des amis : les modèles français arrivent avec l'anglais */
 export { parseMsg } from '../msgs';
 import { en as p_game_v2gate } from './en/game.v2gate';
+import { en as p_game_views_abonnement } from './en/game.views.abonnement';
 import { en as p_game_views_evenement } from './en/game.views.evenement';
+import { en as p_game_titres } from './en/game.titres';
 import { en as p_game_chatStore } from './en/game.chatStore';
 import { en as p_game_offline } from './en/game.offline';
 import { en as p_game_views_launch } from './en/game.views.launch';
@@ -21,19 +23,17 @@ import { en as p_game_views_profile } from './en/game.views.profile';
 import { en as p_game_views_collection } from './en/game.views.collection';
 import { en as p_game_views_trades } from './en/game.views.trades';
 import { en as p_game_views_cardPanel } from './en/game.views.cardPanel';
-import { en as p_game_views_contracts } from './en/game.views.contracts';
 import { en as p_game_views_succes } from './en/game.views.succes';
 import { en as p_game_views_guide } from './en/game.views.guide';
 import { en as p_game_views_suggestions } from './en/game.views.suggestions';
 import { en as p_game_views_games } from './en/game.views.games';
 import { en as p_game_views_board } from './en/game.views.board';
 import { en as p_game_views_market } from './en/game.views.market';
+import { en as p_game_views_auctions } from './en/game.views.auctions';
 import { en as p_game_views_forYou } from './en/game.views.forYou';
 import { en as p_game_views_leaderboard } from './en/game.views.leaderboard';
 import { en as p_game_views_login } from './en/game.views.login';
 import { en as p_game_survey } from './en/game.survey';
-import { en as p_game_views_defis } from './en/game.views.defis';
-import { en as p_game_views_presse } from './en/game.views.presse';
 import { en as p_game_views_showcaseEditor } from './en/game.views.showcaseEditor';
 import { en as p_game_views_atelier } from './en/game.views.atelier';
 import { en as p_game_localBackend } from './en/game.localBackend';
@@ -45,7 +45,9 @@ import { en as p_game_views_infos } from './en/game.views.infos';
 export const en: Dict = {
   // (parties des modules chargés à la demande)
   ...p_game_v2gate,
+  ...p_game_views_abonnement,
   ...p_game_views_evenement,
+  ...p_game_titres,
   ...p_game_chatStore,
   ...p_game_offline,
   ...p_game_views_launch,
@@ -59,19 +61,17 @@ export const en: Dict = {
   ...p_game_views_collection,
   ...p_game_views_trades,
   ...p_game_views_cardPanel,
-  ...p_game_views_contracts,
   ...p_game_views_succes,
   ...p_game_views_guide,
   ...p_game_views_suggestions,
   ...p_game_views_games,
   ...p_game_views_board,
   ...p_game_views_market,
+  ...p_game_views_auctions,
   ...p_game_views_forYou,
   ...p_game_views_leaderboard,
   ...p_game_views_login,
   ...p_game_survey,
-  ...p_game_views_defis,
-  ...p_game_views_presse,
   ...p_game_views_showcaseEditor,
   ...p_game_views_atelier,
   ...p_game_localBackend,
@@ -90,7 +90,6 @@ export const en: Dict = {
   // ───── browser tab titles ─────
   'title.shop': 'Bébou — shop',
   'title.collection': 'Bébou — collection',
-  'title.contrats': 'Bébou — contracts',
   'title.echanges': 'Bébou — trades',
   'title.amis': 'Bébou — friends',
   'title.profil': 'Bébou — profile',
@@ -98,6 +97,7 @@ export const en: Dict = {
   'title.classement': 'Bébou — leaderboard',
   'title.succes': 'Bébou — achievements',
   'title.evenement': 'Bébou — event',
+  'title.abonnement': 'Bébou — subscription',
   'title.suggestions': 'Bébou — suggestions',
   'title.maj': 'Bébou — updates',
   'title.tuto': 'Bébou — tutorial',
@@ -130,7 +130,6 @@ export const en: Dict = {
   'boot.fx': 'getting the effects ready…',
   'boot.tip1': 'Tip: hold, swipe or tap the booster: each pack opens its own way.',
   'boot.tip2': 'A secret card might be hiding in the Bebou Pack…',
-  'boot.tip3': 'Your duplicates are worth gold: burn them in a contract or trade them.',
   'boot.tip3b': 'Your duplicates are worth gold: forge them for coins or sell them on the market.',
   'boot.tip4': 'A new booster every 5 minutes, up to 15 in reserve.',
   'boot.tip5': 'Tap a card in your collection to see it big and spin it around.',
@@ -145,6 +144,7 @@ export const en: Dict = {
   'nav.trades': 'Market',
   'nav.games': 'Games',
   'nav.event': 'Event',
+  'nav.sub': 'Subscription',
   'nav.ranking': 'Leaderboard',
   'nav.achievements': 'Achievements',
   'nav.friends': 'Friends',
@@ -240,12 +240,16 @@ export const en: Dict = {
   // ───── src/game/notif.ts ─────
   'notif.k.reserve': 'Reserve full',
   'notif.k.reserveD': '15 boosters: come and open them',
+  'notif.k.streak': 'Streak at risk',
+  'notif.k.streakD': 'at 8 pm, if you haven’t dropped by today',
+  'notif.k.daily': 'Missions and daily gift',
+  'notif.k.dailyD': 'finished missions or gift not collected yet (once a day at most)',
   'nav.trades.label': 'Market',
   'notif.k.tradeD': 'offer, counter-offer, reply',
   'notif.k.friendD': 'request received, request accepted',
   'notif.k.referralD': 'your invitee opened their boosters',
   'notif.k.games': 'Games',
-  'notif.k.gamesD': 'Pack Battle challenge, roulette win',
+  'notif.k.gamesD': 'Pack Battle challenge, roulette result when you bet',
   'notif.k.chatD': 'private message, mention, the main chat waking up',
   'notif.k.roulette': 'Roulette',
   'notif.k.rouletteD': '10 min before each draw (10 am, 8 pm)',
@@ -292,12 +296,16 @@ export const en: Dict = {
 
 
   // ───── src/game/views/shop.ts ─────
-  'shop.hint.holdTouch': 'Hold to open',
-  'shop.hint.holdMouse': 'Hold the click (or Space) to open',
   'shop.hint.tearTouch': 'Swipe right to tear',
   'shop.hint.tearMouse': 'Swipe right (or click) to tear',
-  'shop.hint.tapTouch': 'Tap to open',
-  'shop.hint.tapMouse': 'Click to open',
+  'shop.hint.foldTouch': 'Swipe down',
+  'shop.hint.foldMouse': 'Swipe down',
+  'shop.hint.pushTouch': 'Swipe over the pack to push the cards',
+  'shop.hint.pushMouse': 'Swipe over the pack to push the cards',
+  'shop.hint.iceTouch': 'Tap 3 times to break the ice',
+  'shop.hint.iceMouse': 'Click 3 times to break the ice',
+  'shop.hint.starTouch': 'Draw a star on the pack (or tap)',
+  'shop.hint.starMouse': 'Draw a star on the pack (or click)',
   'shop.hint.revealTouch': 'Tap to reveal',
   'shop.hint.revealMouse': 'Click to reveal',
   'shop.hint.nextTouch': 'Tap for the next one',
@@ -364,19 +372,12 @@ export const en: Dict = {
   'shop.saveFailed': 'Couldn’t save ({err})',
   'shop.dupWord': { one: 'duplicate', other: 'duplicates' },
   'shop.best': 'best',
-  'shop.contracts': 'Contracts',
-  'shop.forgeDups': 'Forge these duplicates · {n}',
-  'shop.waysT': 'Get a booster sooner:',
-  'shop.wayAdvent': { one: 'Advent: {n} door with boosters to open', other: 'Advent: {n} doors with boosters to open' },
-  'shop.wayMissions': { one: '{n} mission to claim', other: '{n} missions to claim' },
-  'shop.wayMissionsTodo': { one: 'Daily missions: {n} left to finish', other: 'Daily missions: {n} left to finish' },
-  'shop.wayStreak': '7-day streak: +{n} boosters to claim',
-  'shop.wayCal': { one: 'Login calendar: +{n} booster today', other: 'Login calendar: +{n} boosters today' },
-  'shop.wayBuy': 'Buy one · {n} coins',
   'shop.newBang': 'NEW!',
 
   // ───── src/game/views/shop.ts (à la main) ─────
   'shop.evLeft': 'left',
+  'shop.evRes': 'reserve',
+  'shop.evNext': '+1 in {time}',
 
   // ───── src/game/ui.ts (à la main) ─────
   'plural.booster': { one: '{n} booster', other: '{n} boosters' },
@@ -400,7 +401,6 @@ export const en: Dict = {
   'plural.exemplaire brûlable': { one: '{n} burnable copy', other: '{n} burnable copies' },
   'plural.duel ouvert': { one: '{n} open duel', other: '{n} open duels' },
   'plural.de tes envies': { one: '{n} of your wishes', other: '{n} of your wishes' },
-  'plural.contrat possible': { one: '{n} possible contract', other: '{n} possible contracts' },
   'plural.booster ouvert': { one: '{n} booster opened', other: '{n} boosters opened' },
   'plural.badge': { one: '{n} badge', other: '{n} badges' },
   'plural.ami invité': { one: '{n} friend invited', other: '{n} friends invited' },
@@ -508,7 +508,6 @@ export const en: Dict = {
   'coll.albums': 'Albums',
   'coll.binders': 'Binders',
   'coll.forge': 'Forge',
-  'coll.contracts': 'Contracts',
   'chat.me': 'You',
 
   // ───── src/game/ui.ts (à la main) ─────
@@ -558,9 +557,12 @@ export const en: Dict = {
   'ps.openMy': 'OPEN MY {name}',
   'ps.drawn': 'Booster already drawn, not opened yet',
   'ps.next': 'The next one arrives in {time} · 1 every {min} min',
+  'ps.nextEv': 'The next one arrives in {time} · 1 per hour',
+  'ps.evDone': 'No more boosters before the event ends',
   'ps.openN': 'OPEN ×{n}',
   'ps.inReserve': { one: '{n} booster in reserve{max}', other: '{n} boosters in reserve{max}' },
   'ps.noLimit': 'no limit · balance {coins}',
+  'ps.evBuy': 'event reserve · balance {coins}',
   'ps.pitySure': 'Your next booster has a guaranteed 6★!',
   'ps.achHow': 'Achievement “{label}”: {how}',
   'ps.anim': 'Opening animation',
@@ -616,7 +618,15 @@ export const en: Dict = {
   'fg.yieldQuarter': 'Today’s yield: 25% · full again tomorrow',
   'fg.valueWas': 'worth {v}',
   'fg.allOf': 'All {stars} ({n} · {v}){prot}',
-  'fg.allLow': 'All 4★ and below ({n} · {v}){prot}',
+  'fg.allLow': 'All {max}★ and below ({n} · {v})',
+  'shop.forgeDups': 'Forge these duplicates ({n})',
+  'shop.waysT': 'Get a booster sooner:',
+  'shop.wayAdvent': { one: 'Advent: {n} door with boosters to open', other: 'Advent: {n} doors with boosters to open' },
+  'shop.wayMissions': { one: '{n} mission to claim', other: '{n} missions to claim' },
+  'shop.wayMissionsTodo': { one: 'Daily missions: {n} left to finish', other: 'Daily missions: {n} left to finish' },
+  'shop.wayStreak': '7-day streak: +{n} boosters to claim',
+  'shop.wayCal': { one: 'Login calendar: +{n} booster today', other: 'Login calendar: +{n} boosters today' },
+  'shop.wayBuy': 'Buy one · {n} coins',
   'fg.protLeft': { one: '· {n} protected left out', other: '· {n} protected left out' },
   'fg.nothing': 'Nothing',
   'fg.cancelQuick': 'Cancel the quick selection',

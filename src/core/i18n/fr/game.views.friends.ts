@@ -3,8 +3,8 @@ import { addFr } from '../../i18n';
 
 export const fr = {
   'am.ref.rules': 'Invite tes potes avec ton lien : ils reçoivent <b>{n} boosters</b> en arrivant, et toi <b>{n} boosters</b> quand ils ont ouvert leurs {k} premiers.',
-  'am.online': 'en ligne',
-  'am.onlineSuffix': ', en ligne',
+  'am.online': 'actif récemment',
+  'am.onlineSuffix': ', actif récemment',
   'am.seen': 'vu {when}',
   'am.addShort': '+ Ami',
   'am.add': '+ Ajouter en ami',
@@ -34,11 +34,16 @@ export const fr = {
   'am.ref.field': 'Lien ou pseudo de ton parrain',
   'am.ok': 'Valider',
   'am.addTitleH': 'Ajouter un ami',
-  'am.addHelp': 'Le pseudo en entier (majuscules et accents ignorés). Tu peux aussi l’ajouter depuis son profil ou le classement.',
+  'am.addHelp': 'Dès 2 lettres, les joueurs du club s’affichent. Aussi depuis un profil ou le classement.',
+  // (V3, QOL G) suggestions pendant la frappe ; (QOL F) « Défier »
+  'am.searchPh': 'Pseudo d’un joueur',
+  'am.noMatch': 'Aucun joueur à ce nom.',
+  'am.challenge': 'Défier',
+  'am.challengeTitle': 'Défier {name} au Pack Battle',
   'am.incoming': 'Demandes reçues',
   'am.outgoing': 'Envoyées',
   'am.openToAll': 'Les échanges et le tableau d’offres restent ouverts à tous les joueurs, amis ou pas.',
-  'am.typeName': 'Écris le pseudo exact de ton ami.',
+  'am.typeName': 'Écris le pseudo de ton ami.',
   'am.sentTo2': 'Demande envoyée à {name}.',
   'am.profileOf': 'Profil de {name}',
   'am.asksYou': 'te demande en ami',
@@ -48,6 +53,8 @@ export const fr = {
   'am.refused': 'Demande de {name} refusée.',
   'am.profileOfOn': 'Profil de {name}{on}',
   'am.profile': 'Profil',
+  'am.message': 'Message',
+  'am.messageTitle': 'Écrire en privé à {name}',
   'am.removeTitle': 'Retirer {name} de mes amis',
   'am.remove': 'Retirer',
   'am.removeQ': 'Retirer ?',
@@ -62,13 +69,11 @@ export const fr = {
   'am.ref.got': '✓ tu as reçu tes {n} boosters',
   'am.ref.welcome': '{name} est ton parrain : +{n} boosters offerts 🎁',
   'am.copied': 'Lien copié : envoie-le à tes potes !',
-  'am.selected': 'Sélectionné : copie-le (Ctrl+C).',
-  'am.ask': 'Demander',
-  'am.countOnline': '{friends} · {n} en ligne',
-  // (v2.1.34) Message, partage du lien de parrainage
-  'am.msg': 'Message',
-  'am.msgTitle': 'Écrire en privé à {name}',
+  // (v2.1.34, report) partage du lien de parrainage
   'am.share': 'Partager',
   'am.shareText': 'Viens ouvrir des boosters avec moi sur Bébou !',
+  'am.selected': 'Sélectionné : copie-le (Ctrl+C).',
+  'am.ask': 'Demander',
+  'am.countOnline': '{friends} · {n} actifs',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

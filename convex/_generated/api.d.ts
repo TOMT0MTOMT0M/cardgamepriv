@@ -8,13 +8,16 @@
  * @module
  */
 
+import type * as abo from "../abo.js";
 import type * as abuse from "../abuse.js";
 import type * as accounts from "../accounts.js";
 import type * as admin from "../admin.js";
 import type * as adminDash from "../adminDash.js";
+import type * as auctions from "../auctions.js";
 import type * as auth from "../auth.js";
 import type * as avent from "../avent.js";
 import type * as binders from "../binders.js";
+import type * as cardRarity from "../cardRarity.js";
 import type * as cardsCatalog from "../cardsCatalog.js";
 import type * as challenges from "../challenges.js";
 import type * as chat from "../chat.js";
@@ -41,6 +44,7 @@ import type * as inventory from "../inventory.js";
 import type * as labFeedback from "../labFeedback.js";
 import type * as lanceurAdmin from "../lanceurAdmin.js";
 import type * as launch from "../launch.js";
+import type * as launchGate from "../launchGate.js";
 import type * as listings from "../listings.js";
 import type * as liveUser from "../liveUser.js";
 import type * as market from "../market.js";
@@ -55,11 +59,14 @@ import type * as push from "../push.js";
 import type * as pushSend from "../pushSend.js";
 import type * as pwAuth from "../pwAuth.js";
 import type * as rankInc from "../rankInc.js";
+import type * as rappels from "../rappels.js";
 import type * as referrals from "../referrals.js";
 import type * as seasons from "../seasons.js";
 import type * as session from "../session.js";
 import type * as suggestions from "../suggestions.js";
 import type * as survey from "../survey.js";
+import type * as titleRace from "../titleRace.js";
+import type * as titres from "../titres.js";
 import type * as trades from "../trades.js";
 import type * as users from "../users.js";
 import type * as wishes from "../wishes.js";
@@ -71,13 +78,16 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  abo: typeof abo;
   abuse: typeof abuse;
   accounts: typeof accounts;
   admin: typeof admin;
   adminDash: typeof adminDash;
+  auctions: typeof auctions;
   auth: typeof auth;
   avent: typeof avent;
   binders: typeof binders;
+  cardRarity: typeof cardRarity;
   cardsCatalog: typeof cardsCatalog;
   challenges: typeof challenges;
   chat: typeof chat;
@@ -104,6 +114,7 @@ declare const fullApi: ApiFromModules<{
   labFeedback: typeof labFeedback;
   lanceurAdmin: typeof lanceurAdmin;
   launch: typeof launch;
+  launchGate: typeof launchGate;
   listings: typeof listings;
   liveUser: typeof liveUser;
   market: typeof market;
@@ -118,11 +129,14 @@ declare const fullApi: ApiFromModules<{
   pushSend: typeof pushSend;
   pwAuth: typeof pwAuth;
   rankInc: typeof rankInc;
+  rappels: typeof rappels;
   referrals: typeof referrals;
   seasons: typeof seasons;
   session: typeof session;
   suggestions: typeof suggestions;
   survey: typeof survey;
+  titleRace: typeof titleRace;
+  titres: typeof titres;
   trades: typeof trades;
   users: typeof users;
   wishes: typeof wishes;

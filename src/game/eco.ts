@@ -1,7 +1,7 @@
 import type { RarityId } from '../core/rarity';
 import type { AchievementStats, EconState, StakeItem } from '../core/economy';
 import type { WeeklyState } from '../core/weekly';
-import type { GameCard, PackChoice, Stake } from '../core/games';
+import type { GameCard, PackChoice, RouletteColor, Stake } from '../core/games';
 import type { JeuxBackend } from './ecoJeux';
 import type { ExtrasBackend } from './ecoExtras';
 import type { MsgParams } from '../core/msgRefs';
@@ -26,8 +26,10 @@ export interface EcoSnapshot {
   suggestionsNew?: number;
   /** achat de boosters en pièces : prix unitaire et achats encore possibles aujourd'hui */
   packShop: { price: number; left: number };
-  /** (v2.1.13) calendrier de l'Avent (src/core/avent.ts) : cases ouvertes cette année, god packs offerts en attente */
+  /** (20/11) calendrier de l'Avent (src/core/avent.ts) : cases ouvertes cette année, god packs offerts en attente */
   advent?: { opened: number[]; godPacks: number };
+  /** (20/11) abonnement (src/core/abo.ts) : fin du mois payé (0 : jamais abonné), demande « j'ai payé » en attente */
+  sub?: { until: number; askedAt: number; /** (25/11, V3) jour de la dernière mise gratuite à la roulette */ freeDay?: string };
 }
 
 export interface DuelSideView {
@@ -77,6 +79,10 @@ export interface RouletteBet {
   numbers: number[];
   coins: number;
   cards: PotCard[];
+  /** (23/11) couleur posée sur ses numéros (mise payée deux fois) : pot de secours */
+  color?: RouletteColor;
+  /** (25/11, V3) mise gratuite du jour d'un abonné */
+  free?: boolean;
 }
 
 export interface RouletteView {
@@ -92,7 +98,7 @@ export interface RouletteView {
   } | null;
   nextDrawAt: number;
   me: string | null;
-  past: Array<{ id: string; day: string; result?: { number: number; winnerId?: string; winnerName?: string; potValue: number }; drawnAt?: number; bets: Array<{ userId: string; name: string; numbers: number[] }> }>;
+  past: Array<{ id: string; day: string; result?: { number: number; winnerId?: string; winnerName?: string; potValue: number; byColor?: boolean }; drawnAt?: number; bets: Array<{ userId: string; name: string; numbers: number[]; color?: RouletteColor }> }>;
 }
 
 export interface LobbyView {
@@ -159,7 +165,9 @@ export interface EcoBackend extends JeuxBackend, ExtrasBackend {
   joinRoyale(id: string, pack: PackChoice): Promise<void>;
   leaveRoyale(id: string): Promise<void>;
   startRoyale(id: string): Promise<void>;
-  placeBet(numbers: number[], stake: Stake): Promise<void>;
+  /** (23/11) `color` : une couleur sur ses numéros, la mise payée deux fois (pot de secours) */
+  /** (25/11, V3) `free` : la mise gratuite du jour d'un abonné (un numéro, sans couleur ni mise) */
+  placeBet(numbers: number[], stake: Stake, color?: RouletteColor, free?: boolean): Promise<void>;
   // admin
   alerts(): Promise<AbuseAlertView[]>;
   review(key: string, verdict: 'ok' | 'watch', note?: string): Promise<void>;

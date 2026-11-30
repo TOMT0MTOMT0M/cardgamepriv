@@ -1,6 +1,6 @@
 import { fmtPct as fmtPctI, t as tr } from '../../core/i18n';
 import { onLang } from '../lang';
-import { collectionSig, liveRegen, type GameBackend, type PackCard, type SealedPack } from '../backend';
+import { collectionSig, liveReserve, type GameBackend, type PackCard, type SealedPack } from '../backend';
 import { playAmbience, playMusicPreview, prefetchAmbience, prefetchMusicPreview, stopAmbience, stopMusicPreview } from '../musicPreview';
 import { isEclipsePack } from '../eclipse';
 import { ECLIPSE } from '../../core/motion';
@@ -22,7 +22,7 @@ import type { WildExperiment } from '../../experiments/041-pokemon-wild/index';
 import { rarity } from '../../core/rarity';
 import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, toast, imageReportButton } from '../ui';
 import { createPackSheet, shopPacks, type SheetPack } from './packSheet';
-import { EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
+import { EVENT_CAP, EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
 import '../evenements.css';
 import { preloadArt } from '../preload';
 import { isTouch } from '../../core/renderer';
@@ -32,23 +32,27 @@ import { duelMonster } from '../scenes/duelMonsters';
 import { abortMythic, mythicFamily, playMythicPrelude, prepareMythic } from '../mythic';
 import { clearGod, playGodIntro } from '../godPack';
 import { spreadSeries } from '../series';
-import { GAMES_OPEN } from '../../core/games';
 import { ADVENT_DAYS, adventDay, adventReward, adventWaiting } from '../../core/avent';
 import { missionsReady } from '../../core/missions';
-import { contractsRetired } from '../../core/economy';
 import { STREAK_REWARD, streakClaimable, touchStreak } from '../../core/streak';
 
 /** Indications adaptées à l'appareil : « Touche » au doigt, « Clique » à la souris. */
 const TOUCH = isTouch();
 const HINT = {
-  get hold() {
-    return TOUCH ? tr('shop.hint.holdTouch') : tr('shop.hint.holdMouse');
-  },
   get tear() {
     return TOUCH ? tr('shop.hint.tearTouch') : tr('shop.hint.tearMouse');
   },
-  get tap() {
-    return TOUCH ? tr('shop.hint.tapTouch') : tr('shop.hint.tapMouse');
+  get fold() {
+    return TOUCH ? tr('shop.hint.foldTouch') : tr('shop.hint.foldMouse');
+  },
+  get push() {
+    return TOUCH ? tr('shop.hint.pushTouch') : tr('shop.hint.pushMouse');
+  },
+  get ice() {
+    return TOUCH ? tr('shop.hint.iceTouch') : tr('shop.hint.iceMouse');
+  },
+  get star() {
+    return TOUCH ? tr('shop.hint.starTouch') : tr('shop.hint.starMouse');
   },
   get reveal() {
     return TOUCH ? tr('shop.hint.revealTouch') : tr('shop.hint.revealMouse');
@@ -70,8 +74,8 @@ const WILD_LOOP = { loopStart: 20, loopEnd: 51.3475 };
 const isWild = (c: PackCard) => c.rarity === 'mythic' && c.cardId.startsWith('pkm-');
 /** « 62,4 % » (chiffres à la française) */
 const fmtPct = (x: number) => fmtPctI(x); // (version anglaise) « 62,4 % » / « 62.4% » selon la langue
-/** indication affichée tant que le booster est fermé (dépend de sa mise en scène : brûler, déchirer, toucher) */
-let sealedHint = HINT.hold;
+/** indication affichée tant que le booster est fermé (dépend de sa mise en scène : déchirer, retrousser) */
+let sealedHint = HINT.tear;
 
 /**
  * Boutique + ouverture. Accueil (retours live n°1) — ordinateur, 3 colonnes : à gauche la liste verticale compacte des
@@ -124,10 +128,15 @@ function eventPack(e: PackEvent): SheetPack {
     desc: e.blurb ?? contentLabel(e),
     accent: e.accent,
     cards: eventCards(e),
-    event: { endAt: e.endAt, label: contentLabel(e) },
+    // (30/11) événement encore sans cartes (Pack Télé de la sortie V3) : « BIENTÔT », rien à ouvrir ni à acheter
+    soon: eventCards(e).length === 0,
+    event: { id: e.id, startAt: e.startAt, endAt: e.endAt, label: contentLabel(e) },
   };
 }
 const EV_SEEN = 'bebou.evenement-vu';
+
+/** (V3 lot 04) le navigateur sait-il partir d'un état @starting-style (Safari 17.5+, Chrome 117+) ? */
+const START_STYLE = typeof window !== 'undefined' && 'CSSStartingStyleRule' in window;
 
 export function createShopView(backend: GameBackend, shell: Shell, opening: OpeningScene, go: (route: string) => void, getViewer: () => Promise<ViewerScene>): ShopView {
   const el = h('section', 'view shop');
@@ -301,7 +310,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   const tapHint = el.querySelector<HTMLElement>('.tap-hint')!;
   const tapGhost = el.querySelector<HTMLElement>('.tap-ghost')!;
   /** (11/11) bandeau du booster du moment (evenements.css) : rien du tout quand aucun événement n'est en cours */
-  const band = h('button', 'ev-band', `<i class="ev-dot" aria-hidden="true"></i><span class="ev-txt"><span class="ev-k" data-t="shop.eventLabel">${tr('shop.eventLabel')}</span><b class="ev-n"></b></span><span class="ev-left"><small data-t="shop.evLeft">${tr('shop.evLeft')}</small><b data-ev-left="0"></b></span>`);
+  const band = h('button', 'ev-band', `<i class="ev-dot" aria-hidden="true"></i><span class="ev-txt"><span class="ev-k" data-t="shop.eventLabel">${tr('shop.eventLabel')}</span><b class="ev-n"></b></span><span class="ev-res" hidden><small></small><b></b></span><span class="ev-left"><small data-t="shop.evLeft">${tr('shop.evLeft')}</small><b data-ev-left="0"></b></span>`);
   band.type = 'button';
   band.hidden = true;
   el.querySelector('.shop-left')!.prepend(band);
@@ -322,6 +331,23 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     opening.setInsets(top, bottom);
   }
   window.addEventListener('resize', () => requestAnimationFrame(syncInsets));
+  /*
+   * (V3 lot 04) Fiche de carte affichée : sa hauteur et celle du panneau du bas sont servies par un ResizeObserver,
+   * juste après la mise en page que le navigateur fait de toute façon — rien n'est forcé, et la scène reçoit la zone
+   * libre dans l'image même où la fiche apparaît. Seulement fiche montrée (`.in`), comme l'ancienne mesure après
+   * showInfo ; même taille qu'avant (carte suivante, même hauteur de fiche) = rien à recalculer.
+   */
+  const infoRO = new ResizeObserver((entries) => {
+    if (info.hidden || !info.classList.contains('in')) return;
+    for (const e of entries) {
+      if (e.target !== info) continue;
+      const hh = Math.round(e.borderBoxSize?.[0]?.blockSize ?? info.offsetHeight);
+      if (hh) infoH = hh;
+    }
+    syncInsets();
+  });
+  infoRO.observe(info);
+  infoRO.observe(hudBottom);
 
   /**
    * (audit UX1-13) Accueil téléphone : un vrai bouton « Ouvrir » sous le booster (il ouvre la fiche du booster choisi),
@@ -334,7 +360,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     cta.hidden = !show;
     if (!show) return;
     const b = packOf(selected);
-    const bal = u ? liveRegen(u).balance : 0;
+    const bal = u ? liveReserve(u, b?.event).balance : 0;
     cta.querySelector('.hc-t')!.textContent = b?.soon ? tr('shop.see', { name: b.name }) : bal > 0 ? tr('shop.openName', { name: b?.name ?? 'booster' }) : tr('shop.see', { name: b?.name ?? 'booster' });
     // premier booster jamais ouvert : la 2e ligne du bouton le dit (une phrase de plus ne tient pas sous le booster en 360×740)
     const first = !!u && u.totalPacksOpened === 0 && bal > 0 && !b?.soon;
@@ -361,7 +387,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     if (!on) return void (tapGhost.hidden = true);
     const s = backend.state;
     const b = packOf(selected);
-    const bal = s.user ? liveRegen(s.user).balance : 0;
+    const bal = s.user ? liveReserve(s.user, b?.event).balance : 0;
     tapHint.classList.toggle('idle', !!b?.soon || bal <= 0);
     tapHint.querySelector('.th-t')!.textContent = b?.soon ? tr('shop.soonAvail') : bal > 0 ? tr('shop.tapToOpen') : tr('shop.reserveEmpty');
     placeHint();
@@ -662,6 +688,20 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     }
   }
 
+  /**
+   * (V3, lot 03) calques d'ombre et de reflet de chaque pochette + dernières valeurs écrites. Avant, l'ombre et le reflet
+   * passaient par des variables CSS posées sur la pochette : à chaque image, tout son contenu repassait au calcul de style
+   * (≈ 35 % du temps du fil principal pendant un lancer de roue, téléphone simulé ÷ 4). Maintenant : écrits sur leurs
+   * propres calques, seulement s'ils changent, et pas du tout quand la roue HTML n'est qu'une zone de toucher (boosters 3D).
+   */
+  type SleeveFx = { shade: HTMLElement | null; shine: HTMLElement | null; z: string; o: string; sh: string; sa: string; sx: string };
+  const fxCache = new WeakMap<HTMLElement, SleeveFx>();
+  const fxOf = (b: HTMLElement): SleeveFx => {
+    let f = fxCache.get(b);
+    if (!f) fxCache.set(b, (f = { shade: b.querySelector('.sl-shade'), shine: b.querySelector('.sl-shine'), z: '', o: '', sh: '', sa: '', sx: '' }));
+    return f;
+  };
+
   /** pose les pochettes sur le cylindre pour la position `pos` (une seule écriture de style par pochette et par image) */
   function paint() {
     if (!wheelOn || geo.w < 10) return;
@@ -680,8 +720,10 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       const lift = -9 * Math.max(0, 1 - a) ** 2; // la pochette du milieu se soulève
       const rz = lean * Math.max(0, 1 - a * 0.5);
       const op = a <= 1.55 ? 1 : Math.max(0, 1 - (a - 1.55) / 0.75);
+      const fx = fxOf(b);
       b.style.transform = `translate3d(${x.toFixed(2)}px,${lift.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${((th * 180) / Math.PI).toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-      b.style.opacity = op === 1 ? '1' : op.toFixed(3);
+      const os = op === 1 ? '1' : op.toFixed(3);
+      if (fx.o !== os) b.style.opacity = fx.o = os;
       // même pose pour le booster 3D (repère : point de fuite de la caméra, px CSS)
       if (items && view3d)
         items.push({
@@ -696,12 +738,18 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
           glow: Math.max(0, 1 - a * 1.6),
           accent: list[i].accent,
         });
-      b.style.zIndex = String(20 - Math.round(a * 4));
-      b.style.setProperty('--shade', Math.min(0.78, a * 0.42).toFixed(3));
+      const zi = String(20 - Math.round(a * 4));
+      if (fx.z !== zi) b.style.zIndex = fx.z = zi;
+      // boosters 3D : la pochette HTML est invisible (zone de toucher), ombre et reflet ne servent à rien
+      if (view3d || !fx.shade || !fx.shine) continue;
+      const sh = Math.min(0.78, a * 0.42).toFixed(3);
+      if (fx.sh !== sh) fx.shade.style.opacity = fx.sh = sh;
       // le reflet glisse sur la pochette à mesure qu'elle tourne (de droite à gauche quand elle passe au milieu)
-      b.style.setProperty('--shine', `${(-d * 135).toFixed(1)}%`);
       // (seulement pendant que la pochette tourne : à l'arrêt, au milieu, pas de bande figée)
-      b.style.setProperty('--shine-a', (Math.min(1, a * 3.2 + sp * 0.08) * Math.max(0, 1 - a * 1.05)).toFixed(3));
+      const sa = (Math.min(1, a * 3.2 + sp * 0.08) * Math.max(0, 1 - a * 1.05)).toFixed(3);
+      if (fx.sa !== sa) fx.shine.style.opacity = fx.sa = sa;
+      const sx = sa === '0.000' ? fx.sx : `${(-d * 135).toFixed(1)}%`;
+      if (fx.sx !== sx) fx.shine.style.setProperty('--shine', (fx.sx = sx));
     }
     if (items) opening.setWheel(items);
     // cadran : défile avec la roue (motif périodique : un décalage modulo un cran suffit)
@@ -728,7 +776,8 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   function markMid() {
     const m = mod(Math.round(pos));
     sleeves.forEach((b, i) => b.classList.toggle('mid', i === m));
-    rowEl.style.setProperty('--wacc', list[m]?.accent ?? 'var(--rose)');
+    const acc = list[m]?.accent ?? 'var(--rose)';
+    if (rowEl.style.getPropertyValue('--wacc') !== acc) rowEl.style.setProperty('--wacc', acc);
   }
 
   function frame(now: number) {
@@ -1000,9 +1049,22 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   function tickEvent() {
     const now = Date.now();
     if (ev && now >= ev.endAt) return setEvents([]);
+    // (audit perf 28/11) n'écrire que ce qui change : le texte bouge au plus une fois par minute (sauf la dernière),
+    // et chaque réécriture relançait les observateurs et un recalcul de style d'environ 660 éléments, chaque seconde
+    const setText = (e: Element, t: string) => e.textContent !== t && (e.textContent = t);
     for (const b of el.querySelectorAll<HTMLElement>('[data-ev-left]')) {
       const end = Number(b.dataset.evLeft);
-      if (end > 0) b.textContent = fmtLeft(end - now);
+      if (end > 0) setText(b, fmtLeft(end - now));
+    }
+    // (V3, packs événement) réserve propre du booster d'événement et sa recharge (1 / h)
+    const u = backend.state.user;
+    const resEl = band.querySelector<HTMLElement>('.ev-res')!;
+    if (resEl.hidden !== (!ev || !u)) resEl.hidden = !ev || !u;
+    if (ev && u) {
+      const r = liveReserve(u, ev, now);
+      setText(resEl.querySelector('b')!, `${r.balance}/${u.evCap ?? EVENT_CAP}`);
+      setText(resEl.querySelector('small')!, r.balance < (u.evCap ?? EVENT_CAP) && r.nextAt ? tr('shop.evNext', { time: fmtLeft(r.nextAt - now) }) : tr('shop.evRes'));
+      resEl.classList.toggle('empty', r.balance <= 0);
     }
   }
   window.setInterval(() => ev && el.isConnected && !document.hidden && tickEvent(), 1000);
@@ -1115,7 +1177,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     if (mode !== 'pick' || !el.isConnected || sheet.isOpen() || tapBusy) return;
     const p = packOf(selected);
     const s = backend.state;
-    const bal = s.user ? liveRegen(s.user).balance : 0;
+    const bal = s.user ? liveReserve(s.user, p?.event).balance : 0;
     if (!p || p.soon || s.sealed || bal <= 0) return void setTimeout(() => mode === 'pick' && !sheet.isOpen() && sheet.open(selected), 0);
     tapBusy = true;
     haptics.pulse(8);
@@ -1383,7 +1445,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
 
   function start(p: SealedPack, continued = false) {
     // le bouton « Ouvrir » (désormais caché) ne doit pas garder le focus : sinon « maintenir Espace » l'activerait au
-    // lieu de brûler l'emballage
+    // lieu d'ouvrir le booster
     (document.activeElement as HTMLElement | null)?.blur?.();
     setMode('opening');
     info.hidden = true;
@@ -1391,11 +1453,11 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     hint.hidden = false;
     hint.classList.add('hold');
     const st = openStyleOf(p);
-    sealedHint = st === 'tear' ? HINT.tear : st === 'fan' ? HINT.tap : HINT.hold;
+    sealedHint = st === 'retrousse' ? HINT.fold : st === 'fenetre' ? HINT.push : st === 'glace' ? HINT.ice : st === 'etoile' ? HINT.star : HINT.tear;
     hintTxt.textContent = sealedHint;
     ring.style.strokeDashoffset = '100';
     // aide au premier geste (UX2-08) : seulement en ouverture manuelle, tant que ce geste n'a jamais réussi
-    const coachSt = st === 'burn' ? 'hold' : st;
+    const coachSt = st;
     const autoOpen = !!batch && (batch.hi || batch.all);
     const coachOn = !autoOpen && !continued && !coachSeen(coachSt);
     coach.className = `coach c-${coachSt}`;
@@ -1591,7 +1653,10 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     info.hidden = false;
     info.style.setProperty('--rc', rr.hex);
     info.style.setProperty('--ra', rr.accentHex);
-    info.className = `card-info r-${card.rarity}`;
+    // (V3 lot 04) `.in` posé d'emblée : en sortant de [hidden], la transition part de l'état @starting-style (style.css)
+    // — plus de `void info.offsetWidth` (mise en page forcée de toute la page à chaque carte) ; navigateur trop ancien
+    // pour @starting-style : l'ancien chemin
+    info.className = `card-info r-${card.rarity}${START_STYLE ? ' in' : ''}`;
     // exemplaires déjà possédés (la collection n'est créditée qu'à la fin de l'ouverture)
     const had = backend.state.collection.find((c) => c.cardId === card.cardId && c.rarity === card.rarity)?.count ?? 0;
     info.innerHTML = `
@@ -1599,13 +1664,12 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       <div class="ci-name">${esc(card.cardName)}</div>
       <div class="ci-meta">${starsHtml(card.rarity)} <span class="ci-r">${rr.label}</span></div>
       <div class="ci-sub">${tr('shop.cardSub', { sub: subt ? esc(subt.label) : '', theme: theme && !theme.secret ? ` · ${esc(theme.label)}` : '', n: fmtN(card.mintNumber) })}</div>`;
-    void info.offsetWidth;
-    info.classList.add('in');
-    // hauteur réelle du panneau : la carte suivante se placera au-dessus (UX2-06)
-    requestAnimationFrame(() => {
-      if (!info.hidden && info.offsetHeight) infoH = info.offsetHeight;
-      syncInsets();
-    });
+    if (!START_STYLE) {
+      void info.offsetWidth;
+      info.classList.add('in');
+    }
+    // hauteur réelle du panneau : la carte suivante se placera au-dessus (UX2-06) — (V3 lot 04) lue par `infoRO`
+    // (voir syncInsets), plus par un offsetHeight à l'image suivante (mise en page forcée, une image de retard)
   }
 
   // ─────────────────────────────────────────── Pokémon 6★ : « rencontre sauvage » (041)
@@ -1841,10 +1905,28 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     sumBg.hidden = false;
   }
 
-  /** Badges NOUVELLE / DOUBLON ×n posés sur les cartes de l'éventail 3D (suivent les cartes à chaque image). */
-  let badgeRaf = 0;
+  /**
+   * Badges NOUVELLE / DOUBLON ×n posés sur les cartes de l'éventail 3D (suivent les cartes).
+   * (V3 lot 04) plus de boucle requestAnimationFrame infinie (projection des 5 à 10 cartes + réécriture de chaque badge à
+   * chaque image, même éventail immobile) : la scène prévient quand une carte bouge à l'écran (`opening.onFanMove`,
+   * juste après son rendu) ; immobile = rien. Une pose immédiate à l'affichage et au retour de la visionneuse.
+   */
+  let badgeByKey: Map<string, HTMLElement> | null = null;
+  function placeFanBadges(rects: ReturnType<OpeningScene['fanRects']>) {
+    if (!rects || !badgeByKey || fanBadges.hidden) return;
+    for (const r of rects) {
+      const b = badgeByKey.get(`${r.card.cardId}:${r.card.rarity}:${r.card.mintNumber}`);
+      if (!b) continue;
+      // (audit UX2-18) à cheval sur le bord BAS de la carte : le haut (numéro, étoiles) reste visible
+      b.style.transform = `translate(${Math.round(r.x + r.w / 2)}px, ${Math.round(r.y + r.h - 10)}px) translateX(-50%)`;
+      if (b.style.opacity !== '1') b.style.opacity = '1';
+    }
+  }
+  /** pose tout de suite (affichage, retour de la visionneuse) ; ensuite, seulement quand l'éventail bouge */
+  function syncFanBadges() {
+    placeFanBadges(opening.fanRects());
+  }
   function showFanBadges(cards: PackCard[]) {
-    cancelAnimationFrame(badgeRaf);
     fanBadges.replaceChildren();
     fanBadges.hidden = false;
     const byKey = new Map<string, HTMLElement>();
@@ -1858,28 +1940,17 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       fanBadges.append(b);
       byKey.set(k, b);
     }
-    const tick = () => {
-      if (fanBadges.hidden) return;
-      const rects = opening.fanRects();
-      if (rects) {
-        for (const r of rects) {
-          const b = byKey.get(`${r.card.cardId}:${r.card.rarity}:${r.card.mintNumber}`);
-          if (!b) continue;
-          // (audit UX2-18) à cheval sur le bord BAS de la carte : le haut (numéro, étoiles) reste visible
-          b.style.transform = `translate(${Math.round(r.x + r.w / 2)}px, ${Math.round(r.y + r.h - 10)}px) translateX(-50%)`;
-          b.style.opacity = '1';
-        }
-      }
-      badgeRaf = requestAnimationFrame(tick);
-    };
-    badgeRaf = requestAnimationFrame(tick);
+    badgeByKey = byKey;
+    opening.onFanMove = placeFanBadges;
+    syncFanBadges();
   }
   function hideFanBadges() {
-    cancelAnimationFrame(badgeRaf);
+    opening.onFanMove = null;
+    badgeByKey = null;
     fanBadges.hidden = true;
   }
 
-  /** (v2.1.34) pistes pour regagner un booster quand la réserve est vide (3 au plus, chacune ouvre l'écran concerné) */
+  /** (v2.1.34, report) pistes pour regagner un booster quand la réserve est vide (3 au plus, chacune ouvre l'écran concerné) */
   function boosterWays(u: NonNullable<typeof backend.state.user>) {
     const out: Array<{ id: string; text: string; act: () => void }> = [];
     const eco = backend.eco.snapshot;
@@ -1923,12 +1994,14 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     const br = best ? rarity(best.rarity) : null;
     summary.classList.toggle('multi', grid);
     summary.classList.toggle('pending', !!pend);
-    const again = u ? Math.min(liveRegen(u).balance, packs.length) : 0;
-    const bal = u ? liveRegen(u).balance : 0;
-    // (v2.1.34) réserve vide : des pistes pour regagner un booster, seulement celles qui sont vraiment disponibles
-    const ways = u && bal === 0 && !pend ? boosterWays(u) : [];
-    // que des doublons : renvoi aux contrats, jusqu'à leur retrait le 01/12 0 h (v2.1.40) ; ensuite « Forger ces doublons » suffit
-    const toContracts = dups === all.length && !contractsRetired(Date.now());
+    // (V3, packs événement) « Encore un » d'un booster d'événement : sa réserve propre (fini : plus rien à rouvrir)
+    const evReq = req.event ? (ev && ev.id === req.event.id ? ev : 'fini') : null;
+    const res = u && evReq !== 'fini' ? liveReserve(u, evReq) : null;
+    const again = res ? Math.min(res.balance, packs.length) : 0;
+    const bal = res ? res.balance : 0;
+    const nextTxt = !res ? '' : evReq ? (res.nextAt ? fmtLeft(res.nextAt - Date.now()) : '') : fmtCountdown((res.nextAt ?? Date.now()) - Date.now());
+    // (v2.1.34, report) réserve vide : des pistes pour regagner un booster, seulement celles qui sont vraiment disponibles
+    const ways = u && bal === 0 && !pend && !evReq ? boosterWays(u) : [];
     summary.innerHTML = `
       ${pend ? `<div class="sum-warn" role="alert">${tr('shop.notCredited', { what: credited.length ? tr('shop.batchPending', { i: credited.length + 1, n: batch?.total ?? 1 }) : tr('shop.onePending') })}</div>` : ''}
       <div class="sum-line">
@@ -1941,30 +2014,13 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       ${cc.total > 0 ? `<div class="sum-prog" aria-hidden="true" style="--from:${((Math.max(0, cc.have - fresh) / cc.total) * 100).toFixed(2)}%;--to:${((cc.have / cc.total) * 100).toFixed(2)}%"><i></i><span>${fmtPct(Math.max(0, cc.have - fresh) / cc.total)}${fresh ? ` → <b>${fmtPct(cc.have / cc.total)}</b>` : ''}</span></div>` : ''}
       ${grid ? '<div class="sum-cards"></div>' : ''}
       <div class="sum-actions">
-        ${pend ? '<button class="btn-primary retry">' + tr('shop.retrySave') + '</button>' : u && bal > 0 ? `<button class="btn-primary again" data-n="${again}">${again > 1 ? tr('shop.againN', { n: again }) : tr('shop.againOne')}<small>${tr('shop.inReserve', { n: bal })}</small></button>` : u ? `<span class="muted next-pack">${tr('shop.nextIn', { time: fmtCountdown((liveRegen(u).nextAt ?? Date.now()) - Date.now()) })}</span>` : ''}
-        <button class="btn-ghost coll">${fresh ? tr('shop.myNew') : toContracts ? tr('shop.contracts') : tr('shop.myColl')}</button>
+        ${pend ? '<button class="btn-primary retry">' + tr('shop.retrySave') + '</button>' : u && bal > 0 ? `<button class="btn-primary again" data-n="${again}">${again > 1 ? tr('shop.againN', { n: again }) : tr('shop.againOne')}<small>${tr('shop.inReserve', { n: bal })}</small></button>` : u && nextTxt ? `<span class="muted next-pack">${tr('shop.nextIn', { time: nextTxt })}</span>` : ''}
+        ${dups > 0 && u && !pend ? `<button class="btn-ghost forge-dups">${tr('shop.forgeDups', { n: dups })}</button>` : ''}
+        <button class="btn-ghost coll">${fresh ? tr('shop.myNew') : tr('shop.myColl')}</button>
         <button class="btn-ghost back">${tr('nav.shop')}</button>
       </div>
       ${ways.length ? `<div class="sum-ways"><span class="sum-ways-t">${tr('shop.waysT')}</span>${ways.map((w) => `<button class="linkish sw" data-w="${w.id}">${w.text}</button>`).join('')}</div>` : ''}`;
     for (const w of ways) summary.querySelector(`.sw[data-w="${w.id}"]`)?.addEventListener('click', w.act);
-    // (v2.1.34) « Forger ces doublons » : la Forge s'ouvre avec ces doublons déjà cochés (rien ne part sans le bouton de la Forge)
-    if (dups > 0 && u && !pend && (GAMES_OPEN || backend.eco.snapshot?.isAdmin)) {
-      const dupCards = all.filter((c) => !c.isNew);
-      void import('./forge').then((m) => {
-        if (mode !== 'summary') return;
-        const picks = m.forgeablePicks(backend.state, dupCards);
-        const acts = summary.querySelector('.sum-actions');
-        if (!picks.length || !acts || acts.querySelector('.forge-dups')) return;
-        const n = picks.reduce((a, x) => a + x.count, 0);
-        const b = h('button', 'btn-ghost forge-dups', tr('shop.forgeDups', { n }));
-        b.addEventListener('click', () => {
-          m.setForgePreselect(picks);
-          back();
-          go('collection/forge');
-        });
-        acts.querySelector('.coll')?.before(b);
-      });
-    }
     if (best) paintSummaryBg(best, req);
     // règle pic-fin (réf. motion §1.6 / §7.4) : la barre d'album progresse sous les yeux du joueur (600 ms), avec un tic
     const prog = summary.querySelector<HTMLElement>('.sum-prog');
@@ -2011,8 +2067,26 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
         toast(errMsg(err), 'err');
       }
     });
-    // « Voir mes nouvelles » : directement les nouvelles cartes de ce tirage (filtre « Nouvelles ») ; que des doublons : les contrats
-    summary.querySelector('.coll')!.addEventListener('click', () => (back(), go(fresh ? 'collection/nouvelles' : toContracts ? 'contrats' : 'collection')));
+    // « Voir mes nouvelles » : directement les nouvelles cartes de ce tirage (filtre « Nouvelles ») ; que des doublons : « Forger ces doublons » à côté
+    summary.querySelector('.coll')!.addEventListener('click', () => (back(), go(fresh ? 'collection/nouvelles' : 'collection')));
+    // « Forger ces doublons » : la Forge s'ouvre avec ces cartes présélectionnées ; rien n'est brûlé ici (le joueur valide là-bas)
+    summary.querySelector('.forge-dups')?.addEventListener('click', async () => {
+      const per = new Map<string, { cardId: string; rarity: PackCard['rarity']; count: number }>();
+      for (const c of all) {
+        if (c.isNew) continue;
+        const k = `${c.cardId}:${c.rarity}`;
+        const e = per.get(k);
+        if (e) e.count++;
+        else per.set(k, { cardId: c.cardId, rarity: c.rarity, count: 1 });
+      }
+      try {
+        (await import('./forge')).setForgePreselect([...per.values()]);
+      } catch {
+        /* chargement impossible : la Forge s'ouvre sans présélection */
+      }
+      back();
+      go('collection/forge');
+    });
     summary.querySelector('.back')!.addEventListener('click', back);
   }
 
@@ -2085,7 +2159,10 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     document.body.classList.remove('card-open');
     summary.hidden = mode !== 'summary';
     sumBg.classList.remove('veiled');
-    if (mode === 'summary' && !summary.classList.contains('multi')) fanBadges.hidden = false;
+    if (mode === 'summary' && !summary.classList.contains('multi')) {
+      fanBadges.hidden = false;
+      syncFanBadges(); // (V3 lot 04) l'éventail a pu se replacer pendant le zoom (rotation de l'écran)
+    }
     big.setVisible(mode === 'pick');
     shell.show('opening');
     syncHint();

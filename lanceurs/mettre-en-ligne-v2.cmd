@@ -21,6 +21,11 @@ echo NOTE : tu es sur la branche "%BRANCHE%" (le lien V2 montre normalement la b
 set /p OK=Tape OUI puis Entree pour publier quand meme "%BRANCHE%" sur le lien V2 (autre chose = annuler) : 
 if /i not "%OK%"=="OUI" ( echo Annule. & pause & exit /b 0 )
 :go
+rem (25/11) garde-fou a deux : lien V3 et staging communs, on ne publie pas sans le travail deja pousse par l'autre
+git fetch origin --quiet >> "%LOG%" 2>&1
+set RETARD=0
+for /f "usebackq delims=" %%n in (`git rev-list --count HEAD..origin/%BRANCHE% 2^>nul`) do set RETARD=%%n
+if not "%RETARD%"=="0" goto :retard
 for /f "usebackq delims=" %%n in (`node scripts\staging-v2.mjs name`) do set V2=%%n
 if "%V2%"=="" ( echo Deploiement de staging introuvable (.env.v2.local) & goto :err )
 echo [staging %V2%] >> "%LOG%"
@@ -50,13 +55,17 @@ echo [3/5] build (mode v2)...
 for /f "usebackq delims=" %%s in (`git rev-parse --short HEAD`) do set BEBOU_SHA=%%s
 call npx tsc --noEmit >> "%LOG%" 2>&1 || goto :err
 call npx vite build --mode v2 >> "%LOG%" 2>&1 || goto :err
+rem (17/11) comparateur live / V3 (/miroir/) : copies de demo de master et de v2 ; un echec ne bloque pas la mise en ligne
+echo      comparateur live / V3...
+call node scripts\miroir\build.mjs >> "%LOG%" 2>&1 || echo      comparateur NON construit : voir logs\mettre-en-ligne-v2.log
 echo [4/5] images nouvelles vers R2...
 call node scripts/r2-sync.mjs --dist --nouvelles-seulement >> "%LOG%" 2>&1 || goto :err
 echo [5/5] Cloudflare Pages (branche v2)...
 call npx --yes wrangler pages deploy dist --project-name=cardgamepriv --branch=v2 --commit-dirty=true >> "%LOG%" 2>&1 || goto :err
 echo === OK === >> "%LOG%"
 echo.
-echo LIEN V2 MIS A JOUR : https://v2.cardgamepriv.pages.dev/jeu/  (labo : https://v2.cardgamepriv.pages.dev/)
+echo LIEN V2 MIS A JOUR : https://v2.cardgamepriv.pages.dev/jeu/  (labo : lien prod seulement, https://cardgamepriv.pages.dev/)
+echo Comparateur live / V3 : https://v2.cardgamepriv.pages.dev/miroir/
 echo Connexion avec un compte equipe (Tom, Hugo). Le site des joueurs n'a pas bouge.
 pause
 exit /b 0
@@ -64,5 +73,12 @@ exit /b 0
 echo === ECHEC (code %errorlevel%) === >> "%LOG%"
 echo.
 echo ECHEC : voir logs\mettre-en-ligne-v2.log
+pause
+exit /b 1
+:retard
+echo GitHub a %RETARD% commit^(s^) de plus sur %BRANCHE% : git pull --rebase d'abord >> "%LOG%"
+echo.
+echo ARRET : GitHub a %RETARD% commit^(s^) de plus sur %BRANCHE% que ce dossier.
+echo Fais d'abord : git pull --rebase --autostash  -  sinon tu effaces le travail de l'autre sur le lien V3.
 pause
 exit /b 1

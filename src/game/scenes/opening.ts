@@ -1,4 +1,4 @@
-import { t as tr } from '../../core/i18n';
+import { lang, t as tr } from '../../core/i18n';
 import { cardHasCutout } from '../../core/pokeHolo/face';
 import { cameraScale, createWheel3D, type Wheel3D, type WheelItem3D } from './packWheel3d';
 import { createReel, type Reel } from './packReel';
@@ -21,6 +21,7 @@ import {
   Object3D,
   MeshBasicNodeMaterial,
   MeshPhysicalNodeMaterial,
+  MeshStandardNodeMaterial,
   NormalBlending,
   PlaneGeometry,
   Raycaster,
@@ -30,7 +31,7 @@ import {
   Vector2,
   Vector3,
   type Material,
-  type Texture, CircleGeometry } from 'three/webgpu';
+  type Texture, CircleGeometry, UnsignedByteType } from 'three/webgpu';
 /** rayon du dodécagone circonscrit / rayon du cercle inscrit */
 const HALO_K = 1 / Math.cos(Math.PI / 12);
 import {
@@ -79,7 +80,8 @@ import { createStage } from '../../core/stage';
 import { studioEnv } from '../../core/env';
 import { mobileArtScale } from '../../core/renderer';
 import { anamorphicFlare, createPipeline } from '../../core/post';
-import { aluminiumSurface, createPackGeometry, generatePackArt, packCreaseLift, PACK, PACK_FRAME, PACK_STACK, TEAR_V, type PackArt, type PackStyle } from '../../core/pack';
+import { createPackGeometry, generatePackArt, packCreaseLift, PACK, PACK_FRAME, PACK_STACK, PLASTIC_TINT, TEAR_V, type PackArt, type PackStyle } from '../../core/pack';
+import { gameSachetArt, inkSurface } from '../../core/packSticker';
 import { ensureCardImages, ensureFonts, generateCardArt, type CardArt } from '../../core/art';
 import { LAB_CARDS, cardById, type CardData } from '../../core/cardData';
 import { rarity, type Rarity, type RarityId } from '../../core/rarity';
@@ -90,8 +92,11 @@ import { onReducedMotionChange } from '../../core/motion';
 import { perfMark } from '../../core/perfLog';
 import { createCardGeometry } from '../../core/cardModel';
 import { EASE, Spring } from '../../core/ease';
-import { loadTearBakes, loadedBakes, TearBakePlayer } from '../../core/tearBake';
-import { DUR, ECLIPSE, MYTHIC_SILENCE, MYTHIC_TURN, STAGGER, TEASE_LAST_EXTRA, TEASE_STAGGER, TIER_BEAT } from '../../core/motion';
+import { allowMoreBakes, dropBakes, loadBakes, loadTearBakes, loadedBakes, loadedBakesOf, TearBakePlayer, type BakeFamily, type TearBake } from '../../core/tearBake';
+import type { TearBakeEvent, TearBakeHeader } from '../../core/tearBakeFormat';
+import { dropShatters, loadShatters, loadedShatters, ShatterPlayer } from '../../core/shatterBake';
+import type { ShatterBake } from '../../core/shatterFormat';
+import { DUR, ECLIPSE, ETOILE, FENETRE, GLACE, MYTHIC_SILENCE, MYTHIC_TURN, RETROUSSE, STAGGER, TIER_BEAT } from '../../core/motion';
 import { burnNoise, fbmTexel, preloadNoise, type N } from '../../core/tsl';
 import { isEclipseCard } from '../eclipse';
 import { apostleStrip } from '../apostles';
@@ -118,35 +123,63 @@ import type { PackCard, SealedPack } from '../backend';
  * pack est tiré, ses 5 cartes sont générées et compilées pendant que le joueur brûle l'emballage.
  */
 /**
- * Mise en scène de l'ouverture, PAR BOOSTER (demande de Tom, 2 nov.) :
- *  - `burn` (Gaming, et les thèmes sans style dédié) : maintenir pour brûler l'emballage, pile révélée carte par carte ;
- *  - `tear` (Bebou Pack, labo 002) : on DÉCHIRE le haut du booster en glissant le doigt (ou un toucher = déchirure
- *    auto). Vraie bande 3D qui se décolle et s'enroule, bord dentelé, plastique qui blanchit, lambeaux ; les cartes sont
- *    DANS le booster (pile serrée, plus petite que le coussin : rien ne traverse l'emballage) et en sortent par le haut ;
- *  - `fan` (World Pack, labo 013, version rapide) : un toucher arrache le haut, les cartes s'ouvrent en éventail faces
- *    cachées, chaque toucher retourne la suivante (de la moins rare à la plus rare), sans attendre.
+ * Mise en scène de l'ouverture (le choix du joueur vaut pour tous les boosters) :
+ *  - `tear` (labo 002) : on DÉCHIRE le haut du booster en glissant le doigt (ou un toucher = déchirure auto). Film
+ *    simulé et cuit (tearBake.ts), bord dentelé, plastique qui blanchit, lambeaux ; les cartes sont DANS le booster
+ *    (pile serrée, plus petite que le coussin : rien ne traverse l'emballage) et en sortent par le haut ;
+ *  - `retrousse` (27/11, à gagner) : on glisse vers le bas, le film se retourne et laisse les cartes debout ;
+ *  - `fenetre` (27/11, à gagner) : on glisse, la pile pousse la face avant de l'intérieur ; les coins percent, le
+ *    contour se découpe, la pile sort par la face avec le panneau découpé plaqué dessus, qui glisse et tombe.
+ * (27/11, V3) Brûlure (`burn`) et Éventail (`fan`) sont retirés : un joueur qui les avait choisis retombe sur la
+ * Déchirure (`setOpeningChoice`), sans migration.
  */
-export type OpenStyle = 'burn' | 'tear' | 'fan';
+export type OpenStyle = 'tear' | 'retrousse' | 'fenetre' | 'glace' | 'etoile';
+/** style de la scène : une ouverture, ou `idle` (vitrine : sachet posé, aucune maille de déchirure montrée) */
+type SceneStyle = OpenStyle | 'idle';
+/** familles de cuissons de la scène : celles de core/tearBake.ts, et les éclats de la Déchirure glacée (core/shatterBake.ts) */
+type SceneFam = BakeFamily | 'glace';
 /**
- * (retours 07/11) une seule ouverture par défaut pour tous les boosters : la DÉCHIRURE. (11/11, sondage) « Brûler »
- * (ex-Gaming) et « éventail » (ex-World Pack) se GAGNENT par un succès (src/core/cosmetics.ts, OPENINGS) ; le joueur
- * choisit dans la fiche d'un booster et son choix vaut pour tous les boosters (`setOpeningChoice`, posé par la boutique
- * depuis `users.me`). L'ambiance Éclipse, le god pack et les Merveilles du World Pack se jouent par-dessus, quel que
- * soit le style.
+ * (retours 07/11) une seule ouverture par défaut pour tous les boosters : la DÉCHIRURE ; les autres se GAGNENT par un
+ * succès (src/core/cosmetics.ts, OPENINGS) ; le joueur choisit dans la fiche d'un booster et son choix vaut pour tous
+ * les boosters (`setOpeningChoice`, posé par la boutique depuis `users.me`). L'ambiance Éclipse, le god pack et les
+ * Merveilles du World Pack se jouent par-dessus, quel que soit le style.
  */
 export function openStyleOf(p: Pick<SealedPack, 'packKind' | 'themeId' | 'eventId'> & { cards?: unknown[] }): OpenStyle {
+  // (27/11, Retroussé) style FIGÉ par ouverture : la boutique le lit (indice, coach) puis open() le relit — même
+  // réponse pour le même booster, même si la cuisson du Retroussé arrive entre les deux (open() relâche le gel)
+  if (frozenStyle && frozenStyle.p === p) return frozenStyle.style;
   // (11/11) le booster du moment (événement limité) suit aussi le choix du joueur
-  // l'éventail tient 10 cartes au plus (×5 / ×10 = gros booster de 25 / 50) : au-delà, la déchirure
-  if (chosenStyle === 'fan' && (p.cards?.length ?? 5) > FAN_MAX) return 'tear';
-  return chosenStyle;
+  let style = chosenStyle;
+  // Retroussé, Fenêtre : seulement si leur lecteur est monté ET précompilé ; sinon la Déchirure (indice compris)
+  if ((chosenStyle === 'retrousse' && !rollReady) || (chosenStyle === 'fenetre' && !winReady) || (chosenStyle === 'glace' && !iceReady)) style = 'tear';
+  frozenStyle = { p, style };
+  return style;
 }
-/** cartes au plus dans l'éventail (fanLayout : au-delà, elles deviennent trop petites) */
-const FAN_MAX = 10;
 let chosenStyle: OpenStyle = 'tear';
-/** Animation d'ouverture choisie par le joueur (déjà vérifiée débloquée par le serveur) ; inconnue → la déchirure. */
+/** (27/11) dernier style rendu par openStyleOf, pour ce booster-là (relâché par open()) */
+let frozenStyle: { p: object; style: OpenStyle } | null = null;
+/** (27/11) le lecteur du Retroussé est monté et ses matériaux précompilés (posé par la scène) */
+let rollReady = false;
+/** (27/11) idem pour la Fenêtre */
+let winReady = false;
+/** (27/11) idem pour la Déchirure glacée (bloc de glace) */
+let iceReady = false;
+/** (27/11) la scène suit le choix (chargement de la famille de cuissons, montage hors ouverture) */
+let choiceHook: ((s: OpenStyle) => void) | null = null;
+/**
+ * Animation d'ouverture choisie par le joueur (déjà vérifiée débloquée par le serveur) ; inconnue → la déchirure.
+ * (27/11) Brûlure et Éventail retirés : `burn` / `fan` encore rangés chez un joueur retombent ici sur la déchirure.
+ */
 export function setOpeningChoice(id: string | undefined) {
-  chosenStyle = id === 'burn' || id === 'fan' ? id : 'tear';
+  const before = chosenStyle;
+  // (27/11) la Déchirure glacée a sa propre scène (bloc de glace) ; son éclat de givre reste en repli (chosenSkin)
+  // (27/11) l'Étoile de Noël aussi (« Poussière d'étoile » : rien à charger, toujours prête)
+  chosenStyle = id === 'retrousse' || id === 'fenetre' || id === 'glace' || id === 'etoile' ? id : 'tear';
   chosenSkin = id === 'glace' || id === 'etoile' ? id : '';
+  if (chosenStyle !== before) {
+    frozenStyle = null;
+    choiceHook?.(chosenStyle);
+  }
 }
 /**
  * (v2.1.13) ouvertures de Noël (calendrier de l'Avent) : la DÉCHIRURE, avec un éclat en DOM par-dessus la scène au
@@ -211,8 +244,9 @@ export interface OpeningScene extends Experiment {
   /**
    * (11/11) BOOSTER DU MOMENT (src/core/events.ts) : son sachet (clé `EVENT_KEY`), le même alu que les autres, teinté
    * de la couleur de l'événement, son nom moulé au centre. null : pas d'événement (le sachet n'est plus proposé).
+   * (27/11, V3) sachet « Autocollant » du thème de l'événement ; `endAt` : date de fin sur l'étiquette dateuse.
    */
-  setEventBooster(ev: { name: string; accent: string } | null): void;
+  setEventBooster(ev: { name: string; accent: string; endAt?: number } | null): void;
   /** Lance l'ouverture d'un pack tiré. Les cartes sont préparées (images, textures, shaders) pendant que le joueur brûle l'emballage. */
   /**
    * `continued` (retours 06/11 : ×5 / ×10 = UN booster de 25 / 50 cartes) : la suite du même gros booster — pas
@@ -248,8 +282,14 @@ export interface OpeningScene extends Experiment {
    */
   fanRects(): Array<{ card: PackCard; x: number; y: number; w: number; h: number }> | null;
   /**
+   * (V3 lot 04) Éventail final : appelé par la boucle de la scène, juste après le rendu de l'image, quand le rectangle
+   * d'une carte a changé (au pixel près : inclinaison, survol, redimensionnement, replacement). Éventail immobile :
+   * plus aucun appel. Remplace la boucle requestAnimationFrame des badges de la boutique.
+   */
+  onFanMove: ((rects: Array<{ card: PackCard; x: number; y: number; w: number; h: number }>) => void) | null;
+  /**
    * Pilotage automatique (ouvertures ×5 / ×10, « passer jusqu'aux 4★ ») :
-   * - `burn` : l'emballage se brûle tout seul, sans maintenir ;
+   * - `burn` : l'emballage s'ouvre tout seul (déchirure ou retroussé automatique) ;
    * - `minRank` : les cartes de rang inférieur se retournent et filent dans la rangée en accéléré, sans toucher ;
    *   la scène s'arrête (attend un toucher) sur chaque carte de rang ≥ minRank. 0 = désactivé.
    * - `reveal` (« Tout révéler ») : toutes les cartes se retournent toutes seules, à vitesse normale pour celles de
@@ -351,6 +391,61 @@ const LEGEND_ADMIRE_MS = 1100;
  */
 const NEUTRAL_EMBER = '#e8e2d6';
 /**
+ * (V3, lot 07 + signature S3) DÉCHIRURE À RÉSISTANCE : stick-slip DÉTERMINISTE de la soudure (avant : seuil tiré au
+ * hasard à chaque image). La bande reste accrochée tant que la tension (doigt − déchirure) n'atteint pas un seuil, puis
+ * file d'un coup jusqu'au doigt. Seuil fort sur les points de soudure (tous les ~14 % de la course, l'encoche d'abord),
+ * faible dans le film entre deux ; un geste vif l'efface presque (×0,15) : lent = crans espacés, vif = coupe nette.
+ */
+const TEAR_WELDS = [0, 0.15, 0.29, 0.43, 0.57, 0.71, 0.85];
+const TEAR_NEED = { first: 0.07, weld: 0.055, film: 0.03 };
+/**
+ * (27/11) Retroussé : mêmes à-coups, mais les points durs viennent de la cuisson tirée (le verrou de la soudure du
+ * haut, puis chaque paire de crans latéraux à la moyenne gauche / droite, `rollWeldsOf`) ; le verrou résiste plus.
+ */
+const ROLL_NEED = { first: 0.08, weld: 0.04, film: 0.02 };
+/**
+ * (27/11) cadrage du Retroussé : le bas du film retourné reste au-dessus de cette fraction de la demi-hauteur visible
+ * (la bande d'indications du bas reste lisible) ; remontée au plus ROLL_LIFT_MAX (unités de la scène)
+ */
+const ROLL_KEEP = 0.86;
+const ROLL_LIFT_MAX = 0.3;
+/** points durs du Retroussé : 0, le verrou, puis une paire de crans latéraux (gauche / droite) au p moyen */
+function rollWeldsOf(ev: readonly TearBakeEvent[]): number[] {
+  const out = [0];
+  const lock = ev.find((e) => e.k === 'lock' && e.p !== undefined);
+  if (lock) out.push(lock.p!);
+  const side = ev.filter((e) => e.k === 'side' && e.p !== undefined).sort((a, b) => a.p! - b.p!);
+  for (let i = 0; i < side.length; ) {
+    const a = side[i], b = side[i + 1];
+    // une paire = un cran à gauche et un à droite à la même hauteur (y) ; un cran seul compte pour lui-même
+    if (b && b.x !== a.x && Math.abs(b.y - a.y) < 1e-3) (out.push((a.p! + b.p!) / 2), (i += 2));
+    else (out.push(a.p!), (i += 1));
+  }
+  return out.filter((p, i, a) => i === 0 || p > a[i - 1]);
+}
+/**
+ * (27/11) Fenêtre : la résistance monte sans que rien ne casse (seuil de départ fort), butée juste avant le premier coin
+ * qui perce (les 4 coins cèdent ensemble passé ce point), puis le film se laisse découper (seuil faible).
+ */
+const WIN_NEED = { first: 0.12, weld: 0.05, film: 0.012 };
+function winWeldsOf(ev: readonly TearBakeEvent[]): number[] {
+  const c = ev.filter((e) => e.k === 'corner' && e.p !== undefined).map((e) => e.p!);
+  return c.length ? [0, Math.max(0.01, Math.min(...c) - 0.005)] : [0];
+}
+/** vitesse de la déchirure demandée (progression / s) : en dessous de `slow` tout accroche, au-delà de `fast` ça tranche */
+const TEAR_SPEED = { slow: 1.2, fast: 5 };
+/** direction de pelage à l'écran : vers la droite en soulevant un peu la bande (~18° vers le haut) */
+const PEEL_C = Math.cos(0.32);
+const PEEL_S = Math.sin(0.32);
+/** doigt levé passé ce point : la soudure cède d'un trait (sinon le pli reste marqué là où il est, on peut reprendre) */
+const TEAR_FINISH = 0.72;
+/** fente de lumière (S3) : s'ouvre entre ces deux points de la déchirure */
+const TEAR_SLIT = [0.33, 0.55] as const;
+const sstep = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+/**
  * AMBIANCE « ÉCLIPSE » (Berserk 5★ / 6★ — game/eclipse.ts). Palette relevée sur les planches : noir, bordeaux,
  * cramoisi, braise, couronne. `ember` / `aura` : la fuite de lumière et le halo du sachet fermé (temps 1) ;
  * `horizon`, `moonY` : fraction de la hauteur d'écran (0 = haut) ; `dark` : assombrissement fermé / ouvert / effets réduits ;
@@ -369,8 +464,6 @@ const ECL = { ember: '#e0301a', aura: '#9c0c0c', horizon: 0.6, moonY: 0.26, dark
 const HINGE = 1;
 /** part de la perspective réellement visible quand la carte se soulève (1 = taille apparente constante, ancien comportement) */
 const HINGE_PERSP = 0.55;
-/** Mythique (éventail) : court temps de plein écran entre l'apparition de la face et l'explosion. */
-const MYTHIC_BEAT = CALM ? 0.5 : 0.9;
 /** or des tranches face cachée des 5★, 6★ et secrètes (le même : « au moins une 5★ », sans trahir le palier) */
 const TEASE_GOLD = '#e0a63a';
 /** Fraction de la durée d'une courbe d'animation où elle passe à mi-chemin (retournement : la face devient visible). */
@@ -437,6 +530,8 @@ export function createOpeningScene(): OpeningScene {
   let releaseTargets: (() => void) | null = null;
   /** compile les pipelines de la scène pour la cible réelle de la passe (voir setup, WebGPU ; WebGL2 : variante canvas) ; repli : stage.compile() */
   let compileReal: () => Promise<void> = () => stage.compile();
+  /** (audit perf V3 n°6) compile UN objet hors scène pour la cible réelle (WebGPU, post.ts `compileObject`) ; false : rien de fait */
+  let compileObj: (o: Object3D) => Promise<boolean> = async () => false;
   let key: DirectionalLight;
   const rig = new Group();
   const packRig = new Group();
@@ -449,11 +544,12 @@ export function createOpeningScene(): OpeningScene {
   let cursor = 0;
   let prepared: Promise<void> | null = null;
   let tl: gsap.core.Timeline | null = null;
+  /** (V3 lot 04) derniers rectangles écran de l'éventail final envoyés à `onFanMove` (x, y, w, h par carte) */
+  const fanSig: number[] = [];
   /** timelines secondaires (sortie des cartes vers la rangée…) : jamais coupées par un tap, seulement au reset */
   const side = new Set<gsap.core.Timeline>();
   let spinTl: gsap.core.Timeline | null = null;
   let holding = false;
-  let hold = 0;
   /** pilotage automatique (voir setAuto) */
   const auto = { burn: false, minRank: 0, reveal: false, jump: false };
   /** carte (curseur) dont le prélude 6★ vient d'être joué : sa révélation ne redemande pas de cinématique */
@@ -533,11 +629,8 @@ export function createOpeningScene(): OpeningScene {
    * façon pour toutes les raretés (vitesse, réponse au toucher) ; `curTier` ne prend la vraie valeur qu'à ce moment.
    */
   let revealed = false;
-  /** instant (dans la timeline de la carte) où sa face devient visible */
-  let curFace = 0;
-  /** « 4★ et + » sur un World Pack : une belle carte vient d'être montrée, la scène attend un toucher avant la suivante */
+  /** « 4★ et + » : une belle carte vient d'être montrée, la scène attend un toucher avant la suivante */
   let autoWait = false;
-  let rumbleAt = 0;
   /** 003 — temps écoulé depuis que le booster tiré est posé (lueur NEUTRE, identique pour tous : retours live 02) */
   let sealedT = -1;
   let boosterKey: string = THEMES[0].id;
@@ -551,7 +644,7 @@ export function createOpeningScene(): OpeningScene {
   let startArts: () => Promise<void> = async () => {};
   /** styles des boosters (setup) ; le booster du moment s'y ajoute / s'en retire (setEventBooster) */
   let styles: Record<string, PackStyle> = {};
-  let eventWant: { name: string; accent: string } | null = null;
+  let eventWant: { name: string; accent: string; endAt?: number } | null = null;
   let eventSig = '';
   /** visuels en cours de génération (la file de fond et le booster du moment ne se marchent pas dessus) */
   const genBusy = new Set<string>();
@@ -634,8 +727,7 @@ export function createOpeningScene(): OpeningScene {
   let glowRef: Mesh | null = null;
   /** lambeaux : matrices à remettre à zéro une dernière fois */
   let shredsDirty = true;
-  /** dernière impulsion haptique de la brûlure (s) / progression de la déchirure à la dernière impulsion */
-  let hapticAt = 0;
+  /** progression de la déchirure à la dernière impulsion haptique */
   let hapticTear = 0;
   /** vitrine au repos sur téléphone : une image sur deux (audit PERF1-07) */
   let calmSkip = 0;
@@ -647,6 +739,8 @@ export function createOpeningScene(): OpeningScene {
   let packHover = false;
   /** vitrine (téléphone) : soulèvement « touche-moi » jusqu'à cet instant (s, horloge de la scène) */
   let hintLiftUntil = 0;
+  /** (audit perf V3 n°4) soulèvement en cours dû à la seule invite (aucun survol depuis) : la vitrine reste « calme » */
+  let liftByHint = false;
   let sceneT = 0;
   /** roue des boosters en 3D (téléphone) et dernière pose reçue */
   let wheel3d: Wheel3D | null = null;
@@ -684,7 +778,7 @@ export function createOpeningScene(): OpeningScene {
   const focusKey = { x: NaN, y: NaN, w: 0, h: 0 };
 
   // ── déchirure (Bebou Pack, World Pack)
-  let style: OpenStyle = 'burn';
+  let style: SceneStyle = 'idle';
   let packMeshMain: Mesh | null = null;
   let tearBody: Mesh | null = null;
   let tearStrip: Mesh | null = null;
@@ -698,6 +792,23 @@ export function createOpeningScene(): OpeningScene {
   const fly = { t: 0 };
   let tearTarget = 0;
   let tearProgress = 0;
+  /** stick-slip (lot 07) : vitesse lissée de la cible (progression / s), cible à l'image d'avant, bande en train de
+   *  filer, prochain point de soudure (index dans TEAR_WELDS), soudure lâchée d'un trait (doigt levé passé TEAR_FINISH) */
+  let tearVel = 0;
+  let tearPrevTarget = 0;
+  let tearSlip = false;
+  let tearWeld = 0;
+  let tearFling = false;
+  /** vitesse de la bande quand elle file (progression / s) : toute la course en DUR.rapide */
+  const tearRate = 1000 / DUR.rapide();
+  /** (S3) fente de lumière rasante à l'intérieur de la coupe (0..1) */
+  const TSLIT = uniform(0);
+  /**
+   * (27/11) Fenêtre : fente de lumière le long du contour découpé — WCUT 0..1 : avancée des fronts depuis les coins (0 =
+   * rien, 1 = jusqu'au milieu des bords, d'après la part du contour rompue `cut`), WSLIT : intensité (s'éteint en sortie)
+   */
+  const WCUT = uniform(0);
+  const WSLIT = uniform(0);
   let autoTear: gsap.core.Tween | null = null;
   const tearShake = new Spring(0, 420, 16);
   /**
@@ -717,14 +828,142 @@ export function createOpeningScene(): OpeningScene {
   /** pose figée (rendu de l'icône) : visibilité imposée de la bande arrachée */
   let poseStrip: boolean | null = null;
   function setTearVisible(on: boolean) {
-    if (tearBody && tearStrip) tearBody.visible = tearStrip.visible = on && !useBake;
+    // (27/11) le maillage procédural de la Déchirure ne s'affiche jamais par-dessus le Retroussé
+    if (tearBody && tearStrip) tearBody.visible = tearStrip.visible = on && !useBake && !rolling && !windowing && !icing;
     if (bakedBody && bakedStrip) bakedBody.visible = bakedStrip.visible = on && useBake;
+    if (rollBody) rollBody.visible = on && rolling;
+    if (winBody && winPanel) winBody.visible = winPanel.visible = on && windowing;
+    // (session Fable) le sachet gelé n'est dessiné qu'à partir du bris : au repos, la glace le montre par réfraction
+    if (iceMesh && iceFilm) (iceMesh.visible = on && icing), (iceFilm.visible = on && icing && ICE.t >= 0);
   }
-  /** position de la pile dans le booster qu'elle suit (burn : 12 cm derrière ; déchirure : DEDANS) */
+  /**
+   * (27/11) DÉCHIRURE GLACÉE refaite (core/shatterBake.ts, scripts/bake-tear/glace.mts) : le sachet est pris dans un
+   * bloc de glace ; 3 coups : les fêlures du 1er puis du 2e apparaissent (CRACK), le film gelé blanchit (FROST), le 3e fait
+   * tout éclater (éclats cuits, une variante par point d'impact : celle du 1er coup). Un lecteur par variante (`icePlayers`),
+   * deux mailles (glace, film gelé) dont la géométrie suit la variante tirée.
+   */
+  let icing = false;
+  const icePlayers: ShatterPlayer[] = [];
+  let icePlayer: ShatterPlayer | null = null;
+  let iceMesh: Mesh | null = null;
+  let iceFilm: Mesh | null = null;
+  let iceMats: { ice: Material; film: Material[] } | null = null;
+  let iceWarm = false;
+  let iceTaps = 0;
+  /** prochain coup de l'ouverture automatique (performance.now) */
+  let iceNextAuto = 0;
+  /** horloge des éclats (s) depuis le 3e coup ; < 0 : pas encore */
+  const ICE = { t: -1 };
+  const CRACK = uniform(0);
+  const FROST = uniform(0);
+  /** dernier appui (px CSS) : le 1er coup choisit la variante dont l'impact est le plus proche */
+  let lastDown: { x: number; y: number } | null = null;
+  /**
+   * (27/11) ÉTOILE DE NOËL « Poussière d'étoile » : le doigt (la baguette) trace sur le sachet ; le long du tracé, le film
+   * se change en poussière d'or (dissolution de l'ancienne Brûlure pilotée par la distance au tracé, `starTex`), des
+   * paillettes dorées montent puis retombent (les lambeaux de la Déchirure, dorés), des notes de la gamme tintent. Assez
+   * de tracé (ETOILE.trace) : tout le sachet se dissout depuis le tracé. Un toucher : l'étoile se trace toute seule.
+   */
+  let starring = false;
+  let starLen = 0;
+  let starLast: { x: number; y: number } | null = null;
+  let starNoteAt = 0;
+  let starSince = 0;
+  let starAuto: gsap.core.Tween | null = null;
+  const STAR_GOLD = '#ffd36b';
+  /** notes du tracé : la gamme du jeu qui monte et redescend (degrés) */
+  const STAR_NOTES = [5, 7, 9, 10, 12, 14, 12, 10, 9, 7];
+  let starNoteI = 0;
+  /** point du tracé lissé (le doigt tremble : la baguette suit avec un léger retard) */
+  let starSmooth: { x: number; y: number } | null = null;
+  const starA = new Vector3(), starB = new Vector3();
+  /**
+   * (27/11) FENÊTRE (core/tearBake.ts, scripts/bake-tear/fenetre.mts) : la pile pousse la face avant de l'intérieur, les
+   * coins percent, le contour se découpe, la pile sort vers le joueur avec le panneau plaqué dessus. Troisième lecteur
+   * (`winPlayer` : sachet troué + panneau), monté et précompilé HORS ouverture comme le Retroussé ; même état du geste
+   * (tearTarget / tearProgress / stick-slip / bakePlay / bakeExit), points durs `winWelds`. La pile suit l'avancée
+   * enregistrée (`followZ`, en-tête `window`).
+   */
+  let windowing = false;
+  let winPlayer: TearBakePlayer | null = null;
+  let winBody: Mesh | null = null;
+  let winPanel: Mesh | null = null;
+  let winMats: Material[] | null = null;
+  let winWarm = false;
+  let winHeadWait: (() => void) | null = null;
+  let winEv: TearBakeEvent[] = [];
+  let winEvI = 0;
+  let winWelds: number[] = [0];
+  /** avant le premier coin, rien ne laisse voir les cartes : butée tant que la pile n'est pas prête */
+  let winGate = 2;
+  /** coins et coup sec en attente (un au plus par FENETRE.coup) ; crépitement : part du contour rompue au dernier grain */
+  const winQ: TearBakeEvent[] = [];
+  let winCoupAt = 0;
+  let winCutAt = 0;
+  /** avancée de la pile (monde) gardée au lâcher du sachet, ramenée à 0 au rangement (× R.k) */
+  let winKeep = 0;
+  /** avancée de la pile (unités du sachet) : phase pilotée p → push · p, sortie t → push … out (EASE.glide, outDur) */
+  const winZ = (h: TearBakeHeader, f: { p?: number; t?: number }) => {
+    const w = h.window;
+    if (!w) return 0;
+    if (f.t === undefined) return w.push * Math.min(1, Math.max(0, f.p ?? 0));
+    return w.push + (w.out - w.push) * EASE.glide(Math.min(1, Math.max(0, f.t / w.outDur)));
+  };
+  /**
+   * (27/11) RETROUSSÉ (core/tearBake.ts, scripts/bake-tear/retrousse.mts) : le doigt descend, la soudure du haut cède,
+   * le film se retourne le long d'un pli roulé qui descend ; cartes debout. Second lecteur (`rollPlayer`), monté et
+   * précompilé HORS ouverture ; tant qu'il ne l'est pas, openStyleOf rend la Déchirure. Il réutilise l'état du geste de
+   * la Déchirure (tearTarget / tearProgress / stick-slip / bakePlay / bakeExit), avec ses propres points durs.
+   */
+  let rolling = false;
+  let rollPlayer: TearBakePlayer | null = null;
+  let rollBody: Mesh | null = null;
+  /**
+   * (27/11) matériaux des mailles cuites (Déchirure : corps, bande ; Retroussé), construits au PREMIER montage puis
+   * gardés et réutilisés à chaque remontage : une famille libérée puis reprise n'ajoute ni matériau, ni nœud de texture
+   * (tearNodes / tearSwaps : ceux-ci restent à jour par applyTearArt, prêts pour le remontage). Libérés avec la scène.
+   */
+  let bakedMats: { body: Material[]; strip: Material[] } | null = null;
+  let rollMats: Material[] | null = null;
+  /** (27/11) suite de onRolled en attente : la tête de lecture doit d'abord rejoindre la fin de la phase pilotée */
+  let rollHeadWait: (() => void) | null = null;
+  /** événements de la variante tirée (phase pilotée, triés par p) ; prochain à franchir par la tête de lecture */
+  let rollEv: TearBakeEvent[] = [];
+  let rollEvI = 0;
+  /** points durs du stick-slip (rollWeldsOf) */
+  let rollWelds: number[] = [0];
+  /**
+   * (27/11) le film retroussé DÉCOUVRE les cartes pendant le geste (la Déchirure, elle, les garde cachées jusqu'au
+   * relais) : tant que la pile n'est pas dans la scène (`prepared`), la course s'arrête à `rollGate` — la charnière
+   * reste au-dessus du haut des cartes, on ne voit jamais un sachet vide. 2 = pas de butée.
+   */
+  let rollGate = 2;
+  let rollPileReady = true;
+  /** claquements en attente (crans franchis dans la même image) : un au plus par RETROUSSE.coup */
+  const rollQ: TearBakeEvent[] = [];
+  let rollCoupAt = 0;
+  /** dernier cran latéral qui a vibré (son partenaire de paire ne vibre pas : une vibration par paire) */
+  let rollSidePrev: TearBakeEvent | null = null;
+  /** y le plus bas du film retourné à p = 1 (unités du sachet), par variante */
+  const rollLow = new WeakMap<TearBake, number>();
+  let rollYmin = -PACK.h / 2;
+  /**
+   * `k` 0..1 : remontée de la scène pendant la course (cadrage : le film retourné pend sous le sachet) ; `s` 0..1 : les
+   * cartes gardent l'échelle du sachet après que la main l'a lâché (B.follow → 0 dès RETROUSSE.lache, avant la chute),
+   * jusqu'au rangement — sinon elles grandiraient d'un coup dans le sachet retroussé
+   */
+  const R = { k: 0, s: 0 };
+  /** famille de cuissons suivie (celle du choix du joueur) ; familles à libérer au retour en vitrine */
+  let bakeFam: SceneFam = 'tear';
+  const toRelease = new Set<SceneFam>();
+  /** lecteur de la Déchirure en cours de précompilation tardive (pas joué pendant ce temps) */
+  let warmingTear = false;
+  /** le Retroussé est arrivé à temps pour le préchauffage du montage (prêt à sa fin) */
+  let rollWarm = false;
+  /** libère les familles de cuissons quittées (posée au montage ; ne fait rien pendant une ouverture) */
+  let releaseFamilies = () => {};
+  /** position de la pile dans le booster qu'elle suit (vitrine : 12 cm derrière ; ouverture : DEDANS) */
   let followZ = -PACK_OPEN_Z;
-  /** éventail : la carte en cours de retournement (centre des effets plein écran) */
-  let focusSlot = -1;
-  let fanFlip = false;
   const yTear = (TEAR_V - 0.5) * PACK.h;
   const NSH = 110;
   const sh = Array.from({ length: NSH }, () => ({ p: new Vector3(), v: new Vector3(), r: new Vector3(), w: new Vector3(), life: 0, s: 1 }));
@@ -869,6 +1108,16 @@ export function createOpeningScene(): OpeningScene {
    * `o.shade` : luminosité (pochettes qui partent sur les côtés du tambour). Même graphe que le grand booster → mêmes
    * pipelines (aucune compilation de plus).
    */
+  /**
+   * (27/11) Étoile de Noël : distance au tracé du doigt, en grille (STAR_W × STAR_H sur le sachet), octet = distance /
+   * STAR_RANGE × 255, mise à jour au processeur à chaque point tracé (starStamp)
+   */
+  const STAR_W = 48, STAR_H = Math.round((48 * PACK.h) / PACK.w), STAR_RANGE = 0.5;
+  const starBuf = new Uint8Array(STAR_W * STAR_H).fill(255);
+  const starTex = new DataTexture(starBuf, STAR_W, STAR_H, RedFormat, UnsignedByteType);
+  starTex.magFilter = starTex.minFilter = LinearFilter;
+  starTex.needsUpdate = true;
+  const STARON = uniform(0);
   function buildPackMaterials(art: PackArt, o: { swaps?: ArtSwap[]; soon?: N; shade?: N } = {}) {
     const sw = o.swaps ?? packSwaps;
     const soonN = o.soon ?? (U.soon as unknown as N);
@@ -877,19 +1126,14 @@ export function createOpeningScene(): OpeningScene {
     const front = texture(art.front, uvn);
     const back = texture(art.back, uvn);
     const masks = texture(art.masks, uvn);
-    // (06/11) carte de plis pleine taille (UV 0..1, non répétée) : les sachets simples ; tuile répétée sinon
-    const crF = art.fullCrease ? texture(art.crinkle, uvn) : texture(art.crinkle, uvn.mul(vec2(1.6, 2.4)));
-    const crB = art.fullCrease ? texture(art.crinkle, uvn.mul(vec2(-1, 1)).add(vec2(1, 0))) : texture(art.crinkle, uvn.mul(vec2(1.6, 2.4)).add(0.37));
     // (07/11 soir) normales des plis en flottants (core/pack.ts) : plus de paliers du bumpMap 8 bits
     // (07/11) face avant : plis + nom du pack thermoformé (core/packLabel.ts) ; le dos garde les plis seuls
     const nF = art.frontNormal ? texture(art.frontNormal, uvn) : art.creaseNormal ? texture(art.creaseNormal, uvn) : undefined;
     const nB = art.creaseNormal ? texture(art.creaseNormal, uvn.mul(vec2(-1, 1)).add(vec2(1, 0))) : undefined;
-    if (!o.swaps) packNodes = { front, back, masks, crF, crB } as unknown as Record<string, { value: Texture }>;
+    if (!o.swaps) packNodes = { front, back, masks } as unknown as Record<string, { value: Texture }>;
     track(sw, front, (a) => a.front);
     track(sw, back, (a) => a.back);
     track(sw, masks, (a) => a.masks);
-    track(sw, crF, (a) => a.crinkle);
-    track(sw, crB, (a) => a.crinkle);
     if (nF) track(sw, nF, (a) => a.frontNormal ?? a.creaseNormal);
     if (nB) track(sw, nB, (a) => a.creaseNormal);
     const pp = positionLocal.xy;
@@ -897,30 +1141,47 @@ export function createOpeningScene(): OpeningScene {
       ctx.quality === 'mobile'
         ? texture(ctx.bag.add(bakedBurnNoise()), pp.div(vec2(PACK.w, PACK.h)).add(0.5)).r
         : mx_fractal_noise_float(vec3(pp.mul(4), 0.4), 4);
-    const field = length(pp.mul(vec2(1, 0.8))).add(fbm.mul(0.2));
+    // (27/11) Étoile de Noël : le champ de la dissolution n'est plus « depuis le centre » mais la distance au TRACÉ du
+    // doigt (texture STAR_TEX, unités du sachet × STAR_RANGE) ; l'ancienne Brûlure, sinon (STARON = 0, jamais jouée)
+    const starD = texture(starTex, pp.div(vec2(PACK.w, PACK.h)).add(0.5)).r.mul(STAR_RANGE).add(fbm.mul(0.025)).add(mx_fractal_noise_float(vec3(pp.mul(95), 3)).mul(0.014));
+    const field = select(STARON.greaterThan(0.5), starD, length(pp.mul(vec2(1, 0.8))).add(fbm.mul(0.2)));
     const burnFront = field.sub(U.burn);
-    const make = (col: N, cr: N, side: 0 | 1) => {
-      const m = new MeshPhysicalNodeMaterial({ side: DoubleSide });
-      const ridges = vec3(sin(positionLocal.x.mul(1600)).mul(0.6).mul(masks.g), 0, 1).normalize();
+    const make = (col: N, side: 0 | 1) => {
+      // (27/11, V3) sachet « Autocollant » : MATIÈRE ALLÉGÉE du labo 047 (core/packSticker.ts inkSurface) — encre et
+      // autocollants mats ou satinés, l'alu en réserve (soudures, cartouche du nom) ; 3 lectures de texture, un seul
+      // reflet (plus de vernis, de grain du film ni de relief par dérivées)
+      const m = new MeshStandardNodeMaterial({ side: DoubleSide });
+      const S = inkSurface(masks, uvn, side, side === 0 ? nF : nB);
       // booster « bientôt » : couleurs en partie éteintes (uniforme : aucun recompilage quand on change de booster)
       const base = mix(col.rgb, vec3(luminance(col.rgb)).mul(0.82), soonN.mul(0.7));
-      m.colorNode = mix(base, color('#0d0907'), smoothstep(0.06, 0.004, burnFront)).mul(shadeN);
-      // (retours 06/11) sachet ALUMINIUM : métal partout (« no brand » premium), le logo et les soudures plus lisses,
-      // le froissé du sachet dans le relief ; aucun vernis plastique
-      // (ultra-réalisme) aluminium brillant : métal pur, rugosité basse, plis en relief fort (carte pleine taille)
-      // (07/11) aluminium lisse, grands plis, double reflet métal + vernis PET (core/pack.ts aluminiumSurface)
-      aluminiumSurface(m, cr.r, masks.r, ridges, art.fullCrease ? 3.4 : 1.7, side === 0 ? nF : nB);
+      // (Étoile : le bord ne charbonne pas, il se dore)
+      m.colorNode = S.tint(mix(base, select(STARON.greaterThan(0.5), color('#f4c95d'), color('#0d0907')), smoothstep(0.06, 0.004, burnFront)).mul(shadeN));
+      m.metalnessNode = S.metal;
+      m.roughnessNode = S.rough;
+      m.normalNode = S.normal;
       m.envNode = foilEnvNode();
       m.maskNode = burnFront.greaterThan(0);
-      const ember = exp(burnFront.max(0).mul(-160)).mul(4).add(exp(burnFront.max(0).mul(-30)).mul(0.3)).mul(step(-0.2, U.burn));
+      // (Étoile : halo plus serré — un liseré de poussière dorée, pas une braise)
+      const ember = exp(burnFront.max(0).mul(-160)).mul(4).add(exp(burnFront.max(0).mul(-30)).mul(select(STARON.greaterThan(0.5), float(0.08), float(0.3)))).mul(step(-0.2, U.burn));
       // fuite de lumière : la ligne de déchirure et les soudures luisent de la couleur de la meilleure carte
-      const seam = masks.b.mul(1.4).add(masks.g.mul(0.35));
+      // (27/11, retour de Hugo) l'Étoile de Noël joue CE sachet : pas de ligne de déchirure allumée (repère de la Déchirure)
+      const seam = masks.b.mul(1.4).mul(STARON.oneMinus()).add(S.crans.mul(0.35));
       m.emissiveNode = (U.ember as unknown as N).mul(ember.add(seam.add(leakPrint(col, pp)).mul(U.leak)));
       const lift = creaseLift(sw, art, side);
       m.positionNode = (lift ? positionLocal.add(lift) : positionLocal).add(normalLocal.mul(smoothstep(0.05, 0.0, burnFront).mul(0.03)));
       return m;
     };
-    return [make(front, crF, 0), make(back, crB, 1)];
+    return [make(front, 0), make(back, 1)];
+  }
+
+  /**
+   * (27/11, V3) visuel d'un booster : son sachet « Autocollant », variante B (core/packSticker.ts), dans la langue du
+   * joueur ; le booster du moment prend le gabarit `moment` aux couleurs du thème de l'événement. Repli (clé sans
+   * sachet) : l'ancien sachet simple.
+   */
+  async function boosterArt(k: string, st: PackStyle): Promise<PackArt> {
+    const a = await gameSachetArt(k, lang() === 'en' ? 'en' : 'fr', k === EVENT_KEY ? eventWant : null);
+    return a ?? generatePackArt(st, { releaseSources: true });
   }
 
   /** génère le visuel d'un booster puis le pose s'il était attendu (file de fond, booster du moment) */
@@ -929,12 +1190,12 @@ export function createOpeningScene(): OpeningScene {
     if (!st || !ctx || genBusy.has(k)) return;
     genBusy.add(k);
     try {
-      const a = ctx.bag.add(await generatePackArt(st, { releaseSources: true }));
+      const a = ctx.bag.add(await boosterArt(k, st));
       if (styles[k] !== st) return; // (booster du moment changé ou retiré pendant la génération)
       arts.set(k, a);
       // la roue en réduit les toiles tout de suite : elles sont vidées à l'envoi des grandes textures au GPU
       // (13/11) le booster du moment aussi : il a sa pochette dans la roue (shop.ts syncEventSleeve)
-      wheel3d?.prepare(k);
+      wheel3d?.prepare(k, (o) => compileObj(o));
       api.onThumb?.(k);
       if (wantKey === k) {
         wantKey = null;
@@ -943,7 +1204,7 @@ export function createOpeningScene(): OpeningScene {
           // booster ouvert avant que son visuel ne soit prêt : on le pose dès qu'il l'est
           boosterKey = k;
           applyBoosterArt(k);
-          if (style !== 'burn') applyTearArt(k);
+          if (style !== 'idle') applyTearArt(k);
         }
       }
     } finally {
@@ -1009,10 +1270,6 @@ export function createOpeningScene(): OpeningScene {
     const back = texture(art.back, uvn);
     const masks = texture(art.masks, uvn);
     tearNodes.push({ front, back, masks } as unknown as Record<'front' | 'back' | 'masks', { value: Texture }>);
-    const crF = art.fullCrease ? texture(art.crinkle, uvn) : texture(art.crinkle, uvn.mul(vec2(1.6, 2.4)));
-    const crB = art.fullCrease ? texture(art.crinkle, uvn.mul(vec2(-1, 1)).add(vec2(1, 0))) : texture(art.crinkle, uvn.mul(vec2(1.6, 2.4)).add(0.37));
-    track(tearSwaps, crF, (a) => a.crinkle);
-    track(tearSwaps, crB, (a) => a.crinkle);
     // (07/11 soir) normales des plis en flottants (core/pack.ts) : plus de paliers du bumpMap 8 bits ; face avant : + nom moulé
     const nF = art.frontNormal ? texture(art.frontNormal, uvn) : art.creaseNormal ? texture(art.creaseNormal, uvn) : undefined;
     const nB = art.creaseNormal ? texture(art.creaseNormal, uvn.mul(vec2(-1, 1)).add(vec2(1, 0))) : undefined;
@@ -1026,18 +1283,25 @@ export function createOpeningScene(): OpeningScene {
     // plastique étiré : blanchit le long de la coupe, plus large juste derrière le front de déchirure
     const front0 = smoothstep(0.12, 0.0, TP.sub(ug)).mul(tornCol);
     const whiten = smoothstep(float(0.006).add(front0.mul(0.012)), 0.0, abs(v.sub(edge))).mul(tornCol);
-    const make = (col: N, cr: N, side: 0 | 1) => {
-      const m = new MeshPhysicalNodeMaterial({ side: DoubleSide });
-      const ridges = vec3(sin(positionLocal.x.mul(1600)).mul(0.6).mul(masks.g), 0, 1).normalize();
-      m.colorNode = mix(select(frontFacing, col.rgb, tearInner as unknown as N), color(0.94, 0.93, 0.91), whiten.mul(0.85));
-      // (07/11) aluminium lisse, grands plis, double reflet métal + vernis PET (core/pack.ts aluminiumSurface) ;
-      // l'intérieur (face arrière) reste métal brut plus mat, la coupe blanchit (film étiré)
-      aluminiumSurface(m, cr.r, masks.r, ridges, art.fullCrease ? 3.4 : 1.4, side === 0 ? nF : nB);
+    const make = (col: N, side: 0 | 1) => {
+      // (27/11, V3) l'extérieur : la surface du sachet « Autocollant » (inkSurface, comme le sachet scellé) ; l'intérieur
+      // (face arrière) reste métal brut plus mat, la coupe blanchit (film étiré)
+      const m = new MeshStandardNodeMaterial({ side: DoubleSide });
+      const S = inkSurface(masks, uvn, side, side === 0 ? nF : nB);
+      const out = select(frontFacing, S.tint(col.rgb), (tearInner as unknown as N).mul(PLASTIC_TINT));
+      m.colorNode = mix(out, color(0.94, 0.93, 0.91).mul(PLASTIC_TINT), whiten.mul(0.85));
+      m.normalNode = S.normal;
       m.envNode = foilEnvNode();
-      m.metalnessNode = float(1).mul(whiten.oneMinus());
-      m.roughnessNode = select(frontFacing, m.roughnessNode as N, float(0.3)).add(whiten.mul(0.4));
+      m.metalnessNode = select(frontFacing, S.metal, float(1)).mul(whiten.oneMinus());
+      m.roughnessNode = select(frontFacing, S.rough, float(0.3)).add(whiten.mul(0.4));
       // fuite de lumière (003) : soudures + impression claire, de la couleur de la meilleure carte
-      m.emissiveNode = (U.ember as unknown as N).mul(masks.b.mul(1.4).add(masks.g.mul(0.35)).add(leakPrint(col, positionLocal.xy)).mul(U.leak)).mul(whiten.oneMinus());
+      // (S3) fente de lumière rasante : passé ~35 % (TSLIT), la lumière de l'intérieur filtre par la coupe déjà ouverte —
+      // un filet sur la tranche, et la face intérieure des lèvres éclairée en rasant près de la coupe (elle se voit quand
+      // la bande s'enroule vers nous). Même teinte neutre que la fuite (anti-spoil), aucun halo autour du sachet.
+      const dv = abs(v.sub(edge));
+      const rimL = smoothstep(0.005, 0.0, dv);
+      const slit = select(frontFacing, rimL.mul(0.5), smoothstep(0.05, 0.0, dv).pow(2).mul(0.9).add(rimL)).mul(tornCol).mul(TSLIT);
+      m.emissiveNode = (U.ember as unknown as N).mul(masks.b.mul(1.4).add(S.crans.mul(0.35)).add(leakPrint(col, positionLocal.xy)).mul(U.leak).mul(whiten.oneMinus()).add(slit));
       // même relief des plis que le booster entier (sa carte de hauteur), sinon la coupe ne raccorde pas
       const crLift = creaseLift(tearSwaps, art, side);
       if (baked) {
@@ -1064,7 +1328,145 @@ export function createOpeningScene(): OpeningScene {
       }
       return m;
     };
-    return [make(front, crF, 0), make(back, crB, 1)];
+    return [make(front, 0), make(back, 1)];
+  }
+
+  /**
+   * (27/11) Matériaux du RETROUSSÉ (lecteur cuit, une maille à deux groupes : face avant, dos). Extérieur : le même
+   * aluminium que le sachet (même surface, mêmes textures, enregistrées dans tearNodes / tearSwaps : elles suivent le
+   * visuel du booster, applyTearArt). Envers (face intérieure du film, `frontFacing` faux : l'enroulement des triangles
+   * de chaque nappe est tourné vers l'extérieur, comme la Déchirure) : le côté MAT du film aluminium — métal satiné
+   * (ROLL_INNER : un large reflet doux du studio, le relief des plis et du nom moulé s'y lit à l'envers), sans vernis ni
+   * émission. Ni masque, ni blanchiment, ni fente de lumière.
+   */
+  const ROLL_INNER = { tint: 0.9, metal: 1, rough: 0.6 };
+  /**
+   * (27/11) Fenêtre : la fente de lumière (0..1) d'un point du film à ses coordonnées de REPOS (uv) — bande de ±2 mm
+   * autour du contour de la pile, ouverte depuis chaque coin jusqu'à WCUT (abscisse le long du bord : 0 au coin, 1 au
+   * milieu), plus forte au coin qui vient de percer. Face avant seulement (les uv du dos sont retournées).
+   */
+  function winSlit(uvn: N): N {
+    const hw = PACK_STACK.hw, hh = PACK_STACK.hh;
+    const px = uvn.x.sub(0.5).mul(PACK.w), py = uvn.y.sub(0.5).mul(PACK.h).sub(PACK_STACK.cy);
+    const dx = px.abs().sub(hw), dy = py.abs().sub(hh);
+    const band = float(1).sub(smoothstep(0.0005, 0.0025, max(dx, dy).abs()));
+    // abscisse le long du bord le plus proche : 0 au coin, 1 au milieu du bord
+    const s = tclamp(select(dx.greaterThan(dy), dy.negate().div(hh), dx.negate().div(hw)), 0, 1);
+    const open = smoothstep(WCUT.add(0.03), WCUT.sub(0.03), s);
+    const corner = float(1).sub(smoothstep(0, 0.12, s)).mul(0.6);
+    return band.mul(open.mul(float(1).add(corner))).mul(WSLIT);
+  }
+  /**
+   * (27/11) `win` : la Fenêtre (fente de lumière le long du contour) ; `frost` : la Déchirure glacée (le sachet gelé se
+   * couvre de givre, FROST : cristaux blancs bleutés, surface mate)
+   */
+  /**
+   * (27/11, session Fable) la GLACE du bloc (Déchirure glacée), refaite d'après docs/chantiers/ouvertures.md
+   * « Recherche » — sans transmission de three.js (une passe plein écran de plus) : derrière la glace il n'y a que le
+   * sachet et le fond, la glace LIT donc elle-même le visuel du sachet.
+   *  - RÉFRACTION : uv du sachet décalées selon la pente de chaque facette (indice 1,31) × la glace traversée — le
+   *    visuel se brise d'une facette à l'autre ; hors du sachet : le fond sombre ;
+   *  - ÉPAISSEUR (forme du bloc, calculée : boîte arrondie de glace.mts) → absorption de Beer-Lambert (le rouge part
+   *    d'abord : la glace épaisse bleuit), voile laiteux et bulles en deux couches de parallaxe, givre du pourtour ;
+   *  - faces de cassure (attribut `lvl` ≤ CRACK) : des plans qui accrochent la lumière selon leur orientation ;
+   *  - en vol (ICE_FLY → 1) : les éclats ne portent plus l'image du sachet, glace claire à bords vifs.
+   * Le sachet gelé n'est PAS dessiné au repos (la glace le montre, givre FROST compris) : une couche de moins.
+   */
+  const ICE_FLY = uniform(0);
+  const ICE_BLOCK = { bx: PACK.w / 2 + 0.08, by: PACK.h / 2 + 0.08, bz: 0.085, r: 0.16 };
+  function buildIceMaterial(art: PackArt): Material {
+    const m = new MeshStandardNodeMaterial({ transparent: true, depthWrite: false });
+    const uvr = uv();
+    const front = texture(art.front, uvr);
+    tearNodes.push({ front, back: texture(art.back, uvr), masks: texture(art.masks, uvr) } as unknown as Record<'front' | 'back' | 'masks', { value: Texture }>);
+    const lvl = attribute('lvl', 'float') as unknown as N;
+    const crack = lvl.greaterThan(0.5);
+    const shown = step(lvl, CRACK.add(0.001));
+    const px = uvr.x.sub(0.5).mul(PACK.w), py = uvr.y.sub(0.5).mul(PACK.h);
+    // épaisseur 0..1 (1 au cœur, 0 au bord du galet)
+    const dd = tclamp(length(vec2(px.abs().sub(ICE_BLOCK.bx - ICE_BLOCK.r).max(0), py.abs().sub(ICE_BLOCK.by - ICE_BLOCK.r).max(0))).div(ICE_BLOCK.r), 0, 1);
+    const thick = float(1).sub(dd.mul(dd)).max(0).pow(0.5);
+    const rim = float(1).sub(thick);
+    // pente de la facette + ondulation de la surface (glace fondue puis regelée : jamais plane)
+    const wave = vec2(mx_fractal_noise_float(vec3(uvr.mul(vec2(5, 7.5)), 11)), mx_fractal_noise_float(vec3(uvr.mul(vec2(5, 7.5)), 23))).mul(0.34);
+    const slope = normalLocal.xy.div(normalLocal.z.abs().max(0.2)).add(wave);
+    // réfraction du sachet (décalage accentué ×3 : à 8 mm de glace le vrai décalage ne se lirait pas au téléphone)
+    const K = 0.24 * ICE_BLOCK.bz * 3;
+    const uvS = uvr.sub(slope.mul(vec2(K / PACK.w, K / PACK.h)).mul(thick));
+    const inS = smoothstep(0, 0.012, min(min(uvS.x, float(1).sub(uvS.x)), min(uvS.y, float(1).sub(uvS.y))));
+    let sachet: N = (front as unknown as N).sample(uvS).rgb;
+    // givre sur le sachet gelé (FROST) : cristaux épars, plus dense vers ses bords
+    const edgeS = float(1).sub(smoothstep(0, 0.16, min(min(uvS.x, float(1).sub(uvS.x)), min(uvS.y, float(1).sub(uvS.y)).mul(1.5))));
+    const specks = smoothstep(0.72, 0.9, mx_fractal_noise_float(vec3(uvS.mul(vec2(150, 225)), 0.5)).add(0.5));
+    sachet = mix(sachet, vec3(0.86, 0.93, 1), tclamp(FROST.mul(FROST).mul(specks.mul(0.8).add(edgeS.mul(0.6)).add(0.05)), 0, 1));
+    const absorb = exp(vec3(0.62, 0.22, 0.09).mul(thick).negate());
+    const behind = mix(vec3(0.015, 0.025, 0.045), sachet, inS).mul(absorb);
+    // intérieur : voile laiteux et deux couches de bulles, décalées selon la pente (parallaxe : elles vivent à l'inclinaison)
+    const veil = smoothstep(0.25, 0.9, mx_fractal_noise_float(vec3(uvr.mul(7).add(slope.mul(0.25)), 2)).add(0.5));
+    const bub = smoothstep(0.95, 0.99, mx_fractal_noise_float(vec3(uvr.mul(vec2(70, 105)).add(slope.mul(0.8)), 5)).add(0.5))
+      .add(smoothstep(0.94, 0.985, mx_fractal_noise_float(vec3(uvr.mul(vec2(34, 51)).add(slope.mul(1.7)), 9)).add(0.5)).mul(0.6));
+    const fres = float(1).sub(normalLocal.z.abs()).pow(3);
+    const milk = vec3(0.66, 0.82, 0.96).mul(float(0.06).add(veil.mul(thick).mul(0.16)).add(rim.mul(rim).mul(0.55)));
+    const rest = behind.add(milk).add(vec3(0.9, 0.96, 1).mul(bub.mul(thick).mul(0.45)));
+    const fly = vec3(0.7, 0.85, 0.97).mul(float(0.35).add(veil.mul(0.25))).add(vec3(1, 1, 1).mul(fres.mul(0.5).add(bub.mul(0.3))));
+    // faces de cassure : éclat selon l'orientation du plan (certaines flashent, d'autres restent sombres)
+    const glint = normalLocal.dot(vec3(0.36, 0.48, 0.8)).abs().pow(3);
+    m.colorNode = select(crack, vec3(0.88, 0.95, 1), mix(rest, fly, ICE_FLY));
+    m.metalnessNode = float(0);
+    m.roughnessNode = select(crack, float(0.12), mix(float(0.03), float(0.45), rim.mul(rim)));
+    m.envNode = foilEnvNode();
+    const aRest = mix(float(0.3).add(rim.mul(0.45)).add(fres.mul(0.3)), float(1), inS);
+    const aFly = float(0.36).add(fres.mul(0.5)).add(veil.mul(0.12));
+    m.opacityNode = select(crack, shown.mul(float(0.24).add(glint.mul(0.7))), mix(aRest, aFly, ICE_FLY));
+    m.emissiveNode = select(crack, vec3(0.5, 0.6, 0.7).mul(shown).mul(glint), vec3(0.01, 0.02, 0.03));
+    return m;
+  }
+  function buildRollMaterials(art: PackArt, opt: { win?: boolean; frost?: boolean } = {}) {
+    const { win = false, frost = false } = opt;
+    const uvn = uv();
+    // givre : cristaux fins (points blancs épars) et un voile qui s'épaissit vers les bords du sachet (soudures, crans)
+    const edge = float(1).sub(smoothstep(0, 0.16, min(min(uvn.x, float(1).sub(uvn.x)), min(uvn.y, float(1).sub(uvn.y)).mul(1.5))));
+    const specks = smoothstep(0.62, 0.82, mx_fractal_noise_float(vec3(uvn.mul(vec2(150, 225)), 0.5)).add(0.5));
+    const frostAmt = frost ? tclamp(FROST.mul(specks.mul(0.75).add(edge.mul(0.55)).add(0.12)), 0, 1) : null;
+    const front = texture(art.front, uvn);
+    const back = texture(art.back, uvn);
+    const masks = texture(art.masks, uvn);
+    tearNodes.push({ front, back, masks } as unknown as Record<'front' | 'back' | 'masks', { value: Texture }>);
+    const nF = art.frontNormal ? texture(art.frontNormal, uvn) : art.creaseNormal ? texture(art.creaseNormal, uvn) : undefined;
+    const nB = art.creaseNormal ? texture(art.creaseNormal, uvn.mul(vec2(-1, 1)).add(vec2(1, 0))) : undefined;
+    if (nF) track(tearSwaps, nF, (a) => a.frontNormal ?? a.creaseNormal);
+    if (nB) track(tearSwaps, nB, (a) => a.creaseNormal);
+    const inner = (tearInner as unknown as N).mul(ROLL_INNER.tint);
+    const make = (col: N, side: 0 | 1) => {
+      // (27/11, V3) l'extérieur : la surface du sachet « Autocollant » (inkSurface, plus de vernis) ; l'envers : alu mat
+      const m = new MeshStandardNodeMaterial({ side: DoubleSide });
+      const S = inkSurface(masks, uvn, side, side === 0 ? nF : nB);
+      m.colorNode = select(frontFacing, S.tint(col.rgb), inner.mul(PLASTIC_TINT));
+      m.normalNode = S.normal;
+      m.envNode = foilEnvNode();
+      m.metalnessNode = select(frontFacing, S.metal, float(ROLL_INNER.metal));
+      m.roughnessNode = select(frontFacing, S.rough, float(ROLL_INNER.rough));
+      if (frostAmt) {
+        m.colorNode = mix(m.colorNode as N, vec3(0.86, 0.93, 1), frostAmt);
+        m.metalnessNode = mix(m.metalnessNode as N, float(0), frostAmt);
+        m.roughnessNode = mix(m.roughnessNode as N, float(0.75), frostAmt);
+      }
+      // fuite de lumière (003) à l'extérieur, comme le sachet scellé ; l'envers n'émet rien
+      // (27/11, retour de Hugo) SANS la ligne de déchirure (masks.b) : son filet lumineux est le repère du geste de la
+      // Déchirure ; recopié ici, il s'allumait sur le Retroussé, la Fenêtre et le film gelé, qui ne s'ouvrent pas là
+      const leak = (U.ember as unknown as N).mul(S.crans.mul(0.35).add(leakPrint(col, positionLocal.xy)).mul(U.leak));
+      if (!win || side === 1) m.emissiveNode = select(frontFacing, leak, vec3(0, 0, 0));
+      else {
+        // (27/11) Fenêtre : la lumière de l'intérieur passe par la découpe (les deux lèvres, l'envers un peu moins)
+        const slit = (U.ember as unknown as N).mul(winSlit(uvn).mul(2.2));
+        m.emissiveNode = select(frontFacing, leak.add(slit), slit.mul(0.6));
+      }
+      // positions et normales écrites par TearBakePlayer ; le relief des plis du booster s'ajoute selon la normale
+      const crLift = creaseLift(tearSwaps, art, side);
+      if (crLift) m.positionNode = positionLocal.add(normalLocal.mul(side === 0 ? crLift.z : crLift.z.negate()));
+      return m;
+    };
+    return [make(front, 0), make(back, 1)];
   }
 
   function applyTearArt(k: string) {
@@ -1118,7 +1520,29 @@ export function createOpeningScene(): OpeningScene {
       }
     }
     events.onHold?.(Math.min(1, p));
-    if (p >= 1 && phase === 'sealed') onTorn();
+    if (p >= 1 && phase === 'sealed') {
+      // (S3) rupture : petite bouffée d'air qui s'échappe du sachet, juste avant la sortie des cartes
+      ctx.sfx.sweep(DUR.rapide() / 1000, { tex: 'air', lo: 240, hi: 1100, vol: 0.14, up: true, ease: EASE.glide });
+      onTorn();
+    }
+  }
+
+  /**
+   * (lot 07) la soudure lâche (début d'un glissement du stick-slip) : une rafale de déchirure dont la force suit la
+   * tension relâchée (plus forte sur un point de soudure), et une micro-vibration sur les points de soudure. `fastK` :
+   * geste vif (0..1) — la coupe continue garde ses grains espacés (setTearProgress, 90 ms au plus), pas de rafale.
+   */
+  function tearCatch(tension: number, weld: boolean, fastK: number) {
+    const now = performance.now();
+    if (fastK < 0.5 && now - tearSndAt >= 45) {
+      ctx.sfx.tear(0.05 + Math.min(0.12, tension * 1.6), weld ? 0.11 : 0.07);
+      tearSndAt = now;
+      tearSndAcc = 0;
+    }
+    if (weld && fastK < 0.5) {
+      hapticTear = tearProgress;
+      haptics.pulse(5);
+    }
   }
 
   function startAutoTear(duration: number) {
@@ -1127,7 +1551,494 @@ export function createOpeningScene(): OpeningScene {
     autoTear = gsap.to(o, { v: 1.08, duration, ease: EASE.breathe, onUpdate: () => (tearTarget = Math.max(tearTarget, o.v)) });
   }
 
-  /** Booster déchiré : la bande s'envole, la pile sort par le haut, le booster tombe ; puis pile (Bebou) ou éventail (World). */
+  /**
+   * (27/11) RETROUSSÉ : progression du geste (0..1), distincte de setTearProgress — ni lambeaux, ni secousse de bande,
+   * ni onTorn. L'anneau de la boutique suit (onHold) ; le froissement du film est en grains espacés (RETROUSSE.grain),
+   * plus fort quand le doigt va vite. Les claquements (verrou, crans) partent quand la TÊTE DE LECTURE franchit leur p
+   * (rollHead, dans la boucle) : calés sur l'image qui casse.
+   */
+  function setRollProgress(p: number) {
+    const before = tearProgress;
+    tearProgress = p;
+    TP.value = p;
+    const d = p - before;
+    if (d > 0.001) {
+      tearSndAcc += d;
+      const now = performance.now();
+      if (now - tearSndAt >= RETROUSSE.grain * 1000 || p >= 1) {
+        const fast = sstep(TEAR_SPEED.slow, TEAR_SPEED.fast, tearVel);
+        ctx.sfx.peel(DUR.instant / 1000 + Math.min(RETROUSSE.grainMax, tearSndAcc * 0.6), 0.035 + 0.05 * fast);
+        tearSndAt = now;
+        tearSndAcc = 0;
+      }
+    }
+    events.onHold?.(Math.min(1, p));
+    if (p >= 1 && phase === 'sealed') onRolled();
+  }
+
+  /** (27/11) y le plus bas du film retourné à la fin de la phase pilotée (image nTear − 1), une fois par variante */
+  function rollLowOf(b: TearBake | null): number {
+    if (!b) return rollYmin;
+    let y = rollLow.get(b);
+    if (y === undefined) {
+      const h = b.header, n = h.verts, o = (h.nTear - 1) * n * 3;
+      y = Infinity;
+      for (let v = 0; v < n; v++) y = Math.min(y, b.rest[v * 3 + 1] + b.frames[o + v * 3 + 1] * h.q);
+      rollLow.set(b, y);
+    }
+    return y;
+  }
+
+  /** (27/11) remontée de la scène à p = 1 (unités de la scène) : le bas du film retourné reste au-dessus de ROLL_KEEP */
+  function rollLift() {
+    const halfH = Math.tan((stage.camera.fov * Math.PI) / 360) * camBase * (1 - S.push);
+    const need = -halfH * ROLL_KEEP - rollYmin * packRig.scale.x;
+    return Math.min(ROLL_LIFT_MAX, Math.max(0, need));
+  }
+
+  /** (27/11) tête de lecture du Retroussé : franchit les événements de la variante tirée → claquements en file */
+  function rollCross(play: number) {
+    while (rollEvI < rollEv.length && rollEv[rollEvI].p! <= play) {
+      const e = rollEv[rollEvI++];
+      // file courte : au-delà d'un double coup en attente, les crans franchis d'un trait (lâcher rapide) se fondent
+      if (e.k === 'lock') rollQ.unshift(e);
+      else if (rollQ.length < 2) rollQ.push(e);
+    }
+  }
+  /** joue au plus un claquement par RETROUSSE.coup (un double coup gauche / droite = deux de suite) */
+  function rollKnock() {
+    if (!rollQ.length) return;
+    const now = performance.now();
+    if (now - rollCoupAt < RETROUSSE.coup * 1000) return;
+    rollCoupAt = now;
+    const e = rollQ.shift()!;
+    const pan = e.x * 0.5;
+    if (e.k === 'lock') {
+      // le verrou de la soudure du haut : un claquement net, puis le film qui commence à se décoller
+      ctx.sfx.seal(0.7, 0.3, 0);
+      ctx.sfx.peel(RETROUSSE.verrou, 0.14);
+      haptics.pulse(14);
+      shake.impulse(1.5);
+    } else if (e.k === 'side') {
+      // un cran latéral : une soudure qui cède par côté (gauche puis droite), plus grave quand elle cède fort ; une vibration par paire
+      // (le second cran d'une paire — même hauteur, autre côté, juste après le premier — ne vibre pas ; un cran seul, si)
+      ctx.sfx.seal(1.15 - 0.35 * e.f, 0.18 + 0.17 * e.f, pan);
+      const m = rollSidePrev;
+      const mate = !!m && m.x !== e.x && Math.abs(m.y - e.y) < 1e-3;
+      if (!mate) haptics.pulse(6);
+      rollSidePrev = mate ? null : e;
+    } else if (e.k === 'top') {
+      // paquets de la soudure du haut après le verrou : des claquements à peine audibles
+      ctx.sfx.seal(1.3 - 0.3 * e.f, 0.06 + 0.06 * e.f, pan);
+    }
+  }
+
+  /**
+   * (27/11) Sachet retroussé : sortie cuite (le film fini de se retourner, les pinces lâchent), la main lâche le sachet,
+   * les cartes se lèvent (même loi que la cuisson : RETROUSSE.levee en RETROUSSE.leve, EASE.glide), se rangent, le
+   * sachet retourné part vers le bas ; pile prête — même état final que la Déchirure. Ni éclat, ni bouffée d'air.
+   */
+  function onRolled() {
+    phase = 'busy';
+    holding = false;
+    autoTear?.kill();
+    autoTear = null;
+    setRollLock(false);
+    shake.impulse(2);
+    // claquements encore en route : la tête de lecture saute à la fin
+    rollCross(1);
+    // la sortie cuite part de l'image nTear : on attend que la tête de lecture (lissée, boucle de rendu) ait rejoint la
+    // fin de la phase pilotée, sinon le film sauterait d'un trait au lâcher rapide (tearFling)
+    const head = () => new Promise<void>((r) => (rollPlayer && bakePlay < 1 ? (rollHeadWait = r) : r()));
+    void (prepared ?? Promise.resolve()).then(head).then(() => {
+      if (!pack) return;
+      kill();
+      const n = order.length;
+      tl = gsap.timeline();
+      const out = sideline(gsap.timeline());
+      bakePlay = 1;
+      R.k = 1;
+      R.s = 1;
+      fly.t = 1;
+      if (rollPlayer) {
+        const h = rollPlayer.header;
+        const T = (h.nExit - 1) / h.exitFps;
+        out.fromTo(bakeExit, { t: 0 }, { t: T, duration: T, ease: 'none' }, 0);
+        // fin du lâcher (pas une chute) : un léger froissement du film
+        const land = h.events?.find((e) => e.k === 'land' && e.t !== undefined);
+        if (land) out.call(() => ctx.sfx.peel(DUR.instant / 1000 + RETROUSSE.lacheGrain * land.f, 0.03 + 0.04 * land.f), [], Math.min(T, land.t!));
+      }
+      out.to(B, { follow: 0, duration: RETROUSSE.lache, ease: EASE.glide }, 0).to(B, { y: -2.6, duration: RETROUSSE.tombe, ease: EASE.heave }, RETROUSSE.chute);
+      // les cartes se soulèvent dans le sachet retroussé (même loi que la cuisson), ensemble
+      order.forEach((si) => tl!.to(slots[si].p, { y: PACK_STACK.cy + RETROUSSE.levee, duration: RETROUSSE.leve, ease: EASE.glide }, 0));
+      const qk = autoQuick() ? 1.6 : 1;
+      tl.call(() => {
+        const c = sideline(gsap.timeline());
+        // la remontée du cadrage se défait pendant le rangement (les cartes vont à leur place, rien ne saute) ; le
+        // retour du cadrage (S.push) est porté ici, hors de `tl` : la pile est prête (RETROUSSE.ouvert) avant la fin de
+        // ce retour, et une révélation qui tue `tl` le laisserait à mi-course (caméra plus proche pendant la révélation)
+        c.to(S, { push: 0, duration: RETROUSSE.pose, ease: EASE.glide }, 0);
+        c.to(R, { k: 0, s: 0, duration: RETROUSSE.pose, ease: EASE.settle }, 0);
+        order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: RETROUSSE.pose, ease: EASE.settle }, k * RETROUSSE.decale));
+        c.timeScale(qk);
+      }, [], RETROUSSE.range);
+      tl.call(() => {
+        phase = 'opened';
+        events.onOpened?.();
+        flushQueued();
+      }, [], RETROUSSE.ouvert);
+      lightRim(sideline(gsap.timeline()), order[0], RETROUSSE.ouvert / qk);
+      tl.timeScale(qk);
+      out.timeScale(qk);
+    });
+  }
+
+  /**
+   * (27/11) FENÊTRE : progression du geste (0..1) — l'anneau de la boutique et le relais. Les sons et vibrations
+   * suivent la TÊTE DE LECTURE (winCross / winKnock, dans la boucle) : calés sur l'image qui perce.
+   */
+  function setWinProgress(p: number) {
+    tearProgress = p;
+    TP.value = p;
+    events.onHold?.(Math.min(1, p));
+    if (p >= 1 && phase === 'sealed') onWindowed();
+  }
+  /**
+   * (27/11) tête de lecture de la Fenêtre : coins franchis et coup sec final en file (un au plus par FENETRE.coup) ;
+   * crépitement des fronts selon la part du contour qui a cédé depuis le grain précédent (en-tête `cut`), en grains
+   * espacés d'au moins FENETRE.grain
+   */
+  function winCross(play: number) {
+    while (winEvI < winEv.length && winEv[winEvI].p! <= play) {
+      const e = winEv[winEvI++];
+      if (winQ.length < 5) winQ.push(e);
+    }
+    const cut = winPlayer?.header.cut;
+    if (!cut?.length) return;
+    const f = Math.min(1, play) * (cut.length - 1), i = Math.floor(f), i1 = Math.min(cut.length - 1, i + 1);
+    const c = cut[i] + (cut[i1] - cut[i]) * (f - i);
+    const d = c - winCutAt;
+    if (d < 0.004) return;
+    const now = performance.now();
+    if (now - tearSndAt < FENETRE.grain * 1000) return;
+    ctx.sfx.peel(DUR.instant / 1000 + Math.min(FENETRE.grainMax, d * 1.5), 0.03 + Math.min(0.08, d * 1.2));
+    if (d > 0.02) haptics.pulse(4);
+    tearSndAt = now;
+    winCutAt = c;
+  }
+  function winKnock() {
+    if (!winQ.length) return;
+    const now = performance.now();
+    if (now - winCoupAt < FENETRE.coup * 1000) return;
+    winCoupAt = now;
+    const e = winQ.shift()!;
+    if (e.k === 'corner') {
+      // un coin de carte perce le film : un claquement net, une vibration par coin
+      ctx.sfx.seal(0.85 + 0.1 * Math.random(), 0.26, e.x * 0.5);
+      haptics.pulse(10);
+      shake.impulse(1.2);
+    } else if (e.k === 'free') {
+      // le dernier lien du contour cède : coup sec
+      ctx.sfx.seal(0.6, 0.34, 0);
+      ctx.sfx.peel(FENETRE.sec, 0.12);
+      haptics.pulse(18);
+      shake.impulse(2.2);
+    }
+  }
+  /**
+   * (27/11) Fenêtre découpée : sortie cuite (la pile sort vers le joueur, le panneau plaqué dessus puis il glisse et
+   * tombe), la main lâche le sachet percé qui tombe, la pile revient à sa place — même état final que la Déchirure. Les
+   * cartes gardent leur avancée et l'échelle du sachet après le lâcher (R.k, R.s → 0 au rangement : rien ne saute).
+   */
+  function onWindowed() {
+    phase = 'busy';
+    holding = false;
+    autoTear?.kill();
+    autoTear = null;
+    setRollLock(false);
+    winCross(1);
+    const head = () => new Promise<void>((r) => (winPlayer && bakePlay < 1 ? (winHeadWait = r) : r()));
+    void (prepared ?? Promise.resolve()).then(head).then(() => {
+      if (!pack) return;
+      kill();
+      const n = order.length;
+      tl = gsap.timeline();
+      const out = sideline(gsap.timeline());
+      bakePlay = 1;
+      fly.t = 1;
+      const w = winPlayer?.header.window;
+      if (winPlayer) {
+        const h = winPlayer.header;
+        const T = (h.nExit - 1) / h.exitFps;
+        out.fromTo(bakeExit, { t: 0 }, { t: T, duration: T, ease: 'none' }, 0);
+        // le panneau quitte la carte : un froissement léger
+        if (w) out.call(() => ctx.sfx.peel(FENETRE.grainMax, 0.05), [], w.dropAt);
+      }
+      // la main lâche le sachet percé : les cartes gardent leur avancée (winKeep) et l'échelle du sachet (R.s)
+      out.call(() => {
+        winKeep = followZ;
+        R.k = 1;
+        R.s = 1;
+      }, [], FENETRE.chute);
+      // (retours de Tom 27/11) le sachet percé RECULE d'abord derrière la pile (il n'est pas ouvert en haut : tombant
+      // devant elle, on croyait voir les cartes sortir par le haut), puis il tombe
+      out.to(B, { follow: 0, duration: FENETRE.lache, ease: EASE.glide }, FENETRE.chute)
+        .to(B, { z: FENETRE.reculZ, duration: FENETRE.recul, ease: EASE.glide }, FENETRE.chute)
+        .to(B, { y: -2.6, duration: FENETRE.tombe, ease: EASE.heave }, FENETRE.chute + FENETRE.recul * 0.7);
+      const qk = autoQuick() ? 1.6 : 1;
+      tl.call(() => {
+        const c = sideline(gsap.timeline());
+        c.to(S, { push: 0, duration: FENETRE.pose, ease: EASE.glide }, 0);
+        c.to(R, { k: 0, s: 0, duration: FENETRE.pose, ease: EASE.settle }, 0);
+        order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: FENETRE.pose, ease: EASE.settle }, k * FENETRE.decale));
+        c.timeScale(qk);
+      }, [], FENETRE.range);
+      tl.call(() => {
+        phase = 'opened';
+        events.onOpened?.();
+        flushQueued();
+      }, [], FENETRE.ouvert);
+      lightRim(sideline(gsap.timeline()), order[0], FENETRE.ouvert / qk);
+      tl.timeScale(qk);
+      out.timeScale(qk);
+    });
+  }
+
+  /** (27/11) Déchirure glacée : la variante dont le point d'impact est le plus proche du dernier appui (à l'écran) */
+  function pickIceVariant() {
+    if (!icePlayers.length) return;
+    let best = icePlayers[0], bd = Infinity;
+    if (lastDown) {
+      packRig.updateMatrixWorld();
+      for (const pl of icePlayers) {
+        const [x, y, z] = pl.header.impact;
+        proj.set(x, y, z).applyMatrix4(packRig.matrixWorld).project(stage.camera);
+        const sx = (proj.x * 0.5 + 0.5) * ctx.width, sy = (0.5 - proj.y * 0.5) * ctx.height;
+        const d = Math.hypot(sx - lastDown.x, sy - lastDown.y);
+        if (d < bd) (bd = d), (best = pl);
+      }
+    } else best = icePlayers[Math.floor(Math.random() * icePlayers.length)];
+    useIce(best);
+  }
+  function useIce(pl: ShatterPlayer) {
+    icePlayer = pl;
+    pl.setTime(0);
+    if (iceMesh && iceFilm) {
+      iceMesh.geometry = pl.ice;
+      iceFilm.geometry = pl.film;
+    }
+  }
+  /** un coup sur le bloc : les fêlures de ce niveau apparaissent, le sachet gelé blanchit ; le 3e fait tout éclater */
+  function iceTap() {
+    if (phase !== 'sealed' || !icing || iceTaps >= 3) return;
+    if (iceTaps === 0) pickIceVariant();
+    iceTaps++;
+    events.onHold?.(iceTaps / 3);
+    const pan = icePlayer ? Math.max(-1, Math.min(1, icePlayer.header.impact[0] * 2)) : 0;
+    if (iceTaps < 3) {
+      sideline(gsap.timeline())
+        .to(CRACK, { value: iceTaps, duration: GLACE.fend, ease: EASE.glide }, 0)
+        .to(FROST, { value: GLACE.givre[iceTaps], duration: GLACE.fend, ease: EASE.glide }, 0);
+      ctx.sfx.iceCrack(iceTaps, 0.3, pan);
+      haptics.pulse(10 + iceTaps * 8);
+      shake.impulse(2 + iceTaps * 1.5);
+      return;
+    }
+    onShattered();
+  }
+  /**
+   * (27/11) le 3e coup : la glace et le sachet gelé éclatent ensemble (éclats cuits), la pile est là, la main n'a plus
+   * rien à tenir ; les cartes gardent l'échelle du sachet (R.s) jusqu'au rangement — même état final que la Déchirure
+   */
+  function onShattered() {
+    phase = 'busy';
+    holding = false;
+    autoTear?.kill();
+    autoTear = null;
+    void (prepared ?? Promise.resolve()).then(() => {
+      if (!pack) return;
+      kill();
+      CRACK.value = 3;
+      sideline(gsap.timeline()).to(ICE_FLY, { value: 1, duration: GLACE.fend / 2, ease: EASE.glide }, 0);
+      FROST.value = 1;
+      ctx.sfx.iceShatter(0.45);
+      haptics.pulse([30, 30, 50]);
+      shake.impulse(6);
+      const n = order.length;
+      tl = gsap.timeline();
+      const out = sideline(gsap.timeline());
+      const T = icePlayer?.duration ?? 1;
+      out.fromTo(ICE, { t: 0 }, { t: T, duration: T, ease: 'none' }, 0);
+      R.s = 1;
+      out.to(B, { follow: 0, duration: GLACE.lache, ease: EASE.glide }, 0);
+      const qk = autoQuick() ? 1.6 : 1;
+      tl.call(() => {
+        const c = sideline(gsap.timeline());
+        c.to(S, { push: 0, duration: GLACE.pose, ease: EASE.glide }, 0);
+        c.to(R, { s: 0, duration: GLACE.pose, ease: EASE.settle }, 0);
+        order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: GLACE.pose, ease: EASE.settle }, k * GLACE.decale));
+        c.timeScale(qk);
+      }, [], GLACE.range);
+      tl.call(() => {
+        phase = 'opened';
+        events.onOpened?.();
+        flushQueued();
+      }, [], GLACE.ouvert);
+      lightRim(sideline(gsap.timeline()), order[0], GLACE.ouvert / qk);
+      tl.timeScale(qk);
+      out.timeScale(qk);
+    });
+  }
+
+  /** (27/11) Étoile : tracé effacé (grille des distances au plus loin) */
+  function starReset() {
+    starBuf.fill(255);
+    starTex.needsUpdate = true;
+    starLen = 0;
+    starLast = null;
+    starSmooth = null;
+    starNoteI = 0;
+    starSince = 0;
+  }
+  /** point du sachet (unités) sous un point de l'écran (px CSS) : le rayon de la caméra coupe le plan du film avant */
+  function starAt(px: number, py: number): { x: number; y: number } | null {
+    const nx = (px / ctx.width) * 2 - 1, ny = 1 - (py / ctx.height) * 2;
+    starA.set(nx, ny, -1).unproject(stage.camera);
+    starB.set(nx, ny, 1).unproject(stage.camera);
+    packRig.updateMatrixWorld();
+    packRig.worldToLocal(starA);
+    packRig.worldToLocal(starB);
+    const dz = starB.z - starA.z;
+    if (Math.abs(dz) < 1e-9) return null;
+    const t = (PACK.bulge - starA.z) / dz;
+    return { x: starA.x + (starB.x - starA.x) * t, y: starA.y + (starB.y - starA.y) * t };
+  }
+  /** paillettes dorées au point (x, y) du sachet : elles montent un peu, scintillent, puis retombent en neige d'or */
+  function spawnSparkles(x: number, y: number, n: number) {
+    for (let k = 0; k < n; k++) {
+      const q = sh[shI++ % NSH];
+      q.p.set(x + (Math.random() - 0.5) * 0.03, y + (Math.random() - 0.5) * 0.03, PACK.bulge + 0.004);
+      // (polish) poussière fine : beaucoup de petites, quelques grosses ; elles montent doucement puis retombent en neige
+      q.v.set((Math.random() - 0.5) * 0.28, 0.3 + Math.random() * 0.5, 0.08 + Math.random() * 0.25);
+      q.r.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+      q.w.set((Math.random() - 0.5) * 22, (Math.random() - 0.5) * 22, (Math.random() - 0.5) * 22);
+      q.life = 1.1 + Math.random() * 0.9;
+      q.s = Math.random() < 0.15 ? 0.45 + Math.random() * 0.3 : 0.12 + Math.random() * 0.2;
+    }
+    shredsDirty = true;
+  }
+  /** un point du tracé : grille des distances mise à jour autour de lui, paillettes, une note de temps en temps */
+  function starStamp(p: { x: number; y: number }) {
+    const last = starLast;
+    starLast = p;
+    let pts = [p];
+    if (last) {
+      const d = Math.hypot(p.x - last.x, p.y - last.y);
+      if (d < 0.4) {
+        starLen += d;
+        const n = Math.max(1, Math.ceil(d / 0.01));
+        pts = Array.from({ length: n }, (_, k) => ({ x: last.x + ((p.x - last.x) * (k + 1)) / n, y: last.y + ((p.y - last.y) * (k + 1)) / n }));
+      }
+    }
+    const cw = PACK.w / STAR_W, ch = PACK.h / STAR_H, R = 0.2;
+    for (const q of pts) {
+      if (Math.abs(q.x) > PACK.w / 2 + 0.03 || Math.abs(q.y) > PACK.h / 2 + 0.03) continue;
+      const ci = (q.x / PACK.w + 0.5) * STAR_W, cj = (q.y / PACK.h + 0.5) * STAR_H;
+      const ri = Math.ceil(R / cw), rj = Math.ceil(R / ch);
+      for (let j = Math.max(0, Math.floor(cj) - rj); j <= Math.min(STAR_H - 1, Math.floor(cj) + rj); j++)
+        for (let i = Math.max(0, Math.floor(ci) - ri); i <= Math.min(STAR_W - 1, Math.floor(ci) + ri); i++) {
+          const d = Math.hypot((i + 0.5) * cw - PACK.w / 2 - q.x, (j + 0.5) * ch - PACK.h / 2 - q.y);
+          const v = Math.min(255, Math.round((d / STAR_RANGE) * 255));
+          if (v < starBuf[j * STAR_W + i]) starBuf[j * STAR_W + i] = v;
+        }
+    }
+    starTex.needsUpdate = true;
+    if (!starSince) starSince = performance.now();
+    spawnSparkles(p.x, p.y, 2);
+    const now = performance.now();
+    if (now - starNoteAt >= ETOILE.note * 1000) {
+      starNoteAt = now;
+      // la baguette tinte : notes hautes de la gamme du jeu (sol pentatonique)
+      ctx.sfx.note(STAR_NOTES[starNoteI++ % STAR_NOTES.length], 0.05, 0.5);
+    }
+    events.onHold?.(Math.min(1, starLen / ETOILE.trace));
+    if (!starAuto && starLen >= ETOILE.trace && phase === 'sealed') onStarred();
+  }
+  /** un toucher : une étoile à 5 branches se trace toute seule, d'un trait, puis le sachet se dissout */
+  function autoStar() {
+    if (starAuto || phase !== 'sealed' || !starring) return;
+    const R = Math.min(PACK.w, PACK.h) * 0.36, cy = PACK_STACK.cy;
+    const pts = Array.from({ length: 6 }, (_, k) => {
+      const a = Math.PI / 2 + (k * 4 * Math.PI) / 5;
+      return { x: R * Math.cos(a), y: cy + R * Math.sin(a) };
+    });
+    const o = { t: 0 };
+    starLast = null;
+    starAuto = gsap.to(o, {
+      t: 1,
+      duration: ETOILE.autoTrace,
+      ease: 'none',
+      onUpdate: () => {
+        const f = o.t * 5, i = Math.min(4, Math.floor(f)), k = f - i;
+        starStamp({ x: pts[i].x + (pts[i + 1].x - pts[i].x) * k, y: pts[i].y + (pts[i + 1].y - pts[i].y) * k });
+      },
+      onComplete: () => {
+        starAuto = null;
+        if (phase === 'sealed') onStarred();
+      },
+    });
+  }
+  /**
+   * (27/11) assez de tracé : tout le sachet se change en poussière d'or depuis le tracé (B.burn), gerbe de paillettes,
+   * carillon ; la pile, restée en place, se range — même état final que la Déchirure
+   */
+  function onStarred() {
+    phase = 'busy';
+    holding = false;
+    starAuto?.kill();
+    starAuto = null;
+    void (prepared ?? Promise.resolve()).then(() => {
+      if (!pack) return;
+      kill();
+      const n = order.length;
+      tl = gsap.timeline();
+      const out = sideline(gsap.timeline());
+      out.to(B, { burn: STAR_RANGE * 1.3, duration: ETOILE.fin, ease: EASE.glide }, 0);
+      for (let k = 0; k < 36; k++) out.call(() => spawnSparkles((Math.random() - 0.5) * PACK.w, (Math.random() - 0.5) * PACK.h, 2), [], (k * ETOILE.fin) / 36);
+      ctx.sfx.chime(4, 0.14);
+      ctx.sfx.shimmer(4, 1.6, 0.08);
+      // (polish) arpège qui monte, lueur dorée qui enfle puis s'éteint
+      [12, 14, 17, 19].forEach((d, k) => ctx.sfx.note(d, 0.06, 0.9, k * (ETOILE.note / 2)));
+      U.glowColor.value.set(STAR_GOLD);
+      out.to(S, { glow: 0.55, duration: ETOILE.fin * 0.3, ease: EASE.glide }, 0).to(S, { glow: 0, duration: ETOILE.fin, ease: EASE.glide }, ETOILE.fin * 0.3);
+      haptics.pulse([20, 40, 20]);
+      R.s = 1;
+      out.to(B, { follow: 0, duration: GLACE.lache, ease: EASE.glide }, ETOILE.fin * 0.5);
+      const qk = autoQuick() ? 1.6 : 1;
+      tl.call(() => {
+        const c = sideline(gsap.timeline());
+        c.to(S, { push: 0, duration: ETOILE.pose, ease: EASE.glide }, 0);
+        c.to(R, { s: 0, duration: ETOILE.pose, ease: EASE.settle }, 0);
+        order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: ETOILE.pose, ease: EASE.settle }, k * ETOILE.decale));
+        c.timeScale(qk);
+      }, [], ETOILE.range);
+      tl.call(() => {
+        phase = 'opened';
+        events.onOpened?.();
+        flushQueued();
+      }, [], ETOILE.ouvert);
+      lightRim(sideline(gsap.timeline()), order[0], ETOILE.ouvert / qk);
+      tl.timeScale(qk);
+      out.timeScale(qk);
+    });
+  }
+
+  /** (27/11) blocage du défilement / « tirer pour rafraîchir » pendant que le sachet attend le geste vers le bas */
+  function setRollLock(on: boolean) {
+    if (typeof document !== 'undefined') document.documentElement.classList.toggle('op-roll', on);
+  }
+
+  /** Booster déchiré : la bande s'envole, la pile sort par le haut, le booster tombe ; puis la pile se pose. */
   function onTorn() {
     phase = 'busy';
     holding = false;
@@ -1139,8 +2050,6 @@ export function createOpeningScene(): OpeningScene {
     void (prepared ?? Promise.resolve()).then(() => {
       if (!pack) return;
       kill();
-      const fan = style === 'fan';
-      const sp = fan ? 0.62 : 1;
       const n = order.length;
       tl = gsap.timeline();
       // sortie du booster vide sur une timeline à part : un toucher (révélation suivante, défilement auto des séries)
@@ -1152,32 +2061,29 @@ export function createOpeningScene(): OpeningScene {
         const T = (bakePlayer.header.nExit - 1) / bakePlayer.header.exitFps;
         out.fromTo(bakeExit, { t: 0 }, { t: T, duration: T, ease: 'none' }, 0);
       }
-      out.to(fly, { t: 1, duration: 0.75 * sp, ease: EASE.glide, onStart: () => air(out, 0.75 * sp, 0.22, EASE.glide) }, 0)
-        .to(B, { follow: 0, duration: 0.3 * sp, ease: EASE.glide }, 0.75 * sp)
-        .to(B, { z: -0.6, duration: 0.6 * sp, ease: EASE.glide }, 1.3 * sp)
-        .to(B, { y: -2.6, duration: 0.85 * sp, ease: EASE.heave }, 1.05 * sp);
+      out.to(fly, { t: 1, duration: 0.75, ease: EASE.glide, onStart: () => air(out, 0.75, 0.22, EASE.glide) }, 0)
+        .to(B, { follow: 0, duration: 0.3, ease: EASE.glide }, 0.75)
+        .to(B, { z: -0.6, duration: 0.6, ease: EASE.glide }, 1.3)
+        .to(B, { y: -2.6, duration: 0.85, ease: EASE.heave }, 1.05);
       // la pile glisse hors du booster, la carte de devant un rien en premier
       order.forEach((si, k) => {
         // (07/11) booster +15 % : la pile monte d'autant plus haut pour sortir entièrement par la déchirure
-        tl!.to(slots[si].p, { y: PACK.h / PACK_FRAME.h, duration: 0.8 * sp, ease: EASE.glide, onStart: k === n - 1 ? () => air(tl, 0.8 * sp, 0.14, EASE.glide) : undefined }, (0.25 + (n - 1 - k) * 0.035) * sp);
+        tl!.to(slots[si].p, { y: PACK.h / PACK_FRAME.h, duration: 0.8, ease: EASE.glide, onStart: k === n - 1 ? () => air(tl, 0.8, 0.14, EASE.glide) : undefined }, 0.25 + (n - 1 - k) * 0.035);
       });
-      tl.to(S, { push: 0, duration: 0.8, ease: EASE.glide }, 0.9 * sp);
+      tl.to(S, { push: 0, duration: 0.8, ease: EASE.glide }, 0.9);
       // (audit UX2-04) mode auto rapide : toute la sortie du booster ×1,6 (les trois timelines ensemble, rien ne se croise)
       const qk = autoQuick() ? 1.6 : 1;
-      if (fan) dealFan(tl, 1.0 * sp, qk);
-      else {
-        tl.call(() => {
-          const c = sideline(gsap.timeline());
-          order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: 0.65, ease: EASE.settle }, k * 0.03));
-          c.timeScale(qk);
-        }, [], 1.2);
-        tl.call(() => {
-          phase = 'opened';
-          events.onOpened?.();
-          flushQueued();
-        }, [], 1.5);
-        lightRim(sideline(gsap.timeline()), order[0], 1.45 / qk);
-      }
+      tl.call(() => {
+        const c = sideline(gsap.timeline());
+        order.forEach((si, k) => c.to(slots[si].p, { y: 0, z: -STACK_DZ * (n - 1 - k), s: 1, rz: (k - 2) * 0.012, duration: 0.65, ease: EASE.settle }, k * 0.03));
+        c.timeScale(qk);
+      }, [], 1.2);
+      tl.call(() => {
+        phase = 'opened';
+        events.onOpened?.();
+        flushQueued();
+      }, [], 1.5);
+      lightRim(sideline(gsap.timeline()), order[0], 1.45 / qk);
       tl.timeScale(qk);
       out.timeScale(qk);
     });
@@ -1278,6 +2184,11 @@ export function createOpeningScene(): OpeningScene {
           if (i % 2 === 1 && i < tex.length - 1) await nextFrame();
         }
       }
+      // (audit perf V3 n°6) WebGPU : son graphe de nœuds (≈ 470 pour une face) construit ici, par étapes, avec ses
+      // pipelines, AVANT d'entrer dans la scène — il se construisait d'un bloc dans la 1re image où la carte était
+      // soumise (5 images de 93 à 140 ms par booster au téléphone, juste après la déchirure)
+      await compileObj(sl.mesh);
+      if (!alive()) break;
       await nextFrame(); // une carte par frame : pas d'à-coup pendant la brûlure
       if (!alive()) break; // booster abandonné (reset) : inutile de continuer
     }
@@ -1304,18 +2215,14 @@ export function createOpeningScene(): OpeningScene {
     // TEASING (retours live 02, §12 — remplace l'anti-spoil) : face cachée, la tranche de chaque carte luit déjà doucement
     // dans la couleur de sa rareté (1★ gris · 2★ vert · 3★ bleu · 4★ rouge · 5★ doré · 6★ arc-en-ciel), un peu plus
     // fort à mesure que la rareté monte ; la révélation fait ensuite son éclat habituel
-    // … mais pas tout de suite : la tranche S'ALLUME quand la carte arrive devant (pile) ou une à une dans l'éventail
+    // … mais pas tout de suite : la tranche S'ALLUME quand la carte arrive devant
     // (réf. motion §1.1 : l'indice le plus précoce porte le signal, son allumage est un temps de mise en scène)
     for (const sl of slots) sl.U.rim.value = 0;
     // révélation de la moins rare à la plus rare (la secrète est toujours la dernière)
     order = slots.map((_, i) => i).sort((a, b) => RANK[slots[a].data.rarity] - RANK[slots[b].data.rarity] || a - b);
-    order.forEach((si, k) => {
-      const s = slots[si];
-      if (style === 'burn') Object.assign(s.p, { x: 0, y: 0, z: -0.03 - (order.length - 1 - k) * STACK_DZ, s: 0.97, flip: Math.PI, rz: (k - 2) * 0.012, holo: 0 });
-      // DANS le booster : pile serrée (≈ l'épaisseur des cartes) centrée dans le coussin, un peu plus petite que lui,
-      // sans rotation (coins loin des soudures) → aucune carte ne traverse l'emballage, même en l'inclinant
-      else Object.assign(s.p, { x: 0, y: PACK_STACK.cy, z: (k - (order.length - 1) / 2) * 0.0072, s: PACK_STACK.s, flip: Math.PI, rz: 0, holo: 0 });
-    });
+    // DANS le booster : pile serrée (≈ l'épaisseur des cartes) centrée dans le coussin, un peu plus petite que lui,
+    // sans rotation (coins loin des soudures) → aucune carte ne traverse l'emballage, même en l'inclinant
+    order.forEach((si, k) => Object.assign(slots[si].p, { x: 0, y: PACK_STACK.cy, z: (k - (order.length - 1) / 2) * 0.0072, s: PACK_STACK.s, flip: Math.PI, rz: 0, holo: 0 }));
     // (audit 12/11, S09 / E4-02) UNE carte par image dans la scène : three construit les nœuds d'un objet (≈ 470 pour une
     // face) dans la première image où il est soumis ; ajoutées ensemble, les 5 constructions tombaient dans la même
     // image, à chaque booster (la pile est cachée par le sachet, mais soumise au rendu)
@@ -1332,6 +2239,35 @@ export function createOpeningScene(): OpeningScene {
   function kill() {
     tl?.kill();
     tl = null;
+  }
+  /*
+   * (V3 lot 04) HIT-STOP : la timeline gelée repart à la PREMIÈRE IMAGE où `ms` se sont écoulées depuis l'impact.
+   * Avant : un `setTimeout(ms)` hors cadence d'image, armé après le travail de l'image d'impact et servi en retard dès
+   * que le fil principal est chargé (image lourde d'une 6★) → une image de gel de plus, au hasard. Le temps est compté
+   * ici sur l'horloge qui fait avancer la timeline elle-même (le ticker GSAP, juste AVANT le rendu de la racine) :
+   * même durée nominale, même enchaînement, mais à l'image près. (Pas dans update(dt) : son dt est plafonné à 50 ms,
+   * le shell y saute des images sur les écrans 120 Hz et son ordre face au ticker GSAP varie → ±1 image.) L'écouteur
+   * n'existe que pendant le gel (au repos, GSAP se met en veille).
+   */
+  let stopTl: gsap.core.Timeline | null = null;
+  let stopLeft = 0;
+  const stopTick = (_time: number, deltaMs: number) => {
+    stopLeft -= deltaMs;
+    if (stopLeft > 0 && tl === stopTl) return;
+    gsap.ticker.remove(stopTick);
+    if (stopTl && tl === stopTl) stopTl.resume();
+    stopTl = null;
+  };
+  function hitStop(t: gsap.core.Timeline, ms: number) {
+    t.pause();
+    stopTl = t;
+    stopLeft = ms;
+    // posé à la fin du tick en cours (on est dans le rendu de la timeline : un écouteur prioritaire ajouté pendant la
+    // distribution du ticker ferait rendre la racine deux fois) ; prioritaire = compté avant le rendu de la racine, la
+    // reprise avance donc la timeline dans ce même tick, comme après le minuteur
+    queueMicrotask(() => {
+      if (stopTl === t) gsap.ticker.add(stopTick, false, true);
+    });
   }
   function killAll() {
     kill();
@@ -1434,7 +2370,6 @@ export function createOpeningScene(): OpeningScene {
     queued = false;
     curBase = 1;
     autoHoldUntil = 0;
-    hold = 0;
     holding = false;
     const k = packKeyOf(p);
     // (son V2) couleur sonore du booster ; la nappe des menus (si allumée) se tait pendant l'ouverture
@@ -1445,30 +2380,103 @@ export function createOpeningScene(): OpeningScene {
       applyBoosterArt(k);
     } else wantKey = k; // (posé par startArts dès qu'il est prêt)
     style = openStyleOf(p);
-    const tearing = style !== 'burn';
-    followZ = tearing ? 0 : -PACK_OPEN_Z;
-    tearTarget = tearProgress = 0;
+    frozenStyle = null;
+    // (27/11) Retroussé sans lecteur prêt (cuisson libérée entre-temps) : la Déchirure, sans écran vide
+    if (style === 'retrousse' && !(rollPlayer && rollBody && rollReady)) style = 'tear';
+    if (style === 'fenetre' && !(winPlayer && winBody && winReady)) style = 'tear';
+    if (style === 'glace' && !(icePlayers.length && iceMesh && iceReady)) style = 'tear';
+    rolling = style === 'retrousse';
+    windowing = style === 'fenetre';
+    icing = style === 'glace';
+    starring = style === 'etoile';
+    starAuto?.kill();
+    starAuto = null;
+    starReset();
+    STARON.value = starring ? 1 : 0;
+    if (starring) B.burn = ETOILE.bande;
+    iceTaps = 0;
+    iceNextAuto = 0;
+    ICE.t = -1;
+    CRACK.value = 0;
+    ICE_FLY.value = 0;
+    if (icing) {
+      // variantes arrivées depuis le montage : un lecteur chacune (la variante jouée est choisie au 1er coup)
+      for (const b of loadedShatters()) if (!icePlayers.some((p) => p.bake === b)) icePlayers.push(new ShatterPlayer(b));
+      useIce(icePlayers[0]);
+      FROST.value = GLACE.givre[0];
+    }
+    // la pile est DANS le booster (au plan des cartes) ; en vitrine, elle se tient 12 cm derrière (reset)
+    followZ = 0;
+    winKeep = 0;
+    WCUT.value = WSLIT.value = 0;
+    winQ.length = 0;
+    winCutAt = 0;
+    winHeadWait = null;
+    if (windowing) {
+      // une des variantes de la Fenêtre, au hasard ; ses coins donnent la butée et les claquements
+      const wb = loadedBakesOf('fenetre');
+      const b = wb.length ? wb[Math.floor(Math.random() * wb.length)] : null;
+      if (b) winPlayer!.use(b);
+      const h = winPlayer!.header;
+      winEv = (h.events ?? []).filter((e) => e.p !== undefined).sort((a, c) => a.p! - c.p!);
+      winEvI = 0;
+      winWelds = winWeldsOf(winEv);
+      winGate = winWelds.length > 1 ? winWelds[1] : 2;
+      winPlayer!.setTear(0);
+    }
+    tearTarget = tearProgress = tearPrevTarget = tearVel = tearWeld = 0;
+    tearSlip = tearFling = false;
+    TSLIT.value = 0;
     hapticTear = 0;
     TP.value = 0;
     fly.t = 0;
-    focusSlot = -1;
-    fanFlip = false;
     autoTear?.kill();
     autoTear = null;
-    if (tearing) applyTearArt(k);
+    applyTearArt(k);
     // une des variantes enregistrées, au hasard (chaque booster se déchire un peu différemment)
     const bakes = loadedBakes();
-    useBake = tearing && !!bakePlayer && bakes.length > 0;
+    // (27/11, retour de Hugo) la cuisson de la Déchirure ne joue QUE la Déchirure : ses variantes restent chargées tant
+    // que la famille quittée n'est pas libérée (retour en vitrine), et l'Étoile garde la famille `tear` — avant, ses
+    // mailles étaient animées (et rendables) sous l'Étoile, la Fenêtre ou la glace
+    useBake = style === 'tear' && !warmingTear && !!bakePlayer && bakes.length > 0;
     if (useBake) bakePlayer!.use(bakes[Math.floor(Math.random() * bakes.length)]);
     bakePlay = 0;
     bakeExit.t = -1;
     poseStrip = null;
     bakePlayer?.setTear(0);
-    if (packMeshMain) packMeshMain.visible = !tearing;
-    setTearVisible(tearing);
+    R.k = R.s = 0;
+    rollQ.length = 0;
+    rollSidePrev = null;
+    rollHeadWait = null; // (suite d'un Retroussé abandonné : jamais jouée)
+    if (rolling) {
+      // une des variantes du Retroussé, au hasard ; ses ruptures donnent les points durs et les claquements
+      const rb = loadedBakesOf('retrousse');
+      const b = rb.length ? rb[Math.floor(Math.random() * rb.length)] : null;
+      if (b) rollPlayer!.use(b);
+      const h = rollPlayer!.header;
+      rollEv = (h.events ?? []).filter((e) => e.p !== undefined).sort((a, c) => a.p! - c.p!);
+      rollEvI = 0;
+      rollWelds = rollWeldsOf(rollEv);
+      rollYmin = rollLowOf(b);
+      rollPlayer!.setTear(0);
+      // dernière image où la charnière (pli compris : + r) est encore au-dessus du haut de la pile
+      rollGate = 2;
+      const fo = h.fold;
+      if (fo) {
+        const top = PACK_STACK.cy + PACK_STACK.hh + fo.r;
+        let f = 0;
+        while (f < fo.yF.length - 1 && fo.yF[f + 1] >= top) f++;
+        rollGate = f / Math.max(1, h.nTear - 1);
+      }
+    }
+    // (27/11) Étoile : c'est le sachet lui-même (sa matière dissout le film le long du tracé) ; pas de maille de déchirure
+    if (packMeshMain) packMeshMain.visible = starring;
+    setTearVisible(!starring);
+    // (Étoile : on trace en glissant — défilement et « tirer pour rafraîchir » bloqués aussi)
+    setRollLock((rolling || windowing || starring) && !o.continued);
     // (retours live 02, anti-spoil) braise et fuite de lumière : une seule couleur pour tous les boosters (avant : la
     // couleur de la meilleure carte, qui annonçait une rouge ou une 6★ dès que le booster était posé)
-    U.ember.value.set(NEUTRAL_EMBER);
+    U.ember.value.set(starring ? STAR_GOLD : NEUTRAL_EMBER);
     // … sauf l'Éclipse (Berserk 5★ / 6★) : braise cramoisie, pénombre — spoil assumé (décision de Tom, 10/11)
     eclipseBegin(p.cards.some(isEclipseCard), !!o.continued);
     B.leak = 0;
@@ -1478,6 +2486,11 @@ export function createOpeningScene(): OpeningScene {
     autoWait = false;
     phase = 'sealed';
     prepared = prepare(p);
+    rollPileReady = !rolling && !windowing;
+    if (rolling || windowing)
+      void prepared.then(() => {
+        if (pack === p) rollPileReady = true;
+      });
     if (o.continued) {
       // suite du gros booster : l'emballage reste hors champ, les cartes montent du bas de l'écran jusqu'à la pile
       phase = 'busy';
@@ -1507,36 +2520,10 @@ export function createOpeningScene(): OpeningScene {
     // déchirure : le booster reste au plan des cartes (z 0) → quand la pile le quitte (follow → 0) elle ne recule pas à travers lui
     // (07/11) booster +15 % : en vitrine il paraît plus grand ; à l'ouverture il reprend la taille d'écran d'avant
     // (la place entre l'en-tête et les consignes n'a pas changé) — les cartes dedans suivent son échelle (cardsRig)
-    tl.to(B, { z: style === 'burn' ? PACK_OPEN_Z : 0, y: 0, spin: Math.abs(B.spin) > Math.PI ? Math.sign(B.spin) * Math.PI * 2 : 0, s: OPEN_S, duration: 0.6, ease: EASE.glide });
+    tl.to(B, { z: 0, y: 0, spin: Math.abs(B.spin) > Math.PI ? Math.sign(B.spin) * Math.PI * 2 : 0, s: OPEN_S, duration: 0.6, ease: EASE.glide });
     tl.to(S, { push: 0.08, duration: 0.6, ease: EASE.glide }, 0);
   }
 
-  /** Fin de la brûlure : la pile monte au centre. */
-  function onBurnt() {
-    phase = 'busy';
-    holding = false;
-    ctx.sfx.whoosh(0.6, 0.18, true);
-    shake.impulse(8);
-    haptics.pulse(28);
-    void (prepared ?? Promise.resolve()).then(() => {
-      if (!pack) return;
-      kill();
-      tl = gsap.timeline();
-      tl.to(B, { burn: 1.2, duration: 0.25 })
-        .to(B, { follow: 0, duration: 0.6, ease: EASE.glide }, 0)
-        .to(S, { push: 0, duration: 0.8, ease: EASE.glide }, 0)
-        .call(() => {
-          phase = 'opened';
-          events.onOpened?.();
-          flushQueued();
-        }, [], 0.25);
-      order.forEach((si, k) => {
-        const s = slots[si];
-        tl!.to(s.p, { z: -STACK_DZ * (order.length - 1 - k), s: 1, duration: 0.7, ease: EASE.glide }, 0.05);
-      });
-      lightRim(sideline(gsap.timeline()), order[0], 0.45);
-    });
-  }
 
   /** Une étoile par « tick », puis récompense. */
   function ignite(s: Slot, at: number) {
@@ -1661,7 +2648,6 @@ export function createOpeningScene(): OpeningScene {
     const speed = fastSpeed(si);
     curBase = speed;
     curPay = pay;
-    curFace = face;
     // 3. la face apparaît
     main.call(() => {
       revealed = true;
@@ -1700,12 +2686,7 @@ export function createOpeningScene(): OpeningScene {
       events.onCard?.(cursor, s.data, order.length);
       eclipseRipple();
       // hit-stop : 60 / 90 / 120 ms de gel (4★ / 5★ / 6★), jamais en défilement accéléré
-      if (beat.hitStop > 0 && !CALM && curBase <= 1) {
-        main.pause();
-        window.setTimeout(() => {
-          if (tl === main) main.resume();
-        }, beat.hitStop);
-      }
+      if (beat.hitStop > 0 && !CALM && curBase <= 1) hitStop(main, beat.hitStop);
     }, [], pay);
     // la tranche s'éteint après l'impact
     main.to(s.U.rim, { value: 0, duration: mythic ? 0.6 : 0.9, ease: EASE.glide }, pay);
@@ -1882,45 +2863,6 @@ export function createOpeningScene(): OpeningScene {
   }
 
   /**
-   * (13/11, retours de Tom) « Direct 4★ » pour l'ÉVENTAIL (World Pack) aussi : avant, il gardait le défilement carte par
-   * carte. Toutes les cartes sous le seuil, de la carte en attente jusqu'à la première belle carte, se retournent
-   * ENSEMBLE à leur place dans l'éventail (cascade serrée) ; la belle carte suit avec sa révélation habituelle (pilotage
-   * auto). Aucune carte de rang ≥ seuil : l'éventail final, tout de suite.
-   */
-  function jumpFan() {
-    let k = cursor;
-    while (k < order.length && fastCard(order[k])) k++;
-    phase = 'busy';
-    queued = false;
-    kill();
-    if (k >= order.length) {
-      for (const si of order) slots[si].U.lit.value = 6;
-      finish(0);
-      return;
-    }
-    const lays = fanLayout();
-    const move = sideline(gsap.timeline());
-    const dE = DUR.emphatique() / 1000, dS = DUR.standard() / 1000, st = STAGGER.serre / 1000;
-    move.call(() => ctx.sfx.whoosh(dE, 0.06, false, EASE.glide), [], 0);
-    // la carte montrée avant (s'il y en a une) reprend sa place dans l'éventail
-    const from = cursor > 0 ? cursor - 1 : cursor;
-    for (let j = from; j < k; j++) {
-      const sl = slots[order[j]];
-      const l = lays[j];
-      sl.U.lit.value = 6;
-      move.to(sl.p, { x: l.x, y: l.y, z: l.z, s: l.s, rz: l.rz, flip: 0, holo: 1, duration: dE, ease: EASE.glide }, Math.max(0, j - cursor) * st);
-    }
-    move.to(S, { glow: 0, duration: dS }, 0);
-    cursor = k;
-    focusSlot = -1;
-    events.onJump?.(cursor, order.length);
-    move.call(() => {
-      phase = 'opened';
-      flushQueued();
-    }, [], dE + Math.max(0, k - from - 1) * st);
-  }
-
-  /**
    * Place de la j-ième carte déjà révélée (style pile). (Retours live 02) Quand l'interface occupe le bas de l'écran
    * (téléphone en portrait, ordinateur), la rangée passe EN HAUT, juste sous le compteur : avant, elle était collée au bas
    * de l'écran, sous les boutons « 4★ et + / Tout révéler / Tout passer ». La carte montrée passe devant elle.
@@ -1939,230 +2881,6 @@ export function createOpeningScene(): OpeningScene {
     const gap = Math.min(0.36, (2 * halfW * 0.92 - CARD_W * rs) / 3);
     const rowY = -halfH + (CARD_H * rs) / 2 + 0.06;
     return { x: (j - 1.5) * gap, y: rowY, z: 0.02 + j * 0.008, s: rs, rz: (j - 1.5) * -0.05 };
-  }
-
-  /**
-   * Places de l'éventail du World Pack : dans l'espace libre entre le compteur et le panneau du bas (fiche de la carte,
-   * indication, barre de boutons) — aucune carte sous l'interface, même soulevée pendant son retournement (×1,14).
-   */
-  function fanLayout() {
-    const { halfH, halfW } = view();
-    const portrait = halfW < halfH;
-    let top = halfH * (portrait ? 0.76 : 0.84), bottom = -halfH + 2 * halfH * (portrait ? 0.32 : 0.36);
-    if (bottomPanel()) {
-      top = Math.min(top, yOfPx(insets.top + 4));
-      bottom = Math.max(bottom, yOfPx(ctx.height - insets.bottom - 4));
-    }
-    const n = order.length;
-    const wk = portrait ? 0.92 : 0.9;
-    // (marge : les cartes du bord descendent en arc, s'inclinent, et la carte retournée grossit de 14 %)
-    const sc = Math.min(0.6, ((top - bottom - 0.08) * 0.86) / CARD_H, (2 * halfW * wk) / (CARD_W * (1 + (n - 1) * 0.62)));
-    const gap = Math.min(0.42, (2 * halfW * wk - CARD_W * sc * 1.08) / Math.max(1, n - 1));
-    const cy = (top + bottom) / 2 + 0.03;
-    return order.map((_, k) => {
-      const c = k - (n - 1) / 2;
-      return { x: c * gap, y: cy - c * c * 0.02, z: 0.01 * k, s: sc, rz: -c * 0.07 };
-    });
-  }
-
-  /** World Pack : les cartes sortent du booster et s'ouvrent en éventail, faces cachées. */
-  function dealFan(t: gsap.core.Timeline, at: number, speed = 1) {
-    // timeline à part : le défilement auto (×10, « 4★ et + ») et les touchers coupent la timeline principale, ce qui
-    // figeait les dernières cartes en plein vol (en haut de l'écran, coupées). Le retournement n'est permis qu'une fois
-    // toutes les cartes posées.
-    t.call(() => {
-      const lay = fanLayout();
-      const d = sideline(gsap.timeline());
-      order.forEach((si, k) => {
-        d.to(slots[si].p, { ...lay[k], duration: 0.5, ease: EASE.settle, onStart: () => air(d, 0.5, 0.07, EASE.settle, false) }, k * 0.06);
-      });
-      // allumage des tranches, de gauche à droite, la 5e (emplacement garanti) en dernier avec un retard de plus
-      const t0 = (order.length - 1) * 0.06 + 0.3;
-      order.forEach((si, k) => lightRim(d, si, t0 + k * TEASE_STAGGER + (k === order.length - 1 ? TEASE_LAST_EXTRA : 0)));
-      d.call(() => {
-        if (phase !== 'busy' || style !== 'fan' || cursor !== 0) return;
-        phase = 'opened';
-        events.onOpened?.();
-        flushQueued();
-      }, [], (order.length - 1) * 0.06 + 0.42);
-      d.timeScale(speed);
-    }, [], at);
-  }
-
-  /**
-   * World Pack : retourne la carte suivante de l'éventail (rapide ; un toucher pendant le retournement le termine).
-   * (Retours live 02, anti-spoil) même élan et même retournement pour toutes ; la mythique ne quitte l'éventail pour le
-   * plein écran qu'une fois sa face visible.
-   */
-  function revealFan() {
-    const si = order[cursor];
-    const s = slots[si];
-    const last = cursor === order.length - 1;
-    autoWait = false;
-    if (last && s.rr.secret) {
-      phase = 'busy';
-      events.onSecret?.(s.data);
-      return;
-    }
-    if (wildPokemon(s) && events.onPokemon) {
-      if (cursor > 0) (last ? events.onLast : events.onNext)?.();
-      phase = 'scene';
-      queued = false;
-      events.onPokemon(s.data);
-      return;
-    }
-    if (cursor > 0) (last ? events.onLast : events.onNext)?.();
-    phase = 'busy';
-    fanFlip = true;
-    const rr = s.rr;
-    const T = rr.tier;
-    const mythic = T >= 5;
-    curTier = 0;
-    revealed = false;
-    focusSlot = si;
-    // (retours 06/11) au déballage, du son SEULEMENT pour la dernière carte — sauf une 5★ / 6★ avant elle
-    const sfx = quietCard(rr.rank, last) ? MUTE_SFX : ctx.sfx;
-    kill();
-    const lay0 = fanLayout()[cursor];
-    // mythique : la carte quitte l'éventail pour le centre de l'écran, en grand (plein écran) — après l'apparition
-    const layM = { x: 0, y: 0.02, z: 0.3, s: Math.min(1.05, lay0.s * 1.9), rz: 0 };
-    const lay = mythic ? layM : lay0;
-    const main = (tl = gsap.timeline());
-    // la carte précédente reprend sa place dans l'éventail
-    if (cursor > 0) {
-      const pv = slots[order[cursor - 1]];
-      const pl = fanLayout()[cursor - 1];
-      main.to(pv.p, { x: pl.x, y: pl.y, z: pl.z, s: pl.s, rz: pl.rz, duration: 0.3, ease: EASE.glide }, 0);
-    }
-    // éventail = style rapide : anticipation réduite de moitié par rapport à la pile (réf. motion §7), même partition
-    const beat = TIER_BEAT[Math.min(5, T)];
-    const cond = condensed(si) && !mythic ? beat.condensed : null;
-    const preT = Math.max(0.12, (CALM ? 0.3 : 1) * (cond ? cond.pre : beat.pre) * 0.5);
-    const flipD = cond ? cond.flip : beat.flip;
-    main.to(S, { glow: 0, trem: 0, duration: 0.12 }, 0);
-    main.to(s.p, { x: lay0.x, y: lay0.y, z: lay0.z + 0.14, s: lay0.s * 1.14, rz: lay0.rz * 0.3, duration: Math.min(preT, 0.3), ease: EASE.breathe, onStart: () => sfx.tick(0.9, 0.12) }, 0);
-    if (preT > 0.2) {
-      const rim0 = TEASE[Math.min(6, rr.rank)];
-      if (rim0 > 0) main.to(s.U.rim, { value: rim0 * 2.4, duration: preT * 0.5, ease: 'power2.in', yoyo: true, repeat: 1 }, 0);
-      if (T >= 3 && !cond) main.call(() => sfx.riser(preT * 0.9, T, 0.08 + T * 0.03), [], 0.02);
-      if (beat.dark > 0) main.to(S, { dark: beat.dark * 0.6, duration: preT * 0.5, ease: EASE.glide }, 0);
-      if (mythic) {
-        const turn = preT * MYTHIC_TURN;
-        main.to(s.U.tease, { value: 1, duration: 0.35, ease: 'power3.in' }, turn);
-        main.call(() => { sfx.crack(0.3); haptics.pulse([40, 80, 40]); }, [], turn);
-        if (!CALM) main.call(() => sfx.duck(MYTHIC_SILENCE), [], Math.max(turn + 0.1, preT - MYTHIC_SILENCE));
-      }
-    }
-    const flipEase = T >= 4 ? EASE.settle : EASE.snap;
-    main.to(s.p, { flip: 0, duration: flipD, ease: flipEase, onStart: () => air(main, flipD, 0.18, flipEase, true, sfx) }, preT);
-    const face = preT + flipD * halfAt(flipEase);
-    const pay = mythic ? face + MYTHIC_BEAT * 0.93 : face;
-    const speed = fastSpeed(si);
-    const pre = preSpeed();
-    curBase = pre;
-    curPay = pay;
-    curFace = face;
-    main.call(() => {
-      revealed = true;
-      curTier = T;
-      curBase = speed;
-      if (T >= 2) queued = false;
-      U.glowColor.value.set(T === 0 ? NEUTRAL_EMBER : rr.hex);
-      U.colA.value.set(rr.hex);
-      U.colB.value.set(rr.accentHex);
-      if (pre !== speed && T < 4) main.timeScale(speed);
-      if (mythic) events.onMythic?.(s.data);
-    }, [], face);
-    if (mythic) {
-      main.to(s.p, { ...layM, z: layM.z + 0.14, s: layM.s * 1.14, duration: 0.7, ease: EASE.glide }, face)
-        .to(S, { dark: 0.72, glow: 0.12, duration: 0.4, ease: EASE.glide }, face)
-        .to(s.U.rim, { value: 2.2, duration: pay - face, ease: 'power2.in' }, face)
-        .to(S, { trem: 0.4, duration: pay - face, ease: 'power3.in' }, face + 0.1);
-      main.call(() => {
-        sfx.heartbeat(0.5, 40);
-        haptics.pulse(30);
-      }, [], face);
-      main.call(() => sfx.rumble(pay - face, 0.35), [], face + 0.05);
-      main.call(() => sfx.riser((pay - face) * 0.9, 5, 0.22), [], face + 0.05);
-    }
-    main.call(() => sfx.ahead(SND_LEAD / Math.max(0.2, main.timeScale()), () => {
-      if (mythic) {
-        sfx.transpose = 2;
-        sfx.event(4.5);
-        sfx.prismatic(0.09);
-      } else if (T >= 4) sfx.event(2);
-      sfx.thump(0.25 + T * 0.08);
-      sfx.chime(Math.max(1, T), 0.1 + T * 0.03);
-      if (T >= 4) sfx.shimmer(T, 2.4, 0.1);
-      if (T >= 5) sfx.choir(4, 0.1);
-    }), [], Math.max(0, pay - SND_LEAD));
-    main.call(() => {
-      if (beat.shake > 0 && !CALM) shake.impulse(3 + beat.shake * 4);
-      if (T >= 2) {
-        U.origin.value.set(s.p.x, s.p.y, s.p.z + 0.1);
-        U.count.value = Math.round(Math.min(rr.particles * (mythic ? 0.3 : 0.14), (ctx.quality === 'mobile' ? 900 : 1800) * (mythic ? 1.6 : 1)) * fxk('parts'));
-        S.bt = 0;
-      }
-      haptics.pulse(beat.haptic);
-      events.onCard?.(cursor, s.data, order.length);
-      eclipseRipple();
-    }, [], pay);
-    if (mythic) main.to(s.U.rim, { value: 0, duration: 0.5 }, pay);
-    else if (T >= 2) main.fromTo(s.U.rim, { value: 0.6 + T * 0.35 }, { value: 0, duration: 0.8, ease: EASE.glide, immediateRender: false }, pay);
-    main.to(S, { flash: (0.3 + T * 0.14) * (CALM ? 0.4 : 1), ca: T >= 5 && !CALM ? 0.2 : 0, glow: T >= 2 ? 0.6 + T * 0.2 : 0.1, trem: 0, duration: 0.05 }, pay)
-      .to(S, { flash: 0, ca: 0, dark: mythic ? 0.5 : 0, duration: 1.0, ease: EASE.glide }, pay + 0.08)
-      .to(S, { glow: 0, duration: 1.6, ease: EASE.glide }, pay + 0.1)
-      .to(S, { bt: 6, duration: 6, ease: 'none' }, pay)
-      .to(s.U.flash, { value: 1, duration: 0.05 }, pay)
-      .to(s.U.flash, { value: 0, duration: 1.1, ease: EASE.glide }, pay + 0.05)
-      .to(s.p, { x: lay.x, y: lay.y, z: lay.z + 0.05, s: lay.s * 1.06, rz: lay.rz, duration: 0.45, ease: EASE.settle }, pay + 0.05)
-      .to(s.p, { holo: 1, duration: 1.1, ease: EASE.glide }, pay + 0.1);
-    if (T >= 4) {
-      main.to(S, { flare: T >= 5 ? 0.8 : 0.42, duration: 0.05, ease: 'none' }, pay)
-        .to(S, { flare: 0, duration: 1.4, ease: EASE.glide }, pay + 0.1)
-        .fromTo(S, { shock: 0 }, { shock: 1, duration: T >= 5 ? 1.2 : 0.9, ease: 'power2.out', immediateRender: false }, pay);
-      if (T >= 5 && !CALM) main.to(S, { invert: 1, duration: 0.03 }, pay).to(S, { invert: 0, duration: 0.2, ease: 'power2.out' }, pay + 0.08);
-      main.call(() => void gsap.to(main, { timeScale: (rr.slowmo + 0.25) * curBase, duration: 0.12 }), [], pay);
-      main.call(() => void gsap.to(main, { timeScale: curBase, duration: 0.7, ease: 'power2.in' }), [], pay + 0.25);
-    }
-    if (mythic && !CALM) {
-      const hue = { h: 0 };
-      main.to(hue, { h: 1, duration: 2.6, ease: 'none', onUpdate: () => {
-        U.colA.value.setHSL(hue.h % 1, 0.85, 0.62);
-        U.colB.value.setHSL((hue.h + 0.33) % 1, 0.85, 0.75);
-      } }, pay);
-    }
-    // étoiles en rafale (plus serrées qu'en mode pile) ; mythique : une à une, avec leurs carillons (ignite)
-    const n = Math.min(6, rr.rank + 1);
-    let starsEnd = pay + 0.05 + n * 0.06;
-    if (mythic) starsEnd = ignite(s, pay + 0.5);
-    else for (let k = 0; k < n; k++) main.to(s.U.lit, { value: k + 1, duration: 0.08, ease: 'power2.out', onStart: () => sfx.tick(1 + k * 0.14, 0.05 + T * 0.012) }, pay + 0.05 + k * 0.06);
-    main.call(() => {
-      const fast = curBase > 1;
-      fanFlip = false;
-      s.U.lit.value = 6;
-      cursor++;
-      if (mythic) {
-        phase = last ? 'mythicHold' : 'opened';
-        autoHoldUntil = performance.now() + MYTHIC_ADMIRE_MS;
-        // « 4★ et + » : la scène attend un toucher avant la carte suivante (comme après toute belle carte)
-        if (!last && auto.minRank > 0 && !auto.reveal) autoWait = true;
-        events.onMythicShown?.(s.data, last);
-        return;
-      }
-      if (last) {
-        phase = 'busy';
-        finish(fast ? 0.3 : 0.9);
-      } else {
-        phase = 'opened';
-        // (retours 05/11) « Tout révéler » : temps de lecture, et une 5★ admirée un moment avant la suivante
-        if (auto.reveal) autoHoldUntil = performance.now() + (T >= 4 ? LEGEND_ADMIRE_MS : REVEAL_DWELL_MS);
-        // « 4★ et + » : arrêt APRÈS une belle carte (avant : la scène s'arrêtait face cachée devant elle — un indice)
-        if (auto.minRank > 0 && !auto.reveal && !fastCard(si)) autoWait = true;
-        flushQueued();
-      }
-    }, [], Math.max(starsEnd, pay + 0.3));
-    if (pre > 1) main.timeScale(pre);
   }
 
   /** Places de l'éventail final (dans l'ordre de révélation) — recalculées aussi à la rotation de l'écran (UX2-12). */
@@ -2235,25 +2953,15 @@ export function createOpeningScene(): OpeningScene {
       return;
     }
     if (phase === 'sealed') {
-      // déchirure : un toucher la fait toute seule (World Pack : d'un coup sec)
-      if (style !== 'burn') startAutoTear(style === 'fan' ? 0.42 : 1.05);
+      // un toucher l'ouvre tout seul (déchirure ou retroussé automatique) ; Déchirure glacée : un toucher = un coup
+      if (icing) return void iceTap();
+      // (27/11) Étoile : un toucher, l'étoile se trace toute seule
+      if (starring) return void autoStar();
+      startAutoTear(rolling ? RETROUSSE.auto : windowing ? FENETRE.auto : 1.05);
       return;
     }
-    if (phase === 'opened') {
-      if (style === 'fan') revealFan();
-      else revealCurrent();
-    } else if (phase === 'shown') nextCard(true);
-    // éventail : toucher pendant un retournement = on le termine et on passe à la suivante (sauf légendaire / mythique).
-    // (anti-spoil) face pas encore visible : la réponse est la même pour toutes — la face apparaît tout de suite ; une
-    // légendaire / mythique joue ensuite son effet en entier
-    else if (phase === 'busy' && fanFlip && tl && curTier < 4) {
-      const trueTier = slots[order[cursor]]?.rr.tier ?? 0;
-      if (!revealed && trueTier >= 4) tl.seek(curFace, false);
-      else {
-        tl.progress(1);
-        if ((phase as Phase) === 'opened') revealFan();
-      }
-    }
+    if (phase === 'opened') revealCurrent();
+    else if (phase === 'shown') nextCard(true);
     // (audit UX2-16) légendaire / mythique : le suspense reste sacré, mais un toucher APRÈS le payoff accélère la fin
     // (étoiles, flare) : ×1,6 pour une 5★, ×2,5 pour une 6★
     else if (phase === 'busy' && tl && curTier >= 4 && tl.time() > curPay) {
@@ -2270,7 +2978,7 @@ export function createOpeningScene(): OpeningScene {
     // (audit UX2-01) transition sans timeline principale (carte qui file dans la rangée), ou toucher de plus pendant une
     // commune déjà accélérée : le toucher est gardé et rejoué dès que la scène attend de nouveau (un toucher gardé avant
     // l'apparition d'une rare ou mieux est oublié à son apparition)
-    else if (phase === 'busy' && (!tl || (curTier < 2 && !fanFlip))) queued = true;
+    else if (phase === 'busy' && (!tl || curTier < 2)) queued = true;
   }
 
   function reset() {
@@ -2287,9 +2995,19 @@ export function createOpeningScene(): OpeningScene {
     Object.assign(S, { flash: 0, ca: 0, dark: 0, push: 0, glow: 0, trem: 0, bt: 99, flare: 0, shock: 0, invert: 0 });
     Object.assign(B, { y: -0.4, z: 0, spin: 0, s: 0.9, burn: -0.25, leak: 0, show: 1, follow: 0 });
     holding = false;
-    hold = 0;
     phase = 'display';
-    style = 'burn';
+    style = 'idle';
+    rolling = false;
+    windowing = false;
+    icing = false;
+    ICE.t = -1;
+    starring = false;
+    starAuto?.kill();
+    starAuto = null;
+    STARON.value = 0;
+    winQ.length = 0;
+    winKeep = 0;
+    winHeadWait = null; // (suite d'une Fenêtre abandonnée : jamais jouée)
     queued = false;
     curBase = 1;
     revealed = false;
@@ -2298,17 +3016,24 @@ export function createOpeningScene(): OpeningScene {
     followZ = -PACK_OPEN_Z;
     autoTear?.kill();
     autoTear = null;
-    tearTarget = tearProgress = 0;
+    tearTarget = tearProgress = tearPrevTarget = tearVel = tearWeld = 0;
+    tearSlip = tearFling = false;
+    TSLIT.value = 0;
     TP.value = 0;
     fly.t = 0;
-    focusSlot = -1;
-    fanFlip = false;
     sh.forEach((q) => (q.life = 0));
     shredsDirty = true;
     if (packMeshMain) packMeshMain.visible = true;
     setTearVisible(false);
     useBake = false;
     bakeExit.t = -1;
+    // (27/11) Retroussé : plus de remontée, défilement rendu ; une famille de cuissons quittée se libère ici (hors ouverture)
+    R.k = R.s = 0;
+    rollQ.length = 0;
+    rollSidePrev = null;
+    rollHeadWait = null; // (suite d'un Retroussé abandonné : jamais jouée)
+    setRollLock(false);
+    releaseFamilies();
     applyBoosterArt(boosterKey);
     tl = gsap.timeline();
     tl.to(B, { y: 0, s: 1, duration: 0.8, ease: 'back.out(1.4)' });
@@ -2346,14 +3071,14 @@ export function createOpeningScene(): OpeningScene {
     },
     /** diagnostic (tests) : état de la pile */
     debug() {
-      return { style, booster: boosterKey, want: wantKey, arts: [...arts.keys()], artOk: { pack: packNodes.front?.value === arts.get(boosterKey)?.front, tear: tearNodes.every((n) => n.front.value === arts.get(boosterKey)?.front) }, leak: { u: +(U.leak.value as number).toFixed(3), glow: +S.glow.toFixed(3), t: +sealedT.toFixed(2), ember: '#' + (U.ember.value as Color).getHexString() }, eclipse: { on: eclipse, aura: +E.aura.toFixed(2), dark: +E.dark.toFixed(2), sky: +E.sky.toFixed(2), rip: +E.rip.toFixed(2) }, reveal: { revealed, curTier, autoWait, timeScale: tl ? +tl.timeScale().toFixed(2) : 0 }, tear: { target: +tearTarget.toFixed(3), progress: +tearProgress.toFixed(3), holding, bake: useBake ? (bakePlayer?.header.index ?? -1) : -1, play: +bakePlay.toFixed(3), exit: +bakeExit.t.toFixed(3) }, fx: { flare: +S.flare.toFixed(2), shock: +S.shock.toFixed(2), invert: +S.invert.toFixed(2) }, cursor, order: [...order], insets: { ...insets, sum: sumInset }, slots: slots.map((s) => ({ id: s.data.cardId, name: s.data.cardName, art: s.cd.name, rarity: s.data.rarity, flip: +s.p.flip.toFixed(2), z: +s.p.z.toFixed(3), rect: screenRect(s) })) };
+      return { style, booster: boosterKey, want: wantKey, arts: [...arts.keys()], artOk: { pack: packNodes.front?.value === arts.get(boosterKey)?.front, tear: tearNodes.every((n) => n.front.value === arts.get(boosterKey)?.front) }, leak: { u: +(U.leak.value as number).toFixed(3), glow: +S.glow.toFixed(3), t: +sealedT.toFixed(2), ember: '#' + (U.ember.value as Color).getHexString() }, eclipse: { on: eclipse, aura: +E.aura.toFixed(2), dark: +E.dark.toFixed(2), sky: +E.sky.toFixed(2), rip: +E.rip.toFixed(2) }, reveal: { revealed, curTier, autoWait, timeScale: tl ? +tl.timeScale().toFixed(2) : 0 }, tear: { target: +tearTarget.toFixed(3), progress: +tearProgress.toFixed(3), holding, weld: tearWeld, slit: +(TSLIT.value as number).toFixed(3), bake: useBake ? (bakePlayer?.header.index ?? -1) : -1, roll: rolling ? (rollPlayer?.header.index ?? -1) : -1, rollReady, win: windowing ? (winPlayer?.header.index ?? -1) : -1, winReady, iceReady, followZ: +followZ.toFixed(4), play: +bakePlay.toFixed(3), exit: +bakeExit.t.toFixed(3) }, fx: { flare: +S.flare.toFixed(2), shock: +S.shock.toFixed(2), invert: +S.invert.toFixed(2) }, cursor, order: [...order], insets: { ...insets, sum: sumInset }, slots: slots.map((s) => ({ id: s.data.cardId, name: s.data.cardName, art: s.cd.name, rarity: s.data.rarity, flip: +s.p.flip.toFixed(2), z: +s.p.z.toFixed(3), rect: screenRect(s) })) };
     },
     setBooster,
     setEventBooster(ev) {
-      const sig = ev ? `${ev.name}|${ev.accent}` : '';
+      const sig = ev ? `${ev.name}|${ev.accent}|${ev.endAt ?? ''}` : '';
       if (sig === eventSig) return;
       eventSig = sig;
-      eventWant = ev ? { name: ev.name, accent: ev.accent } : null;
+      eventWant = ev ? { name: ev.name, accent: ev.accent, endAt: ev.endAt } : null;
       if (ctx) applyEventStyle(); // (sinon : appliqué au setup)
     },
     open,
@@ -2398,6 +3123,7 @@ export function createOpeningScene(): OpeningScene {
       }
     },
     onThumb: null,
+    onFanMove: null,
     onBoosterTap: null,
     setFocusOffset(px, py = 0) {
       focusT = px;
@@ -2445,6 +3171,7 @@ export function createOpeningScene(): OpeningScene {
     },
     hintPulse() {
       hintLiftUntil = sceneT + 0.55;
+      liftByHint = true;
     },
     fanRects() {
       if (phase !== 'done' || !slots.length) return null;
@@ -2468,7 +3195,8 @@ export function createOpeningScene(): OpeningScene {
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
-      const g = c.getContext('2d')!;
+      // (audit perf 28/11) en mémoire vive : `toBlob` relit la toile — accélérée, il attendait la file du GPU
+      const g = c.getContext('2d', { willReadFrequently: true })!;
       g.imageSmoothingQuality = 'high';
       g.drawImage(src, 0, 0, w, h);
       // (audit PERF2-18) encodage asynchrone hors du thread principal, WebP (≈ 5× plus léger ; PNG si non pris en charge),
@@ -2500,11 +3228,6 @@ export function createOpeningScene(): OpeningScene {
       if (last) {
         phase = 'busy';
         finish(0.05);
-      } else if (style === 'fan') {
-        // éventail : la carte reprend sa place, la suivante attend un toucher
-        Object.assign(s.p, fanLayout()[cursor]);
-        cursor++;
-        phase = 'opened';
       } else {
         const pose = payPose(1.06);
         Object.assign(s.p, { y: pose.y, s: 1.06 * pose.k });
@@ -2603,7 +3326,7 @@ export function createOpeningScene(): OpeningScene {
         /* ignore */
       }
       allKeys = Object.keys(styles).filter((k) => k !== EVENT_KEY);
-      arts.set(boosterKey, c.bag.add(await generatePackArt(styles[boosterKey], { releaseSources: true })));
+      arts.set(boosterKey, c.bag.add(await boosterArt(boosterKey, styles[boosterKey])));
       lap('visuel du booster'); // i18n-ok
       startArts = async () => {
         await nextFrame();
@@ -2616,6 +3339,7 @@ export function createOpeningScene(): OpeningScene {
           await nextFrame();
         }
         artsLoopDone = true;
+        allowMoreBakes(() => phase === 'display' || phase === 'done'); // (audit perf 28/11, n°11) variantes de déchirure suivantes, au repos
       };
       c.bag.fn(() => thumbCache.forEach((u) => u && URL.revokeObjectURL(u)));
       const packGeo = c.bag.add(createPackGeometry(48, 72, { folds: false }));
@@ -2652,35 +3376,277 @@ export function createOpeningScene(): OpeningScene {
       // l'écran de chargement, pour être compilés avec le reste ; sinon plus tard, compilés à part)
       {
         let gone = false;
-        c.bag.fn(() => (gone = true));
+        c.bag.fn(() => {
+          gone = true;
+          bakedMats = rollMats = null; // (libérés par le sac)
+        });
         const mount = (b: Awaited<ReturnType<typeof loadTearBakes>>) => {
           if (!b || gone || bakePlayer) return false;
           bakePlayer = new TearBakePlayer(b);
           const pl = bakePlayer;
-          c.bag.fn(() => pl.dispose());
-          bakedBody = new Mesh(pl.body, buildTearMaterials(arts.get(boosterKey)!, 'body', true));
-          bakedStrip = new Mesh(pl.strip, buildTearMaterials(arts.get(boosterKey)!, 'strip', true));
+          // (27/11) remontage après une libération : mêmes matériaux (déjà dans le sac), aucun nœud de plus ; le lecteur
+          // libéré l'a été par releaseFamilies, le sac ne garde que le lecteur courant
+          const fresh = !bakedMats;
+          if (fresh) c.bag.fn(() => bakePlayer?.dispose());
+          bakedMats ??= { body: buildTearMaterials(arts.get(boosterKey)!, 'body', true), strip: buildTearMaterials(arts.get(boosterKey)!, 'strip', true) };
+          bakedBody = new Mesh(pl.body, bakedMats.body);
+          bakedStrip = new Mesh(pl.strip, bakedMats.strip);
           for (const m of [bakedBody, bakedStrip]) {
-            (m.material as Material[]).forEach((x) => c.bag.add(x));
+            if (fresh) (m.material as Material[]).forEach((x) => c.bag.add(x));
             m.frustumCulled = false;
             m.visible = false;
             packRig.add(m);
           }
           return true;
         };
-        const first = loadTearBakes();
-        lap('sachet');
-        const b0 = await Promise.race([first, new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
-        lap(`attente déchirure${b0 ? '' : ' (pas arrivée)'}`); // i18n-ok
-        // arrivé à temps : visible pendant le préchauffage (pipelines créés avec le reste), caché ensuite ; sinon
-        // monté caché, compilé à sa première déchirure
-        if (b0 && mount(b0)) bakedBody!.visible = bakedStrip!.visible = true;
-        else void first.then(mount);
+        /**
+         * (27/11) RETROUSSÉ : son lecteur et sa maille, sur le modèle de `mount` (cachée, dans le sachet). Ses deux
+         * matériaux sont précompilés avec le reste s'il arrive à temps, sinon par `warmLate` — jamais pendant une ouverture.
+         */
+        const mountRoll = (b: TearBake | null) => {
+          if (!b || gone || rollPlayer) return false;
+          rollPlayer = new TearBakePlayer(b);
+          // (27/11) remontage après une libération : mêmes matériaux (déjà dans le sac), aucun nœud de plus
+          const fresh = !rollMats;
+          rollMats ??= buildRollMaterials(arts.get(boosterKey)!);
+          rollBody = new Mesh(rollPlayer.body, rollMats);
+          if (fresh) rollMats.forEach((x) => c.bag.add(x));
+          rollBody.frustumCulled = false;
+          rollBody.visible = false;
+          packRig.add(rollBody);
+          return true;
+        };
+        c.bag.fn(() => rollPlayer?.dispose());
+        /**
+         * (27/11) FENÊTRE : son lecteur et ses deux mailles (sachet troué, panneau), mêmes matériaux que le Retroussé
+         * (extérieur du sachet, envers en alu mat, des deux côtés : on voit l'intérieur du dos par le trou)
+         */
+        const mountWin = (b: TearBake | null) => {
+          if (!b || gone || winPlayer) return false;
+          winPlayer = new TearBakePlayer(b);
+          const fresh = !winMats;
+          winMats ??= buildRollMaterials(arts.get(boosterKey)!, { win: true });
+          winBody = new Mesh(winPlayer.body, winMats);
+          winPanel = new Mesh(winPlayer.strip, winMats);
+          if (fresh) winMats.forEach((x) => c.bag.add(x));
+          for (const m of [winBody, winPanel]) {
+            m.frustumCulled = false;
+            m.visible = false;
+            packRig.add(m);
+          }
+          return true;
+        };
+        c.bag.fn(() => winPlayer?.dispose());
+        /**
+         * (27/11) DÉCHIRURE GLACÉE : un lecteur par variante cuite ; deux mailles (film gelé, puis la glace, transparente,
+         * dessinée après) dont la géométrie suit la variante tirée au 1er coup
+         */
+        const mountIce = (b: ShatterBake | null) => {
+          if (!b || gone || icePlayers.some((p) => p.bake === b)) return false;
+          const pl = new ShatterPlayer(b);
+          icePlayers.push(pl);
+          if (iceMesh) return true;
+          const fresh = !iceMats;
+          iceMats ??= { ice: buildIceMaterial(arts.get(boosterKey)!), film: buildRollMaterials(arts.get(boosterKey)!, { frost: true }) };
+          if (fresh) [iceMats.ice, ...iceMats.film].forEach((x) => c.bag.add(x));
+          iceFilm = new Mesh(pl.film, iceMats.film);
+          iceMesh = new Mesh(pl.ice, iceMats.ice);
+          iceMesh.renderOrder = 2;
+          for (const m of [iceFilm, iceMesh]) {
+            m.frustumCulled = false;
+            m.visible = false;
+            packRig.add(m);
+          }
+          return true;
+        };
+        c.bag.fn(() => icePlayers.forEach((p) => p.dispose()));
+        /** précompile des mailles montées après le préchauffage : hors champ (derrière la caméra), en vitrine seulement */
+        const warmLate = async (ms: Mesh[]) => {
+          const wait = () => new Promise<void>((r) => setTimeout(r, 400));
+          while (!gone && (!ready3d || phase !== 'display' || document.hidden)) await wait();
+          if (gone) return false;
+          for (const m of ms) {
+            stage.scene.add(m); // (retirée du sachet le temps de la compilation)
+            m.position.set(0, 0, camBase + 10); // derrière la caméra : soumise au rendu (pipelines), aucun pixel
+            m.visible = true;
+            m.updateMatrixWorld(true);
+          }
+          try {
+            await compileReal();
+            await nextFrame();
+            await nextFrame();
+          } finally {
+            for (const m of ms) {
+              m.position.set(0, 0, 0);
+              m.visible = false;
+              // (27/11) maille libérée pendant la compilation (le joueur est revenu à l'autre ouverture) : retirée de la
+              // scène, pas remise orpheline dans le sachet
+              if (m === rollBody || m === bakedBody || m === bakedStrip || m === winBody || m === winPanel || m === iceMesh || m === iceFilm) packRig.add(m);
+              else {
+                m.dispatchEvent({ type: 'dispose' } as never); // (comme releaseSlot : ses matériaux sont gardés)
+                stage.scene.remove(m);
+              }
+            }
+          }
+          return !gone;
+        };
+        const lateRoll = async (b: TearBake | null) => {
+          if (bakeFam !== 'retrousse' || gone) return;
+          if (!rollPlayer && !mountRoll(b)) return;
+          if (!rollReady && (await warmLate([rollBody!])) && bakeFam === 'retrousse') {
+            rollReady = true;
+            // le Retroussé est prêt : la Déchirure n'a plus besoin de ses cuissons (libérées hors ouverture)
+            toRelease.add('tear');
+            releaseFamilies();
+          }
+        };
+        const lateWin = async (b: TearBake | null) => {
+          if (bakeFam !== 'fenetre' || gone) return;
+          if (!winPlayer && !mountWin(b)) return;
+          if (!winReady && (await warmLate([winBody!, winPanel!])) && bakeFam === 'fenetre') {
+            winReady = true;
+            toRelease.add('tear');
+            releaseFamilies();
+          }
+        };
+        const lateIce = async (b: ShatterBake | null) => {
+          if (bakeFam !== 'glace' || gone) return;
+          mountIce(b);
+          if (!iceReady && iceMesh && iceFilm && (await warmLate([iceFilm, iceMesh])) && bakeFam === 'glace') {
+            iceReady = true;
+            toRelease.add('tear');
+            releaseFamilies();
+          }
+        };
+        const lateTear = async (b: TearBake | null) => {
+          if (bakeFam !== 'tear' || gone || bakePlayer || !mount(b)) return;
+          warmingTear = true;
+          try {
+            await warmLate([bakedBody!, bakedStrip!]);
+          } finally {
+            warmingTear = false;
+          }
+        };
+        /** libère (hors ouverture) les familles quittées : cuissons oubliées, lecteur libéré, maille retirée */
+        releaseFamilies = () => {
+          if (phase !== 'display' || gone) return;
+          for (const fam of [...toRelease]) {
+            if (fam === 'tear' && warmingTear) continue; // (repassera au prochain retour en vitrine)
+            toRelease.delete(fam);
+            if (fam === bakeFam) continue; // (le joueur est revenu à ce choix entre-temps)
+            if (fam === 'glace') {
+              dropShatters();
+              iceReady = false;
+              for (const m of [iceMesh, iceFilm]) if (m) (m.dispatchEvent({ type: 'dispose' } as never), packRig.remove(m));
+              icePlayers.forEach((p) => p.dispose());
+              icePlayers.length = 0;
+              icePlayer = null;
+              iceMesh = iceFilm = null;
+              continue;
+            }
+            dropBakes(fam);
+            // (comme releaseSlot) les matériaux sont gardés pour le remontage : sans cet événement, ils retiendraient
+            // par leur écouteur la maille retirée et les tableaux de sa géométrie
+            if (fam === 'retrousse' && rollPlayer && rollBody) {
+              rollReady = false;
+              rollBody.dispatchEvent({ type: 'dispose' } as never);
+              packRig.remove(rollBody);
+              rollPlayer.dispose();
+              rollPlayer = null;
+              rollBody = null;
+            } else if (fam === 'fenetre' && winPlayer && winBody && winPanel) {
+              winReady = false;
+              winBody.dispatchEvent({ type: 'dispose' } as never);
+              winPanel.dispatchEvent({ type: 'dispose' } as never);
+              packRig.remove(winBody, winPanel);
+              winPlayer.dispose();
+              winPlayer = null;
+              winBody = winPanel = null;
+            } else if (fam === 'tear' && bakePlayer && bakedBody && bakedStrip) {
+              bakedBody.dispatchEvent({ type: 'dispose' } as never);
+              bakedStrip.dispatchEvent({ type: 'dispose' } as never);
+              packRig.remove(bakedBody, bakedStrip);
+              bakePlayer.dispose();
+              bakePlayer = null;
+              bakedBody = bakedStrip = null;
+            }
+          }
+        };
+        // le joueur change d'ouverture en cours de session : la famille de cuissons suit (chargée, montée, précompilée
+        // hors ouverture) ; l'autre est libérée au retour en vitrine
+        choiceHook = (s) => {
+          const fam: SceneFam = s === 'retrousse' || s === 'fenetre' || s === 'glace' ? s : 'tear';
+          if (fam === bakeFam) return;
+          const was = bakeFam;
+          bakeFam = fam;
+          if (was === 'retrousse') rollReady = false;
+          if (was === 'fenetre') winReady = false;
+          if (was === 'glace') iceReady = false;
+          if (was !== 'tear') {
+            toRelease.add(was);
+            releaseFamilies();
+          }
+          // (27/11) leurs sons (livre `ouvertures`) se cuisent en même temps que leurs cuissons se chargent
+          if (fam !== 'tear') ctx.sfx.loadBook('ouvertures');
+          if (fam === 'retrousse') void loadBakes('retrousse').then(lateRoll);
+          else if (fam === 'fenetre') void loadBakes('fenetre').then(lateWin);
+          else if (fam === 'glace') void loadShatters().then(lateIce);
+          else void loadTearBakes().then(lateTear);
+        };
+        c.bag.fn(() => {
+          choiceHook = null;
+          rollReady = false;
+          winReady = false;
+          iceReady = false;
+          setRollLock(false);
+        });
+        if (chosenStyle === 'glace') {
+          // (27/11) Déchirure glacée choisie : on ne charge QUE ses éclats ; même attente bornée que la Déchirure
+          bakeFam = 'glace';
+          ctx.sfx.loadBook('ouvertures');
+          const first = loadShatters();
+          lap('sachet');
+          const b0 = await Promise.race([first, new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
+          lap(`attente glace${b0 ? '' : ' (pas arrivée)'}`); // i18n-ok
+          if (b0 && mountIce(b0)) iceWarm = iceMesh!.visible = iceFilm!.visible = true;
+          else void first.then(lateIce);
+        } else if (chosenStyle === 'fenetre') {
+          // (27/11) Fenêtre choisie : on ne charge QUE ses cuissons ; même attente bornée que la Déchirure
+          bakeFam = 'fenetre';
+          ctx.sfx.loadBook('ouvertures');
+          const first = loadBakes('fenetre');
+          lap('sachet');
+          const b0 = await Promise.race([first, new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
+          lap(`attente fenêtre${b0 ? '' : ' (pas arrivée)'}`); // i18n-ok
+          if (b0 && mountWin(b0)) winWarm = winBody!.visible = winPanel!.visible = true;
+          else void first.then(lateWin);
+        } else if (chosenStyle !== 'retrousse') {
+          const first = loadTearBakes();
+          lap('sachet');
+          const b0 = await Promise.race([first, new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
+          lap(`attente déchirure${b0 ? '' : ' (pas arrivée)'}`); // i18n-ok
+          // arrivé à temps : visible pendant le préchauffage (pipelines créés avec le reste), caché ensuite ; sinon
+          // monté caché, compilé à sa première déchirure
+          if (b0 && mount(b0)) bakedBody!.visible = bakedStrip!.visible = true;
+          else void first.then(mount);
+        } else {
+          // (27/11) Retroussé choisi : on ne charge QUE ses cuissons ; même attente bornée que la Déchirure
+          bakeFam = 'retrousse';
+          ctx.sfx.loadBook('ouvertures');
+          const first = loadBakes('retrousse');
+          lap('sachet');
+          const b0 = await Promise.race([first, new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
+          lap(`attente retroussé${b0 ? '' : ' (pas arrivé)'}`); // i18n-ok
+          if (b0 && mountRoll(b0)) rollWarm = rollBody!.visible = true;
+          else void first.then(lateRoll);
+        }
       }
       const shredMat = new MeshPhysicalNodeMaterial({ side: DoubleSide });
       shredMat.colorNode = mix(color('#e9e3da'), U.ember as unknown as N, 0.25);
       shredMat.metalnessNode = float(0.8);
       shredMat.roughnessNode = float(0.3);
+      // (27/11) Étoile de Noël : les lambeaux deviennent des paillettes d'or qui brillent d'elles-mêmes (scintillement)
+      shredMat.emissiveNode = (U.ember as unknown as N).mul(STARON.mul(float(1.6).add(sin(time.mul(23).add(positionLocal.x.mul(400))).mul(1.2))));
       shreds = new InstancedMesh(c.bag.add(new PlaneGeometry(0.014, 0.006)), c.bag.add(shredMat), NSH);
       shreds.frustumCulled = false;
       packRig.add(shreds);
@@ -2813,6 +3779,7 @@ export function createOpeningScene(): OpeningScene {
       // version sûre du lot E (post.ts : la cible du moteur est rendue à chaque pause de la compilation — sinon une
       // image rendue pendant l'attente partait dans la cible de la passe et l'écran restait figé)
       compileReal = () => pl.compile({ real: true });
+      compileObj = (o) => pl.compileObject(o);
       const bl = pl.own(bloom(pl.emissive!, 0.35, 0.5, 0.0)) as unknown as N;
       /*
        * (perf 06/11) POST-TRAITEMENT À LA DEMANDE, AU BIT PRÈS. Un effet dont la contribution est nulle n'est plus
@@ -2925,7 +3892,7 @@ export function createOpeningScene(): OpeningScene {
       // préchauffage des shaders : une carte factice par rareté (+ variante photo des Bébous), même graphe que les vraies
       const dummyArt = c.bag.add(generateCardArt(LAB_CARDS[0], 'common', { scale: 0.25 }));
       const dummies: Mesh[] = [];
-      for (let t = 0; t <= 6; t++) {
+      const makeDummy = (t: number) => {
         const tier = Math.min(5, t);
         const face = buildFace(dummyArt, tier, t === 6);
         // (perf 06/11) les trois formes de tranche des vraies cartes (buildSlot) : unie, dorée « teasée » (secrète),
@@ -2935,8 +3902,17 @@ export function createOpeningScene(): OpeningScene {
         const m = new Mesh(cardGeo, [face.holo.material, backMat, edge]);
         m.position.set((t - 3) * 0.1, 0, -0.4);
         dummies.push(m);
-        stage.scene.add(m);
-      }
+        return m;
+      };
+      /*
+       * (audit perf V3 n°2) WebGPU : les 7 cartes factices ne sont plus compilées sous l'écran de chargement — ≈ 40 % de
+       * la construction des shaders du démarrage (0,8 s de fil principal au PC ralenti ×4) et 7 gros pipelines que le
+       * téléphone recompile à chaque lancement. Elles le sont une à une, hors scène, dans la configuration réelle de la
+       * passe, une fois la vitrine affichée (voir plus bas). Une vraie carte n'en dépend plus : buildAll compile chacune
+       * avant de la poser (n°6). WebGL2 : comme avant (l'image de préchauffage crée leurs programmes réels).
+       */
+      const lateDummies = c.isWebGPU;
+      if (!lateDummies) for (let t = 0; t <= 6; t++) stage.scene.add(makeDummy(t));
       // roue des boosters en 3D (sélection en version téléphone, ≤ 860 px de large) : matériaux créés maintenant pour
       // être compilés avec le reste. (07/11) Toujours créée, même en qualité « ordinateur » : un téléphone réglé en
       // haute qualité, ou une fenêtre étroite, montre aussi les mini-boosters 3D (5 petits maillages, rien à payer sinon)
@@ -3001,6 +3977,21 @@ export function createOpeningScene(): OpeningScene {
       queueMicrotask(() => api.onWheelReady?.());
       // retirées de la scène mais gardées en vie : leurs pipelines restent en cache pour les vraies cartes
       dummies.forEach((m) => stage.scene.remove(m));
+      // (audit perf V3 n°2) WebGPU : les cartes factices, après l'affichage de la vitrine (fondu de l'écran de chargement
+      // passé), vitrine au repos, une par une ; jamais dans la scène (rien ne s'affiche), gardées en vie comme avant
+      if (lateDummies) {
+        let off = false;
+        c.bag.fn(() => (off = true));
+        const later = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+        void (async () => {
+          await later(1500);
+          for (let t = 0; t <= 6; t++) {
+            while (!off && (phase !== 'display' || document.hidden)) await later(400);
+            if (off) return;
+            await compileObj(makeDummy(t)).catch((e) => console.warn('[opening] cartes factices', e));
+          }
+        })();
+      }
       // (audit 12/11, S09 / E4-23) cartes à DEUX illustrations (double face, lenticulaire — des Bébous secrets) : leur
       // graphe de face n'était préchauffé nulle part, son pipeline naissait à la première révélation. Préparé APRÈS
       // l'affichage de la boutique (rien d'ajouté au chargement), vitrine au repos, une face à la fois, hors champ.
@@ -3020,6 +4011,9 @@ export function createOpeningScene(): OpeningScene {
           m.frustumCulled = false;
           m.position.z = camBase + 10; // derrière la caméra : soumis au rendu (nœuds, pipelines), aucun pixel
           m.updateMatrixWorld(true);
+          // (audit perf V3 n°6) WebGPU : compilée hors scène, par étapes — posée dans la scène, la vitrine construisait
+          // son graphe d'un bloc dans l'image suivante (≈ 80 ms au PC ralenti ×4), avant que `compileReal` ne s'en charge
+          if (await compileObj(m)) return;
           stage.scene.add(m);
           try {
             await compileReal();
@@ -3044,29 +4038,131 @@ export function createOpeningScene(): OpeningScene {
       // déchirure : compilée avec le reste (visible pendant le préchauffage), cachée ensuite
       tearBody.visible = tearStrip.visible = false;
       if (bakedBody && bakedStrip) bakedBody.visible = bakedStrip.visible = false;
+      // (27/11) Retroussé arrivé à temps : compilé avec le reste → prêt (openStyleOf peut le rendre) ; sinon warmLate
+      if (rollBody) {
+        rollBody.visible = false;
+        if (rollWarm && bakeFam === 'retrousse') rollReady = true;
+      }
+      // (27/11) Fenêtre arrivée à temps : idem
+      if (winBody && winPanel) {
+        winBody.visible = winPanel.visible = false;
+        if (winWarm && bakeFam === 'fenetre') winReady = true;
+      }
+      // (27/11) Déchirure glacée : idem
+      if (iceMesh && iceFilm) {
+        iceMesh.visible = iceFilm.visible = false;
+        if (iceWarm && bakeFam === 'glace') iceReady = true;
+      }
       c.bag.fn(() => warm.forEach((m) => m.dispose()));
 
-      // maintenir pour ouvrir (souris, doigt, espace) ; déchirure : le glisser horizontal est suivi ici, au pixel près
+      // maintenir pour ouvrir (souris, doigt, espace) ; déchirure : le glisser est suivi ici, au pixel près
       let tearX: number | null = null;
+      let tearY = 0;
+      /**
+       * (27/11) Retroussé : course du doigt à l'écran (px CSS) = distance projetée entre la charnière à p = 0 (y0, scène
+       * pas remontée) et à p = 1 (yE, scène remontée de rollLift) — la remontée du cadrage (proportionnelle à la course)
+       * est déduite : au bout de la course, la charnière est sous le doigt
+       */
+      let travelPx = 1;
+      const rollTravel = () => {
+        const fold = rollPlayer?.header.fold;
+        if (!fold) return (ctx.height || 800) * 0.5;
+        packRig.updateMatrixWorld();
+        // (la matrice porte déjà la remontée en cours, rollLift × R.k : geste repris après un lâcher)
+        const lift = rollLift();
+        const py = (y: number, dy: number) => {
+          proj.set(0, y, 0).applyMatrix4(packRig.matrixWorld);
+          proj.y += dy;
+          proj.project(stage.camera);
+          return (0.5 - proj.y * 0.5) * ctx.height;
+        };
+        return Math.max(40, Math.abs(py(fold.yE, lift * (1 - R.k)) - py(fold.y0, -lift * R.k)));
+      };
       const down = (e: Event) => {
         if (phase !== 'sealed') return;
+        // (27/11) Déchirure glacée : pas de glisser, seulement des coups (advance) ; l'appui choisit le point d'impact
+        if (icing) {
+          const pe = e as PointerEvent;
+          if (pe.clientX !== undefined) lastDown = { x: pe.clientX - (ctx.canvas.getBoundingClientRect?.().left ?? 0), y: pe.clientY - (ctx.canvas.getBoundingClientRect?.().top ?? 0) };
+          return;
+        }
+        // (27/11) Étoile : la baguette se pose — premier point du tracé
+        if (starring) {
+          const pe = e as PointerEvent;
+          if (pe.clientX === undefined || starAuto) return;
+          holding = true;
+          tearX = pe.clientX;
+          tearY = pe.clientY;
+          const r = ctx.canvas.getBoundingClientRect?.();
+          const p = starAt(pe.clientX - (r?.left ?? 0), pe.clientY - (r?.top ?? 0));
+          starLast = null;
+          if (p) starStamp(p);
+          e.preventDefault?.();
+          return;
+        }
         holding = true;
         tearX = (e as PointerEvent).clientX ?? null;
+        tearY = (e as PointerEvent).clientY ?? 0;
+        if (rolling) travelPx = rollTravel();
+        // (27/11) Fenêtre : toute la poussée sur 45 % de la hauteur de l'écran, vers le bas ou vers le haut
+        else if (windowing) travelPx = Math.max(120, (ctx.height || 800) * 0.45);
         e.preventDefault?.();
       };
-      const up = () => ((holding = false), (tearX = null));
+      const up = () => {
+        // (lot 07) doigt levé en pleine déchirure : passé TEAR_FINISH la soudure cède d'un trait (plus de fin de course
+        // qui patine au bord de l'écran) ; avant, la tension non relâchée retombe et le pli reste marqué à l'angle
+        // atteint (la bande ne revient pas) — on peut reprendre où on s'est arrêté
+        if (tearX !== null && phase === 'sealed') {
+          if (tearProgress >= TEAR_FINISH) {
+            tearFling = true;
+            tearTarget = 1.08;
+          } else if (!tearSlip && tearTarget > tearProgress) tearTarget = tearProgress;
+        }
+        holding = false;
+        tearX = null;
+        // (Étoile : le prochain appui commence un nouveau trait, sans le relier à celui-ci)
+        starLast = null;
+        starSmooth = null;
+      };
       const move = (e: PointerEvent) => {
-        if (tearX === null || phase !== 'sealed' || style === 'burn') return;
+        if (tearX === null || phase !== 'sealed') return;
         const dx = e.clientX - tearX;
+        const dy = e.clientY - tearY;
         tearX = e.clientX;
-        if (dx > 0) tearTarget = Math.min(1.08, tearTarget + dx / ((cv.clientWidth || 800) * 0.5));
+        tearY = e.clientY;
+        // (27/11) Retroussé : on tire VERS LE BAS, d'où qu'on parte ; la charnière suit le doigt sur l'ensemble de la
+        // course (remontée du cadrage déduite, rollTravel) — en route, l'écart suit la loi de la charnière cuite (yF)
+        if (rolling) {
+          if (dy > 0) tearTarget = Math.min(1.08, tearTarget + dy / travelPx);
+          return;
+        }
+        // (27/11) Étoile : la baguette trace là où passe le doigt
+        if (starring) {
+          const r = ctx.canvas.getBoundingClientRect?.();
+          const p = starAt(e.clientX - (r?.left ?? 0), e.clientY - (r?.top ?? 0));
+          if (p && !starAuto) {
+            starSmooth = starSmooth ? { x: starSmooth.x + (p.x - starSmooth.x) * 0.5, y: starSmooth.y + (p.y - starSmooth.y) * 0.5 } : p;
+            starStamp(starSmooth);
+          }
+          return;
+        }
+        // (27/11) Fenêtre : on glisse sur le sachet, dans un sens ou dans l'autre (en vertical) : la pile pousse
+        if (windowing) {
+          tearTarget = Math.min(1.08, tearTarget + Math.abs(dy) / travelPx);
+          return;
+        }
+        // (lot 07) le geste est projeté sur la direction de pelage (droite + un peu vers le haut : un arc de pouce en
+        // diagonale compte presque entier, un geste purement horizontal compte comme avant) ; un geste vif rend
+        // jusqu'à ×1,7 par pixel — il tranche d'un trait au lieu de buter au bord de l'écran
+        const adv = (dx * PEEL_C - dy * PEEL_S) / PEEL_C;
+        if (adv > 0) tearTarget = Math.min(1.08, tearTarget + (adv * (1 + 0.7 * sstep(TEAR_SPEED.slow, TEAR_SPEED.fast, tearVel))) / ((cv.clientWidth || 800) * 0.5));
       };
       const cv = c.canvas;
       cv.addEventListener('pointerdown', down);
       // déchirure : le geste peut commencer sur un calque d'interface transparent posé sur la scène (indication,
       // compteur…) → on l'écoute aussi au niveau de la fenêtre, sauf sur un vrai contrôle
       const downAny = (e: PointerEvent) => {
-        if (style === 'burn' || phase !== 'sealed' || e.target === cv) return;
+        if (phase !== 'sealed' || e.target === cv) return;
         if ((e.target as HTMLElement | null)?.closest?.('button, a, input, select, textarea')) return;
         down(e);
       };
@@ -3139,43 +4235,121 @@ export function createOpeningScene(): OpeningScene {
       // pas de rotation au glisser dans cette scène : glisser en brûlant le booster (geste naturel au doigt) faisait
       // tourner la pile par demi-tours et montrait de dos… la face des cartes encore cachées. Inclinaison seule.
       ctx.input.spinEnabled = false;
-      // brûlure tenue au doigt : avance quand on maintient, recule doucement sinon
-      if (phase === 'sealed' && style === 'burn') {
-        const before = hold;
-        // (audit UX2-04) brûlure auto : ×1,4 en série manuelle, ×2,4 en « Tout révéler » / « 4★ et + »
-        hold = holding || auto.burn ? Math.min(1, hold + dt * (auto.burn ? (autoQuick() ? 2.4 : 1.4) : 0.62)) : Math.max(0, hold - dt * 0.3);
-        B.burn = -0.25 + hold * 1.2;
-        // (la fuite de lumière 003 est calculée plus bas, pour tous les styles : elle ne fait que monter en brûlant)
-        B.leak = Math.max(B.leak, hold * 0.55);
-        S.trem = hold * 0.35;
-        if (holding && t > rumbleAt) {
-          rumbleAt = t + 0.28;
-          ctx.sfx.rumble(0.35, 0.05 + hold * 0.12);
-          shake.impulse(1 + hold * 4);
-          // le doigt « sent » l'emballage céder — une impulsion toutes les 0,45 s au plus (audit UX2-14)
-          if (hold > 0.15 && t > hapticAt) {
-            hapticAt = t + 0.45;
-            haptics.pulse(6 + Math.round(hold * 10));
-          }
-        }
-        if (hold !== before) events.onHold?.(hold);
-        if (hold >= 1) onBurnt();
-      }
       // déchirure : le doigt qui glisse vers la droite tire la bande (maintenir sans bouger = elle avance doucement) ;
-      // stick-slip : elle accroche puis cède par paquets (résistance plus forte au premier accroc)
-      if (phase === 'sealed' && style !== 'burn') {
-        if (auto.burn) startAutoTear(style === 'fan' ? 0.42 : 0.9);
+      // stick-slip DÉTERMINISTE (lot 07, voir TEAR_WELDS) : elle accroche, la tension monte (le sachet penche un rien),
+      // puis elle file jusqu'au doigt d'un coup — crans espacés si le geste est lent, coupe continue s'il est vif
+      // (27/11) Déchirure glacée : pas de glisser ; l'ouverture automatique donne les 3 coups, espacés de GLACE.autoTap
+      if (phase === 'sealed' && icing && auto.burn) {
+        const now = performance.now();
+        if (!iceNextAuto) iceNextAuto = now + GLACE.autoTap * 1000;
+        else if (now >= iceNextAuto) {
+          iceTap();
+          iceNextAuto = now + GLACE.autoTap * 1000;
+        }
+      }
+      // (27/11) Étoile : ouverture automatique = l'étoile tracée toute seule ; les trous du tracé s'élargissent doucement
+      if (phase === 'sealed' && starring) {
+        if (auto.burn) autoStar();
+        if (starSince) B.burn = Math.min(ETOILE.bande * 2, ETOILE.bande + ((performance.now() - starSince) / 1000) * ETOILE.croit);
+      }
+      if (phase === 'sealed' && !icing && !starring) {
+        if (auto.burn) startAutoTear(rolling ? RETROUSSE.autoSerie : windowing ? FENETRE.autoSerie : 0.9);
         // maintenir sans glisser : la bande avance doucement toute seule (clavier, appui long)
         if (holding && !ctx.input.dragging) tearTarget = Math.min(1.08, tearTarget + dt * 0.45);
+        // vitesse demandée (doigt, clavier ou déchirure auto), lissée sur ~60 ms
+        const dts = Math.max(dt, 1e-3);
+        tearVel += ((tearTarget - tearPrevTarget) / dts - tearVel) * Math.min(1, dts / 0.06);
+        tearPrevTarget = tearTarget;
+        const fastK = tearFling ? 1 : sstep(TEAR_SPEED.slow, TEAR_SPEED.fast, tearVel);
         const gap = tearTarget - tearProgress;
-        const threshold = tearProgress < 0.02 ? 0.06 : 0.045 * (0.5 + Math.random());
-        if (gap > threshold) setTearProgress(Math.min(tearTarget, tearProgress + gap * (0.7 + Math.random() * 0.3)));
-        const tension = tearProgress < 0.02 ? Math.min(1, Math.max(0, gap) / 0.06) : 0;
-        S.trem = tension * 0.2;
+        let tension = 0;
+        // (27/11) Retroussé : mêmes à-coups, points durs de la variante tirée (verrou, paires de crans), sans tearCatch
+        // (27/11) Fenêtre : butée avant le premier coin, puis le film se laisse découper (winWeldsOf)
+        const welds = rolling ? rollWelds : windowing ? winWelds : TEAR_WELDS;
+        const needs = rolling ? ROLL_NEED : windowing ? WIN_NEED : TEAR_NEED;
+        if (!tearSlip) {
+          const weld = tearProgress >= (welds[tearWeld] ?? 2) - 1e-4;
+          const need = (tearWeld === 0 ? needs.first : weld ? needs.weld : needs.film) * (1 - 0.85 * fastK);
+          if (gap > need) {
+            tearSlip = true;
+            if (weld) tearWeld++;
+            if (!rolling && !windowing) tearCatch(gap, weld, fastK);
+          } else tension = Math.max(0, gap) / need;
+        }
+        if (tearSlip) {
+          // la bande file (à la vitesse d'une coupe nette : toute la course en DUR.rapide) jusqu'au doigt, ou bute sur
+          // le point de soudure suivant
+          // (Retroussé : pas plus bas que le haut des cartes tant que la pile n'est pas prête, voir rollGate ; Fenêtre :
+          // pas de coin percé tant qu'elle ne l'est pas, voir winGate)
+          const gate = rollPileReady ? 2 : rolling ? rollGate : windowing ? winGate : 2;
+          const stop = Math.min(tearTarget, welds[tearWeld] ?? 2, gate);
+          const next = Math.min(stop, tearProgress + dts * tearRate);
+          if (next >= stop) tearSlip = false;
+          if (next > tearProgress) (rolling ? setRollProgress : windowing ? setWinProgress : setTearProgress)(next);
+        }
+        S.trem = tension * 0.2 * (1 - fastK);
       }
       tearShake.update(dt);
       TFLY.value = fly.t;
-      if (useBake && bakePlayer) {
+      // (S3) fente de lumière : s'ouvre avec la coupe (la tête de lecture de l'enregistrement si on le rejoue), s'éteint
+      // pendant que la bande s'envole
+      TSLIT.value = style === 'idle' || rolling || windowing || icing || starring ? 0 : sstep(TEAR_SLIT[0], TEAR_SLIT[1], useBake ? bakePlay : tearProgress) * (1 - fly.t);
+      if (icing && icePlayer) {
+        // (27/11) Déchirure glacée : les éclats cuits, sur leur horloge (ICE.t) ; cachés une fois retombés
+        if (ICE.t >= 0) {
+          icePlayer.setTime(ICE.t);
+          if (iceMesh && iceFilm) iceMesh.visible = iceFilm.visible = ICE.t < icePlayer.duration - 1e-3;
+        }
+      } else if (windowing && winPlayer) {
+        // (27/11) Fenêtre : même tête de lecture lissée ; la pile avance avec la cuisson (followZ, unités du monde)
+        const h = winPlayer.header;
+        if (bakeExit.t < 0) {
+          const goal = Math.min(1, tearProgress);
+          bakePlay += (goal - bakePlay) * (1 - Math.exp(-dt * 28));
+          if (Math.abs(goal - bakePlay) < 5e-4) bakePlay = goal;
+          winPlayer.setTear(bakePlay);
+          winCross(bakePlay);
+          followZ = winZ(h, { p: bakePlay }) * packRig.scale.x;
+          // fente de lumière : s'allume au premier coin, les fronts avancent avec la part du contour rompue
+          const cut = h.cut;
+          if (cut?.length) {
+            const f = bakePlay * (cut.length - 1), i = Math.floor(f), i1 = Math.min(cut.length - 1, i + 1);
+            WCUT.value = Math.min(1, (cut[i] + (cut[i1] - cut[i]) * (f - i)) * 1.15);
+          }
+          WSLIT.value = winWelds.length > 1 ? sstep(winWelds[1], winWelds[1] + 0.03, bakePlay) : 0;
+          if (winHeadWait && bakePlay >= 1) {
+            const go = winHeadWait;
+            winHeadWait = null;
+            go();
+          }
+        } else {
+          winPlayer.setExit(bakeExit.t);
+          followZ = winZ(h, { t: bakeExit.t }) * packRig.scale.x;
+          WCUT.value = 1;
+          WSLIT.value = 1 - sstep(0, FENETRE.chute, bakeExit.t);
+          if (winPanel) winPanel.visible = winPlayer.stripVisible(bakeExit.t);
+        }
+        winKnock();
+      } else if (rolling && rollPlayer) {
+        // (27/11) Retroussé : même tête de lecture lissée que la Déchirure ; claquements quand elle franchit une rupture
+        if (bakeExit.t < 0) {
+          const goal = Math.min(1, tearProgress);
+          bakePlay += (goal - bakePlay) * (1 - Math.exp(-dt * 28));
+          // (coût : ~1 ms par image recalculée sur PC, 4 à 6× au téléphone) arrivée nette : doigt immobile, plus de calcul
+          if (Math.abs(goal - bakePlay) < 5e-4) bakePlay = goal;
+          rollPlayer.setTear(bakePlay);
+          rollCross(bakePlay);
+          // (tant que la sortie n'a pas commencé : geste, puis fin du retournement après un lâcher rapide, même si les
+          // cartes du booster ne sont pas encore prêtes — la remontée du cadrage ne se fige ni ne saute)
+          if (phase === 'sealed' || phase === 'busy') R.k = bakePlay;
+          if (rollHeadWait && bakePlay >= 1) {
+            const go = rollHeadWait;
+            rollHeadWait = null;
+            go();
+          }
+        } else rollPlayer.setExit(bakeExit.t);
+        rollKnock();
+      } else if (useBake && bakePlayer) {
         if (bakeExit.t < 0) {
           // la tête de lecture suit le doigt (rattrapage rapide : les à-coups de la déchirure restent nets)
           bakePlay += (Math.min(1, tearProgress) - bakePlay) * (1 - Math.exp(-dt * 28));
@@ -3187,12 +4361,12 @@ export function createOpeningScene(): OpeningScene {
       } else if (tearStrip) {
         tearStrip.position.set(fly.t * 0.9, fly.t * 0.6, fly.t * 0.5);
         tearStrip.rotation.z = -fly.t * 0.9;
-        tearStrip.visible = style !== 'burn' && fly.t < 0.999;
+        tearStrip.visible = style !== 'idle' && !starring && fly.t < 0.999;
       }
       // (audit PERF1-17) lambeaux : plus d'écriture des 110 matrices ni d'envoi au GPU quand tous sont retombés
       let alive = false;
-      if (shreds && style !== 'burn') for (let i = 0; i < NSH && !alive; i++) alive = sh[i].life > 0;
-      if (shreds && style !== 'burn' && (alive || shredsDirty)) {
+      if (shreds && style !== 'idle') for (let i = 0; i < NSH && !alive; i++) alive = sh[i].life > 0;
+      if (shreds && style !== 'idle' && (alive || shredsDirty)) {
         shredsDirty = alive;
         for (let i = 0; i < NSH; i++) {
           const q = sh[i];
@@ -3211,7 +4385,7 @@ export function createOpeningScene(): OpeningScene {
         }
         shreds.instanceMatrix.needsUpdate = true;
       }
-      if (shreds) shreds.visible = style !== 'burn';
+      if (shreds) shreds.visible = style !== 'idle' && !rolling && !windowing && !icing;
       // défilement accéléré : retourne / range tout seul les cartes sous le seuil ; s'arrête sur les belles
       if (auto.minRank > 0 || auto.reveal) {
         const cur = order[cursor];
@@ -3219,11 +4393,9 @@ export function createOpeningScene(): OpeningScene {
         const admired = performance.now() >= autoHoldUntil;
         // (retours live 02, anti-spoil) « 4★ et + » : TOUTES les cartes se retournent seules, et la scène s'arrête APRÈS
         // une belle carte (avant : elle s'arrêtait face cachée devant une 4★+, ce qui l'annonçait)
-        if (phase === 'opened' && !autoWait && auto.jump && !auto.reveal && fastCard(cur)) (style === 'fan' ? jumpFan : jumpAhead)();
-        else if (phase === 'opened' && !autoWait && (auto.reveal ? admired : auto.minRank > 0)) {
-          if (style === 'fan') revealFan();
-          else revealCurrent();
-        } else if (phase === 'shown' && (!auto.reveal || performance.now() - shownAt >= REVEAL_DWELL_MS) && ((fastCard(cur) && (!auto.reveal || admired)) || (auto.reveal && !!slots[cur] && (slots[cur].rr.rank < 4 || admired)))) nextCard();
+        if (phase === 'opened' && !autoWait && auto.jump && !auto.reveal && fastCard(cur)) jumpAhead();
+        else if (phase === 'opened' && !autoWait && (auto.reveal ? admired : auto.minRank > 0)) revealCurrent();
+        else if (phase === 'shown' && (!auto.reveal || performance.now() - shownAt >= REVEAL_DWELL_MS) && ((fastCard(cur) && (!auto.reveal || admired)) || (auto.reveal && !!slots[cur] && (slots[cur].rr.rank < 4 || admired)))) nextCard();
         else if (phase === 'mythicHold' && auto.reveal && admired) advance();
       }
       shake.update(dt);
@@ -3237,9 +4409,7 @@ export function createOpeningScene(): OpeningScene {
         const t0 = 0.65; // le booster finit de se poser
         // (Éclipse : la fuite respire deux fois plus lentement, un peu plus fort)
         const env = sealedT < t0 ? 0 : Math.min(1, (sealedT - t0) / 0.6) * (0.55 + 0.2 * Math.sin((sealedT - t0) * (eclipse ? 0.9 : 1.8)));
-        const lk = env * (eclipse ? 0.5 + 0.2 * E.aura : 0.5);
-        if (style === 'burn') B.leak = Math.max(lk, hold * 0.55);
-        else B.leak = lk;
+        B.leak = env * (eclipse ? 0.5 + 0.2 * E.aura : 0.5);
       } else if (phase !== 'sealed') sealedT = -1;
       U.burn.value = B.burn;
       U.leak.value = B.leak;
@@ -3276,7 +4446,7 @@ export function createOpeningScene(): OpeningScene {
       dispK += ((display ? 1 : 0) - dispK) * (1 - Math.exp(-dt * 5));
       const pose = tiltPose(display ? 0.3 : 0.12);
       packRig.position.set(0, B.y + L.dispY * dispK + (display ? Math.sin(t * 1.1) * 0.012 : 0), B.z);
-      packRig.rotation.set(pose.x + (display ? Math.sin(t * 0.6) * 0.04 : 0), B.spin + pose.y + (display ? Math.sin(t * 0.4) * 0.12 : 0), tearShake.value * 0.004 - S.trem * 0.06 * (style === 'burn' ? 0 : 1));
+      packRig.rotation.set(pose.x + (display ? Math.sin(t * 0.6) * 0.04 : 0), B.spin + pose.y + (display ? Math.sin(t * 0.4) * 0.12 : 0), tearShake.value * 0.004 - S.trem * 0.06 * (style === 'idle' ? 0 : 1));
       packRig.scale.setScalar(B.s * (1 + (L.dispS - 1) * dispK) * (1 + packLift * 0.025));
       // roue verticale (ordinateur) : le grand booster est la pochette du milieu du tambour — il suit la roue
       for (const tw of twins) tw.rig.visible = false;
@@ -3400,6 +4570,7 @@ export function createOpeningScene(): OpeningScene {
         lastNdc.set(9, 9);
       }
       packLift += ((packHover || (phase === 'display' && sceneT < hintLiftUntil) ? 1 : 0) - packLift) * (1 - Math.exp(-dt * (packHover ? 10 : 7)));
+      if (packHover) liftByHint = false;
       // curseur : maintenir sur le booster scellé, toucher pour révéler, main sur une carte de l'éventail
       const cur = phase === 'sealed' ? (holding ? 'grabbing' : 'grab') : phase === 'opened' || phase === 'shown' ? 'pointer' : (phase === 'done' && hovered >= 0) || packHover ? 'pointer' : (display && reel?.cursor) || '';
       if (!ctx.overlay.hidden && ctx.canvas.style.cursor !== cur) ctx.canvas.style.cursor = cur;
@@ -3420,13 +4591,19 @@ export function createOpeningScene(): OpeningScene {
         tmpQ.slerp(packQ, f);
         cardsRig.quaternion.copy(tmpQ);
         cardsRig.position.copy(followPos).multiplyScalar(f);
-        cardsRig.scale.setScalar(1 + (packRig.scale.x - 1) * f);
+        // (27/11) Fenêtre : la pile sortie garde son avancée après le lâcher du sachet, jusqu'au rangement (R.k)
+        if (windowing) cardsRig.position.z += winKeep * R.k * (1 - f);
+        // (27/11) Retroussé, Fenêtre : la main lâche tôt (B.follow → 0), les cartes gardent l'échelle du sachet jusqu'au rangement
+        cardsRig.scale.setScalar(1 + (packRig.scale.x - 1) * (rolling || windowing || icing ? Math.max(f, R.s) : f));
       } else {
-        cardsRig.position.set(0, 0, 0);
-        cardsRig.scale.setScalar(1);
+        cardsRig.position.set(0, 0, windowing ? winKeep * R.k : 0);
+        cardsRig.scale.setScalar(rolling || windowing || icing ? 1 + (packRig.scale.x - 1) * R.s : 1);
       }
       const shk = fxk('shake');
       rig.position.set((shake.value * 0.004 + Math.sin(t * 61) * 0.002 * tr) * shk, (shake2.value * 0.004 + Math.sin(t * 47) * 0.002 * tr) * shk, 0);
+      // (27/11) Retroussé : le film retourné pend sous le sachet (≈ −1,2 unités du sachet à p = 1) ; s'il sortirait du
+      // bas de l'écran, toute la scène (sachet ET cartes) remonte avec la course, bornée, puis redescend au rangement
+      if (rolling && R.k > 0) rig.position.y += rollLift() * R.k;
       stage.camera.position.z = camBase * (1 - S.push);
       // décalage de l'image (vitrine sur ordinateur) : fenêtre de vue décalée, rayons et effets suivent tout seuls
       focusCur += (focusT - focusCur) * (1 - Math.exp(-dt * 6));
@@ -3440,9 +4617,8 @@ export function createOpeningScene(): OpeningScene {
         else stage.camera.setViewOffset(ctx.width, ctx.height, -focusCur, -focusCurY, ctx.width, ctx.height);
       }
       stage.scene.updateMatrixWorld();
-      // effets plein écran (onde de choc, aberration) : centrés sur la carte retournée de l'éventail, sinon sur la scène
-      if (style === 'fan' && focusSlot >= 0 && slots[focusSlot]) proj.copy(slots[focusSlot].mesh.position).applyMatrix4(cardsRig.matrixWorld).project(stage.camera);
-      else proj.set(0, 0, 0).applyMatrix4(rig.matrixWorld).project(stage.camera);
+      // effets plein écran (onde de choc, aberration) : centrés sur la scène
+      proj.set(0, 0, 0).applyMatrix4(rig.matrixWorld).project(stage.camera);
       U.center.value.set(proj.x * 0.5 + 0.5, 0.5 - proj.y * 0.5);
       /*
        * (audit PERF1-07) Téléphone, vitrine au repos (le booster ne fait que flotter, personne ne le touche, rien ne
@@ -3452,7 +4628,9 @@ export function createOpeningScene(): OpeningScene {
       const tx = ctx.input.tiltX, ty = ctx.input.tiltY;
       const tiltMoving = Math.abs(tx - lastTilt.x) + Math.abs(ty - lastTilt.y) > 0.004;
       lastTilt.set(tx, ty);
-      const calm = ctx.quality === 'mobile' && phase === 'display' && !ctx.input.down && !tiltMoving && !spinTl?.isActive() && !tl?.isActive() && Math.abs(dispK - 1) < 0.01 && Math.abs(focusCur - focusT) < 0.5 && packLift < 0.01;
+      // (audit perf V3 n°4) le soulèvement de l'invite (+2,5 % en ≈ 1,2 s, toutes les 5,2 s) reste en demi-cadence : même
+      // courbe, même temps réel ; il annulait le calme 23 % du temps (salves pleine cadence mesurées au téléphone)
+      const calm = ctx.quality === 'mobile' && phase === 'display' && !ctx.input.down && !tiltMoving && !spinTl?.isActive() && !tl?.isActive() && Math.abs(dispK - 1) < 0.01 && Math.abs(focusCur - focusT) < 0.5 && (packLift < 0.01 || (liftByHint && !packHover));
       feedArts();
       // roue des boosters (téléphone) : posée juste avant le rendu ; une roue qui tourne = pas d'image sautée
       if (wheel3d) {
@@ -3462,22 +4640,41 @@ export function createOpeningScene(): OpeningScene {
       if (!calm || wheelDirty) calmSkip = 0;
       if (!calm || wheelDirty || (calmSkip++ & 1) === 0) post.render();
       wheelDirty = false;
+      // (V3 lot 04) badges DOM de l'éventail final : prévenus seulement quand une carte a bougé à l'écran (matrices de
+      // l'image qui vient d'être rendue → badges et cartes dans la même image)
+      if (api.onFanMove && phase === 'done' && slots.length) {
+        const rects = api.fanRects();
+        if (rects) {
+          let moved = fanSig.length !== rects.length * 4;
+          for (let k = 0; k < rects.length; k++) {
+            const r = rects[k], o = k * 4;
+            if (fanSig[o] !== r.x || fanSig[o + 1] !== r.y || fanSig[o + 2] !== r.w || fanSig[o + 3] !== r.h) {
+              moved = true;
+              fanSig[o] = r.x;
+              fanSig[o + 1] = r.y;
+              fanSig[o + 2] = r.w;
+              fanSig[o + 3] = r.h;
+            }
+          }
+          if (moved) {
+            fanSig.length = rects.length * 4;
+            api.onFanMove(rects);
+          }
+        }
+      } else if (fanSig.length) fanSig.length = 0;
     },
     resize(w, h) {
       stage.fit(w, h);
       camBase = stage.camera.position.z;
       layout(w, h);
-      // (audit UX2-12) rotation / redimensionnement pendant l'ouverture : éventail final, éventail du World Pack et
-      // rangée du bas reprennent leurs places pour le nouvel écran (au lieu de rester sur l'ancienne mise en page)
+      // (audit UX2-12) rotation / redimensionnement pendant l'ouverture : éventail final et rangée du bas reprennent
+      // leurs places pour le nouvel écran (au lieu de rester sur l'ancienne mise en page)
       if (!slots.length || !order.length) return;
       const re = sideline(gsap.timeline());
       if (phase === 'done') {
         const places = finalPlaces();
         order.forEach((si, k) => re.to(slots[si].p, { ...places[k], duration: 0.3, ease: EASE.glide }, 0));
-      } else if (style === 'fan' && (phase === 'opened' || phase === 'mythicHold')) {
-        const lay = fanLayout();
-        order.forEach((si, k) => k !== cursor - 1 || phase === 'opened' ? re.to(slots[si].p, { ...lay[k], duration: 0.3, ease: EASE.glide }, 0) : null);
-      } else if (style === 'burn' || style === 'tear') {
+      } else {
         // cartes déjà rangées (pas pendant le retrait final : elles sortent de l'écran)
         const lastUp = cursor === order.length - 1;
         if (!lastUp && (phase === 'opened' || phase === 'shown')) for (let j = 0; j < cursor; j++) re.to(slots[order[j]].p, { ...rowPlace(j), duration: 0.3, ease: EASE.glide }, 0);

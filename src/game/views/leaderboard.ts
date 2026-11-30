@@ -7,8 +7,8 @@ import { framed, titleHtml } from '../cosmeticArt';
 import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
 import { errMsg, esc, fmtN, fmtPct, h, plural, toast } from '../ui';
 import { friendBtn } from './friends';
-import { reducedMotion } from '../../core/motion';
 import '../progression.css';
+import { onUniqueTitles, utag } from '../uniqueTitle';
 
 /**
  * CLASSEMENT entre nous — composant partagé par la page #/classement (onglet de la navigation) et l'onglet Classement
@@ -43,9 +43,9 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
   const el = h('div', 'lb-wrap');
   el.innerHTML = `
     <div class="seg lb-boards">${BOARDS().map((b) => `<button data-b="${b.id}"${b.id === 'pct' ? ' class="on"' : ''}>${b.label}</button>`).join('')}</div>
-    <div class="seg lb-scope" role="group" aria-label="${tr('lb.scopeA')}" hidden><button type="button" data-s="all" class="on" aria-pressed="true">${tr('lb.scopeAll')}</button><button type="button" data-s="friends" aria-pressed="false">${tr('lb.scopeFriends')}</button></div>
+    <div class="lb-filt" hidden><button class="chip" data-f="friends" aria-pressed="false">${tr('lb.fFriends')}</button></div>
     <div class="lb-season" hidden></div>
-    <div class="lb-mine" hidden role="button" tabindex="0" aria-label="${tr('lb.goMine')}"></div>
+    <div class="lb-mine" hidden></div>
     <div class="lb-podium"></div>
     <div class="lb-list"></div>
     <div class="lb-past" hidden></div>`;
@@ -53,28 +53,33 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
   const mineEl = el.querySelector<HTMLElement>('.lb-mine')!;
   const listEl = el.querySelector<HTMLElement>('.lb-list')!;
   let board: Board = 'pct';
-  let scope: 'all' | 'friends' = 'all'; // (v2.1.34) « Tous / Amis » : amis = backend.state.social.friends + moi, rangs réels gardés
-  const scopeEl = el.querySelector<HTMLElement>('.lb-scope')!;
-  scopeEl.querySelectorAll<HTMLButtonElement>('[data-s]').forEach((b) =>
-    b.addEventListener('click', () => {
-      scope = b.dataset.s as 'all' | 'friends';
-      scopeEl.querySelectorAll<HTMLButtonElement>('[data-s]').forEach((x) => (x.classList.toggle('on', x === b), x.setAttribute('aria-pressed', String(x === b))));
-      shell?.sfx.tick(1.2, 0.04);
-      render();
-    }),
-  );
-  // (v2.1.34) toucher le bandeau « tu es Xe » : défile jusqu'à ma ligne et l'éclaire (animation = jetons de motion)
+  /** (V3) filtre « Amis » : moi + mes amis, d'après `state.social` déjà en mémoire (aucun appel de plus) */
+  let onlyFriends = false;
+  const filtEl = el.querySelector<HTMLElement>('.lb-filt')!;
+  const filtBtn = filtEl.querySelector<HTMLButtonElement>('button')!;
+  filtBtn.addEventListener('click', () => {
+    onlyFriends = !onlyFriends;
+    filtBtn.classList.toggle('on', onlyFriends);
+    filtBtn.setAttribute('aria-pressed', String(onlyFriends));
+    render();
+  });
+  /** (V3) « tu es Xe » : fait défiler jusqu'à ma ligne et la met en évidence (tout le classement est affiché : elle y est toujours) */
   const goMine = () => {
-    const row = el.querySelector<HTMLElement>('.lb-pd.is-me, .lb-row.is-me');
-    if (!row) return;
-    row.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
-    row.classList.remove('lb-flash');
-    void row.offsetWidth;
-    row.classList.add('lb-flash');
-    row.addEventListener('animationend', () => row.classList.remove('lb-flash'), { once: true });
+    const t = podiumEl.querySelector<HTMLElement>('.is-me') ?? listEl.querySelector<HTMLElement>('.lb-row.is-me');
+    if (!t) return;
+    t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    t.classList.remove('lb-flash');
+    void t.offsetWidth; // (relance l'animation si on retouche)
+    t.classList.add('lb-flash');
+    t.addEventListener('animationend', () => t.classList.remove('lb-flash'), { once: true });
   };
+  mineEl.setAttribute('role', 'button');
+  mineEl.tabIndex = 0;
+  mineEl.title = tr('lb.goMine');
   mineEl.addEventListener('click', goMine);
-  mineEl.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), goMine()));
+  mineEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') (e.preventDefault(), goMine());
+  });
   let rows: LeaderRow[] | null = null;
   /** (11/11) saisons mensuelles : la saison en cours et l'historique des podiums */
   let season: SeasonBoard | null = null;
@@ -150,18 +155,29 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
         .join('');
   }
 
+  onUniqueTitles(() => el.isConnected && render());
+  // (29/11) amis chargés après le 1er affichage : le filtre n'apparaissait qu'en revenant sur la page — redessine
+  // seulement quand sa visibilité change (onChange tombe souvent)
+  backend.onChange((st) => {
+    const can = !!st.user?.id && st.social.ready && st.social.friends.length > 0;
+    if (el.isConnected && can === filtEl.hidden) render();
+  });
   function render() {
     requestAnimationFrame(markOvf);
     renderSeason();
     const b = BOARDS().find((x) => x.id === board)!;
-    const sorted = [...(rows ?? [])].sort((x, y) => b.value(y) - b.value(x) || x.name.localeCompare(y.name, locale()));
     const me = backend.state.user?.id;
+    const soc = backend.state.social;
+    const canFriends = !!me && soc.ready && soc.friends.length > 0;
+    filtEl.hidden = !canFriends;
+    const fids = new Set(canFriends ? soc.friends.map((f) => f.userId) : []);
+    // filtre Amis : classement refait entre moi et mes amis (rangs et écarts comptés dans ce groupe)
+    const sorted = [...(rows ?? [])]
+      .filter((r) => !(onlyFriends && canFriends) || r.id === me || fids.has(r.id))
+      .sort((x, y) => b.value(y) - b.value(x) || x.name.localeCompare(y.name, locale()));
     podiumEl.replaceChildren();
     listEl.replaceChildren();
     mineEl.hidden = true;
-    const fr = new Set(backend.state.social.friends.map((f) => f.userId)); // (amis réels : state.friends = tout le club)
-    scopeEl.hidden = !me || !fr.size;
-    const friendsOnly = scope === 'friends' && !scopeEl.hidden;
     if (!rows) return void (podiumEl.innerHTML = '<div class="muted">' + tr('common.loading2') + '</div>');
     // (13/11) ta place, et ce qu'il manque pour passer devant le joueur juste au-dessus
     const mi = me ? sorted.findIndex((r) => r.id === me) : -1;
@@ -174,11 +190,9 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
         ahead ? tr('lb.toPass', { gap: b.gap(ahead, r), name: esc(ahead.name) }) : behind ? tr('lb.behind', { name: esc(behind.name), gap: b.gap(r, behind) }) : ''
       }</small></span><span class="lb-mine-v">${b.unit(r)}</span>`;
     }
-    const topV = Math.max(1e-9, b.value(sorted[0]));
-    // (v2.1.34) filtre Amis : on garde le rang réel (index dans le classement complet), sans podium
-    const ranked = sorted.map((r, i) => ({ r, i })).filter(({ r }) => !friendsOnly || r.id === me || fr.has(r.id));
-    const pctOf = (r: LeaderRow) => Math.max(2, Math.min(100, (b.value(r) / topV) * 100)).toFixed(1);
     if (!sorted.length) return void (podiumEl.innerHTML = '<div class="muted">' + tr('lb.nobody') + '</div>');
+    const topV = Math.max(1e-9, b.value(sorted[0]));
+    const pctOf = (r: LeaderRow) => Math.max(2, Math.min(100, (b.value(r) / topV) * 100)).toFixed(1);
     // podium : toujours 3 places de même gabarit, dans l'ordre 2e – 1er – 3e (places vides si moins de 3 joueurs)
     const row = h('div', 'lb-pd-row');
     for (const i of [1, 0, 2]) {
@@ -192,7 +206,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       }
       const a = h('a', `lb-pd p${i + 1}${r.id === me ? ' is-me' : ''}`);
       a.href = `#/profil/${encodeURIComponent(r.id)}`;
-      a.innerHTML = `<span class="lb-pd-rank">${i + 1}</span>${ava(r)}<b>${esc(r.name)}</b>${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span><i class="lb-pd-step" aria-hidden="true"></i>`;
+      a.innerHTML = `<span class="lb-pd-rank">${i + 1}</span>${ava(r)}<b>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span><i class="lb-pd-step" aria-hidden="true"></i>`;
       // bouton ami (lot A2) sous la place du podium, hors du lien
       // retours live 02 (bug 3) : TOUTES les places ont la même case sous la carte — le bouton « + Ami » ou, pour moi
       // (on ne s'ajoute pas soi-même) / hors connexion, un emplacement vide de même hauteur → podium toujours aligné
@@ -201,14 +215,15 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       cell.insertAdjacentHTML('beforeend', friendBtn(backend, r.id, r.name, 'row') || SLOT);
       row.append(cell);
     }
-    if (!friendsOnly) podiumEl.append(row);
+    podiumEl.append(row);
     // la liste reprend APRÈS le podium (les 3 premiers n'y sont plus répétés : audit UX3-17)
-    for (const { r, i } of ranked) {
-      if (!friendsOnly && i < 3) continue;
+    for (const [i, r] of sorted.entries()) {
+      if (i < 3) continue;
       const line = h('a', `lb-row${r.id === me ? ' is-me' : ''}${i < 3 ? ` top${i + 1}` : ''}`);
       line.href = `#/profil/${encodeURIComponent(r.id)}`;
+      if (r.id === me) line.dataset.me = '1';
       const t = titleOf(r.cosmetics.title);
-      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span>${esc(r.name)}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
+      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span>${esc(r.name)}${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
       // bouton ami (lot A2) à côté de la ligne — pas dedans : un bouton dans un lien n'est ni valide ni accessible
       const fb = friendBtn(backend, r.id, r.name, 'row');
       if (!fb) listEl.append(line);
@@ -219,7 +234,6 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
         listEl.append(wrap);
       }
     }
-    if (friendsOnly && !ranked.some(({ r }) => r.id !== me)) listEl.insertAdjacentHTML('beforeend', '<div class="muted lb-note">' + tr('lb.noFriends') + '</div>');
     if (b.id === 'pct') listEl.insertAdjacentHTML('beforeend', '<div class="muted lb-note">' + tr('lb.king') + '</div>');
     if (b.id === 'season' && !season?.current) listEl.replaceChildren();
   }

@@ -5,8 +5,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { api } from './_generated/api';
 import schema from './schema';
 import { THEMES } from '../src/core/sets/themes';
-import { GUARANTEED_WEIGHTS, SLOT_WEIGHTS, STAR_RARITIES } from '../src/core/dropRates';
-import { checkEvent, demoEvent, eventCards, fmtLeft, liveEvent } from '../src/core/events';
+import { EVENT_GUARANTEED_WEIGHTS, EVENT_SLOT_WEIGHTS, STAR_RARITIES } from '../src/core/dropRates';
+import { EVENT_CAP, SUB_EXTRA_EVENT_PACKS, checkEvent, demoEvent, eventCapOf, eventCards, fmtLeft, liveEvent } from '../src/core/events';
 import { cardPackChance, isValidPackRequest, rollPackEx, type PackRequest } from '../src/core/packRoll';
 import { PITY_LIMIT } from '../src/core/pity';
 
@@ -50,7 +50,24 @@ describe('booster du moment : règles pures', () => {
     expect(isValidPackRequest({ kind: 'theme', event: { id: 'vide' } })).toBe(false);
   });
 
-  test('mêmes taux par étoile que les autres boosters (emplacements 1-4 et garanti)', () => {
+  test('(30/11) taux propres au booster d\'événement : 6★ 2 %, 5★ 4 %, 4★ 10 % des cartes tirées', () => {
+    for (const w of [EVENT_SLOT_WEIGHTS, EVENT_GUARANTEED_WEIGHTS]) expect(STAR_RARITIES.reduce((a, r) => a + w[r], 0)).toBeCloseTo(100, 9);
+    const share = (r: (typeof STAR_RARITIES)[number]) => (4 * EVENT_SLOT_WEIGHTS[r] + EVENT_GUARANTEED_WEIGHTS[r]) / 5;
+    expect(share('mythic')).toBeCloseTo(2, 9);
+    expect(share('legendary')).toBeCloseTo(4, 9);
+    expect(share('epic')).toBeCloseTo(10, 9);
+    expect(EVENT_GUARANTEED_WEIGHTS.common + EVENT_GUARANTEED_WEIGHTS.uncommon).toBe(0);
+  });
+
+  test('(30/11) réserve d\'événement : 3, 5 pour un abonné ou un admin', () => {
+    const now = Date.now();
+    expect(eventCapOf({}, now)).toBe(EVENT_CAP);
+    expect(eventCapOf({ subUntil: now + H }, now)).toBe(EVENT_CAP + SUB_EXTRA_EVENT_PACKS);
+    expect(eventCapOf({ isAdmin: true }, now)).toBe(EVENT_CAP + SUB_EXTRA_EVENT_PACKS);
+    expect(eventCapOf({ isAdmin: true, subUntil: now + H }, now)).toBe(5);
+  });
+
+  test('tirage aux taux du booster d\'événement (emplacements 1-4 et garanti)', () => {
     const rand = seeded(11);
     const N = 30_000;
     const free: Record<string, number> = {};
@@ -66,8 +83,8 @@ describe('booster du moment : règles pures', () => {
       });
     }
     for (const r of STAR_RARITIES) {
-      expect(Math.abs((free[r] ?? 0) / (4 * N) - SLOT_WEIGHTS[r] / 100)).toBeLessThan(0.012);
-      expect(Math.abs((sure[r] ?? 0) / N - GUARANTEED_WEIGHTS[r] / 100)).toBeLessThan(0.012);
+      expect(Math.abs((free[r] ?? 0) / (4 * N) - EVENT_SLOT_WEIGHTS[r] / 100)).toBeLessThan(0.012);
+      expect(Math.abs((sure[r] ?? 0) / N - EVENT_GUARANTEED_WEIGHTS[r] / 100)).toBeLessThan(0.012);
     }
     expect(free.secret ?? 0).toBe(0);
     expect(sure.secret ?? 0).toBe(0);
@@ -94,7 +111,8 @@ describe('booster du moment : règles pures', () => {
     expect(checkEvent({ ...ok, endAt: now + 90 * 24 * H })).toMatch(/60 jours/);
     expect(checkEvent({ ...ok, name: 'x' })).toMatch(/nom/);
     expect(checkEvent({ ...ok, accent: 'rouge' })).toMatch(/Couleur/);
-    expect(checkEvent({ ...ok, subthemes: [], cards: [] })).toMatch(/vide/);
+    // (30/11) un booster sans cartes est accepté (« BIENTÔT » à la boutique, ouverture refusée : ligne 50)
+    expect(checkEvent({ ...ok, subthemes: [], cards: [] })).toBeNull();
     const list = [{ startAt: now - H, endAt: now + H }, { startAt: now + 2 * H, endAt: now + 3 * H }];
     expect(liveEvent(list, now)).toBe(list[0]);
     expect(liveEvent(list, now + 1.5 * H)).toBeNull();
@@ -119,6 +137,27 @@ describe('booster du moment : serveur', () => {
     expect(log.map((l) => [l.byName, l.action])).toEqual([['hugo', 'evenement']]);
   });
 
+  test('(30/11) sans cartes : visible, ouverture refusée, pas d’annonce ; cartes ajoutées : annonce et ouverture', async () => {
+    vi.useFakeTimers();
+    const { t, alice, tom } = await setup();
+    const now = Date.now();
+    const empty = { ...base(now + H, now + 48 * H), subthemes: [], cards: [] };
+    const { id } = await t.mutation(api.events.adminSave, { sessionToken: tom.token, ...empty });
+    await t.mutation(api.events.adminStartNow, { sessionToken: tom.token, id });
+    vi.advanceTimersByTime(10);
+    await t.finishInProgressScheduledFunctions();
+    expect(await t.query(api.events.current, {})).toHaveLength(1);
+    expect((await t.run((ctx) => ctx.db.get(id)))!.notifiedAt).toBeUndefined();
+    await expect(t.mutation(api.packs.preparePack, { sessionToken: alice.token, eventId: id })).rejects.toThrow();
+    const ev = (await t.run((ctx) => ctx.db.get(id)))!;
+    await t.mutation(api.events.adminSave, { sessionToken: tom.token, ...base(ev.startAt, ev.endAt), id });
+    vi.advanceTimersByTime(10);
+    await t.finishInProgressScheduledFunctions();
+    expect((await t.run((ctx) => ctx.db.get(id)))!.notifiedAt).toBeDefined();
+    await expect(t.mutation(api.packs.preparePack, { sessionToken: alice.token, eventId: id })).resolves.toMatchObject({ eventId: id });
+    vi.useRealTimers();
+  });
+
   test('à venir : invisible et refusé ; avancé : visible, tiré, crédité ; terminé : refusé', async () => {
     vi.useFakeTimers();
     const { t, alice, tom } = await setup();
@@ -141,11 +180,18 @@ describe('booster du moment : serveur', () => {
     expect(pack.themeId).toBeUndefined();
     const ids = new Set(eventCards(content).map((c) => c.id));
     for (const c of pack.cards) expect(ids.has(c.cardId)).toBe(true);
-    expect((await t.run((ctx) => ctx.db.get(alice.userId)))!.packBalance).toBe(9); // coût : 1 booster de la réserve
+    // (V3, packs événement) coût : 1 booster de la réserve DE L'ÉVÉNEMENT (booster de lancement), la normale ne bouge pas
+    const al = (await t.run((ctx) => ctx.db.get(alice.userId)))!;
+    expect(al.packBalance).toBe(10);
+    expect(al.ev).toMatchObject({ id, n: 0 });
+    await expect(t.mutation(api.packs.preparePacks, { sessionToken: alice.token, eventId: id, count: 2 })).resolves.toHaveLength(1); // seul le scellé revient
     await t.mutation(api.packs.revealPack, { sessionToken: alice.token, packId: pack._id });
     const inv = await t.run((ctx) => ctx.db.query('inventory').collect());
     expect(inv.reduce((a, r) => a + r.count, 0)).toBe(5);
+    await expect(t.mutation(api.packs.preparePack, { sessionToken: alice.token, eventId: id })).rejects.toThrow(/⟦(packs\.4)[⟧{]/);
 
+    // 1 par heure, 3 au plus : 5 h plus tard, 3 en réserve
+    vi.advanceTimersByTime(5 * H);
     // série ×3 : même événement
     const series = await t.mutation(api.packs.preparePacks, { sessionToken: alice.token, eventId: id, count: 3 });
     expect(series).toHaveLength(3);

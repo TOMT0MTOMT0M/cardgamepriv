@@ -1,14 +1,17 @@
 import { fe } from '../src/core/errors';
+import { packCapOf, regenOf } from '../src/core/abo';
+import { eventCapOf } from '../src/core/events';
 import { v, ConvexError } from 'convex/values';
 import { mutation, query } from './_generated/server';
 import type { Doc } from './_generated/dataModel';
 import { getUserByToken, requireUser } from './auth';
-import { PACK_CAP, PACK_REGEN_MS, applyRegen } from '../src/core/packRegen';
+import { PACK_CAP, PACK_REGEN_MS } from '../src/core/packRegen';
 import { STREAK_REWARD, claimStreak as claimStreakState, streakClaimable, touchStreak } from '../src/core/streak';
 import { catalogEntry } from '../src/core/sets/themes';
 import { presenceOf, syncPresence, cosOf } from './presence';
 import { setWish } from './wishes';
 import { FAM_ROW, WISH_FAMS_MAX, famKeyValid } from '../src/core/wishFams';
+import { ONLINE_MS, SEEN_EVERY_MS } from '../src/core/online';
 
 /** Taille maximale de la liste d'envies. */
 export const WISHLIST_MAX = 300;
@@ -17,14 +20,18 @@ export const WISHLIST_MAX = 300;
  * n'écrit `lastSeenAt` qu'au plus toutes les 4 min : chaque écriture sur le joueur ré-exécutait toutes ses requêtes
  * (profil, économie, missions…) et celles de tout le club (amis, classement) — 75 % de la lecture de base du mois.
  */
-export const SEEN_EVERY_MS = 4 * 60 * 1000;
-const ONLINE_WINDOW_MS = 6 * 60 * 1000;
+// (V3, piste 10) 4 → 10 min, « en ligne » 6 → 12 min : SEEN_EVERY_MS et ONLINE_MS dans src/core/online.ts
+const ONLINE_WINDOW_MS = ONLINE_MS;
 
 /** Ce que `users.me` renvoie d'un joueur (aussi dans `session.get`, audit 12/11 E1-08). */
 export function meView(user: Doc<'users'>, now: number) {
   // recharge : 1 booster / 5 min, 15 max (calcul paresseux, rien n'est écrit ici ; le client refait le calcul chaque seconde)
-  const packRegenAt = user.packRegenAt ?? user.lastSeenAt;
-  const regen = applyRegen(user.packBalance, packRegenAt, now, user.regenBoostUntil);
+  const stored = user.packRegenAt ?? user.lastSeenAt;
+  const regen = regenOf(user, now);
+  // (revue 30/11) abonnement fini depuis le dernier calcul : le client (plafond 15) repart de la réserve calculée par
+  // morceaux (regenOf), pas de la réserve stockée — sinon il afficherait jusqu'à 5 boosters de moins
+  const split = (user.subUntil ?? 0) > stored && (user.subUntil ?? 0) <= now;
+  const packRegenAt = split ? regen.regenAt : stored;
 
   // (perf : plus de lecture de tout l'inventaire ici — cette requête est ré-exécutée à chaque battement de cœur et
   // à chaque carte gagnée ; les compteurs « cartes uniques / au total » du HUD du labo viennent de myCollection)
@@ -37,11 +44,12 @@ export function meView(user: Doc<'users'>, now: number) {
     avatarUrl: user.avatarUrl,
     packBalance: regen.balance,
     /** réserve stockée + départ de la recharge : le client recalcule avec applyRegen() */
-    packStored: user.packBalance,
+    packStored: split ? regen.balance : user.packBalance,
     packRegenAt,
     /** (ouverture 07/11) recharge ×2 jusqu'à cet instant (absent : pas de boost) */
     boostUntil: user.regenBoostUntil && user.regenBoostUntil > now ? user.regenBoostUntil : undefined,
-    packCap: PACK_CAP,
+    /** (20/11) 15, ou 20 pour un abonné (src/core/abo.ts) */
+    packCap: packCapOf(user, now),
     packRegenMs: PACK_REGEN_MS,
     nextPackAt: regen.nextAt,
     totalPacksOpened: user.totalPacksOpened,
@@ -49,8 +57,11 @@ export function meView(user: Doc<'users'>, now: number) {
     canClaimDaily: false,
     // (audit 12/11, E1-10) réserve pleine : valeur stable (avant : `now`, donc un résultat différent à chaque ré-exécution)
     nextDailyClaimAt: regen.nextAt ?? packRegenAt,
-    /** pity 6★ (src/core/pity.ts) */
-    pityCount: user.pityCount ?? 0,
+    /** pity 6★ (src/core/pity.ts) — (V3, piste 9) celui d'avant un booster scellé d'avance pas encore ouvert (anti-spoil) */
+    pityCount: user.pityHold && user.pityHold.raw === (user.pityCount ?? 0) ? user.pityHold.shown : user.pityCount ?? 0,
+    /** (V3, packs événement) réserve du booster d'événement telle qu'enregistrée (le client la recalcule : eventRegen) */
+    ev: user.ev ? { id: user.ev.id as string, n: user.ev.n, at: user.ev.at, ahead: user.ev.ahead } : undefined,
+    evCap: eventCapOf(user, now),
     wishlist: user.wishlist ?? [],
     wishFams: user.wishFams ?? [],
     /** (refonte des échanges 11/11) cartes protégées : jamais proposées (convex/deals.ts) */
@@ -74,6 +85,8 @@ export function meView(user: Doc<'users'>, now: number) {
     guideSeen: !!user.guideSeenAt,
     /** (13/11) tour des nouveautés V2 déjà joué */
     v2TourSeen: !!user.v2TourSeenAt,
+    /** (30/11) tour des nouveautés V3 déjà joué (views/guide.ts, armV3Tour) */
+    v3TourSeen: !!user.v3TourSeenAt,
     /** (15/11) déjà amené d'office à « Personnaliser mon profil » */
     atelierSeen: !!user.atelierSeenAt,
     /** (13/11) testeur du lien V2 (variable V2_TESTERS du staging : pseudos séparés par des virgules) — pas l'équipe */
@@ -148,7 +161,7 @@ export const claimStreak = mutation({
     const streak = touchStreak(user.streak, now) ?? user.streak;
     const r = claimStreakState(streak);
     if (typeof r === 'string') throw new ConvexError(r);
-    const regen = applyRegen(user.packBalance, user.packRegenAt ?? user.lastSeenAt, now, user.regenBoostUntil);
+    const regen = regenOf(user, now);
     await ctx.db.patch(user._id, { streak: r, packBalance: regen.balance + STREAK_REWARD, packRegenAt: regen.regenAt });
     return { reward: STREAK_REWARD };
   },
@@ -247,7 +260,8 @@ export const markGuideSeen = mutation({
     const u = await requireUser(ctx, sessionToken);
     // (13/11) un compte tout neuf a sa visite guidée : le tour des nouveautés V2 ne le concerne pas
     // (15/11) ni le passage d'office par « Personnaliser » : il n'a encore rien à équiper
-    if (!u.guideSeenAt) await ctx.db.patch(u._id, { guideSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now(), atelierSeenAt: u.atelierSeenAt ?? Date.now() });
+    // (30/11) ni le tour des nouveautés V3
+    if (!u.guideSeenAt) await ctx.db.patch(u._id, { guideSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now(), v3TourSeenAt: u.v3TourSeenAt ?? Date.now(), atelierSeenAt: u.atelierSeenAt ?? Date.now() });
   },
 });
 
@@ -271,6 +285,15 @@ export const markV2TourSeen = mutation({
   handler: async (ctx, { sessionToken }) => {
     const u = await requireUser(ctx, sessionToken);
     if (!u.v2TourSeenAt) await ctx.db.patch(u._id, { v2TourSeenAt: Date.now() });
+  },
+});
+
+/** (30/11) Le tour des nouveautés V3 a démarré : il ne se rejouera plus sur ce compte (il remplace aussi celui de la V2). */
+export const markV3TourSeen = mutation({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, { sessionToken }) => {
+    const u = await requireUser(ctx, sessionToken);
+    if (!u.v3TourSeenAt) await ctx.db.patch(u._id, { v3TourSeenAt: Date.now(), v2TourSeenAt: u.v2TourSeenAt ?? Date.now() });
   },
 });
 

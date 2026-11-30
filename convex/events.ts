@@ -136,7 +136,8 @@ export const adminSave = mutation({
     await schedule(ctx, id);
     const n = eventCards({ subthemes, cards }).length;
     await log(ctx, me, prev ? 'evenement-modif' : 'evenement', `« ${name} » · ${n} cartes · ${contentLabel({ subthemes, cards })} · ${fmtSpan(a.startAt, a.endAt)}`, name);
-    return { id, msg: prev ? `« ${name} » enregistré.` : `« ${name} » créé (${n} cartes).` };
+    const empty = n ? '' : ' Sans cartes : « BIENTÔT » à la boutique, annonce aux joueurs quand tu ajoutes les cartes.'; // i18n-ok (tableau de bord de l'équipe)
+    return { id, msg: (prev ? `« ${name} » enregistré.` : `« ${name} » créé (${n} cartes).`) + empty };
   },
 });
 
@@ -206,6 +207,9 @@ export const tick = internalMutation({
       return;
     }
     if (e.startAt !== at || e.notifiedAt || e.endAt <= now) return;
+    // (30/11) booster encore sans cartes : pas d'annonce. Elle part quand l'équipe ajoute les cartes (adminSave →
+    // schedule → tick tout de suite, `notifiedAt` toujours vide).
+    if (!eventCards(e).length) return void (await ctx.db.patch(id, { tickAt: now, startJob: undefined }));
     await ctx.db.patch(id, { tickAt: now, notifiedAt: now, startJob: undefined });
     try {
       await ctx.runMutation(internal.push.announce, {

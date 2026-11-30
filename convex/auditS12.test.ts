@@ -32,7 +32,7 @@ describe('S12 — migrations par pages', () => {
     await t.finishAllScheduledFunctions(vi.runAllTimers);
     expect((await t.run((ctx) => ctx.db.get(lastId)))!.offered[0].rarity).toBe('rare');
     // idempotent, et le 2e temps de la purge passe aussi par pages
-    expect(await t.mutation(internal.migrations.resyncRaritiesOpen, {})).toEqual({ trades: 0, listings: 0, offers: 0, market: 0 });
+    expect(await t.mutation(internal.migrations.resyncRaritiesOpen, {})).toEqual({ trades: 0, listings: 0, offers: 0, market: 0, auctions: 0 });
     expect((await countReads(t as never, migrations.purgeCardsDeals, {})).reads.scanned.trades).toBe(400);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
     vi.useRealTimers();

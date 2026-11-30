@@ -89,6 +89,8 @@ export interface LayerOptions {
 
 /** biais de niveau de détail des calques couleur (audit 06/11) — voir cardLayers */
 export const MIP_BIAS = float(-0.5);
+/** (30/11) gain de l'illustration sur la carte 3D, pour retrouver la luminosité de la vignette 2D (voir cardLayers) */
+export const ART_GAIN = 1.15;
 
 /**
  * Preset « DOUBLE FACE » (07/11, carte KCDQ Teto) : de face, la première illustration ; en penchant la carte vers la
@@ -144,6 +146,12 @@ export function cardLayers(art: CardArt, depths: LayerDepths = DEFAULT_DEPTHS, u
   let col: N = bg.rgb.mul(ao);
   col = mix(col, sj.rgb.mul(mix(float(0.7), float(1), ao)), sj.a);
   col = mix(col, fg.rgb, fg.a);
+  // (30/11, Tom + Hugo : « l'image de la carte en 3D est plus sombre que dans la collection ») la face est éclairée
+  // (lumière clé 1,2 / π + environnement, vernis) puis compressée par NeutralToneMapping (−0,04 sur tous les tons) :
+  // l'illustration perdait ≈ 15 % de lumière face à la vignette 2D. Gain sur l'ILLUSTRATION seulement (fond, sujet,
+  // premier plan) ; le cadre de rareté, mélangé juste après, ne bouge pas. Les hautes lumières restent compressées
+  // par le tone mapping (pas de blanc brûlé).
+  col = col.mul(ART_GAIN);
   const win = fr.a.oneMinus();
   col = mix(col, fr.rgb, fr.a);
   return { color: col, window: win, frame: fr, bg, subject: sj, fg, masks, fx, view: V, uvAt, ao, ...(lens ? { lens } : {}) };
@@ -170,46 +178,16 @@ export function createEdgeMaterial(paper = '#e8e2d4', core = '#1d1b1a', opts: { 
 }
 
 /**
- * Dos de carte (retours 06/11) : ALUMINIUM BROSSÉ — métal partout, reflet anisotrope (allongé dans le sens du
- * brossage), gravures CNC en creux mates (R du masque) avec leur relief (G). Aucun vernis plastique.
- * `opts.paper` : l'ancien rendu papier + or (labo).
+ * Dos de carte (V3, 30/11) : dos unique « Autocollant » (core/art/back.ts) — encre satinée, comme celle des sachets.
+ * Matériau au plus simple : UNE lecture de texture, pas de métal, pas de relief, pas d'anisotropie ni de reflet calculé
+ * par pixel (l'ancien dos alu : 2 textures, relief, anisotropie, velours, guillochis).
  */
-export function createBackMaterial(back: BackArt, opts: { foil?: number; paper?: boolean } = {}): MeshPhysicalNodeMaterial {
-  const m = new MeshPhysicalNodeMaterial();
+export function createBackMaterial(back: BackArt): MeshStandardNodeMaterial {
+  const m = new MeshStandardNodeMaterial();
   const c = texture(back.color).bias(MIP_BIAS);
-  const mk = texture(back.masks);
-  if (opts.paper) {
-    const foil = mk.r.mul(opts.foil ?? 1);
-    m.colorNode = c.rgb;
-    m.metalnessNode = foil.mul(0.85);
-    m.roughnessNode = mix(float(0.62), float(0.28), foil);
-    m.normalNode = bumpMap(mk.g, float(0.6));
-    m.clearcoatNode = float(0.25);
-    m.clearcoatRoughnessNode = float(0.35);
-    return m;
-  }
-  const cut = mk.r; // gravure
   m.colorNode = c.rgb;
-  // (ultra-réalisme) acier brossé vertical : métal pur, reflet étiré le long des stries, plus brillant ; gravure mate
-  // (métal à 0,88 : l'acier brossé diffuse un peu le long des stries — en vrai aussi — et reste lisible quand il ne
-  // reflète qu'un décor sombre)
-  m.metalnessNode = mix(float(0.88), float(0.55), cut);
-  // (07/11) anisotropie ORIENTÉE (vec2 en espace tangent = sens où le reflet s'étire, perpendiculaire aux stries) : avant,
-  // un nombre simple donnait (a, a) → reflet étiré en DIAGONALE, et `anisotropyRotation` était ignorée par le nœud.
-  //  - plaque brossée verticalement → reflet étiré à l'horizontale ;
-  //  - lamage (masque B) tourné → stries concentriques, reflet étiré le long du RAYON (l'éclat en étoile qui tourne
-  //    avec la lumière, signature d'une pièce usinée).
-  const spot = mk.b;
-  const d = uv().sub(0.5).mul(vec2(CARD.w / CARD.h, 1));
-  const radial = d.div(d.length().max(1e-4));
-  const dir = mix(vec2(1, 0), radial, spot);
-  // (07/11) fond tourné du « B » gravé : effet un peu plus discret que l'ancien lamage (anisotropie 0,6, rugosité 0,3)
-  m.anisotropyNode = dir.mul(mix(mix(float(0.85), float(0.1), cut), float(0.6), spot));
-  m.roughnessNode = mix(mix(float(0.34), float(0.68), cut), float(0.3), spot);
-  m.sheenNode = float(0.25);
-  m.sheenRoughnessNode = float(0.6);
-  m.sheenColor = new Color('#ffffff');
-  m.normalNode = bumpMap(mk.g, float(1.6));
+  m.metalnessNode = float(0);
+  m.roughnessNode = float(0.6);
   return m;
 }
 

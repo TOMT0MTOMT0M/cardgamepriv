@@ -56,7 +56,6 @@
       "Bash(cmd.exe //c \"lanceurs\\mettre-en-ligne-prod.cmd\":*)"
     ]
   },
-  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {

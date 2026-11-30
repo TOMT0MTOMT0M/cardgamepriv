@@ -3,6 +3,9 @@ import type { PartOf } from '../../i18n';
 import type { fr } from '../fr/game.views.succes';
 
 export const en: PartOf<typeof fr> = {
+  'sc.tabsA': 'Achievement type',
+  'sc.tabNormal': 'Achievements',
+  'sc.tabAlbums': 'Album achievements',
   'sc.kicker': 'ACHIEVEMENTS',
   'sc.title': 'Your achievements',
   'sc.intro': 'Each tier gives a reward. Tap an achievement to see what you’re missing.',
@@ -46,4 +49,17 @@ export const en: PartOf<typeof fr> = {
   'sc.lastTier': 'Last tier: {label}',
   'sc.ongoing': 'In progress',
   'sc.tierLow': 'tier {n}/{total}',
+  'sc.opWin': 'Opening to win: “{name}”',
+  'sc.opAt': 'Tier {n} · {label}',
+  'sc.opSoon': 'Opening to win · coming soon',
+  'sc.opSoonChip': 'Opening · coming soon',
+  'sc.opReplay': 'Replay the preview',
+  'sc.opMark': 'A booster opening to win',
+  'sc.opGot': 'New opening: “{name}”',
+  'sc.opUse': 'Use it',
+  'sc.opUsed': '“{name}” opening picked for all your boosters.',
+  'sc.stReady': 'To collect',
+  'sc.stDone': 'Done',
+  'sc.stOn': 'In progress',
+  'sc.stNone': 'Not started',
 };

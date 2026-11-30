@@ -289,19 +289,33 @@ export const TITLES: Cosmetic[] = [
  * déchirure pour tout le monde, les autres se GAGNENT (un succès chacune). Le choix vaut pour tous les boosters ; il est
  * gardé au serveur (`users.cosmetics.opening`, convex/profiles.ts `setOpening`, refusé si verrouillé). Mise en scène :
  * src/game/scenes/opening.ts (`openStyleOf`).
+ * (27/11, V3) Brûlure (`burn`) et Éventail (`fan`) retirés, sans migration : un choix resté rangé chez un joueur est
+ * inconnu ici, donc refusé par `setOpening` et joué comme la déchirure par le client. Leurs succès gardent leur
+ * identifiant : `burn-250` débloque la Fenêtre, `world-150` une prochaine ouverture (docs/chantiers/ouvertures.md).
  */
-export type OpeningId = 'tear' | 'burn' | 'fan' | 'glace' | 'etoile';
+export type OpeningId = 'tear' | 'retrousse' | 'fenetre' | 'glace' | 'etoile';
 // i18n-data:début
 export const OPENINGS: Array<Cosmetic & { id: OpeningId; blurb: string }> = [
   Object.defineProperty(derive(C({ id: 'tear', label: 'Déchirure' }), { id: 'tear' }), 'blurb', { get: () => tData('cos.blurb.tear', 'Glisse le doigt pour déchirer le haut du booster.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
-  Object.defineProperty(derive(C({ id: 'burn', label: 'Brûlure', need: 'burn-250' }), { id: 'burn' }), 'blurb', { get: () => tData('cos.blurb.burn', 'Maintiens pour brûler l’emballage depuis le centre.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
-  Object.defineProperty(derive(C({ id: 'fan', label: 'Éventail', need: 'world-150' }), { id: 'fan' }), 'blurb', { get: () => tData('cos.blurb.fan', 'Un toucher arrache le haut, les cartes s’ouvrent en éventail.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
+  // (V3) Retroussé : geste vers le bas, le sachet se retourne (simulation cuite hors ligne, src/game/scenes/opening.ts)
+  Object.defineProperty(derive(C({ id: 'retrousse', label: 'Retroussé', need: 'packs-750' }), { id: 'retrousse' }), 'blurb', { get: () => tData('cos.blurb.retrousse', 'Glisse vers le bas : le sachet se retourne et laisse les cartes debout.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
+  // (V3, 27/11) Fenêtre : les cartes percent la face avant de l'intérieur (simulation cuite, scripts/bake-tear/fenetre.mts)
+  Object.defineProperty(derive(C({ id: 'fenetre', label: 'Fenêtre', need: 'burn-250' }), { id: 'fenetre' }), 'blurb', { get: () => tData('cos.blurb.fenetre', 'Glisse sur le sachet : les cartes poussent et le percent de l’intérieur.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
   // (v2.1.13) Avent 2026 : la déchirure, avec un éclat de givre ou une pluie d'étoiles (src/game/scenes/opening.ts)
-  Object.defineProperty(derive(C({ id: 'glace', label: 'Déchirure glacée', advent: 20 }), { id: 'glace' }), 'blurb', { get: () => tData('cos.blurb.glace', 'La déchirure, dans un éclat de givre.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
-  Object.defineProperty(derive(C({ id: 'etoile', label: 'Étoile de Noël', advent: 23 }), { id: 'etoile' }), 'blurb', { get: () => tData('cos.blurb.etoile', 'La déchirure, sous une pluie d’étoiles dorées.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
+  Object.defineProperty(derive(C({ id: 'glace', label: 'Déchirure glacée', advent: 20 }), { id: 'glace' }), 'blurb', { get: () => tData('cos.blurb.glace', 'Le booster est pris dans la glace : trois coups et tout éclate.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
+  Object.defineProperty(derive(C({ id: 'etoile', label: 'Étoile de Noël', advent: 23 }), { id: 'etoile' }), 'blurb', { get: () => tData('cos.blurb.etoile', 'Trace une étoile : le sachet se change en poussière d’or.'), enumerable: true }) as Cosmetic & { id: OpeningId; blurb: string },
 ];
 // i18n-data:fin
 export const DEFAULT_OPENING: OpeningId = 'tear';
+/** (V3, 27/11 — refonte des succès) l'ouverture que débloque un succès (aperçu dans la page Succès), s'il y en a une */
+export const openingOf = (achievementId: string) => OPENINGS.find((o) => o.need === achievementId);
+/**
+ * (V3, 27/11) succès réservés à une ouverture PAS ENCORE CRÉÉE (docs/chantiers/ouvertures.md) : la page Succès affiche
+ * « Ouverture · bientôt », sans aperçu. Un id cesse tout seul d'être « bientôt » dès qu'une ouverture de OPENINGS le
+ * prend pour `need` (on peut alors le retirer d'ici).
+ */
+export const OPENINGS_SOON: readonly string[] = ['world-150', 'full-15', 'streak-21'];
+export const openingSoon = (achievementId: string) => OPENINGS_SOON.includes(achievementId) && !openingOf(achievementId);
 
 /** Badges (petites médailles sous le pseudo, plusieurs à la fois, ordonnables). */
 // i18n-data:début

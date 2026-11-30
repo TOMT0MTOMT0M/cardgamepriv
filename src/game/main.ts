@@ -18,12 +18,15 @@ import { createMissions, MISSION_ICON } from './views/missions';
 import { createStatus, shownPity, PITY_ICON, STREAK_ICON } from './views/status';
 import { PITY_LIMIT, pityLeft } from '../core/pity';
 import { COIN_ICON, createWallet } from './views/wallet';
-import { contractsRetired, fmtCoins } from '../core/economy';
-import { collectionSig, liveRegen, type GameBackend } from './backend';
+import { armPin, clearPins, payOut } from './views/coinHopper';
+import { fmtCoins } from '../core/economy';
+import { collectionSig, liveRegen, packCapOfMe, type GameBackend } from './backend';
 import { boardAttention } from './backend';
-import { PACK_CAP, PACK_REGEN_MS, boostLeft, fmtCountdown } from '../core/packRegen';
+import { wishSales } from './wishSales';
+import { PACK_REGEN_MS, boostLeft, fmtCountdown } from '../core/packRegen';
 import { initLang, lang, onLang, setLang, t as tr } from './lang';
 import type { MsgKey } from '../core/i18n';
+import { subActive } from '../core/abo';
 import { relabel } from './ui';
 import { closeLayers, closePanels, esc, h, loadSeen, navigate, panelHidden, panelShown, setToastSound, syncPanelTriggers, toast } from './ui';
 import { preloadOwned } from './preload';
@@ -32,7 +35,8 @@ bindHapticGestures();
 import { Sfx } from '../core/audio';
 import { padOn, setPadOn, setSilentOn, silentOn } from '../core/soundPrefs';
 import { installCatalog } from '../core/sets/themes';
-import { adventDay, adventStartAt, adventWaiting } from '../core/avent';
+import { armUniqueTitles } from './uniqueTitle';
+import { adventDay, adventWaiting } from '../core/avent';
 import { CANAL, mountCanalBadge } from '../core/canal';
 import { hardUpdate, setUpdateBusy, watchUpdates } from './maj';
 import { installNavDots } from './navDots';
@@ -53,7 +57,7 @@ installMorph();
  *
  * Chargement (audit PERF2-05) : le premier téléchargement ne contient que la boutique (vitrine 3D, ouverture, fiche,
  * en-tête). Le backend utilisé (en ligne OU démo, jamais les deux), la visionneuse et les autres pages (collection,
- * échanges, contrats, profil, jeux, classement, succès) arrivent par `import()` : le backend et la visionneuse pendant
+ * échanges, profil, jeux, classement, succès) arrivent par `import()` : le backend et la visionneuse pendant
  * l'écran de chargement, les pages à leur première visite (préchargées en tâche de fond une fois la boutique affichée).
  */
 const params = new URLSearchParams(location.search);
@@ -84,7 +88,7 @@ const loader =
 const TIPS = () => [
   tr('boot.tip1'),
   tr('boot.tip2'),
-  contractsRetired(Date.now()) ? tr('boot.tip3b') : tr('boot.tip3'), // (v2.1.40) plus de contrats à partir du 01/12
+  tr('boot.tip3b'), // (v2.1.40) plus de contrats depuis le 01/12
   tr('boot.tip4'),
   tr('boot.tip5'),
   tr('boot.tip6'),
@@ -133,6 +137,8 @@ const backend: GameBackend = await backendP.catch((e: unknown) => {
 });
 // (V2) notifications push : si cet appareil est abonné, on resynchronise l'abonnement (clés, compte)
 if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && syncPushOnce()));
+// (V3, C bis) pastille « une carte que tu veux est en vente » sur « Marché » (src/game/wishSales.ts)
+if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && wishSales.start(backend)));
 let pushSynced = false;
 function syncPushOnce() {
   if (pushSynced) return;
@@ -216,24 +222,24 @@ top.innerHTML = `
   <a class="logo" href="#/">${tr('boot.logo')}<span>cartes</span></a>
   <nav aria-label="${tr('nav.aria')}">
     <a href="#/" data-r="">${tr('nav.shop')}</a>
-    <a class="nav-off" data-r="evenement" aria-disabled="true" tabindex="-1">${tr('nav.event')}<b class="badge evt-badge" hidden></b></a>
+    <a href="#/evenement" data-r="evenement">${tr('nav.event')}<b class="badge evt-badge" hidden></b></a>
     <a href="#/collection" data-r="collection">Collection</a> <!-- i18n-ok -->
     <a href="#/echanges" data-r="echanges">${tr('nav.trades')}<b class="badge" hidden></b></a>
     <a href="#/jeux" data-r="jeux">${tr('nav.games')}</a>
     <a href="#/classement" data-r="classement">${tr('nav.ranking')}</a>
     <a href="#/succes" data-r="succes">${tr('nav.achievements')}<b class="badge ach-badge" hidden></b></a>
-    <a href="#/amis" data-r="amis">${tr('nav.friends')}<b class="badge am-badge" hidden></b></a>
     <i class="nav-pill" aria-hidden="true"></i>
     <button class="nav-more" tabindex="-1" aria-hidden="true">›</button>
   </nav>
   <div class="nav-extra" role="group" aria-label="${tr('nav.extraAria')}">
+    <a class="nav-sub" href="#/abonnement" data-r="abonnement" title="${tr('nav.sub')}">${tr('nav.sub')}</a>
     <a href="#/maj" data-r="maj" title="${tr('nav.updates')}" aria-label="${tr('nav.updates')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/tuto" data-r="tuto" title="${tr('nav.tutorial')}" aria-label="${tr('nav.tutorial')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/suggestions" data-r="suggestions" title="Suggestions" aria-label="Suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="badge sg-badge" hidden></b></a> <!-- i18n-ok -->
   </div>
   <div class="me"></div>`;
 // (retours live 6, C8) navigation à 7 onglets : Boutique · Collection · Échanges · Jeux · Classement · Succès · Amis.
-// Les CONTRATS sont dans la Collection (à côté de la Forge, #/collection/contrats) ; Mises à jour, Tutoriel et
+// (V3) les contrats sont retirés (v2.1.40) : leurs adresses mènent à la Forge (route()) ; Mises à jour, Tutoriel et
 // Suggestions passent dans un petit groupe à part (ordinateur) et dans le menu du profil (téléphone).
 // lien d'évitement (visible seulement au clavier) : saute l'en-tête
 top.querySelector('.skip')!.addEventListener('click', () => viewHost.focus());
@@ -247,7 +253,7 @@ top.querySelector('nav a[data-r="collection"]')!.append(freshBadge);
 
 /** (version anglaise) libellés de l'en-tête refaits en place (les pastilles et écouteurs restent) au changement de langue */
 function relabelTop() {
-  const NAV: Record<string, MsgKey> = { '': 'nav.shop', evenement: 'nav.event', echanges: 'nav.trades', jeux: 'nav.games', classement: 'nav.ranking', succes: 'nav.achievements', amis: 'nav.friends' };
+  const NAV: Record<string, MsgKey> = { '': 'nav.shop', evenement: 'nav.event', echanges: 'nav.trades', jeux: 'nav.games', classement: 'nav.ranking', succes: 'nav.achievements' };
   top.querySelectorAll<HTMLElement>('nav a[data-r]').forEach((a) => {
     const k = NAV[a.dataset.r ?? ''];
     if (k && a.firstChild?.nodeType === Node.TEXT_NODE) a.firstChild.textContent = tr(k);
@@ -255,6 +261,8 @@ function relabelTop() {
   top.querySelector('.skip')!.textContent = tr('nav.skip');
   navEl.setAttribute('aria-label', tr('nav.aria'));
   top.querySelector('.nav-extra')?.setAttribute('aria-label', tr('nav.extraAria'));
+  const sa = top.querySelector<HTMLElement>('.nav-sub');
+  if (sa) (sa.textContent = tr('nav.sub'), sa.setAttribute('title', tr('nav.sub')));
   for (const [r, k] of [['maj', 'nav.updates'], ['tuto', 'nav.tutorial']] as const) {
     const a = top.querySelector<HTMLElement>(`.nav-extra a[data-r="${r}"]`);
     a?.setAttribute('title', tr(k));
@@ -316,6 +324,20 @@ function showActiveTab(smooth: boolean) {
   const a = navEl.querySelector<HTMLElement>('a.on');
   if (!a || navEl.scrollWidth <= navEl.clientWidth) return;
   navEl.scrollTo({ left: Math.max(0, a.offsetLeft - (navEl.clientWidth - a.offsetWidth) / 2), behavior: smooth && !lessMotion.matches ? 'smooth' : 'auto' });
+}
+/** (audit perf n°8) changement de page : pastille + onglet actif + flèche regroupés dans la prochaine image (lectures puis écritures, une seule mise en page) */
+let navSyncRaf = 0;
+let navSyncAnimate = false;
+function queueNavSync(animate: boolean) {
+  navSyncAnimate ||= animate;
+  navSyncRaf ||= requestAnimationFrame(() => {
+    navSyncRaf = 0;
+    const a = navSyncAnimate;
+    navSyncAnimate = false;
+    placePill(a);
+    showActiveTab(a);
+    syncNavMore();
+  });
 }
 
 /**
@@ -493,6 +515,8 @@ function layoutMenu() {
     meEl.querySelector('.user')?.setAttribute('aria-expanded', 'true');
   }
   syncMenuDot();
+  syncFriendLink();
+  syncSubNeon();
 }
 /** Pastille de l'avatar (téléphone) : missions à réclamer, série ou cadeau du jour. */
 function syncMenuDot() {
@@ -514,7 +538,7 @@ function renderMe() {
   // erreur de connexion (code Discord traduit, session expirée) : un message visible aussi sur téléphone
   if (s.authError && s.authError !== lastAuthError) toast(s.authError, 'err');
   lastAuthError = s.authError;
-  const sig = JSON.stringify([s.mode, s.ready, u?.id, u?.name, u?.avatarUrl, u?.packStored, u?.packRegenAt, s.trades.incoming.length, boardAttention(s)]);
+  const sig = JSON.stringify([s.mode, s.ready, u?.id, u?.name, u?.avatarUrl, u?.packStored, u?.packRegenAt, s.trades.incoming.length, boardAttention(s), wishSales.unseen()]);
   if (sig === meSig) return;
   meSig = sig;
   // démo : un petit « démo » reste visible au téléphone ; le toucher explique (le `title` n'existe pas au doigt)
@@ -533,7 +557,7 @@ function renderMe() {
     meEl.innerHTML = `<div class="me-st"></div><div class="me-id">${demo}${ls}${snd}${login}</div>`;
   } else {
     const ava = u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="">` : `<span class="ava">${esc(u.name.slice(0, 1))}</span>`;
-    meEl.innerHTML = `<div class="me-st"><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: PACK_CAP })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/${PACK_CAP}</span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${ls}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
+    meEl.innerHTML = `<div class="me-st"><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: packCapOfMe(u) })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/<i class="p-cap">${packCapOfMe(u)}</i></span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i><b class="badge am-badge" hidden></b></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link mm-sub" href="#/abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">${tr('nav.sub')}</span></a><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
     tickPacks();
     navDots?.sync(); // (le menu du profil vient d'être refait : sa pastille « Mises à jour » aussi)
   }
@@ -609,9 +633,11 @@ function renderMe() {
   const n = s.trades.incoming.length + nb;
   if (lastBoard >= 0 && nb > lastBoard && currentRoute !== 'echanges') toast(tr('hdr.boardNews'), 'info');
   lastBoard = nb;
-  const badgeChanged = tradeBadge.hidden !== (n === 0) || tradeBadge.textContent !== String(n);
-  tradeBadge.hidden = n === 0;
-  tradeBadge.textContent = String(n);
+  // (V3, C bis) + les cartes voulues mises en vente depuis la dernière visite d'« Acheter »
+  const nt = n + wishSales.unseen();
+  const badgeChanged = tradeBadge.hidden !== (nt === 0) || tradeBadge.textContent !== String(nt);
+  tradeBadge.hidden = nt === 0;
+  tradeBadge.textContent = String(nt);
   if (badgeChanged) placePill(false);
   // un ami vient de proposer un échange (et on n'est pas déjà sur la page des échanges) : petit message
   if (lastIncoming >= 0 && n - nb > lastIncoming && currentRoute !== 'echanges') {
@@ -641,18 +667,25 @@ backend.onChange(syncMissionBadge);
  */
 function syncFriendLink() {
   // (retours live 02, §10) AMIS est désormais un ONGLET de la navigation (amis + parrainage) : la pastille y est
-  const a = top.querySelector<HTMLElement>('nav a[data-r="amis"]');
+  // (30/11) l'onglet Amis vit dans le profil : la pastille des demandes reçues passe sur l'avatar
+  const a = meEl.querySelector<HTMLElement>('.user');
   const so = backend.state.social;
-  if (!a) return;
+  const b = a?.querySelector<HTMLElement>('.am-badge');
+  if (!a || !b) return;
   const n = so.ready ? so.incoming.length : 0;
-  const b = a.querySelector<HTMLElement>('.am-badge')!;
   if (b.hidden !== (n === 0)) b.hidden = n === 0;
   if (b.textContent !== String(n)) b.textContent = String(n);
-  const label = n ? tr('hdr.friendReqs', { n }) : tr('nav.friends.aria');
+  const label = n ? tr('hdr.friendReqs', { n }) : tr('hdr.profile');
   if (a.getAttribute('aria-label') !== label) (a.setAttribute('aria-label', label), (a.title = label));
-  a.classList.toggle('ready', n > 0);
-  placePill(false);
 }
+/** (30/11) « Abonnement » clignote en néon tant que le joueur n'est pas abonné (en-tête ordinateur + menu du téléphone). */
+function syncSubNeon() {
+  const snap = backend.eco.snapshot;
+  const off = !!backend.state.user && !!snap && !subActive({ subUntil: snap.sub?.until ?? 0 });
+  document.querySelectorAll<HTMLElement>('.nav-sub, .mm-sub').forEach((a) => a.classList.toggle('sub-off', off));
+}
+backend.eco.onChange(syncSubNeon);
+backend.onChange(syncSubNeon);
 let friendSeen: { inc: Set<string>; out: Map<string, string>; friends: Set<string> } | null = null;
 backend.onChange((st) => {
   const so = st.social;
@@ -674,7 +707,7 @@ backend.eco.onChange((snap) => {
   achBadge.textContent = String(n);
   if (n !== was) placePill(false);
 });
-/** (v2.1.13) pastille sur l'onglet ÉVÉNEMENT : cases du calendrier de l'Avent à ouvrir (src/core/avent.ts) */
+/** (20/11) pastille sur l'onglet ÉVÉNEMENT : cases du calendrier de l'Avent à ouvrir (src/core/avent.ts) */
 const evtBadge = top.querySelector<HTMLElement>('.evt-badge')!;
 function syncEvtBadge() {
   const a = backend.eco.snapshot?.advent;
@@ -685,22 +718,6 @@ function syncEvtBadge() {
   if (n !== was) placePill(false);
 }
 backend.eco.onChange(syncEvtBadge);
-/** (patch v2.1.27) l'onglet Événement, grisé depuis la v2.1.14, s'ouvre tout seul le 1er décembre à 0 h (heure de Paris),
- *  y compris dans un onglet resté ouvert à minuit */
-function openEventTab() {
-  const a = evtBadge.parentElement as HTMLAnchorElement;
-  a.classList.remove('nav-off');
-  a.removeAttribute('aria-disabled');
-  a.removeAttribute('tabindex');
-  a.href = '#/evenement';
-  syncEvtBadge();
-  syncNavMore();
-}
-{
-  const wait = adventStartAt() - Date.now();
-  if (wait <= 0) openEventTab();
-  else if (wait < 2 ** 31 - 1) setTimeout(openEventTab, wait + 1000);
-}
 backend.eco.onChange(() => syncMissionBadge());
 // (30/11) plus de pastille « nouvelles suggestions » pour l'équipe dans le jeu : page admin, onglet Retours
 /** Portefeuille (pièces) : solde dans l'en-tête, « +N » qui s'envole à chaque gain, pastille s'il y a quelque chose à prendre. */
@@ -718,78 +735,33 @@ let shopMode: 'pick' | 'opening' | 'summary' = 'pick';
 /** une arrivée de pièces est en cours (le compteur est à elle) */
 let coinPaying = false;
 /**
- * L'arrivée : des pièces filent du récapitulatif vers le compteur, qui se REMPLIT (jauge dorée + chiffre qui monte) ;
- * à chaque pièce posée, un tintement un degré plus haut dans la gamme, puis la note finale. Durée : `DUR.dramatique`.
+ * L'arrivée (V3, lot S6 — views/coinHopper.ts) : le compteur devient un compteur à rouleaux ; après un court silence, le
+ * « barillet à goupilles » joue une phrase ascendante (horloge audio) pendant que les rouleaux défilent jusqu'au solde,
+ * arrêt franc. Un toucher solde tout de suite. Avant : des pièces volaient du récapitulatif vers le compteur.
  */
 function payCoins() {
   const b = meEl.querySelector<HTMLElement>('.coin-btn');
   const from = coinHeld;
   coinHeld = null;
   const to = backend.eco.snapshot?.coins ?? 0;
-  if (!b || from === null || to <= from || document.visibilityState !== 'visible' || coinPaying) return void syncCoins();
+  if (!b || from === null || to <= from || document.visibilityState !== 'visible' || coinPaying) {
+    if (!coinPaying) clearPins(b); // (versement sans mise en scène : les goupilles armées partent avec)
+    return void syncCoins();
+  }
   coinPaying = true;
-  const gain = to - from;
-  const label = b.querySelector('b')!;
-  const r = b.getBoundingClientRect();
-  const src = document.querySelector<HTMLElement>('.sum-line')?.getBoundingClientRect();
-  const ox = src && src.width ? src.left + src.width / 2 : innerWidth / 2, oy = src && src.width ? src.top + src.height / 2 : innerHeight * 0.6;
-  const tx = r.left + r.height / 2, ty = r.top + r.height / 2;
-  const n = Math.max(6, Math.min(16, 5 + Math.round(Math.log2(Math.max(1, gain / 8)))));
-  const flight = DUR.dramatique * 0.5, spread = DUR.dramatique * 0.6;
-  b.classList.add('paying');
-  setText(label, fmtCoinsShort(from));
-  const fill = h('i', 'coin-fill');
-  b.prepend(fill);
-  const tag = h('div', 'coin-fly hold', `+${fmtCoins(gain)}`);
-  tag.style.left = `${r.left + r.width / 2 - 20}px`;
-  tag.style.top = `${r.bottom + 4}px`;
-  document.body.append(tag);
-  let landed = 0;
-  const land = () => {
-    landed++;
-    // le compteur suit les pièces posées ; la cible est relue à chaque fois (un dernier crédit peut encore arriver)
-    const goal = Math.max(to, backend.eco.snapshot?.coins ?? to);
-    setText(label, fmtCoinsShort(Math.round(from + ((goal - from) * landed) / n)));
-    fill.style.transform = `scaleX(${landed / n})`;
-    b.classList.remove('bump');
-    void b.offsetWidth;
-    b.classList.add('bump');
-    if (landed < n) return;
-    lastCoins = backend.eco.snapshot?.coins ?? goal;
-    setText(label, fmtCoinsShort(lastCoins));
-    fill.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.emphatique(), easing: EASING.sortie, fill: 'forwards' }).onfinish = () => {
-      fill.remove();
-      tag.remove();
-      b.classList.remove('paying');
+  payOut({
+    label: b.querySelector('b')!,
+    from,
+    // la cible est relue à chaque image (un dernier crédit peut encore arriver)
+    goal: () => Math.max(to, backend.eco.snapshot?.coins ?? to),
+    fmt: fmtCoinsShort,
+    sfx: shell?.sfx ?? null,
+    onDone: (shown) => {
+      lastCoins = shown;
       coinPaying = false;
       syncCoins();
-    };
-  };
-  for (let i = 0; i < n; i++) {
-    const c = h('i', 'coin-drop');
-    const sx = ox + ((i * 53) % 90) - 45, sy = oy + ((i * 31) % 26) - 13;
-    c.style.left = `${sx}px`;
-    c.style.top = `${sy}px`;
-    document.body.append(c);
-    const dx = tx - sx, dy = ty - sy, lift = 40 + ((i * 17) % 50);
-    const a = c.animate(
-      [
-        { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 0 },
-        { transform: `translate(calc(-50% + ${dx * 0.35}px), calc(-50% + ${dy * 0.35 - lift}px)) scale(1)`, opacity: 1, offset: 0.35 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.6)`, opacity: 1 },
-      ],
-      { duration: flight, delay: (spread * i) / n, easing: EASING.standard, fill: 'both' },
-    );
-    a.onfinish = () => {
-      c.remove();
-      land();
-    };
-  }
-  // la montée sonore, programmée d'un coup sur l'horloge audio : une pièce = un degré de plus, puis le « ting » final
-  if (shell) {
-    for (let i = 0; i < n; i++) shell.sfx.coin(i, 0.055 + 0.02 * (i / n), (flight + (spread * i) / n) / 1000);
-    shell.sfx.note(10, 0.09, 0.6, (flight + spread) / 1000 + 0.05);
-  }
+    },
+  });
 }
 // (développement seulement) rejouer l'arrivée sans ouvrir de booster : __payCoins(120) verse 120 pièces « retenues »
 if (import.meta.env.DEV) (window as unknown as { __payCoins?: (gain: number) => void }).__payCoins = (gain) => {
@@ -812,6 +784,7 @@ function syncCoins() {
   if (lastCoins >= 0 && snap.coins > lastCoins && document.visibilityState === 'visible') {
     if (coinHeld === null) coinHeld = lastCoins;
     if (shopMode !== 'opening') schedulePay();
+    else armPin(b); // (V3, lot S6) une goupille armée par gain retenu : un cran sous le compteur, sans son
   }
   setText(b.querySelector('b')!, fmtCoinsShort(coinHeld ?? snap.coins));
   const ready = wallet?.ready() ?? 0;
@@ -882,7 +855,10 @@ function tickPacks() {
   const r = liveRegen(u, now);
   setText(el.querySelector('b')!, String(r.balance));
   // au-dessus du plafond (cadeau, ancien solde) : « 40 » tout court, pas « 40/15 »
-  el.classList.toggle('over', r.balance > PACK_CAP);
+  el.classList.toggle('over', r.balance > packCapOfMe(u));
+  // (20/11) abonnement activé ou terminé pendant la session : le plafond affiché suit (15 ↔ 20)
+  const capEl = el.querySelector('.p-cap');
+  if (capEl) setText(capEl as HTMLElement, String(packCapOfMe(u)));
   el.classList.toggle('full', r.nextAt === null);
   // (retours live 02, lot G) état « régénération en cours » distinct de « réserve pleine » (pilule violet/bleu, CSS)
   el.classList.toggle('regen', r.nextAt !== null);
@@ -964,7 +940,7 @@ function updateTitle() {
   if (document.title !== title) document.title = title;
 }
 /** Titre de l'onglet du navigateur selon la page (fr.ts / en.ts : `title.*`). */
-const TITLE_PAGES = new Set(['evenement', 'collection', 'contrats', 'echanges', 'amis', 'profil', 'jeux', 'classement', 'succes', 'suggestions', 'maj', 'tuto']);
+const TITLE_PAGES = new Set(['evenement', 'abonnement', 'collection', 'echanges', 'amis', 'profil', 'jeux', 'classement', 'succes', 'suggestions', 'maj', 'tuto']);
 const pageTitle = (r: string) => tr((TITLE_PAGES.has(r) ? `title.${r}` : 'title.shop') as MsgKey);
 
 /** Page du jeu : son élément et ses entrées / sorties (route()). */
@@ -976,8 +952,12 @@ interface View {
 /**
  * (V2 fluidité, lot « nav ») CHANGEMENT DE PAGE DOM ↔ DOM par View Transitions — ACTIF par défaut depuis le 11/11 (validé par Tom ;
  * `?vt=0` dans l'adresse le coupe). Fondu enchaîné sobre : l'ancienne page s'efface pendant que la nouvelle apparaît, mêmes jeton
- * de durée (emphatique) et même courbe (entrée) que `view-in`, sans le petit déplacement (bloc « VIEW TRANSITIONS » en
- * fin de style.css). Jamais quand la boutique / la 3D est d'un côté (capture du canvas WebGPU) ni en « Effets réduits ».
+ * de durée (emphatique) et même courbe (entrée) que `view-in` (bloc « VIEW TRANSITIONS » en fin de style.css).
+ * (V3, lot 05) DIRECTIONNEL et BOUTIQUE COMPRISE : la page glisse un peu vers la gauche / la droite selon l'ordre des
+ * onglets (`--vt-dx`). La boutique en était exclue parce que la capture de la racine prenait le canvas WebGPU (image
+ * noire ou figée sur certains Chromium). Désormais la racine n'est plus capturée (`view-transition-name: none` sur <html>
+ * pendant la transition) : seul `.views` l'est, la 3D reste rendue en direct dessous, s'efface / revient par son propre
+ * fondu (`.gl.dim`) et glisse avec la page (`slideGl`).
  * Coupe-circuit : une erreur, ou une mise à jour qui tarde (> 600 ms) ou une transition qui s'éternise (> durée + 800 ms)
  * la coupe pour le reste de la session — le changement de page se fait alors comme avant.
  */
@@ -991,7 +971,7 @@ const VT_FLAG = (() => {
 let vtDead = false;
 /** Fait `apply` (le vrai changement de page) sous transition ; `canVT()` d'abord (sinon `apply` direct, avec `view-in`). */
 const canVT = () => VT_FLAG && !vtDead && !document.hidden && typeof document.startViewTransition === 'function' && !matchMedia('not all').matches;
-function swapPage(apply: () => void): void {
+function swapPage(apply: () => void, shift = 0): ViewTransition | null {
   const root = document.documentElement;
   let ran = false;
   const run = () => {
@@ -1005,19 +985,52 @@ function swapPage(apply: () => void): void {
   };
   try {
     root.classList.add('vt-pages');
+    root.style.setProperty('--vt-dx', `${shift}px`);
     const t = document.startViewTransition(run);
     // mise à jour qui n'arrive pas (fil principal pris) : on change de page quand même, et on coupe
     const late = window.setTimeout(() => (trip('mise à jour tardive'), run()), 600);
     // transition qui s'éternise : on la saute
-    const stuck = window.setTimeout(() => (trip('transition trop longue'), t.skipTransition()), 800 + parseFloat(getComputedStyle(root).getPropertyValue('--dur-emphatique') || '400'));
+    // (audit perf n°8) durée lue dans le jeton JS (celui que `bindMotionVars` publie en `--dur-emphatique`), pas par
+    // getComputedStyle(root) : lecture forcée de style juste après `vt-pages` (48-62 ms au téléphone)
+    const stuck = window.setTimeout(() => (trip('transition trop longue'), t.skipTransition()), 800 + DUR.emphatique());
     t.updateCallbackDone.then(() => clearTimeout(late), (e: unknown) => (clearTimeout(late), console.error(e), trip(e)));
     t.ready.catch(() => undefined); // (transition sautée : normal)
     void t.finished.catch(() => undefined).then(() => (clearTimeout(late), clearTimeout(stuck), root.classList.remove('vt-pages')));
+    return t;
   } catch (e) {
     trip(e);
     root.classList.remove('vt-pages');
     run();
+    return null;
   }
+}
+/**
+ * (V3, lot 05) Sens du glissement d'une page à l'autre : l'ordre des onglets de l'en-tête (Boutique, Collection,
+ * Échanges, Jeux…, puis Mises à jour, Tuto, Suggestions). Le Profil vient en dernier. +1 : la nouvelle page arrive
+ * par la droite ; -1 : par la gauche ; 0 : fondu seul.
+ */
+function navDir(from: string, to: string): number {
+  const order = [...top.querySelectorAll<HTMLElement>('nav a[data-r], .nav-extra a[data-r]')].map((a) => a.dataset.r ?? '');
+  const at = (k: string) => (order.includes(k) ? order.indexOf(k) : order.length);
+  return Math.sign(at(to) - at(from));
+}
+/** Distance du glissement (px) : discrète, ≈ 6 % de la largeur, entre 16 et 40 px. */
+// (audit perf n°8) largeur mise en mémoire (lire `innerWidth` force la mise en page : 80 ms à chaque changement de page au téléphone)
+let vtWidth = innerWidth;
+window.addEventListener('resize', () => (vtWidth = innerWidth), { passive: true });
+const vtShift = (dir: number) => dir * Math.round(Math.min(40, Math.max(16, vtWidth * 0.06)));
+/**
+ * (V3, lot 05) La vitrine 3D glisse avec la page qu'elle accompagne (même distance, même jeton, même courbe que
+ * `::view-transition-*(pages)`) : la roue du téléphone, dessinée dans le canvas, ne se décolle pas de ses étiquettes.
+ * Seulement `translate` (composition) ; l'opacité reste celle du fondu `.gl.dim` déjà en place.
+ */
+function slideGl(shift: number, entering: boolean) {
+  const c = glHost.querySelector<HTMLElement>('canvas.gl');
+  if (!c || !shift || typeof c.animate !== 'function') return;
+  c.animate(entering ? [{ translate: `${shift}px 0` }, { translate: '0 0' }] : [{ translate: '0 0' }, { translate: `${-shift}px 0` }], {
+    duration: DUR.emphatique(),
+    easing: EASING.entree,
+  });
 }
 /**
  * Pages chargées à leur première visite (PERF2-05) : hors du premier téléchargement, préchargées en tâche de fond une
@@ -1028,12 +1041,12 @@ const PAGE_MODULES = {
   collection: () => import('./views/collection'),
   echanges: () => import('./views/trades'),
   amis: () => import('./views/friends'),
-  contrats: () => import('./views/contracts'),
   profil: () => import('./views/profile'),
   jeux: () => import('./views/games'),
   classement: () => import('./views/ranking'),
   succes: () => import('./views/succes'),
   evenement: () => import('./views/evenement'),
+  abonnement: () => import('./views/abonnement'),
   suggestions: () => import('./views/suggestions'),
   maj: () => import('./views/infos'),
   tuto: () => import('./views/infos'),
@@ -1121,7 +1134,6 @@ async function boot() {
     collection: (m) => m.createCollectionView(backend, shell, getViewer),
     echanges: (m) => m.createTradesView(backend, shell, getViewer),
     amis: (m) => m.createFriendsView(backend, shell),
-    contrats: (m) => m.createContractsView(backend, shell, getViewer),
     profil: (m) =>
       m.createProfileView(backend, shell, getViewer, () => {
         void backend.logout().then(() => (location.hash = '#/'));
@@ -1130,6 +1142,7 @@ async function boot() {
     classement: (m) => m.createRankingView(backend, shell),
     succes: (m) => m.createSuccesView(backend, shell),
     evenement: (m) => m.createEvenementView(backend, shell),
+    abonnement: (m) => m.createAbonnementView(backend, shell),
     suggestions: (m) => m.createSuggestionsView(backend, shell),
     maj: (m) => m.createUpdatesView(shell),
     tuto: (m) => m.createTutorialView(shell),
@@ -1153,7 +1166,7 @@ async function boot() {
   const failMsg = () =>
     navigator.onLine ? tr('page.failed') : tr('page.offline');
   let current = '';
-  /** (v2.1.34) adresse complète de la dernière page routée (`#/chat/<conv>` y revient, sous-page comprise) */
+  /** (QOL F, 27/11) adresse complète de la page sous le chat (#/profil/<id>…) : #/chat/<conv> la remet telle quelle */
   let lastHash = '';
   let routeGen = 0;
 
@@ -1200,26 +1213,20 @@ async function boot() {
     let [r = '', sub] = location.hash.replace(/^#\/?/, '').split('/') as [string?, string?];
     if (r === 'chat') {
       const conv = sub;
-      // (v2.1.34) l'adresse complète de la page quittée (`#/profil/<id>` après « Message »), pas seulement sa clé
       history.replaceState(history.state, '', lastHash || (current ? `#/${current}` : '#/'));
       void getChat().then((c) => c?.open(conv), () => undefined);
       if (routed) return;
       r = '';
       sub = undefined;
     }
+    lastHash = location.hash;
     routed = true;
-    // (26/11, patch v2.1.14) onglet Événement grisé en attendant le 1er décembre : l'adresse directe renvoie à la boutique
-    // (patch v2.1.27) seulement avant le 1er décembre 0 h, heure de Paris
-    if (r === 'evenement' && Date.now() < adventStartAt()) return void location.replace('#/');
     // anciennes adresses de l'espace Jeux (retours live 02, lot P) : la forge est dans la collection, les succès et les
     // primes de complétion dans la page Succès
-    // (v2.1.40) contrats retirés le 01/12 0 h (Paris) : leurs deux adresses mènent à la Forge
-    const noContracts = contractsRetired(Date.now());
-    const moved = r === 'jeux' ? ({ forge: '#/collection/forge', primes: '#/succes/primes', succes: '#/succes' } as Record<string, string>)[sub ?? ''] : r === 'contrats' ? (noContracts ? '#/collection/forge' : '#/collection/contrats') : r === 'collection' && sub === 'contrats' && noContracts ? '#/collection/forge' : undefined;
+    // (v2.1.40) contrats retirés le 01/12 0 h (Paris), page supprimée en V3 : leurs deux adresses mènent à la Forge
+    const moved = r === 'jeux' ? ({ forge: '#/collection/forge', primes: '#/succes/primes', succes: '#/succes' } as Record<string, string>)[sub ?? ''] : r === 'contrats' || (r === 'collection' && sub === 'contrats') ? '#/collection/forge' : undefined;
     if (moved) return void location.replace(moved);
-    // (retours live 6, C8) #/collection/contrats = la page des contrats, dans la Collection
-    const page = r === 'collection' && sub === 'contrats' ? 'contrats' : r;
-    const key = page in views || isPage(page) ? page : '';
+    const key = r in views || isPage(r) ? r : '';
     if (shop.busy() && key !== '') {
       // pas de fuite au milieu d'une ouverture : le pack est déjà tiré, on le finit
       history.replaceState(history.state, '', '#/');
@@ -1248,7 +1255,6 @@ async function boot() {
     if (changed && shell) shell.sfx.tick(1.15, 0.025); // changement de page : un tic à peine audible
     if (changed) haptics.pulse(6); // (audit 06/11) et une vibration très courte sous le doigt, comme les apps natives
     current = key;
-    lastHash = location.hash;
     if (arrived) navStamp = arrived;
     else {
       navStamp = `${Date.now().toString(36)}.${++stampSeq}`;
@@ -1264,18 +1270,16 @@ async function boot() {
     currentRoute = key;
     updateTitle();
     navDots?.sync();
-    // (C8) les Contrats vivent dans la Collection : c'est son onglet qui reste allumé
-    const navKey = key === 'contrats' ? 'collection' : key;
     top.querySelectorAll<HTMLElement>('nav a, .nav-extra a').forEach((a) => {
-      a.classList.toggle('on', a.dataset.r === navKey);
-      if (a.dataset.r === navKey) a.setAttribute('aria-current', 'page');
+      a.classList.toggle('on', a.dataset.r === key);
+      if (a.dataset.r === key) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     meEl.querySelectorAll<HTMLElement>('.mm-link').forEach((a) => a.classList.toggle('on', a.dataset.r === key));
-    placePill(changed);
-    // nav qui défile (téléphone, 7 onglets) : l'onglet actif est ramené au milieu
-    showActiveTab(changed);
-    syncNavMore();
+    // (audit perf n°8) pastille, onglet ramené au milieu (nav qui défile, téléphone) et flèche « › » : lus et écrits dans
+    // UNE image, une fois la nouvelle page posée — plus de mise en page forcée de l'ancienne page (34-82 ms) ni de
+    // recalculs répétés à chaque navigation
+    queueNavSync(changed);
     meEl.querySelector('.user')?.classList.toggle('on', key === 'profil');
     const show = (v: View, fade: boolean, vtWanted = false) => {
       const vt = vtWanted && canVT();
@@ -1295,12 +1299,16 @@ async function boot() {
         if (wantTop) restoreScroll(v.el, wantTop, gen);
         updateFresh(true); // on vient (peut-être) de quitter la collection : ce qu'on y a vu est vu
       };
-      if (vt) swapPage(apply);
-      else apply();
+      if (!vt) return apply();
+      // (V3, lot 05) boutique d'un côté : la 3D glisse avec elle, une fois la transition prête (rendu repris)
+      const shift = vtShift(navDir(from, key));
+      const t = swapPage(apply, shift);
+      if (t && (from === '' || key === '')) void t.ready.then(() => slideGl(shift, key === ''), () => undefined);
     };
     const ready = views[key];
-    // fondu enchaîné (essai `?vt=1`) : seulement entre deux pages 100 % DOM, jamais depuis / vers la boutique (3D)
-    if (ready) return show(ready, changed, changed && from !== '' && key !== '' && !!views[from]);
+    // glissement de page (View Transitions) : entre deux pages déjà affichées, boutique comprise (V3, lot 05) — pas au
+    // premier affichage (la page quittée n'était pas à l'écran : lien direct, chargement)
+    if (ready) return show(ready, changed, changed && !!views[from] && viewHost.firstElementChild === views[from].el);
     // première visite de cette page : son module arrive (souvent déjà préchargé : quelques ms)
     if (!isPage(key)) return;
     shell.show(null); // page 100 % DOM : la vitrine ne tourne pas dessous (comme chaque page à son entrée)
@@ -1345,6 +1353,7 @@ async function boot() {
     if (m) m.textContent = failMsg();
   });
   backend.onChange(renderMe);
+  wishSales.onChange(renderMe);
   backend.onChange(() => updateFresh());
   route();
   // (visionneuse : PAS montée sous l'écran de chargement : l'attendre ici allongerait le chargement. Son module est
@@ -1374,7 +1383,9 @@ async function boot() {
   // (13/11) + le tour des nouveautés V2 pour les joueurs d'avant la V2 (une fois, d'office)
   // (15/11) + le passage d'office par « Personnaliser mon profil » (atelierOnce.ts), armé AVANT les tours : il doit voir
   // le compte tel qu'il arrive (tour V2 pas encore marqué « vu ») pour leur laisser la place
-  void Promise.all([import('./atelierOnce'), import('./views/guide')]).then(([a, m]) => (a.armAtelierOnce(backend), m.armGuide(backend), m.armV2Tour(backend)));
+  // (20/11) titres uniques : détenteurs suivis, réclamation automatique à 100 %, cérémonie (uniqueTitle.ts)
+  armUniqueTitles(backend, () => (shell.sfx.thump(0.5), shell.sfx.chime(5, 0.14), shell.sfx.shimmer(5, 2.4, 0.1)));
+  void Promise.all([import('./atelierOnce'), import('./views/guide')]).then(([a, m]) => (a.armAtelierOnce(backend), m.armGuide(backend), m.armV3Tour(backend))); // (30/11) le tour V3 remplace celui de la V2
 
   // en tâche de fond : miniatures de la collection, puis les modules des autres pages (navigation instantanée)
   setTimeout(() => {

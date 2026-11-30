@@ -236,7 +236,7 @@ export default function create(): Experiment {
       await ensureCardImages([cd]);
       const d = designFor(cd);
       const art = ctx.bag.add(generateCardArt(cd, ctx.rarity, { scale: params.vue === 'planche' ? 0.75 : 1, ...(d.id ? { design: d.id } : {}) }));
-      const back = ctx.bag.add(generateBackArt(undefined, 0.75));
+      const back = ctx.bag.add(generateBackArt(0.75));
       const backMat = createBackMaterial(back);
       const edgeMat = createEdgeMaterial();
       built.push(backMat, edgeMat);

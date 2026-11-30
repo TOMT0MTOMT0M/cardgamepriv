@@ -34,12 +34,55 @@ export const CARDS_TOKEN = '{CARTES}';
  * Annonce du moment : à la PROCHAINE visite (une seule fois par appareil), le jeu ouvre la page des mises à jour
  * (src/game/announce.ts). Changer cet identifiant à chaque nouvelle annonce qui mérite d'être montrée d'office.
  */
-export const ANNOUNCE_ID = 'v2-0-2026-11-14';
+// (30/11) sortie de la V3 : l'annonce « Version 3 » s'ouvre une fois chez chacun après l'écran de sortie (22 h)
+export const ANNOUNCE_ID = 'v3-0-2026-11-30';
 
 export const UPDATES: UpdateMonth[] = [
   {
     month: 'Novembre 2026',
     entries: [
+      {
+        // (30/11, sortie de la V3 à 22 h) annonce mise en avant, ouverte une fois chez chacun (ANNOUNCE_ID)
+        date: '30 nov.', title: '🎄 Version 3 : la mise à jour de Noël', tag: 'nouveau', featured: true,
+        lead: 'La V3 est là, juste à temps pour Noël. Ta collection est gardée : cartes, pièces, boosters, succès, rien ne s’est perdu.',
+        points: [
+          '📺 Pack Télé : le booster du moment, pendant une semaine (jusqu’au 7 décembre 22 h). 1 offert tout de suite puis 1 par heure (3 en réserve, 5 pour les abonnés), 2 500 pièces l’unité, sans toucher à tes boosters normaux.',
+          '🍀 Pack Télé : bien meilleurs taux — 2 % de 6★, 4 % de 5★ et 10 % de 4★ par carte. Une 6★ dans 1 booster sur 10 environ, contre 1 sur 40 d’habitude.',
+          '🎨 Nouveaux boosters : des sachets entièrement redessinés, un par thème, et le booster du moment aux couleurs de l’événement. Le dos des cartes suit : un seul dos, le même pour toutes. De nouvelles ouvertures à gagner : Retroussé, Fenêtre…',
+          '🎖️ Nouveaux succès : récompenses revues à la hausse (jusqu’à 12 500 pièces + 20 boosters), 27 paliers très longs et des ouvertures de booster à débloquer.',
+          '♛ Succès d’albums : sois le premier à compléter une collection pour gagner son titre unique et son badge, à toi seul pour toujours (Marvel MCU → « Avenger »). 83 titres à prendre, dans Succès → Succès d’albums. Chaque titre montre son badge, ton % de cartes et le joueur en tête de la course.',
+          '👤 Profil refait : onglets Amis et Paramètres (langue, son, vibrations, notifications, hors connexion, compte), en-tête et vitrine alignés, ton fond débloqué sur les côtés. Les Amis passent dans le profil. Les succès prennent le style des succès d’albums.',
+          '♥ Abonnement : un bouton « Payer avec Wero » qui ouvre Wero directement (QR code sur ordinateur).',
+          '🛒 Et aussi : marché refait, enchères, nouvelles notifications (détail juste en dessous).',
+          '🎄 Demain 1er décembre : le calendrier de l’Avent s’ouvre dans l’onglet Événement.',
+        ],
+      },
+      {
+        // (V3, lots des agents du 27/11 : marche, encheres, boosters, succes, social, notifs, convex)
+        date: '28 nov.', title: 'V3 : marché refait, enchères, booster de l’événement, succès', tag: 'nouveau',
+        points: [
+          '🛒 Marché refait : Acheter · Vendre · Échanges · Mon activité. La carte est l’annonce : prix, écart au prix conseillé, vendeur. Vendre = ta collection en grille, doublons d’abord.',
+          '🔨 Enchères : mets une carte aux enchères (24, 48 ou 72 h, clôture à 21 h). Tes pièces sont bloquées tant que tu es en tête et rendues tout de suite si quelqu’un surenchérit. Une offre dans les 5 dernières minutes prolonge l’enchère de 5 min.',
+          '♥ Une carte que tu veux mise en vente ou aux enchères te prévient (notification + pastille). Dans le chat, une carte jointe dit si elle te manque, avec « Proposer un échange ».',
+          '⏳ Booster de l’événement : sa propre réserve, 1 offert par heure (3 au plus, 5 pour les abonnés), et il s’achète 2 500 pièces. Il ne prend plus un booster normal.',
+          '🍀 Booster de l’événement : bien meilleurs taux — 2 % de 6★, 4 % de 5★ et 10 % de 4★ par carte (une 6★ dans 1 booster sur 10 environ). Un événement par mois, pendant une semaine.',
+          '🎖️ Succès : récompenses revues (en boosters, jusqu’à 12 500 pièces + 20 boosters), 27 nouveaux paliers très longs, et l’aperçu des ouvertures de booster à gagner.',
+          '👤 Profils plus nets : en-tête aligné, bannière plus grande, l’animation de profil se voit sur une bannière GIF. Bouton « Défier » sur un profil et sur la ligne d’un ami.',
+          '👥 Ajouter un ami : les joueurs s’affichent dès 2 lettres. Pack Battle et Battle Royale : règles en 3 étapes.',
+          '🔔 Nouvelles notifications : « ta série s’arrête à minuit » (20 h), missions terminées ou cadeau du jour pas encore pris (1 par jour au plus), résultat de la roulette quand tu as misé.',
+          '⚡ Profils de tes amis : leur collection reste sur ton téléphone, elle s’ouvre tout de suite les fois suivantes. Liste du club : « actif récemment » au lieu de « en ligne ».',
+        ],
+      },
+      {
+        date: '20 nov.', title: 'V3 : onglet Événement, titres uniques, roulette en couleurs', tag: 'nouveau',
+        points: [
+          '♥ Abonnement à 5 € par mois pour soutenir le jeu (serveurs et développement) : +5 boosters de réserve, ta carte Bebou à ton idée, et le vote du mois. Paiement par Wero, un mois à la fois. Aucun avantage sur les tirages.',
+          '🎄 Nouvel onglet Événement : le calendrier de l’Avent en forme de sapin, avec sa petite musique, du 1er au 24 décembre. Une case par jour (pièces ou boosters), les jours manqués se rattrapent jusqu’au 31, et la case 24 cache un God Pack.',
+          '❄️ Cosmétiques de Noël à gagner en ouvrant les cases : un badge, deux titres et un cadre.',
+          '♛ Titres uniques : le premier joueur qui complète Valorant, Naruto, Pokémon ou League of Legends remporte un titre que personne d’autre n’aura (Radiant, Hokage, Maître Pokémon, Challenger). Il s’affiche à côté de son pseudo, et tous les titres sont dans Succès → Succès d’albums.',
+          '🎡 Roulette : la roue et le tapis sont en rouge, noir et une case verte. En payant le double, pose une couleur sur ton numéro : si personne n’a le numéro sorti, sa couleur rafle le pot.',
+        ],
+      },
       {
         date: '14 nov.', title: '🚀 Version 2 : la plus grosse mise à jour du jeu', tag: 'nouveau', featured: true,
         lead: 'Ta collection est gardée : cartes, pièces, boosters, succès, classeurs, rien ne s’est perdu. Et pour fêter ça : 🎁 50 boosters offerts à tout le monde.',
@@ -58,6 +101,12 @@ export const UPDATES: UpdateMonth[] = [
           '🔊 Son et ouverture : un son tout neuf, plus doux, et une déchirure du booster plus vraie.',
           '🔔 Notifications : réserve pleine, échanges, amis, chat. Sur iPhone, ajoute d’abord le jeu à l’écran d’accueil.',
           '🌍 English : le jeu passe en anglais tout seul si ton téléphone ou ton PC n’est pas en français (bouton FR | EN à côté du son).',
+        ],
+      },
+      {
+        date: '30 nov.', title: '🔒 Fichiers envoyés mieux protégés', tag: 'corrigé',
+        points: [
+          '🛡️ L’envoi de l’image d’un drop ne peut plus toucher qu’au fichier que le jeu vient d’envoyer.',
         ],
       },
       {
@@ -97,16 +146,16 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
-        date: '30 nov.', title: '🐍 L’AK-47 | Fire Serpent passe en 3D', tag: 'amélioré',
-        points: [
-          '🐍 Comme le Dragon Lore et le Howl, la 6★ AK-47 | Fire Serpent sort de sa carte en 3D : le serpent sur l’arme, le bois de la crosse et du garde-main.',
-        ],
-      },
-      {
         date: '30 nov.', title: '🖼️ Les images signalées se réparent toutes seules', tag: 'amélioré',
         points: [
           '🔎 Touche 🖼 sous une carte dont l’image ne va pas : quelques minutes plus tard, elle est vérifiée et, si besoin, remplacée par une meilleure image, pour tout le monde.',
           '🔁 Si la nouvelle ne va pas non plus, tu peux la signaler à son tour.',
+        ],
+      },
+      {
+        date: '30 nov.', title: '🐍 L’AK-47 | Fire Serpent passe en 3D', tag: 'amélioré',
+        points: [
+          '🐍 Comme le Dragon Lore et le Howl, la 6★ AK-47 | Fire Serpent sort de sa carte en 3D : le serpent sur l’arme, le bois de la crosse et du garde-main.',
         ],
       },
       {
@@ -443,6 +492,19 @@ export const UPDATES: UpdateMonth[] = [
           '🕵️ L Lawliet joue « L no Theme » (Death Note).',
           '⭐ Michael Scott, Suguru Getou, Haruka Nanase et Knight passent en 6★.',
           '🖼️ 36 cartes en pleine illustration, mieux cadrées : Kakashi, Sasuke, Sanji, L, le Joker, Dexter, Brimstone, Scooby-Doo…',
+        ],
+      },
+      {
+        date: '17 nov.', title: 'V3 : le jeu plus vivant sous le doigt', tag: 'amélioré',
+        points: [
+          '📖 Collection : touche une carte, elle s’envole jusqu’à la visionneuse et revient se poser à sa place quand tu fermes.',
+          '👍 Effeuille tes classeurs : dans la visionneuse, glisse le pouce sur la tranche à droite pour passer les cartes ; ça freine sur les 5★ et 6★.',
+          '🔄 Une carte de dos se retourne en la tirant au doigt vers la droite, autour de sa tranche.',
+          '✂️ Déchirure : la soudure du booster résiste par crans, une fente de lumière s’ouvre ; lâche en route, le pli reste.',
+          '🎵 Fin d’ouverture : tes pièces arrivent d’un coup, en musique, sur un compteur à rouleaux.',
+          '🎲 Jeux : garde le doigt appuyé pour accélérer ×3,5, les cartes du duel se retournent, la bille de la roulette rebondit vraiment.',
+          '⚖️ Échanges : une balance penche du côté le plus lourd, et un échange accepté est scellé.',
+          '⚡ Plus fluide partout : roue des boosters, visionneuse, Forge, Atelier, marché, molette de la Collection, chat avec le clavier, notifications à balayer.',
         ],
       },
       {

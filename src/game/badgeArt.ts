@@ -46,8 +46,13 @@ export const BADGE_ART: Record<string, { sym: string; teinte: string }> = {
   first: { teinte: '#6fd1c1', sym: F('M-13,-21 H13 V21 H-13Z') + KS('M-13,-13 H13 M-13,14 H13', 2) + K(star(5, 8, 3.4, -90)) },
   // 100 boosters : deux sachets, un devant l'autre
   p100: { teinte: '#a3b5ff', sym: S('M-8,-21 H16 V14', 3) + F('M-16,-14 H8 V21 H-16Z') + KS('M-16,-7 H8 M-16,15 H8', 2) + CK(-4, 4, 3.2) },
-  // 1 000 boosters : la coupe
-  p1000: { teinte: '#f2a0c4', sym: F('M-11,-20 H11 V-6 C11,6 -11,6 -11,-6Z') + S('M-11,-16 H-18 C-18,-6 -15,-3 -11,-4 M11,-16 H18 C18,-6 15,-3 11,-4', 2.8) + S('M0,4 V13', 4) + F('M-10,15 H10 V21 H-10Z') },
+  // 1 000 boosters : trois sachets en éventail (suite de first = 1 sachet, p100 = 2 sachets)
+  p1000: {
+    teinte: '#f2a0c4',
+    sym:
+      rot(-24, F('M-9,-19 H9 V17 H-9Z') + KS('M-9,-12 H9', 2), 0, 22) + rot(24, F('M-9,-19 H9 V17 H-9Z') + KS('M-9,-12 H9', 2), 0, 22) +
+      KS('M-11,-21 H11 V21 H-11Z', 3.4) + F('M-11,-21 H11 V21 H-11Z') + KS('M-11,-13 H11 M-11,14 H11', 2) + K(star(5, 7, 3, -90)),
+  },
   // album complet : le livre ouvert
   full: { teinte: '#8fdc95', sym: S('M0,-14 C-6,-19 -14,-19 -21,-16 V15 C-14,12 -6,12 0,17 C6,12 14,12 21,15 V-16 C14,-19 6,-19 0,-14Z M0,-14 V17', 3) + S('M-14,-8 H-7 M-14,-2 H-7 M7,-8 H14 M7,-2 H14', 2) },
   // 5 × 6★ : l'étoile pleine

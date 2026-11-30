@@ -1,0 +1,59 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booster Télé : choisir les images</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#17141f;color:#eee}
+header{position:sticky;top:0;background:#221d2e;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+button,select,input,a.b{font:inherit;background:#2c2540;color:#fff;border:1px solid #55497a;border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none}
+button.p{background:#6a4fc4}.k{padding:12px 16px;border-bottom:1px solid #373145}.k.act{background:#2b2146}
+.k h3{margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;cursor:pointer}
+small{color:#a9a1bb;font-weight:400}.g{display:flex;gap:10px;overflow-x:auto;min-height:50px}
+.g figure{margin:0;width:170px;flex:none;border:3px solid transparent;border-radius:10px;padding:4px;cursor:pointer;background:#2a2438}
+.g figure.on{border-color:#6fd08c}.g img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px}
+.g figcaption{font-size:11px;color:#bdb5cf;overflow-wrap:anywhere}.ko{color:#f0a35e}
+</style></head><body><header><b id="ct"></b><button class="p" id="dir">Choisir le dossier donnees/tele</button><button id="dl">Télécharger choix.json</button>
+<select id="fl"><option value="">Toutes</option><option value="reste">Sans choix</option><option value="rien">Aucune image</option><option value="em">Émissions</option><option value="pe">Personnes et reste</option></select>
+<input id="q" placeholder="Chercher un nom"><small id="m">Clique une image pour la choisir. Pour en mettre une autre : clique le titre de la carte, copie l’image, Ctrl+V.</small></header><div id="l"></div>
+<script>
+const D=/*DONNEES*/[];
+const K='tele-choix',$=i=>document.getElementById(i);
+let C={},dir=null,act=null,file=Promise.resolve();
+try{C=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+async function ecrit(nom,data,sous){const d=sous?await dir.getDirectoryHandle(sous,{create:true}):dir,f=await d.getFileHandle(nom,{create:true}),w=await f.createWritable();await w.write(data);await w.close()}
+function compte(){$('ct').textContent=D.filter(d=>C[d.i]).length+' / '+D.length+' choisies'}
+function sauve(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}compte();
+  if(dir)file=file.then(()=>ecrit('choix.json',JSON.stringify(C,null,1))).catch(e=>{$('m').textContent='Enregistrement raté : '+e.message})}
+function active(i){act=i;document.querySelectorAll('.k').forEach(x=>x.classList.toggle('act',x.dataset.i===i))}
+function refait(d){const k=document.querySelector('.k[data-i="'+d.i+'"]');if(k)k.replaceWith(carte(d))}
+function met(d,v){if(C[d.i]===v)delete C[d.i];else C[d.i]=v;sauve();refait(d)}
+function carte(d){
+  const k=el('div',null,'k'+(act===d.i?' act':''));k.dataset.i=d.i;
+  const h=el('h3',d.n+' '+d.s+'★');h.append(el('small',d.t+(d.e?' · '+d.e:'')+(d.d?' · DÉJÀ EN JEU':'')));h.onclick=()=>active(d.i);
+  const a=el('a','Google Images','b');a.target='_blank';a.rel='noreferrer';
+  a.href='https://www.google.com/search?udm=2&q='+encodeURIComponent(d.n+' '+(d.t==='émission'?'émission télé':d.e.split(',')[0]));
+  const s=el('button',C[d.i]==='X'?'Pas de carte ✓':'Pas de carte');s.onclick=e=>{e.stopPropagation();met(d,'X')};
+  h.append(a,s);
+  const g=el('div',null,'g');
+  if(C[d.i]==='colle')g.append(el('p','Image collée ✓'));
+  for(const c of d.c){
+    const f=el('figure',null,C[d.i]===c.url?'on':''),im=el('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>f.remove();im.src=c.url;
+    const p=el('figcaption',(c.w?c.w+'×'+c.h+' · ':'')+c.src);if(!c.sur)p.append(el('div','à vérifier : '+c.titre,'ko'));
+    f.append(im,p);f.onclick=()=>met(d,c.url);g.append(f)}
+  if(!d.c.length)g.append(el('p','Aucune image trouvée : Google Images, puis Ctrl+V.','ko'));
+  k.append(h,g);return k}
+function liste(){const f=$('fl').value,q=$('q').value.toLowerCase();
+  $('l').replaceChildren(...D.filter(d=>(!q||d.n.toLowerCase().includes(q))&&(f===''||(f==='reste'&&!C[d.i])||(f==='rien'&&!d.c.length)||(f==='em'&&d.t==='émission')||(f==='pe'&&d.t!=='émission'))).map(carte));compte()}
+$('fl').onchange=liste;$('q').oninput=liste;
+$('dir').onclick=async()=>{try{dir=await showDirectoryPicker({mode:'readwrite'});
+  try{C={...JSON.parse(await(await(await dir.getFileHandle('choix.json')).getFile()).text()),...C}}catch(e){}
+  $('dir').textContent='Dossier : '+dir.name;sauve();liste()}catch(e){$('m').textContent='Dossier non choisi'}};
+$('dl').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download='choix.json';a.click()};
+addEventListener('paste',async e=>{
+  const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/')),i=act;if(!f)return;
+  if(!i||!dir){$('m').textContent='Choisis d’abord le dossier, puis clique le titre de la carte.';return}
+  try{const b=await createImageBitmap(f),c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);
+    const png=await new Promise(r=>c.toBlob(r,'image/png'));await ecrit(i+'.png',png,'images');
+    C[i]='colle';sauve();refait(D.find(d=>d.i===i));
+    $('m').textContent='Image enregistrée ('+b.width+'×'+b.height+')'+(Math.min(b.width,b.height)<350?' : PETITE':'')
+  }catch(x){$('m').textContent='Raté : '+x.message}});
+liste();
+</script></body></html>

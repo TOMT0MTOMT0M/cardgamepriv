@@ -2,11 +2,10 @@ import { t as tr } from '../core/i18n';
 import '../core/i18n/fr/game.localBackend'; // (textes de ce module, version anglaise)
 import { fe } from '../core/errors';
 import { rollPack, rollPackEx, type PackRequest } from '../core/packRoll';
-import { demoEvent, eventLive, type PackEvent } from '../core/events';
+import { demoEvent, eventCapOf, eventLive, eventRegen, fmtLeft, type EventStore, type PackEvent } from '../core/events';
 import { SURVEYS, cleanSurvey, surveyFilled, type SurveyAnswer } from '../core/survey';
 import { rng } from '../core/ease';
 import { applyRegen, fmtCountdown } from '../core/packRegen';
-import { contractProblem, contractTarget, rollContract } from '../core/contracts';
 import { catalogEntry, BEBOU_PACK, themeById } from '../core/sets/themes';
 import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, marketMax, marketProblem, marketSuggested } from '../core/market';
 import { DEAL_ALTS, DEALS_MAX, PICK_MAX, THEY_WANT_MAX, proposable, rankGives, soldStats, type CardPanel, type Deal, type TheyWant } from '../core/deals';
@@ -19,6 +18,18 @@ import { STREAK_REWARD, claimStreak as claimStreakState, streakDay, touchStreak,
 import { OPENINGS, PROFILE_MEDIA_DEMO_MAX, bestCard, cleanCosmetics, profileMediaProblem, statsFrom, type CosmeticChoice, type OpeningId, type PlayerStats } from '../core/cosmetics';
 import { seasonKey } from '../core/seasons';
 
+/**
+ * Essai d'une ouverture en démo : `?demo&ouverture=<id>` la choisit pour la SESSION (succès non vérifié, rien écrit
+ * dans la sauvegarde). Id inconnu : ignoré.
+ */
+function demoOpening(): OpeningId | undefined {
+  try {
+    const id = new URLSearchParams(location.search).get('ouverture');
+    return OPENINGS.find((o) => o.id === id)?.id;
+  } catch {
+    return undefined;
+  }
+}
 /** démo : photo / bannière importées (data URL), une clé par sorte — hors de la sauvegarde principale (lot P, live 02) */
 const DEMO_MEDIA_LS = 'bebou.demo.media';
 function demoMedia(): { avatarMedia?: string; bannerMedia?: string } {
@@ -28,14 +39,17 @@ function demoMedia(): { avatarMedia?: string; bannerMedia?: string } {
     return {};
   }
 }
-import { ACHIEVEMENTS, achievementDone, achievementStats, cardsValue, contractsRetired, emptyEcon, visibleAchievements, type EconState } from '../core/economy';
+import { ACHIEVEMENTS, EVENT_PACK_PRICE, achievementDone, achievementStats, cardsValue, emptyEcon, visibleAchievements, type EconState } from '../core/economy';
 import { ADVENT_YEAR } from '../core/avent';
+import { packCapOf } from '../core/abo';
 import { THEMES as GAME_THEMES } from '../core/sets/themes';
 import { createLocalEco, type LocalEcoSave } from './ecoLocal';
 import { createLocalChat } from './chatLocal';
 import { feedMsg, fm, type Msg, type MsgParams } from '../core/msgs';
 import { BOARD_HOURS, BOARD_MAX_ITEMS, BOARD_MAX_OPEN, listingLive, type BoardState, type MarketBoard, type MarketItem, type ListingOfferView, type ListingView } from './backend';
 import type { SuggestionView } from './backend';
+import type { AuctionBoard } from './backend';
+import { demoAuctions, type DemoAuction } from './auctionsLocal';
 import { BIG_PULL_RARITIES, cardKey, lockedCards, type BigPull, type Binder, type Friend, type GameBackend, type GameState, type PlayerCard, type SealedPack, type TradeHistoryItem, type TradeItem, type TradeView } from './backend';
 
 /** Plafonds des classeurs : les mêmes que le serveur (convex/binders.ts, recopiés : importer ce fichier tirerait le serveur Convex dans le jeu). */
@@ -75,6 +89,8 @@ interface Saved {
   lastDaily: number;
   /** départ du minuteur de recharge (absent sur les anciennes sauvegardes) */
   regenAt?: number;
+  /** (V3, packs événement) réserve du booster de l'événement de démo (src/core/events.ts, eventRegen) */
+  ev?: EventStore;
   opened: number;
   inv: Inv;
   mints: Record<string, number>;
@@ -116,6 +132,8 @@ interface Saved {
   botAsked?: boolean;
   /** MARCHÉ (retours Hugo 10/11) : mêmes règles que convex/market.ts ; les robots y vendent quelques doublons */
   market?: MarketItem[];
+  /** (V3) ENCHÈRES : mêmes règles que convex/auctions.ts (auctionsLocal.ts) */
+  auctions?: DemoAuction[];
   /** TABLEAU D'OFFRES (lot T) : annonces (les miennes + celles des robots) et offres */
   listings?: DemoListing[];
   listingOffers?: DemoOffer[];
@@ -232,18 +250,24 @@ export function createLocalBackend(): GameBackend {
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => document.hidden && flush());
 
+  /** (20/11) réserve maximale de la démo : 20 quand l'abonnement de démonstration est actif (src/core/abo.ts) */
+  const capNow = () => packCapOf({ subUntil: save.eco?.subUntil });
   function sync() {
     const now = Date.now();
+    const opening = demoOpening() ?? save.opening;
     state.user = {
       id: 'me',
       name: tr('chat.me'),
-      packBalance: applyRegen(save.packBalance, save.regenAt ?? now, now).balance,
+      packBalance: applyRegen(save.packBalance, save.regenAt ?? now, now, 0, capNow()).balance,
       packStored: save.packBalance,
       packRegenAt: save.regenAt ?? now,
+      packCap: capNow(),
+      ...(save.ev ? { ev: save.ev } : {}),
+      evCap: eventCapOf({ subUntil: save.eco?.subUntil }),
       totalPacksOpened: save.opened,
       pityCount: save.pity ?? 0,
       streak: save.streak,
-      ...(save.opening && save.opening !== 'tear' ? { openingStyle: save.opening } : {}),
+      ...(opening && opening !== 'tear' ? { openingStyle: opening } : {}),
     };
     state.wishlist = save.wishlist ?? [];
     state.wishFams = save.wishFams ?? [];
@@ -266,6 +290,10 @@ export function createLocalBackend(): GameBackend {
     if (marketWatchers.size) {
       const mb = marketBoard();
       marketWatchers.forEach((fn) => fn(mb));
+    }
+    if (auctionWatchers.size) {
+      const ab = auc.board();
+      auctionWatchers.forEach((fn) => fn(ab));
     }
   }
 
@@ -387,6 +415,24 @@ export function createLocalBackend(): GameBackend {
       bought: all.filter((m) => m.status === 'sold' && m.sellerId !== 'me' && m.buyerId === 'me' && (m.resolvedAt ?? 0) >= week),
     };
   };
+  // ── (V3) ENCHÈRES (démo) : auctionsLocal.ts
+  const auctionWatchers = new Set<(b: AuctionBoard) => void>();
+  const myMarketOpen = () => M().filter((m) => m.sellerId === 'me' && m.status === 'open').length;
+  const auc = demoAuctions({
+    list: () => (save.auctions ??= []),
+    seq: () => save.seq++,
+    bots: () => save.bots,
+    meName: () => tr('chat.me'),
+    free: (cardId, r) => (save.inv[cardKey({ cardId, rarity: r })]?.count ?? 0) - (lockedCards(state).get(cardKey({ cardId, rarity: r })) ?? 0),
+    mint: (cardId, r) => save.inv[cardKey({ cardId, rarity: r })]?.bestMintNumber ?? 999,
+    take: (owner, cardId, r) => void remove(owner === 'me' ? save.inv : (save.bots.find((b) => b.id === owner)?.inv ?? {}), { cardId, rarity: r, count: 1 }),
+    give: (owner, cardId, r, mint) => add(owner === 'me' ? save.inv : (save.bots.find((b) => b.id === owner)?.inv ?? {}), cardId, r, 1, mint),
+    coins: (amount, label) => eco.hooks.onMarket(amount, label),
+    marketOpen: myMarketOpen,
+    sync: () => sync(),
+    cardName: (id) => cardName(id),
+  });
+  // ── fin enchères
   const L = () => (save.listings ??= []);
   const O = () => (save.listingOffers ??= []);
   const ACTIVE_OFFER = (o: DemoOffer) => o.status === 'pending' || o.status === 'countered';
@@ -522,7 +568,7 @@ export function createLocalBackend(): GameBackend {
   };
   const grant = (n: number) => {
     const now = Date.now();
-    const r = applyRegen(save.packBalance, save.regenAt ?? now, now);
+    const r = applyRegen(save.packBalance, save.regenAt ?? now, now, 0, capNow());
     save.packBalance = r.balance + n;
     save.regenAt = r.regenAt;
   };
@@ -578,10 +624,10 @@ export function createLocalBackend(): GameBackend {
       }
     },
     removeCard: (cardId, r, n) => remove(save.inv, { cardId, rarity: r, count: n }),
-    packsAvailable: () => applyRegen(save.packBalance, save.regenAt ?? Date.now(), Date.now()).balance,
+    packsAvailable: () => applyRegen(save.packBalance, save.regenAt ?? Date.now(), Date.now(), 0, capNow()).balance,
     debitPacks: (n) => {
       const now = Date.now();
-      const rg = applyRegen(save.packBalance, save.regenAt ?? now, now);
+      const rg = applyRegen(save.packBalance, save.regenAt ?? now, now, 0, capNow());
       save.packBalance = rg.balance - n;
       save.regenAt = rg.regenAt;
     },
@@ -629,10 +675,17 @@ export function createLocalBackend(): GameBackend {
       if (now >= ev.endAt) throw new Error(fe('events.3', { p0: ev.name }));
       req = { kind: 'theme', event: { id: ev.id, subthemes: ev.subthemes, cards: ev.cards } };
     }
-    const regen = applyRegen(save.packBalance, save.regenAt ?? now, now);
-    if (regen.balance <= 0) throw new Error(fe('packs.2', { p0: fmtCountdown((regen.nextAt ?? now) - now) }));
-    save.packBalance = regen.balance - 1;
-    save.regenAt = regen.regenAt;
+    if (ev) {
+      // (V3, packs événement) le booster d'événement dépense SA réserve (1 / h, 3 max), pas la réserve normale
+      const r = eventRegen(save.ev, ev, now, eventCapOf({ subUntil: save.eco?.subUntil }));
+      if (r.balance <= 0) throw new Error(r.nextAt ? fe('packs.4', { p0: ev.name, p1: fmtLeft(r.nextAt - now) }) : fe('packs.5', { p0: ev.name }));
+      save.ev = { id: ev.id, n: r.balance - 1, at: r.regenAt };
+    } else {
+      const regen = applyRegen(save.packBalance, save.regenAt ?? now, now, 0, capNow());
+      if (regen.balance <= 0) throw new Error(fe('packs.2', { p0: fmtCountdown((regen.nextAt ?? now) - now) }));
+      save.packBalance = regen.balance - 1;
+      save.regenAt = regen.regenAt;
+    }
     let rand: () => number = Math.random;
     req = { ...req, forceMythic: pityForces(save.pity ?? 0) };
     if (forceSecret && req.kind === 'bebou') {
@@ -641,7 +694,7 @@ export function createLocalBackend(): GameBackend {
       rand = () => (first ? ((first = false), 0) : Math.random());
     }
     const seen = new Set<string>();
-    // (v2.1.13) god pack offert par la case 24 de l'Avent (ecoLocalExtras.ts) : ce booster en est un
+    // (20/11) god pack offert par la case 24 de l'Avent (ecoLocalExtras.ts) : ce booster en est un
     if (!forceGod && eco.hooks.takeGodPack()) forceGod = true;
     const rolled = rollPackEx(forceGod ? { ...req, forceGod: true } : req, rand);
     forceGod = false;
@@ -729,6 +782,17 @@ export function createLocalBackend(): GameBackend {
     async revealPacks(ids: string[]) {
       for (const id of ids) await this.revealPack(id);
       return ids;
+    },
+    // (V3, packs événement) achat d'un booster d'événement (10 × le prix d'un booster) : il rejoint sa réserve
+    async buyEventPack(eventId: string) {
+      await delay(120);
+      const now = Date.now();
+      if (!demoEv || demoEv.id !== eventId) throw new Error(fe('events.1'));
+      if (!eventLive(demoEv, now)) throw new Error(fe('events.3', { p0: demoEv.name }));
+      eco.hooks.onMarket(-EVENT_PACK_PRICE, fm('c.shop', { n: 1 }));
+      const r = eventRegen(save.ev, demoEv, now, eventCapOf({ subUntil: save.eco?.subUntil }));
+      save.ev = { id: demoEv.id, n: r.balance + 1, at: r.regenAt };
+      sync();
     },
     async revealPack(id) {
       // série : le booster demandé peut attendre dans la file (« Tout passer ») → il passe devant
@@ -1356,7 +1420,7 @@ export function createLocalBackend(): GameBackend {
       await delay(120);
       const problem = marketProblem(r, price);
       if (problem) throw new Error(problem);
-      if (M().filter((m) => m.sellerId === 'me' && m.status === 'open').length >= MARKET_MAX_OPEN) throw new Error(fe('market.2', { p0: MARKET_MAX_OPEN }));
+      if (myMarketOpen() + auc.openMine() >= MARKET_MAX_OPEN) throw new Error(fe('market.2', { p0: MARKET_MAX_OPEN }));
       const it = { cardId, rarity: r, count: 1 };
       if ((save.inv[cardKey(it)]?.count ?? 0) - (lockedCards(state).get(cardKey(it)) ?? 0) < 1) throw new Error(`${cardName(cardId)} n’est pas libre (engagée dans un échange ou une annonce).`);
       const mint = save.inv[cardKey(it)]?.bestMintNumber ?? 999;
@@ -1382,7 +1446,7 @@ export function createLocalBackend(): GameBackend {
     // (amis de démo) qui ont la carte en envie et ne l'ont pas
     async marketWanted(cards) {
       await delay(80);
-      const open = M().filter((m) => m.sellerId === 'me' && m.status === 'open').length;
+      const open = myMarketOpen() + auc.openMine();
       if (open >= MARKET_MAX_OPEN) return { open, cards: [] };
       const out: Array<{ cardId: string; ids: string[] }> = [];
       for (const c of cards.slice(0, WANTED_CARDS_MAX)) {
@@ -1394,7 +1458,7 @@ export function createLocalBackend(): GameBackend {
     async marketQuickSell(items) {
       await delay(120);
       const n = items.reduce((a, it) => a + it.count, 0);
-      if (M().filter((m) => m.sellerId === 'me' && m.status === 'open').length + n > MARKET_MAX_OPEN) throw new Error(fe('market.2', { p0: MARKET_MAX_OPEN }));
+      if (myMarketOpen() + auc.openMine() + n > MARKET_MAX_OPEN) throw new Error(fe('market.2', { p0: MARKET_MAX_OPEN }));
       const locked = lockedCards(state);
       for (const it of items) {
         const problem = marketProblem(it.rarity, marketAdvised(it.rarity));
@@ -1453,6 +1517,24 @@ export function createLocalBackend(): GameBackend {
       add(save.inv, m.cardId, m.rarity, 1, m.mintNumber);
       sync();
     },
+    // ── (V3) enchères (auctionsLocal.ts)
+    watchAuctions(cb) {
+      auctionWatchers.add(cb);
+      cb(auc.board());
+      return () => auctionWatchers.delete(cb);
+    },
+    async auctionCreate(cardId, r, startPrice, days) {
+      await delay(120);
+      auc.create(cardId, r, startPrice, days);
+    },
+    async auctionBid(id, amount) {
+      await delay(120);
+      auc.bid(id, amount);
+    },
+    async auctionCancel(id) {
+      auc.cancel(id);
+    },
+    // ── fin enchères
     // (11/11) booster du moment : l'événement d'exemple, retiré tout seul à sa fin
     watchEvents(cb) {
       cb(liveDemoEvents());
@@ -1584,28 +1666,6 @@ export function createLocalBackend(): GameBackend {
       if (!l || !listingLive(l)) throw new Error(fe('listings.11'));
       boardConclude(l, o, o.counter!.give, o.counter!.want);
       sync();
-    },
-    async signContract(rarity, items) {
-      await delay(150);
-      // (v2.1.40) comme le serveur : plus de contrat à partir du 01/12 0 h (Paris)
-      if (contractsRetired(Date.now())) throw new Error(fe('contracts.8'));
-      const target = contractTarget(rarity) as RarityId | null;
-      // (verrouillage, comme le serveur : une carte engagée — échange en attente, annonce, offre — ne se brûle pas)
-      const locked = lockedCards(state);
-      const problem = contractProblem(rarity, items, (id) => Math.max(0, (save.inv[cardKey({ cardId: id, rarity })]?.count ?? 0) - 1 - (locked.get(cardKey({ cardId: id, rarity })) ?? 0)));
-      if (!target || problem) throw new Error(problem ?? 'Contrat invalide.');
-      for (const it of items) remove(save.inv, { cardId: it.cardId, rarity, count: it.count });
-      const ownedIds = new Set(Object.values(save.inv).map((c) => c.cardId));
-      const card = rollContract(rarity, items, (id) => ownedIds.has(id));
-      const k = cardKey({ cardId: card.id, rarity: target });
-      const mint = (save.mints[k] = (save.mints[k] ?? 0) + 1);
-      add(save.inv, card.id, target, 1, mint);
-      bump({ type: 'contract' });
-      eco.hooks.onContract();
-      save.contracts_done = (save.contracts_done ?? 0) + 1;
-      feed('contract', fm('f.dContract', { card: card.name, cardId: card.id, rarity: rarityOf(target).label, rarityId: target, mint }), target, { id: card.id, name: card.name, mint });
-      sync();
-      return { cardId: card.id, cardName: card.name, rarity: target, mintNumber: mint, isNew: !ownedIds.has(card.id) };
     },
   };
 }

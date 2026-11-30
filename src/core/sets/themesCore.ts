@@ -43,6 +43,8 @@ export interface CatalogEntry {
   subthemeId: string;
   /** numéro dans le sous-thème (1..taille) */
   num: number;
+  /** (29/11) ancien numéro quand l'album a été renuméroté sans trous : garde la graine du rendu (cardData) */
+  numSeed?: number;
   /** nom affiché (FR quand il existe) */
   name: string;
   rarity: CatalogRarity;
@@ -540,6 +542,16 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   }
   // tailles des thèmes numérotés en entier (« /20514 » → la nouvelle taille)
   for (const st of subs) if (st.size) st.size = Math.max(st.size, next.get(`t:${st.themeId}`) ?? 0, last.get(`t:${st.themeId}`) ?? 0);
+  // (29/11) albums numérotés seuls : cartes retirées = trous (« Jubelle 106/101 ») → n° 1..N dans l'ordre, graine gardée
+  for (const st of subs) {
+    if (st.size || !st.cards.some((c) => c.num > st.cards.length)) continue;
+    [...st.cards].sort((a, b) => a.num - b.num).forEach((c, i) => {
+      if (c.num !== i + 1) {
+        c.numSeed ??= c.num;
+        c.num = i + 1;
+      }
+    });
+  }
   const emptied = new Set(ETOILES_EMPTIED);
   return subs.filter((st) => st.cards.length || !emptied.has(st.id));
 }

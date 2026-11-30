@@ -1,13 +1,14 @@
 import type { RarityId } from '../core/rarity';
 import type { PackRequest } from '../core/packRoll';
-import { applyRegen, type RegenState } from '../core/packRegen';
+import { PACK_CAP, applyRegen, type RegenState } from '../core/packRegen';
 import type { MissionsState } from '../core/missions';
 import type { StreakState } from '../core/streak';
 import type { CosmeticChoice, OpeningId, PlayerStats } from '../core/cosmetics';
 import type { SeasonBoard } from '../core/seasons';
 import type { EcoBackend } from './eco';
 import type { ChatApi } from '../core/chat';
-import type { PackEvent } from '../core/events';
+import { EVENT_CAP, eventRegen, type EventStore, type PackEvent } from '../core/events';
+import { ONLINE_MS } from '../core/online';
 
 /** Une ligne de collection : (carte, rareté) → nombre d'exemplaires. */
 export interface PlayerCard {
@@ -97,8 +98,8 @@ export interface Social {
   outgoing: FriendRequest[];
 }
 /** même fenêtre que le serveur (convex/users.ts) */
-// (perf 07/11) le serveur n'écrit « vu à » qu'au plus toutes les 4 min (convex/users.ts, SEEN_EVERY_MS)
-export const ONLINE_MS = 6 * 60 * 1000;
+// (V3, piste 10) le serveur n'écrit « vu à » qu'au plus toutes les 10 min : fenêtre de 12 min (src/core/online.ts)
+export { ONLINE_MS };
 export const isOnline = (f: { lastSeenAt: number }, now = Date.now()) => now - f.lastSeenAt < ONLINE_MS;
 /** Où j'en suis avec ce joueur : ami, demande envoyée / reçue, rien. */
 export function friendState(s: Social, userId: string): { kind: 'friend'; link: FriendLink } | { kind: 'out' | 'in'; req: FriendRequest } | { kind: 'none' } {
@@ -214,6 +215,14 @@ export interface MarketItem {
   createdAt: number;
   resolvedAt?: number;
   buyerId?: string;
+  /** (V3) type d'annonce : absent = prix fixe ; `auction` = enchère (module des enchères, views/market.ts `setMarketPlugin`) */
+  kind?: 'fixed' | 'auction';
+}
+/** (V3, C bis) une alerte « une carte que tu veux est en vente » (convex/market.ts `alerts`) */
+export interface WishSale {
+  at: number;
+  cardId: string;
+  sellerId: string;
 }
 export interface MarketBoard {
   open: MarketItem[];
@@ -226,6 +235,37 @@ export const EMPTY_MARKET: MarketBoard = { open: [], sold: [], bought: [] };
 export interface MarketHistoryItem extends MarketItem {
   buyerName: string;
 }
+
+// ─────────────────────────────── ENCHÈRES (V3 — convex/auctions.ts, src/core/auctions.ts)
+export interface AuctionItem {
+  id: string;
+  sellerId: string;
+  sellerName: string;
+  sellerAvatar?: string;
+  cardId: string;
+  rarity: RarityId;
+  mintNumber: number;
+  startPrice: number;
+  /** offre en tête (absente : aucune offre) */
+  bid?: number;
+  bids: number;
+  bidderName?: string;
+  /** je suis en tête (ou : j'ai gagné) */
+  lead: boolean;
+  status: 'open' | 'sold' | 'unsold' | 'cancelled';
+  createdAt: number;
+  /** fin réelle (prolongée par une offre des 5 dernières minutes) */
+  endsAt: number;
+  extended?: boolean;
+  resolvedAt?: number;
+}
+export interface AuctionBoard {
+  open: AuctionItem[];
+  /** mes résultats des 7 derniers jours (vendues, sans offre, gagnées) */
+  recent: AuctionItem[];
+}
+export const EMPTY_AUCTIONS: AuctionBoard = { open: [], recent: [] };
+// ─────────────────────────────── fin ENCHÈRES
 
 // ─────────────────────────────── TABLEAU D'OFFRES (retours live 02, lot T — convex/listings.ts)
 
@@ -291,8 +331,14 @@ export interface Me {
   /** réserve stockée et départ du minuteur de recharge (1 booster / 5 min, 15 max) */
   packStored: number;
   packRegenAt: number;
+  /** (20/11) réserve maximale : 15, ou 20 pour un abonné (src/core/abo.ts) ; absent = 15 */
+  packCap?: number;
   /** (ouverture 07/11) recharge ×2 jusqu'à cet instant */
   boostUntil?: number;
+  /** (V3, packs événement) réserve du booster d'événement enregistrée (`liveEventRegen()` pour l'instant présent) */
+  ev?: EventStore;
+  /** (V3) réserve maximale d'événement : 3, ou 5 pour un abonné ; absent = 3 */
+  evCap?: number;
   totalPacksOpened: number;
   /** pity 6★ : boosters d'affilée sans Mythique (src/core/pity.ts) */
   pityCount: number;
@@ -304,6 +350,8 @@ export interface Me {
   guideSeen?: boolean;
   /** (13/11) tour des nouveautés V2 déjà joué (une fois par compte) */
   v2TourSeen?: boolean;
+  /** (30/11) tour des nouveautés V3 déjà joué (une fois par compte) ; absent = inconnu (serveur d'avant), on ne force rien */
+  v3TourSeen?: boolean;
   /** (15/11) déjà amené d'office à « Personnaliser mon profil » (une fois par compte) ; absent = inconnu, on ne force rien */
   atelierSeen?: boolean;
   /** (13/11) testeur du lien V2 (pas l'équipe) : passe l'écran « Réservé à l'équipe » */
@@ -317,7 +365,13 @@ export interface Me {
 }
 
 /** Réserve de boosters à l'instant présent (le compte à rebours de l'en-tête l'appelle chaque seconde). */
-export const liveRegen = (u: Me, now = Date.now()): RegenState => applyRegen(u.packStored, u.packRegenAt, now, u.boostUntil);
+export const liveRegen = (u: Me, now = Date.now()): RegenState => applyRegen(u.packStored, u.packRegenAt, now, u.boostUntil, u.packCap);
+/** Réserve maximale du joueur (15 ; 20 pour un abonné). */
+export const packCapOfMe = (u: Me | null | undefined): number => u?.packCap ?? PACK_CAP;
+/** (V3, packs événement) réserve du booster de l'événement `e` à l'instant présent (1 / h, 3 max ou 5 pour un abonné) */
+export const liveEventRegen = (u: Me, e: Pick<PackEvent, 'id' | 'startAt' | 'endAt'>, now = Date.now()): RegenState => eventRegen(u.ev, e, now, u.evCap ?? EVENT_CAP);
+/** Réserve à l'instant présent pour un booster : celle de l'événement pour le booster d'un événement, sinon la normale. */
+export const liveReserve = (u: Me, e: Pick<PackEvent, 'id' | 'startAt' | 'endAt'> | null | undefined, now = Date.now()): RegenState => (e ? liveEventRegen(u, e, now) : liveRegen(u, now));
 
 export interface GameState {
   /** `online` : serveur Convex + Discord · `demo` : tout dans ce navigateur, amis robots */
@@ -449,6 +503,8 @@ export interface GameBackend {
   markGuideSeen?(): Promise<void>;
   /** (13/11) le tour des nouveautés V2 a démarré : ne plus le proposer (absent en démo) */
   markV2TourSeen?(): Promise<void>;
+  /** (30/11) le tour des nouveautés V3 a démarré : ne plus le proposer (absent en démo) */
+  markV3TourSeen?(): Promise<void>;
   /** (15/11) le joueur vient d'être amené à « Personnaliser mon profil » : ne plus le refaire (absent en démo) */
   markAtelierSeen?(): Promise<void>;
   logout(): Promise<void>;
@@ -459,6 +515,8 @@ export interface GameBackend {
    * abonnement léger à `events:current` ; démo : un événement d'exemple (src/core/events.ts, demoEvent).
    */
   watchEvents?(cb: (events: PackEvent[]) => void): () => void;
+  /** (V3, packs événement) acheter un booster de l'événement en cours (EVENT_PACK_PRICE pièces) : il rejoint sa réserve */
+  buyEventPack?(eventId: string): Promise<void>;
   /** ouverture en série : `count` boosters scellés d'un coup (les déjà scellés d'abord ; moins si la réserve manque) */
   preparePacks(req: PackRequest, count: number): Promise<SealedPack[]>;
   /** « Tout passer » : crédite plusieurs boosters montrés en un seul appel ; renvoie les ids crédités */
@@ -528,8 +586,6 @@ export interface GameBackend {
   seasonBoard(): Promise<SeasonBoard>;
   /** Fil d'activité d'un joueur. */
   activity(userId: string): Promise<ActivityItem[]>;
-  /** Contrat : brûle des doublons d'une étoile contre une carte de l'étoile au-dessus. */
-  signContract(rarity: RarityId, items: Array<{ cardId: string; count: number }>): Promise<ContractResult>;
   /** Envies : marque / retire une carte (state.wishlist suit). */
   toggleWish(cardId: string): Promise<void>;
   /** (v2.1) Envies : marque / retire une famille entière (state.wishFams suit). */
@@ -577,6 +633,17 @@ export interface GameBackend {
   marketCancel(id: string): Promise<void>;
   /** `price` : le prix affiché (refusé s'il a changé entre-temps) */
   marketBuy(id: string, price: number): Promise<void>;
+  // ── (V3) ENCHÈRES (convex/auctions.ts) : abonnement seulement quand la pastille « Enchères » est à l'écran
+  watchAuctions(cb: (b: AuctionBoard) => void): () => void;
+  /** met UNE carte aux enchères (elle quitte la collection jusqu'à la clôture ou au retrait) ; `days` : 1, 2 ou 3 */
+  auctionCreate(cardId: string, rarity: RarityId, startPrice: number, days: number): Promise<void>;
+  /** offre : les pièces sont prises tout de suite, rendues si quelqu'un surenchérit */
+  auctionBid(id: string, amount: number): Promise<void>;
+  /** retrait, seulement sans offre */
+  auctionCancel(id: string): Promise<void>;
+  // ── fin enchères
+  /** (V3, C bis) mes alertes « une carte que tu veux est en vente » (pastille du Marché) ; absent en démo */
+  watchWishSales?(cb: (l: WishSale[]) => void): () => void;
   createListing(items: TradeItem[], wanted: Array<{ cardId: string; rarity: RarityId }>, note: string | undefined, hours: number): Promise<void>;
   cancelListing(id: string): Promise<void>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
@@ -587,14 +654,6 @@ export interface GameBackend {
   counterOffer(id: string, give: TradeItem[], want: TradeItem[], note?: string): Promise<void>;
   /** L'offrant répond à la contre-offre de l'auteur. */
   respondCounter(id: string, accept: boolean): Promise<void>;
-}
-
-export interface ContractResult {
-  cardId: string;
-  cardName: string;
-  rarity: RarityId;
-  mintNumber: number;
-  isNew: boolean;
 }
 
 import type { SurveyAnswer, SurveyResults } from '../core/survey';

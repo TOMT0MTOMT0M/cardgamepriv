@@ -1,8 +1,8 @@
 import { v } from 'convex/values';
+import { regenOf } from '../src/core/abo';
 import { internalAction, internalMutation, internalQuery, query } from './_generated/server';
 import { internal } from './_generated/api';
 import type { Doc } from './_generated/dataModel';
-import { applyRegen } from '../src/core/packRegen';
 import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonKey, seasonReward, seasonStandings } from '../src/core/seasons';
 
 /**
@@ -83,7 +83,7 @@ export const advance = internalMutation({
       }
       const rank = results.length + 1;
       const { boosters, god } = seasonReward(open.key, rank);
-      const regen = applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil);
+      const regen = regenOf(u, now);
       await ctx.db.patch(u._id, {
         packBalance: regen.balance + boosters,
         packRegenAt: regen.regenAt,

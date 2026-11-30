@@ -10,6 +10,8 @@
  */
 import { lang, t as tr } from './i18n';
 import { msgRef, str } from './msgRefs';
+import { subActive } from './abo';
+import { applyRegen, type RegenState } from './packRegen';
 import { ALL_THEMES, catalogEntry, catalogInstalled, inSubthemeScope, scopeLabel, type CatalogEntry } from './sets/themes';
 
 export interface EventContent {
@@ -41,16 +43,38 @@ export const EVENT_KEY = 'event';
 export const EVENT_LIMITS = { name: 28, blurb: 90, subthemes: 40, cards: 400, maxDays: 60 } as const;
 
 /**
- * Teintes proposées dans le dashboard (sachets alu teintés comme les 5 autres). Le serveur accepte n'importe quel
- * #rrggbb ; celles-ci restent loin des couleurs de rareté (gris, vert, bleu, rouge, doré) pour ne pas les brouiller
- * (le Gaming Pack est déjà violet : préférer une autre teinte pour un événement Gaming).
+ * (27/11, V3 — sachets « Autocollant », décision de Tom et Hugo) THÈMES du booster du moment : la couleur du sachet suit
+ * le thème de l'événement (Télé gris, Noël rouge…). `label` = nom court (labo 047), `logo` = dessin du sticker
+ * (packCartoon / packSticker). Données pures : le serveur et le dashboard les lisent aussi.
  */
-export const EVENT_ACCENTS: Array<[string, string]> = [
-  ['#7c3aed', 'Violet'], // i18n-ok
-  ['#c026d3', 'Fuchsia'], // i18n-ok
-  ['#0e7490', 'Pétrole'], // i18n-ok
-  ['#c2410c', 'Cuivre'], // i18n-ok
-];
+export const EVENT_THEMES = {
+  tele: { fr: 'Télé', en: 'TV', label: 'Télé', tint: '#8d919b', logo: 'tele' }, // i18n-ok
+  noel: { fr: 'Noël', en: 'Xmas', label: 'Noël', tint: '#c8232c', logo: 'noel' }, // i18n-ok
+  cinema: { fr: 'Cinéma', en: 'Movies', label: 'Ciné', tint: '#8c1d3f', logo: 'pop' }, // i18n-ok
+  jeux: { fr: 'Jeux vidéo', en: 'Video games', label: 'Jeux', tint: '#3b3fd8', logo: 'gaming' }, // i18n-ok
+  foot: { fr: 'Foot', en: 'Football', label: 'Foot', tint: '#1f5fd0', logo: 'sport' }, // i18n-ok
+  voyage: { fr: 'Voyage', en: 'Travel', label: 'Voyage', tint: '#ff5a4d', logo: 'monde' }, // i18n-ok
+} as const satisfies Record<string, { fr: string; en: string; label: string; tint: string; logo: 'tele' | 'noel' | 'pop' | 'gaming' | 'sport' | 'monde' }>;
+export type EventThemeId = keyof typeof EVENT_THEMES;
+
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+/**
+ * Le thème d'un événement : d'abord sa teinte (choisie dans la palette du dashboard), sinon son nom (« Noël 2026 »,
+ * « Soirée télé »). `null` : teinte libre, le sachet prend la teinte telle quelle avec un logo neutre.
+ */
+export function eventThemeOf(e: { name: string; accent: string }): EventThemeId | null {
+  const ids = Object.keys(EVENT_THEMES) as EventThemeId[];
+  const byTint = ids.find((id) => EVENT_THEMES[id].tint === e.accent.toLowerCase());
+  if (byTint) return byTint;
+  const words = fold(e.name).split(/[^a-z0-9]+/);
+  return ids.find((id) => [EVENT_THEMES[id].fr, EVENT_THEMES[id].en, EVENT_THEMES[id].label].some((w) => words.includes(fold(w)))) ?? null;
+}
+
+/**
+ * Teintes proposées dans le dashboard : celles des thèmes ci-dessus (27/11 : violet, fuchsia, pétrole et cuivre
+ * retirés — un événement déjà enregistré garde sa teinte, le serveur accepte toujours n'importe quel #rrggbb).
+ */
+export const EVENT_ACCENTS: Array<[string, string]> = Object.values(EVENT_THEMES).map((t) => [t.tint, t.fr]);
 
 export const isHex = (s: string) => /^#[0-9a-f]{6}$/i.test(s);
 
@@ -60,6 +84,44 @@ export const eventLive = (e: Pick<PackEvent, 'startAt' | 'endAt'>, now = Date.no
 /** L'événement en cours (le premier s'il y en avait plusieurs) */
 export function liveEvent<T extends Pick<PackEvent, 'startAt' | 'endAt'>>(list: readonly T[] | undefined | null, now = Date.now()): T | null {
   return (list ?? []).filter((e) => eventLive(e, now)).sort((a, b) => a.startAt - b.startAt)[0] ?? null;
+}
+
+/**
+ * (V3, packs événement — décision de Tom et Hugo, 24/11) RÉSERVE PROPRE au booster d'un événement, à côté de la réserve
+ * normale : 1 booster offert par heure, 3 en réserve au plus (5 pour un abonné), achat à 10 × le prix d'un booster
+ * (`EVENT_PACK_PRICE`, src/core/economy.ts). Ouvrir un booster d'événement ne prend plus un booster normal.
+ * Décidé (« booster de lancement ») : la réserve d'un événement démarre à 1 booster à son début et se recharge depuis
+ * ce début (un joueur qui arrive 2 h après en trouve 3). Stockage paresseux comme la réserve normale : `{ id, n, at }`
+ * n'est écrit qu'à l'ouverture ou à l'achat ; un autre id (nouvel événement) repart de zéro.
+ */
+export const EVENT_REGEN_MS = 3_600_000;
+export const EVENT_CAP = 3;
+/** boosters d'événement de réserve en plus pour un abonné (texte `ab.p5`) */
+export const SUB_EXTRA_EVENT_PACKS = 2;
+/** booster de lancement : la réserve d'un événement démarre à 1 */
+export const EVENT_LAUNCH_PACKS = 1;
+
+/** réserve d'événement enregistrée sur le joueur (convex/schema.ts `users.ev`) ; `ahead` : boosters scellés d'avance */
+export interface EventStore {
+  id: string;
+  n: number;
+  at: number;
+  ahead?: number;
+}
+
+/** Réserve maximale d'événement (3, ou 5 pour un abonné et pour les 2 admins — Tom et Hugo, décision du 30/11). */
+export const eventCapOf = (u: { subUntil?: number; isAdmin?: boolean } | null | undefined, now = Date.now()) =>
+  EVENT_CAP + (subActive(u, now) || u?.isAdmin ? SUB_EXTRA_EVENT_PACKS : 0);
+
+/**
+ * Réserve d'événement à `now` (recharge comprise, arrêtée à la fin de l'événement). `stored` d'un autre événement (ou
+ * absent) : réserve neuve (booster de lancement, recharge depuis le début).
+ */
+export function eventRegen(stored: EventStore | null | undefined, e: Pick<PackEvent, 'id' | 'startAt' | 'endAt'>, now: number, cap: number): RegenState & { ahead: number } {
+  const s = stored && stored.id === e.id ? stored : { n: EVENT_LAUNCH_PACKS, at: e.startAt, ahead: 0 };
+  const t = Math.max(Math.min(now, e.endAt), s.at);
+  const r = applyRegen(s.n, s.at, t, 0, cap, EVENT_REGEN_MS);
+  return { ...r, nextAt: r.nextAt !== null && r.nextAt < e.endAt ? r.nextAt : null, ahead: s.ahead ?? 0 };
 }
 
 /** Signature du contenu (clé de cache du pool de tirage) */
@@ -122,7 +184,9 @@ export function checkEvent(e: { name: string; startAt: number; endAt: number; ac
   if (!isHex(e.accent)) return 'Couleur invalide (#rrggbb).'; // i18n-ok
   if ((e.subthemes?.length ?? 0) > EVENT_LIMITS.subthemes) return `${EVENT_LIMITS.subthemes} sous-thèmes au plus.`; // i18n-ok
   if ((e.cards?.length ?? 0) > EVENT_LIMITS.cards) return `${EVENT_LIMITS.cards} cartes à part au plus (sinon, choisis un sous-thème).`; // i18n-ok
-  if (!eventCards(e).length) return 'Le booster serait vide : choisis au moins un sous-thème ou une carte.'; // i18n-ok
+  // (30/11, Tom : « mets tout en place mais avec un booster vide pour le moment ») un événement SANS cartes est
+  // accepté : sa réserve se remplit, la boutique le montre « BIENTÔT » (shop.ts, `eventPack`), le serveur refuse de
+  // l'ouvrir (packRoll.ts `isValidPackRequest`) et l'annonce aux joueurs attend les cartes (convex/events.ts `tick`).
   return null;
 }
 
@@ -150,7 +214,7 @@ export function fmtLeft(ms: number): string {
 export function demoEvent(now = Date.now()): PackEvent {
   const h = 3_600_000;
   const start = Math.floor(now / h) * h - 2 * h;
-  return { id: 'demo-valorant', name: 'Valorant', blurb: tr('ev.demoBlurb'), startAt: start, endAt: start + 56 * h, accent: '#c026d3', subthemes: ['group:valorant'] };
+  return { id: 'demo-valorant', name: 'Valorant', blurb: tr('ev.demoBlurb'), startAt: start, endAt: start + 56 * h, accent: EVENT_THEMES.jeux.tint, subthemes: ['group:valorant'] };
 }
 
 /**

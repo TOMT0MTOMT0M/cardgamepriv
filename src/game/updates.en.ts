@@ -6,6 +6,46 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '🎄 Version 3: the Christmas update', tag: 'nouveau', featured: true,
+        lead: 'V3 is here, just in time for Christmas. Your collection is safe: cards, coins, boosters, achievements – nothing was lost.',
+        points: [
+          '📺 TV Pack: the limited booster, for one week (until 7 December, 10 pm Paris time). 1 free right away then 1 every hour (3 in reserve, 5 for subscribers), 2,500 coins each, without touching your normal boosters.',
+          '🍀 TV Pack: much better rates – 2% 6★, 4% 5★ and 10% 4★ per card. A 6★ in about 1 booster out of 10, versus 1 out of 40 usually.',
+          '🎨 New boosters: fully redesigned packs, one per theme, and the limited booster in the event’s colours. The card back follows: one single back, the same for every card. New pack openings to win: Roll-Down, Window…',
+          '🎖️ New achievements: bigger rewards (up to 12,500 coins + 20 boosters), 27 very long tiers and pack openings to unlock.',
+          '♛ Album achievements: be the first to complete a collection to win its unique title and badge, yours alone forever (Marvel MCU → “Avenger”). 83 titles up for grabs, in Achievements → Album achievements. Each title shows its badge, your % of cards and the player leading the race.',
+          '👤 Rebuilt profile: Friends and Settings tabs (language, sound, vibrations, notifications, offline mode, account), header and showcase lined up, your unlocked background on the sides. Friends now live in the profile. Achievements now share the album achievements’ look.',
+          '♥ Subscription: a “Pay with Wero” button that opens Wero directly (QR code on computer).',
+          '🛒 Also: a rebuilt market, auctions, new notifications (details just below).',
+          '🎄 Tomorrow, 1 December: the Advent calendar opens in the Event tab.',
+        ],
+      },
+      {
+        date: '28 Nov', title: 'V3: new market, auctions, event booster, achievements', tag: 'nouveau',
+        points: [
+          '🛒 Market redone: Buy · Sell · Trades · My activity. The card is the listing: price, gap to the suggested price, seller. Sell = your collection as a grid, duplicates first.',
+          '🔨 Auctions: put a card up for auction (24, 48 or 72 h, closes at 9 pm). Your coins are held while you lead and returned right away if someone outbids you. A bid in the last 5 minutes extends the auction by 5 min.',
+          '♥ A card you want put up for sale or auction notifies you (notification + badge). In chat, a shared card tells you if you’re missing it, with “Propose a trade”.',
+          '⏳ Event booster: its own reserve, 1 free every hour (up to 3, 5 for subscribers), and it can be bought for 2,500 coins. It no longer uses a regular booster.',
+          '🍀 Event booster: much better odds — 2% 6★, 4% 5★ and 10% 4★ per card (a 6★ in about 1 booster out of 10). One event a month, for a week.',
+          '🎖️ Achievements: rewards reworked (in boosters, up to 12,500 coins + 20 boosters), 27 new very long tiers, and a preview of the booster openings to win.',
+          '👤 Cleaner profiles: aligned header, bigger banner, the profile animation now shows over a GIF banner. “Challenge” button on a profile and on a friend’s row.',
+          '👥 Add a friend: players show up from 2 letters. Pack Battle and Battle Royale: rules in 3 steps.',
+          '🔔 New notifications: “your streak ends at midnight” (8 pm), finished missions or daily gift not collected yet (once a day at most), roulette result when you bet.',
+          '⚡ Friends’ profiles: their collection stays on your phone and opens instantly after the first time. Club list: “recently active” instead of “online”.',
+        ],
+      },
+      {
+        date: '20 Nov', title: 'V3: Event tab, unique titles, roulette in colour', tag: 'nouveau',
+        points: [
+          '♥ Subscription at €5 a month to support the game (servers and development): +5 booster reserve, your own Bebou card, and the monthly vote. Paid with Wero, one month at a time. No advantage on pulls.',
+          '🎄 New Event tab: the Advent calendar shaped like a Christmas tree, with its little tune, from 1 to 24 December. One door a day (coins or boosters), missed days can be caught up until the 31st, and door 24 hides a God Pack.',
+          '❄️ Christmas cosmetics to win by opening doors: a badge, two titles and a frame.',
+          '♛ Unique titles: the first player to complete Valorant, Naruto, Pokémon or League of Legends wins a title nobody else will ever get (Radiant, Hokage, Pokémon Master, Challenger). It shows next to their name, and every title is in Achievements → Album achievements.',
+          '🎡 Roulette: the wheel and the mat are now red, black and a single green. Pay double to put a colour on your number: if nobody has the number that comes up, its colour takes the pot.',
+        ],
+      },
+      {
         date: '14 Nov', title: '🚀 Version 2: the biggest update yet', tag: 'nouveau', featured: true,
         lead: 'Your collection is safe: cards, coins, boosters, achievements, binders – nothing was lost. And to celebrate: 🎁 50 free boosters for everyone.',
         points: [
@@ -23,6 +63,12 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🔊 Sound and opening: brand-new, softer sound and a more real booster tear.',
           '🔔 Notifications: full reserve, trades, friends, chat. On iPhone, add the game to your home screen first.',
           '🌍 English: the game switches to English on its own if your phone or PC isn’t in French (FR | EN button next to the sound).',
+        ],
+      },
+      {
+        date: '30 Nov', title: '🔒 Better protection for uploaded files', tag: 'corrigé',
+        points: [
+          '🛡️ Sending a drop picture can now only affect the file the game has just uploaded.',
         ],
       },
       {
@@ -62,16 +108,16 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
-        date: '30 Nov', title: '🐍 The AK-47 | Fire Serpent goes 3D', tag: 'amélioré',
-        points: [
-          '🐍 Like the Dragon Lore and the Howl, the 6★ AK-47 | Fire Serpent now comes out of its card in 3D: the serpent on the rifle, the wooden stock and handguard.',
-        ],
-      },
-      {
         date: '30 Nov', title: '🖼️ Reported images now fix themselves', tag: 'amélioré',
         points: [
           '🔎 Tap 🖼 under a card whose image looks wrong: within minutes it’s checked and, if needed, replaced by a better image for everyone.',
           '🔁 If the new one isn’t right either, you can report it too.',
+        ],
+      },
+      {
+        date: '30 Nov', title: '🐍 The AK-47 | Fire Serpent goes 3D', tag: 'amélioré',
+        points: [
+          '🐍 Like the Dragon Lore and the Howl, the 6★ AK-47 | Fire Serpent now comes out of its card in 3D: the serpent on the rifle, the wooden stock and handguard.',
         ],
       },
       {
@@ -404,6 +450,19 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🕵️ L Lawliet plays “L no Theme” (Death Note).',
           '⭐ Michael Scott, Suguru Getou, Haruka Nanase and Knight become 6★.',
           '🖼️ 36 cards in full art, better framed: Kakashi, Sasuke, Sanji, L, the Joker, Dexter, Brimstone, Scooby-Doo…',
+        ],
+      },
+      {
+        date: '17 Nov', title: 'V3: the game feels more alive under your finger', tag: 'amélioré',
+        points: [
+          '📖 Collection: tap a card and it flies up to the viewer, then lands back in its place when you close it.',
+          '👍 Riffle your binders: in the viewer, slide your thumb along the right edge to flip through cards; it slows down on 5★ and 6★.',
+          '🔄 A face-down card turns over when you drag it to the right, around its edge.',
+          '✂️ Tearing: the booster seal resists notch by notch and a slit of light opens; let go halfway and the fold stays.',
+          '🎵 End of an opening: your coins arrive all at once, with music, on a rolling counter.',
+          '🎲 Games: hold your finger down to speed up ×3.5, duel cards flip over, and the roulette ball really bounces.',
+          '⚖️ Trades: a balance tips towards the heavier side, and an accepted trade gets sealed.',
+          '⚡ Smoother everywhere: booster wheel, viewer, Forge, Workshop, market, Collection scroll wheel, chat with the keyboard, swipeable notifications.',
         ],
       },
       {

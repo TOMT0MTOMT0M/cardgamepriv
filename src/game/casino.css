@@ -136,7 +136,10 @@
 .gm-art .drop { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .gm-art .drop.on { opacity: 0.85; }
 .gm-art .drop.pop { animation: gm-drop 640ms var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards; }
+/* (audit perf n°8) `pop2` = la même animation sous un autre nom : changer de nom la relance sans lecture forcée de mise en page (gridArt.ts, popDot) */
+.gm-art .drop.pop2 { animation: gm-drop2 640ms var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards; }
 @keyframes gm-drop { 0% { transform: scale(2.1); opacity: 1; } 55% { transform: scale(0.88); } 100% { transform: scale(1); } }
+@keyframes gm-drop2 { 0% { transform: scale(2.1); opacity: 1; } 55% { transform: scale(0.88); } 100% { transform: scale(1); } }
 /* ordinateur : platine du dessin en haut de la carte (200 px), le texte dessous */
 @media (min-width: 861px) {
   .gm-hub .gm-game { padding-top: 242px; min-height: 0; }
@@ -167,6 +170,14 @@
 .gm-panel { position: relative; padding: 18px; gap: 14px; counter-increment: gm-p; }
 .gm-panel > .gm-ph:first-child { margin: -18px -18px 2px; padding: 12px 18px; min-height: 50px; border-bottom: 1px solid var(--gm-line); }
 .gm-ph { gap: 10px 14px; }
+/* (V3, lot 10) « Maintenir pour accélérer » : allumé (aplat blanc) tant que la partie va ×3,5 ; à côté de « Passer » */
+.gm-ph .gm-hold + .gm-skip { margin-left: 0; }
+.gm-hold, .gm-battle, .gm-royal { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gm-hold { touch-action: manipulation; }
+.gm-hold.on { background: #fff; border-color: #fff; color: #000; }
+/* téléphone : libellé court, pour garder « Passer » sur la même ligne */
+.gm-hold-s { display: none; }
+@media (max-width: 560px) { .gm-hold-l { display: none; } .gm-hold-s { display: inline; } }
 .gm-ph > b { display: inline-flex; align-items: baseline; gap: 10px; font: 600 15px var(--title); letter-spacing: 0.01em; }
 .gm-panel > .gm-ph:first-child > b::before { content: counter(gm-p, decimal-leading-zero); font: var(--gm-label); letter-spacing: 0.12em; color: var(--ink-3); }
 .gm-ph .muted { font: 400 12px var(--mono); }
@@ -252,15 +263,14 @@
 .gm-big { position: relative; perspective: 1100px; border-radius: 6px; }
 .gm-big:empty { border: 1px dashed var(--gm-line-2); border-radius: 6px; --cs: 12px; }
 .gm-big .tile { border-radius: 6px; box-shadow: 0 26px 46px -24px #000; transform-origin: 50% 60%; }
-.gm-big.in .tile { animation: gm-card-in 0.75s var(--gm-soft) backwards; }
-@keyframes gm-card-in {
-  0% { opacity: 0; transform: translateY(-24px) rotateY(-105deg) rotateZ(-3deg) scale(0.92); }
-  45% { opacity: 1; }
-  70% { transform: translateY(3px) rotateY(7deg) rotateZ(0.4deg) scale(1.015); }
-  100% { transform: none; }
-}
-.gm-big.in::after { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; z-index: 3; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.32) 50%, transparent 60%) -160% 0 / 220% 100% no-repeat; mix-blend-mode: screen; animation: gm-sheen 0.9s var(--ease-standard) 0.35s both; }
-@keyframes gm-sheen { to { background-position: 160% 0; } }
+/* (V3, lot 10) carte recto-verso PERSISTANTE (games.ts big3d) : 0° = dos, 180° = face ; seul l'objet tourne (rotateY,
+   ressort SPRING.carte en WAAPI). Jamais d'overflow: hidden sur .gm-card3d ni sur ses faces : Safari iOS aplatit un
+   preserve-3d coupé (et l'anneau de rareté de la face déborde de la carte). */
+.gm-card3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+.gm-card3d > * { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.gm-c3-back { transform: rotateY(0deg); }
+.gm-c3-face { transform: rotateY(180deg); }
+.gm-c3-face:empty { display: none; }
 .gm-big.hot::before { content: ''; position: absolute; inset: -34%; z-index: -1; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 55%, transparent) 0deg 0.8deg, transparent 0.8deg 10deg); -webkit-mask: radial-gradient(closest-side, #000 22%, transparent 76%); mask: radial-gradient(closest-side, #000 22%, transparent 76%); animation: gm-rays-in 0.8s var(--gm-soft) backwards, gm-spin 30s linear infinite; }
 @keyframes gm-rays-in { from { opacity: 0; scale: 0.6; } }
 .gm-big.hot .tile { box-shadow: 0 0 0 1px var(--rc), 0 0 40px 0 color-mix(in srgb, var(--rc) 45%, transparent), 0 26px 46px -24px #000; }
@@ -417,7 +427,7 @@
   .gm-top, .gm-body > *, .gm-cols > *, .gm-rp, .gm-pot .tile { animation: none; }
   .gm-vs-x::after, .gm-big.hot::before, .gm-bcol.win::after, .gm-rrow.win::after, .gm-dot, .gm-cd::before, .gm-battle.suspense .gm-stage, .gm-rp.empty .gm-ava { animation: none; }
 }
-@media not all { .gm-vs-x::after, .gm-big.hot::before, .gm-bcol.win::after, .gm-rrow.win::after, .gm-battle.suspense .gm-stage { animation: none; } .gm-big.in::after { display: none; } }
+@media not all { .gm-vs-x::after, .gm-big.hot::before, .gm-bcol.win::after, .gm-rrow.win::after, .gm-battle.suspense .gm-stage { animation: none; } }
 
 /* (13/11, retours Hugo) LA ROUE de la roulette (views/rouletteWheel.ts) : cylindre noir / gris, bille d'acier, numéro
    sorti allumé ; la page Roulette et le rejeu du dernier tirage à la connexion */
@@ -435,6 +445,8 @@
 .rw-spoke { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.4; stroke-linecap: round; }
 .rw-ball { fill: #e9e9e9; stroke: #8a8a8a; stroke-width: 0.6; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.8)); }
 .rw-ptr { fill: #fff; }
+/* (V3, lot 11) losanges déflecteurs fixes sur la piste : acier mat, même gris que le liseré de la bille */
+.rw-dfl { fill: #8a8a8a; stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.4; }
 .rw-out { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 600 clamp(28px, 9vw, 46px) / 1 var(--title); color: #fff; }
 .rw-out:empty { display: none; }
 /* page Roulette : la roue au-dessus de la table */
@@ -450,3 +462,46 @@
 .rr-next { font: 500 12px var(--mono); color: var(--ink-3); }
 .rr-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .rr-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 1px solid var(--gm-line-2, rgba(255, 255, 255, 0.2)); border-radius: var(--r-pill); background: none; color: var(--ink); }
+
+/* ═════════ (20/11) ROULETTE : COULEURS — rouge / noir / vert sur la roue et le tapis, mise couleur (src/core/games.ts)
+   La couleur est ici une INFORMATION (ce sur quoi on mise) : trois teintes franches, partout les mêmes. */
+/* (27/11) + .rr-veil : le rejeu du dernier tirage (rouletteReplay.ts) s'ouvre dans body, hors de .games */
+.games, .rr-veil { --rl-red: #d8343f; --rl-black: #0d0d0d; --rl-green: #18a35f; }
+.c-red { --rc: var(--rl-red); }
+.c-black { --rc: var(--rl-black); }
+.c-green { --rc: var(--rl-green); }
+/* la roue : alvéoles teintées, numéro sorti en blanc (inchangé) */
+.rw-s.c-red { fill: color-mix(in srgb, var(--rl-red) 88%, #000); }
+.rw-s.c-black { fill: #070707; }
+.rw-s.c-green { fill: color-mix(in srgb, var(--rl-green) 88%, #000); }
+.rw-s.win { fill: #fff; }
+.rw-out[data-c='red'] { color: color-mix(in srgb, var(--rl-red) 80%, #fff); }
+.rw-out[data-c='green'] { color: color-mix(in srgb, var(--rl-green) 75%, #fff); }
+/* le tapis des numéros : chaque case porte sa couleur ; prise ou à moi, un coin de couleur reste visible */
+.gm-num.c-red:not(.taken):not(.mine):not(.ball) { background: color-mix(in srgb, var(--rl-red) 30%, transparent); border-color: color-mix(in srgb, var(--rl-red) 62%, transparent); color: #fff; }
+.gm-num.c-black:not(.taken):not(.mine):not(.ball) { background: rgba(255, 255, 255, 0.02); color: var(--ink-2); }
+.gm-num.c-green:not(.taken):not(.mine):not(.ball) { background: color-mix(in srgb, var(--rl-green) 32%, transparent); border-color: color-mix(in srgb, var(--rl-green) 66%, transparent); color: #fff; }
+.gm-num.sel:not(.ball) { border-color: #fff !important; box-shadow: inset 0 0 0 1px #fff; }
+.gm-num.taken, .gm-num.mine { background-image: linear-gradient(135deg, var(--rc) 0 9px, transparent 9.5px); }
+.gm-num.c-black.taken, .gm-num.c-black.mine { background-image: linear-gradient(135deg, #3a3a3a 0 9px, transparent 9.5px); }
+.gm-wheel.spinning .gm-num:not(.ball) { opacity: 0.55; }
+/* billes des derniers tirages et du résultat : cerclées de la couleur du numéro */
+.gm-ball.c-red, .gm-ball.c-green, .gm-ball.c-black { box-shadow: 0 0 0 2px var(--rc), 0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 10px -4px #000; }
+.gm-result-n.c-red, .gm-result-n.c-green, .gm-result-n.c-black { box-shadow: 0 0 0 5px var(--rc), 0 0 0 6px rgba(255, 255, 255, 0.35), inset 0 0 0 6px rgba(0, 0, 0, 0.08), 0 30px 70px -20px color-mix(in srgb, var(--rc) 70%, #fff); }
+.gm-result-c { display: inline-flex; align-items: center; gap: 8px; font: 600 12px var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: #fff; animation: gm-rise var(--dur-emphatique) var(--gm-soft) var(--dur-emphatique) both; }
+.gm-result-c::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.gm-result-col { animation: gm-rise var(--dur-emphatique) var(--gm-soft) calc(var(--dur-emphatique) * 2) both; }
+/* ma mise couleur réglée (résultat, derniers tirages) */
+.gm-colres { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; padding: 4px 11px 4px 8px; border-radius: var(--r-pill); border: 1px solid var(--gm-line-2); font: 600 11.5px var(--mono); white-space: nowrap; color: var(--ink-3); }
+.gm-colres i { width: 9px; height: 9px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.gm-colres.won { border-color: #fff; color: #fff; }
+.gm-pastrow { display: flex; align-items: center; gap: 12px; }
+.gm-pastrow > span:not(.gm-colres) { flex: 1; min-width: 0; }
+
+/* (23/11) la couleur sur ses numéros (option à double prix) : pastille de couleur dans le sélecteur et la légende */
+.gm-cdot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); vertical-align: middle; }
+.gm-lg .gm-cdot { margin-left: 6px; }
+.gm-colpick { flex-wrap: wrap; gap: 8px; }
+.gm-colpick .seg button { display: inline-flex; align-items: center; gap: 6px; }
+.gm-colhint { font-size: 12px; }
+.gm-ed-v .gm-colres, div > .gm-colres { margin-left: 8px; }

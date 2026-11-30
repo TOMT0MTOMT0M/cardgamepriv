@@ -112,9 +112,6 @@ export const TIER_BEAT: TierBeat[] = [
 export const MYTHIC_SILENCE = 0.3;
 /** 6★ : instant (fraction de `pre`) où la tranche dorée se fend en arc-en-ciel. */
 export const MYTHIC_TURN = 0.5;
-/** Allumage des tranches face cachée (éventail) : délai entre deux cartes (s) et retard supplémentaire de la 5e. */
-export const TEASE_STAGGER = 0.09;
-export const TEASE_LAST_EXTRA = 0.2;
 
 /**
  * Ambiance « Éclipse » (Berserk 5★ / 6★, 11/11 — game/eclipse.ts) : des temps LENTS, en secondes. `teinte` : l'aura du
@@ -124,6 +121,104 @@ export const TEASE_LAST_EXTRA = 0.2;
  * (temps 1 condensé) avant le lever.
  */
 export const ECLIPSE = { teinte: 2.4, lever: 3.2, onde: 2.8, coucher: 1.2, suite: 1.1 } as const;
+
+/**
+ * (27/11, V3) Ouverture « Retroussé » : le sachet se retourne vers le bas et laisse les cartes debout. Secondes. Lu par
+ * la scène (opening.ts) ET par la cuisson (scripts/bake-tear/retrousse.mts : levée des cartes pendant la sortie
+ * enregistrée) — donc aucune valeur qui dépende du pointeur (`DUR.rapide` & co varient entre mobile et bureau).
+ * `auto` : ouverture automatique au toucher · `autoSerie` : en série (×5 / ×10) · `lache` : le doigt lâche le sachet
+ * (B.follow → 0) · `levee` (unités) / `leve` : les cartes se soulèvent dans le sachet retroussé (EASE.glide) ·
+ * `range` : rangement des cartes · `chute` : départ du sachet vide · `ouvert` : la pile est prête.
+ * (27/11, scène seulement — la cuisson ne les lit pas) `pose` : durée du rangement (celle de la Déchirure) · `decale` :
+ * décalage d'une carte à l'autre au rangement (idem) · `tombe` : durée de la chute du sachet (idem, EASE.heave) ·
+ * `grain` : écart mini entre deux grains du froissement (idem) · `coup` : écart mini entre deux claquements (crans
+ * franchis dans la même image : un double coup au plus par `coup`) · `grainMax` : durée maxi ajoutée à un grain du
+ * froissement (elle s'allonge avec la course parcourue depuis le grain précédent) · `lacheGrain` : durée ajoutée au
+ * froissement de fin de lâcher, à pleine intensité (× land.f) · `verrou` : durée du claquement du verrou (la soudure
+ * du haut qui cède).
+ */
+export const RETROUSSE = {
+  auto: 1.0,
+  autoSerie: DUR.dramatique / 1000,
+  lache: (2 * DUR.instant) / 1000,
+  levee: 0.05,
+  leve: 0.25,
+  range: 0.45,
+  chute: 0.35,
+  ouvert: 0.8,
+  pose: 0.65,
+  decale: 0.03,
+  tombe: 0.85,
+  grain: 0.09,
+  coup: STAGGER.normal / 1000,
+  grainMax: 0.2,
+  lacheGrain: 0.06,
+  verrou: (DUR.instant * 2.4) / 1000,
+} as const;
+/**
+ * (27/11) FENÊTRE (scènes/opening.ts ; l'avancée de la pile, sa sortie et la chute du panneau viennent de la cuisson,
+ * en-tête `window` de scripts/bake-tear/fenetre.mts — rien ici n'est lu par la cuisson). `auto` / `autoSerie` :
+ * ouverture automatique (toucher, série) · `lache` : la main lâche le sachet (B.follow → 0) · `chute` : la main lâche le
+ * sachet percé · `recul` / `reculZ` : il RECULE derrière la pile (durée, unités ; retours de Tom 27/11 : il n'est pas
+ * ouvert en haut, il ne doit pas tomber devant les cartes comme la Déchirure), puis tombe · `tombe` : durée de sa
+ * chute (EASE.heave), après le recul · `range` : rangement des cartes · `pose` / `decale` : durée du
+ * rangement et décalage d'une carte à l'autre (ceux de la Déchirure) · `ouvert` : la pile est prête · `coup` : écart
+ * mini entre deux coins qui percent · `grain` : écart mini entre deux grains du crépitement des fronts · `grainMax` :
+ * durée maxi d'un grain · `sec` : durée du coup sec final (le dernier lien du contour).
+ */
+export const FENETRE = {
+  auto: 1.0,
+  autoSerie: DUR.dramatique / 1000,
+  lache: (2 * DUR.instant) / 1000,
+  chute: 0.5,
+  recul: 0.45,
+  reculZ: -0.6,
+  tombe: 0.85,
+  range: 0.55,
+  pose: 0.65,
+  decale: 0.03,
+  ouvert: 0.95,
+  coup: STAGGER.serre / 1000,
+  grain: 0.07,
+  grainMax: 0.16,
+  sec: (DUR.instant * 2) / 1000,
+} as const;
+/**
+ * (27/11) DÉCHIRURE GLACÉE refaite (scenes/opening.ts ; le vol des éclats vient de la cuisson scripts/bake-tear/glace.mts).
+ * `autoTap` : écart entre deux coups de l'ouverture automatique · `fend` : les fêlures d'un coup apparaissent ·
+ * `givre` : givre du sachet au repos, après le 1er, après le 2e coup (0..1) · `lache` : la main lâche (B.follow → 0) au
+ * bris · `range` / `pose` / `decale` : rangement des cartes (ceux de la Déchirure) · `ouvert` : la pile est prête.
+ */
+/**
+ * (27/11) ÉTOILE DE NOËL « Poussière d'étoile » (scenes/opening.ts) : le doigt (la baguette) trace sur le sachet, le
+ * film se change en poussière d'or le long du tracé. `bande` : demi-largeur de film dissous autour du tracé (unités du
+ * sachet) · `croit` : les trous s'élargissent ensuite (unités / s) · `trace` : longueur de tracé qui ouvre le sachet
+ * (unités) · `fin` : tout le sachet se dissout depuis le tracé · `autoTrace` : l'étoile tracée toute seule (toucher,
+ * série) · `note` : écart mini entre deux notes du tracé · `range` / `pose` / `decale` / `ouvert` : rangement (comme la
+ * Déchirure).
+ */
+export const ETOILE = {
+  bande: 0.016,
+  croit: 0.008,
+  trace: 1.5,
+  fin: DUR.dramatique / 1000,
+  autoTrace: DUR.dramatique / 750,
+  note: STAGGER.large * 1.5 / 1000,
+  range: 0.55,
+  pose: 0.65,
+  decale: 0.03,
+  ouvert: 0.95,
+} as const;
+export const GLACE = {
+  autoTap: DUR.dramatique / 3000,
+  fend: STAGGER.max / 1000,
+  givre: [0.3, 0.55, 0.85],
+  lache: (2 * DUR.instant) / 1000,
+  range: 0.4,
+  pose: 0.65,
+  decale: 0.03,
+  ouvert: 0.8,
+} as const;
 
 const motionQuery = typeof matchMedia === 'function' ? matchMedia('not all') : null;
 /**

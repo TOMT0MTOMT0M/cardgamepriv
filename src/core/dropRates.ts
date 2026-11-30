@@ -40,6 +40,31 @@ export const GUARANTEED_WEIGHTS: Record<StarRarityId, number> = {
   mythic: 1.5,
 };
 
+/**
+ * (30/11, Tom) BOOSTER D'ÉVÉNEMENT (src/core/events.ts) : plus cher (10 × un booster), donc meilleurs taux. Part des cartes
+ * tirées visée : 6★ 2 %, 5★ 4 %, 4★ 10 % (au lieu de 0,5 / 2 / 7) ; le reste suit (3★ 23,4 %, 2★ 21,6 %, 1★ 39 %).
+ * Même forme que les autres boosters : 4 emplacements libres + 1 garanti 3★ ou mieux. Au moins une 6★ dans ≈ 1 booster
+ * sur 10 (au lieu de 1 sur 40), une 5★ ou mieux dans ≈ 1 sur 4.
+ */
+export const EVENT_SLOT_WEIGHTS: Record<StarRarityId, number> = {
+  common: 48.75,
+  uncommon: 27,
+  rare: 12,
+  epic: 8,
+  legendary: 3,
+  mythic: 1.25,
+};
+
+/** Emplacement garanti du booster d'événement (en %, total 100). */
+export const EVENT_GUARANTEED_WEIGHTS: Record<StarRarityId, number> = {
+  common: 0,
+  uncommon: 0,
+  rare: 69,
+  epic: 18,
+  legendary: 8,
+  mythic: 5,
+};
+
 /** Tirage pondéré d'une étoile. */
 export function rollStar(weights: Record<StarRarityId, number>, rand: () => number = Math.random): StarRarityId {
   let total = 0;

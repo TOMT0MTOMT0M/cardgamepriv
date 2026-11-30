@@ -1,4 +1,6 @@
 import { fe } from '../src/core/errors';
+import { regenOf, subActive } from '../src/core/abo';
+import { missionDay } from '../src/core/missions';
 import { v, ConvexError } from 'convex/values';
 import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
@@ -8,7 +10,8 @@ import { RARITY_TIER, type RarityId } from './cardsCatalog';
 import { packChoiceValidator, stakeValidator } from './schema';
 import { addCoins, addForgeCoins, bumpWeekly, checkStake, giveCards, mint, patchEcon, recordFlow, secureRandom, takeCards } from './econLib';
 import { bumpMissions } from './missions';
-import { applyRegen, fmtCountdown } from '../src/core/packRegen';
+import { heldAhead } from './packs';
+import { fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
 import { pityAfter, pityForces } from '../src/core/pity';
 import { themeById } from '../src/core/sets/themes';
@@ -20,6 +23,9 @@ import {
   ROYALE_MIN,
   royalePackCount,
   betProblem,
+  colorLabel,
+  rouletteColor,
+  rouletteWinner,
   drawNumber,
   duelProblem,
   duelWinner,
@@ -27,13 +33,14 @@ import {
   nextRouletteDraw,
   packChoiceLabel,
   packRef,
-  parisHour,
   rouletteSlot,
   royaleResult,
   validPackChoice,
   type GameCard,
   type PackChoice,
   type Stake,
+  freeBetProblem,
+  parisHour,
 } from '../src/core/games';
 import { syncPresence } from './presence';
 import { pushBigPull } from './feed';
@@ -53,7 +60,7 @@ const cleanStake = (s: Stake) => ({ coins: Math.round(s.coins), cards: s.cards.m
 
 /** Boosters disponibles maintenant (réserve + recharge). */
 function packsNow(u: Doc<'users'>, now: number) {
-  return applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil);
+  return regenOf(u, now);
 }
 
 async function debitPacks(ctx: MutationCtx, userId: Id<'users'>, n: number) {
@@ -63,7 +70,13 @@ async function debitPacks(ctx: MutationCtx, userId: Id<'users'>, n: number) {
   if (regen.balance < n) {
     throw new ConvexError(fe('games.2', { p0: u.displayName, p1: regen.balance, p2: regen.balance > 1 ? 's' : '', p3: n, p4: regen.nextAt ? ` — le prochain arrive dans ${fmtCountdown(regen.nextAt - now)}` : '' })); // i18n-ok (complément français ; l'anglais s'en passe)
   }
-  await ctx.db.patch(userId, { packBalance: regen.balance - n, packRegenAt: regen.regenAt, lastSeenAt: now });
+  // (V3, piste Convex 9, boosters) un booster scellé d'avance pour la boutique est réservé : il ne se mise pas — (revue
+  // 30/11) compteur recompté sur les boosters d'avance réels avant de refuser (heldAhead, convex/packs.ts)
+  const was = Math.max(0, u.packAhead ?? 0);
+  let held = was;
+  if (regen.balance - held < n && held > 0) held = await heldAhead(ctx, userId);
+  if (regen.balance - held < n) throw new ConvexError(fe('packs.6'));
+  await ctx.db.patch(userId, { packBalance: regen.balance - n, packRegenAt: regen.regenAt, lastSeenAt: now, ...(held !== was ? { packAhead: held } : {}) });
   await syncPresence(ctx, userId);
 }
 
@@ -457,9 +470,12 @@ function potOf(r: Doc<'rouletteRounds'>) {
   return { coins, cards, value: coins + cardsValue(cards) };
 }
 
+const colorValidator = v.union(v.literal('red'), v.literal('black'), v.literal('green'));
+
+/** Pari : 1 à 3 numéros, en cartes ou en pièces. (23/11) `color` : une couleur sur ses numéros, la mise payée deux fois. */
 export const placeBet = mutation({
-  args: { sessionToken: v.string(), numbers: v.array(v.number()), stake: stakeValidator },
-  handler: async (ctx, { sessionToken, numbers, stake }) => {
+  args: { sessionToken: v.string(), numbers: v.array(v.number()), stake: stakeValidator, color: v.optional(colorValidator), free: v.optional(v.boolean()) },
+  handler: async (ctx, { sessionToken, numbers, stake, color, free }) => {
     const u = await requireUser(ctx, sessionToken);
     const r = await ensureRound(ctx);
     const now = Date.now();
@@ -467,11 +483,14 @@ export const placeBet = mutation({
     if (now >= drawInstant(r)) throw new ConvexError(fe('games.29'));
     const taken = new Set(r.bets.flatMap((b) => b.numbers));
     const mine = r.bets.find((b) => b.userId === u._id);
-    const problem = betProblem(numbers, stake, taken, mine ? 1 : 0);
+    // (25/11, V3) mise gratuite du jour d'un abonné (src/core/games.ts, freeBetProblem)
+    const today = missionDay(now);
+    const problem = free ? freeBetProblem(numbers, stake, taken, mine ? 1 : 0, color, subActive(u, now), u.rouletteFreeDay, today) : betProblem(numbers, stake, taken, mine ? 1 : 0, color);
     if (problem) throw new ConvexError(problem);
-    if (stake.coins) await addCoins(ctx, u._id, -stake.coins, 'roulette', fm('c.roulette', { n: numbers.length }));
+    if (free) await ctx.db.patch(u._id, { rouletteFreeDay: today });
+    if (stake.coins) await addCoins(ctx, u._id, -stake.coins, 'roulette', color ? fm('c.rouletteColor', { colorId: color, rcolor: colorLabel(color) }) : fm('c.roulette', { n: numbers.length }));
     const cards = await takeCards(ctx, u._id, stake.cards);
-    const merged = { userId: u._id, name: u.displayName, ...(u.avatarUrl ? { avatarUrl: u.avatarUrl } : {}), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards, createdAt: now };
+    const merged = { userId: u._id, name: u.displayName, ...(u.avatarUrl ? { avatarUrl: u.avatarUrl } : {}), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards, ...(free ? { free: true } : {}), ...(color ? { color } : {}), createdAt: now };
     await ctx.db.patch(r._id, { bets: [...r.bets, merged] });
     await patchEcon(ctx, u._id, (e) => ({ ...e, gamesPlayed: e.gamesPlayed + 1 }));
     await bumpWeekly(ctx, u._id, { type: 'game', won: false });
@@ -509,11 +528,14 @@ async function warnRoulette(ctx: MutationCtx, r: Doc<'rouletteRounds'>) {
   await ctx.db.patch(r._id, { warned: true });
   const subs = await ctx.db.query('pushSubs').collect();
   const users = new Set(subs.map((s) => s.userId as string));
-  // (v2.1.43) « 20 h » en fr-FR donnait NaN (titre « tirage de NaN h ») : heure lue par parisHour (src/core/games.ts)
+  // (V3) avant : `Number("20 h")` = NaN dans le titre
   const hour = parisHour(drawInstant(r));
   const pot = r.carriedCoins + r.bets.reduce((a, b) => a + b.coins, 0);
+  // (V3, lot notifications) textes codés : rendus dans la langue de chaque joueur (avant : français pour tout le monde)
+  const n = r.bets.length;
+  const body = n ? fm(pot ? 'n.rouletteWarnBetsPot' : 'n.rouletteWarnBets', { n, coins: pot }) : fm(pot ? 'n.rouletteWarnEmptyPot' : 'n.rouletteWarnEmpty', { coins: pot });
   for (const id of users)
-    await notify(ctx, id as Id<'users'>, { kind: 'roulette', title: `Roulette : tirage de ${hour} h dans 10 min`, body: `${r.bets.length ? `${r.bets.length} joueur${r.bets.length > 1 ? 's' : ''} déjà en jeu` : 'Personne n’a encore misé'}${pot ? ` · ${pot} pièces au pot` : ''}. Viens miser ou regarder la bille tomber.`, url: '#/jeux/roulette', tag: 'roulette' }, { at: Date.now() });
+    await notify(ctx, id as Id<'users'>, { kind: 'roulette', title: fm('n.rouletteWarn', { hour }), body, url: '#/jeux/roulette', tag: 'roulette' }, { at: Date.now() });
 }
 
 /** Passage aux nouvelles règles (retours live 02) : chaque joueur récupère sa mise, le pot accumulé est conservé. */
@@ -541,22 +563,32 @@ export const forceDraw = internalMutation({
 async function drawRound(ctx: MutationCtx, r: Doc<'rouletteRounds'>, now: number, forced?: number) {
   const number = forced ?? drawNumber(secureRandom);
   const pot = potOf(r);
-  const bet = r.bets.find((b) => b.numbers.includes(number));
+  // (23/11) numéro exact d'abord, sinon pot de secours à la couleur (src/core/games.ts, rouletteWinner)
+  const win = rouletteWinner(r.bets, number, (b) => b.coins + cardsValue(b.cards));
+  const bet = win?.bet;
   if (bet) {
     await giveCards(ctx, bet.userId, pot.cards);
     if (pot.coins) await addCoins(ctx, bet.userId, pot.coins, 'roulette', fm('c.roulettePot', { day: r.day, number }), { earned: true });
     await patchEcon(ctx, bet.userId, (e) => ({ ...e, rouletteWins: e.rouletteWins + 1 }));
-    await notify(ctx, bet.userId, { kind: 'game', title: fm('n.rouletteWon'), body: fm('n.rouletteWonBody', { number }), url: '#/jeux' });
+    const col = rouletteColor(number);
+    await notify(ctx, bet.userId, win?.byColor ? { kind: 'game', title: fm('n.rouletteColor', { colorId: col, rcolor: colorLabel(col) }), body: fm('n.rouletteColorBody', { number }), url: '#/jeux/roulette' } : { kind: 'game', title: fm('n.rouletteWon'), body: fm('n.rouletteWonBody', { number }), url: '#/jeux' });
     for (const b of r.bets) if (b.userId !== bet.userId) await recordFlow(ctx, b.userId, bet.userId, b.coins + cardsValue(b.cards), 'roulette');
     const w = await ctx.db.get(bet.userId);
     if (w) await feedGame(ctx, w, fm('f.roulette', { number, name: w.displayName, coins: pot.coins, cards: pot.cards.reduce((a, c) => a + c.count, 0), value: pot.value }));
   }
+  // (23/11) anciennes mises couleur (staging du 20/11, pari contre la maison retiré) : rendues telles quelles
+  for (const b of r.colorBets ?? []) if (b.paid === undefined) await addCoins(ctx, b.userId, b.coins, 'roulette', fm('c.rouletteColor', { colorId: b.color, rcolor: colorLabel(b.color) }));
   // pastille de l'onglet Jeux chez chaque joueur qui avait misé (le résultat est à voir)
   for (const id of new Set(r.bets.map((b) => b.userId))) await ctx.db.patch(id, { gamesNoticeAt: now });
+  // (V3, lot notifications) le résultat aux autres joueurs qui avaient misé (le gagnant a déjà le sien) : type « Jeux »
+  for (const id of new Set(r.bets.map((b) => b.userId)))
+    if (id !== bet?.userId)
+      await notify(ctx, id, { kind: 'game', title: fm('n.rouletteLost', { number }), body: bet ? fm('n.rouletteLostBody', { name: bet.name }) : fm('n.rouletteCarry'), url: '#/jeux/roulette', tag: 'roulette-result' }, { at: now });
   await ctx.db.patch(r._id, {
     status: 'drawn',
     drawnAt: now,
-    result: { number, potValue: pot.value, ...(bet ? { winnerId: bet.userId, winnerName: bet.name } : {}) },
+    ...(r.colorBets?.length ? { colorBets: r.colorBets.map((b) => ({ ...b, paid: b.paid ?? b.coins })) } : {}),
+    result: { number, potValue: pot.value, ...(bet ? { winnerId: bet.userId, winnerName: bet.name, ...(win?.byColor ? { byColor: true } : {}) } : {}) },
   });
   // le pot non tombé passe au tirage suivant (cartes et pièces), avec une nouvelle carte offerte
   await newRound(ctx, bet ? 0 : pot.coins, bet ? [] : pot.cards, now + 60_000);
@@ -602,7 +634,23 @@ export const history = query({
     if (!u) return { duels: [], royales: [] };
     const duels = (await ctx.db.query('duels').withIndex('by_status', (q) => q.eq('status', 'done')).order('desc').take(200)).filter((d) => d.sides.some((s) => s.userId === u._id)).slice(0, 25);
     const royales = (await ctx.db.query('royales').withIndex('by_status', (q) => q.eq('status', 'done')).order('desc').take(200)).filter((r) => r.players.some((p) => p.userId === u._id)).slice(0, 25);
-    return { duels, royales };
+    // (audit perf V3 n°17) la liste n'affiche que les noms, les étoiles et le gagnant (src/game/views/games.ts,
+    // historyPage, pareil sur `master`) ; la partie touchée est relue entière par `games.duel` / `games.royale`. Partent
+    // donc vides : les cartes tirées (`result.packs`, `result.awarded` des royales), les boosters misés d'un duel et les
+    // avatars. Même forme de document (champs vides ou facultatifs) : rien ne casse chez un client déjà en ligne.
+    // Mesuré (convex/retoursLegers.test.ts) : 25 + 25 parties 441 Ko → 32 Ko ; au plus gros (10 boosters, royales à 8) 1,5 Mo → 40 Ko.
+    return {
+      duels: duels.map((d) => ({
+        ...d,
+        sides: d.sides.map(({ avatarUrl: _a, ...s }) => ({ ...s, packs: [] })),
+        ...(d.result ? { result: { ...d.result, packs: [] } } : {}),
+      })),
+      royales: royales.map((r) => ({
+        ...r,
+        players: r.players.map(({ avatarUrl: _a, ...p }) => p),
+        ...(r.result ? { result: { ...r.result, packs: [], awarded: [] } } : {}),
+      })),
+    };
   },
 });
 
@@ -620,7 +668,7 @@ export const roulette = query({
       round: r ? { ...r, pot: potOf(r), drawAt: drawInstant(r) } : null,
       nextDrawAt: r ? drawInstant(r) : nextRouletteDraw(now),
       me: u?._id ?? null,
-      past: past.filter((p) => p.result?.number).map((p) => ({ _id: p._id, day: p.day, result: p.result, drawnAt: p.drawnAt, bets: p.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers })) })),
+      past: past.filter((p) => p.result?.number).map((p) => ({ _id: p._id, day: p.day, result: p.result, drawnAt: p.drawnAt, bets: p.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers, ...(b.color ? { color: b.color } : {}) })) })),
     };
   },
 });

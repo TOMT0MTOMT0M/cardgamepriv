@@ -107,6 +107,40 @@ describe('drops Discord (V2, 08/11) : la carte de face, le nom au-dessus', () =>
     expect(await t.run(async (ctx) => [await ctx.storage.get(s1), await ctx.storage.get(s2)])).toEqual([null, null]);
   });
 
+  test('(30/11) le fichier d’un autre, ou un vieux fichier : ni supprimé ni publié', async () => {
+    vi.useFakeTimers();
+    const t = convexTest(schema, modules);
+    const a = await player(t, 'a');
+    const b = await player(t, 'b');
+    const users = await t.run(async (ctx) => [(await ctx.db.get(a))!, (await ctx.db.get(b))!]);
+    await t.run(async (ctx) => {
+      const { queueDropShot } = await import('./dropShots');
+      await queueDropShot(ctx as never, users[0], { cardId: CARD.id, cardName: 'X', rarity: 'mythic', mintNumber: 3 });
+    });
+    const png = () => t.run(async (ctx) => await ctx.storage.store(new Blob([new Uint8Array(10)], { type: 'image/png' })));
+    const [photo, capture, proposed, other, old] = [await png(), await png(), await png(), await png(), await png()];
+    await t.run(async (ctx) => {
+      const now = Date.now();
+      await ctx.db.insert('profileMedia', { storageId: photo, userId: b, kind: 'avatar', createdAt: now });
+      await ctx.db.insert('suggestions', { userId: b, kind: 'bug', text: 'x', screenshot: capture, status: 'nouvelle', createdAt: now, updatedAt: now });
+      await ctx.db.insert('cardFixes', { cardId: CARD.id, note: 'x', imageStorageId: proposed, status: 'afaire', byName: 'b', createdAt: now, updatedAt: now });
+      await ctx.db.insert('dropShots', { userId: b, displayName: 'b', cardId: CARD.id, cardName: 'X', rarity: 'mythic', mintNumber: 4, createdAt: now, storageId: other });
+    });
+    const attach = (token: string, mintNumber: number, storageId: typeof photo) =>
+      t.mutation(api.dropShots.attach, { sessionToken: token, cardId: CARD.id, mintNumber, storageId });
+    // avec un drop en attente (a) comme sans (b)
+    for (const id of [photo, capture, proposed, other]) {
+      expect((await attach('tok-a', 3, id)).ok).toBe(false);
+      expect((await attach('tok-b', 99, id)).ok).toBe(false);
+    }
+    vi.advanceTimersByTime(6 * 60_000);
+    expect((await attach('tok-a', 3, old)).ok).toBe(false);
+    expect((await attach('tok-b', 99, old)).ok).toBe(false);
+    const kept = await t.run(async (ctx) => await Promise.all([photo, capture, proposed, other, old].map(async (id) => !!(await ctx.db.system.get(id)))));
+    expect(kept).toEqual([true, true, true, true, true]);
+    expect((await t.run(async (ctx) => await ctx.db.query('dropShots').first()))?.storageId).toBeUndefined();
+  });
+
   test('pseudo échappé (pas de gras cassé, pas de mention)', () => {
     expect(escapeMd('*léa*_@everyone')).toBe('\\*léa\\*\\_@​everyone');
   });

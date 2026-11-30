@@ -1,14 +1,21 @@
 import { errText } from '../../core/errors';
+import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
 import { locale, t as tr } from '../../core/i18n';
-import type { ActivityItem, GameBackend, PlayerCard, Profile } from '../backend';
+import { isOnline, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
 import { createLeaderboard } from './leaderboard';
-import { friendBtn } from './friends';
-import type { Shell } from '../shell';
+import { challengeHref, friendBtn } from './friends';
+import { soundOn, soundVolume, type Shell } from '../shell';
+import { haptics } from '../../core/haptics';
+import { Sfx } from '../../core/audio';
+import { padOn, setPadOn, setSilentOn, silentOn } from '../../core/soundPrefs';
+import { lang, setLang } from '../lang';
 import type { ViewerScene } from '../scenes/viewer';
-import { catalogEntry, PUBLIC_CARD_COUNT, THEMES } from '../../core/sets/themes';
+import { dropFlight, liftCard, returnCard } from '../sharedFlight';
+import { catalogEntry, PUBLIC_CARD_COUNT } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import { ACCENTS, BACKGROUNDS, BADGES, BANNERS, FRAMES, PROFILE_FX, TITLE_STYLES, VITRINES, accentColor, profileFxOf, accordOf, backgroundOf, bannerColor, vitrineOf, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX, PROFILE_MEDIA_TYPES, TITLES, badgeOf, bannerOf, frameOf, profileMediaProblem, statsFrom, titleOf, unlockedIds, type Cosmetic, type PlayerStats, type ProfileMediaKind } from '../../core/cosmetics';
+import { segIndicator } from '../../core/morph';
 import { openAtelier, type Atelier, type AtelierFam } from './atelier';
 import { OPEN_COSM, OPEN_COSM_EVT } from '../atelierOnce';
 import { accordFx, badgeIcon, framed, icon, pfxHtml, titleHtml } from '../cosmeticArt';
@@ -18,11 +25,11 @@ import { guarded } from './safety';
 import { createShowcaseEditor } from './showcaseEditor';
 import { notifPanel } from '../notif';
 import { offlinePanel } from '../offline';
-import { ACHIEVEMENTS, achievementDone, contractsRetired, visibleAchievements } from '../../core/economy';
+import { ACHIEVEMENTS, achievementDone, visibleAchievements } from '../../core/economy';
 import '../../core/i18n/fr/game.views.atelier'; // (« Accord … » sous les badges)
-import { STREAK_CYCLE } from '../../core/streak';
+import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast, imageReportButton } from '../ui';
 import { dmKey } from '../../core/chat';
-import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, navigate, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast, imageReportButton } from '../ui';
+import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
 
 /**
@@ -45,7 +52,6 @@ export interface ProfileView {
 /** vitrine : 2 rangées de 6 (retours live n°1) */
 const SLOTS = 12;
 const RANK: Record<RarityId, number> = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, mythic: 5, secret: 6 };
-const STARS: RarityId[] = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 const best = (a: PlayerCard, b: PlayerCard) => RANK[b.rarity] - RANK[a.rarity] || a.bestMintNumber - b.bestMintNumber || (catalogEntry(a.cardId)?.num ?? 0) - (catalogEntry(b.cardId)?.num ?? 0);
 /** le mot seul, accordé (« doublon » / « doublons ») : le nombre est affiché à part, formaté par fmtN (audit UX3-05 :
  *  retirer le nombre de `plural()` par regex cassait dès 1 000, à cause de l'espace insécable des milliers) */
@@ -80,18 +86,21 @@ const ago = (t: number) => {
   const d = Math.round(s / 86400);
   return d === 1 ? 'hier' : tr('time.agoD', { n: d });
 };
-type Tab = 'tableau' | 'collection' | 'activite' | 'classement';
+type Tab = 'tableau' | 'collection' | 'amis' | 'activite' | 'classement' | 'reglages';
 
 export function createProfileView(backend: GameBackend, shell: Shell, getViewer: () => Promise<ViewerScene>, logout: () => void): ProfileView {
   const el = h('section', 'view profile');
   el.innerHTML = `
     <div class="pf-wrap">
       <i class="pf-bg" hidden aria-hidden="true"></i>
+      <div class="pf-top">
       <div class="pf-banner"><button class="btn-ghost pf-banner-btn" hidden>${tr('pf.customizeBtn')}</button></div>
       <div class="pf-head"></div>
-      <div class="pf-tabs" role="tablist">
-        <button role="tab" data-tab="tableau" class="on">${tr('pf.board')}</button><button role="tab" data-tab="collection">Collection</button><button role="tab" data-tab="activite">${tr('pf.activity')}</button><button role="tab" data-tab="classement">${tr('pf.ranking')}</button> <!-- i18n-ok -->
+      <div class="pf-tabs" data-seg-key="pf-tabs" role="tablist">
+        <button role="tab" data-tab="tableau" class="on">${tr('pf.board')}</button><button role="tab" data-tab="collection">Collection</button><button role="tab" data-tab="amis" hidden>${tr('pf.tabFriends')}</button><button role="tab" data-tab="activite">${tr('pf.activity')}</button><button role="tab" data-tab="classement">${tr('pf.ranking')}</button><button role="tab" data-tab="reglages" hidden>${tr('pf.tabSettings')}</button> <!-- i18n-ok -->
       </div>
+      </div>
+      <div class="pf-body">
       <div class="pf-pane p-tableau">
         <div class="pf-sec pf-case-sec">
           <div class="pf-tray">
@@ -108,12 +117,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
           </div>
         </div>
         <div class="pf-keys"></div>
-        <div class="pf-panels pf-stats">
-          <section class="pf-panel pf-p-act" aria-label="${tr('pf.activity')}"></section>
-          <section class="pf-panel pf-p-coll" aria-label="Collection"></section> <!-- i18n-ok -->
-          <section class="pf-panel pf-p-rar" aria-label="${tr('pf.rarities')}"></section>
-          <section class="pf-panel pf-p-th" aria-label="${tr('pf.universes')}"></section>
-        </div>
       </div>
       <div class="pf-pane p-collection" hidden>
         <div class="pf-binders"></div>
@@ -124,8 +127,9 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       </div>
       <div class="pf-pane p-activite" hidden><div class="pf-activity"></div></div>
       <div class="pf-pane p-classement" hidden></div>
-      <div class="pf-sec pf-friends-sec"><div class="pf-sec-t"><h2>${tr('pf.others')}</h2><span class="pf-tools"><a class="btn-ghost pf-amis-go" href="#/amis">${tr('pf.myFriends')}</a></span></div><div class="pf-friends"></div></div>
-      <div class="pf-sec pf-account" hidden><div class="pf-sec-t"><h2>${tr('pf.account')}</h2></div><div class="pf-account-b"></div></div>
+      <div class="pf-pane p-amis" hidden><div class="pf-sec pf-friends-sec"><div class="pf-sec-t"><h2>${tr('pf.tabFriends')}</h2><span class="pf-tools"><a class="btn-ghost pf-amis-go" href="#/amis">${tr('pf.addFriend')}</a></span></div><div class="pf-friends"></div><div class="muted pf-friends-none" hidden>${tr('pf.friendsNone')}</div></div></div>
+      <div class="pf-pane p-reglages" hidden><div class="pf-set"></div></div>
+      </div>
     </div>
     <div class="viewer-ui" hidden><button class="close" aria-label="${tr('pf.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div><div class="v-hint">${tr('pf.spin')}</div></div>`;
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
@@ -133,10 +137,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const head = q('.pf-head');
   const bgEl = q('.pf-bg');
   const keysEl = q('.pf-keys');
-  const pActEl = q('.pf-p-act');
-  const pCollEl = q('.pf-p-coll');
-  const pThEl = q('.pf-p-th');
-  const account = q('.pf-account');
   const caseSec = q('.pf-case-sec');
   const caseEl = q('.pf-case');
   const autoEl = q('.pf-case-sec .pf-auto');
@@ -144,8 +144,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const tools = q('.pf-case-sec .pf-tools');
   const editBar = q('.pf-edit-bar');
   const picker = q('.pf-picker');
-  const rarEl = q('.pf-p-rar');
   const friendsEl = q('.pf-friends');
+  const setEl = q('.pf-set');
   const activityEl = q('.pf-activity');
   const leaderboard = createLeaderboard(backend, shell);
   q('.p-classement').append(leaderboard.el);
@@ -194,12 +194,16 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    for (const t of ['tableau', 'collection', 'activite', 'classement'] as Tab[]) q(`.p-${t}`).hidden = t !== tab;
+    for (const t of ['tableau', 'collection', 'amis', 'activite', 'classement', 'reglages'] as Tab[]) q(`.p-${t}`).hidden = t !== tab;
     if (tab === 'collection' && allStale) renderAllCards();
     requestAnimationFrame(markTabsOvf);
+    // barre d'onglets défilante (360 px) : l'onglet choisi reste visible
+    const on = el.querySelector<HTMLElement>('.pf-tabs button.on');
+    if (on) q('.pf-tabs').scrollLeft = on.offsetLeft - (q('.pf-tabs').clientWidth - on.offsetWidth) / 2;
   }
   // onglets qui débordent à 360 px (« CLASSEMENT » coupé) : fondu au bord droit tant qu'il reste à voir (audit UX3-12)
   const tabsRow = q('.pf-tabs');
+  segIndicator(tabsRow); // curseur qui coulisse d'un onglet à l'autre (morph.ts)
   const markTabsOvf = () => tabsRow.classList.toggle('ovf', tabsRow.scrollLeft + tabsRow.clientWidth < tabsRow.scrollWidth - 4);
   tabsRow.addEventListener('scroll', markTabsOvf, { passive: true });
   /** vitrine affichée : celle choisie (cartes encore possédées), sinon les 12 meilleures */
@@ -272,17 +276,19 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     const fresh = me && !cosmOpen ? newCosmetics().size : 0;
     bb.innerHTML = tr('pf.customizeNew', { x: fresh ? ` <i class="pf-new" title="${tr('pf.newTitle', { n: fresh })}">${fresh}<span> ${tr('pf.newWord', { n: fresh })}</span></i>` : '' });
     const ava = avaHtml(name);
+    // (20/11) titre(s) unique(s) du joueur (« world first », uniqueTitle.ts) : juste sous le pseudo
+    const uTags = utag(prof?.id ?? (me ? backend.state.user?.id : undefined));
     const badges = (cos.badges ?? []).map((id) => badgeOf(id)).filter((b): b is Cosmetic => !!b);
     // en-tête compact (retours live 02) : pseudo, puis titre + badges sur UNE ligne, puis devise · « depuis » sur une ligne
     head.innerHTML = `${avaRing(fr, ava, acc ? accordFx(acc.matter) : '')}</div>
       <div class="pf-id">
         <div class="pf-eyebrow">${me ? tr('pf.myProfile') : tr('pf.profile')}</div>
-        <h1>${esc(name)}</h1>
+        <h1>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
         ${title || badges.length ? `<div class="pf-tline">${title ? titleHtml(title.label, cos.titleStyle) : ''}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge" title="${esc(b.label)} · ${esc(b.how)}" aria-label="${esc(b.label)}">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>` : ''}
         ${acc ? `<div class="pf-accord" title="${esc(tr(`at.d.${acc.matter}` as MsgKey))}">${icon('link', 13)}<span>${tr('at.accordOn', { name: tr(`at.m.${acc.matter}` as MsgKey) })}</span></div>` : ''}
         <div class="pf-meta"><span class="pf-bio">${prof?.bio ? `« ${esc(prof.bio)} »` : me ? '<i>' + tr('pf.noInfo') + '</i>' : ''}</span>${prof?.joinedAt ? `<span class="pf-since" title="${tr('pf.since', { date: fmtDate(prof.joinedAt) })}">depuis ${fmtMonth(prof.joinedAt)}</span>` : ''}</div>
       </div>
-      <div class="pf-actions">${me ? `<button class="btn-ghost pf-bio-edit" aria-label="${tr('pf.editInfo')}" title="${tr('pf.editInfo')}">${icon('pen', 14)}<span> ${tr('pf.info')}</span></button>` : `<button class="btn-primary pf-see-coll">${tr('pf.seeColl')}</button><a class="btn-ghost pf-trade" href="#/echanges">${tr('pf.offerTrade')}</a>${backend.state.user && who ? `<button class="btn-ghost pf-msg" type="button">${tr('pf.message')}</button>` : ''}${friendBtn(backend, who, name)}`}</div>`;
+      <div class="pf-actions">${me ? `<button class="btn-ghost pf-bio-edit" aria-label="${tr('pf.editInfo')}" title="${tr('pf.editInfo')}">${icon('pen', 14)}<span> ${tr('pf.info')}</span></button>` : `<button class="btn-primary pf-see-coll">${tr('pf.seeColl')}</button><a class="btn-ghost pf-trade" href="#/echanges" aria-label="${tr('pf.offerTrade')}">${tr('pf.tradeShort')}</a>${backend.state.user && who ? `<a class="btn-ghost pf-msg" href="#/chat/${dmKey(backend.state.user.id, who)}" aria-label="${tr('am.messageTitle', { name: esc(name) })}">${tr('am.message')}</a><a class="btn-ghost pf-duel" href="${challengeHref(who)}" aria-label="${tr('am.challengeTitle', { name: esc(name) })}">${tr('am.challenge')}</a>` : ''}${friendBtn(backend, who, name, 'short')}`}</div>`;
     hydrateStills(head);
     head.querySelector('.pf-see-coll')?.addEventListener('click', () => {
       tab = 'collection';
@@ -290,37 +296,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       q('.pf-tabs').scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     head.querySelector('.pf-bio-edit')?.addEventListener('click', editBio);
-    // action de compte (déconnexion / remise à zéro de la démo) : en bas de page, plus sous le pseudo (audit UX3-16)
-    account.hidden = !me;
-    const accB = q('.pf-account-b');
-    const outLabel = backend.state.mode === 'demo' ? tr('pf.resetDemo') : tr('pf.logout');
-    accB.innerHTML = me ? `<button class="btn-ghost pf-out">${outLabel}</button><span class="muted">${backend.state.mode === 'demo' ? tr('pf.resetDemoD') : tr('pf.logoutD')}</span>` : '';
-    // (V2) notifications push : fiche au-dessus de la déconnexion (notif.ts)
-    if (me) accB.prepend(notifPanel(backend));
-    // (V2) hors connexion : tout télécharger (offline.ts), juste sous les notifications
-    if (me) accB.querySelector('.nf-box')?.after(offlinePanel(backend));
-    const out = accB.querySelector<HTMLButtonElement>('.pf-out');
-    let armed = 0;
-    out?.addEventListener('click', () => {
-      if (!armed) {
-        out.textContent = backend.state.mode === 'demo' ? tr('pf.resetSure') : tr('pf.logoutSure');
-        out.classList.add('danger');
-        // la confirmation se désarme seule au bout de 4 s
-        armed = window.setTimeout(() => {
-          armed = 0;
-          out.textContent = outLabel;
-          out.classList.remove('danger');
-        }, 4000);
-        return;
-      }
-      clearTimeout(armed);
-      logout();
-    });
-    // (v2.1.34) « Message » : ouvre le privé avec ce joueur (#/chat/<conversation>, clé calculée côté client)
-    head.querySelector('.pf-msg')?.addEventListener('click', () => {
-      const meId = backend.state.user?.id;
-      if (meId && who) navigate(`#/chat/${dmKey(meId, who)}`);
-    });
+    // (retours de Hugo) onglets réservés à mon profil : Amis, Paramètres (compte, langue, son, notifications…)
+    const tabBtn = (t: string) => q<HTMLButtonElement>(`.pf-tabs button[data-tab="${t}"]`);
+    tabBtn('amis').hidden = !me;
+    tabBtn('reglages').hidden = !me;
+    if (!me && (tab === 'amis' || tab === 'reglages')) ((tab = 'tableau'), syncTabs());
+    if (me) renderSettings();
+    else setEl.replaceChildren();
     head.querySelector('.pf-trade')?.addEventListener('click', () => sessionStorage.setItem('bebou.tradeWith', who));
   }
   /**
@@ -496,24 +478,125 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     inp.addEventListener('blur', () => void save());
   }
 
-  // ── TABLEAU : 3 chiffres clés, puis 4 panneaux courts (Activité · Collection · Raretés · Univers)
+  // ── PARAMÈTRES (mon profil seulement) : les réglages du joueur au même endroit. Le son et la langue reprennent
+  // ceux de l'en-tête (mêmes modules, mémorisés pareil) ; notifications et hors connexion sont les fiches d'origine.
+  function renderSettings() {
+    setEl.replaceChildren();
+    const sec = (title: string) => {
+      const d = h('section', 'pf-set-sec');
+      d.innerHTML = `<h3 class="pf-set-t">${title}</h3>`;
+      setEl.append(d);
+      return d;
+    };
+    const sw = (parent: HTMLElement, label: string, on: boolean, title: string, note = '') => {
+      const b = h('button', 'pf-set-sw') as HTMLButtonElement;
+      b.type = 'button';
+      b.setAttribute('role', 'switch');
+      b.setAttribute('aria-checked', String(on));
+      b.title = title;
+      b.innerHTML = `<span>${label}<small>${note}</small></span><i aria-hidden="true">${on ? tr('common.yes') : tr('common.no')}</i>`;
+      parent.append(b);
+      const set = (v: boolean) => {
+        b.setAttribute('aria-checked', String(v));
+        b.querySelector('i')!.textContent = v ? tr('common.yes') : tr('common.no');
+      };
+      return { b, set };
+    };
+    // langue
+    const lg = sec(tr('lang.label'));
+    const cur = lang();
+    lg.insertAdjacentHTML('beforeend', `<div class="pf-set-seg" role="group" aria-label="${tr('lang.label')}"><button type="button" data-l="fr" aria-pressed="${cur === 'fr'}">Français</button><button type="button" data-l="en" aria-pressed="${cur === 'en'}">English</button></div>`); // i18n-ok
+    lg.querySelectorAll<HTMLButtonElement>('.pf-set-seg button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const to = b.dataset.l as 'fr' | 'en';
+        if (to !== lang()) void setLang(to).then((ok) => ok || toast(tr('lang.failed'), 'err'));
+      }),
+    );
+    // son
+    const sd = sec(tr('vol.title'));
+    const mute = sw(sd, tr('pf.set.sound'), soundOn(), tr('vol.title'));
+    const volRow = h('div', 'pf-set-vol');
+    volRow.innerHTML = `<input class="vol" type="range" min="0" max="100" step="5" value="${Math.round(soundVolume() * 100)}" aria-label="${tr('pf.set.volume')}"><b>${Math.round(soundVolume() * 100)}</b>`;
+    sd.append(volRow);
+    const volIn = volRow.querySelector<HTMLInputElement>('input')!;
+    const paintVol = () => volIn.style.setProperty('--v', volIn.value);
+    paintVol();
+    const setSnd = (on: boolean) => {
+      (shell as Shell & { setSound(on: boolean): void }).setSound(on);
+      mute.set(on);
+      document.querySelector<HTMLElement>('.snd')?.classList.toggle('off', !on); // (l'icône de l'en-tête suit)
+    };
+    mute.b.addEventListener('click', () => setSnd(!soundOn()));
+    volIn.addEventListener('input', () => {
+      paintVol();
+      const v = Number(volIn.value) / 100;
+      (shell as Shell & { setVolume(v: number): void }).setVolume(v);
+      volRow.querySelector('b')!.textContent = String(Math.round(v * 100));
+      if (v > 0 && !soundOn()) setSnd(true);
+    });
+    volIn.addEventListener('change', () => shell.sfx.tick(1.2, 0.08));
+    const pad = sw(sd, tr('vol.pad'), padOn(), tr('vol.padTitle'));
+    pad.b.addEventListener('click', () => {
+      setPadOn(!padOn());
+      pad.set(padOn());
+      shell.sfx.setPad(padOn());
+    });
+    if (Sfx.silentSupported()) {
+      const sl = sw(sd, tr('vol.silent'), silentOn(), tr('vol.silentTitle'), ' · iPhone'); // i18n-ok
+      sl.b.addEventListener('click', () => {
+        setSilentOn(!silentOn());
+        sl.set(silentOn());
+        shell.sfx.setPlayThroughSilent(silentOn());
+      });
+    }
+    // vibrations (au doigt seulement : sur ordinateur rien ne vibre)
+    if (coarseQ.matches) {
+      const note = haptics.support === 'ios' ? tr('vol.hapIos') : haptics.support === 'none' ? tr('vol.hapNone') : '';
+      const hp = sw(sd, tr('vol.haptics'), haptics.enabled, tr('vol.hapTitle', { ios: haptics.support === 'ios' ? tr('vol.hapIosNote') : '' }), note);
+      hp.b.addEventListener('click', () => {
+        haptics.enabled = !haptics.enabled;
+        hp.set(haptics.enabled);
+        haptics.pulse([40, 60, 40]);
+      });
+    }
+    // notifications, hors connexion : les fiches d'origine
+    sec(tr('pf.set.notifs')).append(notifPanel(backend));
+    sec(tr('pf.set.offline')).append(offlinePanel(backend));
+    // compte : déconnexion (ou remise à zéro de la démo), avec confirmation
+    const ac = sec(tr('pf.account'));
+    const demo = backend.state.mode === 'demo';
+    const outLabel = demo ? tr('pf.resetDemo') : tr('pf.logout');
+    ac.insertAdjacentHTML('beforeend', `<div class="pf-account-b"><button type="button" class="btn-ghost pf-out">${outLabel}</button><span class="muted">${demo ? tr('pf.resetDemoD') : tr('pf.logoutD')}</span></div>`);
+    const out = ac.querySelector<HTMLButtonElement>('.pf-out')!;
+    let armed = 0;
+    out.addEventListener('click', () => {
+      if (!armed) {
+        out.textContent = demo ? tr('pf.resetSure') : tr('pf.logoutSure');
+        out.classList.add('danger');
+        // la confirmation se désarme seule au bout de 4 s
+        armed = window.setTimeout(() => {
+          armed = 0;
+          out.textContent = outLabel;
+          out.classList.remove('danger');
+        }, 4000);
+        return;
+      }
+      clearTimeout(armed);
+      logout();
+    });
+  }
+
+  // ── TABLEAU : la vitrine, puis 3 chiffres clés (complétion, 6★, succès)
   /**
    * (V2 lisibilité) Un CODE COULEUR fixe, tiré des raretés (la seule couleur de la DA) et le même partout :
    *  bleu (3★) = progression de la collection · doré (5★) = succès · arc-en-ciel (6★) / corail (secrète) = prestige ·
    *  vert (2★) = activité. Les zéros sont estompés : l'œil va aux vrais chiffres.
    */
-  const panelHead = (title: string, c: string, extra = '') => `<h3 class="pf-ph" style="--c:${c}"><i aria-hidden="true"></i>${title}${extra}</h3>`;
-  const row = (glyph: string, label: string, v: number, shown = fmtN(v), c = '', sub = '') =>
-    `<div class="pf-row${v ? '' : ' zero'}"${c ? ` style="--c:${c}"` : ''}><span class="pf-ri" aria-hidden="true">${glyph}</span><span class="pf-rl">${label}${sub ? ` <small>${sub}</small>` : ''}</span><b class="pf-rv">${shown}</b></div>`;
   const barPct = (have: number, of: number) => (have ? Math.max(1.5, (have / Math.max(1, of)) * 100) : 0).toFixed(1);
   function renderStats() {
-    const mine = ownedOf();
     const st = statsOf();
-    const total = mine.reduce((a, c) => a + c.count, 0);
-    const dups = mine.reduce((a, c) => a + Math.max(0, c.count - 1), 0);
     const all = st.total || PUBLIC_CARD_COUNT;
     const pct = (st.uniques / Math.max(1, all)) * 100;
-    const sd = prof?.streakDay ?? ((st.streak - 1) % STREAK_CYCLE) + 1;
     // succès débloqués (les succès de l'espace Jeux) — remplace le « plus gros drop » (retours live n°1)
     // (perf : `eco.snapshot` est un calcul complet en démo — lu UNE fois, pas une fois par succès)
     const mySnap = () => (isMe() ? backend.eco.snapshot : null);
@@ -525,45 +608,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       (ach
         ? `<${isMe() ? 'a href="#/succes"' : 'div'} class="pf-key k-ach"><span class="pf-k-l">${tr('pf.achievements')}</span><b class="pf-k-v">${ach.done}<small>/${ach.total}</small></b><span class="pf-k-s">${isMe() ? tr('pf.seeAch') : tr('pf.unlockedW')}</span><i class="pf-k-bar"><i style="width:${barPct(ach.done, ach.total)}%"></i></i></${isMe() ? 'a' : 'div'}>`
         : '');
-    pActEl.innerHTML =
-      panelHead(tr('pf.activity'), 'var(--pc-act)') +
-      row('▣', 'Boosters ouverts', st.packsOpened) +
-      row('🔥', tr('pf.streak'), st.streak, st.streak ? `${fmtN(st.streak)} j` : '—', 'var(--pc-fire)', st.streak ? tr('pf.cycleDay', { d: Math.max(1, sd), n: STREAK_CYCLE }) : '') +
-      row('⇄', tr('pf.w.trades', { n: st.tradesDone }), st.tradesDone) +
-      // (v2.1.40) contrats retirés : la ligne reste pour qui en a signé, disparaît sinon
-      (contractsRetired(Date.now()) && !st.contractsSigned ? '' : row('⚖', tr('pf.w.contracts', { n: st.contractsSigned }), st.contractsSigned));
-    pCollEl.innerHTML =
-      panelHead('Collection', 'var(--pc-coll)') + // i18n-ok
-      row('▤', tr('pf.cardsTotal'), total, fmtN(total), '', tr('pf.distinct', { n: fmtN(mine.length) })) +
-      row('⧉', tr('pf.w.dups', { n: dups }), dups) +
-      row('✓', tr('pf.w.albums', { n: st.fullSubthemes }), st.fullSubthemes) +
-      row('✷', tr('pf.w.secretCards', { n: st.secrets }), st.secrets, fmtN(st.secrets), 'var(--pc-secret)');
-    // complétion par univers : barre à la couleur de l'univers, triée du plus avancé au moins avancé
-    const ids = new Set(mine.filter((c) => c.rarity !== 'secret').map((c) => c.cardId));
-    const themes = (prof?.themes ?? THEMES.map((t) => ({ id: t.id, have: t.cards.reduce((a, c) => a + (ids.has(c.id) ? 1 : 0), 0), total: t.cards.length })))
-      .filter((t) => t.total)
-      .sort((a, b) => b.have / b.total - a.have / a.total)
-      .map((t) => {
-        const th = THEMES.find((x) => x.id === t.id);
-        return `<div class="pf-th${t.have ? '' : ' zero'}" style="--rc:${th?.style.accent ?? '#fff'}"><span class="pf-th-l"><i aria-hidden="true"></i>${esc(th?.label ?? t.id)}</span><i class="pf-th-bar"><i style="width:${barPct(t.have, t.total)}%"></i></i><em><b>${fmtN(t.have)}</b> / ${fmtN(t.total)}</em></div>`;
-      })
-      .join('');
-    pThEl.innerHTML = panelHead(tr('pf.universes'), 'var(--pc-coll)', '<small>' + tr('pf.distinctW') + '</small>') + `<div class="pf-themes">${themes}</div>`;
-  }
-
-  /** Raretés : une barre de répartition (une couleur par rareté) + la légende chiffrée */
-  function renderRarities() {
-    const mine = ownedOf();
-    const rows = [...STARS, ...(mine.some((c) => c.rarity === 'secret') ? (['secret'] as RarityId[]) : [])];
-    const n = Object.fromEntries(rows.map((r) => [r, mine.filter((c) => c.rarity === r).length])) as Record<RarityId, number>;
-    const sum = Math.max(1, rows.reduce((a, r) => a + n[r], 0));
-    const seg = (r: RarityId) => (n[r] ? `<i class="pf-rs r-${r}" style="--rc:${rarity(r).hex};flex-grow:${n[r]}" title="${esc(rarity(r).label)} : ${fmtN(n[r])}"></i>` : '');
-    rarEl.innerHTML =
-      panelHead(tr('pf.rarities'), 'var(--pc-gold)', '<small>' + tr('pf.distinctW') + '</small>') +
-      `<div class="pf-rbar" role="img" aria-label="${tr('pf.byRarity')}">${mine.length ? rows.map(seg).join('') : ''}</div>` +
-      `<div class="pf-rlist">${rows
-        .map((r) => `<div class="pf-rr r-${r}${n[r] ? '' : ' zero'}" style="--rc:${rarity(r).hex};--rt:${r === 'epic' ? '#e0607a' : r === 'rare' ? '#6f9be0' : rarity(r).hex}"><span class="pf-rr-s">${r === 'secret' ? '✷' : `${rarity(r).rank + 1}★`}</span><span class="pf-rr-l">${esc(rarity(r).label)}</span><b>${fmtN(n[r])}</b><em>${n[r] ? fmtPct((n[r] / sum) * 100) : ''}</em></div>`)
-        .join('')}</div>`;
   }
 
 
@@ -664,7 +708,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       }
       if (t && c) {
         wrap.append(t);
-        t.addEventListener('click', () => void openCard(c.cardId, c.rarity));
+        t.addEventListener('click', () => void openCard(c.cardId, c.rarity, t));
       } else wrap.innerHTML = `<div class="pf-empty"></div>`;
       caseEl.append(wrap);
     }
@@ -698,7 +742,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     g.replaceChildren();
     for (const c of list.slice(0, allShown)) {
       const t = cardTile(c.cardId, c.rarity, { count: c.count });
-      t.addEventListener('click', () => void openCard(c.cardId, c.rarity));
+      t.addEventListener('click', () => void openCard(c.cardId, c.rarity, t));
       g.append(t);
     }
     if (!list.length) g.append(h('div', 'muted', owned.length ? tr('pf.noMatch') : tr('pf.noCardYet')));
@@ -744,7 +788,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
         for (const c of b.cards.slice(0, n)) {
           const row = have.get(`${c.cardId}:${c.rarity}`);
           const t = cardTile(c.cardId, c.rarity, { owned: !!row, count: row?.count });
-          if (row) t.addEventListener('click', () => void openCard(c.cardId, c.rarity));
+          if (row) t.addEventListener('click', () => void openCard(c.cardId, c.rarity, t));
           g.append(t);
         }
         if (b.cards.length > n) {
@@ -774,7 +818,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     if (tab !== 'activite') return;
     const list = activity ?? [];
     activityEl.replaceChildren();
-    if (!list.length) return void (activityEl.innerHTML = `<div class="muted">${isMe() ? (contractsRetired(Date.now()) ? tr('pf.nothingMineB') : tr('pf.nothingMine')) : tr('pf.nothing')}</div>`);
+    if (!list.length) return void (activityEl.innerHTML = `<div class="muted">${isMe() ? tr('pf.nothingMineB') : tr('pf.nothing')}</div>`);
     const ICON: Record<string, string> = { pull: '✦', mythic_pull: '✺', secret_pull: '✷', trade: '⇄', contract: '⚖', joined: '👋', achievement: '🏅' };
     for (const a of list) {
       const e = a.cardId ? catalogEntry(a.cardId) : undefined;
@@ -787,19 +831,18 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     }
   }
 
+  /** onglet Amis : mes amis (la donnée n'existe que pour moi côté client : sur le profil d'un autre, l'onglet est caché) */
   function renderFriends() {
-    const me = backend.state.user;
-    const list = [...(me && who && who !== me.id ? [{ id: me.id, name: `${me.name} (moi)`, online: true, packsOpened: me.totalPacksOpened, avatarUrl: me.avatarUrl }] : []), ...backend.state.friends.filter((f) => f.id !== who)];
-    q('.pf-friends-sec').hidden = !list.length;
+    const list = isMe() ? backend.state.social.friends : []; // amis acceptés seulement (`state.friends` = tous les joueurs)
+    q('.pf-friends-none').hidden = !!list.length;
     friendsEl.innerHTML = list
-      .map((f) => `<a class="pf-friend" href="#/profil/${encodeURIComponent(f.id)}"><span class="pf-fa">${f.avatarUrl ? `<img src="${esc(f.avatarUrl)}" alt="">` : esc(f.name.slice(0, 1))}</span><span class="pf-fn">${esc(f.name)}</span><span class="pf-fp">${plural(f.packsOpened, 'booster')}</span>${f.online ? '<i class="on"></i>' : ''}</a>`)
+      .map((f) => `<a class="pf-friend" href="#/profil/${encodeURIComponent(f.userId)}"><span class="pf-fa">${f.avatarUrl ? `<img src="${esc(f.avatarUrl)}" alt="">` : esc(f.name.slice(0, 1))}</span><span class="pf-fn">${esc(f.name)}</span><span class="pf-fp">${plural(f.packsOpened, 'booster')}</span>${isOnline(f) ? '<i class="on"></i>' : ''}</a>`)
       .join('');
   }
 
   function renderAll() {
     renderHead();
     renderStats();
-    renderRarities();
     renderCase();
     renderBinder();
     renderAllCards();
@@ -851,10 +894,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     if (!open || !viewerRef || performance.now() - openedAt < 450 || !el.isConnected) return;
     if (!viewerRef.hits(x, y)) closeViewer();
   });
-  async function openCard(cardId: string, r: RarityId) {
+  /** (V3, lot 02) tuile d'où la carte s'est envolée : elle y revient à la fermeture (game/sharedFlight.ts) */
+  let fromTile: HTMLElement | null = null;
+  async function openCard(cardId: string, r: RarityId, tile?: HTMLElement | null) {
     const viewer = await getViewer();
     viewerRef = viewer;
     openedAt = performance.now();
+    const first = !open;
+    fromTile = tile ?? null;
     const e = catalogEntry(cardId);
     const rr = rarity(r);
     const row = ownedOf().find((c) => c.cardId === cardId && c.rarity === r);
@@ -869,10 +916,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     viewerUi.querySelector('.v-actions')!.replaceChildren(imageReportButton(backend, cardId, 'profil/carte'));
     shell.setDimmed(false);
     shell.show('viewer');
-    void viewer.show(cardId, r);
+    // (lot 02) la carte de la tuile se soulève jusqu'à la visionneuse ; la carte 3D prend sa place à l'identique
+    const lift = first ? liftCard(tile, viewer, shell.renderer.domElement) : undefined;
+    void viewer.show(cardId, r, { ghost: lift?.landed }).finally(() => lift?.settle());
   }
   function closeViewer() {
     if (!open) return;
+    const from = viewerRef?.cardRect() ?? null; // (avant de quitter la visionneuse : sur téléphone, elle libère la carte)
     popLayer();
     open = false;
     document.body.classList.remove('card-open');
@@ -880,10 +930,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     viewerUi.hidden = true;
     shell.show(null);
     shell.setDimmed(true);
+    // (lot 02) retour sur la tuile (vitrine, collection, classeur épinglé) ; tuile refaite entre-temps : fermeture sèche
+    returnCard({ tile: fromTile, from, canvas: shell.renderer.domElement });
+    fromTile = null;
   }
   viewerUi.querySelector('.close')!.addEventListener('click', closeViewer);
   window.addEventListener('keydown', (e) => e.key === 'Escape' && open && closeViewer());
 
+  onUniqueTitles(() => el.isConnected && renderHead());
   let sig = '';
   backend.onChange((st) => {
     if (!el.isConnected || !isMe() || editor.active || open || cosmOpen) return;
@@ -914,7 +968,10 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     },
     leave() {
       shown = false;
-      if (open) closeViewer();
+      if (open) {
+        closeViewer();
+        dropFlight(); // (on quitte la page : pas de retour vers une vitrine qui s'en va)
+      }
       stopEditing();
       atelier?.close();
       bgStop();

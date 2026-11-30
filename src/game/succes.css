@@ -1,0 +1,75 @@
+/*
+ * (V3, 27/11) Refonte des succès — styles à part (moins de conflits à la fusion), chargés par src/game/views/succes.ts.
+ * Ouvertures de booster à gagner : aperçu (openingPreview.ts, styles `.pv` dans progression.css) sur le palier
+ * verrouillé et au déblocage. Direction usinage : filets --gm-line, rayons par jetons, couleur = information seulement.
+ */
+
+/* ── palier verrouillé qui débloque une ouverture : aperçu en boucle, un toucher le rejoue */
+.sc-op {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; margin: 0;
+  border-radius: var(--r-ctl); border: 1px dashed var(--gm-line-2); background: none; color: var(--ink); text-align: left; font: inherit;
+}
+button.sc-op { cursor: pointer; }
+button.sc-op:focus-visible, .sc-op-pv:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sc-op .pv { opacity: 0.85; }
+.sc-op .pv * { animation-iteration-count: infinite; }
+.sc-op-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sc-op-t b { font: 400 15px/1.15 var(--title); }
+.sc-op-t small { font: 500 11px/1.35 var(--mono); color: var(--ink-3); }
+.sc-op-t .sc-op-at { color: var(--ink-2); }
+
+/* ouverture pas encore créée : la place de l'aperçu, vide (pochette en pointillés) */
+.sc-op.soon { border-color: var(--gm-line); }
+.sc-op-q { flex: none; width: 40px; height: 48px; display: grid; place-items: center; }
+/* (rayons en dur : dessins d'un sachet, comme `.sc-cos.k-open i` et `.pv-bag`, pas des contrôles) */
+.sc-op-q::before { content: ''; width: 22px; height: 35px; border-radius: 2px; border: 1px dashed var(--ink-3); }
+.sc-op.soon b { color: var(--ink-2); }
+.sc-cos.k-open.soon { color: var(--ink-3); }
+
+/* repère sur la pastille repliée : une ouverture à gagner dans cette échelle */
+.sc-op-mark { flex: none; display: inline-block; width: 8px; height: 11px; margin-left: auto; border-radius: 2px; border: 1.5px solid var(--ink-2); }
+
+/* ── au déblocage (récap après « Encaisser ») : l'aperçu et « L'utiliser » */
+.sc-rc-ops { display: flex; flex-direction: column; gap: 8px; flex-basis: 100%; }
+.sc-op.got { border-style: solid; border-color: var(--gm-line-2); }
+.sc-op.got .pv { opacity: 1; }
+.sc-op.got .sc-op-t { flex: 1; }
+.sc-op-pv { flex: none; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.sc-op-use { flex: none; }
+@media (max-width: 420px) {
+  .sc-op.got { flex-wrap: wrap; }
+  .sc-op.got .sc-op-use { width: 100%; }
+}
+
+/*
+ * ── (V3, 30/11, retours Hugo) ÉCHELLES DE SUCCÈS au dessin des tuiles d'albums (titres.css, `.ut-card`) : même grille,
+ * même cadre, même ordre — en-tête (médaillon + état), nom, palier, barre d'avancement. La couleur d'avancement
+ * (`--st`, usinage.css) porte l'information : médaillon, halo, palier, barre. Dépliage, paliers et aperçus inchangés.
+ */
+.succes .sc-grid:has(> .sc-pill) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.succes .sc-pill { position: relative; overflow: hidden; isolation: isolate; }
+.succes .sc-pill::before { content: ''; position: absolute; z-index: -1; right: -30%; top: -60%; width: 90%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--st) 26%, transparent), transparent 68%); opacity: 0.35; transition: opacity var(--dur-emphatique) var(--ease-standard); }
+.succes .sc-pill.got::before, .succes .sc-pill.ready::before, .succes .sc-pill.st-done::before { opacity: 1; }
+.succes .sc-pl-h { gap: 10px; min-height: 148px; padding: 14px; }
+.succes .sc-pl-top { align-items: flex-start; justify-content: flex-start; }
+.sc-pl-md { flex: none; display: block; width: 46px; height: 46px; }
+.sc-pl-md svg { display: block; width: 100%; height: 100%; }
+.sc-pl-st { flex: none; margin-left: auto; padding: 2px 8px; border-radius: var(--r-pill); border: 1px solid var(--gm-line-2); font: var(--gm-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+/* palier, et le repère « une ouverture à gagner » juste à côté */
+.sc-pl-k { display: flex; align-items: center; gap: 8px; margin-top: -4px; }
+.sc-pl-k .sc-op-mark { margin-left: 0; }
+.sc-pill.ready .sc-pl-st { border-color: #fff; color: #fff; }
+.sc-pill.st-done .sc-pl-st { border-color: var(--st); color: var(--st); }
+.sc-pill.st-none .sc-pl-st { border-color: var(--gm-line); color: var(--ink-3); }
+.succes .sc-pill .sc-name { font: 600 clamp(17px, 1.9vw, 22px)/1.05 var(--title); letter-spacing: -0.01em; text-transform: none; text-wrap: balance; }
+.succes .sc-pill .sc-tier { font: var(--gm-label); letter-spacing: 0.16em; text-transform: uppercase; }
+.sc-pl-pr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; }
+.sc-pl-pr .sc-pb { flex: 1 1 60px; height: 3px; }
+.sc-pl-pr .sc-n { flex: none; font-size: 11px; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .succes .sc-grid:has(> .sc-pill) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .succes .sc-pl-h { min-height: 132px; padding: 12px; }
+  .sc-pl-md { width: 38px; height: 38px; }
+  .sc-pl-st { padding: 2px 6px; font-size: 9.5px; letter-spacing: 0.06em; }
+}

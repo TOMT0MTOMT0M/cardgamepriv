@@ -25,6 +25,8 @@ import type { Doc, Id } from './_generated/dataModel';
 import type { MutationCtx, QueryCtx } from './_generated/server';
 import { catalogEntry, SUBTHEMES } from '../src/core/sets/themes';
 import { CATALOG_CARDS } from './cardsCatalog';
+import { UNIQUE_TITLES } from '../src/core/uniqueTitles';
+import { RACE_KEY } from './titleRace';
 
 /** même marge que le suivi par différence du client (src/core/net/invDiff.ts) */
 export const INC_MARGIN_MS = 30_000;
@@ -239,4 +241,159 @@ export async function saveInc(ctx: MutationCtx, userId: Id<'users'>, inc: RankIn
   if (old && old.at >= inc.at) return;
   if (old) await ctx.db.replace(old._id, { userId, inc, at: inc.at });
   else await ctx.db.insert('rankInc', { userId, inc, at: inc.at });
+}
+
+// ───────────────────────────────────────────── (V3, 30/11) course aux titres uniques
+/*
+ * (retours Hugo) Pour chaque titre unique encore libre, qui en est le plus près parmi TOUS les joueurs (page Succès,
+ * onglet « Succès d'albums » : « en tête : X · 87 % »). Lecture : convex/titleRace.ts (`race`, sans catalogue).
+ * Ici, dans le module des compteurs (qui charge déjà le catalogue : pas un module de plus qui l'évalue, cf.
+ * catalogImports.test.ts).
+ *
+ * COÛT (forfait Convex serré) : aucune collection relue pour ça. Le cron du classement (profiles.ts, `saveRanks`) et
+ * `refreshMyRank` viennent de calculer les compteurs d'un joueur (cartes différentes par sous-thème, `sub`) ; on en
+ * tire ses cartes par album de titre et on tient UN document (`titleRace`, clé 'lead', ≈ 8 Ko) avec le meneur de
+ * chaque titre. Mise à jour sans rien relire d'autre que ce document : un joueur qui dépasse le meneur prend sa place ;
+ * seul le cas « le meneur a PERDU des cartes » (échange, vente) ou « le meneur a quitté le classement » (banni) relit
+ * les compteurs de tout le monde (`rankInc` + `rankMeta`, ≈ 45 lignes chacune) — rare.
+ *
+ * Précision : ces compteurs ne comptent pas une carte possédée SEULEMENT en secrète ; le meneur peut donc avoir une ou
+ * deux cartes de plus qu'affiché. Mon propre avancement, lui, est exact (calculé chez moi).
+ */
+
+/** où lire les cartes d'un titre dans les compteurs : ses sous-thèmes (index de SUBTHEMES, comme `RankInc.sub`) */
+let RACE_SLOTS: Map<string, { subs: number[]; total: number }> | null = null;
+function raceSlots() {
+  if (RACE_SLOTS) return RACE_SLOTS;
+  const { subSize: size } = index();
+  const out = new Map<string, { subs: number[]; total: number }>();
+  for (const ut of UNIQUE_TITLES) {
+    const cut = ut.setId.indexOf(':');
+    const [kind, id] = [ut.setId.slice(0, cut), ut.setId.slice(cut + 1)];
+    const subs: number[] = [];
+    SUBTHEMES.forEach((st, i) => {
+      if ((kind === 'sub' && st.id === id) || (kind === 'grp' && st.group?.id === id)) subs.push(i);
+    });
+    const total = subs.reduce((a, i) => a + size[i], 0);
+    if (total > 0) out.set(ut.id, { subs, total });
+  }
+  return (RACE_SLOTS = out);
+}
+
+/** cartes de chaque album de titre, tirées des compteurs */
+export function raceCounts(inc: RankInc): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [t, s] of raceSlots()) {
+    let h = 0;
+    for (const i of s.subs) h += inc.sub[i] ?? 0;
+    out[t] = Math.max(0, Math.min(h, s.total));
+  }
+  return out;
+}
+const raceTotal = (t: string) => raceSlots().get(t)?.total ?? 0;
+
+/** une ligne du document des meneurs (schema.ts, `titleRace`) */
+export interface RaceRow {
+  t: string;
+  u: Id<'users'>;
+  n: string;
+  h: number;
+  of: number;
+}
+
+/**
+ * Applique les compteurs d'UN joueur au tableau des meneurs (pur). `dirty` : titres où ce joueur menait et a perdu
+ * des cartes — un autre est peut-être devant, à recalculer sur tout le monde. Égalité : le meneur en place le reste.
+ */
+export function raceApply(rows: readonly RaceRow[], p: { u: Id<'users'>; n: string; counts: Record<string, number> }): { rows: RaceRow[]; dirty: string[] } {
+  const by = new Map(rows.map((r) => [r.t, r]));
+  const dirty: string[] = [];
+  for (const [t, h] of Object.entries(p.counts)) {
+    const cur = by.get(t);
+    const of = raceTotal(t);
+    if (cur && cur.u === p.u) {
+      if (h < cur.h) dirty.push(t);
+      else if (h !== cur.h || cur.n !== p.n || cur.of !== of) by.set(t, { t, u: p.u, n: p.n, h, of });
+    } else if (h > 0 && (!cur || h > cur.h)) by.set(t, { t, u: p.u, n: p.n, h, of });
+  }
+  return { rows: raceOrdered(by), dirty };
+}
+
+/** meneur de chaque titre `titles` parmi `players` (pur) ; égalité : `keep` (meneur en place) d'abord, puis le premier */
+export function raceLead(players: ReadonlyArray<{ u: Id<'users'>; counts: Record<string, number> }>, titles: Iterable<string>, keep?: ReadonlyMap<string, Id<'users'>>): Map<string, { u: Id<'users'>; h: number }> {
+  const out = new Map<string, { u: Id<'users'>; h: number }>();
+  for (const t of titles) {
+    let best: { u: Id<'users'>; h: number } | null = null;
+    for (const p of players) {
+      const h = p.counts[t] ?? 0;
+      if (h <= 0) continue;
+      if (!best || h > best.h || (h === best.h && keep?.get(t) === p.u)) best = { u: p.u, h };
+    }
+    if (best) out.set(t, best);
+  }
+  return out;
+}
+
+const raceOrdered = (by: Map<string, RaceRow>): RaceRow[] => UNIQUE_TITLES.flatMap((ut) => by.get(ut.id) ?? []);
+const raceSame = (a: readonly RaceRow[], b: readonly RaceRow[]) =>
+  a.length === b.length && a.every((r, i) => r.t === b[i].t && r.u === b[i].u && r.n === b[i].n && r.h === b[i].h && r.of === b[i].of);
+
+/**
+ * Met à jour le document des meneurs avec les compteurs que l'appelant vient de calculer (`players`) ; `gone` :
+ * joueurs retirés du classement (bannis, supprimés). À appeler APRÈS l'écriture de leurs lignes (`rankMeta`, `rankInc`).
+ * N'écrit que si quelque chose change.
+ */
+export async function updateRace(ctx: MutationCtx, players: ReadonlyArray<{ userId: Id<'users'>; name: string; inc: RankInc | null | undefined }>, gone: ReadonlyArray<Id<'users'>> = []): Promise<void> {
+  const live = players.filter((p): p is { userId: Id<'users'>; name: string; inc: RankInc } => !!p.inc);
+  if (!live.length && !gone.length) return;
+  const doc = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', RACE_KEY)).first();
+  const before = doc?.rows ?? [];
+  let rows: RaceRow[] = before.filter((r) => raceSlots().has(r.t));
+  const dirty = new Set<string>(rows.filter((r) => gone.includes(r.u)).map((r) => r.t));
+  // (30/11, retour Hugo : « Sois le premier » partout) PREMIER PASSAGE : le document ne prenait que les joueurs recalculés
+  // depuis la mise en ligne. Sans document, tous les titres sont recalculés sur les compteurs déjà tenus de TOUS les
+  // joueurs classés (`raceRecompute` : rankInc + rankMeta, ≈ 45 lignes chacune) — une seule fois.
+  if (!doc) for (const t of raceSlots().keys()) dirty.add(t);
+  const fresh = new Map<string, Record<string, number>>();
+  for (const p of live) {
+    const counts = raceCounts(p.inc);
+    fresh.set(p.userId, counts);
+    const r = raceApply(rows, { u: p.userId, n: p.name, counts });
+    rows = r.rows;
+    for (const t of r.dirty) dirty.add(t);
+  }
+  if (dirty.size) rows = await raceRecompute(ctx, rows, dirty, fresh, live);
+  if (doc && raceSame(before, rows)) return;
+  if (doc) await ctx.db.patch(doc._id, { rows, at: Date.now() });
+  else if (rows.length) await ctx.db.insert('titleRace', { key: RACE_KEY, rows, at: Date.now() });
+}
+
+/** cas rare : les titres `dirty` recalculés sur les compteurs de tous les joueurs encore classés */
+async function raceRecompute(ctx: MutationCtx, rows: RaceRow[], dirty: Set<string>, fresh: Map<string, Record<string, number>>, live: ReadonlyArray<{ userId: Id<'users'>; name: string }>): Promise<RaceRow[]> {
+  const now = Date.now();
+  const ranked = new Set((await ctx.db.query('rankMeta').collect()).map((m) => m.userId as string));
+  const players: Array<{ u: Id<'users'>; counts: Record<string, number> }> = [];
+  for (const r of await ctx.db.query('rankInc').collect()) {
+    if (!ranked.has(r.userId)) continue;
+    const counts = fresh.get(r.userId) ?? (incUsable(r.inc, now) ? raceCounts(r.inc) : null);
+    if (counts) players.push({ u: r.userId, counts });
+  }
+  for (const [u, counts] of fresh) if (ranked.has(u) && !players.some((p) => p.u === u)) players.push({ u: u as Id<'users'>, counts });
+  const by = new Map(rows.map((r) => [r.t, r]));
+  const lead = raceLead(players, dirty, new Map(rows.map((r) => [r.t, r.u])));
+  const names = new Map<string, string>([...rows.map((r) => [r.u as string, r.n] as const), ...live.map((p) => [p.userId as string, p.name] as const)]);
+  for (const t of dirty) {
+    const b = lead.get(t);
+    if (!b) {
+      by.delete(t);
+      continue;
+    }
+    let n = names.get(b.u);
+    if (n === undefined) {
+      n = (await ctx.db.get(b.u))?.displayName ?? '';
+      names.set(b.u, n);
+    }
+    by.set(t, { t, u: b.u, n, h: b.h, of: raceTotal(t) });
+  }
+  return raceOrdered(by);
 }
