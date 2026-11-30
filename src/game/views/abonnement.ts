@@ -9,6 +9,9 @@ import { EVENT_CAP, SUB_EXTRA_EVENT_PACKS, fmtLeft } from '../../core/events';
 import { PACK_CAP } from '../../core/packRegen';
 import { busyButton, errMsg, esc, h, toast } from '../ui';
 
+/** Lien de partage Wero de Tom (30/11) : ouvre l'appli Wero au téléphone, montant à saisir. Pas de lien de paiement pour un particulier. */
+const WERO_LINK = 'https://share.wero-wallet.eu/p/1/c/JkxHzz8Ysr';
+
 /**
  * ABONNEMENT (#/abonnement, 20/11 — règles : src/core/abo.ts) : 5 € par mois pour soutenir le jeu.
  * Une page, peu de texte : le prix et l'état, les 3 avantages en tuiles, « où va l'argent », puis comment payer
@@ -117,7 +120,7 @@ export function createAbonnementView(backend: GameBackend, shell: Shell): Abonne
     const to = page?.weroTo;
     payEl.innerHTML = `<b class="ab-h">${on ? tr('ab.renew') : tr('ab.pay')}</b>
       <ol class="ab-steps">
-        <li><i>1</i><span><b>${tr('ab.s1', { n: page?.priceEur ?? SUB_PRICE_EUR })}</b>${to ? `<small>${tr('ab.s1how', { n: page?.priceEur ?? SUB_PRICE_EUR })}</small><button type="button" class="ab-to ab-copy" title="${tr('ab.copy')}" aria-label="${tr('ab.copyAria', { to: esc(to) })}">${esc(to)}<em>${tr('ab.copy')}</em></button>` : `<small>${tr('ab.s1none')}</small>`}</span></li>
+        <li class="ab-wero"><i>1</i><span><b>${tr('ab.s1', { n: page?.priceEur ?? SUB_PRICE_EUR })}</b><a class="btn-primary ab-link" href="${WERO_LINK}" target="_blank" rel="noopener">${tr('ab.payWero', { n: page?.priceEur ?? SUB_PRICE_EUR })}</a><img class="ab-qr" src="/wero-qr.png" width="235" height="169" alt=""><small class="ab-qr-l">${tr('ab.qr')}</small>${to ? `<small>${tr('ab.s1or')} ${tr('ab.s1how', { n: page?.priceEur ?? SUB_PRICE_EUR })}</small><button type="button" class="ab-to ab-copy" title="${tr('ab.copy')}" aria-label="${tr('ab.copyAria', { to: esc(to) })}">${esc(to)}<em>${tr('ab.copy')}</em></button>` : `<small>${tr('ab.s1none')}</small>`}</span></li>
         <li><i>2</i><span><b>${tr('ab.s2')}</b>${s.askedAt ? `<small>${tr('ab.paidDone')}</small>` : ''}</span>${s.askedAt ? '' : `<button class="btn-primary ab-paid"${to ? '' : ' disabled'}>${tr('ab.paid')}</button>`}</li>
         <li><i>3</i><span><b>${tr('ab.s3')}</b></span></li>
       </ol>`;
