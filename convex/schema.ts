@@ -810,6 +810,8 @@ export default defineSchema({
     hint: v.optional(v.string()),
     diagnosis: v.optional(v.string()),
     note: v.optional(v.string()),
+    /** (30/11, lanceur › Admin) ce que fait l'agent pendant le passage, en direct (« 🔎 Commons : … ») ; remis à zéro à chaque passage */
+    steps: v.optional(v.array(v.string())),
     /** coût cumulé (dollars) */
     cost: v.number(),
     createdAt: v.number(),

@@ -242,7 +242,7 @@ export const claim = internalMutation({
       for (const r of reports) await ctx.db.patch(r._id, { status: 'vue', adminNote: `auto : ${why}`, updatedAt: now });
       return { kind: 'skipped' as const, jobId: job._id, cardId: job.cardId, name: card?.name ?? job.cardId, why, secret: s.secret };
     }
-    await ctx.db.patch(job._id, { status: 'encours', leaseUntil: now + LEASE_MS, runStartedAt: now, runs: job.runs + 1, pending: 0, updatedAt: now });
+    await ctx.db.patch(job._id, { status: 'encours', leaseUntil: now + LEASE_MS, runStartedAt: now, runs: job.runs + 1, pending: 0, steps: [], updatedAt: now });
     await ctx.db.patch(s._id, { runsToday: s.runsToday + 1 });
 
     const history = (await ctx.db.query('imageFixes').withIndex('by_card', (q) => q.eq('cardId', job.cardId)).order('desc').take(4)).map(fixView);
@@ -642,5 +642,20 @@ export const fixForReflect = internalQuery({
     const card = cardContext(f.cardId, null);
     if (!card) return null;
     return { fix: fixView(f), card, lessons: await lessonsFor(ctx, card) };
+  },
+});
+
+/**
+ * (30/11, lanceur › Admin) une étape du passage en cours, lue en direct par le lanceur Claude (`convex/lanceurAdmin.ts`).
+ * Quelques écritures par passage (une par outil appelé) : coût négligeable. 40 étapes gardées au plus.
+ */
+export const STEPS_MAX = 40;
+export const step = internalMutation({
+  args: { jobId: v.id('imageJobs'), text: v.string() },
+  handler: async (ctx, { jobId, text }) => {
+    const job = await ctx.db.get(jobId);
+    if (!job) return;
+    // « 1796056894395|🔎 Commons : … » : l'heure est mise en forme par le lanceur
+    await ctx.db.patch(jobId, { steps: [...(job.steps ?? []), `${Date.now()}|${text.replace(/\s+/g, ' ').trim().slice(0, 240)}`].slice(-STEPS_MAX) });
   },
 });

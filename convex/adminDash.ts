@@ -1,7 +1,7 @@
 import { v, ConvexError } from 'convex/values';
 import { packCapOf } from '../src/core/abo';
 import { makeFunctionReference } from 'convex/server';
-import { action, internalMutation, internalQuery, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
+import { action, internalMutation, internalQuery, mutation, query, type ActionCtx, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
 import { internal } from './_generated/api';
 import schema from './schema';
@@ -711,6 +711,14 @@ export const proposeImage = action({
   args: { sessionToken: v.string(), cardId: v.string(), storageId: v.optional(v.id('_storage')), url: v.optional(v.string()) },
   handler: async (ctx, a): Promise<{ name: string; url: string }> => {
     const me = await ctx.runQuery(internal.adminDash.staffOf, { sessionToken: a.sessionToken });
+    const { storageId, source } = await proposalImage(ctx, a);
+    return await ctx.runMutation(internal.adminDash.saveProposal, { byName: me.name, byUserId: me.id, cardId: a.cardId, storageId, ...(source ? { source } : {}) });
+  },
+});
+
+/** (30/11) image d'une proposition : lien téléchargé par le serveur, ou photo déjà envoyée et contrôlée (admin et lanceur) */
+export async function proposalImage(ctx: ActionCtx, a: { storageId?: Id<'_storage'>; url?: string }): Promise<{ storageId: Id<'_storage'>; source?: string }> {
+  {
     let storageId = a.storageId;
     let source: string | undefined;
     if (!storageId) {
@@ -737,9 +745,9 @@ export const proposeImage = action({
         throw new ConvexError('Photo refusée (png, jpg, webp, avif ou gif, 12 Mo max).');
       }
     }
-    return await ctx.runMutation(internal.adminDash.saveProposal, { byName: me.name, byUserId: me.id, cardId: a.cardId, storageId, ...(source ? { source } : {}) });
-  },
-});
+    return { storageId, ...(source ? { source } : {}) };
+  }
+}
 
 /** Valider (ou retirer la validation) de l'image proposée d'une carte, après l'aperçu. */
 export const validateImage = mutation({

@@ -42,6 +42,7 @@ import type * as imageAgentRun from "../imageAgentRun.js";
 import type * as invRev from "../invRev.js";
 import type * as inventory from "../inventory.js";
 import type * as labFeedback from "../labFeedback.js";
+import type * as lanceurAdmin from "../lanceurAdmin.js";
 import type * as launch from "../launch.js";
 import type * as launchGate from "../launchGate.js";
 import type * as listings from "../listings.js";
@@ -110,6 +111,7 @@ declare const fullApi: ApiFromModules<{
   invRev: typeof invRev;
   inventory: typeof inventory;
   labFeedback: typeof labFeedback;
+  lanceurAdmin: typeof lanceurAdmin;
   launch: typeof launch;
   launchGate: typeof launchGate;
   listings: typeof listings;
