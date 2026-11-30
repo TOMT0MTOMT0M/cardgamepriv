@@ -1,0 +1,12 @@
+# Noms à ajouter à la main : personnages, objets, candidats, épreuves… qui n'ont pas de page Wikipédia à eux.
+# Une ligne = Nom ; Émission ; Type. Gemini peut remplir CETTE liste : des noms, jamais d'adresses d'images.
+Père Fouras ; Fort Boyard ; personnage
+Passe-Partout ; Fort Boyard ; personnage
+Passe-Muraille ; Fort Boyard ; personnage
+La Boule ; Fort Boyard ; personnage
+Félindra ; Fort Boyard ; personnage
+Claude Dartois ; Koh-Lanta ; candidat
+Teheiura ; Koh-Lanta ; candidat
+Moundir ; Koh-Lanta ; candidat
+Totem d'immunité ; Koh-Lanta ; objet
+Boule noire ; Motus ; objet
