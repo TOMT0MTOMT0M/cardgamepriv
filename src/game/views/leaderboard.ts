@@ -148,9 +148,11 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       past
         .map((p) => {
           const mine = me ? p.results.find((r) => r.userId === me) : undefined;
-          const pod = [0, 1, 2].map((i) => p.results[i]);
-          return `<section class="lb-ps"><header><b>${tr('lb.seasonOf', { s: esc(seasonOf(p.key)) })}</b><span>${esc(seasonLabel(p.key).split(' ')[1] ?? '')}</span></header><ol class="lb-ps-pod">${pod
-            .map((r, i) => (r ? `<li class="p${i + 1}"><span class="lb-ps-r">${i + 1}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">${i + 1}</span><span>—</span></li>`))
+          // (30/11) le RANG, pas la ligne : ex æquo en tête (saison 0 : deux 1ers, puis 2e et 3e) ; places vides à la suite
+          const top = p.results.filter((r) => r.rank <= 3);
+          const pod = [...top, ...[1, 2, 3].slice(top.length).map(() => undefined)];
+          return `<section class="lb-ps"><header><b>${tr('lb.seasonOf', { s: esc(seasonOf(p.key)) })}</b><span>${esc(seasonLabel(p.key).split(' ')[1] ?? '')}</span></header><ol class="lb-ps-pod${pod.length > 3 ? ' tie' : ''}">${pod
+            .map((r, i) => (r ? `<li class="p${r.rank}"><span class="lb-ps-r">${r.rank}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">${i + 1}</span><span>—</span></li>`))
             .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}</section>`;
         })
         .join('');

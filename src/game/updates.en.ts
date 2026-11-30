@@ -7,7 +7,7 @@ export const UPDATES_EN: UpdateMonth[] = [
     entries: [
       {
         date: '30 Nov', title: '📺 Limited booster in the header', tag: 'amélioré',
-        points: ['📺 The limited booster reserve and the time left are now at the top, left of your boosters: the shop banner is gone. Tap the pill to open its sheet.'],
+        points: ['📺 The limited booster reserve and the time left are now at the top, left of your boosters: the shop banner is gone. Tap the pill to open its sheet.', '🏁 Leaderboard: a past season’s podium shows the real rank, ties included.'],
       },
       {
         date: '30 Nov', title: '📺 717 TV cards', tag: 'nouveau',

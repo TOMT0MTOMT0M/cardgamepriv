@@ -43,7 +43,7 @@ export const UPDATES: UpdateMonth[] = [
     entries: [
       {
         date: '30 nov.', title: '📺 Booster du moment dans l’en-tête', tag: 'amélioré',
-        points: ['📺 La réserve du booster du moment et le temps restant sont en haut, à gauche de tes boosters : le bandeau de la boutique disparaît. Touche la pastille pour ouvrir sa fiche.'],
+        points: ['📺 La réserve du booster du moment et le temps restant sont en haut, à gauche de tes boosters : le bandeau de la boutique disparaît. Touche la pastille pour ouvrir sa fiche.', '🏁 Classement : le podium d’une saison passée affiche le vrai rang, ex æquo compris.'],
       },
       {
         date: '30 nov.', title: '📺 717 cartes Télé', tag: 'nouveau',
