@@ -26,6 +26,16 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎮 Gaming stars reviewed', tag: 'amélioré',
+        points: [
+          '✨ 29 cards become 6★: Pikachu, Giratina, Groudon, Kyogre, Reshiram, Latios, Koraidon, Miraidon, Samus, Leon S. Kennedy, Cyberpunk 2077, Arthas, Nathan Drake, Dante, Jin, Kazuya, Joker, Doom Slayer, John Marston, GTA: Vice City, Tommy Vercetti, Sans, Creeper, GLaDOS, Gordon Freeman, Phoenix Wright, Yasuo, Thresh and the AK-47 | Fire Serpent.',
+          '⭐ 24 cards move up to 5★: Gyarados, Alakazam, Flareon, Sage, the Reaver, Prime, Oni and Ion Vandals, AK Vulcan, AWP Asiimov, Malenia, Silksong, Clair Obscur, Ken, Illidan, Dota 2, Celeste…',
+          '🪂 Fortnite: Midas, Peely and Jonesy are now 5★, ten iconic outfits are 4★.',
+          '🔪 22 CS knives with dull finishes go from 5★ to 4★; Wakfu classes lose one star (Dofus ones don’t change).',
+          'If you already own these cards, they follow their new rarity.',
+        ],
+      },
+      {
         date: '29 Nov', title: '♥ “Wanted” filter, Baldur’s Gate 3 is now 6★', tag: 'amélioré',
         points: [
           '♥ Collection → Albums: the “♥ Wanted” button shows only the albums and families in your wishes, across all themes.',
