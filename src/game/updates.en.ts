@@ -50,6 +50,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎮 309 new Gaming cards', tag: 'nouveau',
+        points: [
+          '🆕 Six new families: Brawl Stars, Clair Obscur, Cuphead, Dota 2, NieR and Doki Doki Literature Club.',
+          '⚔️ Bigger families: Warcraft (Frostmourne 6★, Ragnaros, Deathwing), Final Fantasy (Zidane, Rinoa, Terra, Auron, Yuna…), Zelda, Elden Ring (Radahn 6★), Baldur’s Gate, Kingdom Hearts, Persona, Dragon Quest, Digimon, Clash, Roblox, Fortnite and more.',
+          '🗡️ Sekiro: Shadows Die Twice joins as a 6★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🖼️ 129 cards have new art', tag: 'amélioré',
         points: [
           '🎮 Esport players: the wrong pictures (a car, mangoes, a knee, a painting…) give way to the right photo, including 6★ donk, Mata and Chronicle.',

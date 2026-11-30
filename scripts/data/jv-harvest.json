@@ -1054,6 +1054,12 @@
 "src": "steam:1086940",
 "t": 1793635410
 },
+"jv-baldur-s-gate-cazador-szarr": {
+"art": "c",
+"file": "baldur-s-gate--cazador-szarr.jpg",
+"src": "wiki:bg3.wiki:Cazador Szarr",
+"t": 1796010081
+},
 "jv-baldur-s-gate-disco-elysium": {
 "art": "c",
 "file": "baldur-s-gate--disco-elysium.jpg",
@@ -1075,6 +1081,18 @@
 "src": "wiki:Divinity: Original Sin II",
 "t": 1793635414
 },
+"jv-baldur-s-gate-enver-gortash": {
+"art": "c",
+"file": "baldur-s-gate--enver-gortash.jpg",
+"src": "wiki:bg3.wiki:Enver Gortash",
+"t": 1796010081
+},
+"jv-baldur-s-gate-fletriss": {
+"art": "c",
+"file": "baldur-s-gate--fletriss.jpg",
+"src": "wiki:bg3.wiki:Withers",
+"t": 1796010081
+},
 "jv-baldur-s-gate-gale": {
 "art": "",
 "file": "",
@@ -1082,12 +1100,24 @@
 "src": "",
 "t": 1793635444
 },
+"jv-baldur-s-gate-gale-dekarios": {
+"art": "i",
+"file": "baldur-s-gate--gale-dekarios.png",
+"src": "wiki:bg3.wiki:Gale",
+"t": 1796010081
+},
 "jv-baldur-s-gate-halsin": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793635417
+},
+"jv-baldur-s-gate-halsin-2": {
+"art": "c",
+"file": "baldur-s-gate--halsin-2.jpg",
+"src": "wiki:bg3.wiki:Halsin",
+"t": 1796010081
 },
 "jv-baldur-s-gate-icewind-dale": {
 "art": "c",
@@ -1103,11 +1133,29 @@
 "src": "wiki:Jade Empire",
 "t": 1793635441
 },
+"jv-baldur-s-gate-jaheira": {
+"art": "c",
+"file": "baldur-s-gate--jaheira.jpg",
+"src": "wiki:bg3.wiki:Jaheira",
+"t": 1796010081
+},
 "jv-baldur-s-gate-karlach": {
 "art": "c",
 "file": "baldur-s-gate--karlach.jpg",
 "src": "fill:tom:dossier",
 "t": 1793914150
+},
+"jv-baldur-s-gate-ketheric-thorm": {
+"art": "c",
+"file": "baldur-s-gate--ketheric-thorm.jpg",
+"src": "wiki:bg3.wiki:Ketheric Thorm",
+"t": 1796010081
+},
+"jv-baldur-s-gate-l-empereur-baldur-s-gate": {
+"art": "c",
+"file": "baldur-s-gate--l-empereur-baldur-s-gate.jpg",
+"src": "wiki:bg3.wiki:The Emperor",
+"t": 1796010081
 },
 "jv-baldur-s-gate-lae-zel": {
 "art": "",
@@ -1115,6 +1163,12 @@
 "s2": 1,
 "src": "",
 "t": 1793635414
+},
+"jv-baldur-s-gate-lae-zel-2": {
+"art": "i",
+"file": "baldur-s-gate--lae-zel-2.png",
+"src": "wiki:bg3.wiki:Lae'zel",
+"t": 1796010081
 },
 "jv-baldur-s-gate-minsc": {
 "art": "i",
@@ -1137,6 +1191,12 @@
 "src": "wiki:Neverwinter Nights (2002 video game)",
 "t": 1793635443
 },
+"jv-baldur-s-gate-orin-la-rouge": {
+"art": "c",
+"file": "baldur-s-gate--orin-la-rouge.jpg",
+"src": "wiki:bg3.wiki:Orin",
+"t": 1796010081
+},
 "jv-baldur-s-gate-pillars-of-eternity": {
 "art": "c",
 "file": "baldur-s-gate--pillars-of-eternity.jpg",
@@ -1149,6 +1209,12 @@
 "ok2": 1,
 "src": "wiki:Planescape: Torment",
 "t": 1793635444
+},
+"jv-baldur-s-gate-raphael": {
+"art": "c",
+"file": "baldur-s-gate--raphael.jpg",
+"src": "wiki:bg3.wiki:Raphael",
+"t": 1796010081
 },
 "jv-baldur-s-gate-shadowheart": {
 "art": "i",
@@ -1191,6 +1257,12 @@
 "s2": 1,
 "src": "",
 "t": 1793635447
+},
+"jv-baldur-s-gate-wyll-ravengard": {
+"art": "i",
+"file": "baldur-s-gate--wyll-ravengard.png",
+"src": "wiki:bg3.wiki:Wyll",
+"t": 1796010081
 },
 "jv-banjo-kazooie-banjo-and-kazooie": {
 "art": "c",
@@ -1594,6 +1666,12 @@
 "src": "",
 "t": 1793635477
 },
+"jv-bioshock-persos-booker-dewitt-2": {
+"art": "i",
+"file": "bioshock-persos--booker-dewitt-2.png",
+"src": "wiki:Booker DeWitt",
+"t": 1796010081
+},
 "jv-bioshock-persos-elizabeth-bioshock": {
 "art": "i",
 "file": "bioshock-persos--elizabeth-bioshock.png",
@@ -1770,6 +1848,156 @@
 "s2": 1,
 "src": "",
 "t": 1793635504
+},
+"jv-brawl-stars-ambre": {
+"art": "i",
+"file": "brawl-stars--ambre.png",
+"src": "brawlify:16000040",
+"t": 1796010081
+},
+"jv-brawl-stars-bo": {
+"art": "i",
+"file": "brawl-stars--bo.png",
+"src": "brawlify:16000014",
+"t": 1796010081
+},
+"jv-brawl-stars-brock": {
+"art": "i",
+"file": "brawl-stars--brock.png",
+"src": "brawlify:16000003",
+"t": 1796010081
+},
+"jv-brawl-stars-bull": {
+"art": "i",
+"file": "brawl-stars--bull.png",
+"src": "brawlify:16000002",
+"t": 1796010081
+},
+"jv-brawl-stars-colette": {
+"art": "i",
+"file": "brawl-stars--colette.png",
+"src": "brawlify:16000039",
+"t": 1796010081
+},
+"jv-brawl-stars-colt": {
+"art": "i",
+"file": "brawl-stars--colt.png",
+"src": "brawlify:16000001",
+"t": 1796010081
+},
+"jv-brawl-stars-corbac": {
+"art": "i",
+"file": "brawl-stars--corbac.png",
+"src": "brawlify:16000012",
+"t": 1796010081
+},
+"jv-brawl-stars-d-jinn": {
+"art": "i",
+"file": "brawl-stars--d-jinn.png",
+"src": "brawlify:16000021",
+"t": 1796010081
+},
+"jv-brawl-stars-darryl": {
+"art": "c",
+"file": "brawl-stars--darryl.jpg",
+"src": "brawlify:16000018",
+"t": 1796010081
+},
+"jv-brawl-stars-dynamike": {
+"art": "i",
+"file": "brawl-stars--dynamike.png",
+"src": "brawlify:16000009",
+"t": 1796010081
+},
+"jv-brawl-stars-edgar": {
+"art": "i",
+"file": "brawl-stars--edgar.png",
+"src": "brawlify:16000043",
+"t": 1796010081
+},
+"jv-brawl-stars-el-primo": {
+"art": "i",
+"file": "brawl-stars--el-primo.png",
+"src": "brawlify:16000010",
+"t": 1796010081
+},
+"jv-brawl-stars-emeri": {
+"art": "i",
+"file": "brawl-stars--emeri.png",
+"src": "brawlify:16000028",
+"t": 1796010081
+},
+"jv-brawl-stars-fang-brawl-stars": {
+"art": "i",
+"file": "brawl-stars--fang-brawl-stars.png",
+"src": "brawlify:16000054",
+"t": 1796010081
+},
+"jv-brawl-stars-frank-brawl-stars": {
+"art": "i",
+"file": "brawl-stars--frank-brawl-stars.png",
+"src": "brawlify:16000020",
+"t": 1796010081
+},
+"jv-brawl-stars-jessie": {
+"art": "i",
+"file": "brawl-stars--jessie.png",
+"src": "brawlify:16000007",
+"t": 1796010081
+},
+"jv-brawl-stars-leon": {
+"art": "i",
+"file": "brawl-stars--leon.png",
+"src": "brawlify:16000023",
+"t": 1796010081
+},
+"jv-brawl-stars-mortis": {
+"art": "i",
+"file": "brawl-stars--mortis.png",
+"src": "brawlify:16000011",
+"t": 1796010081
+},
+"jv-brawl-stars-nita": {
+"art": "c",
+"file": "brawl-stars--nita.jpg",
+"src": "brawlify:16000008",
+"t": 1796010081
+},
+"jv-brawl-stars-poco": {
+"art": "i",
+"file": "brawl-stars--poco.png",
+"src": "brawlify:16000013",
+"t": 1796010081
+},
+"jv-brawl-stars-polly": {
+"art": "i",
+"file": "brawl-stars--polly.png",
+"src": "brawlify:16000015",
+"t": 1796010081
+},
+"jv-brawl-stars-ricochet": {
+"art": "i",
+"file": "brawl-stars--ricochet.png",
+"src": "brawlify:16000004",
+"t": 1796010081
+},
+"jv-brawl-stars-shelly": {
+"art": "c",
+"file": "brawl-stars--shelly.jpg",
+"src": "brawlify:16000000",
+"t": 1796010081
+},
+"jv-brawl-stars-spike": {
+"art": "i",
+"file": "brawl-stars--spike.png",
+"src": "brawlify:16000005",
+"t": 1796010081
+},
+"jv-brawl-stars-surge": {
+"art": "i",
+"file": "brawl-stars--surge.png",
+"src": "brawlify:16000038",
+"t": 1796010081
 },
 "jv-call-of-duty-advanced-warfare": {
 "art": "c",
@@ -2366,12 +2594,78 @@
 "src": "wikidata:Q88780411:enwiki:Trevor Belmont",
 "t": 1793635586
 },
+"jv-clair-obscur-alicia": {
+"art": "i",
+"file": "clair-obscur--alicia.png",
+"src": "wiki:clairobscur.wiki.gg:Alicia",
+"t": 1796010081
+},
+"jv-clair-obscur-clea": {
+"art": "i",
+"file": "clair-obscur--clea.png",
+"src": "wiki:clairobscur.wiki.gg:Clea",
+"t": 1796010081
+},
+"jv-clair-obscur-gustave": {
+"art": "i",
+"file": "clair-obscur--gustave.png",
+"src": "wiki:clairobscur.wiki.gg:Gustave",
+"t": 1796010081
+},
+"jv-clair-obscur-lune": {
+"art": "i",
+"file": "clair-obscur--lune.png",
+"src": "wiki:clairobscur.wiki.gg:Lune",
+"t": 1796010081
+},
+"jv-clair-obscur-maelle": {
+"art": "i",
+"file": "clair-obscur--maelle.png",
+"src": "wiki:clairobscur.wiki.gg:Maelle",
+"t": 1796010081
+},
+"jv-clair-obscur-monoco": {
+"art": "i",
+"file": "clair-obscur--monoco.png",
+"src": "wiki:clairobscur.wiki.gg:Monoco",
+"t": 1796010081
+},
+"jv-clair-obscur-renoir": {
+"art": "i",
+"file": "clair-obscur--renoir.png",
+"src": "wiki:clairobscur.wiki.gg:Renoir",
+"t": 1796010081
+},
+"jv-clair-obscur-sciel": {
+"art": "i",
+"file": "clair-obscur--sciel.png",
+"src": "wiki:clairobscur.wiki.gg:Sciel",
+"t": 1796010081
+},
+"jv-clair-obscur-sophie-clair-obscur": {
+"art": "i",
+"file": "clair-obscur--sophie-clair-obscur.png",
+"src": "wiki:clairobscur.wiki.gg:Sophie",
+"t": 1796010081
+},
+"jv-clair-obscur-verso": {
+"art": "i",
+"file": "clair-obscur--verso.png",
+"src": "wiki:clairobscur.wiki.gg:Verso",
+"t": 1796010081
+},
 "jv-clash-of-clans-supercell-archere": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793635593
+},
+"jv-clash-of-clans-supercell-ballon-clash": {
+"art": "i",
+"file": "clash-of-clans-supercell--ballon-clash.png",
+"src": "RoyaleAPI/cr-api-assets:chr/balloon.png",
+"t": 1796010081
 },
 "jv-clash-of-clans-supercell-barbare": {
 "art": "i",
@@ -2393,6 +2687,18 @@
 "src": "wiki:Brawl Stars",
 "t": 1793635590
 },
+"jv-clash-of-clans-supercell-bucheron-clash": {
+"art": "i",
+"file": "clash-of-clans-supercell--bucheron-clash.png",
+"src": "RoyaleAPI/cr-api-assets:chr/lumberjack.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-chevaucheur-de-cochon": {
+"art": "c",
+"file": "clash-of-clans-supercell--chevaucheur-de-cochon.jpg",
+"src": "RoyaleAPI/cr-api-assets:cards/hog-rider.png",
+"t": 1796010081
+},
 "jv-clash-of-clans-supercell-clash-of-clans": {
 "art": "i",
 "file": "clash-of-clans-supercell--clash-of-clans.png",
@@ -2406,12 +2712,54 @@
 "src": "fill:wikipedia:fr:Clash Royale",
 "t": 1793772873
 },
+"jv-clash-of-clans-supercell-electro-sorcier": {
+"art": "i",
+"file": "clash-of-clans-supercell--electro-sorcier.png",
+"src": "RoyaleAPI/cr-api-assets:cards/electro-wizard.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-geant-clash": {
+"art": "i",
+"file": "clash-of-clans-supercell--geant-clash.png",
+"src": "RoyaleAPI/cr-api-assets:chr/giant.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-golem-clash": {
+"art": "c",
+"file": "clash-of-clans-supercell--golem-clash.jpg",
+"src": "RoyaleAPI/cr-api-assets:cards/golem.png",
+"t": 1796010081
+},
 "jv-clash-of-clans-supercell-hay-day": {
 "art": "i",
 "file": "clash-of-clans-supercell--hay-day.png",
 "ok2": 1,
 "src": "wiki:Hay Day",
 "t": 1793635592
+},
+"jv-clash-of-clans-supercell-mega-chevalier": {
+"art": "i",
+"file": "clash-of-clans-supercell--mega-chevalier.png",
+"src": "RoyaleAPI/cr-api-assets:cards/mega-knight.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-mineur-clash": {
+"art": "i",
+"file": "clash-of-clans-supercell--mineur-clash.png",
+"src": "RoyaleAPI/cr-api-assets:chr/miner.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-mini-p-e-k-k-a": {
+"art": "c",
+"file": "clash-of-clans-supercell--mini-p-e-k-k-a.jpg",
+"src": "RoyaleAPI/cr-api-assets:cards/mini-pekka.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-molosse-de-lave": {
+"art": "i",
+"file": "clash-of-clans-supercell--molosse-de-lave.png",
+"src": "RoyaleAPI/cr-api-assets:cards/lava-hound.png",
+"t": 1796010081
 },
 "jv-clash-of-clans-supercell-p-e-k-k-a": {
 "art": "",
@@ -2420,11 +2768,35 @@
 "src": "",
 "t": 1793635592
 },
+"jv-clash-of-clans-supercell-p-e-k-k-a-2": {
+"art": "i",
+"file": "clash-of-clans-supercell--p-e-k-k-a-2.png",
+"src": "RoyaleAPI/cr-api-assets:chr/pekka.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-princesse": {
+"art": "i",
+"file": "clash-of-clans-supercell--princesse.png",
+"src": "RoyaleAPI/cr-api-assets:chr/princess.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-reine-des-archers": {
+"art": "i",
+"file": "clash-of-clans-supercell--reine-des-archers.png",
+"src": "RoyaleAPI/cr-api-assets:cards/archer-queen.png",
+"t": 1796010081
+},
 "jv-clash-of-clans-supercell-sorcier-clash": {
 "art": "i",
 "file": "clash-of-clans-supercell--sorcier-clash.png",
 "src": "fill:fandom:clashofclans.fandom.com/fr:Sorcier",
 "t": 1793771522
+},
+"jv-clash-of-clans-supercell-sorcier-de-glace": {
+"art": "i",
+"file": "clash-of-clans-supercell--sorcier-de-glace.png",
+"src": "RoyaleAPI/cr-api-assets:cards/ice-wizard.png",
+"t": 1796010081
 },
 "jv-clash-of-clans-supercell-squad-busters": {
 "art": "i",
@@ -2432,6 +2804,18 @@
 "ok2": 1,
 "src": "wiki:Squad Busters",
 "t": 1793635595
+},
+"jv-clash-of-clans-supercell-valkyrie-clash": {
+"art": "i",
+"file": "clash-of-clans-supercell--valkyrie-clash.png",
+"src": "RoyaleAPI/cr-api-assets:chr/valkyrie.png",
+"t": 1796010081
+},
+"jv-clash-of-clans-supercell-zappy": {
+"art": "i",
+"file": "clash-of-clans-supercell--zappy.png",
+"src": "RoyaleAPI/cr-api-assets:cards/sparky.png",
+"t": 1796010081
 },
 "jv-classiques-navigateur-and-flash-age-of-war": {
 "art": "",
@@ -2923,6 +3307,54 @@
 "src": "fill:fandom:crysis.fandom.com:Prophet",
 "t": 1793771526
 },
+"jv-cuphead-cagney-carnation": {
+"art": "i",
+"file": "cuphead--cagney-carnation.png",
+"src": "wiki:cuphead.wiki.gg:Cagney Carnation",
+"t": 1796010081
+},
+"jv-cuphead-cala-maria": {
+"art": "i",
+"file": "cuphead--cala-maria.png",
+"src": "wiki:cuphead.wiki.gg:Cala Maria",
+"t": 1796010081
+},
+"jv-cuphead-chef-saltbaker": {
+"art": "i",
+"file": "cuphead--chef-saltbaker.png",
+"src": "wiki:cuphead.wiki.gg:Chef Saltbaker",
+"t": 1796010081
+},
+"jv-cuphead-elder-kettle": {
+"art": "c",
+"file": "cuphead--elder-kettle.jpg",
+"src": "wiki:cuphead.wiki.gg:Elder Kettle",
+"t": 1796010081
+},
+"jv-cuphead-king-dice": {
+"art": "c",
+"file": "cuphead--king-dice.jpg",
+"src": "wiki:cuphead.wiki.gg:King Dice",
+"t": 1796010081
+},
+"jv-cuphead-le-diable-cuphead": {
+"art": "i",
+"file": "cuphead--le-diable-cuphead.png",
+"src": "wiki:cuphead.wiki.gg:The Devil",
+"t": 1796010081
+},
+"jv-cuphead-madame-calice": {
+"art": "i",
+"file": "cuphead--madame-calice.png",
+"src": "wiki:cuphead.wiki.gg:Ms. Chalice",
+"t": 1796010081
+},
+"jv-cuphead-mugman": {
+"art": "i",
+"file": "cuphead--mugman.png",
+"src": "wiki:cuphead.wiki.gg:Mugman",
+"t": 1796010081
+},
 "jv-cyberpunk-persos-adam-smasher": {
 "art": "c",
 "file": "cyberpunk-persos--adam-smasher.jpg",
@@ -3060,6 +3492,12 @@
 "ok2": 1,
 "src": "wiki:Patches (character)",
 "t": 1793635659
+},
+"jv-dark-souls-sif-le-grand-loup-gris": {
+"art": "i",
+"file": "dark-souls--sif-le-grand-loup-gris.png",
+"src": "wiki:Sif (Dark Souls)",
+"t": 1796010081
 },
 "jv-dark-souls-smough": {
 "art": "",
@@ -3302,6 +3740,36 @@
 "src": "wiki:wikimon.net:Agumon",
 "t": 1793638524
 },
+"jv-digimon-alphamon": {
+"art": "i",
+"file": "digimon--alphamon.jpg",
+"src": "wiki:wikimon.net:Alphamon",
+"t": 1796010081
+},
+"jv-digimon-angemon": {
+"art": "i",
+"file": "digimon--angemon.jpg",
+"src": "wiki:wikimon.net:Angemon",
+"t": 1796010081
+},
+"jv-digimon-angewomon": {
+"art": "c",
+"file": "digimon--angewomon.jpg",
+"src": "anilist:Angewomon",
+"t": 1796010081
+},
+"jv-digimon-beelzemon": {
+"art": "c",
+"file": "digimon--beelzemon.jpg",
+"src": "anilist:Beelzebumon",
+"t": 1796010081
+},
+"jv-digimon-diaboromon": {
+"art": "c",
+"file": "digimon--diaboromon.jpg",
+"src": "anilist:Diablomon",
+"t": 1796010081
+},
 "jv-digimon-digimon-rumble-arena": {
 "art": "c",
 "file": "digimon--digimon-rumble-arena.jpg",
@@ -3349,6 +3817,18 @@
 "ok2": 1,
 "src": "wiki:wikimon.net:Gabumon",
 "t": 1793638526
+},
+"jv-digimon-gallantmon": {
+"art": "c",
+"file": "digimon--gallantmon.jpg",
+"src": "anilist:Dukemon",
+"t": 1796010081
+},
+"jv-digimon-garurumon": {
+"art": "i",
+"file": "digimon--garurumon.jpg",
+"src": "wiki:wikimon.net:Garurumon",
+"t": 1796010081
 },
 "jv-digimon-gatomon": {
 "art": "i",
@@ -3436,6 +3916,18 @@
 "src": "wiki:wikimon.net:Renamon",
 "t": 1793638530
 },
+"jv-digimon-seraphimon": {
+"art": "i",
+"file": "digimon--seraphimon.jpg",
+"src": "wiki:wikimon.net:Seraphimon",
+"t": 1796010081
+},
+"jv-digimon-skullgreymon": {
+"art": "i",
+"file": "digimon--skullgreymon.jpg",
+"src": "wiki:wikimon.net:Skull Greymon",
+"t": 1796010081
+},
 "jv-digimon-tentomon": {
 "art": "i",
 "file": "digimon--tentomon.jpg",
@@ -3466,6 +3958,12 @@
 "ok2": 1,
 "src": "wiki:wikimon.net:War Greymon",
 "t": 1793638527
+},
+"jv-digimon-weregarurumon": {
+"art": "i",
+"file": "digimon--weregarurumon.jpg",
+"src": "wiki:wikimon.net:Were Garurumon",
+"t": 1796010081
 },
 "jv-disgaea-disgaea-5": {
 "art": "i",
@@ -3554,6 +4052,12 @@
 "file": "dishonored--prey.jpg",
 "src": "steam:480490",
 "t": 1793635700
+},
+"jv-doki-doki-literature-club-monika": {
+"art": "i",
+"file": "doki-doki-literature-club--monika.png",
+"src": "wiki:Monika (Doki Doki Literature Club!)",
+"t": 1796010081
 },
 "jv-donkey-kong-donkey-kong-64": {
 "art": "c",
@@ -3703,6 +4207,120 @@
 "src": "wiki:Chainsaw",
 "t": 1793635714
 },
+"jv-dota-2-anti-mage": {
+"art": "i",
+"file": "dota-2--anti-mage.png",
+"src": "dota2:antimage",
+"t": 1796010081
+},
+"jv-dota-2-axe": {
+"art": "i",
+"file": "dota-2--axe.png",
+"src": "dota2:axe",
+"t": 1796010081
+},
+"jv-dota-2-crystal-maiden": {
+"art": "i",
+"file": "dota-2--crystal-maiden.png",
+"src": "dota2:crystal_maiden",
+"t": 1796010081
+},
+"jv-dota-2-drow-ranger": {
+"art": "i",
+"file": "dota-2--drow-ranger.png",
+"src": "dota2:drow_ranger",
+"t": 1796010081
+},
+"jv-dota-2-earthshaker": {
+"art": "i",
+"file": "dota-2--earthshaker.png",
+"src": "dota2:earthshaker",
+"t": 1796010081
+},
+"jv-dota-2-faceless-void": {
+"art": "i",
+"file": "dota-2--faceless-void.png",
+"src": "dota2:faceless_void",
+"t": 1796010081
+},
+"jv-dota-2-invoker": {
+"art": "i",
+"file": "dota-2--invoker.png",
+"src": "dota2:invoker",
+"t": 1796010081
+},
+"jv-dota-2-juggernaut": {
+"art": "i",
+"file": "dota-2--juggernaut.png",
+"src": "dota2:juggernaut",
+"t": 1796010081
+},
+"jv-dota-2-lina": {
+"art": "i",
+"file": "dota-2--lina.png",
+"src": "dota2:lina",
+"t": 1796010081
+},
+"jv-dota-2-lion-dota-2": {
+"art": "i",
+"file": "dota-2--lion-dota-2.png",
+"src": "dota2:lion",
+"t": 1796010081
+},
+"jv-dota-2-phantom-assassin": {
+"art": "i",
+"file": "dota-2--phantom-assassin.png",
+"src": "dota2:phantom_assassin",
+"t": 1796010081
+},
+"jv-dota-2-pudge": {
+"art": "i",
+"file": "dota-2--pudge.png",
+"src": "dota2:pudge",
+"t": 1796010081
+},
+"jv-dota-2-rubick": {
+"art": "i",
+"file": "dota-2--rubick.png",
+"src": "dota2:rubick",
+"t": 1796010081
+},
+"jv-dota-2-shadow-fiend": {
+"art": "i",
+"file": "dota-2--shadow-fiend.png",
+"src": "dota2:nevermore",
+"t": 1796010081
+},
+"jv-dota-2-sniper-dota-2": {
+"art": "i",
+"file": "dota-2--sniper-dota-2.png",
+"src": "dota2:sniper",
+"t": 1796010081
+},
+"jv-dota-2-storm-spirit": {
+"art": "i",
+"file": "dota-2--storm-spirit.png",
+"src": "dota2:storm_spirit",
+"t": 1796010081
+},
+"jv-dota-2-tidehunter": {
+"art": "i",
+"file": "dota-2--tidehunter.png",
+"src": "dota2:tidehunter",
+"t": 1796010081
+},
+"jv-dota-2-windranger": {
+"art": "i",
+"file": "dota-2--windranger.png",
+"src": "dota2:windrunner",
+"t": 1796010081
+},
+"jv-dota-2-zeus-dota-2": {
+"art": "i",
+"file": "dota-2--zeus-dota-2.png",
+"src": "dota2:zuus",
+"t": 1796010081
+},
 "jv-dragon-age-alistair": {
 "art": "c",
 "file": "dragon-age--alistair.jpg",
@@ -3766,6 +4384,30 @@
 "src": "fill:fandom:dragonage.fandom.com:Varric Tethras",
 "t": 1793771526
 },
+"jv-dragon-quest-alena": {
+"art": "i",
+"file": "dragon-quest--alena.jpg",
+"src": "wiki:dragon-quest.org:Alena",
+"t": 1796010081
+},
+"jv-dragon-quest-angelo-dqviii": {
+"art": "i",
+"file": "dragon-quest--angelo-dqviii.jpg",
+"src": "wiki:dragon-quest.org:Angelo",
+"t": 1796010081
+},
+"jv-dragon-quest-bianca-whitaker": {
+"art": "i",
+"file": "dragon-quest--bianca-whitaker.jpg",
+"src": "wiki:dragon-quest.org:Bianca Whitaker",
+"t": 1796010081
+},
+"jv-dragon-quest-dhoulmagus": {
+"art": "i",
+"file": "dragon-quest--dhoulmagus.jpg",
+"src": "wiki:dragon-quest.org:Dhoulmagus",
+"t": 1796010081
+},
 "jv-dragon-quest-dragon-quest": {
 "art": "c",
 "file": "dragon-quest--dragon-quest.jpg",
@@ -3814,6 +4456,12 @@
 "src": "wiki:Dragon Quest XI",
 "t": 1793635744
 },
+"jv-dragon-quest-dragonlord": {
+"art": "i",
+"file": "dragon-quest--dragonlord.jpg",
+"src": "wiki:dragon-quest.org:Dragonlord",
+"t": 1796010081
+},
 "jv-dragon-quest-erdrick": {
 "art": "i",
 "file": "dragon-quest--erdrick.png",
@@ -3821,11 +4469,47 @@
 "src": "wikidata:Q129254157:enwiki:Hero (Dragon Quest III)",
 "t": 1793635756
 },
+"jv-dragon-quest-erik-dqxi": {
+"art": "i",
+"file": "dragon-quest--erik-dqxi.png",
+"src": "wiki:dragon-quest.org:Erik",
+"t": 1796010081
+},
 "jv-dragon-quest-gluant": {
 "art": "i",
 "file": "dragon-quest--gluant.png",
 "src": "fill:fandom:dragonquest.fandom.com/fr:Gluante",
 "t": 1793768770
+},
+"jv-dragon-quest-gluant-de-metal": {
+"art": "i",
+"file": "dragon-quest--gluant-de-metal.png",
+"src": "wiki:dragon-quest.org:Metal slime",
+"t": 1796010081
+},
+"jv-dragon-quest-gluant-guerisseur": {
+"art": "i",
+"file": "dragon-quest--gluant-guerisseur.png",
+"src": "wiki:dragon-quest.org:Healslime",
+"t": 1796010081
+},
+"jv-dragon-quest-golem-dragon-quest": {
+"art": "i",
+"file": "dragon-quest--golem-dragon-quest.png",
+"src": "wiki:dragon-quest.org:Golem",
+"t": 1796010081
+},
+"jv-dragon-quest-grand-sabrecat": {
+"art": "i",
+"file": "dragon-quest--grand-sabrecat.png",
+"src": "wiki:dragon-quest.org:Great sabrecat",
+"t": 1796010081
+},
+"jv-dragon-quest-jessica-albert": {
+"art": "i",
+"file": "dragon-quest--jessica-albert.jpg",
+"src": "wiki:dragon-quest.org:Jessica Albert",
+"t": 1796010081
 },
 "jv-dragon-quest-le-heros-dq11": {
 "art": "",
@@ -3834,11 +4518,65 @@
 "src": "",
 "t": 1793635757
 },
+"jv-dragon-quest-monte-gluant": {
+"art": "i",
+"file": "dragon-quest--monte-gluant.png",
+"src": "wiki:dragon-quest.org:Slime knight",
+"t": 1796010081
+},
 "jv-dragon-quest-psaro": {
 "art": "i",
 "file": "dragon-quest--psaro.jpg",
 "src": "fill:fandom:dragonquest.fandom.com/fr:Psaro",
 "t": 1793771527
+},
+"jv-dragon-quest-roi-gluant": {
+"art": "i",
+"file": "dragon-quest--roi-gluant.png",
+"src": "wiki:dragon-quest.org:King slime",
+"t": 1796010081
+},
+"jv-dragon-quest-roi-gluant-de-metal": {
+"art": "i",
+"file": "dragon-quest--roi-gluant-de-metal.png",
+"src": "wiki:dragon-quest.org:Metal king slime",
+"t": 1796010081
+},
+"jv-dragon-quest-serena-dqxi": {
+"art": "i",
+"file": "dragon-quest--serena-dqxi.jpg",
+"src": "wiki:dragon-quest.org:Serena (Dragon Quest IX)",
+"t": 1796010081
+},
+"jv-dragon-quest-sylvando": {
+"art": "i",
+"file": "dragon-quest--sylvando.png",
+"src": "wiki:Sylvando",
+"t": 1796010081
+},
+"jv-dragon-quest-terry-dragon-quest": {
+"art": "i",
+"file": "dragon-quest--terry-dragon-quest.png",
+"src": "wiki:dragon-quest.org:Terry",
+"t": 1796010081
+},
+"jv-dragon-quest-veronica-dqxi": {
+"art": "i",
+"file": "dragon-quest--veronica-dqxi.png",
+"src": "wiki:dragon-quest.org:Veronica (Dragon Quest XI)",
+"t": 1796010081
+},
+"jv-dragon-quest-yangus": {
+"art": "i",
+"file": "dragon-quest--yangus.jpg",
+"src": "wiki:dragon-quest.org:Yangus",
+"t": 1796010081
+},
+"jv-dragon-quest-zoma": {
+"art": "i",
+"file": "dragon-quest--zoma.png",
+"src": "wiki:dragon-quest.org:Zoma",
+"t": 1796010081
 },
 "jv-ea-divers-a-way-out": {
 "art": "c",
@@ -4092,12 +4830,30 @@
 "src": "fill:fandom:eldenring.fandom.com:Alexander, Warrior Jar",
 "t": 1793771526
 },
+"jv-elden-ring-persos-bete-d-elden": {
+"art": "c",
+"file": "elden-ring-persos--bete-d-elden.jpg",
+"src": "eldenring.fanapis",
+"t": 1796010081
+},
 "jv-elden-ring-persos-blaidd": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793635775
+},
+"jv-elden-ring-persos-blaidd-le-semi-loup": {
+"art": "c",
+"file": "elden-ring-persos--blaidd-le-semi-loup.jpg",
+"src": "wiki:eldenring.wiki.gg:Blaidd the Half-Wolf",
+"t": 1796010081
+},
+"jv-elden-ring-persos-fia-la-compagne-mortuaire": {
+"art": "c",
+"file": "elden-ring-persos--fia-la-compagne-mortuaire.jpg",
+"src": "wiki:eldenring.wiki.gg:Fia, Deathbed Companion",
+"t": 1796010081
 },
 "jv-elden-ring-persos-godfrey": {
 "art": "",
@@ -4126,6 +4882,30 @@
 "src": "fill:anilist:Melina",
 "t": 1793788156
 },
+"jv-elden-ring-persos-millicent": {
+"art": "c",
+"file": "elden-ring-persos--millicent.jpg",
+"src": "wiki:eldenring.wiki.gg:Millicent",
+"t": 1796010081
+},
+"jv-elden-ring-persos-miquella": {
+"art": "c",
+"file": "elden-ring-persos--miquella.jpg",
+"src": "wiki:eldenring.wiki.gg:Miquella of the Haligtree",
+"t": 1796010081
+},
+"jv-elden-ring-persos-mohg-seigneur-du-sang": {
+"art": "c",
+"file": "elden-ring-persos--mohg-seigneur-du-sang.jpg",
+"src": "eldenring.fanapis",
+"t": 1796010081
+},
+"jv-elden-ring-persos-radagon-de-l-ordre-d-or": {
+"art": "c",
+"file": "elden-ring-persos--radagon-de-l-ordre-d-or.jpg",
+"src": "wiki:eldenring.wiki.gg:Radagon of the Golden Order",
+"t": 1796010081
+},
 "jv-elden-ring-persos-radahn": {
 "art": "",
 "file": "",
@@ -4133,11 +4913,47 @@
 "src": "",
 "t": 1793635772
 },
+"jv-elden-ring-persos-radahn-le-fleau-des-astres": {
+"art": "c",
+"file": "elden-ring-persos--radahn-le-fleau-des-astres.jpg",
+"src": "wiki:eldenring.wiki.gg:Starscourge Radahn",
+"t": 1796010081
+},
 "jv-elden-ring-persos-ranni": {
 "art": "c",
 "file": "elden-ring-persos--ranni.jpg",
 "src": "fill:fandom:eldenring.fandom.com:Ranni the Witch",
 "t": 1793768775
+},
+"jv-elden-ring-persos-rellana-chevaleresse-des-lunes-jumelles": {
+"art": "c",
+"file": "elden-ring-persos--rellana-chevaleresse-des-lunes-jumelles.jpg",
+"src": "wiki:eldenring.wiki.gg:Rellana, Twin Moon Knight",
+"t": 1796010081
+},
+"jv-elden-ring-persos-roderika": {
+"art": "c",
+"file": "elden-ring-persos--roderika.jpg",
+"src": "wiki:eldenring.wiki.gg:Roderika, Spirit Tuner",
+"t": 1796010081
+},
+"jv-elden-ring-persos-rykard-seigneur-du-blaspheme": {
+"art": "c",
+"file": "elden-ring-persos--rykard-seigneur-du-blaspheme.jpg",
+"src": "eldenring.fanapis",
+"t": 1796010081
+},
+"jv-elden-ring-persos-seigneur-dragon-placidusax": {
+"art": "c",
+"file": "elden-ring-persos--seigneur-dragon-placidusax.jpg",
+"src": "eldenring.fanapis",
+"t": 1796010081
+},
+"jv-elden-ring-persos-sir-gideon-ofnir-l-omniscient": {
+"art": "c",
+"file": "elden-ring-persos--sir-gideon-ofnir-l-omniscient.jpg",
+"src": "wiki:eldenring.wiki.gg:Sir Gideon Ofnir, the All-Knowing",
+"t": 1796010081
 },
 "jv-elden-ring-persos-torrent-cheval": {
 "art": "",
@@ -4145,6 +4961,12 @@
 "s2": 1,
 "src": "",
 "t": 1793635778
+},
+"jv-elden-ring-persos-varre-le-masque-blanc": {
+"art": "c",
+"file": "elden-ring-persos--varre-le-masque-blanc.jpg",
+"src": "wiki:eldenring.wiki.gg:White Mask Varré",
+"t": 1796010081
 },
 "jv-f-zero-captain-falcon": {
 "art": "i",
@@ -4689,6 +5511,30 @@
 "src": "wikidata:Q2294772:enwiki:Aerith Gainsborough",
 "t": 1793635850
 },
+"jv-final-fantasy-alphinaud-leveilleur": {
+"art": "c",
+"file": "final-fantasy--alphinaud-leveilleur.jpg",
+"src": "wiki:ffxiv.consolegameswiki.com:Alphinaud",
+"t": 1796010081
+},
+"jv-final-fantasy-ardyn-izunia": {
+"art": "c",
+"file": "final-fantasy--ardyn-izunia.jpg",
+"src": "anilist:Ardyn  Izunia",
+"t": 1796010081
+},
+"jv-final-fantasy-ashe": {
+"art": "c",
+"file": "final-fantasy--ashe.jpg",
+"src": "anilist:Ashelia B'nargin Dalmasca",
+"t": 1796010081
+},
+"jv-final-fantasy-auron": {
+"art": "i",
+"file": "final-fantasy--auron.png",
+"src": "wiki:www.khwiki.com:Auron",
+"t": 1796010081
+},
 "jv-final-fantasy-bahamut": {
 "art": "i",
 "file": "final-fantasy--bahamut.png",
@@ -4709,6 +5555,12 @@
 "src": "fill:anilist:Barret Wallace",
 "t": 1793788156
 },
+"jv-final-fantasy-basch-fon-ronsenburg": {
+"art": "c",
+"file": "final-fantasy--basch-fon-ronsenburg.jpg",
+"src": "anilist:Basch Fon Ronsenburg",
+"t": 1796010081
+},
 "jv-final-fantasy-buster-sword": {
 "art": "c",
 "file": "final-fantasy--buster-sword.jpg",
@@ -4722,6 +5574,18 @@
 "ok2": 1,
 "src": "wiki:Cait Sith (Final Fantasy)",
 "t": 1793635867
+},
+"jv-final-fantasy-cecil-harvey": {
+"art": "c",
+"file": "final-fantasy--cecil-harvey.jpg",
+"src": "wiki:Cecil Harvey",
+"t": 1796010081
+},
+"jv-final-fantasy-celes-chere": {
+"art": "i",
+"file": "final-fantasy--celes-chere.png",
+"src": "wiki:Celes Chere",
+"t": 1796010081
 },
 "jv-final-fantasy-chocobo": {
 "art": "i",
@@ -4754,6 +5618,30 @@
 "s2": 1,
 "src": "wikidata:Q833139:enwiki:Crisis Core: Final Fantasy VII",
 "t": 1793635873
+},
+"jv-final-fantasy-dion-lesage": {
+"art": "i",
+"file": "final-fantasy--dion-lesage.png",
+"src": "wiki:Dion Lesage",
+"t": 1796010081
+},
+"jv-final-fantasy-djidane-tribal": {
+"art": "i",
+"file": "final-fantasy--djidane-tribal.png",
+"src": "wiki:Zidane Tribal",
+"t": 1796010081
+},
+"jv-final-fantasy-emet-selch": {
+"art": "c",
+"file": "final-fantasy--emet-selch.jpg",
+"src": "wiki:ffxiv.consolegameswiki.com:Emet-Selch",
+"t": 1796010081
+},
+"jv-final-fantasy-faris-scherwiz": {
+"art": "i",
+"file": "final-fantasy--faris-scherwiz.png",
+"src": "wiki:Faris Scherwiz",
+"t": 1796010081
 },
 "jv-final-fantasy-ffvii-rebirth": {
 "art": "c",
@@ -4857,6 +5745,18 @@
 "src": "steam:2515020",
 "t": 1793635871
 },
+"jv-final-fantasy-fran": {
+"art": "i",
+"file": "final-fantasy--fran.png",
+"src": "wiki:Fran (Final Fantasy)",
+"t": 1796010081
+},
+"jv-final-fantasy-g-raha-tia": {
+"art": "c",
+"file": "final-fantasy--g-raha-tia.jpg",
+"src": "wiki:ffxiv.consolegameswiki.com:G'raha Tia",
+"t": 1796010081
+},
 "jv-final-fantasy-gilgamesh": {
 "art": "c",
 "file": "final-fantasy--gilgamesh.jpg",
@@ -4864,6 +5764,12 @@
 "ok2": 1,
 "src": "wiki:Gilgamesh",
 "t": 1793635874
+},
+"jv-final-fantasy-gladiolus-amicitia": {
+"art": "c",
+"file": "final-fantasy--gladiolus-amicitia.jpg",
+"src": "anilist:Gladiolus Amicitia",
+"t": 1796010081
 },
 "jv-final-fantasy-ifrit": {
 "art": "i",
@@ -4873,12 +5779,30 @@
 "src": "wiki:Ifrit",
 "t": 1793635875
 },
+"jv-final-fantasy-ignis-scientia": {
+"art": "c",
+"file": "final-fantasy--ignis-scientia.jpg",
+"src": "anilist:Ignis Scientia",
+"t": 1796010081
+},
 "jv-final-fantasy-kefka": {
 "art": "i",
 "file": "final-fantasy--kefka.png",
 "s2": 1,
 "src": "wikidata:Q2397400:enwiki:Kefka Palazzo",
 "t": 1793635864
+},
+"jv-final-fantasy-kuja": {
+"art": "i",
+"file": "final-fantasy--kuja.png",
+"src": "wiki:Kuja (Final Fantasy)",
+"t": 1796010081
+},
+"jv-final-fantasy-leviathan": {
+"art": "i",
+"file": "final-fantasy--leviathan.png",
+"src": "wiki:www.khwiki.com:Leviathan (Heartless)",
+"t": 1796010081
 },
 "jv-final-fantasy-lightning": {
 "art": "i",
@@ -4887,12 +5811,30 @@
 "src": "wiki:Lightning (Final Fantasy)",
 "t": 1793635864
 },
+"jv-final-fantasy-locke-cole": {
+"art": "i",
+"file": "final-fantasy--locke-cole.png",
+"src": "wiki:Locke Cole",
+"t": 1796010081
+},
+"jv-final-fantasy-lulu": {
+"art": "i",
+"file": "final-fantasy--lulu.png",
+"src": "wiki:Lulu (Final Fantasy)",
+"t": 1796010081
+},
 "jv-final-fantasy-mog": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793635869
+},
+"jv-final-fantasy-mog-2": {
+"art": "i",
+"file": "final-fantasy--mog-2.png",
+"src": "wiki:www.khwiki.com:Moogle",
+"t": 1796010081
 },
 "jv-final-fantasy-noctis": {
 "art": "i",
@@ -4901,17 +5843,53 @@
 "src": "wikidata:Q24204127:enwiki:Noctis Lucis Caelum",
 "t": 1793635871
 },
+"jv-final-fantasy-prompto-argentum": {
+"art": "c",
+"file": "final-fantasy--prompto-argentum.jpg",
+"src": "anilist:Prompto Argentum",
+"t": 1796010081
+},
 "jv-final-fantasy-red-xiii": {
 "art": "i",
 "file": "final-fantasy--red-xiii.png",
 "src": "fill:fandom:finalfantasy.fandom.com/fr:Red XIII",
 "t": 1793771527
 },
+"jv-final-fantasy-rinoa-heartilly": {
+"art": "c",
+"file": "final-fantasy--rinoa-heartilly.jpg",
+"src": "wiki:Rinoa Heartilly",
+"t": 1796010081
+},
+"jv-final-fantasy-rufus-shinra": {
+"art": "c",
+"file": "final-fantasy--rufus-shinra.jpg",
+"src": "anilist:Rufus Shinra",
+"t": 1796010081
+},
+"jv-final-fantasy-rydia": {
+"art": "i",
+"file": "final-fantasy--rydia.png",
+"src": "wiki:Rydia",
+"t": 1796010081
+},
 "jv-final-fantasy-sephiroth": {
 "art": "c",
 "file": "final-fantasy--sephiroth-r2611121554.jpg",
 "src": "reillustre:jv-final-fantasy-sephiroth.jpg",
 "t": 1794498872
+},
+"jv-final-fantasy-seymour-guado": {
+"art": "i",
+"file": "final-fantasy--seymour-guado.png",
+"src": "wiki:Seymour Guado",
+"t": 1796010081
+},
+"jv-final-fantasy-shadow-ffvi": {
+"art": "i",
+"file": "final-fantasy--shadow-ffvi.png",
+"src": "wiki:Shadow (Final Fantasy)",
+"t": 1796010081
 },
 "jv-final-fantasy-shiva": {
 "art": "i",
@@ -4933,6 +5911,18 @@
 "src": "",
 "t": 1793635869
 },
+"jv-final-fantasy-terra-branford": {
+"art": "i",
+"file": "final-fantasy--terra-branford.png",
+"src": "wiki:Terra Branford",
+"t": 1796010081
+},
+"jv-final-fantasy-thancred-waters": {
+"art": "c",
+"file": "final-fantasy--thancred-waters.jpg",
+"src": "wiki:ffxiv.consolegameswiki.com:Thancred",
+"t": 1796010081
+},
 "jv-final-fantasy-tidus": {
 "art": "i",
 "file": "final-fantasy--tidus.png",
@@ -4946,6 +5936,12 @@
 "src": "fill:fandom:finalfantasy.fandom.com/fr:Tifa Lockhart",
 "t": 1793768769
 },
+"jv-final-fantasy-vanille": {
+"art": "i",
+"file": "final-fantasy--vanille.png",
+"src": "wiki:Vanille",
+"t": 1796010081
+},
 "jv-final-fantasy-vincent": {
 "art": "i",
 "file": "final-fantasy--vincent.png",
@@ -4957,6 +5953,24 @@
 "file": "final-fantasy--vivi.png",
 "src": "fill:fandom:finalfantasy.fandom.com:Vivi (World of Final Fantasy)",
 "t": 1793768769
+},
+"jv-final-fantasy-y-shtola-rhul": {
+"art": "c",
+"file": "final-fantasy--y-shtola-rhul.jpg",
+"src": "anilist:Y'shtola Rhul",
+"t": 1796010081
+},
+"jv-final-fantasy-yuffie-kisaragi": {
+"art": "i",
+"file": "final-fantasy--yuffie-kisaragi.png",
+"src": "wiki:www.khwiki.com:Yuffie",
+"t": 1796010081
+},
+"jv-final-fantasy-yuna": {
+"art": "c",
+"file": "final-fantasy--yuna.jpg",
+"src": "anilist:Yuna",
+"t": 1796010081
 },
 "jv-final-fantasy-zack": {
 "art": "c",
@@ -5241,6 +6255,12 @@
 "src": "fortnite-api:CID_237_Athena_Commando_F_Cowgirl",
 "t": 1793636004
 },
+"jv-fortnite-catalyste": {
+"art": "i",
+"file": "fortnite--catalyste.png",
+"src": "fortnite-api:Catalyst",
+"t": 1796010081
+},
 "jv-fortnite-chevalier-noir": {
 "art": "i",
 "file": "fortnite--chevalier-noir.png",
@@ -5309,6 +6329,12 @@
 "src": "fortnite-api:CID_313_Athena_Commando_M_KpopFashion",
 "t": 1793636004
 },
+"jv-fortnite-john-wick-fortnite": {
+"art": "i",
+"file": "fortnite--john-wick-fortnite.png",
+"src": "fortnite-api:John Wick (Pen & Ink)",
+"t": 1796010081
+},
 "jv-fortnite-jonesy": {
 "art": "c",
 "file": "fortnite--jonesy.jpg",
@@ -5316,6 +6342,12 @@
 "ok2": 1,
 "src": "wiki:Jones (fictional cat)",
 "t": 1793635950
+},
+"jv-fortnite-la-fondation": {
+"art": "i",
+"file": "fortnite--la-fondation.png",
+"src": "fortnite-api:The Foundation (Reforged)",
+"t": 1796010081
 },
 "jv-fortnite-lama-de-ravitaillement": {
 "art": "i",
@@ -5329,6 +6361,12 @@
 "s2": 1,
 "src": "",
 "t": 1793635985
+},
+"jv-fortnite-le-visiteur": {
+"art": "i",
+"file": "fortnite--le-visiteur.png",
+"src": "fortnite-api:The Visitor (Reality Unknown)",
+"t": 1796010081
 },
 "jv-fortnite-lynx": {
 "art": "i",
@@ -5344,6 +6382,12 @@
 "src": "fortnite-api:CID_962_Athena_Commando_M_FlapjackWrangler",
 "t": 1793636010
 },
+"jv-fortnite-marshmello-fortnite": {
+"art": "i",
+"file": "fortnite--marshmello-fortnite.png",
+"src": "fortnite-api:Marshmello",
+"t": 1796010081
+},
 "jv-fortnite-meowscles": {
 "art": "i",
 "file": "fortnite--meowscles.png",
@@ -5357,6 +6401,18 @@
 "s2": 1,
 "src": "fortnite-api:CID_694_Athena_Commando_M_CatBurglar",
 "t": 1793635987
+},
+"jv-fortnite-nomade-drift": {
+"art": "i",
+"file": "fortnite--nomade-drift.png",
+"src": "fortnite-api:Drift",
+"t": 1796010081
+},
+"jv-fortnite-omega": {
+"art": "i",
+"file": "fortnite--omega.png",
+"src": "fortnite-api:Omega",
+"t": 1796010081
 },
 "jv-fortnite-peely": {
 "art": "i",
@@ -5399,6 +6455,18 @@
 "src": "reillustre:jv-fortnite-renegade-raider.jpg",
 "t": 1796004533
 },
+"jv-fortnite-roi-des-glaces": {
+"art": "i",
+"file": "fortnite--roi-des-glaces.png",
+"src": "fortnite-api:Ice King",
+"t": 1796010081
+},
+"jv-fortnite-rubis-fortnite": {
+"art": "i",
+"file": "fortnite--rubis-fortnite.png",
+"src": "fortnite-api:Ruby",
+"t": 1796010081
+},
 "jv-fortnite-save-the-world": {
 "art": "c",
 "file": "fortnite--save-the-world.jpg",
@@ -5410,6 +6478,12 @@
 "file": "fortnite--skull-trooper.png",
 "src": "fill:fandom:fortnite.fandom.com:Skull Trooper",
 "t": 1793768776
+},
+"jv-fortnite-travis-scott-fortnite": {
+"art": "i",
+"file": "fortnite--travis-scott-fortnite.png",
+"src": "fortnite-api:Travis Scott",
+"t": 1796010081
 },
 "jv-forza-forza-horizon": {
 "art": "c",
@@ -6442,6 +7516,18 @@
 "src": "wiki:Rock Band (video game)",
 "t": 1793636182
 },
+"jv-hades-persos-charon-hades": {
+"art": "i",
+"file": "hades-persos--charon-hades.png",
+"src": "wiki:hades.wiki.gg:Hades 2:Charon",
+"t": 1796010081
+},
+"jv-hades-persos-dusa": {
+"art": "i",
+"file": "hades-persos--dusa.png",
+"src": "wiki:Dusa",
+"t": 1796010081
+},
 "jv-hades-persos-hades-hades": {
 "art": "c",
 "file": "hades-persos--hades-hades.jpg",
@@ -6457,12 +7543,30 @@
 "src": "",
 "t": 1793636187
 },
+"jv-hades-persos-megere-2": {
+"art": "i",
+"file": "hades-persos--megere-2.png",
+"src": "wiki:Megaera (Hades)",
+"t": 1796010081
+},
 "jv-hades-persos-melinoe": {
 "art": "i",
 "file": "hades-persos--melinoe.png",
 "ok2": 1,
 "src": "wiki:Melinoë (Hades)",
 "t": 1793636186
+},
+"jv-hades-persos-nyx": {
+"art": "i",
+"file": "hades-persos--nyx.png",
+"src": "wiki:hades.wiki.gg:Hades:Nyx",
+"t": 1796010081
+},
+"jv-hades-persos-persephone-hades": {
+"art": "i",
+"file": "hades-persos--persephone-hades.png",
+"src": "wiki:hades.wiki.gg:Hades 2:Persephone",
+"t": 1796010081
 },
 "jv-hades-persos-thanatos-hades": {
 "art": "i",
@@ -7855,6 +8959,18 @@
 "src": "wiki:Kingdom Hearts: Chain of Memories",
 "t": 1793636332
 },
+"jv-kingdom-hearts-dingo-kingdom-hearts": {
+"art": "i",
+"file": "kingdom-hearts--dingo-kingdom-hearts.png",
+"src": "wiki:www.khwiki.com:Goofy",
+"t": 1796010081
+},
+"jv-kingdom-hearts-donald-duck-kingdom-hearts": {
+"art": "i",
+"file": "kingdom-hearts--donald-duck-kingdom-hearts.png",
+"src": "wiki:www.khwiki.com:Donald Duck",
+"t": 1796010081
+},
 "jv-kingdom-hearts-kairi": {
 "art": "i",
 "file": "kingdom-hearts--kairi.png",
@@ -7890,6 +9006,36 @@
 "src": "wiki:Kingdom Hearts (video game)",
 "t": 1793636330
 },
+"jv-kingdom-hearts-le-roi-mickey": {
+"art": "i",
+"file": "kingdom-hearts--le-roi-mickey.png",
+"src": "wiki:www.khwiki.com:Mickey Mouse",
+"t": 1796010081
+},
+"jv-kingdom-hearts-maitre-xehanort": {
+"art": "i",
+"file": "kingdom-hearts--maitre-xehanort.png",
+"src": "wiki:www.khwiki.com:Xehanort",
+"t": 1796010081
+},
+"jv-kingdom-hearts-malefique-kingdom-hearts": {
+"art": "i",
+"file": "kingdom-hearts--malefique-kingdom-hearts.png",
+"src": "wiki:www.khwiki.com:Maleficent",
+"t": 1796010081
+},
+"jv-kingdom-hearts-marluxia": {
+"art": "i",
+"file": "kingdom-hearts--marluxia.png",
+"src": "wiki:www.khwiki.com:Marluxia",
+"t": 1796010081
+},
+"jv-kingdom-hearts-namine": {
+"art": "i",
+"file": "kingdom-hearts--namine.png",
+"src": "wiki:www.khwiki.com:Naminé",
+"t": 1796010081
+},
 "jv-kingdom-hearts-riku": {
 "art": "i",
 "file": "kingdom-hearts--riku.png",
@@ -7904,6 +9050,18 @@
 "src": "wiki:www.khwiki.com:Roxas",
 "t": 1793636329
 },
+"jv-kingdom-hearts-sans-cur": {
+"art": "i",
+"file": "kingdom-hearts--sans-cur.png",
+"src": "wiki:www.khwiki.com:Heartless",
+"t": 1796010081
+},
+"jv-kingdom-hearts-simili": {
+"art": "i",
+"file": "kingdom-hearts--simili.png",
+"src": "wiki:www.khwiki.com:Nobody",
+"t": 1796010081
+},
 "jv-kingdom-hearts-sora": {
 "art": "i",
 "file": "kingdom-hearts--sora.png",
@@ -7917,6 +9075,12 @@
 "ok2": 1,
 "src": "wiki:www.khwiki.com:Terra",
 "t": 1793636331
+},
+"jv-kingdom-hearts-vanitas": {
+"art": "i",
+"file": "kingdom-hearts--vanitas.png",
+"src": "wiki:www.khwiki.com:Vanitas",
+"t": 1796010081
 },
 "jv-kingdom-hearts-ventus": {
 "art": "i",
@@ -9401,6 +10565,12 @@
 "src": "",
 "t": 1793636518
 },
+"jv-mass-effect-miranda-lawson": {
+"art": "i",
+"file": "mass-effect--miranda-lawson.png",
+"src": "wiki:Miranda Lawson",
+"t": 1796010081
+},
 "jv-mass-effect-mordin": {
 "art": "c",
 "file": "mass-effect--mordin.jpg",
@@ -9426,6 +10596,12 @@
 "s2": 1,
 "src": "",
 "t": 1793636519
+},
+"jv-mass-effect-thane-krios": {
+"art": "c",
+"file": "mass-effect--thane-krios.jpg",
+"src": "wiki:Thane Krios",
+"t": 1796010081
 },
 "jv-mass-effect-wrex": {
 "art": "i",
@@ -9791,6 +10967,12 @@
 "src": "wiki:Metroid: Zero Mission",
 "t": 1793636553
 },
+"jv-metroid-mother-brain": {
+"art": "i",
+"file": "metroid--mother-brain.png",
+"src": "wiki:Mother Brain",
+"t": 1796010081
+},
 "jv-metroid-ridley": {
 "art": "i",
 "file": "metroid--ridley.png",
@@ -9804,6 +10986,12 @@
 "ok2": 1,
 "src": "wiki:www.metroidwiki.org:Samus Aran",
 "t": 1793636548
+},
+"jv-metroid-samus-sombre": {
+"art": "i",
+"file": "metroid--samus-sombre.png",
+"src": "wiki:www.metroidwiki.org:Dark Samus",
+"t": 1796010081
 },
 "jv-metroid-super-metroid": {
 "art": "c",
@@ -11031,6 +12219,42 @@
 "s2": 1,
 "src": "wiki:Need for Speed: Underground 2~Need for Speed: Underground 2",
 "t": 1793636739
+},
+"jv-nier-9s": {
+"art": "c",
+"file": "nier--9s.jpg",
+"src": "anilist:YoRHa 9-gou S-gata",
+"t": 1796010081
+},
+"jv-nier-a2": {
+"art": "c",
+"file": "nier--a2.jpg",
+"src": "anilist:YoRHa A-gata 2-gou",
+"t": 1796010081
+},
+"jv-nier-emil": {
+"art": "c",
+"file": "nier--emil.jpg",
+"src": "anilist:Emil",
+"t": 1796010081
+},
+"jv-nier-grimoire-weiss": {
+"art": "c",
+"file": "nier--grimoire-weiss.jpg",
+"src": "anilist:Shiro no Sho",
+"t": 1796010081
+},
+"jv-nier-kaine": {
+"art": "c",
+"file": "nier--kaine.jpg",
+"src": "anilist:Kainé",
+"t": 1796010081
+},
+"jv-nier-pascal": {
+"art": "c",
+"file": "nier--pascal.jpg",
+"src": "anilist:Pascal",
+"t": 1796010081
 },
 "jv-nintendo-divers-advance-wars": {
 "art": "c",
@@ -13672,6 +14896,12 @@
 "src": "fill:fandom:persona-records.fandom.com:Chie Satonaka",
 "t": 1793771543
 },
+"jv-persona-futaba-sakura": {
+"art": "c",
+"file": "persona--futaba-sakura.jpg",
+"src": "anilist:Futaba Sakura",
+"t": 1796010081
+},
 "jv-persona-goro-akechi": {
 "art": "c",
 "file": "persona--goro-akechi.jpg",
@@ -13680,11 +14910,29 @@
 "src": "wiki:Kogoro Akechi",
 "t": 1793636840
 },
+"jv-persona-haru-okumura": {
+"art": "c",
+"file": "persona--haru-okumura.jpg",
+"src": "anilist:Haru Okumura",
+"t": 1796010081
+},
+"jv-persona-igor-persona": {
+"art": "c",
+"file": "persona--igor-persona.jpg",
+"src": "anilist:Igor",
+"t": 1796010081
+},
 "jv-persona-joker": {
 "art": "i",
 "file": "persona--joker-r2611300259.png",
 "src": "reillustre:jv-persona-joker.png",
 "t": 1796003972
+},
+"jv-persona-kanji-tatsumi": {
+"art": "c",
+"file": "persona--kanji-tatsumi.jpg",
+"src": "anilist:Kanji Tatsumi",
+"t": 1796010081
 },
 "jv-persona-makoto-p5": {
 "art": "c",
@@ -13697,6 +14945,12 @@
 "file": "persona--morgana.png",
 "src": "fill:fandom:persona-records.fandom.com:Morgana",
 "t": 1793768787
+},
+"jv-persona-naoto-shirogane": {
+"art": "c",
+"file": "persona--naoto-shirogane.jpg",
+"src": "anilist:Naoto Shirogane",
+"t": 1796010081
 },
 "jv-persona-persona": {
 "art": "c",
@@ -13736,6 +14990,12 @@
 "src": "steam:1382330",
 "t": 1793636849
 },
+"jv-persona-rise-kujikawa": {
+"art": "c",
+"file": "persona--rise-kujikawa.jpg",
+"src": "anilist:Rise Kujikawa",
+"t": 1796010081
+},
 "jv-persona-ryuji": {
 "art": "i",
 "file": "persona--ryuji.png",
@@ -13755,6 +15015,18 @@
 "ok2": 1,
 "src": "wiki:Yu Narukami",
 "t": 1793636835
+},
+"jv-persona-yukiko-amagi": {
+"art": "c",
+"file": "persona--yukiko-amagi.jpg",
+"src": "anilist:Yukiko Amagi",
+"t": 1796010081
+},
+"jv-persona-yusuke-kitagawa": {
+"art": "c",
+"file": "persona--yusuke-kitagawa.jpg",
+"src": "anilist:Yuusuke Kitagawa",
+"t": 1796010081
 },
 "jv-pikmin-alph": {
 "art": "i",
@@ -15506,11 +16778,23 @@
 "src": "wikidata:Q978517:enwiki:HUNK (Resident Evil)",
 "t": 1793637257
 },
+"jv-resident-evil-jack-krauser": {
+"art": "c",
+"file": "resident-evil--jack-krauser.jpg",
+"src": "anilist:Jack Krauser",
+"t": 1796010081
+},
 "jv-resident-evil-jill-valentine": {
 "art": "i",
 "file": "resident-evil--jill-valentine.png",
 "src": "fill:fandom:residentevil.fandom.com/fr:Jill Valentine",
 "t": 1793768771
+},
+"jv-resident-evil-karl-heisenberg": {
+"art": "c",
+"file": "resident-evil--karl-heisenberg.jpg",
+"src": "anilist:Karl Heisenberg",
+"t": 1796010081
 },
 "jv-resident-evil-krauser": {
 "art": "",
@@ -15648,6 +16932,12 @@
 "file": "resident-evil--sherry-birkin.jpg",
 "src": "fill:fandom:residentevil.fandom.com/fr:Sherry Birkin",
 "t": 1793771545
+},
+"jv-resident-evil-william-birkin": {
+"art": "i",
+"file": "resident-evil--william-birkin.png",
+"src": "wiki:William Birkin",
+"t": 1796010081
 },
 "jv-retro-arcade-arkanoid": {
 "art": "c",
@@ -15884,6 +17174,12 @@
 "src": "",
 "t": 1793636608
 },
+"jv-roblox-adopt-me-2": {
+"art": "c",
+"file": "roblox--adopt-me-2.jpg",
+"src": "roblox",
+"t": 1796010081
+},
 "jv-roblox-arsenal": {
 "art": "c",
 "file": "roblox--arsenal.jpg",
@@ -15917,12 +17213,24 @@
 "src": "",
 "t": 1793636607
 },
+"jv-roblox-blox-fruits-2": {
+"art": "c",
+"file": "roblox--blox-fruits-2.jpg",
+"src": "roblox",
+"t": 1796010081
+},
 "jv-roblox-brookhaven-rp": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793636608
+},
+"jv-roblox-brookhaven-rp-2": {
+"art": "c",
+"file": "roblox--brookhaven-rp-2.jpg",
+"src": "roblox",
+"t": 1796010081
 },
 "jv-roblox-dandy-s-world": {
 "art": "",
@@ -15937,6 +17245,12 @@
 "s2": 1,
 "src": "",
 "t": 1793636619
+},
+"jv-roblox-doors-2": {
+"art": "c",
+"file": "roblox--doors-2.jpg",
+"src": "roblox",
+"t": 1796010081
 },
 "jv-roblox-dress-to-impress": {
 "art": "i",
@@ -15965,6 +17279,12 @@
 "src": "",
 "t": 1793636642
 },
+"jv-roblox-jailbreak-2": {
+"art": "c",
+"file": "roblox--jailbreak-2.jpg",
+"src": "roblox",
+"t": 1796010081
+},
 "jv-roblox-murder-mystery-2": {
 "art": "",
 "file": "",
@@ -15972,12 +17292,30 @@
 "src": "",
 "t": 1793636615
 },
+"jv-roblox-murder-mystery-2-2": {
+"art": "c",
+"file": "roblox--murder-mystery-2-2.jpg",
+"src": "roblox",
+"t": 1796010081
+},
+"jv-roblox-natural-disaster-survival": {
+"art": "c",
+"file": "roblox--natural-disaster-survival.jpg",
+"src": "roblox",
+"t": 1796010081
+},
 "jv-roblox-pet-simulator-99": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793636643
+},
+"jv-roblox-pet-simulator-x": {
+"art": "c",
+"file": "roblox--pet-simulator-x.jpg",
+"src": "roblox",
+"t": 1796010081
 },
 "jv-roblox-piggy": {
 "art": "",
@@ -16013,6 +17351,18 @@
 "s2": 1,
 "src": "",
 "t": 1793636644
+},
+"jv-roblox-tower-of-hell-2": {
+"art": "c",
+"file": "roblox--tower-of-hell-2.jpg",
+"src": "roblox",
+"t": 1796010081
+},
+"jv-roblox-work-at-a-pizza-place": {
+"art": "c",
+"file": "roblox--work-at-a-pizza-place.jpg",
+"src": "roblox",
+"t": 1796010081
 },
 "jv-rocket-league-and-courses-asphalt-8-airborne": {
 "art": "c",
@@ -16644,12 +17994,30 @@
 "src": "steam:2622380",
 "t": 1793637342
 },
+"jv-sekiro-elden-ring-activision-isshin-ashina": {
+"art": "c",
+"file": "sekiro-elden-ring-activision--isshin-ashina.jpg",
+"src": "anilist:Isshin Ashina",
+"t": 1796010081
+},
+"jv-sekiro-elden-ring-activision-le-sculpteur": {
+"art": "c",
+"file": "sekiro-elden-ring-activision--le-sculpteur.jpg",
+"src": "anilist:Busshi",
+"t": 1796010081
+},
 "jv-sekiro-elden-ring-activision-sekiro": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793637361
+},
+"jv-sekiro-elden-ring-activision-sekiro-shadows-die-twice": {
+"art": "c",
+"file": "sekiro-elden-ring-activision--sekiro-shadows-die-twice.jpg",
+"src": "steam:814380",
+"t": 1796010081
 },
 "jv-shin-megami-tensei-catherine": {
 "art": "c",
@@ -20567,11 +21935,23 @@
 "src": "fill:fandom:teslore.fandom.com/fr:Dovahkiin",
 "t": 1793768771
 },
+"jv-the-elder-scrolls-jarl-balgruuf-le-grand": {
+"art": "c",
+"file": "the-elder-scrolls--jarl-balgruuf-le-grand.jpg",
+"src": "wiki:en.uesp.net:Lore:Balgruuf the Greater",
+"t": 1796010081
+},
 "jv-the-elder-scrolls-lydia": {
 "art": "c",
 "file": "the-elder-scrolls--lydia.jpg",
 "src": "fill:fandom:elderscrolls.fandom.com/fr:Lydia",
 "t": 1793768791
+},
+"jv-the-elder-scrolls-merunes-dagon": {
+"art": "c",
+"file": "the-elder-scrolls--merunes-dagon.jpg",
+"src": "wiki:en.uesp.net:Lore:Mehrunes Dagon",
+"t": 1796010081
 },
 "jv-the-elder-scrolls-miraak": {
 "art": "",
@@ -20580,12 +21960,24 @@
 "src": "",
 "t": 1793638277
 },
+"jv-the-elder-scrolls-miraak-2": {
+"art": "c",
+"file": "the-elder-scrolls--miraak-2.jpg",
+"src": "wiki:en.uesp.net:Lore:Miraak",
+"t": 1796010081
+},
 "jv-the-elder-scrolls-molag-bal": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793638277
+},
+"jv-the-elder-scrolls-molag-bal-2": {
+"art": "c",
+"file": "the-elder-scrolls--molag-bal-2.jpg",
+"src": "wiki:en.uesp.net:Lore:Molag Bal",
+"t": 1796010081
 },
 "jv-the-elder-scrolls-morrowind": {
 "art": "c",
@@ -20615,6 +22007,12 @@
 "src": "",
 "t": 1793638279
 },
+"jv-the-elder-scrolls-paarthurnax-2": {
+"art": "c",
+"file": "the-elder-scrolls--paarthurnax-2.jpg",
+"src": "wiki:en.uesp.net:Lore:Paarthurnax",
+"t": 1796010081
+},
 "jv-the-elder-scrolls-parchemin-des-anciens": {
 "art": "",
 "file": "",
@@ -20628,6 +22026,12 @@
 "s2": 1,
 "src": "",
 "t": 1793638281
+},
+"jv-the-elder-scrolls-serana-2": {
+"art": "c",
+"file": "the-elder-scrolls--serana-2.jpg",
+"src": "wiki:en.uesp.net:Lore:Serana",
+"t": 1796010081
 },
 "jv-the-elder-scrolls-sheogorath": {
 "art": "c",
@@ -20647,6 +22051,18 @@
 "file": "the-elder-scrolls--the-elder-scrolls-online.jpg",
 "src": "steam:306130",
 "t": 1793638279
+},
+"jv-the-elder-scrolls-ulfric-sombrage": {
+"art": "c",
+"file": "the-elder-scrolls--ulfric-sombrage.jpg",
+"src": "wiki:en.uesp.net:Lore:Ulfric Stormcloak",
+"t": 1796010081
+},
+"jv-the-elder-scrolls-vivec": {
+"art": "c",
+"file": "the-elder-scrolls--vivec.jpg",
+"src": "wiki:en.uesp.net:Lore:Vivec",
+"t": 1796010081
 },
 "jv-the-king-of-fighters-fatal-fury-andy-bogard": {
 "art": "c",
@@ -21536,11 +22952,23 @@
 "src": "wikidata:Q842146:enwiki:Counter-Strike: Global Offensive",
 "t": 1793638409
 },
+"jv-valve-divers-demoman-tf2": {
+"art": "i",
+"file": "valve-divers--demoman-tf2.png",
+"src": "wiki:wiki.teamfortress.com:Demoman",
+"t": 1796010081
+},
 "jv-valve-divers-dota-2": {
 "art": "c",
 "file": "valve-divers--dota-2.jpg",
 "src": "steam:570",
 "t": 1793638413
+},
+"jv-valve-divers-engineer-tf2": {
+"art": "i",
+"file": "valve-divers--engineer-tf2.png",
+"src": "wiki:wiki.teamfortress.com:Engineer",
+"t": 1796010081
 },
 "jv-valve-divers-garry-s-mod": {
 "art": "c",
@@ -21582,6 +23010,12 @@
 "src": "wiki:combineoverwiki.net:Medic (Half-Life 2: Survivor)",
 "t": 1793638421
 },
+"jv-valve-divers-pyro-tf2": {
+"art": "i",
+"file": "valve-divers--pyro-tf2.png",
+"src": "wiki:wiki.teamfortress.com:Pyro",
+"t": 1796010081
+},
 "jv-valve-divers-saxton-hale": {
 "art": "",
 "file": "",
@@ -21589,12 +23023,24 @@
 "src": "",
 "t": 1793638419
 },
+"jv-valve-divers-saxton-hale-2": {
+"art": "i",
+"file": "valve-divers--saxton-hale-2.png",
+"src": "wiki:wiki.teamfortress.com:Saxton Hale",
+"t": 1796010081
+},
 "jv-valve-divers-scout-tf2": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793638416
+},
+"jv-valve-divers-sniper-tf2": {
+"art": "i",
+"file": "valve-divers--sniper-tf2.png",
+"src": "wiki:wiki.teamfortress.com:Sniper",
+"t": 1796010081
 },
 "jv-valve-divers-soldier-tf2": {
 "art": "i",
@@ -21609,6 +23055,12 @@
 "s2": 1,
 "src": "",
 "t": 1793638417
+},
+"jv-valve-divers-spy-tf2-2": {
+"art": "i",
+"file": "valve-divers--spy-tf2-2.png",
+"src": "wiki:wiki.teamfortress.com:Spy",
+"t": 1796010081
 },
 "jv-valve-divers-tank-l4d": {
 "art": "",
@@ -21630,12 +23082,90 @@
 "src": "",
 "t": 1793638417
 },
+"jv-warcraft-aile-de-mort": {
+"art": "c",
+"file": "warcraft--aile-de-mort.jpg",
+"src": "wiki:warcraft.wiki.gg:Deathwing",
+"t": 1796010081
+},
+"jv-warcraft-alexstrasza": {
+"art": "c",
+"file": "warcraft--alexstrasza.jpg",
+"src": "wiki:warcraft.wiki.gg:Alexstrasza",
+"t": 1796010081
+},
+"jv-warcraft-alleria-coursevent": {
+"art": "c",
+"file": "warcraft--alleria-coursevent.jpg",
+"src": "wiki:warcraft.wiki.gg:Alleria Windrunner",
+"t": 1796010081
+},
+"jv-warcraft-anduin-wrynn": {
+"art": "c",
+"file": "warcraft--anduin-wrynn.jpg",
+"src": "wiki:warcraft.wiki.gg:Anduin Wrynn",
+"t": 1796010081
+},
+"jv-warcraft-anub-arak": {
+"art": "c",
+"file": "warcraft--anub-arak.jpg",
+"src": "wiki:warcraft.wiki.gg:Anub'arak",
+"t": 1796010081
+},
+"jv-warcraft-archimonde": {
+"art": "c",
+"file": "warcraft--archimonde.jpg",
+"src": "wiki:warcraft.wiki.gg:Archimonde",
+"t": 1796010081
+},
 "jv-warcraft-arthas-le-roi-liche": {
 "art": "c",
 "file": "warcraft--arthas-le-roi-liche.jpg",
 "s2": 1,
 "src": "wikidata:Q819198:enwiki:Arthas Menethil",
 "t": 1793638423
+},
+"jv-warcraft-baine-sabot-de-sang": {
+"art": "c",
+"file": "warcraft--baine-sabot-de-sang.jpg",
+"src": "wiki:warcraft.wiki.gg:Baine Bloodhoof",
+"t": 1796010081
+},
+"jv-warcraft-bolvar-fordragon": {
+"art": "c",
+"file": "warcraft--bolvar-fordragon.jpg",
+"src": "wiki:warcraft.wiki.gg:Bolvar Fordragon",
+"t": 1796010081
+},
+"jv-warcraft-brann-barbe-de-bronze": {
+"art": "c",
+"file": "warcraft--brann-barbe-de-bronze.jpg",
+"src": "wiki:warcraft.wiki.gg:Brann Bronzebeard",
+"t": 1796010081
+},
+"jv-warcraft-c-thun": {
+"art": "c",
+"file": "warcraft--c-thun.jpg",
+"src": "wiki:warcraft.wiki.gg:C'Thun",
+"t": 1796010081
+},
+"jv-warcraft-cairne-sabot-de-sang": {
+"art": "c",
+"file": "warcraft--cairne-sabot-de-sang.jpg",
+"src": "wiki:warcraft.wiki.gg:Cairne Bloodhoof",
+"t": 1796010081
+},
+"jv-warcraft-deuillegivre": {
+"art": "c",
+"file": "warcraft--deuillegivre.jpg",
+"src": "wiki:warcraft.wiki.gg:Frostmourne",
+"t": 1796010081
+},
+"jv-warcraft-durotan": {
+"art": "c",
+"file": "warcraft--durotan.jpg",
+"src": "wiki:warcraft.wiki.gg:Durotan",
+"t": 1796010081
 },
 "jv-warcraft-garrosh": {
 "art": "c",
@@ -21644,6 +23174,12 @@
 "ok2": 1,
 "src": "wiki:warcraft.wiki.gg:Garrosh Hellscream",
 "t": 1793638447
+},
+"jv-warcraft-grommash-hurlenfer": {
+"art": "c",
+"file": "warcraft--grommash-hurlenfer.jpg",
+"src": "wiki:warcraft.wiki.gg:Grommash Hellscream",
+"t": 1796010081
 },
 "jv-warcraft-gul-dan": {
 "art": "c",
@@ -21660,6 +23196,12 @@
 "src": "wiki:Hearthstone",
 "t": 1793638423
 },
+"jv-warcraft-helene-coursevent": {
+"art": "c",
+"file": "warcraft--helene-coursevent.jpg",
+"src": "wiki:warcraft.wiki.gg:Vereesa Windrunner",
+"t": 1796010081
+},
 "jv-warcraft-illidan": {
 "art": "c",
 "file": "warcraft--illidan.jpg",
@@ -21667,6 +23209,12 @@
 "ok2": 1,
 "src": "wiki:warcraft.wiki.gg:Illidan Stormrage",
 "t": 1793638446
+},
+"jv-warcraft-invincible": {
+"art": "c",
+"file": "warcraft--invincible.jpg",
+"src": "wiki:warcraft.wiki.gg:Invincible",
+"t": 1796010081
 },
 "jv-warcraft-jaina": {
 "art": "c",
@@ -21684,6 +23232,60 @@
 "src": "wiki:warcraft.wiki.gg:Kael'thas Sunstrider",
 "t": 1793638449
 },
+"jv-warcraft-kel-thuzad": {
+"art": "c",
+"file": "warcraft--kel-thuzad.jpg",
+"src": "wiki:warcraft.wiki.gg:Kel'Thuzad",
+"t": 1796010081
+},
+"jv-warcraft-khadgar": {
+"art": "c",
+"file": "warcraft--khadgar.jpg",
+"src": "wiki:warcraft.wiki.gg:Khadgar",
+"t": 1796010081
+},
+"jv-warcraft-kil-jaeden": {
+"art": "c",
+"file": "warcraft--kil-jaeden.jpg",
+"src": "wiki:warcraft.wiki.gg:Kil'jaeden",
+"t": 1796010081
+},
+"jv-warcraft-lames-de-guerre-d-azzinoth": {
+"art": "c",
+"file": "warcraft--lames-de-guerre-d-azzinoth.jpg",
+"src": "wiki:warcraft.wiki.gg:The Twin Blades of Azzinoth",
+"t": 1796010081
+},
+"jv-warcraft-magni-barbe-de-bronze": {
+"art": "c",
+"file": "warcraft--magni-barbe-de-bronze.jpg",
+"src": "wiki:warcraft.wiki.gg:Magni Bronzebeard",
+"t": 1796010081
+},
+"jv-warcraft-malfurion-hurlorage": {
+"art": "c",
+"file": "warcraft--malfurion-hurlorage.jpg",
+"src": "wiki:warcraft.wiki.gg:Malfurion Stormrage",
+"t": 1796010081
+},
+"jv-warcraft-malygos": {
+"art": "c",
+"file": "warcraft--malygos.jpg",
+"src": "wiki:warcraft.wiki.gg:Malygos",
+"t": 1796010081
+},
+"jv-warcraft-marteau-du-destin": {
+"art": "c",
+"file": "warcraft--marteau-du-destin.jpg",
+"src": "wiki:warcraft.wiki.gg:Doomhammer",
+"t": 1796010081
+},
+"jv-warcraft-medivh": {
+"art": "c",
+"file": "warcraft--medivh.jpg",
+"src": "wiki:warcraft.wiki.gg:Medivh",
+"t": 1796010081
+},
 "jv-warcraft-muradin": {
 "art": "c",
 "file": "warcraft--muradin.jpg",
@@ -21692,6 +23294,30 @@
 "src": "wiki:warcraft.wiki.gg:Muradin Bronzebeard",
 "t": 1793638450
 },
+"jv-warcraft-nefarian": {
+"art": "c",
+"file": "warcraft--nefarian.jpg",
+"src": "wiki:warcraft.wiki.gg:Nefarian",
+"t": 1796010081
+},
+"jv-warcraft-ner-zhul": {
+"art": "c",
+"file": "warcraft--ner-zhul.jpg",
+"src": "wiki:warcraft.wiki.gg:Ner'zhul",
+"t": 1796010081
+},
+"jv-warcraft-nozdormu": {
+"art": "c",
+"file": "warcraft--nozdormu.jpg",
+"src": "wiki:warcraft.wiki.gg:Nozdormu",
+"t": 1796010081
+},
+"jv-warcraft-onyxia": {
+"art": "c",
+"file": "warcraft--onyxia.jpg",
+"src": "wiki:warcraft.wiki.gg:Onyxia",
+"t": 1796010081
+},
 "jv-warcraft-peon": {
 "art": "c",
 "file": "warcraft--peon.jpg",
@@ -21699,6 +23325,36 @@
 "ok2": 1,
 "src": "wiki:warcraft.wiki.gg:Peon",
 "t": 1793638450
+},
+"jv-warcraft-porte-cendres": {
+"art": "c",
+"file": "warcraft--porte-cendres.jpg",
+"src": "wiki:warcraft.wiki.gg:Ashbringer",
+"t": 1796010081
+},
+"jv-warcraft-ragnaros": {
+"art": "c",
+"file": "warcraft--ragnaros.jpg",
+"src": "wiki:warcraft.wiki.gg:Ragnaros",
+"t": 1796010081
+},
+"jv-warcraft-rexxar": {
+"art": "c",
+"file": "warcraft--rexxar.jpg",
+"src": "wiki:warcraft.wiki.gg:Rexxar",
+"t": 1796010081
+},
+"jv-warcraft-sargeras": {
+"art": "c",
+"file": "warcraft--sargeras.jpg",
+"src": "wiki:warcraft.wiki.gg:Sargeras",
+"t": 1796010081
+},
+"jv-warcraft-sulfuras-main-de-ragnaros": {
+"art": "c",
+"file": "warcraft--sulfuras-main-de-ragnaros.jpg",
+"src": "wiki:warcraft.wiki.gg:Sulfuras, Hand of Ragnaros",
+"t": 1796010081
 },
 "jv-warcraft-sylvanas": {
 "art": "c",
@@ -21716,6 +23372,24 @@
 "src": "wiki:warcraft.wiki.gg:Thrall",
 "t": 1793638447
 },
+"jv-warcraft-turalyon": {
+"art": "c",
+"file": "warcraft--turalyon.jpg",
+"src": "wiki:warcraft.wiki.gg:Turalyon",
+"t": 1796010081
+},
+"jv-warcraft-tyrande-murmevent": {
+"art": "c",
+"file": "warcraft--tyrande-murmevent.jpg",
+"src": "wiki:warcraft.wiki.gg:Tyrande Whisperwind",
+"t": 1796010081
+},
+"jv-warcraft-uther-le-porteur-de-lumiere": {
+"art": "c",
+"file": "warcraft--uther-le-porteur-de-lumiere.jpg",
+"src": "wiki:warcraft.wiki.gg:Uther the Lightbringer",
+"t": 1796010081
+},
 "jv-warcraft-varian": {
 "art": "c",
 "file": "warcraft--varian.jpg",
@@ -21723,6 +23397,18 @@
 "ok2": 1,
 "src": "wiki:warcraft.wiki.gg:Varian Wrynn",
 "t": 1793638450
+},
+"jv-warcraft-velen": {
+"art": "c",
+"file": "warcraft--velen.jpg",
+"src": "wiki:warcraft.wiki.gg:Velen",
+"t": 1796010081
+},
+"jv-warcraft-vol-jin": {
+"art": "c",
+"file": "warcraft--vol-jin.jpg",
+"src": "wiki:warcraft.wiki.gg:Vol'jin",
+"t": 1796010081
 },
 "jv-warcraft-warcraft-ii": {
 "art": "",
@@ -21750,6 +23436,24 @@
 "ok2": 1,
 "src": "wiki:World of Warcraft",
 "t": 1793638420
+},
+"jv-warcraft-xal-atath": {
+"art": "c",
+"file": "warcraft--xal-atath.jpg",
+"src": "wiki:warcraft.wiki.gg:Xal'atath",
+"t": 1796010081
+},
+"jv-warcraft-yogg-saron": {
+"art": "c",
+"file": "warcraft--yogg-saron.jpg",
+"src": "wiki:warcraft.wiki.gg:Yogg-Saron",
+"t": 1796010081
+},
+"jv-warcraft-ysera": {
+"art": "c",
+"file": "warcraft--ysera.jpg",
+"src": "wiki:warcraft.wiki.gg:Ysera",
+"t": 1796010081
 },
 "jv-warhammer-titus-wh40k": {
 "art": "",
@@ -22435,6 +24139,30 @@
 "src": "wiki:The Legend of Zelda: A Link to the Past",
 "t": 1793638501
 },
+"jv-zelda-asarim-kass": {
+"art": "i",
+"file": "zelda--asarim-kass.png",
+"src": "wiki:zeldawiki.wiki:Kass",
+"t": 1796010081
+},
+"jv-zelda-babil": {
+"art": "i",
+"file": "zelda--babil.png",
+"src": "wiki:zeldawiki.wiki:Tulin",
+"t": 1796010081
+},
+"jv-zelda-bokoblin": {
+"art": "i",
+"file": "zelda--bokoblin.png",
+"src": "wiki:zeldawiki.wiki:Bokoblin",
+"t": 1796010081
+},
+"jv-zelda-bouclier-hylien": {
+"art": "i",
+"file": "zelda--bouclier-hylien.png",
+"src": "wiki:zeldawiki.wiki:Hylian Shield",
+"t": 1796010081
+},
 "jv-zelda-breath-of-the-wild": {
 "art": "c",
 "file": "zelda--breath-of-the-wild.jpg",
@@ -22442,12 +24170,24 @@
 "src": "wiki:The Legend of Zelda: Breath of the Wild",
 "t": 1793638502
 },
+"jv-zelda-cocotte": {
+"art": "c",
+"file": "zelda--cocotte.jpg",
+"src": "wiki:zeldawiki.wiki:Cucco",
+"t": 1796010081
+},
 "jv-zelda-daruk": {
 "art": "i",
 "file": "zelda--daruk.png",
 "ok2": 1,
 "src": "wiki:zeldawiki.wiki:Daruk",
 "t": 1793638512
+},
+"jv-zelda-darunia": {
+"art": "i",
+"file": "zelda--darunia.png",
+"src": "wiki:zeldawiki.wiki:Darunia",
+"t": 1796010081
 },
 "jv-zelda-echoes-of-wisdom": {
 "art": "c",
@@ -22469,6 +24209,18 @@
 "ok2": 1,
 "src": "wiki:zeldawiki.wiki:Epona",
 "t": 1793638507
+},
+"jv-zelda-faras": {
+"art": "i",
+"file": "zelda--faras.png",
+"src": "wiki:zeldawiki.wiki:Robbie",
+"t": 1796010081
+},
+"jv-zelda-fee-zelda": {
+"art": "i",
+"file": "zelda--fee-zelda.png",
+"src": "wiki:zeldawiki.wiki:Fairy",
+"t": 1796010081
 },
 "jv-zelda-fi": {
 "art": "c",
@@ -22506,6 +24258,18 @@
 "ok2": 1,
 "src": "wiki:zeldawiki.wiki:Ghirahim",
 "t": 1793638511
+},
+"jv-zelda-gohma": {
+"art": "c",
+"file": "zelda--gohma.jpg",
+"src": "wiki:zeldawiki.wiki:Gohma",
+"t": 1796010081
+},
+"jv-zelda-goron": {
+"art": "i",
+"file": "zelda--goron.png",
+"src": "wiki:zeldawiki.wiki:Goron",
+"t": 1796010081
 },
 "jv-zelda-hylia-shield": {
 "art": "",
@@ -22549,12 +24313,24 @@
 "src": "wiki:The Legend of Zelda: Link's Awakening (2019 video game)",
 "t": 1793638505
 },
+"jv-zelda-lynel": {
+"art": "i",
+"file": "zelda--lynel.png",
+"src": "wiki:zeldawiki.wiki:Lynel",
+"t": 1796010081
+},
 "jv-zelda-majora-s-mask": {
 "art": "c",
 "file": "zelda--majora-s-mask.jpg",
 "ok2": 1,
 "src": "wiki:The Legend of Zelda: Majora's Mask",
 "t": 1793638503
+},
+"jv-zelda-malon": {
+"art": "c",
+"file": "zelda--malon.jpg",
+"src": "wiki:zeldawiki.wiki:Malon",
+"t": 1796010081
 },
 "jv-zelda-midona": {
 "art": "i",
@@ -22590,6 +24366,12 @@
 "src": "wiki:The Legend of Zelda: Ocarina of Time (2026 video game)",
 "t": 1793638502
 },
+"jv-zelda-octorok": {
+"art": "c",
+"file": "zelda--octorok.jpg",
+"src": "wiki:zeldawiki.wiki:Octorok",
+"t": 1796010081
+},
 "jv-zelda-oracle-of-seasons-ages": {
 "art": "c",
 "file": "zelda--oracle-of-seasons-ages.jpg",
@@ -22604,12 +24386,24 @@
 "src": "wiki:The Legend of Zelda: Phantom Hourglass",
 "t": 1793638513
 },
+"jv-zelda-princesse-ruto": {
+"art": "i",
+"file": "zelda--princesse-ruto.png",
+"src": "wiki:zeldawiki.wiki:Ruto",
+"t": 1796010081
+},
 "jv-zelda-purah": {
 "art": "i",
 "file": "zelda--purah.png",
 "ok2": 1,
 "src": "wiki:zeldawiki.wiki:Purah",
 "t": 1793638513
+},
+"jv-zelda-rauru-totk": {
+"art": "i",
+"file": "zelda--rauru-totk.png",
+"src": "wiki:zeldawiki.wiki:Rauru",
+"t": 1796010081
 },
 "jv-zelda-revali": {
 "art": "i",
@@ -22618,12 +24412,48 @@
 "src": "wiki:zeldawiki.wiki:Revali",
 "t": 1793638514
 },
+"jv-zelda-riju": {
+"art": "i",
+"file": "zelda--riju.png",
+"src": "wiki:zeldawiki.wiki:Riju",
+"t": 1796010081
+},
+"jv-zelda-roi-d-hyrule": {
+"art": "i",
+"file": "zelda--roi-d-hyrule.png",
+"src": "wiki:zeldawiki.wiki:King of Hyrule",
+"t": 1796010081
+},
 "jv-zelda-roi-rhoam": {
 "art": "",
 "file": "",
 "s2": 1,
 "src": "",
 "t": 1793638515
+},
+"jv-zelda-rubis-zelda": {
+"art": "i",
+"file": "zelda--rubis-zelda.png",
+"src": "wiki:zeldawiki.wiki:Rupee",
+"t": 1796010081
+},
+"jv-zelda-saria": {
+"art": "i",
+"file": "zelda--saria.png",
+"src": "wiki:zeldawiki.wiki:Saria",
+"t": 1796010081
+},
+"jv-zelda-sheik": {
+"art": "i",
+"file": "zelda--sheik.png",
+"src": "wiki:zeldawiki.wiki:Sheik",
+"t": 1796010081
+},
+"jv-zelda-sidon": {
+"art": "i",
+"file": "zelda--sidon.png",
+"src": "wiki:zeldawiki.wiki:Sidon",
+"t": 1796010081
 },
 "jv-zelda-skull-kid": {
 "art": "i",
@@ -22652,6 +24482,12 @@
 "ok2": 1,
 "src": "wiki:The Legend of Zelda: Tears of the Kingdom",
 "t": 1793638503
+},
+"jv-zelda-terry-zelda": {
+"art": "i",
+"file": "zelda--terry-zelda.png",
+"src": "wiki:zeldawiki.wiki:Beedle",
+"t": 1796010081
 },
 "jv-zelda-tetra": {
 "art": "i",
@@ -22715,6 +24551,24 @@
 "ok2": 1,
 "src": "wiki:zeldawiki.wiki:Urbosa",
 "t": 1793638516
+},
+"jv-zelda-vaati": {
+"art": "i",
+"file": "zelda--vaati.png",
+"src": "wiki:zeldawiki.wiki:Vaati",
+"t": 1796010081
+},
+"jv-zelda-yunobo": {
+"art": "i",
+"file": "zelda--yunobo.png",
+"src": "wiki:zeldawiki.wiki:Yunobo",
+"t": 1796010081
+},
+"jv-zelda-zant": {
+"art": "i",
+"file": "zelda--zant.png",
+"src": "wiki:zeldawiki.wiki:Zant",
+"t": 1796010081
 },
 "jv-zelda-zelda": {
 "art": "c",

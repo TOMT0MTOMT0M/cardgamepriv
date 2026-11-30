@@ -242,5 +242,5 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   expect(ua.referralPaid).toBe(true);
   // (V3, piste 10) empreinte changée : seuls `users.statusText` (plus de « Contemple son tirage ») et la carte de
   // présence (écrite au plus toutes les 10 min : compteur et « vu à » en retard) diffèrent — comparé ligne à ligne
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"5e62907c44cc15cb"`);
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"65387f8be51bc380"`);
 });
