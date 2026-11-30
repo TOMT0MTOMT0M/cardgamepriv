@@ -543,7 +543,7 @@ const serveur = createServer(async (req, res) => {
   try {
     if (req.headers.host !== `127.0.0.1:${port}`) return repondre(res, 403, { erreur: 'hôte refusé' });
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
-    if (url.pathname === '/ping') return repondre(res, 200, { lanceur: true });
+    if (url.pathname === '/ping') return repondre(res, 200, { lanceur: true, maj: true }); // maj : se relance seul quand il change
     if (url.pathname === '/' && req.method === 'GET') return repondre(res, 200, readFileSync(join(ici, 'index.html'), 'utf8'), 'text/html; charset=utf-8');
     if (!url.pathname.startsWith('/api/')) return repondre(res, 404, { erreur: 'inconnu' });
     if ((req.headers['x-jeton'] || url.searchParams.get('k')) !== jeton) return repondre(res, 403, { erreur: 'jeton refusé' });
@@ -614,10 +614,24 @@ function navigateur(url) {
 async function dejaOuvert() {
   const e = lireJson(etatLanceur);
   if (!e?.port || !e.jeton) return false;
+  let ping;
   try {
     const r = await fetch(`http://127.0.0.1:${e.port}/ping`, { signal: AbortSignal.timeout(1500) });
-    if (!(await r.json()).lanceur) return false;
+    ping = await r.json();
+    if (!ping.lanceur) return false;
   } catch { return false; }
+  // (30/11) serveur d'avant la mise à jour automatique (pas de `maj` au ping) : il ne connaît pas l'Admin et ne se
+  // relance jamais seul (page bloquée sur « Lecture de la base des joueurs… »), et rouvrir le lanceur le réutilisait
+  // tant qu'une fenêtre restait ouverte → on l'arrête et on prend sa place.
+  if (!ping.maj) {
+    noter(`lanceur déjà ouvert mais d'avant la mise à jour (pid ${e.pid}) : arrêté, nouveau serveur`);
+    try { process.kill(e.pid); } catch {}
+    for (let i = 0; i < 20; i++) {
+      await new Promise((ok) => setTimeout(ok, 200));
+      try { await fetch(`http://127.0.0.1:${e.port}/ping`, { signal: AbortSignal.timeout(500) }); } catch { break; }
+    }
+    return false;
+  }
   noter('lanceur déjà ouvert : nouvelle fenêtre sur le même');
   if (!SANS_FENETRE) navigateur(`http://127.0.0.1:${e.port}/?k=${e.jeton}`);
   return true;

@@ -854,14 +854,17 @@ async function lireAdmin() {
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
+  let vieux = false;
   try {
     const r = await fetch(`/api/admin?voir=${voir.join(',')}&force=${force.join(',')}`, { headers: { 'x-jeton': K } });
-    if (!r.ok) return;
-    admin = await r.json();
+    // (30/11) 404 = serveur d'avant l'Admin (ouvert avant 17 h 30) : avant, la page restait sur « Lecture… » sans fin
+    if (r.status === 404) vieux = true;
+    else if (!r.ok) return;
+    else admin = await r.json();
   } catch { return; }
-  if (!admin.direct) {
+  if (vieux || !admin.direct) {
     // page à jour, serveur d'avant (ouvert avant la mise à jour) : une seule fois, ensuite il se relance tout seul
-    const msg = '<span class="pastille pause"></span><span><b>Ferme cette fenêtre et rouvre le lanceur</b> (une seule fois) : il a été mis à jour. Ensuite il se mettra à jour tout seul.</span>';
+    const msg = '<span class="pastille pause"></span><span><b>Ferme cette fenêtre et rouvre le lanceur</b> (une seule fois) : son serveur date d’avant la mise à jour, il sera remplacé. Ensuite il se mettra à jour tout seul.</span>';
     poser('bot-statut', msg);
     poser('drops-liste', `<div class="bloc statut">${msg}</div>`);
     return;
