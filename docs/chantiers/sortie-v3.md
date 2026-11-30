@@ -39,11 +39,22 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 - Après 22 h : le tour V3 se joue une fois (compte non-équipe), puis la page des mises à jour ; le Pack Télé est dans la boutique. Pour le revoir sur ton compte : `npx convex run admin:resetV3Tour '{"name":"<pseudo>"}'`.
 
 ## Reste
-- [ ] Hugo : cartes Télé sur `v2` avant la V3 (toutes les étoiles, 6★ comprises)
-- [ ] ≈ 20 h 30 : V3 en prod (`publier-patch.cmd`, oui de Tom ou Hugo)
-- [ ] Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo)
+- [x] Hugo : cartes Télé — pas prêtes (scrap lent) ; Tom : V3 sans elles, Pack Télé vide « BIENTÔT »
+- [x] V3 en prod : `v3.0.0` 20 h 28, `v3.0.1` 20 h 54, `v3.0.2` 21 h 10 (oui de Tom à chaque fois)
+- [ ] Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo) SANS contenu ; ajouter les albums Télé quand ils sont prêts (l'annonce part à ce moment-là)
 - [ ] Le texte « Pack Télé » de l'écran et des notes suppose ces dates : si l'événement change, corriger `launch.tvD` / la note V3
 - [ ] Après la soirée : coût Convex à remesurer (`cout-convex.mjs`), `METTRE-EN-LIGNE-v2.1.60.cmd` reste dans `.wt-master` (non suivi)
+
+## Soirée, session de Tom : retours intégrés puis V3 en prod (18 h 25 → 21 h 15)
+**Fait** (5 agents en worktrees + Claude ; tout sur `v2` puis en prod) :
+- Profil : panneaux Activité / Collection / Raretés / Univers et « Les autres » retirés ; onglets Tableau · Collection · **Amis** (amis acceptés seulement) · Activité · Classement · **Paramètres** (langue, son, vibrations, notifications, hors connexion, compte) ; haut (bannière → onglets) séparé du contenu, marges `--pf-pad` 16 / 24 px, fond débloqué sur les côtés.
+- En-tête : « Amis » retiré (pastille des demandes sur l'avatar), « Abonnement » écrit avec néon si non abonné, FR | EN retiré une fois connecté. Abonnement : « Payer 5 € avec Wero » = lien de partage décodé du QR de Tom (`WERO_LINK`), QR sans nom sur PC (`public/wero-qr.png`), numéro copiable en repli, `format-detection`.
+- Badges : 1 000 boosters = 3 sachets ; Radiant, Challenger, Maître des Cieux (parchemin SW), Requiem, volley, Pilier (katanas), Hokage (Konoha), Monarque (dagues), agitos. Insignes des 83 titres sortis du labo : `src/game/titleBadges.ts`.
+- Succès d'albums : insigne, « Complète l'album X en premier », %, meneur parmi tous (`convex/titleRace.ts`, table `titleRace`, tenue par le cron du classement sans relire de collection ; 1er passage = remplissage complet ; lecture SANS jeton — le jeton faisait refuser la lecture). Succès classiques au même dessin ; les deux onglets triés du plus accompli au moins.
+- Boutique / cartes : halo de la vitrine et lueur de la roue = teinte du sachet (`sachetGlow`) ; dos « Bébou » droit ; illustration 3D +15 % (`ART_GAIN`, cadre inchangé) ; booster du moment SANS cartes possible (« BIENTÔT », ouverture refusée, réserve qui se remplit, annonce à l'ajout des cartes) ; « Mes enchères de la semaine » dans Mon activité ; éclats `op-fly` (glace, étoile) qui s'écartent (`@property --r` retiré).
+**Vérifié** : typecheck, `tsc -p convex`, `check:i18n` à 0 ; `test:server` 69 fichiers / 426 tests ; prod : 83 meneurs calculés, lecture avec jeton acceptée ; 3 publications « OK », MP du bot « Hugo : envoyé ».
+**À vérifier par Tom** (rien vu à l'écran par Claude pour : meneur en ligne, tri, halo, enchères de la semaine, éclats, Wero, dos, +15 %) : au téléphone après rechargement. `ART_GAIN` réglable (1,08 / 1,25).
+**Pièges** : `publier-patch.cmd` + `printf` : `set /p` ne lit que la 1re ligne d'un bloc → envoyer « PUBLIER » après « Downloaded snapshot export » (1re tentative annulée, sauvegarde en double). `publier-patch.cmd` emporte TOUT ce qui est poussé pendant qu'il tourne : `v3.0.2` a emporté `ff6d0b4` (récap saison 0, autre session). Un Chrome d'agent dont le profil est dans le worktree empêche de le supprimer (`.wt-nav`, `.wt-profil2` restent sur le disque). Le cron du classement passe toutes les 30 min (pas 10).
 
 ## Demandes de Hugo avant l’ouverture (30/11 soir, `14e8be8`, EN LIGNE en v3.0.1)
 **Fait** : étoiles Warcraft (24 cartes) + Tarou Sakamoto 6★, Hélène → Vereesa Coursevent (base `Etoiles-8.xlsx` + régénération ; Outer Wilds était déjà 5★) ; musiques 6★ de 21 jeux + opening Sakamoto Days ; « Demander » : choix du doublon donné, envies d’abord (`deals.giveOptions`) ; marché 30 places, 50 abonnés et admins (`marketCapOf`, `users.marketCap`) ; ×5 / ×10 « Direct 4★ » : boosters sautés crédités en un appel (`creditMany`) ; saison 0 : ex æquo par ids (`SEASON_TIES`).
