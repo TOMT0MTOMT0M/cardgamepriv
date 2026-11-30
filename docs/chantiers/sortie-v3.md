@@ -7,6 +7,8 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 - `convex/launch.ts` : `launch:planLaunch { from, at }` programme `setLaunch` (pause automatique). Note de patch FR + EN « Ce soir 22 h ».
 - Reporté sur `v2` (cherry-pick + `merge -s ours`), identique : l'écran reste le même une fois la V3 en ligne.
 - **V3 (`v2`)** : annonce « 🎄 Version 3 : la mise à jour de Noël » mise en avant, `ANNOUNCE_ID = v3-0-2026-11-30` : la page des mises à jour s'ouvre une fois chez chacun après l'écran (`7f556f8`).
+- **V3 (`v2`) — tour des nouveautés V3** (demande de Tom, 18 h) : d'office une fois par compte, après l'écran de sortie, à son rythme (bouton « Suivant ») ; 12 étapes qui montrent ET expliquent : Pack Télé et sa réserve, sachets par thème, succès à 5 niveaux (« Encaisser »), ouvertures à gagner (« L'utiliser »), titres uniques (le curseur ouvre « Succès d'albums »), Marché Acheter / Vendre + enchères / Mon activité + ♥ envies, amis + « Défier », Avent du 01/12, fin sur les mises à jour. Remplace le tour V2. Champ optionnel `users.v3TourSeenAt` (schéma : la sauvegarde de `publier-patch.cmd` couvre), `users:markV3TourSeen`, `admin:resetV3Tour '{"name":"…"}'` pour le rejouer, `?tourv3` en démo (`cb5ecc6`). Rejoué en entier en démo (390 px), 0 erreur.
+- `package.json` / `package-lock.json` : dépendance `@typescript/typescript-linux-x64` ajoutée par erreur (Linux seulement, utilisée nulle part) annulée — le dossier racine est propre pour `publier-patch.cmd`.
 - Vérifié : typecheck 0, `tsc -p convex` 0, `check:i18n` 0, `test:server` 52 fichiers / 328 tests ; rendu 390 px et 1 280 px (Chrome sans fenêtre), passage à zéro → écran retiré, jeu débloqué, toast « joyeux Noël ».
 
 ## Déroulé de la soirée
@@ -26,4 +28,4 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 
 ## À vérifier par Tom
 - Au téléphone vers 20 h (compte non-équipe ou navigation privée) : l'écran, la musique au premier toucher, la neige, le texte du Pack Télé.
-- Après 22 h : l'annonce V3 s'ouvre une fois ; le Pack Télé est dans la boutique.
+- Après 22 h : le tour V3 se joue une fois (compte non-équipe), puis la page des mises à jour ; le Pack Télé est dans la boutique. Pour le revoir sur ton compte : `npx convex run admin:resetV3Tour '{"name":"<pseudo>"}'`.
