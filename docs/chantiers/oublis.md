@@ -33,7 +33,7 @@ Scripts du lot 1, à adapter (noms, chemins ; 1er argument = dossier de travail 
 **À vérifier (Hugo, en jeu)** : rendu des nouvelles cartes (jamais vérifié à l’écran).
 
 ## Reste à faire
-- [ ] **PROCHAIN : gros dossier de nouvelles images de Hugo** (cartes sans image + mauvaises images). À l’arrivée : retrouver chaque carte par son nom (liste ci-dessus), cartes déjà en jeu → `scripts/reillustrer.py` (nouveau nom de fichier `-rAAMMJJhhmm`), planches à valider, patch ; ne rien changer aux Merveilles. Les images des futures cartes (259 restantes) passent par l’outil Ctrl+V, pas par ce dossier.
+- [x] (v2.1.64) Dossier « 15 images » : 106 cartes (`v2.1.64.md`). Reste : 67 sans image, 220 × 6★ à refaire (`verif-images-30-11-apres.xlsx`).
 - [x] (v2.1.51, en ligne) **Lot 2 — Foot, 95 cartes** + 8 renotées (`v2.1.51.md`).
 - [x] (v2.1.52, en ligne) **Lot 3, 35 héros avec image** (`v2.1.52.md`). Restent : 10 images à remplacer par Hugo, 50 héros sans image (`donnees/oublis/lot-3-images-manquantes.txt`).
 - [x] (v2.1.53, en ligne) **Lot 4, 206 cartes Sport** (`v2.1.53.md`) ; restent 4 images manquantes.
