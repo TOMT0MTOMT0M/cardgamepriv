@@ -61,6 +61,15 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🌍 177 nouvelles cartes Monde et 2 albums', tag: 'nouveau',
+        points: [
+          '🍓 Nouvel album Fruits & légumes (avec la Nourriture) et nouvel album Transports : Titanic, Concorde, TGV, Rafale…',
+          '🏙️ Des villes (Annecy, Lille, Nantes, Manchester, Bali…), des villages d’Ardèche, des parcs d’attractions, des chefs, le Big Mac et des boissons.',
+          '⬆️ Lyon, Marseille, Nice, Bordeaux et Toulouse passent en 5★.',
+          '✨ 7 sont des 6★.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎬 155 acteurs, réalisateurs et créateurs arrivent', tag: 'nouveau',
         points: [
           '🌟 Tom Cruise, Robert Downey Jr., Scarlett Johansson, Zendaya, Sean Connery, Vin Diesel, Pedro Pascal, Meryl Streep…',

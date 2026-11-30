@@ -39,6 +39,9 @@ NEW_SUBS = {
     'jv-dofus': ('Dofus', 'DOF', 'jeux-video', 'Dofus'),
     'jv-wakfu': ('Wakfu', 'WAK', 'jeux-video', 'Wakfu'),
     'parasite-film': ('Parasite (film)', 'PAF', 'films', 'Parasite (film)'),
+    # (lot 7) le groupe doit exister dans le thème : Fruits & légumes avec la nourriture, Transports avec les voitures
+    'fruits-legumes': ('Fruits & légumes', 'FLG', 'nourriture', 'Fruits & vegetables'),
+    'transports': ('Transports', 'TRN', 'voitures', 'Transport'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {
