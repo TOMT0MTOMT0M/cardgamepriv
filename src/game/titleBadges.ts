@@ -6,30 +6,58 @@
  * ±24. Le médaillon (insigne()) les pose au centre dans la teinte du titre ; les « creux » sont en noir de médaillon.
  * Trait par défaut : 3, bouts ronds. Remplir = F / CF / EF ; trait = S / CS ; creux = K / CK / KS.
  */
-import { F, S, K, KS, CF, CS, CK, EF, rot, poly, star, medaillon } from './badgeArt';
+import { NOIR, F, S, K, KS, CF, CS, CK, EF, rot, poly, star, medaillon } from './badgeArt';
 const SIX = 'M5,-12 C-4,-10 -7,-2 -7,5 C-7,10 -4,13 0,13 C4,13 7,10 7,6 C7,2 4,-1 0,-1 C-3,-1 -6,1 -7,4';
+const pt = (r: number, a: number) => `${(r * Math.cos((a * Math.PI) / 180)).toFixed(1)},${(r * Math.sin((a * Math.PI) / 180)).toFixed(1)}`;
+/** Rayons effilés : [angle, longueur], base au rayon r0, demi-largeur angulaire da. */
+const rayons = (l: [number, number][], r0: number, da: number) => l.map(([a, R]) => `M${pt(r0, a - da)} L${pt(R, a)} L${pt(r0, a + da)}Z`).join(' ');
+/** (30/11, retour Hugo) Une lame verticale (pointe en haut, poignée en bas) ; `halo` = détourée en noir pour passer devant une autre. */
+const KATANA_LAME = 'M0,-25 C3.4,-17 3.8,-4 2.7,7 H-2.7 C-1.8,-4 -1.3,-17 0,-25Z';
+const katana = (halo: boolean) =>
+  (halo ? KS(KATANA_LAME, 4.5) + `<ellipse cy="10" rx="6.5" ry="2.4" stroke="${NOIR}" stroke-width="3"/>` + KS('M0,13 V23', 8) : '') +
+  F(KATANA_LAME) + EF(0, 10, 6.5, 2.4) + S('M0,13 V23', 4.6) + KS('M-1.6,15.5 L1.6,17.5 M-1.6,19.5 L1.6,21.5', 1.1);
+/** Une dague, pointe en haut : lame large à gouttière, garde, poignée, pommeau (pivot des deux dagues : le pommeau). */
+const DAGUE_LAME = 'M0,-19 C5,-13 6.5,-6 6,4 H-6 C-6.5,-6 -5,-13 0,-19Z';
+const dague = (halo: boolean) =>
+  (halo ? KS(DAGUE_LAME, 4) + KS('M-9,7 Q0,5 9,7', 7.6) + KS('M0,10 V15', 7.4) + CK(0, 18.5, 5.2) : '') +
+  F(DAGUE_LAME) + KS('M0,-12 V2', 1.8) + S('M-9,7 Q0,5 9,7', 4) + S('M0,10 V15', 4.2) + CF(0, 18.5, 3.2);
 
 export const SYMBOLES: Record<string, string> = {
   // --- jeux vidéo
-  sunburst: F('M0,-24 L5,-8 L20,-17 L10,-5 L24,0 L10,5 L20,17 L5,8 L0,24 L-5,8 L-20,17 L-10,5 L-24,0 L-10,-5 L-20,-17 L-5,-8Z') + CK(0, 0, 4.5),
+  // Radiant (Valorant) : emblème rayonnant, cœur en losange avec l'« œil »
+  sunburst:
+    F(rayons([[-90, 24], [-62, 23], [-118, 23], [-34, 22], [-146, 22], [-6, 21], [-174, 21], [22, 17], [158, 17], [50, 14], [130, 14]], 12, 8)) +
+    KS('M0,-17 L11,0 L0,19 L-11,0Z', 4) + F('M0,-17 L11,0 L0,19 L-11,0Z') + K('M-7,0 Q0,-6.5 7,0 Q0,6.5 -7,0Z') + CF(0, 0, 2.3),
   ball: CS(0, 0, 21, 3.5) + F('M-21,0 A21,21 0 0 1 21,0 Z') + KS('M-21,0 H21', 4) + CK(0, 0, 8.5) + CS(0, 0, 6, 3) + CF(0, 0, 2.2),
-  crown: F('M-22,13 L-24,-11 L-11,0 L0,-19 L11,0 L24,-11 L22,13Z M-20,17 H20 V22 H-20Z') + CK(0, 5, 2.4) + CK(-11, 6, 2) + CK(11, 6, 2),
+  // Challenger (LoL) : couronne ailée, la gemme au centre
+  crown:
+    [1, -1].map((m) => `<g transform="scale(${m},1)">` +
+      F('M-8,16 C-16,15 -22,9 -24,0 L-19,1.5 L-23,-8 L-17.5,-5 L-20,-15 L-14.5,-10 L-14,-21 C-10,-14 -8,-6 -8,2Z') + '</g>').join('') +
+    KS('M-11,20 L-12,-6 L-5,1 L0,-17 L5,1 L12,-6 L11,20Z', 3.5) + F('M-11,20 L-12,-6 L-5,1 L0,-17 L5,1 L12,-6 L11,20Z') +
+    K('M0,-1 L6,7.5 L0,16 L-6,7.5Z') + F('M0,2.5 L3.4,7.5 L0,12.5 L-3.4,7.5Z'),
   paw: EF(-14, -3, 4, 5.5) + EF(-5, -12, 4, 5.5) + EF(5, -12, 4, 5.5) + EF(14, -3, 4, 5.5) + F('M0,-1 C8,-1 15,7 14,14 C13,20 6,17 0,17 C-6,17 -13,20 -14,14 C-15,7 -8,-1 0,-1Z'),
   compass: CS(0, 0, 16, 2) + F('M0,-24 L5,-5 L24,0 L5,5 L0,24 L-5,5 L-24,0 L-5,-5Z') + CK(0, 0, 3.5),
   egg: F('M0,-23 C14,-23 20,-4 20,5 C20,16 11,23 0,23 C-11,23 -20,16 -20,5 C-20,-4 -14,-23 0,-23Z') + KS('M-11,2 C-11,-6 -8,-12 -3,-16', 2.6) + KS('M-12,12 C-6,17 4,18 10,13', 2.2),
-  crystal: F('M0,-23 L17,-9 L17,9 L0,23 L-17,9 L-17,-9Z') + KS('M-17,-9 L0,0 L17,-9 M0,0 V23', 2),
+  // Maître des Cieux (Summoners War) : le parchemin d'invocation ouvert, cercle d'invocation dessus
+  crystal:
+    F('M-15,-16 H15 V16 H-15Z') + S('M-21,-18 H21 M-21,18 H21', 6) + CF(-22, -18, 3.6) + CF(22, -18, 3.6) + CF(-22, 18, 3.6) + CF(22, 18, 3.6) +
+    `<circle r="10" fill="none" stroke="${NOIR}" stroke-width="2.4"/>` + K(star(6, 7.5, 3.6)),
   mushroom: F('M-22,3 C-22,-14 -10,-22 0,-22 C10,-22 22,-14 22,3Z M-9,6 H9 L7,19 C6,23 -6,23 -7,19Z') + CK(-10, -7, 4) + CK(9, -8, 3.6) + CK(0, -15, 3),
   gem: F('M-14,-20 H14 L24,-6 L0,22 L-24,-6Z') + KS('M-24,-6 H24 M-8,-6 L0,-20 L8,-6 M-8,-6 L0,22 M8,-6 L0,22', 1.8),
   gamepad: F('M-24,2 C-24,-10 -18,-14 -10,-14 H10 C18,-14 24,-10 24,2 C24,12 20,18 15,18 C10,18 8,12 4,10 H-4 C-8,12 -10,18 -15,18 C-20,18 -24,12 -24,2Z') + KS('M-15,-6 V6 M-21,0 H-9', 3) + CK(14, -5, 2.6) + CK(19, 1, 2.6),
   // --- anime et manga
-  leaf: F('M0,-23 C16,-17 22,4 2,22 C-20,8 -18,-14 0,-23Z') + KS('M0,-14 C-2,-4 -1,8 2,18', 2.2) + KS('M-1,-3 L-9,-9 M0,5 L8,-2', 1.8),
+  // Hokage (Naruto) : le signe de Konoha, la spirale et la pointe
+  leaf:
+    S('M-19,18 L-13.6,-7.5 A17,17 0 1 1 6.5,12.6 Z', 3.2) + S('M3,-4 a3,3 0 0 1 6,0 a6,6 0 0 1 -12,0 a9,9 0 0 1 18,0', 3) +
+    S('M-12,23 L6,17', 3),
   clover: CF(-8, -8, 9) + CF(8, -8, 9) + CF(-8, 8, 9) + CF(8, 8, 9) + KS('M-17,0 H17 M0,-17 V17', 2.4) + S('M6,14 Q12,20 10,24', 3),
   katana:
     F('M23,-23 C13,-19 1,-8 -7,5 L-3,9 C7,1 18,-10 23,-23Z') +
     rot(-45, EF(-6, 8, 3.6, 8.5), -6, 8) +
     S('M-9,11 L-19,21', 6) + KS('M-13,13 L-11,15 M-16,16 L-14,18', 1.6) +
     S('M-22,-4 A24,24 0 0 1 -4,-22', 2.2) + S('M22,4 A24,24 0 0 1 4,22', 2.2),
-  flame: F('M0,-24 C4,-12 18,-8 18,6 C18,16 10,23 0,23 C-10,23 -18,16 -17,6 C-16,-2 -10,-6 -8,-14 C-4,-10 -2,-8 -2,-4 C2,-10 2,-18 0,-24Z') + K('M0,22 C-6,22 -9,17 -8,12 C-7,8 -3,6 -1,2 C3,7 8,9 8,15 C8,19 5,22 0,22Z'),
+  // Pilier (Demon Slayer) : deux sabres nichirin croisés, tsuba visible (la clé « flame » est gardée)
+  flame: rot(-42, katana(false)) + rot(42, katana(true)),
   magnifier: CS(-4, -4, 13, 4) + S('M6,6 L20,20', 6) + S('M-12,-8 A9,9 0 0 1 -6,-13', 2),
   spikes:
     F('M-12,3 L-19,-5 L-11,-8 L-15,-20 L-6,-13 L-2,-25 L3,-14 L10,-22 L10,-10 L19,-14 L12,3Z') +
@@ -40,17 +68,23 @@ export const SYMBOLES: Record<string, string> = {
     F('M-17,-8 C-17,-18 -9,-20 0,-20 C9,-20 17,-18 17,-8 L15,10 C13,18 6,23 0,23 C-6,23 -13,18 -15,10Z M-15,-14 L-22,-24 L-8,-18Z M15,-14 L22,-24 L8,-18Z') +
     K('M-12,-6 L-3,-3 L-4,2 L-12,0Z M12,-6 L3,-3 L4,2 L12,0Z M-6,12 L-4,18 L-2,12Z M2,12 L4,18 L6,12Z') +
     KS('M-9,12 H9', 2.4),
-  volley: CS(0, 6, 16, 3) + S('M-3,-9 C0,-2 8,3 16,4 M-15,0 C-6,1 -1,6 -3,22 M12,-6 C6,0 4,8 10,19', 2.4) + S('M-7,-17 L0,-23 L7,-17', 2.8),
+  // Petit Géant (Haikyu) : le ballon de volley, panneaux courbes
+  volley: CS(0, 0, 21, 3.2) + [0, 120, 240].map((a) => rot(a, S('M0,0 C-7,-6 -9,-14 -6,-20.2', 2.6) + S('M6.5,-3.5 C2,-10 1.5,-16 4.5,-20.5', 2.2))).join(''),
   spiral: S('M0,0 C0,-3 4,-3 4,0 C4,6 -6,6 -6,-2 C-6,-12 10,-12 10,0 C10,16 -14,16 -14,-4 C-14,-22 18,-22 18,0', 3.2),
   bolt: F('M6,-24 L-14,3 H-2 L-6,24 L14,-4 H2Z'),
-  arrow: F('M0,-24 L14,2 L0,-4 L-14,2Z') + S('M0,-4 V22', 4) + S('M-8,24 L0,14 L8,24', 3),
+  // Stand Requiem (JoJo) : la Flèche, pointe large avec le scarabée dessus
+  arrow:
+    S('M0,8 V24', 4.4) + F('M0,-24 C5,-16 13,-7 15,5 L5,1.5 L0,10 L-5,1.5 L-15,5 C-13,-7 -5,-16 0,-24Z') +
+    K('M0,-11 C3.6,-11 4.8,-7 4.8,-4 C4.8,1 2.8,3.5 0,3.5 C-2.8,3.5 -4.8,1 -4.8,-4 C-4.8,-7 -3.6,-11 0,-11Z') + CK(0, -13.5, 2.3) +
+    KS('M-4.5,-6 L-8.5,-9 M4.5,-6 L8.5,-9 M-4.5,-1 L-8.5,1 M4.5,-1 L8.5,1', 1.6) + S('M0,-9.5 V2', 1.1),
   torii: F('M-24,-15 Q0,-8 24,-15 L22,-8 Q0,-2 -22,-8Z') + S('M-16,0 H16', 3.5) + S('M-12,-5 V22 M12,-5 V22', 4.2),
   rampart: F('M-22,22 V-14 H-14 V-6 H-4 V-14 H4 V-6 H14 V-14 H22 V22Z') + KS('M-22,4 H22 M-22,14 H-6 M6,14 H22', 1.8) + K('M-6,22 V12 A6,6 0 0 1 6,12 V22Z'),
   smile: CS(0, 0, 21, 3.5) + CF(-8, -6, 3) + CF(8, -6, 3) + F('M-14,3 Q0,23 14,3 Q0,9 -14,3Z'),
   strawhat: EF(0, 11, 24, 8) + F('M-14,9 C-14,-14 14,-14 14,9Z') + KS('M-14,3 H14', 4),
   horns: F('M-4,20 C-22,20 -24,-6 -16,-22 C-16,-8 -10,-2 -2,0Z M4,20 C22,20 24,-6 16,-22 C16,-8 10,-2 2,0Z M0,4 L5,13 L0,22 L-5,13Z'),
   crescent: F('M6,-19 A21,21 0 1 0 6,19 A28,28 0 0 1 6,-19Z') + F('M15,-10 L17,-4 L23,-2 L17,0 L15,6 L13,0 L7,-2 L13,-4Z'),
-  daggers: S('M-18,-18 L12,12 M18,-18 L-12,12', 4) + S('M6,16 L16,6 M-6,16 L-16,6', 4) + S('M12,12 L19,19 M-12,12 L-19,19', 5.5),
+  // Monarque des Ombres (Solo Leveling) : deux dagues croisées, lame / garde / poignée
+  daggers: `<g transform="translate(-4,0)">${rot(-22, dague(false), 0, 19)}</g><g transform="translate(4,0)">${rot(22, dague(true), 0, 19)}</g>`,
   eye: S('M-23,0 Q0,-21 23,0 Q0,21 -23,0Z', 3) + CF(0, 0, 10) + KS('M0,-9 V9', 3.2),
   sword: F('M0,-24 L5,-14 V8 H-5 V-14Z M-13,8 H13 V12.5 H-13Z') + S('M0,12 V19', 4.5) + CF(0, 22, 2.4),
   cards: rot(-18, S('M-9,-22 H9 V10 H-9Z', 2.8), 0, 22) + rot(18, S('M-9,-22 H9 V10 H-9Z', 2.8), 0, 22) + F('M-9,-20 H9 V12 H-9Z') + K('M0,-9 L5,-1 L0,7 L-5,-1Z'),
@@ -82,7 +116,8 @@ export const SYMBOLES: Record<string, string> = {
     F('M-14,-4 V-16 a3,3 0 0 1 6,0 V-4Z M-6,-4 V-22 a3,3 0 0 1 6,0 V-4Z M2,-4 V-20 a3,3 0 0 1 6,0 V-4Z M10,-4 V-15 a3,3 0 0 1 6,0 V-4Z M-16,-6 H16 V8 C16,16 8,21 0,21 C-8,21 -16,16 -16,8Z M-16,3 L-23,-6 L-20,-9 L-12,-2Z') + KS('M-11,8 H11 M-9,14 H9', 2),
   // --- sports
   snowflake: Array.from({ length: 6 }, (_, k) => rot(k * 60, S('M0,0 V-23 M0,-13 L-6,-19 M0,-13 L6,-19', 3))).join('') + CF(0, 0, 3.5),
-  wheelchair: CS(3, 9, 13, 3.6) + CF(-6, -20, 4.4) + S('M-6,-13 V-3 H10 L17,13 H23', 3.6) + S('M-6,-3 L-12,6', 3) + CF(3, 9, 2.6),
+  // Champion Paralympique : les trois agitos, croissants en rotation autour du centre (la clé « wheelchair » est gardée)
+  wheelchair: [0, 120, 240].map((a) => rot(a, F('M-7,-5 C-6,-21 13,-26 23,-9 C13,-15 2,-14 -7,-5Z'))).join(''),
   track: S('M-4,-21 H4 A21,21 0 0 1 4,21 H-4 A21,21 0 0 1 -4,-21Z', 3) + S('M-4,-12 H4 A12,12 0 0 1 4,12 H-4 A12,12 0 0 1 -4,-12Z', 2.4) + F('M-4,-5 H4 A5,5 0 0 1 4,5 H-4 A5,5 0 0 1 -4,-5Z'),
   jersey: F('M-8,-22 L-24,-12 L-18,0 L-12,-4 V22 H12 V-4 L18,0 L24,-12 L8,-22 Q0,-15 -8,-22Z') + KS('M0,-16 V22 M-9,10 H9', 2),
   waves: S('M-22,-10 q5.5,-6 11,0 t11,0 t11,0 t11,0 M-22,2 q5.5,-6 11,0 t11,0 t11,0 t11,0 M-22,14 q5.5,-6 11,0 t11,0 t11,0 t11,0', 3.2),
