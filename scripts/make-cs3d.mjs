@@ -38,6 +38,7 @@ const SRC = {
   talon: 'weapons_models_knife_knife_talon/weapons/models/knife/knife_talon/weapon_knife_talon.glb',
   awp: 'weapons_models_awp/weapons/models/awp/weapon_snip_awp.glb',
   m4a4: 'weapons_models_m4a4/weapons/models/m4a4/weapon_rif_m4a4.glb',
+  ak47: 'weapons_models_ak47/weapons/models/ak47/weapon_rif_ak47.glb',
   specialist: 'agents_models_shared_arms_glove_s/agents/models/shared/arms/glove_specialist/glove_specialist.glb',
   sporty: 'agents_models_shared_arms_glove_s/agents/models/shared/arms/glove_sporty/glove_sporty.glb',
 };

@@ -49,9 +49,15 @@ def img(path, mode='RGBA', size=RES):
 
 
 def exr(path, size=RES):
-    import OpenEXR
-    a = OpenEXR.File(path).channels()
-    a = a.get('RGBA', a.get('RGB')).pixels.astype(np.float32)
+    try:
+        import OpenEXR
+        a = OpenEXR.File(path).channels()
+        a = a.get('RGBA', a.get('RGB')).pixels.astype(np.float32)
+    except ImportError:  # (30/11) sans OpenEXR : OpenCV (déjà là pour les visages), qui rend les canaux en BGR(A)
+        os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
+        import cv2
+        a = cv2.imread(path, cv2.IMREAD_UNCHANGED).astype(np.float32)
+        a = a[..., [2, 1, 0, 3]] if a.shape[-1] == 4 else a[..., ::-1]
     if a.shape[0] != size:
         idx = (np.arange(size) * a.shape[0] / size).astype(int)
         a = a[idx][:, idx]
@@ -75,6 +81,10 @@ def model(key):
     elif key == 'm4a4':
         glb = g1('weapons_models_m4a4/**/weapon_rif_m4a4.glb')
         ci = g1('materials_models_weapons_customization_rif_m4a1/**/rif_m4a1_composite_inputs.vmat')
+        mesh = 'body_legacy'
+    elif key == 'ak47':  # (30/11) AK-47 | Fire Serpent, passée 6★ en v2.1.46 (export : lot 6 de lanceurs/extraire-cs2.cmd)
+        glb = g1('weapons_models_ak47/**/weapon_rif_ak47.glb')
+        ci = g1('materials_models_weapons_customization_rif_ak47/**/rif_ak47_composite_inputs.vmat')
         mesh = 'body_legacy'
     p = vmat(ci)
     d = os.path.dirname(ci)
@@ -237,6 +247,10 @@ def pattern_uv(m, k, u, v):
         return x * math.cos(a) - y * math.sin(a) + 0.5, x * math.sin(a) + y * math.cos(a) + 0.5
 
 
+# peintures personnalisées dont le fond laisse voir le bois de l'arme (image Steam) ; les autres couvrent tout
+WOOD_SHOWS = {'cu_fireserpent_ak47_bravo'}
+
+
 def bake(m, k, opts=None):
     """→ couleur (RGB), rugosité, métal, en espace UV du modèle (RES²)."""
     opts = opts or {}
@@ -263,6 +277,11 @@ def bake(m, k, opts=None):
         c = p[..., :3] * k['bright']
         r = sample(img(k['PaintRoughness'], 'L', None), pu, pv) if k['PaintRoughness'] else np.full((RES, RES), k['rough'], np.float32)
         mt = np.zeros((RES, RES), np.float32)
+        if k['kit'] in WOOD_SHOWS:
+            # (30/11) sur le bois (zone noire des masques), le fond du motif (alpha ≈ 0,67) laisse voir le bois de l'arme ;
+            # le dessin (alpha ≈ 1 : serpent, nuages) reste peint — comme l'image Steam
+            wood = zone.sum(-1) < 0.3
+            painted = np.where(wood, np.clip((p[..., 3] - 0.75) / 0.2, 0, 1), 1.0).astype(np.float32)
     elif st == 8:  # gunsmith : motif calé sur les UV, posé (alpha) sur une couleur par zone ; hors peinture, le métal nu
         pu, pv = pattern_uv(m, k, u, v)
         p = sample(pat, pu, pv)
@@ -628,7 +647,7 @@ def scan(key, kit, goal, side_axis=0, seeds=range(0, 1001), res=256):
 
 
 # ───────────────────────────────────────────── les cartes 6★ (variante la plus recherchée de chaque skin, 11/11)
-MODEL_OF = {'Butterfly Knife': 'butterfly', 'Karambit': 'karambit', 'M9 Bayonet': 'm9', 'Talon Knife': 'talon', 'AWP': 'awp', 'M4A4': 'm4a4',
+MODEL_OF = {'Butterfly Knife': 'butterfly', 'Karambit': 'karambit', 'M9 Bayonet': 'm9', 'Talon Knife': 'talon', 'AWP': 'awp', 'M4A4': 'm4a4', 'AK-47': 'ak47',
             'Specialist Gloves': 'specialist', 'Sport Gloves': 'sporty'}
 FINISH = {  # finition → (peinture, graine) ; None = graine par défaut de la peinture
     'Doppler': ('am_sapphire_marbleized', None),

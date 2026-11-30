@@ -87,6 +87,12 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🐍 L’AK-47 | Fire Serpent passe en 3D', tag: 'amélioré',
+        points: [
+          '🐍 Comme le Dragon Lore et le Howl, la 6★ AK-47 | Fire Serpent sort de sa carte en 3D : le serpent sur l’arme, le bois de la crosse et du garde-main.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🌍 177 nouvelles cartes Monde et 2 albums', tag: 'nouveau',
         points: [
           '🍓 Nouvel album Fruits & légumes (avec la Nourriture) et nouvel album Transports : Titanic, Concorde, TGV, Rafale…',

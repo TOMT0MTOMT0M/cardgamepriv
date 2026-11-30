@@ -4,9 +4,10 @@
  * (+ -n.webp, la normale, pour les gants et le sticker ; sticker : -m.webp = R holo, G rugosité, B motif du holo,
  * spectre commun art/cs3d/holo-spectre.webp).
  */
-export type Cs3dModel = 'awp' | 'm4a4' | 'butterfly' | 'karambit' | 'm9' | 'talon' | 'specialist' | 'sporty' | 'sticker';
+export type Cs3dModel = 'ak47' | 'awp' | 'm4a4' | 'butterfly' | 'karambit' | 'm9' | 'talon' | 'specialist' | 'sporty' | 'sticker';
 
 export const CS3D: Record<string, Cs3dModel> = {
+  'cs-skin-2599a8720f89': 'ak47', // AK-47 | Fire Serpent · cu_fireserpent_ak47_bravo
   'cs-skin-4f8d99d09ded': 'awp', // AWP | Dragon Lore · cu_medieval_dragon_awp
   'cs-skin-8aacf99e7f2f': 'm4a4', // M4A4 | Howl · cu_m4a1_howling
   'cs-skin-vanilla-weapon_knife_butterfly': 'butterfly', // Butterfly Knife
@@ -59,4 +60,4 @@ export const CS3D: Record<string, Cs3dModel> = {
 export const CS3D_NORMAL: ReadonlySet<Cs3dModel> = new Set(['specialist', 'sporty', 'sticker']);
 
 /** dimensions (plus grande = 1) et triangles de chaque modèle */
-export const CS3D_MODELS: Record<Cs3dModel, { size: [number, number, number]; tris: number }> = {"awp":{"size":[0.085,0.188,1],"tris":21916},"m4a4":{"size":[0.087,0.321,1],"tris":18156},"butterfly":{"size":[0.059,1,0.172],"tris":11996},"karambit":{"size":[0.074,1,0.783],"tris":13938},"m9":{"size":[0.086,1,0.277],"tris":10124},"talon":{"size":[0.085,1,0.764],"tris":6824},"specialist":{"size":[0.71,1,0.547],"tris":15350},"sporty":{"size":[0.719,1,0.626],"tris":9900},"sticker":{"size":[1,1,0.008],"tris":12}};
+export const CS3D_MODELS: Record<Cs3dModel, { size: [number, number, number]; tris: number }> = {"ak47":{"size":[0.079,0.289,1],"tris":13483},"awp":{"size":[0.085,0.188,1],"tris":21916},"m4a4":{"size":[0.087,0.321,1],"tris":18156},"butterfly":{"size":[0.059,1,0.172],"tris":11996},"karambit":{"size":[0.074,1,0.783],"tris":13938},"m9":{"size":[0.086,1,0.277],"tris":10124},"talon":{"size":[0.085,1,0.764],"tris":6824},"specialist":{"size":[0.71,1,0.547],"tris":15350},"sporty":{"size":[0.719,1,0.626],"tris":9900},"sticker":{"size":[1,1,0.008],"tris":12}};
