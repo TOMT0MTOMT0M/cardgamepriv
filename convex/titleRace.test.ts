@@ -9,7 +9,7 @@ import { api, internal } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
 import { UNIQUE_TITLES, uniqueTitle, uniqueTitleSet } from '../src/core/uniqueTitles';
-import { incFromRows, raceApply, raceCounts, raceLead, type RaceRow } from './rankInc';
+import { incFromRows, raceApply, raceCounts, raceLead, updateRace, type RaceRow, type RankInc } from './rankInc';
 import { dropInv } from './invRev';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.testlib.ts', '!./**/*.d.ts']);
@@ -90,5 +90,23 @@ describe('avec le cron du classement', () => {
     await t.run(async (ctx) => ctx.db.patch(bob, { bannedAt: Date.now() }));
     await t.action(internal.profiles.refreshRanks, { all: true });
     expect((await t.query(api.titleRace.race, {})).find((r) => r.titleId === 'hokage')).toMatchObject({ userId: alice, have: N - 15 });
+  });
+
+  test('premier passage sans document : tous les joueurs classés comptent, pas seulement ceux recalculés', async () => {
+    const { t, alice, bob } = await setup();
+    const cards = hokage();
+    const N = cards.length;
+    await t.run(async (ctx) => {
+      for (const [u, n] of [[alice, N - 3], [bob, N - 10]] as const)
+        for (const cardId of cards.slice(0, n)) await ctx.db.insert('inventory', { userId: u, cardId, rarity: 'common', count: 1, bestMintNumber: 1, foilSeed: 1, firstPulledAt: 1, lastPulledAt: 1, rev: Date.now() });
+    });
+    await t.action(internal.profiles.refreshRanks, { all: true });
+    // le document disparaît (mise en ligne) ; seul bob est recalculé : alice, déjà classée, doit rester en tête
+    await t.run(async (ctx) => {
+      for (const d of await ctx.db.query('titleRace').collect()) await ctx.db.delete(d._id);
+      const inc = (await ctx.db.query('rankInc').withIndex('by_user', (q) => q.eq('userId', bob)).first())!.inc as RankInc;
+      await updateRace(ctx, [{ userId: bob, name: 'bob', inc }]);
+    });
+    expect((await t.query(api.titleRace.race, {})).find((r) => r.titleId === 'hokage')).toEqual({ titleId: 'hokage', userId: alice, name: 'alice', have: N - 3, total: N });
   });
 });

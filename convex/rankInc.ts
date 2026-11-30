@@ -26,6 +26,7 @@ import type { MutationCtx, QueryCtx } from './_generated/server';
 import { catalogEntry, SUBTHEMES } from '../src/core/sets/themes';
 import { CATALOG_CARDS } from './cardsCatalog';
 import { UNIQUE_TITLES } from '../src/core/uniqueTitles';
+import { RACE_KEY } from './titleRace';
 
 /** même marge que le suivi par différence du client (src/core/net/invDiff.ts) */
 export const INC_MARGIN_MS = 30_000;
@@ -345,10 +346,14 @@ const raceSame = (a: readonly RaceRow[], b: readonly RaceRow[]) =>
 export async function updateRace(ctx: MutationCtx, players: ReadonlyArray<{ userId: Id<'users'>; name: string; inc: RankInc | null | undefined }>, gone: ReadonlyArray<Id<'users'>> = []): Promise<void> {
   const live = players.filter((p): p is { userId: Id<'users'>; name: string; inc: RankInc } => !!p.inc);
   if (!live.length && !gone.length) return;
-  const doc = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', 'lead')).first();
+  const doc = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', RACE_KEY)).first();
   const before = doc?.rows ?? [];
   let rows: RaceRow[] = before.filter((r) => raceSlots().has(r.t));
   const dirty = new Set<string>(rows.filter((r) => gone.includes(r.u)).map((r) => r.t));
+  // (30/11, retour Hugo : « Sois le premier » partout) PREMIER PASSAGE : le document ne prenait que les joueurs recalculés
+  // depuis la mise en ligne. Sans document, tous les titres sont recalculés sur les compteurs déjà tenus de TOUS les
+  // joueurs classés (`raceRecompute` : rankInc + rankMeta, ≈ 45 lignes chacune) — une seule fois.
+  if (!doc) for (const t of raceSlots().keys()) dirty.add(t);
   const fresh = new Map<string, Record<string, number>>();
   for (const p of live) {
     const counts = raceCounts(p.inc);
@@ -360,7 +365,7 @@ export async function updateRace(ctx: MutationCtx, players: ReadonlyArray<{ user
   if (dirty.size) rows = await raceRecompute(ctx, rows, dirty, fresh, live);
   if (doc && raceSame(before, rows)) return;
   if (doc) await ctx.db.patch(doc._id, { rows, at: Date.now() });
-  else if (rows.length) await ctx.db.insert('titleRace', { key: 'lead', rows, at: Date.now() });
+  else if (rows.length) await ctx.db.insert('titleRace', { key: RACE_KEY, rows, at: Date.now() });
 }
 
 /** cas rare : les titres `dirty` recalculés sur les compteurs de tous les joueurs encore classés */

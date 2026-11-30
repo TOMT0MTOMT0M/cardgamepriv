@@ -11,10 +11,16 @@ import { query } from './_generated/server';
  * Le meneur de chaque titre : UN document lu, à la demande (lecture ponctuelle, pas d'abonnement).
  * Titre absent : personne n'a encore de carte de l'album (ou le cron n'est pas encore passé depuis la mise en ligne).
  */
+/**
+ * Clé du document. (30/11) 'lead' → 'lead2' : le premier document (staging) n'avait que les joueurs recalculés après la
+ * mise en ligne ; une clé neuve déclenche le remplissage complet du premier passage (rankInc.ts, `updateRace`).
+ */
+export const RACE_KEY = 'lead2';
+
 export const race = query({
   args: {},
   handler: async (ctx) => {
-    const d = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', 'lead')).first();
+    const d = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', RACE_KEY)).first();
     return (d?.rows ?? []).map((r) => ({ titleId: r.t, userId: r.u as string, name: r.n, have: r.h, total: r.of }));
   },
 });
