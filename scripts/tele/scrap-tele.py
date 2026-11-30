@@ -12,6 +12,7 @@ Tout est mis en cache dans .cache/tele : on peut couper et relancer. noms.txt = 
 Sources, toutes par API publique (rien n'est contourné ; jamais d'adresse inventée) :
   Wikipédia FR (infobox, vues), Wikidata (photo P18, logo P154), Commons, autres Wikipédia, TVmaze,
   Dailymotion (vignettes, à vérifier à l'œil : seulement si le reste manque, ou --video),
+  Openverse (photos libres) et Deezer (chanteurs de télé-crochet) pour les cartes pauvres,
   TMDB si la variable TMDB_KEY (clé gratuite) est posée.
 """
 import argparse, collections, csv, hashlib, io, json, math, os, re, sys, time, unicodedata, urllib.parse
@@ -296,7 +297,7 @@ def liste(a):
     f = os.path.join(D, 'noms.txt')
     for l in open(f, encoding='utf8') if os.path.exists(f) else []:
         if l.strip() and not l.startswith('#'):
-            manuel.append(([y.strip() for y in l.split(';')] + [''] * 4)[:5])
+            manuel.append(([y.strip() for y in l.split(';')] + [''] * 5)[:6])
     em = [t for t in dict.fromkeys(em) if not NON.search(t) and t not in pe]
     P, W = textes(em + [t for t in pe if not NON.search(t)])
     cartes, rejet = [], collections.Counter()
@@ -341,10 +342,10 @@ def liste(a):
     cartes = em_l + pe_l
     deja = {norm(c['nom']) for c in cartes}
     demandes = {norm(x[0]): x[3] for x in manuel if x[3]}
-    for n, e, t, d, al in manuel:
+    for n, e, t, d, al, pg in manuel:
         if norm(n) not in deja:
             deja.add(norm(n))
-            cartes.append({'nom': n, 'titre': '', 'id': 'tele-' + slug(n), 'type': t or 'à la main', 'emission': e, 'source': 'noms.txt', 'vues': 0, 'alias': al})
+            cartes.append({'nom': n, 'titre': '', 'id': 'tele-' + slug(n), 'type': t or 'à la main', 'emission': e, 'source': 'noms.txt', 'vues': 0, 'alias': al, 'page': pg})
     meme = collections.Counter(norm(c['nom']) for c in cartes)
     vus = collections.Counter()
     for c in cartes:
@@ -422,7 +423,7 @@ def val(e, p):
 
 
 def jetons(c):
-    return [t for t in norm(c['nom']).split() if len(t) > 2] or norm(c['nom']).split()
+    return [t for t in norm(c['nom']).split() if len(t) > 2 and t not in ('des', 'les', 'une', 'aux', 'the')] or norm(c['nom']).split()
 
 
 def contient(titre, c):
@@ -471,7 +472,54 @@ def dailymotion(c):
     r = get('https://api.dailymotion.com/videos', {'search': q, 'fields': 'id,title,verified,thumbnail_1080_url,owner.screenname', 'limit': 25})
     L = [v for v in (r or {}).get('list', []) if contient(v['title'], c) and v.get('thumbnail_1080_url')]
     return [{'url': v['thumbnail_1080_url'], 'w': 0, 'h': 0, 'src': 'dailymotion ' + (v.get('owner.screenname') or ''), 'sur': False, 'titre': v['title'][:90]}
-            for v in sorted(L, key=lambda v: not v.get('verified'))[:4]]
+            for v in sorted(L, key=lambda v: not v.get('verified'))[:8]]
+
+
+def openverse(c):
+    if ' ' not in norm(c['nom']) or c['source'] == 'noms.txt':  # trop d'homonymes sur les noms ajoutés à la main
+        return []
+    r = get('https://api.openverse.org/v1/images/', {'q': '"' + c['nom'] + '"', 'page_size': 20}) or {}
+    return [{'url': x['url'], 'w': x.get('width') or 0, 'h': x.get('height') or 0, 'src': 'openverse ' + (x.get('source') or ''), 'sur': False, 'titre': (x.get('title') or '')[:90]}
+            for x in r.get('results', []) if x.get('source') != 'wikimedia' and contient(x.get('title') or '', c)][:5]
+
+
+def deezer(c):
+    if not re.search(r'Star Academy|Nouvelle Star|The Voice|Popstars', c.get('emission', '')) or ' ' not in norm(c['nom']):
+        return []
+    r = get('https://api.deezer.com/search/artist', {'q': c['nom']}) or {}
+    return [{'url': x['picture_xl'], 'w': 1000, 'h': 1000, 'src': 'deezer', 'sur': True, 'titre': x['name']} for x in r.get('data', [])
+            if norm(x['name']) == norm(c['nom']) and '/artist//' not in x['picture_xl']][:1]
+
+
+def mesure(x):
+    """Taille réelle d'une image dont l'API ne dit rien (vignettes vidéo) + empreinte, pour écarter vides et doublons."""
+    from PIL import Image, ImageStat
+    f = os.path.join(CACHE, 'm-' + hashlib.sha1(x['url'].encode()).hexdigest() + '.json')
+    if os.path.exists(f):
+        m = json.load(open(f))
+    else:
+        try:
+            im = Image.open(io.BytesIO(get(x['url'], data=True))).convert('RGB')
+            g = list(im.convert('L').resize((8, 8)).getdata())
+            m = [*im.size, ImageStat.Stat(im.convert('L')).stddev[0], ''.join('1' if v > sum(g) / 64 else '0' for v in g)]
+        except Exception:
+            m = [0, 0, 0, '']
+        json.dump(m, open(f, 'w'))
+    return m
+
+
+def mesurees(L):
+    out, vues = [], []
+    for x in L:
+        if x['w']:
+            out.append(x)
+            continue
+        w, h, ecart, emp = mesure(x)
+        if min(w, h) < 250 or ecart < 12 or any(sum(p != q for p, q in zip(emp, v)) <= 4 for v in vues):
+            continue
+        vues.append(emp)
+        out.append({**x, 'w': w, 'h': h})
+    return out
 
 
 def note(x, c):
@@ -483,11 +531,14 @@ def note(x, c):
     if x['w'] and x['w'] > 2.2 * x['h']:
         n -= 45
     if x.get('logo'):
-        n -= 30 if c['type'] == 'émission' else 120
+        n += 80 if c['type'] == 'chaîne' else -30 if c['type'] == 'émission' else -120
     if cote < 300:
         n -= 60
     # l'image mise en avant est le bon sujet ; une image de catégorie ou d'article peut être un groupe ou un décor
-    if x['src'] in ('wikidata', 'wikipédia infobox', 'wikipédia page') or x['src'].startswith(('tvmaze poster', 'tmdb posters')):
+    if c['source'] == 'noms.txt' and not x['sur'] and c['type'] != 'émission':  # le titre qui cite aussi l'émission passe devant
+        em = [m for m in norm(c.get('emission', '')).split() if len(m) > 3]
+        n += 60 if em and all(m in norm(x['titre']).split() for m in em) else -60 if em else 0
+    if x['src'] in ('wikidata', 'wikipédia infobox', 'wikipédia page', 'deezer') or x['src'].startswith(('tvmaze poster', 'tmdb posters')):
         n += 50
     return n
 
@@ -495,17 +546,20 @@ def note(x, c):
 def images(a):
     cartes = load('liste.json') or sys.exit('lancer « liste » d’abord')
     R = load('candidats.json', {})
-    todo = [c for c in cartes if a.refaire or c['id'] not in R]
+    bonne = lambda c: any(x['sur'] and (not x.get('logo') or c['type'] in ('émission', 'chaîne')) and min(x['w'], x['h']) >= 350 for x in R[c['id']])
+    todo = [c for c in cartes if a.refaire or c['id'] not in R or a.faibles and not bonne(c)]
     # les noms ajoutés à la main passent en tête : ils ne doivent pas attendre la fin d'un essai court
     todo.sort(key=lambda c: c['source'] != 'noms.txt')
     todo = todo[:a.n] if a.n else todo
     # noms.txt : la page Wikipédia du même nom exact, si elle parle bien de télé. Une redirection vers l'émission
     # donnerait l'image de l'émission : seulement si le titre est le nom.
     sans = [c for c in todo if not c['titre']]
-    P = pages(FR, [c['nom'] for c in sans], prop='pageprops|description') if sans else {}
+    P = pages(FR, [c.get('page') or c['nom'] for c in sans], prop='pageprops|description') if sans else {}
     for c in sans:
-        p = P[c['nom']]
-        if p.get('pageid') and norm(nu(p['title'])) == norm(c['nom']) and 'disambiguation' not in p.get('pageprops', {}) and re.search(r't[ée]l[ée]|animat|candidat|acteur|com[ée]dien', p.get('description') or '', re.I):
+        p = P[c.get('page') or c['nom']]
+        # page donnée dans noms.txt = voulue ; sinon même titre, et une description qui va avec le type
+        sujet = r't[ée]l[ée]|animat|candidat|acteur|actrice|com[ée]dien|cuisini|chef|chanteu|danseu|humorist|journalist|mannequin|musicien|chor[ée]graph|producteur'
+        if p.get('pageid') and 'disambiguation' not in p.get('pageprops', {}) and (c.get('page') or norm(nu(p['title'])) == norm(c['nom']) and re.search(sujet if ' ' in norm(c['nom']) else r't[ée]l[ée]', p.get('description') or '', re.I)):
             c['titre'], c['q'] = p['title'], p.get('pageprops', {}).get('wikibase_item')
     refs = collections.defaultdict(list)  # id -> [(wiki, fichier, source, sûre)]
     E = entites([c['q'] for c in todo if c.get('q')])
@@ -547,7 +601,7 @@ def images(a):
                 p = {'list': 'search', 'srsearch': '"' + c['nom'] + '"' + ctx, 'srnamespace': 6, 'srlimit': 12}
             r = get(CO, {'action': 'query', **p, 'format': 'json', 'formatversion': 2})
             for m in (r or {}).get('query', {}).get('categorymembers' if cat else 'search', []):
-                if cat or contient(m['title'], c):
+                if (cat and c['type'] != 'chaîne') or contient(m['title'], c) and (c['type'] != 'chaîne' or 'logo' in m['title'].lower()):
                     L.append((CO, m['title'], 'commons catégorie' if cat else 'commons recherche', bool(cat)))
             if i % 10 == 0:
                 print('   commons', i, '/', len(todo), flush=True)
@@ -558,9 +612,12 @@ def images(a):
         L = [{**I[b][cle(n)], 'src': src, 'sur': sur} for b, n, src, sur in refs[c['id']] if cle(n) in I[b]]
         L += tvmaze(c, ent(c)) + tmdb(c, ent(c))
         if a.video or len([x for x in L if not x.get('logo') and (not x['w'] or min(x['w'], x['h']) >= 300)]) < 2:
-            L += dailymotion(c)
+            L += deezer(c) + (openverse(c) + dailymotion(c) if c['type'] != 'chaîne' else [])
             if c.get('alias'):  # nom d'usage à l'écran : le titre doit aussi citer l'émission (règle du prénom seul)
                 L += dailymotion({**c, 'nom': c['alias']})
+        if c.get('page') and c['type'] == 'personnage' and norm(nu(c['titre'])) != norm(c['nom']):
+            L = [{**x, 'sur': False} for x in L]  # page de l'émission : son logo n'est pas le personnage
+        L = mesurees(L)
         vus, out = set(), []
         for x in sorted(L, key=lambda x: -note(x, c)):
             k = norm(x['titre']) if 'wik' in x['src'] or 'commons' in x['src'] else x['url']
@@ -581,7 +638,7 @@ def images(a):
 
 # ───────────────────────────── étape 3 : Excel, CSV, page de choix
 def etoiles(cartes):
-    """Proposition seulement (c'est Hugo qui décide) : etoiles.txt, sinon 2 pour les plus vues et 1 pour le reste."""
+    """Proposition seulement (c'est Hugo qui décide) : etoiles.txt, sinon 2."""
     T = {}
     f = os.path.join(D, 'etoiles.txt')
     for l in open(f, encoding='utf8') if os.path.exists(f) else []:
@@ -596,7 +653,7 @@ def etoiles(cartes):
         g = 'E' if c['type'] == 'émission' else 'P'
         k = next((k for k in ((g, norm(c['nom'])), (g, norm(nu(c['nom'])))) if k in T), None)
         vues.add(k)
-        e = T.get(k) or ('2' if c['vues'] >= (2000 if g == 'E' else 10000) else '1')
+        e = T.get(k) or '2'
         c['etoiles'] = e if e in 'X=' else int(e)
     print('   etoiles.txt, absentes de la liste :', sorted(n for k, n in set(T) - vues))
 
@@ -628,6 +685,7 @@ def sortie(a):
         if c['etoiles'] == '=':
             deja.append([c['nom'], c['type'], c.get('emission', ''), '; '.join(j[:2]) or 'prévu dans un lot des oublis (5 ou 7)', '; '.join(x for x in rem if x)])
             continue
+        rem.append('image sans doute à coller à la main' if im is not None and c['source'] == 'noms.txt' and not any(x['sur'] for x in im) else '')
         rem.append('même nom en jeu, autre sujet : ' + '; '.join(j[:2]) if j else '')
         rows.append([c['etoiles'], c['nom'], c['type'], c.get('emission', ''), '; '.join(x for x in rem if x), etat, c.get('chaine', ''), c.get('presentateur', ''), c.get('debut', ''), c.get('fin', ''),
                      c['vues'], c['id'], 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(c['titre'].replace(' ', '_')) if c['titre'] else ''])
@@ -714,6 +772,7 @@ if __name__ == '__main__':
     ap.add_argument('--max', type=int, default=400, help='liste : nombre max d’émissions, et autant de personnes')
     ap.add_argument('--n', type=int, default=0, help='images : nombre de cartes à traiter, 0 = toutes')
     ap.add_argument('--video', action='store_true', help='images : toujours ajouter les vignettes Dailymotion')
+    ap.add_argument('--faibles', action='store_true', help='images : reprend les cartes sans vraie bonne image')
     ap.add_argument('--refaire', action='store_true', help='images : reprend les cartes déjà traitées')
     ap.add_argument('--catalogue', help='sortie : all.tsv de dump-tsv.mts, signale les cartes déjà en jeu')
     ap.add_argument('--ecraser', action='store_true', help='sortie : remplace tele.xlsx')
