@@ -3,7 +3,7 @@ import { regenOf } from '../src/core/abo';
 import { internalAction, internalMutation, internalQuery, query } from './_generated/server';
 import { internal } from './_generated/api';
 import type { Doc } from './_generated/dataModel';
-import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonKey, seasonReward, seasonStandings, SEASON_TIES } from '../src/core/seasons';
+import { SEASON0_KEY, SEASON0_PLAYER_PACKS, SEASON_CLOSE_AT, seasonKey, seasonReward, seasonStandings, SEASON_TIES } from '../src/core/seasons';
 
 /**
  * (11/11, chantier ouvertures-saisons) SAISONS MENSUELLES DU CLASSEMENT — règles : src/core/seasons.ts.
@@ -40,8 +40,11 @@ export const board = query({
 export const status = internalQuery({
   args: { now: v.number() },
   handler: async (ctx, { now }) => {
+    const cur = seasonKey(now);
     const open = await ctx.db.query('seasons').withIndex('by_status', (q) => q.eq('status', 'open')).first();
-    return { rollover: !!open && open.key < seasonKey(now) };
+    if (open) return { rollover: open.key < cur || now >= (SEASON_CLOSE_AT[open.key] ?? Infinity) };
+    // creux après une clôture avancée : la saison suivante s'ouvre sur des lignes fraîches
+    return { rollover: !(await ctx.db.query('seasons').withIndex('by_key', (q) => q.eq('key', cur)).first()) };
   },
 });
 
@@ -58,7 +61,9 @@ export const advance = internalMutation({
       await ctx.db.insert('seasons', { key: cur, status: 'open', startAt: now, bases: rows.map(baseOf) });
       return { action: 'opened' as const, key: cur };
     }
-    if (open.key >= cur) {
+    // fin du mois, ou clôture avancée (SEASON_CLOSE_AT : saison 0 figée le 30/11 à 22 h)
+    const monthOver = open.key < cur;
+    if (!monthOver && now < (SEASON_CLOSE_AT[open.key] ?? Infinity)) {
       // joueurs arrivés en cours de saison : leur point de départ = maintenant
       const have = new Set(open.bases.map((b) => b.userId as string));
       const add = rows.filter((r) => !have.has(r.userId)).map(baseOf);
@@ -100,10 +105,11 @@ export const advance = internalMutation({
       results.push({ userId: u._id, name: s.name, ...(s.avatarUrl ? { avatarUrl: s.avatarUrl } : {}), rank, gained: s.gained, packs: s.packs, boosters, ...(god ? { god } : {}) });
     }
     await ctx.db.patch(open._id, { status: 'closed', closedAt: now, results });
-    await ctx.db.insert('seasons', { key: cur, status: 'open', startAt: now, bases: rows.map(baseOf) });
+    // clôture avancée : la suivante s'ouvre au changement de mois (branche `!open`), sur les lignes de ce moment-là
+    if (monthOver) await ctx.db.insert('seasons', { key: cur, status: 'open', startAt: now, bases: rows.map(baseOf) });
     // (30/11) saison 0 figée : le récap de chaque joueur (« Wrapped », convex/seasonRecap.ts) se calcule dans la foulée
     if (open.key === SEASON0_KEY) await ctx.scheduler.runAfter(0, internal.seasonRecap.build, { key: open.key });
-    return { action: 'closed' as const, key: open.key, next: cur, rewarded: results.length };
+    return { action: 'closed' as const, key: open.key, next: monthOver ? cur : null, rewarded: results.length };
   },
 });
 

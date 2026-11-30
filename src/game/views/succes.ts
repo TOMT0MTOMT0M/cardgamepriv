@@ -22,6 +22,7 @@ import { fmtDate } from '../../core/i18n';
 import { titleBadge } from '../titleBadges';
 import { BADGE_ART, CS, medaillon } from '../badgeArt';
 import type { TitleRaceRow } from '../ecoExtras';
+import { famCards } from '../../core/wishFams';
 
 /**
  * (V3, 30/11, retours Hugo) médaillon d'une échelle de succès : le symbole du badge du jeu le plus proche de sa
@@ -99,6 +100,7 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
         <button class="btn-primary sc-claim" hidden></button>
       </div>
       <div class="sc-recap" role="status" hidden></div>
+      <div class="sc-bar" data-in="albums" hidden><div class="seg ut-filters" aria-label="${t('ut.filterA')}"><button data-uf="all" class="on" aria-pressed="true">${t('sc.all')}</button><button data-uf="lead" aria-pressed="false">${t('ut.fLead')}</button><button data-uf="want" aria-pressed="false">${t('ut.fWant')}</button></div></div>
       <section class="ut-sec" data-in="albums" aria-label="${t('ut.sec')}" hidden></section>
       <section class="sc-primes" data-in="albums" id="primes" aria-label="${t('sc.primesA')}" hidden></section>
       <div class="sc-grid" data-in="normal"></div>
@@ -347,11 +349,24 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
    */
   const titlesEl = el.querySelector<HTMLElement>('.ut-sec')!;
   const CROWN = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M3.5 8.5l4.2 3.6L12 5l4.3 7.1 4.2-3.6-1.7 9.5H5.2z" fill="currentColor"/></svg>';
+  /**
+   * (30/11, demande de Hugo) FILTRES des succès d'albums : « En tête » (titre à moi, ou titre libre dont je mène la
+   * course) et « ♥ Je veux » (titres dont l'ensemble croise un album / une famille de mes envies, src/core/wishFams.ts).
+   */
+  let utFilter: 'all' | 'lead' | 'want' = 'all';
+  el.querySelectorAll<HTMLButtonElement>('.ut-filters button').forEach((b) =>
+    b.addEventListener('click', () => {
+      utFilter = b.dataset.uf as typeof utFilter;
+      el.querySelectorAll<HTMLButtonElement>('.ut-filters button').forEach((x) => (x.classList.toggle('on', x === b), x.setAttribute('aria-pressed', String(x === b))));
+      renderTitles();
+    }),
+  );
   function renderTitles() {
     const me = backend.state.user?.id;
     const owned = new Set(backend.state.collection.map((c) => c.cardId));
     titlesEl.innerHTML = `<div class="ut-sec-h"><b>${t('ut.sec')}</b><span>${t('ut.secD')}</span></div><div class="ut-grid"></div>`;
     const grid = titlesEl.querySelector<HTMLElement>('.ut-grid')!;
+    const wish = utFilter === 'want' ? new Set(backend.state.wishFams.flatMap((k) => famCards(k).map((c) => c.id))) : null;
     // (30/11, Tom) du PLUS accompli au moins accompli : titre à moi d'abord, puis mon % de cartes de l'album
     const order = UNIQUE_TITLES.map((ut) => {
       const pr = uniqueTitleProgress(ut, owned);
@@ -362,14 +377,16 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       const set = uniqueTitleSet(ut);
       const by = holderOf(ut.id);
       const mine = !!by && by.userId === me;
+      // (V3, 30/11, retours Hugo) titre libre : qui mène la course (tout le club) ; moi si j'ai au moins autant que lui
+      const lead = race?.get(ut.id);
+      const meLead = !!race && pr.have > 0 && (!lead || lead.userId === me || pr.have > lead.have);
+      if (utFilter === 'lead' && !mine && (by || !meLead)) continue;
+      if (wish && !set?.cards.some((c) => wish.has(c.id))) continue;
       const ready = !by && pr.done;
       const c = h('article', `ut-card ${by ? (mine ? 'mine' : 'taken') : 'free'}${ready ? ' ready' : ''}`);
       c.style.setProperty('--ut', ut.tint);
       const setName = esc(set?.label ?? '');
-      // (V3, 30/11, retours Hugo) titre libre : qui mène la course (tout le club) ; moi si j'ai au moins autant que lui
-      const lead = race?.get(ut.id);
       const total = pr.total || lead?.total || 0;
-      const meLead = !!race && pr.have > 0 && (!lead || lead.userId === me || pr.have > lead.have);
       const leadHtml = meLead
         ? `<span class="ut-lead is-me">${CROWN}<span>${t('ut.leadMe', { pct: pctOf(pr.have, total) })}</span></span>`
         : lead
@@ -383,6 +400,7 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       c.querySelector<HTMLElement>('.ut-claim')?.addEventListener('click', (e) => void claimTitle(ut, e.currentTarget as HTMLElement));
       grid.append(c);
     }
+    if (!grid.childElementCount && utFilter !== 'all') grid.innerHTML = `<div class="muted">${t(utFilter === 'lead' ? 'ut.noLead' : 'ut.noWant')}</div>`;
   }
   async function claimTitle(ut: UniqueTitle, btn: HTMLElement) {
     try {

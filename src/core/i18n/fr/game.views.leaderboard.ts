@@ -17,6 +17,7 @@ export const fr = {
   'lb.others': 'les autres',
   'lb.played': '{packs} dès une carte gagnée',
   'lb.firstSoon': 'La première saison démarre dans l’heure : à partir de là, chaque carte différente gagnée compte.',
+  'lb.nextSoon': 'La saison est terminée. La suivante démarre dans {t} : à partir de là, chaque carte différente gagnée compte.',
   'lb.past': 'Saisons passées',
   'lb.noPast': 'Aucune saison terminée pour l’instant : le premier podium sera gravé ici à la fin du mois.',
   'lb.seasonOf': 'Saison {s}',

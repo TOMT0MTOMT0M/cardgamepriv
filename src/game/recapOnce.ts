@@ -2,7 +2,8 @@ import type { GameBackend } from './backend';
 
 /**
  * (30/11, demande de Tom) RÉCAP DE LA SAISON 0 montré D'OFFICE une fois par joueur (marqué vu côté serveur : un seul
- * passage, quel que soit l'appareil), à sa première visite après la clôture de la saison (minuit le 1er décembre).
+ * passage, quel que soit l'appareil), à sa première visite après la clôture de la saison (30/11 22 h depuis v3.0.4,
+ * SEASON_CLOSE_AT).
  * Jamais au milieu de la connexion, d'une ouverture ou d'une visite guidée (la visite des nouveautés V3 passe d'abord).
  * Récap pas encore calculé (page ouverte avant minuit) : on redemande de temps en temps. `?recap` : le revoir (test).
  */

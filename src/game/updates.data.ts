@@ -39,22 +39,22 @@ export const ANNOUNCE_ID = 'v3-0-2026-11-30';
 
 export const UPDATES: UpdateMonth[] = [
   {
-    month: 'Décembre 2026',
+    month: 'Novembre 2026',
     entries: [
       {
-        // (30/11, demande de Tom) récap de la saison 0 (« Wrapped ») + saison figée à minuit pile
-        date: '1er déc.', title: '🏁 Ton récap de la saison 0', tag: 'nouveau',
+        // (30/11, v3.0.4, demande de Hugo) filtres des succès d'albums
+        date: '30 nov.', title: '♛ Succès d’albums : deux filtres', tag: 'amélioré',
+        points: ['♛ Dans Succès → Succès d’albums : « En tête » montre les titres que tu as déjà ou dont tu mènes la course, « ♥ Je veux » ceux de tes albums voulus.'],
+      },
+      {
+        // (30/11, demande de Tom) récap de la saison 0 (« Wrapped ») ; (v3.0.4, Hugo) saison figée à 22 h, la 1 à minuit
+        date: '30 nov.', title: '🏁 Ton récap de la saison 0', tag: 'nouveau',
         points: [
-          '🏁 La saison 0 est terminée : classement figé à minuit pile, récompenses données. La saison 1 commence, tout le monde repart à zéro au classement de la saison.',
+          '🏁 La saison 0 est terminée : classement figé le 30 novembre à 22 h, récompenses données. La saison 1 commence à minuit : tout le monde repart à zéro au classement de la saison (entre 22 h et minuit, rien ne compte).',
           '🎞️ Ton récap de la saison 0 s’ouvre une fois tout seul : ton classement, tes boosters ouverts, tes jours de jeu, tes 6★, ta plus belle carte et le reste, en quelques écrans.',
           '👤 Tu peux le revoir quand tu veux depuis ton profil (« Récap saison 0 »).',
         ],
       },
-    ],
-  },
-  {
-    month: 'Novembre 2026',
-    entries: [
       {
         // (30/11, sortie de la V3 à 22 h) annonce mise en avant, ouverte une fois chez chacun (ANNOUNCE_ID)
         date: '30 nov.', title: '🎄 Version 3 : la mise à jour de Noël', tag: 'nouveau', featured: true,
