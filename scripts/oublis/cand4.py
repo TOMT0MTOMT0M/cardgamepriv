@@ -1,0 +1,28 @@
+# album : 'etoiles nom;...'
+C = {
+'tennis': "6 Carlos Alcaraz;6 Jannik Sinner;5 Daniil Medvedev;5 Alexander Zverev;4 Stefanos Tsitsipas;5 Iga Świątek;5 Aryna Sabalenka;4 Coco Gauff;5 Naomi Osaka;3 Elena Rybakina;4 Ugo Humbert;3 Corentin Moutet;4 Arthur Fils;4 Loïs Boisson;5 Nick Kyrgios;3 Dominic Thiem;6 Björn Borg;5 Boris Becker;5 Stefan Edberg;4 Mats Wilander;3 Patrick Rafter;4 Henri Leconte;4 Ilie Năstase;4 Gustavo Kuerten;4 Arthur Ashe;3 Guillermo Vilas;5 Yannick Noah;4 Rod Laver;4 Holger Rune;4 Taylor Fritz;3 Casper Ruud;3 Andrey Rublev;3 Ben Shelton;4 Emma Raducanu;3 Jack Draper;3 Giovanni Mpetshi Perricard;3 Jasmine Paolini;3 Mirra Andreeva;3 Jessica Pegula;3 Lucas Pouille",
+'formule-1': "6 Charles Leclerc;6 Lando Norris;5 George Russell;5 Oscar Piastri;5 Pierre Gasly;5 Esteban Ocon;4 Carlos Sainz Jr.;4 Isack Hadjar;3 Alexander Albon;3 Lance Stroll;3 Yuki Tsunoda;4 Kimi Antonelli;2 Oliver Bearman;2 Franco Colapinto;5 Gilles Villeneuve;5 James Hunt;4 Nelson Piquet;3 François Cevert;3 Jochen Rindt;3 Didier Pironi;4 Jules Bianchi;3 Kevin Magnussen",
+'moto': "4 Jorge Martín;3 Pedro Acosta;3 Barry Sheene;3 Max Biaggi;4 Francesco Bagnaia;4 Marc Márquez;4 Johann Zarco",
+'rallye': "5 Kalle Rovanperä;5 Sébastien Loeb;5 Sébastien Ogier;4 Michèle Mouton;4 Colin McRae;3 Ott Tänak;3 Thierry Neuville;3 Walter Röhrl;3 Ari Vatanen",
+'basketball': "6 Anthony Edwards;5 Joel Embiid;5 Ja Morant;5 Zion Williamson;5 Cooper Flagg;4 Trae Young;4 Tyrese Haliburton;4 Jalen Brunson;3 Paolo Banchero;4 Bilal Coulibaly;4 Zaccharie Risacher;4 Guerschon Yabusele;5 Caitlin Clark;3 Angel Reese;3 A'ja Wilson;3 Bam Adebayo;3 Jaylen Brown;3 Pascal Siakam;3 Alperen Şengün;3 LaMelo Ball;3 Chet Holmgren;3 Cade Cunningham;3 Tyrese Maxey;4 Alexandre Sarr;5 Allen Iverson;4 Shai Gilgeous-Alexander",
+'rugby': "4 Matthieu Jalibert;5 Louis Bielle-Biarrey;4 Grégory Alldritt;3 Uini Atonio;3 Charles Ollivon;3 François Cros;3 Thibaud Flament;4 Julien Marchand;3 Cyril Baille;3 Maxime Lucu;3 Peato Mauvaka;3 Emmanuel Meafou;4 Siya Kolisi;4 Eben Etzebeth;3 Maro Itoje;3 Ardie Savea;3 Aaron Smith;3 Finn Russell",
+'football-americain': "6 Patrick Mahomes;5 Travis Kelce;4 Lamar Jackson;4 Josh Allen;3 Lawrence Taylor;4 Kansas City Chiefs;4 Dallas Cowboys;4 New England Patriots;4 San Francisco 49ers;3 Green Bay Packers;3 Philadelphia Eagles;3 Pittsburgh Steelers;3 Miami Dolphins;3 Las Vegas Raiders;3 New York Giants;3 Chicago Bears;3 Seattle Seahawks;2 Denver Broncos;2 Buffalo Bills;2 Baltimore Ravens;2 Los Angeles Rams;2 New Orleans Saints;2 Tampa Bay Buccaneers;2 New York Jets;2 Minnesota Vikings;2 Detroit Lions;1 Atlanta Falcons;1 Arizona Cardinals;1 Carolina Panthers;1 Cincinnati Bengals;1 Cleveland Browns;1 Houston Texans;1 Indianapolis Colts;1 Jacksonville Jaguars;1 Tennessee Titans;1 Los Angeles Chargers;1 Washington Commanders",
+'hockey-sur-glace': "5 Connor McDavid;4 Nathan MacKinnon;3 Auston Matthews;3 Leon Draisaitl",
+'baseball': "3 Mike Trout;3 Mookie Betts;3 Juan Soto;4 Shohei Ohtani",
+'mma': "5 Ilia Topuria;3 Alexander Volkanovski;5 Islam Makhachev;6 Francis Ngannou;5 Ciryl Gane;4 Benoît Saint Denis;4 Nassourdine Imavov;3 Max Holloway;3 Justin Gaethje;4 Khamzat Chimaev;3 Sean O'Malley;3 Tom Aspinall;3 Stipe Miocic;4 Fedor Emelianenko;3 Valentina Shevchenko;3 Kamaru Usman;4 Cédric Doumbé",
+'judo': "4 Shirine Boukli;4 Joan-Benjamin Gaba;4 Hifumi Abe;3 Uta Abe",
+'natation': "6 Léon Marchand;3 David Popovici;3 Summer McIntosh;3 Caeleb Dressel;3 Maxime Grousset",
+'athletisme': "4 Noah Lyles;3 Sydney McLaughlin-Levrone;3 Jakob Ingebrigtsen;3 Marcell Jacobs;3 Sha'Carri Richardson;3 Sasha Zhoya;3 Jimmy Gressier;4 Dick Fosbury",
+'cyclisme': "5 Jonas Vingegaard;3 Tom Pidcock",
+'patinage-artistique': "4 Guillaume Cizeron;3 Gabriella Papadakis;4 Surya Bonaly",
+'tennis-de-table': "3 Ma Long;3 Hugo Calderano;3 Alexis Lebrun;4 Félix Lebrun",
+'badminton': "2 An Se-young",
+'golf': "3 Scottie Scheffler;2 Jon Rahm;2 Bryson DeChambeau;2 Collin Morikawa",
+'skateboard': "2 Yuto Horigome",
+'surf': "4 Kauli Vaast",
+'gymnastique': "3 Rebeca Andrade;4 Kaylia Nemour",
+'handball': "3 Mathias Gidsel;3 Dika Mem",
+'biathlon': "4 Lou Jeanmonnot;4 Éric Perrot;3 Émilien Jacquelin",
+'echecs': "3 Gukesh Dommaraju;4 Alireza Firouzja;3 Hikaru Nakamura;4 Magnus Carlsen;3 Judit Polgár",
+}
+ALIAS = {'Gukesh Dommaraju': ['gukesh d', 'd gukesh', 'gukesh'], 'Carlos Sainz Jr.': ['carlos sainz'], 'Alexander Albon': ['alex albon'], 'Kimi Antonelli': ['andrea kimi antonelli'], 'Marcell Jacobs': ['lamont marcell jacobs'], 'Sydney McLaughlin-Levrone': ['sydney mclaughlin'], 'Siya Kolisi': ['siyamthanda kolisi'], 'Washington Commanders': ['washington redskins'], 'Las Vegas Raiders': ['oakland raiders']}
