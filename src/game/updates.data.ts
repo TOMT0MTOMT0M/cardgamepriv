@@ -61,6 +61,13 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🦸 35 héros retrouvent leur album', tag: 'nouveau',
+        points: [
+          '🌟 8 en 6★ : Aladdin, Scar, Olaf, l’Âne, Tom, Picsou, Lucy (Elfen Lied) et Hannibal Lecter.',
+          '🎬 Aussi : Jafar, le Chat Potté, le Capitaine Crochet, la Fée Clochette, Pluto, Bob le bricoleur, Samouraï Jack, Raphael, la Team Rocket, Tyson et Kai…',
+        ],
+      },
+      {
         date: '30 nov.', title: '⚽ 95 footballeurs rejoignent le Sport', tag: 'nouveau',
         points: [
           '🌟 Yamal, Haaland, Bellingham, Vinícius Júnior, Pedri, Rodri, Hakimi, Donnarumma, Olise, Musiala, Barcola, Zaïre-Emery, Saliba, Maignan…',

@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 637 étoiles · 17 noms · 36 albums déplacés · 2429 cartes déplacées · 848 nouvelles cartes · 215 retirées (58 transférées à leur double)
+ * 637 étoiles · 17 noms · 36 albums déplacés · 2429 cartes déplacées · 883 nouvelles cartes · 215 retirées (58 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -4075,4 +4075,39 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["ghibli", "pop-hayao-miyazaki", "Hayao Miyazaki", 6, "hayao-miyazaki-r2611252257.jpg", "c"],
   ["ghibli", "pop-isao-takahata", "Isao Takahata", 4, "isao-takahata.jpg", "c"],
   ["ghibli", "pop-joe-hisaishi", "Joe Hisaishi", 4, "joe-hisaishi.jpg", "c"],
+  ["aladdin", "pop-aladdin-aladdin", "Aladdin", 6, "aladdin-aladdin.jpg", "c"],
+  ["aladdin", "pop-jafar", "Jafar", 5, "jafar.jpg", "c"],
+  ["beyblade", "pop-kai-hiwatari", "Kai Hiwatari", 4, "kai-hiwatari.jpg", "c"],
+  ["beyblade", "pop-tyson-granger", "Tyson Granger", 4, "tyson-granger.jpg", "c"],
+  ["blanche-neige", "pop-la-mechante-reine", "La Méchante Reine", 4, "la-mechante-reine.jpg", "c"],
+  ["bob-le-bricoleur", "pop-bob-le-bricoleur", "Bob le bricoleur", 5, "bob-le-bricoleur.jpg", "c"],
+  ["elfen-lied", "pop-lucy-elfen-lied", "Lucy", 6, "lucy-elfen-lied.jpg", "c"],
+  ["elfen-lied", "pop-nana-elfen-lied", "Nana", 4, "nana-elfen-lied.jpg", "c"],
+  ["elfen-lied", "pop-yuka-elfen-lied", "Yuka", 3, "yuka-elfen-lied.jpg", "c"],
+  ["evangelion", "pop-mari-makinami", "Mari Makinami", 4, "mari-makinami.jpg", "c"],
+  ["hannibal", "pop-hannibal-lecter-hannibal", "Hannibal Lecter", 6, "hannibal-lecter-hannibal.jpg", "c"],
+  ["la-belle-et-la-bete", "pop-gaston-la-belle-et-la-bete", "Gaston", 4, "gaston-la-belle-et-la-bete.jpg", "c"],
+  ["la-reine-des-neiges", "pop-olaf-la-reine-des-neiges", "Olaf", 6, "olaf-la-reine-des-neiges.jpg", "c"],
+  ["le-monde-de-nemo", "pop-marin-le-monde-de-nemo", "Marin", 5, "marin-le-monde-de-nemo.jpg", "c"],
+  ["le-monde-magique-de-disney", "pop-picsou-le-monde-magique-de-disney", "Picsou", 6, "picsou-le-monde-magique-de-disney.jpg", "c"],
+  ["le-monde-magique-de-disney", "pop-pluto-le-monde-magique-de-disney", "Pluto", 5, "pluto-le-monde-magique-de-disney.jpg", "c"],
+  ["le-roi-lion", "pop-scar-le-roi-lion", "Scar", 6, "scar-le-roi-lion.jpg", "c"],
+  ["peter-pan", "pop-capitaine-crochet-peter-pan", "Capitaine Crochet", 5, "capitaine-crochet-peter-pan.jpg", "c"],
+  ["peter-pan", "pop-la-fee-clochette", "La Fée Clochette", 5, "la-fee-clochette.jpg", "c"],
+  ["pokemon-anime", "pop-james-pokemon-anime", "James", 5, "james-pokemon-anime.jpg", "c"],
+  ["pokemon-anime", "pop-jessie-pokemon-anime", "Jessie", 5, "jessie-pokemon-anime.jpg", "c"],
+  ["pokemon-anime", "pop-miaouss-pokemon-anime", "Miaouss", 5, "miaouss-pokemon-anime.jpg", "c"],
+  ["pokemon-anime", "pop-pierre-pokemon-anime", "Pierre", 5, "pierre-pokemon-anime.jpg", "c"],
+  ["samurai-jack", "pop-samourai-jack", "Samouraï Jack", 5, "samourai-jack.jpg", "c"],
+  ["scooby-doo", "pop-fred-jones-scooby-doo", "Fred Jones", 4, "fred-jones-scooby-doo.jpg", "c"],
+  ["shrek", "pop-l-ane", "L'Âne", 6, "l-ane.jpg", "c"],
+  ["shrek", "pop-le-chat-potte-shrek", "Le Chat Potté", 5, "le-chat-potte-shrek.jpg", "c"],
+  ["teen-titans", "pop-raven-teen-titans", "Raven", 4, "raven-teen-titans.jpg", "c"],
+  ["teen-titans", "pop-robin-teen-titans", "Robin", 4, "robin-teen-titans.jpg", "c"],
+  ["teen-titans", "pop-changelin-teen-titans", "Changelin", 3, "changelin-teen-titans.jpg", "c"],
+  ["teen-titans", "pop-cyborg-teen-titans", "Cyborg", 3, "cyborg-teen-titans.jpg", "c"],
+  ["tom-et-jerry", "pop-tom-tom-et-jerry", "Tom", 6, "tom-tom-et-jerry.jpg", "c"],
+  ["tortues-ninja", "pop-raphael-tortues-ninja", "Raphael", 5, "raphael-tortues-ninja.jpg", "c"],
+  ["tortues-ninja", "pop-shredder-tortues-ninja", "Shredder", 4, "shredder-tortues-ninja.jpg", "c"],
+  ["vice-versa", "pop-anxiete-vice-versa", "Anxiété", 3, "anxiete-vice-versa.jpg", "c"],
 ];
