@@ -61,6 +61,13 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🖼️ 106 cartes changent d’image', tag: 'corrigé',
+        points: [
+          '🆕 48 cartes qui n’avaient que leur nom ont enfin leur illustration : Jack Skellington, Shin, Rumi, Winnie l’ourson, le Gundam…',
+          '✨ 58 autres ont une plus belle image, en pleine carte : Gray Fullbuster, Nathan Drake, Léon S. Kennedy, Pluto, Romário, Jennifer Aniston…',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎮 84 héros réclamés arrivent', tag: 'nouveau',
         points: [
           '🕹️ Jeux vidéo : Warhammer, Final Fantasy, Elden Ring, Bloodborne (nouvel album), Cyberpunk, Hades, Red Dead…',

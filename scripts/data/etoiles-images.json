@@ -4260,9 +4260,9 @@
 "src": "lot3-heros"
 },
 "pop-la-mechante-reine": {
-"file": "la-mechante-reine.jpg",
+"file": "la-mechante-reine-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-la-mechante-reine.jpg"
 },
 "pop-bob-le-bricoleur": {
 "file": "bob-le-bricoleur.jpg",
@@ -4305,9 +4305,9 @@
 "src": "lot3-heros"
 },
 "pop-marin-le-monde-de-nemo": {
-"file": "marin-le-monde-de-nemo.jpg",
+"file": "marin-le-monde-de-nemo-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-marin-le-monde-de-nemo.jpg"
 },
 "pop-picsou-le-monde-magique-de-disney": {
 "file": "picsou-le-monde-magique-de-disney.jpg",
@@ -4315,9 +4315,9 @@
 "src": "lot3-heros"
 },
 "pop-pluto-le-monde-magique-de-disney": {
-"file": "pluto-le-monde-magique-de-disney.jpg",
+"file": "pluto-le-monde-magique-de-disney-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-pluto-le-monde-magique-de-disney.jpg"
 },
 "pop-scar-le-roi-lion": {
 "file": "scar-le-roi-lion.jpg",
@@ -4325,14 +4325,14 @@
 "src": "lot3-heros"
 },
 "pop-capitaine-crochet-peter-pan": {
-"file": "capitaine-crochet-peter-pan.jpg",
+"file": "capitaine-crochet-peter-pan-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-capitaine-crochet-peter-pan.jpg"
 },
 "pop-la-fee-clochette": {
-"file": "la-fee-clochette.jpg",
+"file": "la-fee-clochette-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-la-fee-clochette.jpg"
 },
 "pop-james-pokemon-anime": {
 "file": "james-pokemon-anime.jpg",
@@ -4375,24 +4375,24 @@
 "src": "lot3-heros"
 },
 "pop-raven-teen-titans": {
-"file": "raven-teen-titans.jpg",
+"file": "raven-teen-titans-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-raven-teen-titans.jpg"
 },
 "pop-robin-teen-titans": {
-"file": "robin-teen-titans.jpg",
+"file": "robin-teen-titans-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-robin-teen-titans.jpg"
 },
 "pop-changelin-teen-titans": {
-"file": "changelin-teen-titans.jpg",
+"file": "changelin-teen-titans-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-changelin-teen-titans.jpg"
 },
 "pop-cyborg-teen-titans": {
-"file": "cyborg-teen-titans.jpg",
+"file": "cyborg-teen-titans-r2611301840.jpg",
 "art": "c",
-"src": "lot3-heros"
+"src": "reillustre:pop-cyborg-teen-titans.jpg"
 },
 "pop-tom-tom-et-jerry": {
 "file": "tom-tom-et-jerry.jpg",
@@ -4460,9 +4460,9 @@
 "src": "lot7-monde"
 },
 "geo-tokyo-disneyland": {
-"file": "geo-tokyo-disneyland.jpg",
-"art": "i",
-"src": "lot7-monde"
+"file": "geo-tokyo-disneyland-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-tokyo-disneyland.jpg"
 },
 "geo-gardaland": {
 "file": "geo-gardaland.jpg",
@@ -4605,9 +4605,9 @@
 "src": "lot7-monde"
 },
 "geo-ibiza": {
-"file": "geo-ibiza.jpg",
+"file": "geo-ibiza-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-ibiza.jpg"
 },
 "geo-la-rochelle": {
 "file": "geo-la-rochelle.jpg",
@@ -4710,24 +4710,24 @@
 "src": "lot7-monde"
 },
 "geo-cuzco": {
-"file": "geo-cuzco.jpg",
+"file": "geo-cuzco-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-cuzco.jpg"
 },
 "geo-bali": {
-"file": "geo-bali.jpg",
+"file": "geo-bali-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-bali.jpg"
 },
 "geo-bora-bora": {
-"file": "geo-bora-bora.jpg",
+"file": "geo-bora-bora-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-bora-bora.jpg"
 },
 "geo-tahiti": {
-"file": "geo-tahiti.jpg",
+"file": "geo-tahiti-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-tahiti.jpg"
 },
 "ard-bourg-saint-andeol": {
 "file": "ard-bourg-saint-andeol.jpg",
@@ -4810,9 +4810,9 @@
 "src": "lot7-monde"
 },
 "miam-haribo": {
-"file": "miam-haribo.jpg",
+"file": "miam-haribo-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-haribo.jpg"
 },
 "miam-apericube": {
 "file": "miam-apericube.jpg",
@@ -4845,9 +4845,9 @@
 "src": "lot7-monde"
 },
 "miam-vin-rose": {
-"file": "miam-vin-rose.jpg",
+"file": "miam-vin-rose-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-vin-rose.jpg"
 },
 "miam-absinthe": {
 "file": "miam-absinthe.jpg",
@@ -4895,14 +4895,14 @@
 "src": "lot7-monde"
 },
 "miam-pomme-de-terre": {
-"file": "miam-pomme-de-terre.jpg",
+"file": "miam-pomme-de-terre-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-pomme-de-terre.jpg"
 },
 "miam-tomate": {
-"file": "miam-tomate.jpg",
+"file": "miam-tomate-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-tomate.jpg"
 },
 "miam-abricot": {
 "file": "miam-abricot.jpg",
@@ -4935,9 +4935,9 @@
 "src": "lot7-monde"
 },
 "miam-concombre": {
-"file": "miam-concombre.jpg",
+"file": "miam-concombre-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-concombre.jpg"
 },
 "miam-courgette": {
 "file": "miam-courgette.jpg",
@@ -4970,9 +4970,9 @@
 "src": "lot7-monde"
 },
 "miam-oignon": {
-"file": "miam-oignon.jpg",
+"file": "miam-oignon-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-oignon.jpg"
 },
 "miam-poire": {
 "file": "miam-poire.jpg",
@@ -5000,9 +5000,9 @@
 "src": "lot7-monde"
 },
 "miam-betterave": {
-"file": "miam-betterave.jpg",
+"file": "miam-betterave-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-betterave.jpg"
 },
 "miam-chou-fleur": {
 "file": "miam-chou-fleur.jpg",
@@ -5015,9 +5015,9 @@
 "src": "lot7-monde"
 },
 "miam-durian": {
-"file": "miam-durian.jpg",
+"file": "miam-durian-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-durian.jpg"
 },
 "miam-figue": {
 "file": "miam-figue.jpg",
@@ -5055,14 +5055,14 @@
 "src": "lot7-monde"
 },
 "miam-radis": {
-"file": "miam-radis.jpg",
+"file": "miam-radis-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-radis.jpg"
 },
 "miam-epinard": {
-"file": "miam-epinard.jpg",
+"file": "miam-epinard-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:miam-epinard.jpg"
 },
 "miam-chou-de-bruxelles": {
 "file": "miam-chou-de-bruxelles.jpg",
@@ -5165,9 +5165,9 @@
 "src": "lot7-monde"
 },
 "geo-orient-express": {
-"file": "geo-orient-express.jpg",
+"file": "geo-orient-express-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-orient-express.jpg"
 },
 "geo-queen-mary-2": {
 "file": "geo-queen-mary-2.jpg",
@@ -5180,9 +5180,9 @@
 "src": "lot7-monde"
 },
 "geo-spirit-of-st-louis": {
-"file": "geo-spirit-of-st-louis.jpg",
+"file": "geo-spirit-of-st-louis-r2611301840.jpg",
 "art": "c",
-"src": "lot7-monde"
+"src": "reillustre:geo-spirit-of-st-louis.jpg"
 },
 "geo-spitfire": {
 "file": "geo-spitfire.jpg",
@@ -5610,9 +5610,9 @@
 "src": "lot6-albums"
 },
 "pop-cesar": {
-"file": "cesar.jpg",
+"file": "cesar-r2611301840.jpg",
 "art": "c",
-"src": "lot6-albums"
+"src": "reillustre:pop-cesar.jpg"
 },
 "pop-koba": {
 "file": "koba.jpg",
@@ -5635,19 +5635,19 @@
 "src": "lot6-albums"
 },
 "pop-monica-rambeau": {
-"file": "monica-rambeau.jpg",
+"file": "monica-rambeau-r2611301840.jpg",
 "art": "c",
-"src": "lot6-albums"
+"src": "reillustre:pop-monica-rambeau.jpg"
 },
 "pop-the-punisher": {
-"file": "the-punisher.jpg",
+"file": "the-punisher-r2611301840.jpg",
 "art": "c",
-"src": "lot6-albums"
+"src": "reillustre:pop-the-punisher.jpg"
 },
 "pop-billy-russo": {
-"file": "billy-russo.jpg",
+"file": "billy-russo-r2611301840.jpg",
 "art": "c",
-"src": "lot6-albums"
+"src": "reillustre:pop-billy-russo.jpg"
 },
 "jv-bioshock-persos-petite-sur": {
 "file": "bioshock-persos-petite-sur.jpg",
@@ -6068,5 +6068,175 @@
 "file": "sharko.jpg",
 "art": "c",
 "src": "futures-hugo"
+},
+"ard-antraigues-sur-volane": {
+"file": "ard-antraigues-sur-volane-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:ard-antraigues-sur-volane.jpg"
+},
+"ard-viviers": {
+"file": "ard-viviers-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:ard-viviers.jpg"
+},
+"geo-aqualand": {
+"file": "geo-aqualand-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-aqualand.jpg"
+},
+"geo-marineland": {
+"file": "geo-marineland-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-marineland.jpg"
+},
+"geo-plopsaland": {
+"file": "geo-plopsaland-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-plopsaland.jpg"
+},
+"geo-solex": {
+"file": "geo-solex-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-solex.jpg"
+},
+"geo-sous-marin-nautilus": {
+"file": "geo-sous-marin-nautilus-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:geo-sous-marin-nautilus.jpg"
+},
+"miam-ail": {
+"file": "miam-ail-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-ail.jpg"
+},
+"miam-avocat": {
+"file": "miam-avocat-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-avocat.jpg"
+},
+"miam-diabolo-menthe": {
+"file": "miam-diabolo-menthe-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-diabolo-menthe.jpg"
+},
+"miam-glenn-viel": {
+"file": "miam-glenn-viel-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-glenn-viel.jpg"
+},
+"miam-grenade": {
+"file": "miam-grenade-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-grenade.jpg"
+},
+"miam-jean-imbert": {
+"file": "miam-jean-imbert-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-jean-imbert.jpg"
+},
+"miam-martini": {
+"file": "miam-martini-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-martini.jpg"
+},
+"miam-orange": {
+"file": "miam-orange-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-orange.jpg"
+},
+"miam-paul-pairet": {
+"file": "miam-paul-pairet-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-paul-pairet.jpg"
+},
+"miam-peche": {
+"file": "miam-peche-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-peche.jpg"
+},
+"miam-salade": {
+"file": "miam-salade-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:miam-salade.jpg"
+},
+"pop-bambi": {
+"file": "bambi-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-bambi.jpg"
+},
+"pop-bob-moi-moche-et-mechant": {
+"file": "bob-moi-moche-et-mechant-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-bob-moi-moche-et-mechant.jpg"
+},
+"pop-bourriquet": {
+"file": "bourriquet-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-bourriquet.jpg"
+},
+"pop-coraline-jones": {
+"file": "coraline-jones-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-coraline-jones.jpg"
+},
+"pop-jack-skellington": {
+"file": "jack-skellington-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-jack-skellington.jpg"
+},
+"pop-kevin-moi-moche-et-mechant": {
+"file": "kevin-moi-moche-et-mechant-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-kevin-moi-moche-et-mechant.jpg"
+},
+"pop-porcinet": {
+"file": "porcinet-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-porcinet.jpg"
+},
+"pop-rumi-kpop-demon-hunters": {
+"file": "rumi-kpop-demon-hunters-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-rumi-kpop-demon-hunters.jpg"
+},
+"pop-rx-78-2-gundam": {
+"file": "rx-78-2-gundam-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-rx-78-2-gundam.jpg"
+},
+"pop-ryosuke-takahashi": {
+"file": "ryosuke-takahashi-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-ryosuke-takahashi.jpg"
+},
+"pop-shin-xin": {
+"file": "shin-xin-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-shin-xin.jpg"
+},
+"pop-stuart": {
+"file": "stuart-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-stuart.jpg"
+},
+"pop-tigrou": {
+"file": "tigrou-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-tigrou.jpg"
+},
+"pop-winnie-l-ourson": {
+"file": "winnie-l-ourson-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:pop-winnie-l-ourson.jpg"
+},
+"pop-terracid": {
+"file": "terracid-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:terracid.jpg"
+},
+"pop-caseoh": {
+"file": "caseoh-r2611301840.jpg",
+"art": "c",
+"src": "reillustre:caseOH.avif"
 }
 }

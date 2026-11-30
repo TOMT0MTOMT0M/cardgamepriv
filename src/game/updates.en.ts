@@ -26,6 +26,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🖼️ New artwork for 106 cards', tag: 'corrigé',
+        points: [
+          '🆕 48 cards that only showed their name now have artwork: Jack Skellington, Shin, Rumi, Winnie-the-Pooh, the Gundam…',
+          '✨ 58 others got a better full-card image: Gray Fullbuster, Nathan Drake, Leon S. Kennedy, Pluto, Romário, Jennifer Aniston…',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎮 84 requested heroes arrive', tag: 'nouveau',
         points: [
           '🕹️ Video games: Warhammer, Final Fantasy, Elden Ring, Bloodborne (new album), Cyberpunk, Hades, Red Dead…',
