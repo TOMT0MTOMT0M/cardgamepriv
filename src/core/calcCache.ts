@@ -60,9 +60,28 @@ async function through(buf: Uint8Array, stream: CompressionStream | Decompressio
   return new Uint8Array(await new Response(new Blob([buf as BlobPart]).stream().pipeThrough(stream)).arrayBuffer());
 }
 
+/**
+ * (relecture de l'audit perf, 30/11) Attente maximale d'une lecture. Les appelants ne lancent leur worker et leur délai
+ * de secours qu'APRÈS cette lecture : un Cache Storage qui ne répond jamais (stockage du site cassé ou saturé) les
+ * bloquait pour toute la session — reflets Pokébox noirs, préparation de l'ouverture jamais finie (`preloadNoise`),
+ * sons jamais cuits. Passé ce délai : `null`, on calcule comme sans cache (la lecture en retard est ignorée).
+ */
+const READ_PATIENCE_MS = 3000;
+
 /** Les morceaux rangés sous cette clé (vues sur un tampon à eux, alignées sur 8 octets), ou `null` : à calculer. */
 export async function calcGet(family: string, version: string, rest = ''): Promise<Uint8Array[] | null> {
   if (!enabled()) return null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((res) => {
+    timer = setTimeout(() => res(null), READ_PATIENCE_MS);
+  });
+  try {
+    return await Promise.race([read(family, version, rest), late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function read(family: string, version: string, rest: string): Promise<Uint8Array[] | null> {
   try {
     const r = await (await open()).match(keyOf(family, version, rest));
     if (!r) return null;

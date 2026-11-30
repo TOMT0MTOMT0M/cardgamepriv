@@ -672,6 +672,18 @@ const CREASE_VERSION = 'plis-v11'; // v10 (07/11) : surface lisse ondulée + ar�
 const CREASE_STORE = 'bebou-plis';
 const creaseKey = (ch: number, seed: number, kind: 'h' | 'n') => `/__plis/${CREASE_VERSION}-${CRW}x${CRH}-${Math.round(ch)}-s${seed}-${kind}.png`;
 type CreaseMaps = { c: HTMLCanvasElement; n: HTMLCanvasElement };
+/**
+ * (relecture de l'audit perf, 30/11) Ce cache SURVIT maintenant aux patchs (game/maj.ts, `hardUpdate(cible)`) : rien ne
+ * le vidait plus, et chaque CREASE_VERSION laissait toutes ses cartes sur le téléphone (2 PNG par sachet). Une fois par
+ * session, avant la première écriture, les clés d'une autre version ou d'une autre taille partent (comme `labelToCache`).
+ */
+let creaseSwept = false;
+async function creaseSweep(cache: Cache): Promise<void> {
+  if (creaseSwept) return;
+  creaseSwept = true;
+  const keep = `/__plis/${CREASE_VERSION}-${CRW}x${CRH}-`;
+  for (const k of await cache.keys()) if (!new URL(k.url).pathname.startsWith(keep)) void cache.delete(k);
+}
 async function creaseFromCache(ch: number, seed: number): Promise<CreaseMaps | null> {
   if (typeof caches === 'undefined' || typeof createImageBitmap === 'undefined') return null;
   const t0 = performance.now();
@@ -700,7 +712,10 @@ function creaseToCache(ch: number, seed: number, m: CreaseMaps): void {
       if (!blob) return;
       void caches
         .open(CREASE_STORE)
-        .then((cache) => cache.put(creaseKey(ch, seed, kind), new Response(blob, { headers: { 'content-type': 'image/png' } })))
+        .then(async (cache) => {
+          await creaseSweep(cache);
+          await cache.put(creaseKey(ch, seed, kind), new Response(blob, { headers: { 'content-type': 'image/png' } }));
+        })
         .catch(() => undefined);
     }, 'image/png');
   // (audit perf 28/11) copie prise TOUT DE SUITE : la toile est vidée dès son envoi au GPU, souvent avant le moment

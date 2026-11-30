@@ -50,6 +50,7 @@ Circuit de travail complet : `docs/V2.md`. Infra : `docs/INFRASTRUCTURE.md`.
 
 ## Pièges connus (déjà arrivés)
 - Images : une ré-illustration prend un NOUVEAU nom (`scripts/reillustrer.py`, suffixe `-rAAMMJJhhmm`) ; dessin des cartes changé → monter `bebou-cartes-vN` (`cardImages.ts`) ; plis changés → `CREASE_VERSION` (`pack.ts`) ; déchirure recuite → `BAKE_REV`. Sinon les joueurs gardent l'ancien rendu.
+- Caches de calcul (audit perf 28/11) : `bebou-calc`, `bebou-plis`, `bebou-nom-moule` SURVIVENT aux patchs (seul « Réparer » les vide). Recette changée → monter sa version : textures Pokébox `TEX_REV` (`pokeHolo/tex.ts`), bruit `NOISE_REV` (`tsl.ts`), nom moulé `LABEL_VERSION` et plis `CREASE_VERSION` (`pack.ts`), sons `SOUND_REV` (seul contrôlé, par `npm run test:sound`). Sinon l'ancien rendu reste chez les joueurs sans limite de temps.
 - WebGPU : MSAA ×4 en WebGPU, ×2 en WebGL2 au téléphone (×2 en WebGPU = 3D noire) ; ne jamais couper la boucle 3D (`setAnimationLoop(null)`) sur les pages sans 3D (faux « GPU perdu » + rechargement) ; ne pas lire `THEMES` / `catalogEntry()` au chargement d'un module (catalogue chargé par `import()`).
 - Données : la curation (Bruel / Ménès retirés, renotations, purges) s'applique par-dessus la base de Hugo ; une régénération ne doit pas la défaire. Ne pas faire confiance aux URL d'images fournies par Gemini ou un Excel sans vérifier.
 - Git : un tag déjà poussé ne s'écrase jamais (numéro suivant) ; jamais `git worktree prune` depuis une VM (a cassé `.wt-master`).
