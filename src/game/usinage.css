@@ -654,3 +654,14 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 /* le cadre de l'avatar garde sa marge d'effets (22 / 14 px à gauche) : on la reprend pour que le rond touche le bord commun */
 .profile .pf-head > .pf-ava-wrap { margin-left: -22px; }
 @media (max-width: 720px) { .profile .pf-head > .pf-ava-wrap { margin-left: -14px; } }
+
+/* (30/11) « Abonnement » en toutes lettres dans l'en-tête ; néon qui clignote doucement tant que le joueur n'est pas abonné */
+.nav-extra a.nav-sub { width: auto; padding: 0 10px; font: 600 12px var(--title); letter-spacing: 0.04em; white-space: nowrap; }
+.nav-sub.sub-off, .mm-sub.sub-off { color: var(--gold); text-shadow: 0 0 6px var(--gold), 0 0 14px color-mix(in srgb, var(--gold) 55%, transparent); animation: nav-neon var(--amb-neon) linear infinite; }
+.nav-extra a.nav-sub.sub-off.on { text-shadow: none; animation: none; }
+@keyframes nav-neon { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 50% { opacity: 0.55; } 54% { opacity: 1; } 72% { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .nav-sub.sub-off, .mm-sub.sub-off { animation: none; } }
+/* pastille des demandes d'ami sur l'avatar (l'onglet Amis vit dans le profil) */
+.me .user { position: relative; }
+.me .user .am-badge { position: absolute; bottom: -3px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: var(--r-ctl); background: #fff; color: #000; font: 600 10px/15px var(--mono); text-align: center; box-shadow: 0 0 0 2px #000; pointer-events: none; }
+.me .user .am-badge[hidden] { display: none; }

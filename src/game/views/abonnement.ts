@@ -117,17 +117,33 @@ export function createAbonnementView(backend: GameBackend, shell: Shell): Abonne
     const to = page?.weroTo;
     payEl.innerHTML = `<b class="ab-h">${on ? tr('ab.renew') : tr('ab.pay')}</b>
       <ol class="ab-steps">
-        <li><i>1</i><span><b>${tr('ab.s1', { n: page?.priceEur ?? SUB_PRICE_EUR })}</b>${to ? `<small>${tr('ab.s1to')} <strong class="ab-to">${esc(to)}</strong> · ${tr('ab.s1msg')}</small>` : `<small>${tr('ab.s1none')}</small>`}</span>${to ? `<button class="btn-ghost sm ab-copy">${tr('ab.copy')}</button>` : ''}</li>
+        <li><i>1</i><span><b>${tr('ab.s1', { n: page?.priceEur ?? SUB_PRICE_EUR })}</b>${to ? `<small>${tr('ab.s1how', { n: page?.priceEur ?? SUB_PRICE_EUR })}</small><button type="button" class="ab-to ab-copy" title="${tr('ab.copy')}" aria-label="${tr('ab.copyAria', { to: esc(to) })}">${esc(to)}<em>${tr('ab.copy')}</em></button>` : `<small>${tr('ab.s1none')}</small>`}</span></li>
         <li><i>2</i><span><b>${tr('ab.s2')}</b>${s.askedAt ? `<small>${tr('ab.paidDone')}</small>` : ''}</span>${s.askedAt ? '' : `<button class="btn-primary ab-paid"${to ? '' : ' disabled'}>${tr('ab.paid')}</button>`}</li>
         <li><i>3</i><span><b>${tr('ab.s3')}</b></span></li>
       </ol>`;
     payEl.querySelector('.ab-copy')?.addEventListener('click', async () => {
+      const txt = to ?? '';
+      let ok = false;
       try {
-        await navigator.clipboard.writeText(to ?? '');
-        toast(tr('ab.copied'), 'ok');
+        await navigator.clipboard.writeText(txt);
+        ok = true;
       } catch {
-        /* presse-papiers refusé : le destinataire reste lisible à l'écran */
+        // presse-papiers refusé (page non sécurisée, navigateur intégré) : copie par sélection
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        ta.remove();
       }
+      if (ok) toast(tr('ab.copied'), 'ok');
+      else toast(tr('ab.copyFail'), 'err');
     });
     payEl.querySelector<HTMLElement>('.ab-paid')?.addEventListener('click', async (e) => {
       try {
