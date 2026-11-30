@@ -61,6 +61,14 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎄 Calendrier de l’Avent plus lisible', tag: 'amélioré',
+        points: [
+          '🎄 Le sapin est posé à plat : il ne s’incline plus sous le doigt.',
+          '🎁 Plus de liste des cadeaux sous le sapin : la surprise reste entière jusqu’à l’ouverture de chaque case.',
+          '🔤 Le cadeau d’une case ouverte reste en entier dans sa case, sur téléphone comme sur PC.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🏆 206 nouvelles cartes Sport', tag: 'nouveau',
         points: [
           '🎾 Tennis et sports mécaniques : Alcaraz, Sinner, Borg, Leclerc, Norris, George Russell, Rovanperä…',

@@ -33,14 +33,10 @@ body[data-route='evenement'] .views { pointer-events: auto; }
 .av-godbar small { font: 400 11.5px var(--mono); color: var(--ink-2); }
 .av-godbar em { font: 600 11px var(--mono); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 
-/* ── la scène en relief ── */
+/* ── la scène : (v2.1.54, retours Tom) le sapin est posé à plat, sans plaque qui s'incline ; la perspective ne sert
+   plus qu'aux volets qui pivotent sur leur charnière ── */
 .av-stage { perspective: 1200px; perspective-origin: 50% 40%; padding: 6px 0 2px; touch-action: pan-y; }
-.av-board { --rx: 0deg; --ry: 0deg; --lx: 50%; --ly: 30%; position: relative; max-width: 760px; margin: 0 auto; padding: 14px; border-radius: calc(var(--r-box) + 4px); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry));
-  background: linear-gradient(180deg, #131313, #070707); border: 1px solid var(--gm-line-2); box-shadow: 0 40px 70px -40px #000, inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform var(--dur-emphatique) var(--gm-soft); }
-.av-board.live { transition-duration: var(--dur-rapide); }
-/* reflet qui suit le pointeur sur toute la plaque */
-.av-board::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(60% 50% at var(--lx) var(--ly), rgba(255, 255, 255, 0.07), transparent 70%); transform: translateZ(1px); }
+.av-board { --lx: 50%; --ly: 30%; position: relative; max-width: 760px; margin: 0 auto; padding: 14px; transform-style: preserve-3d; }
 .av-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; transform-style: preserve-3d; }
 
 /* ── une case : niche (au fond) + volet (devant, sur charnière) ── */
@@ -117,17 +113,10 @@ body[data-route='evenement'] .views { pointer-events: auto; }
 .av-grid.in .av-door { animation: av-in var(--dur-emphatique) var(--ease-entree) calc(min(var(--i), 15) * var(--av-stg)) both; }
 @keyframes av-in { from { opacity: 0; transform: translateZ(-60px) translateY(12px); } }
 
-/* ── paliers des cosmétiques de Noël ── */
-.av-rail { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 14px; }
+/* ── barre d'avancement (v2.1.54 : seule, sans la liste des cosmétiques qui dévoilait les cadeaux) ── */
+.av-rail { position: relative; height: 3px; }
 .av-rail-bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .av-rail-bar i { position: absolute; inset: 0; transform-origin: 0 50%; scale: var(--p, 0) 1; background: var(--av-glow); transition: scale var(--av-open) var(--ease-entree); }
-.av-step { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; min-width: 0; padding: 9px 11px; border-radius: var(--r-ctl); border: 1px solid var(--gm-line); color: var(--ink-3); transition: border-color var(--dur-emphatique) var(--ease-standard), color var(--dur-emphatique) var(--ease-standard); }
-.av-step i { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--gm-line-2); }
-.av-step b { font: 600 11px var(--mono); letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
-.av-step b::after { content: ' / 24'; opacity: 0.55; }
-.av-step em { font: 500 11.5px var(--mono); font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.av-step.on { border-color: color-mix(in srgb, var(--av-glow) 60%, transparent); color: #fff; }
-.av-step.on i { border-color: var(--av-glow); color: var(--av-glow); }
 
 /* ── mode test (équipe, démo) ── */
 .av-dbg { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--r-ctl); border: 1px dashed var(--gm-line-2); font: 500 11px var(--mono); color: var(--ink-2); }
@@ -145,7 +134,6 @@ body[data-route='evenement'] .views { pointer-events: auto; }
   .av-24 { grid-column: 1 / -1; aspect-ratio: 4 / 1.08; }
   .av-niche em { font-size: 11.5px; }
   .av-ico { width: 22px; height: 22px; }
-  .av-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 641px) {
   /* 23 cases sur 6 colonnes : 3 rangées pleines + 5 cases ; la 24 (2 colonnes) ferme le calendrier, centrée dessous */
@@ -161,7 +149,7 @@ body[data-route='evenement'] .views { pointer-events: auto; }
 /* ═════════ (23/11, retours Tom) LE SAPIN : l'étoile (24) au sommet, six étages (1 → 6 cases), le tronc (2 cases).
    Grille de 12 colonnes, une case en prend 2 (la place est posée par la vue : grid-row / grid-column).
    Couleurs de Noël : sapin vert, volets rouge / or / crème comme des boules, tronc en bois, étoile dorée. */
-.av-board { max-width: 560px; padding: 16px 14px 12px; background: radial-gradient(70% 55% at 50% 38%, rgba(255, 211, 110, 0.07), transparent 70%), linear-gradient(180deg, #0b0f14, #050607); border-color: color-mix(in srgb, var(--xm-gold) 25%, var(--gm-line-2)); }
+.av-board { max-width: 560px; padding: 16px 14px 12px; }
 .av-grid { position: relative; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 7px 3px; }
 .av-grid .av-door, .av-grid .av-24 { aspect-ratio: 1 / 1.02; min-height: 0; }
 /* la silhouette du sapin, derrière les étages (rangées 2 à 7) : trois pans dentelés, un vert profond */
@@ -230,5 +218,26 @@ body[data-route='evenement'] .views { pointer-events: auto; }
 .av-duo > span { display: flex; align-items: center; gap: 4px; }
 .av-duo .av-ico { width: 16px; height: 16px; }
 .av-duo em { font-size: 10.5px; }
-.av-rail { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-@media (max-width: 640px) { .av-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } .av-niche em.av-cos { font-size: 8.5px; } }
+@media (max-width: 640px) { .av-niche em.av-cos { font-size: 8.5px; } }
+
+/* ═════════ (v2.1.54, retours Tom) LES TEXTES RESTENT DANS LEUR CASE.
+   1. Le volet ouvert s'efface en fin de course : sa tranche, pivotée vers l'avant, ne recouvre plus la case voisine.
+   2. Tailles en unités de conteneur (la niche) : le texte suit la largeur réelle de la case, du téléphone au PC ;
+      les mots ne se coupent plus en plein milieu. (Navigateur sans `cqi` : les tailles en px ci-dessus restent.)
+   3. L'étoile (24) : icône dans la pointe, « God Pack » sur la ligne des bras, là où l'étoile est la plus large. */
+.av-door[data-s='opened'] .av-front, .av-door[data-s='opened'] .av-back { opacity: 0; transition: opacity var(--dur-standard) var(--ease-standard) calc(var(--av-open) * 0.55); }
+.av-niche { container-type: inline-size; padding-inline: 7%; }
+.av-niche em { max-width: 100%; font-size: clamp(9px, 21cqi, 13px); }
+.av-niche em.av-cos { max-width: 100%; font-size: clamp(7.5px, 17cqi, 11px); line-height: 1.12; overflow-wrap: break-word; }
+.av-niche > .av-ico:not(.god) { width: clamp(14px, 36cqi, 26px); height: clamp(14px, 36cqi, 26px); }
+.av-niche:has(> em.av-cos) { gap: 3px; }
+.av-duo { max-width: 100%; gap: 2px; }
+.av-duo > span { max-width: 100%; justify-content: center; gap: 3px; }
+.av-duo .av-ico { width: clamp(11px, 24cqi, 16px); height: clamp(11px, 24cqi, 16px); flex: none; }
+.av-duo em { font-size: clamp(8px, 18cqi, 11px); }
+.av-duo em.av-cos { font-size: clamp(7.5px, 16cqi, 10.5px); }
+/* deux cosmétiques dans une petite case : les mots d'abord, les icônes seulement s'il reste la place */
+@container (max-width: 64px) { .av-duo .av-ico.cos { display: none; } }
+.av-grid .av-star .av-niche { flex-direction: column; justify-content: flex-start; gap: 1px; padding: 21% 0 0; }
+.av-star .av-ico.god { width: 16cqi; height: 16cqi; flex: none; }
+.av-star .av-niche em { font-size: 9.5cqi; letter-spacing: 0.06em; }

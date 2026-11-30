@@ -31,8 +31,6 @@ export const fr = {
   'av.wait': 'Patience : case {n} le {n} décembre.',
   'av.missed': 'Case manquée.',
   'av.soon': 'Le calendrier ouvre le 1er décembre.',
-  'av.rail': 'Cosmétiques de Noël',
-  'av.railN': 'Case {n}',
   'av.k.frame': 'Cadre',
   'av.k.banner': 'Bannière',
   'av.k.pfx': 'Animation de profil',
