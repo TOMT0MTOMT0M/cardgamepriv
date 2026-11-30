@@ -26,6 +26,12 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🔒 Better protection for uploaded files', tag: 'corrigé',
+        points: [
+          '🛡️ Sending a drop picture can now only affect the file the game has just uploaded.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🖼️ New artwork for 106 cards', tag: 'corrigé',
         points: [
           '🆕 48 cards that only showed their name now have artwork: Jack Skellington, Shin, Rumi, Winnie-the-Pooh, the Gundam…',

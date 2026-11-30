@@ -61,6 +61,12 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🔒 Fichiers envoyés mieux protégés', tag: 'corrigé',
+        points: [
+          '🛡️ L’envoi de l’image d’un drop ne peut plus toucher qu’au fichier que le jeu vient d’envoyer.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🖼️ 106 cartes changent d’image', tag: 'corrigé',
         points: [
           '🆕 48 cartes qui n’avaient que leur nom ont enfin leur illustration : Jack Skellington, Shin, Rumi, Winnie l’ourson, le Gundam…',
