@@ -4,7 +4,6 @@ import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } fr
 import type { Doc, Id } from './_generated/dataModel';
 import { internal } from './_generated/api';
 import { getUserByToken, requireUser } from './auth';
-import { applyRegen } from '../src/core/packRegen';
 import {
   BEBOU_CARD,
   SUB_EXTRA_PACKS,
@@ -13,9 +12,9 @@ import {
   SUB_REMIND_MS,
   bebouCardProblem,
   bebouMediaProblem,
-  packCapOf,
   pollOpen,
   pollProblem,
+  regenOf,
   subActive,
   subExtend,
 } from '../src/core/abo';
@@ -180,7 +179,7 @@ export async function activate(ctx: MutationCtx, u: Doc<'users'>, months: number
   const now = Date.now();
   // la réserve est d'abord mise à jour avec l'ANCIEN plafond : sinon le temps passé réserve pleine (minuteur à l'arrêt)
   // serait compté d'un coup comme de la recharge vers 20
-  const regen = applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil, packCapOf(u, now));
+  const regen = regenOf(u, now);
   const subUntil = subExtend(u.subUntil, now, months);
   const subRemindJob = await scheduleRemind(ctx, u, subUntil);
   await ctx.db.patch(u._id, { subUntil, subSince: u.subSince ?? now, subAskAt: undefined, subRemindJob, packBalance: regen.balance, packRegenAt: regen.regenAt });

@@ -3,8 +3,7 @@ import { v, ConvexError } from 'convex/values';
 import { mutation } from './_generated/server';
 import { requireUser } from './auth';
 import { addCoins } from './econLib';
-import { applyRegen } from '../src/core/packRegen';
-import { packCapOf } from '../src/core/abo';
+import { regenOf } from '../src/core/abo';
 import { ADVENT_YEAR, adventDay, adventOpened, adventProblem, adventReward, validDebugDay } from '../src/core/avent';
 import { syncPresence } from './presence';
 import { fm } from '../src/core/msgs';
@@ -38,7 +37,7 @@ export const open = mutation({
     if (packs || reward.god) {
       const fresh = (await ctx.db.get(u._id))!;
       // (revue 30/11) plafond du joueur (20 pour un abonné), comme les autres récompenses
-      const regen = applyRegen(fresh.packBalance, fresh.packRegenAt ?? fresh.lastSeenAt, now, fresh.regenBoostUntil, packCapOf(fresh, now));
+      const regen = regenOf(fresh, now);
       await ctx.db.patch(u._id, { packBalance: regen.balance + packs, packRegenAt: regen.regenAt, ...(reward.god ? { godPacks: (fresh.godPacks ?? 0) + 1 } : {}) });
     }
     await syncPresence(ctx, u._id);

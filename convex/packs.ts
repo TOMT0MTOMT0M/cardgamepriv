@@ -1,5 +1,5 @@
 import { fe } from '../src/core/errors';
-import { packCapOf } from '../src/core/abo';
+import { regenOf } from '../src/core/abo';
 import { payReferrer } from './referrals';
 import { v, ConvexError } from 'convex/values';
 import { internalAction, mutation, query, type MutationCtx } from './_generated/server';
@@ -9,7 +9,7 @@ import { scheduleReserveFull } from './push';
 import { RARITY_LABEL, RARITY_TIER, packKindValidator, rarityValidator, type RarityId } from './cardsCatalog';
 import { isValidPackRequest, rollPackEx, type PackRequest } from '../src/core/packRoll';
 import { artPath, bebouOddsLabel, catalogEntry, hasArt, subthemeById, themeById, BEBOU_PACK } from '../src/core/sets/themes';
-import { applyRegen, fmtCountdown } from '../src/core/packRegen';
+import { fmtCountdown } from '../src/core/packRegen';
 import { bumpMissions } from './missions';
 import { pushBigPull } from './feed';
 import { pityAfter, pityForces } from '../src/core/pity';
@@ -55,7 +55,7 @@ export const heldAhead = async (ctx: MutationCtx, userId: Id<'users'>, eventId?:
   (sealed ?? (await sealedOf(ctx, userId))).filter((p) => p.ahead && (eventId ? p.eventId === eventId : !p.eventId)).length;
 /** réserve normale, recharge comprise ; `free` = ce qui n'est pas déjà réservé par un booster scellé d'avance */
 function normalReserve(user: Doc<'users'>, now: number) {
-  const r = applyRegen(user.packBalance, user.packRegenAt ?? user.lastSeenAt, now, user.regenBoostUntil, packCapOf(user, now));
+  const r = regenOf(user, now);
   return { ...r, free: r.balance - Math.max(0, user.packAhead ?? 0) };
 }
 

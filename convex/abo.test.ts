@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { api, internal } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
-import { SUB_MONTH_MS, SUB_REMIND_MS, packCapOf, pollProblem, subActive, subDaysLeft, subEndingSoon, subExtend, bebouCardProblem } from '../src/core/abo';
+import { SUB_MONTH_MS, SUB_REMIND_MS, packCapOf, pollProblem, regenOf, subActive, subDaysLeft, subEndingSoon, subExtend, bebouCardProblem } from '../src/core/abo';
 import { PACK_REGEN_MS, applyRegen, fullAt } from '../src/core/packRegen';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.d.ts']);
@@ -103,6 +103,27 @@ describe('abonnement', () => {
     expect((await t.query(api.users.me, { sessionToken: alice.token }))!.packBalance).toBe(17);
     vi.setSystemTime(T0 + 3600_000);
     expect((await t.query(api.users.me, { sessionToken: alice.token }))!.packBalance).toBe(20);
+  });
+
+  test('(revue 30/11) fin d’abonnement : la recharge gagnée jusqu’à 20 reste acquise (fin du mois ou arrêt par l’équipe)', async () => {
+    // règle pure : 12 en réserve, fin 8 recharges plus tard, lu une heure après la fin
+    const P = PACK_REGEN_MS;
+    const u = { packBalance: 12, packRegenAt: T0, lastSeenAt: T0, subUntil: T0 + 8 * P };
+    expect(regenOf(u, T0 + 8 * P + 3_600_000)).toMatchObject({ balance: 20, nextAt: null });
+    expect(regenOf(u, T0 + 2 * P).balance).toBe(14); // pendant l'abonnement
+    expect(regenOf({ ...u, packBalance: 3 }, T0 + 8 * P + 3 * P).balance).toBe(14); // 3 + 8 → 11, puis + 3 vers 15
+    // arrêt par l'équipe : la réserve lue après l'arrêt garde ce qui a été gagné jusqu'à l'arrêt
+    const { t, tom, alice } = await setup();
+    await t.mutation(api.abo.adminActivate, { sessionToken: tom.token, userId: alice.id });
+    await t.run((ctx) => ctx.db.patch(alice.id, { packBalance: 12, packRegenAt: T0 }));
+    vi.setSystemTime(T0 + 8 * P + 1000);
+    await t.mutation(api.abo.adminStop, { sessionToken: tom.token, userId: alice.id });
+    vi.setSystemTime(T0 + 8 * P + 3_600_000);
+    const me = (await t.query(api.users.me, { sessionToken: alice.token }))!;
+    expect(me.packBalance).toBe(20);
+    expect(applyRegen(me.packStored, me.packRegenAt, Date.now(), 0, me.packCap).balance).toBe(20); // calcul du client
+    expect((await t.mutation(api.packs.preparePack, { sessionToken: alice.token, packKind: 'bebou' })).status).toBe('sealed');
+    expect((await user(t, alice.id)).packBalance).toBe(19);
   });
 
   test('fin du mois : plafond de nouveau à 15 ; arrêt par l’équipe', async () => {

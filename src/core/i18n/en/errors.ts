@@ -344,4 +344,9 @@ export const enErrors: { readonly [K in keyof typeof ERR_FR]: string } = {
   'abo.5': 'This vote is over.',
   'abo.6': 'Unknown option.',
   'abo.7': 'Team only (Tom and Hugo).',
+  'abo.8': 'Give your card a name (at least 2 letters).',
+  'abo.9': 'Name too long ({p0} characters max).',
+  'abo.10': 'Idea too long ({p0} characters max).',
+  'abo.11': 'PNG, JPG or WebP images only.',
+  'abo.12': 'Image too large ({p0} MB max).',
 };

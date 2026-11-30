@@ -3,7 +3,7 @@ import { internalMutation } from './_generated/server';
 import { internal } from './_generated/api';
 import type { Doc, Id } from './_generated/dataModel';
 import type { MutationCtx } from './_generated/server';
-import { CATALOG_CARDS, catalogCard } from './cardsCatalog';
+import { CATALOG_CARDS, RARITY_TIER, catalogCard } from './cardsCatalog';
 import type { RarityId } from './cardsCatalog';
 import { PURGED_CARD_IDS, REFUND_30_11 } from './purgedCards';
 import { addCoins } from './econLib';
@@ -91,10 +91,26 @@ export async function stampFresh(ctx: MutationCtx, key: string, sig: string): Pr
 }
 const STAMP_RUNS = 2;
 const STAMP_MAX_AGE_MS = 7 * 24 * 3600_000;
-/** Les boosters encore scellés (un par joueur au plus, en pratique) sont-ils tous conformes à `ok` ? */
-async function sealedAll(ctx: MutationCtx, ok: (c: { cardId: string; rarity: RarityId }) => boolean): Promise<boolean> {
-  const sealed = await ctx.db.query('packOpens').withIndex('by_status', (q) => q.eq('status', 'sealed')).take(301);
-  return sealed.length <= 300 && sealed.every((p) => p.cards.every((c) => ok(c)));
+/**
+ * (revue 30/11) Boosters encore scellés : leurs cartes sont remises au catalogue ICI (`fix` : la carte telle qu'elle doit
+ * être, ou null pour la retirer), pour qu'un booster ouvert après le passage n'apporte pas une carte d'avant. Avant, on
+ * vérifiait seulement (« un par joueur au plus ») et un booster périmé empêchait le tampon jusqu'à son ouverture ; depuis
+ * la V3, un booster est scellé d'avance par sorte ouverte et gardé jusqu'à son ouverture (des semaines, des centaines de
+ * lignes) : le tampon ne se serait plus jamais posé (3 relectures complètes de l'inventaire à chaque mise en ligne).
+ * Rend `true` si tous ont été vus (≤ SEALED_MAX).
+ */
+type PackCard = Doc<'packOpens'>['cards'][number];
+const SEALED_MAX = 2000;
+async function fixSealed(ctx: MutationCtx, fix: (c: PackCard) => PackCard | null): Promise<boolean> {
+  const sealed = await ctx.db.query('packOpens').withIndex('by_status', (q) => q.eq('status', 'sealed')).take(SEALED_MAX + 1);
+  for (const p of sealed) {
+    const cards = p.cards.map(fix);
+    if (cards.every((c, i) => c === p.cards[i])) continue;
+    const kept = cards.filter((c): c is PackCard => !!c);
+    const maxRarity = kept.reduce<RarityId>((m, c) => (RARITY_TIER[c.rarity] > RARITY_TIER[m] ? c.rarity : m), kept[0]?.rarity ?? p.maxRarity);
+    await ctx.db.patch(p._id, { cards: kept, maxRarity });
+  }
+  return sealed.length <= SEALED_MAX;
 }
 async function stampSet(ctx: MutationCtx, key: string, sig: string, at: number, clean: boolean) {
   const st = await ctx.db.query('migStamps').withIndex('by_key', (q) => q.eq('key', key)).unique();
@@ -112,7 +128,7 @@ export const resyncRarities = internalMutation({
     // (A8-08) premier appel : rien à faire si le catalogue n'a pas changé et qu'aucun vieux booster scellé ne traîne
     if (cursor == null && !force && (await stampFresh(ctx, 'resyncRarities', rarityStamp()))) return { done: true, fixed: 0, skipped: true };
     const began = startedAt ?? Date.now();
-    const wasClean = clean ?? (await sealedAll(ctx, (c) => truth(c.cardId, c.rarity) === c.rarity));
+    const wasClean = clean ?? (await fixSealed(ctx, (c) => (truth(c.cardId, c.rarity) === c.rarity ? c : { ...c, rarity: truth(c.cardId, c.rarity) })));
     const page = await ctx.db.query('inventory').paginate({ cursor: cursor ?? null, numItems: BATCH });
     const users = new Set<Doc<'users'>['_id']>();
     for (const row of page.page) {
@@ -229,7 +245,7 @@ export const resyncRaritiesOpen = internalMutation({
       }
       await next('offers', page);
     }
-    if (a.part) return { trades, listings, offers, market };
+    if (a.part) return { trades, listings, offers, market, auctions: 0 };
     for (const l of await ctx.db.query('listings').withIndex('by_status_expires', (q) => q.eq('status', 'open')).collect()) {
       if (!needsFix(l.items) && !needsFix(l.wanted)) continue;
       await ctx.db.patch(l._id, { items: fixItems(l.items), ...(l.wanted ? { wanted: dedupe(l.wanted.map((c) => ({ cardId: c.cardId, rarity: truth(c.cardId, c.rarity) }))) } : {}) });
@@ -241,7 +257,16 @@ export const resyncRaritiesOpen = internalMutation({
       await ctx.db.patch(m._id, { rarity: r });
       market++;
     }
-    return { trades, listings, offers, market };
+    // (revue 30/11) enchères ouvertes : la carte en séquestre est rendue au vendeur ou donnée au gagnant à l'étoile du
+    // catalogue (sinon une ligne d'inventaire à l'ancienne étoile, recréée après le passage de resyncRarities)
+    let auctions = 0;
+    for (const x of await ctx.db.query('auctions').withIndex('by_status_ends', (q) => q.eq('status', 'open')).collect()) {
+      const r = truth(x.cardId, x.rarity);
+      if (r === x.rarity) continue;
+      await ctx.db.patch(x._id, { rarity: r });
+      auctions++;
+    }
+    return { trades, listings, offers, market, auctions };
   },
 });
 
@@ -284,7 +309,12 @@ export const remapCards = internalMutation({
     // scellé qui en contient une, deux passages complets déjà faits : rien à relire.
     if (cursor == null && !force && (await stampFresh(ctx, 'remapCards', remapStamp()))) return { done: true, moved: 0, skipped: true };
     const began = startedAt ?? Date.now();
-    const wasClean = clean ?? (await sealedAll(ctx, (c) => !ETOILES_REMAP[c.cardId]));
+    const wasClean =
+      clean ??
+      (await fixSealed(ctx, (c) => {
+        const to = ETOILES_REMAP[c.cardId];
+        return to ? { ...c, cardId: to, cardName: catalogCard(to)?.name ?? c.cardName, rarity: truth(to, c.rarity) } : c;
+      }));
     const page = await ctx.db.query('inventory').paginate({ cursor: cursor ?? null, numItems: BATCH });
     const users = new Set<Doc<'users'>['_id']>();
     for (const row of page.page) {
@@ -339,7 +369,7 @@ export const purgeCards = internalMutation({
     // (A8-08) même tampon : liste des cartes supprimées inchangée et aucun booster scellé d'avant le dernier passage
     if (cursor == null && !force && (await stampFresh(ctx, 'purgeCards', purgeStamp()))) return { done: true, removed: 0, skipped: true };
     const began = startedAt ?? Date.now();
-    const wasClean = clean ?? (await sealedAll(ctx, (c) => !PURGED.has(c.cardId)));
+    const wasClean = clean ?? (await fixSealed(ctx, (c) => (PURGED.has(c.cardId) ? null : c)));
     const page = await ctx.db.query('inventory').paginate({ cursor: cursor ?? null, numItems: BATCH });
     const users = new Set<Doc<'users'>['_id']>();
     // (v2.1.49) remboursement au prix de la Forge, dans la même transaction que le retrait : jamais payé deux fois

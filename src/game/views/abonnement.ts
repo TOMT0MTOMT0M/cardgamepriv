@@ -167,7 +167,7 @@ export function createAbonnementView(backend: GameBackend, shell: Shell): Abonne
       const f = (e.target as HTMLInputElement).files?.[0];
       if (!f) return;
       const bad = bebouMediaProblem(f.size, f.type);
-      if (bad) return void toast(bad, 'err');
+      if (bad) return void toast(errMsg(bad), 'err');
       if (pickUrl) URL.revokeObjectURL(pickUrl);
       pick = f;
       pickUrl = URL.createObjectURL(f);

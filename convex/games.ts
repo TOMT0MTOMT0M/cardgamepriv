@@ -1,5 +1,5 @@
 import { fe } from '../src/core/errors';
-import { packCapOf, subActive } from '../src/core/abo';
+import { regenOf, subActive } from '../src/core/abo';
 import { missionDay } from '../src/core/missions';
 import { v, ConvexError } from 'convex/values';
 import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
@@ -11,7 +11,7 @@ import { packChoiceValidator, stakeValidator } from './schema';
 import { addCoins, addForgeCoins, bumpWeekly, checkStake, giveCards, mint, patchEcon, recordFlow, secureRandom, takeCards } from './econLib';
 import { bumpMissions } from './missions';
 import { heldAhead } from './packs';
-import { applyRegen, fmtCountdown } from '../src/core/packRegen';
+import { fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
 import { pityAfter, pityForces } from '../src/core/pity';
 import { themeById } from '../src/core/sets/themes';
@@ -60,7 +60,7 @@ const cleanStake = (s: Stake) => ({ coins: Math.round(s.coins), cards: s.cards.m
 
 /** Boosters disponibles maintenant (réserve + recharge). */
 function packsNow(u: Doc<'users'>, now: number) {
-  return applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil, packCapOf(u, now));
+  return regenOf(u, now);
 }
 
 async function debitPacks(ctx: MutationCtx, userId: Id<'users'>, n: number) {

@@ -1,11 +1,11 @@
 import { fe } from '../src/core/errors';
-import { packCapOf } from '../src/core/abo';
+import { packCapOf, regenOf } from '../src/core/abo';
 import { eventCapOf } from '../src/core/events';
 import { v, ConvexError } from 'convex/values';
 import { mutation, query } from './_generated/server';
 import type { Doc } from './_generated/dataModel';
 import { getUserByToken, requireUser } from './auth';
-import { PACK_CAP, PACK_REGEN_MS, applyRegen } from '../src/core/packRegen';
+import { PACK_CAP, PACK_REGEN_MS } from '../src/core/packRegen';
 import { STREAK_REWARD, claimStreak as claimStreakState, streakClaimable, touchStreak } from '../src/core/streak';
 import { catalogEntry } from '../src/core/sets/themes';
 import { presenceOf, syncPresence, cosOf } from './presence';
@@ -26,8 +26,12 @@ const ONLINE_WINDOW_MS = ONLINE_MS;
 /** Ce que `users.me` renvoie d'un joueur (aussi dans `session.get`, audit 12/11 E1-08). */
 export function meView(user: Doc<'users'>, now: number) {
   // recharge : 1 booster / 5 min, 15 max (calcul paresseux, rien n'est écrit ici ; le client refait le calcul chaque seconde)
-  const packRegenAt = user.packRegenAt ?? user.lastSeenAt;
-  const regen = applyRegen(user.packBalance, packRegenAt, now, user.regenBoostUntil, packCapOf(user, now));
+  const stored = user.packRegenAt ?? user.lastSeenAt;
+  const regen = regenOf(user, now);
+  // (revue 30/11) abonnement fini depuis le dernier calcul : le client (plafond 15) repart de la réserve calculée par
+  // morceaux (regenOf), pas de la réserve stockée — sinon il afficherait jusqu'à 5 boosters de moins
+  const split = (user.subUntil ?? 0) > stored && (user.subUntil ?? 0) <= now;
+  const packRegenAt = split ? regen.regenAt : stored;
 
   // (perf : plus de lecture de tout l'inventaire ici — cette requête est ré-exécutée à chaque battement de cœur et
   // à chaque carte gagnée ; les compteurs « cartes uniques / au total » du HUD du labo viennent de myCollection)
@@ -40,7 +44,7 @@ export function meView(user: Doc<'users'>, now: number) {
     avatarUrl: user.avatarUrl,
     packBalance: regen.balance,
     /** réserve stockée + départ de la recharge : le client recalcule avec applyRegen() */
-    packStored: user.packBalance,
+    packStored: split ? regen.balance : user.packBalance,
     packRegenAt,
     /** (ouverture 07/11) recharge ×2 jusqu'à cet instant (absent : pas de boost) */
     boostUntil: user.regenBoostUntil && user.regenBoostUntil > now ? user.regenBoostUntil : undefined,
@@ -157,7 +161,7 @@ export const claimStreak = mutation({
     const streak = touchStreak(user.streak, now) ?? user.streak;
     const r = claimStreakState(streak);
     if (typeof r === 'string') throw new ConvexError(r);
-    const regen = applyRegen(user.packBalance, user.packRegenAt ?? user.lastSeenAt, now, user.regenBoostUntil, packCapOf(user, now));
+    const regen = regenOf(user, now);
     await ctx.db.patch(user._id, { streak: r, packBalance: regen.balance + STREAK_REWARD, packRegenAt: regen.regenAt });
     return { reward: STREAK_REWARD };
   },

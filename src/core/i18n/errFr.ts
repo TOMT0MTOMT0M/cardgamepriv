@@ -345,5 +345,10 @@ export const ERR_FR = {
   'abo.5': 'Ce vote est terminé.',
   'abo.6': 'Choix inconnu.',
   'abo.7': 'Réservé à l’équipe (Tom et Hugo).',
+  'abo.8': 'Donne un nom à ta carte (2 lettres au moins).',
+  'abo.9': 'Nom trop long ({p0} caractères au plus).',
+  'abo.10': 'Idée trop longue ({p0} caractères au plus).',
+  'abo.11': 'Image PNG, JPG ou WebP seulement.',
+  'abo.12': 'Image trop lourde ({p0} Mo au plus).',
 } as const satisfies Record<string, string>;
 export type ErrCode = keyof typeof ERR_FR;

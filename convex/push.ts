@@ -40,6 +40,8 @@ export const prefsOf = (u: { notifPrefs?: string[] }): string[] => {
   const p = u.notifPrefs;
   if (!p) return KINDS.filter((k) => !OPT_IN.includes(k));
   if (p.includes(PREFS_V3)) return p.filter((k) => k !== PREFS_V3);
+  // (revue 30/11) tout décoché en V2 : il n'en voulait aucune, les nouveaux types non plus
+  if (!p.length) return [];
   return [...new Set([...p, ...NEW_KINDS])];
 };
 export type Kind = (typeof KINDS)[number];

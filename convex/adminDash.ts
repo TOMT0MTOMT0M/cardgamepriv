@@ -1,5 +1,5 @@
 import { v, ConvexError } from 'convex/values';
-import { packCapOf } from '../src/core/abo';
+import { regenOf } from '../src/core/abo';
 import { makeFunctionReference } from 'convex/server';
 import { action, internalMutation, internalQuery, mutation, query, type ActionCtx, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
@@ -10,7 +10,6 @@ import { catalogCard, rarityValidator, RARITY_LABEL, type RarityId } from './car
 import { addCoins, takeCards } from './econLib';
 import { give } from './admin';
 import { addPacks } from './referrals';
-import { applyRegen } from '../src/core/packRegen';
 import { SURVEY_ID } from '../src/core/survey';
 import { seenAtAll, syncPresence } from './presence';
 import { fm } from '../src/core/msgs';
@@ -72,7 +71,7 @@ async function player(ctx: QueryCtx | MutationCtx, id: Id<'users'>) {
   return u;
 }
 
-const packsNow = (u: Doc<'users'>, now: number) => applyRegen(u.packBalance, u.packRegenAt ?? u.lastSeenAt, now, u.regenBoostUntil, packCapOf(u, now)).balance;
+const packsNow = (u: Doc<'users'>, now: number) => regenOf(u, now).balance;
 
 /** Qui suis-je ? null = pas connecté ou pas de l'équipe (la page affiche alors l'écran « accès refusé »). */
 export const whoami = query({

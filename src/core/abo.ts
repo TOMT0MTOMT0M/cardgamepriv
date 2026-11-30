@@ -8,7 +8,8 @@
  * mise à jour suivante (l'abonné propose son idée / son visuel), et le vote du mois (prochaines collections / cartes).
  * Aucun avantage sur les tirages : mêmes taux pour tout le monde.
  */
-import { PACK_CAP } from './packRegen';
+import { PACK_CAP, applyRegen, type RegenState } from './packRegen';
+import { fe } from './errors';
 
 export const SUB_PRICE_EUR = 5;
 /** boosters de réserve en plus pour un abonné */
@@ -23,6 +24,22 @@ export const SUB_MAX_MONTHS = 12;
 export const subActive = (u: { subUntil?: number } | null | undefined, now = Date.now()) => (u?.subUntil ?? 0) > now;
 /** Réserve maximale d'un joueur à `now` (15, ou 20 pour un abonné). */
 export const packCapOf = (u: { subUntil?: number } | null | undefined, now = Date.now()) => PACK_CAP + (subActive(u, now) ? SUB_EXTRA_PACKS : 0);
+/**
+ * (revue 30/11) Réserve d'un joueur à `now`, recharge comprise, avec SON plafond — à utiliser partout au lieu
+ * d'`applyRegen` + `packCapOf`. Calcul par morceaux autour de la fin d'abonnement : la recharge gagnée pendant
+ * l'abonnement (jusqu'à 20) reste acquise, le plafond 15 ne vaut qu'après la fin (une réserve au-dessus est gardée, sans
+ * recharge). Sans ça, la première lecture après la fin (ou un arrêt par l'équipe) recalculait toute la période avec 15
+ * et retirait jusqu'à 5 boosters déjà gagnés.
+ */
+export function regenOf(u: { packBalance: number; packRegenAt?: number; lastSeenAt: number; regenBoostUntil?: number; subUntil?: number }, now = Date.now()): RegenState {
+  const at = u.packRegenAt ?? u.lastSeenAt;
+  const end = u.subUntil ?? 0;
+  if (end > at && end <= now) {
+    const mid = applyRegen(u.packBalance, at, end, u.regenBoostUntil, PACK_CAP + SUB_EXTRA_PACKS);
+    return applyRegen(mid.balance, mid.regenAt, now, u.regenBoostUntil, PACK_CAP);
+  }
+  return applyRegen(u.packBalance, at, now, u.regenBoostUntil, packCapOf(u, now));
+}
 /** Nouvelle fin après `months` mois de plus : à la suite de l'abonnement en cours, sinon à partir de maintenant. */
 export const subExtend = (until: number | undefined, now: number, months = 1) => Math.max(until ?? 0, now) + months * SUB_MONTH_MS;
 /** Jours restants (arrondis au-dessus ; 0 : terminé). */
@@ -33,17 +50,17 @@ export const subEndingSoon = (until: number | undefined, now = Date.now()) => su
 // ───────────────────────────── carte « Bebou » de l'abonné
 export const BEBOU_CARD = { title: 28, idea: 400, mediaMax: 4 * 1024 * 1024, mediaTypes: ['image/png', 'image/jpeg', 'image/webp'] } as const;
 export type BebouCardStatus = 'new' | 'ok' | 'done';
-/** Problème d'une proposition (texte français, ou null). */
+/** Problème d'une proposition (erreur à code `fe`, traduite chez le joueur — revue 30/11 —, ou null). */
 export function bebouCardProblem(title: string, idea: string): string | null {
   const t = title.trim();
-  if (t.length < 2) return 'Donne un nom à ta carte (2 lettres au moins).'; // i18n-ok
-  if (t.length > BEBOU_CARD.title) return `Nom trop long (${BEBOU_CARD.title} caractères au plus).`; // i18n-ok
-  if (idea.trim().length > BEBOU_CARD.idea) return `Idée trop longue (${BEBOU_CARD.idea} caractères au plus).`; // i18n-ok
+  if (t.length < 2) return fe('abo.8');
+  if (t.length > BEBOU_CARD.title) return fe('abo.9', { p0: BEBOU_CARD.title });
+  if (idea.trim().length > BEBOU_CARD.idea) return fe('abo.10', { p0: BEBOU_CARD.idea });
   return null;
 }
 export function bebouMediaProblem(size: number, type: string | undefined): string | null {
-  if (!type || !(BEBOU_CARD.mediaTypes as readonly string[]).includes(type)) return 'Image PNG, JPG ou WebP seulement.'; // i18n-ok
-  if (size > BEBOU_CARD.mediaMax) return 'Image trop lourde (4 Mo au plus).'; // i18n-ok
+  if (!type || !(BEBOU_CARD.mediaTypes as readonly string[]).includes(type)) return fe('abo.11');
+  if (size > BEBOU_CARD.mediaMax) return fe('abo.12', { p0: BEBOU_CARD.mediaMax / 1024 / 1024 });
   return null;
 }
 

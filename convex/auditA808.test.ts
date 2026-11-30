@@ -53,27 +53,21 @@ describe('A8-08 — tampon des migrations de mise en ligne', () => {
     vi.useRealTimers();
   });
 
-  test('un booster scellé à l\'étoile périmée : pas de tampon, et sa carte est corrigée après son ouverture', async () => {
+  test('(revue 30/11) un booster scellé à l\'étoile périmée est corrigé sur place : le tampon se pose quand même', async () => {
     vi.useFakeTimers();
     const t = convexTest(schema, modules);
     const u = await seed(t, 3);
-    // tiré avant le changement d'étoile : la carte (rare au catalogue) y est encore « commune »
+    // tiré avant le changement d'étoile (V3 : scellé d'avance, gardé jusqu'à son ouverture) : la carte (rare au
+    // catalogue) y est encore « commune »
     const pack = await t.run((ctx) => ctx.db.insert('packOpens', { userId: u, ...sealed(rare.id, 'common') } as never));
-    await t.mutation(internal.migrations.resyncRarities, {});
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-    // le joueur l'ouvre : la ligne périmée arrive à l'inventaire
-    await t.run(async (ctx) => {
-      await ctx.db.patch(pack, { status: 'revealed' } as never);
-      await ctx.db.insert('inventory', { userId: u, cardId: rare.id, rarity: 'common', count: 1, bestMintNumber: 1, foilSeed: 0, firstPulledAt: 0, lastPulledAt: 0 } as never);
-    });
-    const next = await t.mutation(internal.migrations.resyncRarities, {});
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-    expect((next as { skipped?: boolean }).skipped).toBeUndefined();
-    const row = await t.run((ctx) => ctx.db.query('inventory').filter((q) => q.eq(q.field('cardId'), rare.id)).unique());
-    expect(row?.rarity).toBe('rare');
-    // plus de booster scellé périmé : encore un passage complet, puis la mise en ligne suivante est sautée
-    await t.mutation(internal.migrations.resyncRarities, {});
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
+    for (let i = 0; i < 2; i++) {
+      expect(((await t.mutation(internal.migrations.resyncRarities, {})) as { skipped?: boolean }).skipped).toBeUndefined();
+      await t.finishAllScheduledFunctions(vi.runAllTimers);
+    }
+    // corrigé avant d'être ouvert : rien de périmé n'arrivera à l'inventaire
+    const p = (await t.run((ctx) => ctx.db.get(pack))) as { cards: { rarity: string }[]; maxRarity: string };
+    expect(p.cards[0].rarity).toBe('rare');
+    expect(p.maxRarity).toBe('rare');
     const third = await t.mutation(internal.migrations.resyncRarities, {});
     expect(third).toMatchObject({ skipped: true });
     // filet : au-delà de 7 jours, passage complet

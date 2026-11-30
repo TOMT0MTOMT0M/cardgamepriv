@@ -70,6 +70,8 @@ describe('réglages', () => {
     expect(prefsOf({})).toEqual(expect.arrayContaining(['streak', 'daily', 'trade']));
     expect(prefsOf({ notifPrefs: ['trade'] })).toEqual(['trade', 'streak', 'daily']);
     expect(prefsOf({ notifPrefs: ['trade', PREFS_V3] })).toEqual(['trade']);
+    // (revue 30/11) tout décoché en V2 : rien, pas même les nouveaux types
+    expect(prefsOf({ notifPrefs: [] })).toEqual([]);
   });
   test('setPrefs depuis les réglages V3 pose la marque ; status la cache', async () => {
     process.env.VAPID_PUBLIC_KEY = 'test';

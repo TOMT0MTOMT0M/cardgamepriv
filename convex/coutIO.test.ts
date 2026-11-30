@@ -46,17 +46,20 @@ describe('coût des mises en ligne', () => {
     expect((await countReads(t as never, migrations.remapCards, { force: true })).reads.scanned.inventory).toBeGreaterThan(0);
   });
 
-  test('remapCards : un booster scellé qui contient un doublon retiré empêche le tampon', async () => {
+  test('(revue 30/11) remapCards : un booster scellé qui contient un doublon retiré reçoit la carte gardée ; le tampon se pose', async () => {
     vi.useFakeTimers();
     const t = convexTest(schema, modules);
     const u = await seed(t, 3);
     const [from] = Object.keys(ETOILES_REMAP);
-    await t.run((ctx) => ctx.db.insert('packOpens', { userId: u, status: 'sealed', maxRarity: 'common', createdAt: Date.now(), cards: [{ cardId: from, cardName: 'x', rarity: 'common', foilSeed: 0, mintNumber: 1, isNew: true }] } as never));
-    for (let i = 0; i < 3; i++) {
+    const pack = await t.run((ctx) => ctx.db.insert('packOpens', { userId: u, status: 'sealed', maxRarity: 'common', createdAt: Date.now(), cards: [{ cardId: from, cardName: 'x', rarity: 'common', foilSeed: 0, mintNumber: 1, isNew: true }] } as never));
+    for (let i = 0; i < 2; i++) {
       const r = await t.mutation(internal.migrations.remapCards, {});
       expect((r as { skipped?: boolean }).skipped).toBeUndefined();
       await t.finishAllScheduledFunctions(vi.runAllTimers);
     }
+    const p = (await t.run((ctx) => ctx.db.get(pack))) as { cards: { cardId: string }[] };
+    expect(p.cards[0].cardId).toBe(ETOILES_REMAP[from]);
+    expect(await t.mutation(internal.migrations.remapCards, {})).toMatchObject({ skipped: true });
   });
 
   test('i18nMessages et markBigPulls : sautées après deux passages sans rien à faire', async () => {

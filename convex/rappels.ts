@@ -72,11 +72,14 @@ export const remindTick = internalMutation({
         out.read += rows.length;
         for (const p of rows) {
           const u = p.bannedAt ? null : await ctx.db.get(p.userId);
+          if (u) out.read++;
           // (un booster ouvert depuis le dernier passage de la présence : encore là)
           if (u && u.lastSeenAt < to) left.push(u);
         }
-      } else left = await ctx.db.query('users').withIndex('by_lastSeenAt', (q) => q.gte('lastSeenAt', from).lt('lastSeenAt', to)).take(500);
-      out.read += left.length;
+      } else {
+        left = await ctx.db.query('users').withIndex('by_lastSeenAt', (q) => q.gte('lastSeenAt', from).lt('lastSeenAt', to)).take(500);
+        out.read += left.length;
+      }
       const week = missionWeek(now);
       for (const u of left) {
         if (u.bannedAt || u.streak?.day !== today) continue;

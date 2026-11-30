@@ -1,9 +1,8 @@
 import { v, ConvexError } from 'convex/values';
-import { packCapOf } from '../src/core/abo';
+import { regenOf } from '../src/core/abo';
 import { internalMutation, type MutationCtx } from './_generated/server';
 import type { Id } from './_generated/dataModel';
 import { CATALOG_CARDS, type RarityId } from './cardsCatalog';
-import { applyRegen } from '../src/core/packRegen';
 import { addCoins } from './econLib';
 import { invRev } from './invRev';
 import { syncPresence } from './presence';
@@ -125,7 +124,7 @@ export const grantTestCards = internalMutation({
     let packBalance = user.packBalance;
     if (a.packs) {
       const now = Date.now();
-      const regen = applyRegen(user.packBalance, user.packRegenAt ?? user.lastSeenAt, now, user.regenBoostUntil, packCapOf(user, now));
+      const regen = regenOf(user, now);
       packBalance = regen.balance + a.packs;
       await ctx.db.patch(user._id, { packBalance, packRegenAt: now });
     }
