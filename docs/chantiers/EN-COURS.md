@@ -49,6 +49,7 @@ _Mis à jour : 30/11/2026 (Hugo : audit de cohérence des thèmes, rien de modif
 | Hugo + Claude | `.wt-master` / `patch-v2.1.46` | patch v2.1.46 : 104 étoiles Gaming (29 → 6★), base Etoiles appliquée aussi à Pokémon / Valorant / LoL / CS, 8 images 6★ recadrées ; sans schéma | **EN LIGNE** le 30/11 3 h 05 (tag `v2.1.46`, `edae4ee` ; v2 `1084ada` + ours `df782cc`), MP du bot envoyé — `v2.1.46.md` |
 | Hugo + Claude | `.wt-master` / `patch-v2.1.48` | patch v2.1.48 : 309 cartes Gaming, 6 familles neuves (Brawl Stars, Clair Obscur, Cuphead, Doki Doki, Dota 2, NieR) ; sans schéma | **EN LIGNE** le 30/11 4 h 45 (tag `v2.1.48`, `0282c95` ; v2 `aa2b37b` + ours `9098e92`), MP du bot envoyé — `v2.1.48.md` |
 | Hugo + Claude | `.wt-master` / `patch-v2.1.49` | patch v2.1.49 : 528 cartes dans le bon album, 79 doublons fusionnés, 13 « pas sportifs » retirés, remboursement au prix de la Forge ; sans schéma | **EN LIGNE** le 30/11 (tag `v2.1.49`, `d5e98f4`) — `v2.1.49.md` |
+| Hugo + Claude | `.wt-master` / `patch-v2.1.50` | patch v2.1.50 : 264 artistes Musique (oublis, lot 1), 94 en 6★ avec extrait ; sans schéma | PRÊT, pas publié (reporté sur `v2`) — `v2.1.50.md` |
 
 ## Reste à faire
 ### Lots V3 des agents (27/11 soir) — sur `v2` (`fed23c3`) et le lien V3 depuis le 28/11 ≈ 0 h 15
@@ -101,7 +102,7 @@ Typecheck OK, `check:i18n` = 0, `test:server` 62 fichiers / 366 tests (1 sauté)
   - Dessins animés : trop peu de cartes par thème et mal triés → proposer un système de familles pour certains
 - [ ] **Cohérence des thèmes** (audit du 30/11, Hugo + Claude, rien de modifié ; listes complètes : `coherence-themes.md`)
   - [x] (v2.1.49, en ligne) Cartes dans le mauvais album, à déplacer (accord de Hugo attendu) : 99 non-mammifères dans Mammifères, l'album Kingdom rempli de personnages de Magi, plats étrangers / snacks / boissons dans Plats français, villes et monuments dans Sites naturels, 11 sélections dans Clubs de foot, acteurs et musiciens mélangés, 3 personnages du film Parasite dans l'animé
-  - [ ] Oublis, lot 1 Musique : `donnees/oublis/lot-1-musique.xlsx` (879 noms vérifiés, 264 en priorité 1), Hugo met les étoiles puis dit « lot 1 rempli » → images, patch. Lots suivants : foot actuel, héros absents, reste du Sport, acteurs / YouTube, le reste
+  - [x] (v2.1.50, prêt) Oublis, lot 1 Musique : 264 cartes. Lots suivants : foot actuel, héros absents, reste du Sport, acteurs / YouTube, le reste (même méthode : Excel pré-noté, Hugo corrige)
   - [ ] Gros oublis — Musique et cinéma : Beatles, Rihanna, Taylor Swift, Coldplay, Lady Gaga, Aya Nakamura, GIMS, Tom Cruise et beaucoup de stars US (Scarlett Johansson, Robert Downey Jr., Spielberg, Nolan…)
   - [ ] Gros oublis — Sport : presque toute la génération après 2018 (Yamal, Haaland, Bellingham, Alcaraz, Sinner, Leclerc, Norris, Léon Marchand, Vingegaard, Mahomes, McDavid, Ngannou…), aucune franchise NFL
   - [ ] Gros oublis — animés, films, dessins animés, YouTube, séries, Monde (héros absents de leur album : Aladdin, Scar, Anna et Olaf, l'Âne, Tom, Raphael ; vrai Kingdom ; Winx, Minions, Arcane ; chefs, parcs, villes françaises)
