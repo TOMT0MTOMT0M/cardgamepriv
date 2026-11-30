@@ -68,11 +68,9 @@
 },
 "jv-ace-attorney-phoenix-wright": {
 "art": "c",
-"file": "ace-attorney--phoenix-wright.jpg",
-"fx": 1,
-"ok2": 1,
-"src": "wiki:Phoenix Wright",
-"t": 1793635171
+"file": "ace-attorney--phoenix-wright-r2611300259.jpg",
+"src": "reillustre:jv-ace-attorney-phoenix-wright.jpg",
+"t": 1796003972
 },
 "jv-ace-attorney-phoenix-wright-ace-attorney": {
 "art": "c",
@@ -6268,9 +6266,9 @@
 },
 "jv-gta-tommy-vercetti": {
 "art": "c",
-"file": "gta--tommy-vercetti.jpg",
-"src": "fill:fandom:gta.fandom.com/fr:Tommy Vercetti",
-"t": 1793768770
+"file": "gta--tommy-vercetti-r2611300259.jpg",
+"src": "reillustre:jv-gta-tommy-vercetti.jpg",
+"t": 1796003972
 },
 "jv-gta-trevor-philips": {
 "art": "i",
@@ -6519,11 +6517,9 @@
 },
 "jv-half-life-gordon-freeman": {
 "art": "c",
-"file": "half-life--gordon-freeman.jpg",
-"fx": 1,
-"ok2": 1,
-"src": "wiki:combineoverwiki.net:Gordon Freeman",
-"t": 1793636186
+"file": "half-life--gordon-freeman-r2611300259.jpg",
+"src": "reillustre:jv-half-life-gordon-freeman.jpg",
+"t": 1796003972
 },
 "jv-half-life-half-life": {
 "art": "c",
@@ -13690,10 +13686,9 @@
 },
 "jv-persona-joker": {
 "art": "i",
-"file": "persona--joker.png",
-"s2": 1,
-"src": "wikidata:Q62603901:enwiki:Joker (Persona)",
-"t": 1793636844
+"file": "persona--joker-r2611300259.png",
+"src": "reillustre:jv-persona-joker.png",
+"t": 1796003972
 },
 "jv-persona-makoto-p5": {
 "art": "c",
@@ -15419,10 +15414,9 @@
 },
 "jv-red-dead-redemption-john-marston": {
 "art": "i",
-"file": "red-dead-redemption--john-marston.png",
-"ok2": 1,
-"src": "wiki:John Marston",
-"t": 1793637206
+"file": "red-dead-redemption--john-marston-r2611300259.png",
+"src": "reillustre:jv-red-dead-redemption-john-marston.png",
+"t": 1796003972
 },
 "jv-red-dead-redemption-micah-bell": {
 "art": "",
@@ -15539,10 +15533,9 @@
 },
 "jv-resident-evil-leon-s-kennedy": {
 "art": "c",
-"file": "resident-evil--leon-s-kennedy.jpg",
-"s2": 1,
-"src": "wikidata:Q1138965:P18",
-"t": 1793637251
+"file": "resident-evil--leon-s-kennedy-r2611300259.jpg",
+"src": "reillustre:jv-resident-evil-leon-s-kennedy.jpg",
+"t": 1796003972
 },
 "jv-resident-evil-mere-miranda": {
 "art": "",
@@ -20106,11 +20099,9 @@
 },
 "jv-tekken-jin-kazama": {
 "art": "c",
-"file": "tekken--jin-kazama.jpg",
-"fx": 1,
-"ok2": 1,
-"src": "wiki:Jin Kazama",
-"t": 1793638145
+"file": "tekken--jin-kazama-r2611300259.jpg",
+"src": "reillustre:jv-tekken-jin-kazama.jpg",
+"t": 1796003972
 },
 "jv-tekken-jinpachi": {
 "art": "c",
@@ -20157,11 +20148,9 @@
 },
 "jv-tekken-kazuya-mishima": {
 "art": "c",
-"file": "tekken--kazuya-mishima.jpg",
-"fx": 1,
-"ok2": 1,
-"src": "wiki:Kazuya Mishima",
-"t": 1793638146
+"file": "tekken--kazuya-mishima-r2611300259.jpg",
+"src": "reillustre:jv-tekken-kazuya-mishima.jpg",
+"t": 1796003972
 },
 "jv-tekken-king": {
 "art": "i",
