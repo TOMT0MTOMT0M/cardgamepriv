@@ -1,25 +1,26 @@
 # Réparateur d'images automatique (30/11/2026, Tom + Claude) — patch v2.1.57
 
-Demande de Tom : « l'outil de report des mauvaises images → un agent sur mes crédits API analyse ce qui ne va pas, trouve une autre image en apprenant de ses erreurs (mémoire intelligente) et remplace tout seul, sans mon aide ».
-Décisions de Tom : l'agent tourne sur **Convex** (24 h/24, déclenché par le signalement) ; s'il **doute**, il ne touche à rien et envoie un MP ; **pas de plafond** fixé par nous (jusqu'à la limite de la clé), mais « optimisé pour ne jamais être bloqué ni dépenser pour rien ». Plafonds facultatifs prévus : `IMGFIX_MAX_COST_DAY` / `IMGFIX_MAX_COST_MONTH` (dollars, non posés).
+Demande de Tom : « l'outil de report des mauvaises images → un agent sur mes crédits API analyse ce qui ne va pas, trouve une autre image en apprenant de ses erreurs (mémoire intelligente) et remplace tout seul, sans mon aide ». Décisions de Tom : sur **Convex** (24 h/24) ; s'il **doute**, il ne touche à rien et envoie un MP ; **pas de plafond** fixé par nous, mais jamais bloqué ni de dépense pour rien (plafonds facultatifs prêts : `IMGFIX_MAX_COST_DAY` / `_MONTH`, non posés).
 
-**EN LIGNE le 30/11 ≈ 17 h 10** : tag `v2.1.57` (`c247534`), sauvegarde `avant-patch-v2.1.57-2026-11-30-1706.zip`, Convex déployé (6 index neufs, `sharp` installé côté Convex : l'action se charge), site publié, MP du bot à Hugo envoyé. Sur `v2` : `8897dac` + ours `bae89e2` (test `catalogImports` : paquets Node de l'agent en externes, plafond 31 → 32 modules avec catalogue, raison notée).
-**L'agent attend ses clés** : tant que `node scripts/images-auto-cles.mjs prod` n'a pas été lancé par Tom, il se met en pause au premier signalement (1 MP), rien ne casse.
+## Fait — EN LIGNE le 30/11 ≈ 17 h 10
+- Tag `v2.1.57` (`c247534`), sauvegarde `avant-patch-v2.1.57-2026-11-30-1706.zip` ; sur `v2` : `8897dac` + ours `bae89e2`.
+- `convex/imageAgent.ts` (file `imageJobs`, un passage à la fois, bail 10 min, mémoire `imageLessons` avec 13 leçons de départ, remplacements `imageFixes` dont « proposée », état `imageAgent`, tâche de 15 min) ; `convex/imageAgentRun.ts` (Node : Opus 5.5 + outils Commons / pages Wikipédia, Fandom, Liquipedia, web / recherche web ≤ 4 / regarder ≤ 16 images, contrôle indépendant JSON, recadrage `sharp`, R2 `art/auto/`, index `art/auto/fixes-<déploiement>.json`, MP du bot) ; `convex/imageAgentHttp.ts` (fiche signée : Publier, Annuler, Réessayer, Valider, Relancer ; journal avec mémoire, leçons supprimables).
+- Publication auto seulement si contrôle OK + confiance ≥ 75 % + source reconnue (Wikimedia, Wikipédia, Liquipedia, Deezer, Apple, Steam, IGDB, TMDB) ; sinon proposée à Tom. Un joueur ne peut pas créer de leçon générale.
+- Garde-fous : 4 passages et 2 remplacements par carte, 8 fiches / joueur / jour, 40 passages / jour ; coût compté après chaque appel ; appels bornés (action ≤ 10 min) ; crédits / clé → pause générale, reprise seule ; web public seulement (DNS vérifié à la connexion) ; Fandom (refus des robots) respecté ; sets écrits à la main → humains sans appel API.
+- Jeu : `src/core/art/autoFix.ts`, `src/game/autoFixLoad.ts` (index R2, aucune lecture Convex), `themesCore` / `cardData` ; bouton 🖼 envoie l'image vue ; note FR + EN.
+- Clés : AGENT_CLAUDE_KEY (donnée par Tom dans la session, ajoutée à `.env.local` racine) + R2 posées en prod (`wry-chicken-825`) et staging (`good-gull-939`) par `scripts/images-auto-cles.mjs`.
+- 5 signalements d'avant le patch mis en file (import `imageJobs`) et traités : Lac Tanganyika ✅ (photo NASA HD), Malia Tate ✅ (actrice Shelley Hennig ; l'ancienne image montrait Derek Hale), Don Eladio 🟡 proposée (TVmaze), Dark Horse 🤔 (bonne pochette d'Amanda Marshall en 316 px seulement), Vincent Vega 🤔 (pas d'image libre du personnage) — 0,56 $ en tout, MP envoyés à Tom.
 
-## Fait — branche `patch-v2.1.57`, rebasée sur `master` v2.1.56
-- `convex/imageAgent.ts` : file par carte (`imageJobs`), un passage à la fois (bail 10 min), contexte de la carte lu dans le catalogue du **serveur**, mémoire (`imageLessons`, 13 leçons de départ tirées de l'historique), remplacements (`imageFixes`, dont « proposée »), état / pause / coûts / version de l'index (`imageAgent`), tâche de 15 min (`tick`). Index `suggestions.by_card`.
-- `convex/imageAgentRun.ts` (Node) : Claude Opus 5.5 + outils (Commons, images d'une page Wikipédia / Fandom / Liquipedia / web, recherche web ≤ 4, regarder ≤ 16 images), `replace / keep / doubt` + cadrage, **contrôle indépendant** (JSON imposé), recadrage `sharp` (portrait 860×1200 au format de la carte, ou entière ≤ 1400, miniature WebP 256), R2 `art/auto/…`, index `art/auto/fixes-<déploiement>.json`, MP du bot à Tom.
-- Publication auto seulement si : contrôle OK + confiance ≥ 75 % + **source reconnue** (Wikimedia / Wikipédia / Liquipedia / Deezer / Apple / Steam / IGDB / TMDB). Sinon (site inconnu, lien de joueur, confiance moyenne) : image **proposée**, « Publier » d'un toucher dans la fiche.
-- Mémoire : re-signalement d'une image posée → leçons suivies −1 + réflexion (≤ 3 opérations, une seule fois même si le passage repart) ; annulation par Tom avec raison → réflexion ; refus du contrôle → leçon ; image tenue 14 j → +1 ; « Valider » / « Publier » → +2 / +1 ; > 60 leçons → fusion (1 fois / jour). Un joueur ne peut pas créer ni réécrire de leçon générale (« tout ») ; leçons supprimables depuis le journal.
-- Garde-fous : 4 passages et 2 remplacements par carte, 8 fiches / joueur / jour, 40 passages / jour ; coût compté après CHAQUE appel ; chaque appel borné dans le temps (passage ≤ 6 min + 2 min 30 pour finir, action Convex ≤ 10 min) ; 402 / plafond de dépense / « credit balance » / clé refusée → **pause générale** sans requête facturée, reprise seule, 1 MP ; 429 / 5xx → la carte repasse (4 fois au plus) ; erreur à nous → échec + MP ; index R2 republié par la tâche s'il est en retard ; Pokémon / LoL / Valorant / CS / Bébous / Merveilles → humains sans appel API ; téléchargements : web public seulement (adresse vérifiée après DNS, au moment de la connexion ; ports 80 / 443) ; sites qui refusent les robots (Fandom) respectés.
-- Pages (liens signés des MP, GET sans effet) : `/images-auto/fiche` (Publier, Annuler, Annuler et réessayer, Valider, Relancer avec consigne — rien pendant un passage), `/images-auto` (journal, coûts, mémoire).
-- Jeu : `src/core/art/autoFix.ts` + `src/game/autoFixLoad.ts` (index R2 ≤ 1 fois / 5 min, aucune lecture Convex), `artPath` / `thumbPath` / `hasArt` / `artKindOf` (themesCore), `cardData` ; un remplacement ne vaut que si le catalogue a toujours le fichier remplacé (une ré-illustration de Hugo passe devant). Bouton 🖼 : envoie l'image vue (`shown`), retenu par image. Note de patch FR + EN.
-- Vérifié : `npm run typecheck`, `npx tsc -p convex --noEmit`, `check:i18n` = 0, `test:server` 51 fichiers / 325 tests (dont `imageAgent.test.ts`, 29), essai à blanc des outils sur le vrai web (`scripts/images-auto-essai.mts`, sans appel payant). Relecture indépendante (agent Opus) : 17 remarques, corrigées sauf n° 14 (images des tirages sur Discord) laissée pour plus tard.
-- Pas testé : un vrai passage avec l'API (clé non lisible par Claude), l'installation de `sharp` côté Convex (paquet externe, `convex.json`).
+## Vérifié
+- `typecheck`, `tsc -p convex`, `check:i18n` = 0, `test:server` master 51 fichiers / 325 tests, v2 66 / 405 ; essai à blanc des outils sur le vrai web (`scripts/images-auto-essai.mts`) ; relecture indépendante (agent Opus, 17 remarques, 16 corrigées).
+- En prod : action Node chargée (`sharp`, SDK, R2), pages 403 sans signature, index servi en JSON par le site, 5 vrais passages, MP « TOM : envoyé », 2 images vues à l'œil (nettes, bien cadrées).
 
-## Reste à faire
-- [ ] Report sur `v2` (cherry-pick + `merge -s ours patch-v2.1.57`) quand le dossier racine est libre (autre session en cours le 30/11 vers 17 h : 4 commits non poussés).
-- [ ] Tom : `node scripts/images-auto-cles.mjs` (staging) / `… prod` depuis le dossier du projet — pose AGENT_CLAUDE_KEY + clés R2 dans Convex sans les afficher.
-- [ ] Essai : signaler une image, attendre le MP (≈ 3-5 min), ouvrir la fiche, tester Annuler / Valider ; regarder le journal.
-- [ ] Mise en ligne : `.wt-master/METTRE-EN-LIGNE-v2.1.57.cmd` (prêt, sauvegarde incluse) au oui de Tom.
-- [ ] Plus tard : image corrigée aussi dans les captures Discord des tirages (`dropShots.ts` / `packs.ts` lisent encore le catalogue) ; intégrer les remplacements confirmés au catalogue lors d'un patch d'images (reillustrer.py).
+## À vérifier par Tom
+- Les MP du bot : garder ou annuler Malia Tate (actrice hors rôle), publier ou non Don Eladio, décider Vincent Vega et Dark Horse.
+- Au jeu : Lac Tanganyika et Malia Tate montrent la nouvelle image (après rechargement).
+- **Renouveler la clé API** (passée en clair dans la session), la remettre dans `.env.local`, puis `node .wt-master/scripts/images-auto-cles.mjs prod` (et sans `prod` pour le staging) depuis la racine.
+
+## Reste
+- [ ] Lien V3 : `lanceurs\mettre-en-ligne-v2.cmd` quand le dossier racine est propre.
+- [ ] Captures Discord des tirages (`dropShots.ts`, `packs.ts`) : lire aussi les images corrigées.
+- [ ] Intégrer les remplacements confirmés au catalogue lors d'un patch d'images (`reillustrer.py`), pour vider l'index.
