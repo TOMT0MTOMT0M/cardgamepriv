@@ -8,6 +8,7 @@ import type { AboPoll, ExtrasBackend } from './ecoExtras';
 export function onlineExtras(): ExtrasBackend {
   return {
     watchTitles: (cb) => net.watch(api.titres.holders, {}, (l) => cb(l ?? []), false),
+    titleRace: async () => (await net.ask(api.titleRace.race, {})) ?? [],
     claimTitles: async (titleId) => (await net.call(api.titres.claim, titleId ? { titleId } : {})).won,
     openAdvent: async (day, debugDay) => await net.call(api.avent.open, { day, ...(debugDay !== undefined ? { debugDay } : {}) }),
     resetAdvent: async () => void (await net.call(api.avent.debugReset, {})),

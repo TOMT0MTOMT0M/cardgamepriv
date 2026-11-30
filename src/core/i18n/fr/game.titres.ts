@@ -19,5 +19,10 @@ export const fr = {
   'ut.claim': 'Réclamer',
   'ut.lost': '{name} a été plus rapide : « {title} » est pris.',
   'ut.progressA': '{have} cartes sur {total}',
+  'ut.how': 'Complète l’album {set} en premier',
+  'ut.howDone': 'Premier à compléter l’album {set}',
+  'ut.prog': '{have} / {total} · {pct} %',
+  'ut.lead': 'En tête : {name} · {pct} %',
+  'ut.leadMe': 'Tu mènes la course · {pct} %',
 } as const;
 addFr(fr);

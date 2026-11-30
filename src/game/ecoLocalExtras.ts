@@ -1,6 +1,6 @@
 import { fe } from '../core/errors';
 import { ADVENT_YEAR, adventDay, adventProblem, adventReward } from '../core/avent';
-import { claimableUniqueTitles, uniqueTitle, uniqueTitleProgress, uniqueTitleSet, type UniqueTitleHolder } from '../core/uniqueTitles';
+import { UNIQUE_TITLES, claimableUniqueTitles, uniqueTitle, uniqueTitleProgress, uniqueTitleSet, type UniqueTitleHolder } from '../core/uniqueTitles';
 import { fm, type Msg } from '../core/msgs';
 import { t as tr } from '../core/i18n';
 import { SUB_EXTRA_PACKS, SUB_PRICE_EUR, bebouCardProblem, bebouMediaProblem, pollOpen, subActive, subExtend, type BebouCardStatus } from '../core/abo';
@@ -28,6 +28,8 @@ export interface LocalExtrasHost {
   coins(amount: number, reason: string, label: string | Msg, earned?: boolean): void;
   grantPacks(n: number): void;
   ownedIds(): Iterable<string>;
+  /** (V3, 30/11) les amis robots de la démo (course aux titres) */
+  bots?(): Array<{ id: string; name: string }>;
   feed(message: string | Msg): void;
   watch<T>(get: () => T, cb: (v: T) => void): () => void;
   act<T>(fn: () => T): Promise<T>;
@@ -43,6 +45,19 @@ export function createLocalExtras(host: LocalExtrasHost) {
 
   const backend = {
     watchTitles: (cb) => host.watch(() => titles(), cb),
+    // (V3, 30/11) course aux titres en démo : les robots ont un avancement inventé (stable), moi le vrai ; un titre sur
+    // sept sans personne (pour voir la tuile sans meneur)
+    titleRace: async () => {
+      const owned = new Set(host.ownedIds());
+      const bots = host.bots?.() ?? [];
+      return UNIQUE_TITLES.flatMap((ut, i) => {
+        const { have, total } = uniqueTitleProgress(ut, owned);
+        const b = bots[i % Math.max(1, bots.length)];
+        const rival = i % 7 === 3 || !b ? 0 : Math.round(total * (0.25 + ((i * 37) % 70) / 100));
+        if (have <= 0 && rival <= 0) return [];
+        return [have >= rival ? { titleId: ut.id, userId: ME, name: tr('chat.me'), have, total } : { titleId: ut.id, userId: b.id, name: b.name, have: rival, total }];
+      });
+    },
     claimTitles: (titleId) =>
       host.act(() => {
         const owned = new Set(host.ownedIds());

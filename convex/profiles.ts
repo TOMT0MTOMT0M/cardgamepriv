@@ -15,7 +15,7 @@ import { ACHIEVEMENTS, achievementDone, achievementStats, visibleAchievements } 
 import { econOf } from './econLib';
 import { seenAtOf, syncPresence } from './presence';
 import { SEEN_EVERY_MS } from '../src/core/online';
-import { INC_CAP, INC_MARGIN_MS, collStats, incDelta, incFromRows, incOf, incUsable, saveInc, type RankInc } from './rankInc';
+import { INC_CAP, INC_MARGIN_MS, collStats, incDelta, incFromRows, incOf, incUsable, saveInc, updateRace, type RankInc } from './rankInc';
 
 /**
  * PROFIL (refonte retours du 3 nov.) : identité + cosmétiques (bannière, cadre, titre, badges — débloqués en jouant),
@@ -258,6 +258,8 @@ export const refreshMyRank = mutation({
     const rowId = old?._id ?? (await ctx.db.insert('rankRows', { userId: u._id, row, sig, stats, updatedAt: now }));
     await putMeta(ctx, { userId: u._id, rowId, updatedAt: now, sig, hasStats: true, uniques: row.uniques });
     await saveInc(ctx, u._id, inc);
+    // (V3, 30/11) course aux titres uniques : mes compteurs tout juste calculés (convex/rankInc.ts, updateRace)
+    await updateRace(ctx, [{ userId: u._id, name: u.displayName, inc }]);
     return { ok: true, changed: true };
   },
 });
@@ -360,8 +362,10 @@ export const saveRanks = internalMutation({
   handler: async (ctx, { rows, drop, init }) => {
     const now = Date.now();
     if (init) for (const m of init) if (!drop.includes(m.rowId)) await putMeta(ctx, m);
+    const gone: Doc<'users'>['_id'][] = [];
     for (const id of drop) {
       const r = await ctx.db.get(id);
+      if (r) gone.push(r.userId);
       const m = r ? await ctx.db.query('rankMeta').withIndex('by_user', (q) => q.eq('userId', r.userId)).first() : (await ctx.db.query('rankMeta').collect()).find((x) => x.rowId === id);
       if (m && m.rowId === id) await ctx.db.delete(m._id);
       if (r) await ctx.db.delete(id);
@@ -377,6 +381,8 @@ export const saveRanks = internalMutation({
       await putMeta(ctx, { userId, rowId, updatedAt: now, sig, hasStats: !!stats, uniques: (row as RankRow).uniques ?? 0 });
       await saveInc(ctx, userId, inc as RankInc | null | undefined);
     }
+    // (V3, 30/11) course aux titres uniques : compteurs tout juste calculés, sans rien relire (convex/rankInc.ts, updateRace)
+    await updateRace(ctx, rows.map((r) => ({ userId: r.userId, name: String((r.row as RankRow | undefined)?.name ?? ''), inc: r.inc as RankInc | null | undefined })), gone);
     if (!moved) return { saved: rows.length, dropped: drop.length };
     // (retours live 6, C15) titre « Numéro un » : le premier en cartes différentes est marqué, définitivement
     // (v2.1.32, piste 8) lu dans le résumé léger (≈ 0,15 Ko par joueur au lieu de ≈ 2 Ko)
