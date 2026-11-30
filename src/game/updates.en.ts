@@ -50,6 +50,16 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🗂️ Cards in the right albums', tag: 'corrigé',
+        points: [
+          '🐾 World: birds, fish, insects and reptiles leave “Mammals”; cities and monuments leave “Natural sites”; foreign dishes, snacks, drinks and desserts leave “French dishes”.',
+          '🎬 Pop Culture: the Magi characters filed under “Kingdom” join Magi, the film Parasite gets its own album, Lum is back in Lamu, actors and musicians are back where they belong.',
+          '⚽ Sport: national teams leave the clubs, beach volleyball and competitions join their own album.',
+          '♻️ 79 duplicate cards are merged. With equal stars, your copies move to the card we keep; lower-star versions are refunded in coins at the Forge price.',
+          '👋 13 cards of people who aren’t athletes (Christine Lagarde, Haruki Murakami…) leave the game, refunded the same way.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎮 309 new Gaming cards', tag: 'nouveau',
         points: [
           '🆕 Six new families: Brawl Stars, Clair Obscur, Cuphead, Dota 2, NieR and Doki Doki Literature Club.',

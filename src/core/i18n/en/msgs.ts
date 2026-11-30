@@ -52,6 +52,7 @@ export const enMsgs: Record<keyof typeof MSG_FR, MsgTpl> = {
   'c.defiWon': 'Challenge won — {goal}',
   'c.shop': { one: 'Bought {n} booster', other: 'Bought {n} boosters' },
   'c.calendar': 'Calendar — day {day}',
+  'c.refund': { one: '{n} card removed from the game, refunded', other: '{n} cards removed from the game, refunded' },
   'c.weekly': 'Weekly mission',
   'c.mission': 'Daily mission',
   'c.burn': { one: 'Burned {n} duplicate', other: 'Burned {n} duplicates' },
