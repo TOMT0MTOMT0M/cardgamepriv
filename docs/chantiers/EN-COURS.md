@@ -22,7 +22,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 
 ### Au 01/12
 - [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps
-- [ ] **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
+- [x] (01/12, Hugo : « tout est bon pour la saison 1 ») **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
 
 ### Jeu (V3)
 - [ ] Coder les 3 ouvertures choisies par Tom : **Pression, Cône, Fatigue** (`ouvertures-propositions.md` ; succès `world-150`, `full-15`, `streak-21`), puis note « ouvertures » FR + EN quand les 5 sont là
