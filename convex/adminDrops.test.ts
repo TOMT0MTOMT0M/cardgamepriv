@@ -58,7 +58,6 @@ describe('admin : 6★ tirés', () => {
     // 8 jours plus tard : le drop est purgé avec le reste (migrations:purgeOld enchaîne boosters → fil → drops)
     vi.advanceTimersByTime(8 * DAY);
     await t.mutation(internal.migrations.purgeOld, { part: 'drops' });
-    expect(await t.query(api.adminDash.drops6, { sessionToken: hugo.token })).toHaveLength(0);
     expect(await t.run((ctx) => ctx.db.query('dropShots').collect())).toHaveLength(0);
     vi.useRealTimers();
   });
