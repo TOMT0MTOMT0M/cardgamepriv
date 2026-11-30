@@ -7,6 +7,7 @@ import { ECLIPSE } from '../../core/motion';
 import { fmtCountdown } from '../../core/packRegen';
 import type { Shell } from '../shell';
 import { openStyleOf, setOpeningChoice, type OpeningScene } from '../scenes/opening';
+import { sachetGlow } from '../../core/packSticker';
 import type { WheelItem3D } from '../scenes/packWheel3d';
 import type { ViewerScene } from '../scenes/viewer';
 import type { PackRequest } from '../../core/packRoll';
@@ -795,7 +796,9 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   function markMid() {
     const m = mod(Math.round(pos));
     sleeves.forEach((b, i) => b.classList.toggle('mid', i === m));
-    const acc = list[m]?.accent ?? 'var(--rose)';
+    // (30/11) lueur de la roue = teinte du sachet « Autocollant » (packSticker.ts `sachetGlow`), plus l'ancienne couleur du thème
+    const p = list[m];
+    const acc = (p && sachetGlow(p.key, p.event ? { name: p.name, accent: p.accent } : null)) ?? p?.accent ?? 'var(--rose)';
     if (rowEl.style.getPropertyValue('--wacc') !== acc) rowEl.style.setProperty('--wacc', acc);
   }
 
