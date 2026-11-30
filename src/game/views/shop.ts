@@ -7,6 +7,7 @@ import { ECLIPSE } from '../../core/motion';
 import { fmtCountdown } from '../../core/packRegen';
 import type { Shell } from '../shell';
 import { openStyleOf, setOpeningChoice, type OpeningScene } from '../scenes/opening';
+import { sachetGlow } from '../../core/packSticker';
 import type { WheelItem3D } from '../scenes/packWheel3d';
 import type { ViewerScene } from '../scenes/viewer';
 import type { PackRequest } from '../../core/packRoll';
@@ -194,12 +195,9 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       let k = packs.findIndex(hasHi);
       if (k < 0) k = packs.length - 1;
       const b = batch;
-      for (let i = 0; i < k; i++) {
-        if (!(await credit(b, packs[i]))) {
-          b.pending = null; // il reste à montrer : son crédit sera retenté normalement
-          k = i;
-          break;
-        }
+      if (!(await creditMany(b, packs.slice(0, k)))) {
+        b.pending = null; // le premier non crédité reste à montrer : son crédit sera retenté normalement
+        k = packs.findIndex((p) => !b.done.some((d) => d.id === p.id));
       }
       b.current = pack = packs[k];
       b.queue = packs.slice(k + 1);
@@ -241,6 +239,28 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
             window.addEventListener('online', done);
           });
         }
+      }
+    })();
+    b.revealing = run;
+    void run.finally(() => b.revealing === run && (b.revealing = null));
+    return run;
+  }
+  /**
+   * Plusieurs boosters sautés sans être montrés (« Direct 4★ ») : crédités en UN seul appel (avant : un aller-retour par
+   * booster, jusqu'à 9 avant d'afficher quoi que ce soit — « ça met d'abord dans la collection avant d'ouvrir »).
+   * L'appel groupé échoue : repli un par un, avec ses reprises (`credit`).
+   */
+  function creditMany(b: Batch, packs: SealedPack[]): Promise<boolean> {
+    const todo = packs.filter((p) => !b.done.some((d) => d.id === p.id));
+    if (todo.length < 2) return todo.length ? credit(b, todo[0]) : Promise.resolve(true);
+    const run = (async () => {
+      try {
+        await backend.revealPacks(todo.map((p) => p.id));
+        for (const p of todo) if (!b.done.some((d) => d.id === p.id)) b.done.push(p);
+        return true;
+      } catch {
+        for (const p of todo) if (!(await credit(b, p))) return false;
+        return true;
       }
     })();
     b.revealing = run;
@@ -776,7 +796,9 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   function markMid() {
     const m = mod(Math.round(pos));
     sleeves.forEach((b, i) => b.classList.toggle('mid', i === m));
-    const acc = list[m]?.accent ?? 'var(--rose)';
+    // (30/11) lueur de la roue = teinte du sachet « Autocollant » (packSticker.ts `sachetGlow`), plus l'ancienne couleur du thème
+    const p = list[m];
+    const acc = (p && sachetGlow(p.key, p.event ? { name: p.name, accent: p.accent } : null)) ?? p?.accent ?? 'var(--rose)';
     if (rowEl.style.getPropertyValue('--wacc') !== acc) rowEl.style.setProperty('--wacc', acc);
   }
 
@@ -1255,7 +1277,10 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       hint.hidden = false;
       hintTxt.textContent = 'Direct 4★…';
       b.current = next; // (« Tout passer » pendant ce temps le crédite avec le reste)
-      const ok = await credit(b, next);
+      // les suivants sans 4★ déjà scellés partent dans le même appel (« Tout passer » l'attend : `b.revealing`)
+      const group = [next];
+      while (b.queue[0] && !hasHi(b.queue[0])) group.push(b.queue.shift()!);
+      const ok = await creditMany(b, group);
       if (batch !== b || b.skipping) return null;
       b.current = null;
       if (!ok) {

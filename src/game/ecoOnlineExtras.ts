@@ -8,7 +8,9 @@ import type { AboPoll, ExtrasBackend } from './ecoExtras';
 export function onlineExtras(): ExtrasBackend {
   return {
     watchTitles: (cb) => net.watch(api.titres.holders, {}, (l) => cb(l ?? []), false),
-    titleRace: async () => (await net.ask(api.titleRace.race, {})) ?? [],
+    // (30/11) SANS jeton (`false`), comme `holders` : `race` n'a aucun argument, le jeton était refusé (« extra field
+    // sessionToken ») et la page n'affichait jamais le meneur
+    titleRace: async () => (await net.ask(api.titleRace.race, {}, false)) ?? [],
     claimTitles: async (titleId) => (await net.call(api.titres.claim, titleId ? { titleId } : {})).won,
     openAdvent: async (day, debugDay) => await net.call(api.avent.open, { day, ...(debugDay !== undefined ? { debugDay } : {}) }),
     resetAdvent: async () => void (await net.call(api.avent.debugReset, {})),

@@ -1,3 +1,4 @@
+import { v } from 'convex/values';
 import { query } from './_generated/server';
 
 /**
@@ -18,7 +19,8 @@ import { query } from './_generated/server';
 export const RACE_KEY = 'lead2';
 
 export const race = query({
-  args: {},
+  // (30/11) jeton accepté et ignoré : la V3 du 30/11 20 h 28 l'envoyait (net.ask) et la lecture était refusée
+  args: { sessionToken: v.optional(v.string()) },
   handler: async (ctx) => {
     const d = await ctx.db.query('titleRace').withIndex('by_key', (q) => q.eq('key', RACE_KEY)).first();
     return (d?.rows ?? []).map((r) => ({ titleId: r.t, userId: r.u as string, name: r.n, have: r.h, total: r.of }));

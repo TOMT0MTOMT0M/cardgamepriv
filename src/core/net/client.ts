@@ -58,6 +58,7 @@ export interface MeProfile {
   /** (V3, packs événement) réserve du booster d'événement enregistrée, et sa réserve maximale (3, 5 pour un abonné) */
   ev?: { id: string; n: number; at: number; ahead?: number };
   evCap?: number;
+  marketCap?: number;
   /** envies (ids de cartes) */
   wishlist?: string[];
   wishFams?: string[];

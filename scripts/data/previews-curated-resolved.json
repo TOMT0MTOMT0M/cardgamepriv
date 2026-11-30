@@ -4443,5 +4443,137 @@
 "track": "The World Is Mine-Hatsune Miku Magical Mirai 2021 (Live)",
 "artist": "ryo (supercell) & Hatsune Miku",
 "link": "https://music.apple.com/fr/album/the-world-is-mine-hatsune-miku-magical-mirai-2021-live/1697426962?i=1697426982&uo=4"
+},
+"screen:jv-baldur-s-gate": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/86/32/dc8632da-ea23-9267-5842-34095ddd7e9e/mzaf_1801736116672986428.plus.aac.p.m4a",
+"track": "Down by the River",
+"artist": "Borislav Slavov",
+"link": "https://music.apple.com/fr/album/down-by-the-river/1705382522?i=1705384083&uo=4"
+},
+"screen:jv-castlevania": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/34/a5/2b/34a52bf7-8b90-ff8b-90f4-33ba714a91ea/mzaf_1968452225158066225.plus.aac.p.m4a",
+"track": "Vampire Killer",
+"artist": "Yoann Laulan & Konami Kukeiha Club",
+"link": "https://music.apple.com/fr/album/vampire-killer/1696004062?i=1696004065&uo=4"
+},
+"screen:jv-devil-may-cry": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/6e/3a/486e3a06-aa75-dde8-2dfa-434807e8105d/mzaf_9874048389881948327.plus.aac.p.m4a",
+"track": "Devil Trigger (Game Edit)",
+"artist": "Casey Edwards",
+"link": "https://music.apple.com/fr/album/devil-trigger-game-edit/1455566901?i=1455567135&uo=4"
+},
+"screen:jv-doom": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/a5/b4/eca5b4b0-5ee3-6005-ea4e-dd7ef9c9868e/mzaf_8633408385242155073.plus.aac.p.m4a",
+"track": "Bfg Division",
+"artist": "Mick Gordon",
+"link": "https://music.apple.com/fr/album/bfg-division/1885803215?i=1885803774&uo=4"
+},
+"screen:jv-elden-ring-persos": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/9a/49/ca/9a49caef-1cea-721d-a869-243b2c868c8a/mzaf_13152489221828015180.plus.aac.p.m4a",
+"track": "Elden Ring",
+"artist": "Tsukasa Saitoh",
+"link": "https://music.apple.com/fr/album/elden-ring/1642388048?i=1642388052&uo=4"
+},
+"screen:jv-need-for-speed": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/87/cf/5787cf73-f7bd-bd87-12a4-3cacb089a0a1/mzaf_12846850496308373261.plus.aac.p.m4a",
+"track": "Nine Thou (Grant Mohrman Superstars Remix)",
+"artist": "Styles of Beyond",
+"link": "https://music.apple.com/fr/album/nine-thou-grant-mohrman-superstars-remix/394777888?i=394778161&uo=4"
+},
+"screen:jv-pac-man-and-arcades-namco": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/44/09/c54409d0-454d-aeb4-0688-fbaf838f805a/mzaf_997394270074845748.plus.aac.p.m4a",
+"track": "Pac Man Fever",
+"artist": "Buckner & Garcia",
+"link": "https://music.apple.com/fr/album/pac-man-fever/516949603?i=516949850&uo=4"
+},
+"screen:jv-persona": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/89/fc/f689fcbd-0651-e9bb-b457-73ec77cce828/mzaf_2489711117724211905.plus.aac.p.m4a",
+"track": "Last Surprise",
+"artist": "Lyn",
+"link": "https://music.apple.com/fr/album/last-surprise/1226945984?i=1226946007&uo=4"
+},
+"screen:jv-rocket-league-and-courses": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f2/70/0f/f2700f33-1f4b-c53d-2056-952eef19d7e4/mzaf_15737135791068221963.plus.aac.p.m4a",
+"track": "Circles!",
+"artist": "nekodex",
+"link": "https://music.apple.com/fr/album/circles/1331081423?i=1331081437&uo=4"
+},
+"screen:jv-square-enix-divers": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/c9/6f/20c96fb3-5d32-2d6b-5fb3-f3430f37df6c/mzaf_9646223193953083475.plus.aac.p.m4a",
+"track": "Chrono Trigger",
+"artist": "Yasunori Mitsuda",
+"link": "https://music.apple.com/fr/album/chrono-trigger/324080907?i=324080961&uo=4"
+},
+"screen:jv-undertale-deltarune": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/9d/27/ff9d270c-81b2-df99-80f5-5b87048ae88f/mzaf_16037815512034579723.plus.aac.p.m4a",
+"track": "Megalovania",
+"artist": "Toby Fox",
+"link": "https://music.apple.com/fr/album/megalovania/6813342945?i=6813343186&uo=4"
+},
+"screen:jv-battlefield": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/2e/e7/2c2ee786-5eb4-15e9-86bf-eff345a85b25/mzaf_18274209805551890317.plus.aac.p.m4a",
+"track": "Battlefield 6 Main Theme",
+"artist": "Henry Jackman",
+"link": "https://music.apple.com/fr/album/battlefield-6-main-theme/1840044395?i=1840044403&uo=4"
+},
+"screen:jv-indes-action-recents": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/c1/d7/fec1d749-2674-60d9-0883-2c091ba5cfa8/mzaf_6935748136008611415.plus.aac.p.m4a",
+"track": "Main Title (Theme from Mount and Blade)",
+"artist": "Jesse Hopkins",
+"link": "https://music.apple.com/fr/album/main-title-theme-from-mount-and-blade/1464132141?i=1464132144&uo=4"
+},
+"screen:jv-kirby": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/46/66/284666ac-974e-f1b5-c913-7e0103c00b4e/mzaf_13259813655941188023.plus.aac.p.m4a",
+"track": "グリーングリーンズ",
+"artist": "星のカービィ ロボボプラネット サウンドチーム",
+"link": "https://music.apple.com/fr/album/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%BA/1403342041?i=1403344297&uo=4"
+},
+"screen:jv-les-sims": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/12/6d/98/126d98db-46cc-bb64-35ef-52828b31c399/mzaf_1949762284900929537.plus.aac.p.m4a",
+"track": "The Sims Theme",
+"artist": "Steve Jablonsky",
+"link": "https://music.apple.com/fr/album/the-sims-theme/1516530123?i=1516530124&uo=4"
+},
+"screen:jv-playstation-divers": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/63/bd/4263bdaf-5e5f-e046-d048-a9131313e60e/mzaf_8841071635391583896.plus.aac.p.m4a",
+"track": "The First Hunter",
+"artist": "Tsukasa Saitoh",
+"link": "https://music.apple.com/fr/album/the-first-hunter/983475731?i=983475919&uo=4"
+},
+"screen:jv-ratchet-and-clank": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e1/24/d7/e124d71e-7e26-6883-d584-39dc7656e7db/mzaf_13696930861085625345.plus.aac.p.m4a",
+"track": "Rift Apart",
+"artist": "Mark Mothersbaugh & Wataru Hokoyama",
+"link": "https://music.apple.com/fr/album/rift-apart/1569269951?i=1569269971&uo=4"
+},
+"screen:jv-resident-evil": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/64/40/24644033-3e3b-d363-ec01-4ef8869d9af1/mzaf_11062193555844875374.plus.aac.p.m4a",
+"track": "Save Theme",
+"artist": "CAPCOM SOUND TEAM",
+"link": "https://music.apple.com/fr/album/save-theme/1329345078?i=1329345431&uo=4"
+},
+"screen:jv-retro-arcade": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/88/e6/c9/88e6c915-ba6d-3484-5091-ae7c587aca75/mzaf_13645179541752925741.plus.aac.p.m4a",
+"track": "Tetris Theme (Korobeiniki)",
+"artist": "Orchestre Philharmonique de Londres & Andrew Skeet",
+"link": "https://music.apple.com/fr/album/tetris-theme-korobeiniki/472993270?i=472993284&uo=4"
+},
+"screen:jv-warhammer": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/8c/8d/6e8c8d86-0e42-b4ae-99b3-4d93771378e6/mzaf_7966911103014012381.plus.aac.p.m4a",
+"track": "Brood Tidings",
+"artist": "Nima Fakhrara",
+"link": "https://music.apple.com/fr/album/brood-tidings/1764369798?i=1764369949&uo=4"
+},
+"screen:jv-tekken": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/1a/fc/611afc50-86d0-3a21-c9a0-f39dd943531b/mzaf_12134169855377835357.plus.aac.p.m4a",
+"track": "STORM RISING (Normal)",
+"artist": "TEKKEN Project & Bandai Namco Game Music",
+"link": "https://music.apple.com/fr/album/storm-rising-normal/1724887855?i=1724888818&uo=4"
+},
+"anime:sakamoto-days": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/49/c8/dc49c8e9-4d1e-ba49-8966-92b2e9f65e99/mzaf_17954072334296948269.plus.aac.p.m4a",
+"track": "走れSAKAMOTO",
+"artist": "Vaundy",
+"link": "https://music.apple.com/fr/album/%E8%B5%B0%E3%82%8Csakamoto/1785122577?i=1785122582&uo=4"
 }
 }

@@ -3,7 +3,7 @@ import { regenOf } from '../src/core/abo';
 import { internalAction, internalMutation, internalQuery, query } from './_generated/server';
 import { internal } from './_generated/api';
 import type { Doc } from './_generated/dataModel';
-import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonKey, seasonReward, seasonStandings } from '../src/core/seasons';
+import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonKey, seasonReward, seasonStandings, SEASON_TIES } from '../src/core/seasons';
 
 /**
  * (11/11, chantier ouvertures-saisons) SAISONS MENSUELLES DU CLASSEMENT — règles : src/core/seasons.ts.
@@ -69,8 +69,11 @@ export const advance = internalMutation({
     const standings = seasonStandings(
       rows.map((r) => ({ userId: r.userId as string, name: lite(r).name ?? '?', avatarUrl: lite(r).avatarUrl, uniques: lite(r).uniques ?? 0, packsOpened: lite(r).packsOpened ?? 0 })),
       open.bases.map((b) => ({ ...b, userId: b.userId as string })),
+      SEASON_TIES[open.key],
     );
     const results: NonNullable<Doc<'seasons'>['results']> = [];
+    let rank = 0;
+    let lastSrc = 0;
     for (const s of standings) {
       // saison 0 : le titre « Participant » se gagne aux boosters ouverts, même sans être classé
       const player = open.key === SEASON0_KEY && s.packs >= SEASON0_PLAYER_PACKS;
@@ -81,7 +84,8 @@ export const advance = internalMutation({
         await ctx.db.patch(u._id, { season0Player: 1 });
         continue;
       }
-      const rank = results.length + 1;
+      // rang du classement (ex æquo compris) ; un banni écarté ne laisse pas de trou
+      if (s.rank !== lastSrc) (lastSrc = s.rank), rank++;
       const { boosters, god } = seasonReward(open.key, rank);
       const regen = regenOf(u, now);
       await ctx.db.patch(u._id, {

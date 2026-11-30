@@ -138,7 +138,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
     try {
       const ask = [...items].sort((a, b) => CARD_VALUE[b.rarity] - CARD_VALUE[a.rarity]).slice(0, WANTED_CARDS_MAX);
       const w = await backend.marketWanted(ask.map(({ cardId, rarity: r }) => ({ cardId, rarity: r })));
-      const room = MARKET_MAX_OPEN - w.open;
+      const room = (backend.state.user?.marketCap ?? MARKET_MAX_OPEN) - w.open;
       if (room <= 0 || !w.cards.length) return null;
       const plan = quickSellPlan(items, new Map(w.cards.map((c) => [c.cardId, c.ids])), room);
       return plan.sell.length ? { sig, items, plan, open: w.open } : null;
@@ -180,7 +180,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
     const restV = cardsValue(p.rest);
     const restPaid = v2 ? forgeYield(done, restV) : restV;
     const notes = [
-      p.wantedN > k ? tr('fg.sellCap', { n: k, w: p.wantedN, open: o.open, max: MARKET_MAX_OPEN }) : '',
+      p.wantedN > k ? tr('fg.sellCap', { n: k, w: p.wantedN, open: o.open, max: backend.state.user?.marketCap ?? MARKET_MAX_OPEN }) : '',
       restN ? tr('fg.sellRest', { n: restN, nf: fmtN(restN), coins: fmtCoins(restPaid) }) : '',
       tr('fg.sellStays'),
     ].filter(Boolean);

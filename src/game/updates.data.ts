@@ -58,6 +58,18 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🛠️ Échanges, marché, Warcraft et musiques', tag: 'amélioré',
+        points: [
+          '🤝 Échanges : « Demander » te laisse choisir la carte que tu donnes parmi tes doublons ; celles que l’autre joueur veut sont en premier.',
+          '🛒 Marché : 30 cartes en vente par joueur (au lieu de 10), 50 pour les abonnés.',
+          '⚡ Ouverture ×5 / ×10 avec « Direct 4★ » : le démarrage est bien plus rapide.',
+          '⭐ Warcraft : Aile de mort passe 6★ ; Sylvanas et Thrall 5★ ; Jaina, Alexstrasza, Kil’jaeden, Onyxia, Sargeras, les Lames d’Azzinoth, Xal’atath et Tyrande 4★ ; Garrosh, Varian, Marteau-du-Destin, Anduin, Alleria, Ner’zhul, Yogg-Saron et Ysera 3★ ; Gul’dan, Malygos et C’Thun 2★ ; Vol’jin 1★.',
+          '⭐ Tarou Sakamoto passe 6★. « Hélène Coursevent » devient Vereesa Coursevent.',
+          '🎵 De nouvelles musiques sur les 6★ de jeux vidéo (Pac-Man, Tekken, Resident Evil, Persona, Undertale…).',
+          '🏆 Saison de novembre : Hugo et Bébou Magizz finissent 1ers ex æquo, avec les mêmes récompenses ; les suivants sont 2e et 3e.',
+        ],
+      },
+      {
         // (V3, lots des agents du 27/11 : marche, encheres, boosters, succes, social, notifs, convex)
         date: '28 nov.', title: 'V3 : marché refait, enchères, booster de l’événement, succès', tag: 'nouveau',
         points: [

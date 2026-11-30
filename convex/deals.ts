@@ -14,6 +14,9 @@ import {
   DEALS_OWNERS_TRY,
   DEALS_WISH_SCAN,
   PICK_MAX,
+  GIVE_PICK_MAX,
+  sortGives,
+  type GiveOption,
   PROTECT_MAX,
   THEY_WANT_MAX,
   proposable,
@@ -385,6 +388,21 @@ export const swapGive = mutation({
     const busy = (await lockedCards(ctx, me._id, t._id)).get(key(c)) ?? 0;
     if (!row || row.count - busy < 1) throw new ConvexError(fe('deals.16', { p0: cardName(cardId) }));
     await ctx.db.patch(t._id, { offered: [{ ...c, count: 1 }] });
+  },
+});
+
+/** (30/11, Hugo) « Demander » : mes doublons proposables de cette étoile, pour CHOISIR ce que je donne (lu au toucher). */
+export const giveOptions = query({
+  args: { sessionToken: v.optional(v.string()), toUserId: v.id('users'), get: v.object({ cardId: v.string(), rarity: rarityValidator }) },
+  handler: async (raw, { sessionToken, toUserId, get }): Promise<{ options: GiveOption[]; reads: number }> => {
+    const { ctx, reads } = counting(raw);
+    const me = await getUserByToken(ctx, sessionToken);
+    const other = await ctx.db.get(toUserId);
+    if (!me || !other || other.bannedAt || me._id === toUserId || get.rarity === 'secret') return { options: [], reads: reads() };
+    const cands = rankGives((await proposableOf(ctx, me, get.rarity)).filter((c) => c.cardId !== get.cardId), new Set(other.wishlist ?? []), other.wishFams).slice(0, GIVE_PICK_MAX);
+    const options: GiveOption[] = [];
+    for (const c of cands) options.push({ ...c, wished: wantsCard(other.wishlist, other.wishFams, c.cardId), lacking: !((await invRow(ctx, other._id, c))?.count) });
+    return { options: sortGives(options), reads: reads() };
   },
 });
 

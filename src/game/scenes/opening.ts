@@ -81,7 +81,7 @@ import { studioEnv } from '../../core/env';
 import { mobileArtScale } from '../../core/renderer';
 import { anamorphicFlare, createPipeline } from '../../core/post';
 import { createPackGeometry, generatePackArt, packCreaseLift, PACK, PACK_FRAME, PACK_STACK, PLASTIC_TINT, TEAR_V, type PackArt, type PackStyle } from '../../core/pack';
-import { gameSachetArt, inkSurface } from '../../core/packSticker';
+import { gameSachetArt, inkSurface, sachetGlow } from '../../core/packSticker';
 import { ensureCardImages, ensureFonts, generateCardArt, type CardArt } from '../../core/art';
 import { LAB_CARDS, cardById, type CardData } from '../../core/cardData';
 import { rarity, type Rarity, type RarityId } from '../../core/rarity';
@@ -1220,7 +1220,7 @@ export function createOpeningScene(): OpeningScene {
     }
     const prev = styles[EVENT_KEY];
     styles[EVENT_KEY] = eventBoosterStyle(eventWant);
-    accents.set(EVENT_KEY, new Color(eventWant.accent));
+    accents.set(EVENT_KEY, new Color(sachetGlow(EVENT_KEY, eventWant) ?? eventWant.accent));
     // nouveau visuel (autre événement) : l'ancien n'est plus proposé, ni sa vignette ; s'il est affiché, il le reste
     if (prev && boosterKey !== EVENT_KEY) {
       arts.delete(EVENT_KEY);
@@ -3315,7 +3315,8 @@ export function createOpeningScene(): OpeningScene {
 
       // boosters : un visuel par thème + le bébou pack, générés une fois (+ le booster du moment s'il y en a un)
       styles = boosterStyles();
-      for (const [k, st] of Object.entries(styles)) accents.set(k, new Color(st.accent));
+      // (30/11) halo de la vitrine = teinte du sachet « Autocollant » (packSticker.ts `sachetGlow`), repli : l'accent du thème
+      for (const [k, st] of Object.entries(styles)) accents.set(k, new Color(sachetGlow(k) ?? st.accent));
       applyEventStyle();
       // (audit PERF1-15) seul le booster affiché d'abord (le dernier choisi) est généré sous l'écran de chargement ; les
       // autres suivent en tâche de fond, un par image, une fois la vitrine affichée (setBooster / open les attendent)

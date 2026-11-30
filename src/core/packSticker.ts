@@ -1717,6 +1717,30 @@ export const STICKER_CRIMP = CH;
 
 /** les boosters de la boutique qui ont leur sachet (clés de opening.ts / shop.ts) */
 const GAME_SACHETS: readonly string[] = ['gaming', 'pop', 'sport', 'monde', 'bebou'] satisfies SachetId[];
+
+/**
+ * (30/11, retour de Tom : « le halo derrière les boosters n'est plus en raccord avec leur couleur ») couleur du halo
+ * d'un booster dans la vitrine (opening.ts, `accents`) = la teinte de SON sachet « Autocollant » — avant : la couleur
+ * des anciens sachets simples. Sachet très sombre (Gaming, noir) : son encre claire, sinon le halo ne se verrait pas.
+ * `ev` : le booster du moment (teinte de son thème, sinon sa couleur). `null` : clé sans sachet.
+ */
+export function sachetGlow(key: string, ev?: { name: string; accent: string } | null): string | null {
+  let tint: string;
+  let light: string;
+  if (ev) {
+    const th = eventThemeOf(ev);
+    if (!th) return ev.accent;
+    tint = EVENT_THEMES[th].tint;
+    light = inkOf(tint)[2];
+  } else if (GAME_SACHETS.includes(key)) {
+    const s = SACHETS[key as SachetId];
+    tint = s.tint;
+    light = s.ink[2];
+  } else return null;
+  const n = parseInt(tint.slice(1), 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum < 0.15 ? light : tint;
+}
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']; // i18n-ok (étiquette dateuse, comme « DEC 2 » du labo)
 /** date de fin d'un événement sur l'étiquette dateuse : « 02/12 » · « DEC 2 » */
 function untilOf(endAt: number): L2 {

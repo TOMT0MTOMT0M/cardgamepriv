@@ -21,6 +21,18 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🛠️ Trades, market, Warcraft and music', tag: 'amélioré',
+        points: [
+          '🤝 Trades: “Ask” now lets you pick the card you give among your duplicates; the ones the other player wants come first.',
+          '🛒 Market: 30 cards for sale per player (instead of 10), 50 for subscribers.',
+          '⚡ Opening ×5 / ×10 with “Straight to 4★”: it now starts much faster.',
+          '⭐ Warcraft: Deathwing is now 6★; Sylvanas and Thrall 5★; Jaina, Alexstrasza, Kil’jaeden, Onyxia, Sargeras, the Warglaives of Azzinoth, Xal’atath and Tyrande 4★; Garrosh, Varian, Doomhammer, Anduin, Alleria, Ner’zhul, Yogg-Saron and Ysera 3★; Gul’dan, Malygos and C’Thun 2★; Vol’jin 1★.',
+          '⭐ Taro Sakamoto is now 6★. “Hélène Coursevent” is now Vereesa Windrunner.',
+          '🎵 New music on 6★ video game cards (Pac-Man, Tekken, Resident Evil, Persona, Undertale…).',
+          '🏆 November season: Hugo and Bébou Magizz finish joint 1st with the same rewards; the next players are 2nd and 3rd.',
+        ],
+      },
+      {
         date: '28 Nov', title: 'V3: new market, auctions, event booster, achievements', tag: 'nouveau',
         points: [
           '🛒 Market redone: Buy · Sell · Trades · My activity. The card is the listing: price, gap to the suggested price, seller. Sell = your collection as a grid, duplicates first.',

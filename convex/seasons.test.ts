@@ -55,6 +55,11 @@ describe('saisons : règles pures', () => {
     );
     expect(st.map((s) => [s.userId, s.gained, s.rank])).toEqual([['b', 10, 1], ['a', 10, 2], ['d', 0, 0]]);
   });
+  test('ex æquo décidés : les deux au rang 1, les suivants 2e et 3e', () => {
+    const p = (userId: string, uniques: number) => ({ userId, name: userId, uniques, packsOpened: 0 });
+    const st = seasonStandings([p('a', 40), p('b', 30), p('c', 20), p('d', 10)], ['a', 'b', 'c', 'd'].map((userId) => ({ userId, uniques: 0, packs: 0 })), ['a', 'b']);
+    expect(st.map((s) => [s.userId, s.rank])).toEqual([['a', 1], ['b', 1], ['c', 2], ['d', 3]]);
+  });
 });
 
 describe('saisons : cron', () => {

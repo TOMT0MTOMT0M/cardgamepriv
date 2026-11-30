@@ -11,6 +11,7 @@ import { confirmTap } from './safety';
 import { haptics } from '../../core/haptics';
 import { COIN_ICON } from './wallet';
 import '../echanges.css';
+import { pickCardSheet } from './forYou';
 
 /**
  * REFONTE DES ÉCHANGES (11/11), lot A — « CHEZ LES JOUEURS » sous chaque carte (fiche de la collection, carte manquante
@@ -145,6 +146,31 @@ export async function askFor(backend: GameBackend, to: { userId: string; name: s
     return false;
   }
 }
+/**
+ * (30/11, Hugo) « Demander » : JE choisis la carte que je donne parmi mes doublons de même étoile — celles que l'autre
+ * veut en tête, puis celles qui lui manquent. Aucun doublon : le composeur, avec la carte déjà demandée.
+ */
+export function chooseGive(backend: GameBackend, to: { userId: string; name: string }, card: DealCard, onDone?: () => void) {
+  const close = pickCardSheet({
+    title: tr('cp.chooseT'),
+    sub: tr('cp.chooseSub', { to: to.name, get: nameOf(card.cardId) }),
+    empty: tr('cp.chooseNone'),
+    load: async () => {
+      const list = await backend.giveOptions(to.userId, card);
+      if (!list.length) {
+        close();
+        toast(tr('cp.chooseNone'), 'info');
+        openComposer(to.userId, card);
+      }
+      return list.map((o) => ({ cardId: o.cardId, rarity: o.rarity, tag: o.wished ? tr('cp.tagWished') : o.lacking ? tr('cp.tagLacking') : tr('cp.tagHas') }));
+    },
+    onPick: async (c) => {
+      const ok = await askFor(backend, to, card, undefined, { cardId: c.cardId, rarity: c.rarity });
+      if (ok && onDone) setTimeout(onDone, 0);
+      return ok;
+    },
+  });
+}
 /** « Proposer » mon doublon à quelqu'un qui le cherche : le serveur choisit ce que je reçois. */
 export async function offerTo(backend: GameBackend, to: { userId: string; name: string }, card: DealCard, btn?: HTMLElement): Promise<boolean> {
   try {
@@ -237,9 +263,7 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
       if (!me.count && !rr.secret) {
         btn = h('button', `${o.dup ? 'btn-primary' : 'btn-ghost'} ow-go cp-ask`, tr('cp.ask'));
         btn.title = o.dup ? tr('cp.askTitle') : tr('cp.onlyTheirs');
-        btn.addEventListener('click', async () => {
-          if (await askFor(backend, { userId: o.userId, name: o.name }, card, btn)) close();
-        });
+        btn.addEventListener('click', () => chooseGive(backend, { userId: o.userId, name: o.name }, card, close));
       }
       // (V3) le pseudo d'un autre joueur ouvre son profil (la fiche se ferme d'abord : `navigate`)
       const who = o.userId === backend.state.user?.id ? esc(o.name) : `<a class="ow-prof" href="#/profil/${encodeURIComponent(o.userId)}">${esc(o.name)}</a>`;

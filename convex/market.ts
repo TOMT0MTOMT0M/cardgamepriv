@@ -5,7 +5,7 @@ import type { Doc, Id } from './_generated/dataModel';
 import { getUserIdByToken, requireUser } from './auth';
 import { catalogCard, rarityValidator } from './cardsCatalog';
 import { addCoins, giveCards, recordFlow, takeCards } from './econLib';
-import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, marketProblem } from '../src/core/market';
+import { MARKET_MAX_OPEN, MARKET_MAX_OPEN_PLUS, marketCapOf, WANTED_CARDS_MAX, marketAdvised, marketProblem } from '../src/core/market';
 import { CARD_VALUE } from '../src/core/economy';
 import { presenceOf } from './presence';
 import { fm } from '../src/core/msgs';
@@ -46,6 +46,12 @@ export const board = query({
     const meId = await getUserIdByToken(ctx, sessionToken);
     const me = meId ? { _id: meId } : null;
     const open = await ctx.db.query('market').withIndex('by_status_created', (q) => q.eq('status', 'open')).order('desc').take(300);
+    // (30/11, 30 à 50 places) mes annonces plus anciennes que les 300 du tableau restent à moi : visibles et retirables
+    if (me && open.length === 300) {
+      const mine = await ctx.db.query('market').withIndex('by_seller_status', (q) => q.eq('sellerId', me._id).eq('status', 'open')).take(MARKET_MAX_OPEN_PLUS);
+      const seen = new Set(open.map((m) => m._id));
+      open.push(...mine.filter((m) => !seen.has(m._id)));
+    }
     const recent = Date.now() - 7 * 86400_000;
     const sold = me ? (await ctx.db.query('market').withIndex('by_seller_status', (q) => q.eq('sellerId', me._id).eq('status', 'sold')).order('desc').take(10)).filter((m) => (m.resolvedAt ?? 0) >= recent) : [];
     const bought = me ? await ctx.db.query('market').withIndex('by_buyer', (q) => q.eq('buyerId', me._id).gte('resolvedAt', recent)).order('desc').take(10) : [];
@@ -88,7 +94,8 @@ export const sell = mutation({
     const problem = marketProblem(rarity, price);
     if (problem) throw new ConvexError(problem);
     // (V3) les enchères ouvertes occupent aussi des places (convex/auctions.ts)
-    if ((await openCount(ctx, me._id)) >= MARKET_MAX_OPEN) throw new ConvexError(fe('market.2', { p0: MARKET_MAX_OPEN }));
+    const cap = marketCapOf(me);
+    if ((await openCount(ctx, me._id)) >= cap) throw new ConvexError(fe('market.2', { p0: cap }));
     const [taken] = await takeCards(ctx, me._id, [{ cardId, rarity, count: 1 }]);
     await ctx.db.insert('market', { sellerId: me._id, cardId, rarity, mintNumber: taken.mintNumber, price, status: 'open', createdAt: Date.now() });
     // (V3, C bis) les joueurs qui veulent cette carte sont prévenus (1 alerte par vendeur et par heure au plus)
@@ -136,7 +143,7 @@ const openCount = (ctx: QueryCtx | MutationCtx, meId: Id<'users'>) => sellSlotsU
 
 /**
  * Au moment de forger : qui veut les cartes choisies ? Lecture PONCTUELLE (client.query), jamais abonnée. `open` = mes
- * ventes ouvertes ; déjà MARKET_MAX_OPEN → rien d'autre n'est lu (aucune place au marché). Avant la migration des envies : rien.
+ * ventes ouvertes ; plus de place → rien d'autre n'est lu (aucune place au marché). Avant la migration des envies : rien.
  */
 export const wanted = query({
   args: { sessionToken: v.optional(v.string()), cards: v.array(v.object({ cardId: v.string(), rarity: rarityValidator })) },
@@ -144,7 +151,9 @@ export const wanted = query({
     const meId = await getUserIdByToken(ctx, sessionToken);
     if (!meId) return { open: 0, cards: [] };
     const open = await openCount(ctx, meId);
-    if (open >= MARKET_MAX_OPEN || !(await wishesReady(ctx))) return { open, cards: [] };
+    // le joueur n'est lu qu'au-delà de la limite de base (abonné / admin : plus de places)
+    const max = open >= MARKET_MAX_OPEN ? marketCapOf(await ctx.db.get(meId)) : undefined;
+    if ((max !== undefined && open >= max) || !(await wishesReady(ctx))) return { open, cards: [] };
     const w = await wantersOf(ctx, meId, cards);
     return { open, cards: [...w].map(([cardId, ids]) => ({ cardId, ids: ids as string[] })) };
   },
@@ -166,7 +175,8 @@ export const quickSell = mutation({
       const problem = marketProblem(it.rarity, marketAdvised(it.rarity));
       if (problem) throw new ConvexError(problem);
     }
-    if ((await openCount(ctx, me._id)) + n > MARKET_MAX_OPEN) throw new ConvexError(fe('market.2', { p0: MARKET_MAX_OPEN }));
+    const cap = marketCapOf(me);
+    if ((await openCount(ctx, me._id)) + n > cap) throw new ConvexError(fe('market.2', { p0: cap }));
     const taken = await takeCards(ctx, me._id, items);
     const now = Date.now();
     for (const t of taken)

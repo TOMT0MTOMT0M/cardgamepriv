@@ -6,7 +6,7 @@ import type { Doc, Id } from './_generated/dataModel';
 import { getUserIdByToken, requireUser } from './auth';
 import { catalogCard, rarityValidator } from './cardsCatalog';
 import { addCoins, giveCards, recordFlow, takeCards } from './econLib';
-import { MARKET_MAX_OPEN } from '../src/core/market';
+import { MARKET_MAX_OPEN_PLUS, marketCapOf } from '../src/core/market';
 import { CARD_VALUE } from '../src/core/economy';
 import { auctionEndAfterBid, auctionEndsAt, auctionMax, auctionNextMin, auctionProblem } from '../src/core/auctions';
 import { fm } from '../src/core/msgs';
@@ -35,13 +35,13 @@ const RECENT_MAX = 10;
 const CLOSE_BATCH = 50;
 const URL = '#/echanges/chercher';
 
-/** Enchères ouvertes d'un joueur (≤ MARKET_MAX_OPEN + 1 lues) : elles occupent des places de vente du marché. */
+/** Enchères ouvertes d'un joueur (≤ MARKET_MAX_OPEN_PLUS + 1 lues) : elles occupent des places de vente du marché. */
 export const openAuctionsCount = async (ctx: QueryCtx | MutationCtx, userId: Id<'users'>) =>
-  (await ctx.db.query('auctions').withIndex('by_seller_status', (q) => q.eq('sellerId', userId).eq('status', 'open')).take(MARKET_MAX_OPEN + 1)).length;
+  (await ctx.db.query('auctions').withIndex('by_seller_status', (q) => q.eq('sellerId', userId).eq('status', 'open')).take(MARKET_MAX_OPEN_PLUS + 1)).length;
 
 /** Places de vente occupées : ventes à prix fixe ouvertes + enchères ouvertes. */
 export const sellSlotsUsed = async (ctx: QueryCtx | MutationCtx, userId: Id<'users'>) =>
-  (await ctx.db.query('market').withIndex('by_seller_status', (q) => q.eq('sellerId', userId).eq('status', 'open')).take(MARKET_MAX_OPEN + 1)).length + (await openAuctionsCount(ctx, userId));
+  (await ctx.db.query('market').withIndex('by_seller_status', (q) => q.eq('sellerId', userId).eq('status', 'open')).take(MARKET_MAX_OPEN_PLUS + 1)).length + (await openAuctionsCount(ctx, userId));
 
 const view = (a: Doc<'auctions'>, meId: Id<'users'> | null) => ({
   id: a._id,
@@ -84,7 +84,7 @@ export const board = query({
   },
 });
 
-/** Met UNE carte aux enchères. Occupe une des MARKET_MAX_OPEN places de vente. */
+/** Met UNE carte aux enchères. Occupe une des places de vente (`marketCapOf`). */
 export const create = mutation({
   args: { sessionToken: v.string(), cardId: v.string(), rarity: rarityValidator, startPrice: v.number(), days: v.number() },
   handler: async (ctx, { sessionToken, cardId, rarity, startPrice, days }) => {
@@ -92,7 +92,8 @@ export const create = mutation({
     if (!catalogCard(cardId)) throw new ConvexError(fe('market.1'));
     const problem = auctionProblem(rarity, startPrice, days);
     if (problem) throw new ConvexError(problem);
-    if ((await sellSlotsUsed(ctx, me._id)) >= MARKET_MAX_OPEN) throw new ConvexError(fe('market.2', { p0: MARKET_MAX_OPEN }));
+    const cap = marketCapOf(me);
+    if ((await sellSlotsUsed(ctx, me._id)) >= cap) throw new ConvexError(fe('market.2', { p0: cap }));
     const [taken] = await takeCards(ctx, me._id, [{ cardId, rarity, count: 1 }]);
     const now = Date.now();
     const id = await ctx.db.insert('auctions', {

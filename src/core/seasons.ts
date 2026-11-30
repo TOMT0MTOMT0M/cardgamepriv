@@ -12,6 +12,12 @@
  */
 import { lang, locale } from './i18n';
 
+/**
+ * (30/11, décision de Hugo) SAISON 0 : Hugo et Bébou Magizz sont 1ers EX ÆQUO (loin devant, mêmes récompenses ; des
+ * boosters ont été ouverts pendant la pause de sortie) ; les suivants sont 2e puis 3e. Ids des joueurs (pas les pseudos).
+ */
+export const SEASON_TIES: Readonly<Record<string, readonly string[]>> = { '2026-11': ['jx7dtyhjkhpnt59vh73yk1w0px8hd0gs', 'jx778a8y9wbdyyntw4mgb3j3cx8hsk0f'] };
+
 /** boosters donnés selon le rang final : 1er, 2e, 3e ; puis 4e – 10e ; puis tout joueur qui a gagné au moins une carte */
 export const SEASON_PACKS = [10, 6, 4] as const;
 export const SEASON_TOP10_PACKS = 2;
@@ -116,7 +122,7 @@ export interface SeasonStanding {
  * Classement de la saison : seuls les joueurs qui ont un point de départ (arrivés en cours de saison : ajoutés par le
  * cron horaire). Les cartes perdues (échanges, forge) ne font pas descendre sous zéro.
  */
-export function seasonStandings(players: SeasonPlayer[], bases: SeasonBase[]): SeasonStanding[] {
+export function seasonStandings(players: SeasonPlayer[], bases: SeasonBase[], tie: readonly string[] = []): SeasonStanding[] {
   const at = new Map(bases.map((b) => [b.userId, b]));
   const out: SeasonStanding[] = [];
   for (const p of players) {
@@ -125,9 +131,12 @@ export function seasonStandings(players: SeasonPlayer[], bases: SeasonBase[]): S
     out.push({ userId: p.userId, name: p.name, avatarUrl: p.avatarUrl, gained: Math.max(0, p.uniques - b.uniques), packs: Math.max(0, p.packsOpened - b.packs), rank: 0 });
   }
   out.sort((x, y) => y.gained - x.gained || y.packs - x.packs || x.name.localeCompare(y.name, locale()));
-  let r = 0;
-  for (const s of out) if (s.gained > 0) s.rank = ++r;
-  return out;
+  // ex æquo (`tie`, SEASON_TIES) : en tête, tous au rang 1 ; les autres reprennent à 2
+  const top = out.filter((s) => s.gained > 0 && tie.includes(s.userId));
+  for (const s of top) s.rank = 1;
+  let r = top.length ? 1 : 0;
+  for (const s of out) if (s.gained > 0 && !s.rank) s.rank = ++r;
+  return top.length ? [...top, ...out.filter((s) => !top.includes(s))] : out;
 }
 
 /** Résultat final d'un joueur (saison figée) */

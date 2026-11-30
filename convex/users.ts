@@ -1,6 +1,7 @@
 import { fe } from '../src/core/errors';
 import { packCapOf, regenOf } from '../src/core/abo';
 import { eventCapOf } from '../src/core/events';
+import { marketCapOf } from '../src/core/market';
 import { v, ConvexError } from 'convex/values';
 import { mutation, query } from './_generated/server';
 import type { Doc } from './_generated/dataModel';
@@ -62,6 +63,7 @@ export function meView(user: Doc<'users'>, now: number) {
     /** (V3, packs événement) réserve du booster d'événement telle qu'enregistrée (le client la recalcule : eventRegen) */
     ev: user.ev ? { id: user.ev.id as string, n: user.ev.n, at: user.ev.at, ahead: user.ev.ahead } : undefined,
     evCap: eventCapOf(user, now),
+    marketCap: marketCapOf(user, now),
     wishlist: user.wishlist ?? [],
     wishFams: user.wishFams ?? [],
     /** (refonte des échanges 11/11) cartes protégées : jamais proposées (convex/deals.ts) */

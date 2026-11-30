@@ -67,6 +67,8 @@ describe('avec le cron du classement', () => {
         for (const cardId of cards.slice(0, n)) await ctx.db.insert('inventory', { userId: u, cardId, rarity: 'common', count: 1, bestMintNumber: 1, foilSeed: 1, firstPulledAt: 1, lastPulledAt: 1, rev: Date.now() });
     });
     expect(await t.query(api.titleRace.race, {})).toEqual([]);
+    // (30/11) la page envoyait son jeton : il doit être accepté (avant : « extra field sessionToken », meneur jamais affiché)
+    expect(await t.query(api.titleRace.race, { sessionToken: 'jeton' })).toEqual([]);
     await t.action(internal.profiles.refreshRanks, { all: true });
     const race1 = await t.query(api.titleRace.race, {});
     expect(race1.find((r) => r.titleId === 'hokage')).toEqual({ titleId: 'hokage', userId: alice, name: 'alice', have: N - 3, total: N });

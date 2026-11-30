@@ -4,15 +4,20 @@
  *  - la carte quitte la collection du vendeur à la mise en vente (elle revient s'il retire l'annonce) ;
  *  - prix entre 1 pièce et 10× la valeur de la carte (table de valeur du jeu) : assez pour marchander, pas assez pour
  *    faire passer des pièces d'un compte à l'autre ;
- *  - jamais de Bébou (secrètes) ; 10 annonces ouvertes au plus par joueur.
+ *  - jamais de Bébou (secrètes) ; annonces ouvertes : voir `marketCapOf` (30, ou 50 pour un abonné et les admins).
  * (La règle d'or « les pièces n'achètent jamais de cartes » de economy.ts est levée pour le marché, décision de Tom
  * et Hugo du 10/11 : seulement entre joueurs, jamais de boutique de cartes.)
  */
 import { fe } from './errors';
+import { subActive } from './abo';
 import { CARD_VALUE } from './economy';
 import type { RarityId } from './rarity';
 
-export const MARKET_MAX_OPEN = 10;
+/** (30/11, demande de Hugo) places de vente : 30 par joueur, 50 pour un abonné et pour les 2 admins (avant : 10) */
+export const MARKET_MAX_OPEN = 30;
+export const MARKET_MAX_OPEN_PLUS = 50;
+export const marketCapOf = (u: { subUntil?: number; isAdmin?: boolean } | null | undefined, now = Date.now()) =>
+  subActive(u, now) || u?.isAdmin ? MARKET_MAX_OPEN_PLUS : MARKET_MAX_OPEN;
 export const MARKET_PRICE_MULT = 10;
 /** (v2.1.41, validé par Tom le 27/11) prix conseillé = 1,5× la valeur de Forge, arrondi à l'unité */
 export const MARKET_ADVISED_MULT = 1.5;

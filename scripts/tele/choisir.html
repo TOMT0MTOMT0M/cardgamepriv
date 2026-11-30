@@ -10,7 +10,7 @@ small{color:#a9a1bb;font-weight:400}.g{display:flex;gap:10px;overflow-x:auto;min
 .g figure.on{border-color:#6fd08c}.g img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:6px}
 .g figcaption{font-size:11px;color:#bdb5cf;overflow-wrap:anywhere}.ko{color:#f0a35e}
 </style></head><body><header><b id="ct"></b><button class="p" id="dir">Choisir le dossier donnees/tele</button><button id="dl">Télécharger choix.json</button>
-<select id="fl"><option value="">Toutes</option><option value="reste">Sans choix</option><option value="rien">Aucune image</option><option value="em">Émissions</option><option value="pe">Personnes et reste</option></select>
+<select id="fl"><option value="q0">4★ à 6★ sans image sûre</option><option value="q1">4★ à 6★ à image faible</option><option value="">Toutes</option><option value="reste">Sans choix</option><option value="rien">Aucune image</option><option value="em">Émissions</option><option value="pe">Personnes et reste</option></select>
 <input id="q" placeholder="Chercher un nom"><small id="m">Clique une image pour la choisir. Pour en mettre une autre : clique le titre de la carte, copie l’image, Ctrl+V.</small></header><div id="l"></div>
 <script>
 const D=/*DONNEES*/[];
@@ -19,7 +19,7 @@ let C={},dir=null,act=null,file=Promise.resolve();
 try{C=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 async function ecrit(nom,data,sous){const d=sous?await dir.getDirectoryHandle(sous,{create:true}):dir,f=await d.getFileHandle(nom,{create:true}),w=await f.createWritable();await w.write(data);await w.close()}
-function compte(){$('ct').textContent=D.filter(d=>C[d.i]).length+' / '+D.length+' choisies'}
+function compte(){const A=D.filter(d=>d.s>=4&&d.q===0);$('ct').textContent=A.filter(d=>C[d.i]).length+' / '+A.length+' à choisir'}
 function sauve(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}compte();
   if(dir)file=file.then(()=>ecrit('choix.json',JSON.stringify(C,null,1))).catch(e=>{$('m').textContent='Enregistrement raté : '+e.message})}
 function active(i){act=i;document.querySelectorAll('.k').forEach(x=>x.classList.toggle('act',x.dataset.i===i))}
@@ -41,7 +41,7 @@ function carte(d){
   if(!d.c.length)g.append(el('p','Aucune image trouvée : Google Images, puis Ctrl+V.','ko'));
   k.append(h,g);return k}
 function liste(){const f=$('fl').value,q=$('q').value.toLowerCase();
-  $('l').replaceChildren(...D.filter(d=>(!q||d.n.toLowerCase().includes(q))&&(f===''||(f==='reste'&&!C[d.i])||(f==='rien'&&!d.c.length)||(f==='em'&&d.t==='émission')||(f==='pe'&&d.t!=='émission'))).map(carte));compte()}
+  $('l').replaceChildren(...D.filter(d=>(!q||d.n.toLowerCase().includes(q))&&(f===''||(f[0]==='q'&&d.s>=4&&d.q===+f[1])||(f==='reste'&&!C[d.i])||(f==='rien'&&!d.c.length)||(f==='em'&&d.t==='émission')||(f==='pe'&&d.t!=='émission'))).map(carte));compte()}
 $('fl').onchange=liste;$('q').oninput=liste;
 $('dir').onclick=async()=>{try{dir=await showDirectoryPicker({mode:'readwrite'});
   try{C={...JSON.parse(await(await(await dir.getFileHandle('choix.json')).getFile()).text()),...C}}catch(e){}
