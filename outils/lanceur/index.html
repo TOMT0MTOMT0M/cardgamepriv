@@ -255,9 +255,9 @@
   .lecons .ligne small { white-space: normal; }
   .filtres { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .filtres .champ { width: 260px; }
-  .jour + .jour { margin-top: 22px; }
-  .jour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
-  .jour h2::first-letter { text-transform: uppercase; }
+  .djour + .djour { margin-top: 22px; }
+  .djour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
+  .djour h2::first-letter { text-transform: uppercase; }
   .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
   .tirage { display: grid; gap: 6px; text-align: left; }
   .tirage:hover .carte, .tirage:focus-visible .carte { border-color: var(--bleu); }
@@ -799,7 +799,7 @@ function rendreDrops() {
   if (!v.data) return poser('drops-liste', `<div class="vide">${v.erreur ? `<span class="echec">Lecture impossible</span> — ${esc(v.erreur)}` : 'Lecture de la base des joueurs…'}</div>`);
   const jours = new Map();
   for (const d of liste) { const k = jourDe(d.at); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(d); }
-  poser('drops-liste', [...jours].map(([jour, ds]) => `<div class="jour"><h2>${esc(jour)} <span class="sourd">· ${ds.length}</span></h2><div class="tirages">${ds.map((d) => {
+  poser('drops-liste', [...jours].map(([jour, ds]) => `<div class="djour"><h2>${esc(jour)} <span class="sourd">· ${ds.length}</span></h2><div class="tirages">${ds.map((d) => {
     const badges = `${d.isNew ? '<span class="badge neuf">1re sortie</span>' : ''}${d.fix ? (d.fix.validatedAt ? '<span class="badge val">validée</span>' : '<span class="badge prop">image proposée</span>') : ''}`;
     return `<button class="tirage" data-drop="${esc(d.id)}">${carteHtml(d.shot || d.art, d.stars, badges)}<b>${esc(court(d.name, 40))}</b><small>${esc(d.player)} · ${heure(d.at)} · n° ${d.mint}</small></button>`;
   }).join('')}</div></div>`).join('') || '<div class="vide">Aucun tirage avec ce filtre.</div>');
@@ -869,6 +869,9 @@ async function lireAdmin() {
   // une donnée encore en lecture côté serveur : relire bientôt
   if (voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
   for (const [carte, a] of Object.entries(apercus)) if (admin.drops.at > a.at && !admin.drops.enCours) delete apercus[carte];
+  // essai / lien direct : ?tirage=<id> ouvre le tiroir de ce tirage (une fois, ou ?tirage=1 pour le plus récent)
+  const t = PARAMS.get('tirage');
+  if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
   rendreBot();
   rendreDrops();
   const im = admin.images;
@@ -1009,7 +1012,7 @@ document.addEventListener('drop', (ev) => {
 });
 $('drops-cherche').addEventListener('input', () => admin && rendreDrops());
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ouverte) { ouverte = null; rendreTiroir(); } });
-try { const s = localStorage.getItem('sousAdmin'); if (s) document.querySelector(`[data-sous="${s}"]`)?.click(); } catch {}
+try { const s = PARAMS.get('sous') || localStorage.getItem('sousAdmin'); if (s) document.querySelector(`[data-sous="${s}"]`)?.click(); } catch {}
 lireAdmin();
 if (!FIGE) setInterval(() => { if (pageAdminVue()) lireAdmin(); }, 4000);
 if (!FIGE) setInterval(chrono, 1000);
