@@ -325,7 +325,49 @@ const LIENS = {
   v3: 'https://v2.cardgamepriv.pages.dev/jeu/',
   miroir: 'https://v2.cardgamepriv.pages.dev/miroir/',
   admin: 'https://cardgamepriv.pages.dev/admin/',
+  adminV3: 'https://v2.cardgamepriv.pages.dev/admin/',
 };
+
+// ---------- (30/11) catégorie Admin ----------
+// Tout l'admin est sorti du jeu : la page admin en ligne (même lien depuis un téléphone) + ici, les lanceurs admin
+// rangés et la file des images validées (onglet « 6★ tirés » de l'admin) à passer au prochain patch.
+const ADMIN_ONGLETS = new Set(['', 'drops', 'retours', 'cartes', 'joueurs', 'evenements', 'alertes', 'outils', 'journal']);
+const LANCEURS_ADMIN = [
+  ['Donner', /^donner-/],
+  ['Joueurs', /^(controler-joueur|parrainage-manuel|verrouiller)$/],
+  ['Exports', /^(exporter-sondage|bilan-v2|sauvegarder-v1)$/],
+  ['Discord', /^annonce-discord$/],
+  ['Une seule fois', /^(activer-|creer-staging|corriger-tag|extraire-cs2)/],
+];
+function lanceursAdmin() {
+  let noms = [];
+  try { noms = readdirSync(join(racine, 'lanceurs')).filter((f) => f.endsWith('.cmd')).map((f) => f.slice(0, -4)); } catch {}
+  return LANCEURS_ADMIN.map(([groupe, re]) => ({
+    groupe,
+    lanceurs: noms.filter((n) => re.test(n) && !/^NE-PAS-LANCER/i.test(n)).map((nom) => {
+      let txt = '';
+      try { txt = readFileSync(join(racine, 'lanceurs', `${nom}.cmd`), 'latin1'); } catch {}
+      const rem = txt.split(/\r?\n/).filter((l) => /^\s*rem\b/i.test(l)).map((l) => l.replace(/^\s*rem\s?/i, '').trim()).filter((l) => l && !/^=+$/.test(l));
+      return { nom, info: (rem[0] || '').slice(0, 220) };
+    }),
+  })).filter((g) => g.lanceurs.length);
+}
+let images = { liste: null, erreur: null, at: 0, enCours: false };
+function lireImages() {
+  if (images.enCours) return;
+  if (!existsSync(join(racine, 'scripts', 'images-validees.mjs'))) { images = { ...images, erreur: 'scripts/images-validees.mjs absent de ce dossier (git pull ?)', at: Date.now() }; return; }
+  images.enCours = true;
+  execFile(process.execPath, [join('scripts', 'images-validees.mjs'), '--lister'], { cwd: racine, encoding: 'utf8', timeout: 90000, windowsHide: true, maxBuffer: 8 << 20 }, (err, sortie, serr) => {
+    let liste = null, erreur = null;
+    try { liste = JSON.parse(String(sortie).trim().split(/\r?\n/).pop() || 'null'); } catch { erreur = (String(serr || err?.message || 'lecture impossible').match(/[^\r\n]*(login|connect|Error)[^\r\n]*/i)?.[0] || 'lecture impossible').slice(0, 200); }
+    images = { liste, erreur: liste ? null : erreur || 'lecture impossible', at: Date.now(), enCours: false };
+    noter(`admin : images validées ${liste ? liste.length : 'ERREUR ' + images.erreur}`);
+  });
+}
+function etatAdmin() {
+  if (!images.at || Date.now() - images.at > 5 * 60000) lireImages();
+  return { lanceurs: lanceursAdmin(), images, liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 } };
+}
 const DOSSIERS = { racine, '.wt-master': master };
 async function action(id, arg) {
   switch (id) {
@@ -358,6 +400,29 @@ async function action(id, arg) {
       return null;
     }
     case 'rafraichir': await tourGit(true); rafraichirPresence(); await lireSites(); return null;
+    // (30/11) catégorie Admin
+    case 'admin': {
+      const [site, onglet = ''] = String(arg || '').split('#');
+      if (!['admin', 'adminV3'].includes(site) || !ADMIN_ONGLETS.has(onglet)) return 'Page admin inconnue';
+      navigateur(`${LIENS[site]}${onglet ? '#' + onglet : ''}`); // fenêtre à part, même profil : la connexion reste
+      return null;
+    }
+    case 'admin-images': images.at = 0; lireImages(); return null;
+    case 'admin-preparer':
+      if (!existsSync(join(racine, 'scripts', 'images-validees.mjs'))) return 'scripts/images-validees.mjs absent (git pull ?)';
+      terminal(racine, 'IMAGES VALIDEES', 'node scripts\\images-validees.mjs');
+      return null;
+    case 'admin-patch':
+      if (!existsSync(master)) return 'Pas de dossier .wt-master sur ce PC';
+      terminal(master, 'PATCH images', 'claude "/patch images validees depuis l admin (6 etoiles tires) : node scripts/images-validees.mjs, puis python scripts/reillustrer.py donnees/suivi/a-reillustrer-admin, puis le patch ; apres la mise en ligne : node scripts/images-validees.mjs --fait v2.X.Y"');
+      return null;
+    case 'lanceur': {
+      const nom = String(arg || '');
+      const ok = lanceursAdmin().some((g) => g.lanceurs.some((l) => l.nom === nom));
+      if (!ok || !existsSync(join(racine, 'lanceurs', `${nom}.cmd`))) return 'Lanceur inconnu';
+      terminal(racine, nom, `lanceurs\\${nom}.cmd`); // fenêtre visible : la personne suit et répond aux questions du lanceur
+      return null;
+    }
     default: return 'Action inconnue';
   }
 }
@@ -380,6 +445,7 @@ const serveur = createServer(async (req, res) => {
     if (!url.pathname.startsWith('/api/')) return repondre(res, 404, { erreur: 'inconnu' });
     if ((req.headers['x-jeton'] || url.searchParams.get('k')) !== jeton) return repondre(res, 403, { erreur: 'jeton refusé' });
     if (url.pathname === '/api/etat') return repondre(res, 200, etatComplet());
+    if (url.pathname === '/api/admin') return repondre(res, 200, etatAdmin());
     if (url.pathname === '/api/vie') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       res.write('retry: 2000\n\n');

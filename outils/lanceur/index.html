@@ -188,6 +188,17 @@
   .avis small { color: var(--encre-3); display: block; }
   #coupe { position: fixed; inset: 0; background: #0b0c0eee; display: none; place-items: center; text-align: center; z-index: 9; }
   #coupe.vue { display: grid; }
+  /* (30/11) catégorie Admin */
+  .onglet.admin { margin-top: 10px; border-top: 1px solid var(--trait); padding-top: 12px; }
+  .adm-liens { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  .adm-liens .bouton { text-align: left; white-space: normal; }
+  .adm-lien { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .adm-lien code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .adm-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .adm-img { display: grid; gap: 4px; font-size: 12px; }
+  .adm-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); background: var(--plan-2); }
+  .adm-img small { color: var(--encre-3); }
+  .adm-groupe + .adm-groupe { margin-top: 14px; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -198,6 +209,7 @@
   <button class="onglet" data-page="reste">Reste à faire <span class="cpt" id="c-reste"></span><kbd>2</kbd></button>
   <button class="onglet" data-page="patchs">Patchs <span class="cpt" id="c-patchs"></span><kbd>3</kbd></button>
   <button class="onglet" data-page="activite">Chantiers et activité <kbd>4</kbd></button>
+  <button class="onglet admin" data-page="admin">Admin <span class="cpt" id="c-admin"></span><kbd>5</kbd></button>
   <div class="pied">
     <div id="heure" class="n">--:--</div>
     <div id="synchro">Lecture de GitHub…</div>
@@ -275,6 +287,38 @@
         <div class="bloc"><div class="et"><span>Pièges connus</span><span id="n-pieges"></span></div><div id="pieges"></div></div>
       </div>
       <div class="bloc"><div class="et"><span>Derniers commits</span><span id="n-commits"></span></div><div id="commits"></div></div>
+    </div>
+  </section>
+  <section class="page" id="p-admin">
+    <div class="tete"><h1>Admin</h1><p>Plus rien d'admin dans le jeu : tout est ici et sur la page admin en ligne (même lien depuis un téléphone).</p></div>
+    <div class="grille g2">
+      <div class="grille" style="align-content:start">
+        <div class="bloc">
+          <div class="et"><span>Page admin — base des joueurs</span></div>
+          <div class="adm-liens">
+            <button class="bouton" data-admin="admin#drops"><b>6★ tirés</b><br><small class="sourd">7 jours, changer une image</small></button>
+            <button class="bouton" data-admin="admin#retours"><b>Retours</b><br><small class="sourd">bugs, cartes, idées, sondage</small></button>
+            <button class="bouton" data-admin="admin#cartes"><b>Cartes à corriger</b></button>
+            <button class="bouton" data-admin="admin#joueurs"><b>Joueurs</b><br><small class="sourd">boosters, pièces, cartes, ban</small></button>
+            <button class="bouton" data-admin="admin#evenements"><b>Événements</b></button>
+            <button class="bouton" data-admin="admin#alertes"><b>Alertes anti-abus</b></button>
+            <button class="bouton" data-admin="admin#outils"><b>Outils</b></button>
+            <button class="bouton" data-admin="admin#journal"><b>Journal</b></button>
+          </div>
+          <div class="adm-lien"><span class="sourd">Hors du PC :</span><code id="adm-url"></code><button class="bouton" data-copier="admin">Copier</button></div>
+          <p class="sourd" style="margin:10px 0 0">Première fois dans cette fenêtre : « Se connecter avec Discord ». <button class="lien" style="width:auto;padding:0" data-admin="adminV3#">Admin du lien V3 (test) ↗</button></p>
+        </div>
+        <div class="bloc">
+          <div class="et"><span>Images validées → prochain patch</span><button class="lien" style="width:auto;padding:0" data-action="admin-images">relire</button></div>
+          <div id="adm-images"><div class="vide">Lecture…</div></div>
+          <div class="grille g2" style="grid-template-columns:1fr 1fr">
+            <button class="bouton" data-action="admin-preparer">1. Télécharger les images</button>
+            <button class="bouton" data-action="admin-patch">2. Session PATCH qui les applique</button>
+          </div>
+          <p class="sourd" style="margin:10px 0 0">Validées depuis l'onglet « 6★ tirés ». La session PATCH demande avant de publier chez les joueurs.</p>
+        </div>
+      </div>
+      <div class="bloc"><div class="et"><span>Lanceurs admin</span><span class="sourd">s'ouvrent dans un terminal</span></div><div id="adm-lanceurs"><div class="vide">Lecture…</div></div></div>
     </div>
   </section>
 </main>
@@ -504,7 +548,25 @@ async function lire() {
 }
 
 // ---------- gestes ----------
+// ---------- (30/11) Admin ----------
+let admin = null;
+async function lireAdmin() {
+  try {
+    const r = await fetch('/api/admin', { headers: { 'x-jeton': K } });
+    if (!r.ok) return;
+    admin = await r.json();
+  } catch { return; }
+  const im = admin.images;
+  $('adm-url').textContent = admin.liens.admin;
+  const n = im.liste ? im.liste.length : 0;
+  $('c-admin').textContent = n ? String(n) : '';
+  poser('adm-images', im.liste
+    ? (n ? `<div class="adm-imgs">${im.liste.map((x) => `<div class="adm-img"><img src="${esc(x.url)}" alt="" loading="lazy"><b>${esc(court(x.name, 40))}</b><small>validée par ${esc(x.validatedBy || '?')} · ${ilya(x.validatedAt, true)}</small></div>`).join('')}</div>` : '<div class="vide">Aucune image validée en attente.</div>')
+    : `<div class="vide">${im.enCours || !im.at ? 'Lecture de la base…' : `<span class="echec">Lecture impossible</span> — ${esc(im.erreur || '')}`}</div>`);
+  poser('adm-lanceurs', admin.lanceurs.map((g) => `<div class="adm-groupe"><div class="et" style="margin-bottom:6px">${esc(g.groupe)}</div>${g.lanceurs.map((l) => `<div class="ligne"><div><b>${esc(l.nom)}</b><small>${esc(l.info)}</small></div><button class="bouton" data-lanceur="${esc(l.nom)}">Lancer</button></div>`).join('')}</div>`).join('') || '<div class="vide">Aucun lanceur admin.</div>');
+}
 function aller(page) {
+  if (page === 'admin') lireAdmin();
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('vue', p.id === 'p-' + page));
   document.querySelectorAll('.onglet').forEach((o) => (o.dataset.page === page ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current')));
   document.querySelector('main').scrollTop = 0;
@@ -516,6 +578,16 @@ document.addEventListener('click', async (ev) => {
   if (b.dataset.page) return aller(b.dataset.page);
   if (b.dataset.va) return aller(b.dataset.va);
   if (b.dataset.lien) return agir('lien', b.dataset.lien);
+  if (b.dataset.admin) { if (await agir('admin', b.dataset.admin)) avis('Page admin ouverte', 'Dans une fenêtre à part.'); return; }
+  if (b.dataset.copier) { try { await navigator.clipboard.writeText(admin?.liens?.[b.dataset.copier] || ''); avis('Lien copié', 'À ouvrir sur le téléphone.'); } catch { avis('Copie impossible', '', 'ambre'); } return; }
+  if (b.dataset.lanceur) {
+    if (!confirm(`Lancer ${b.dataset.lanceur} ?\n\nIl s'ouvre dans un terminal et peut toucher la base des joueurs : lis ce qu'il demande.`)) return;
+    if (await agir('lanceur', b.dataset.lanceur)) avis('Lanceur ouvert', b.dataset.lanceur);
+    return;
+  }
+  if (b.dataset.action === 'admin-images') { await agir('admin-images'); setTimeout(lireAdmin, 300); return avis('Relecture', 'Base des joueurs, quelques secondes.'); }
+  if (b.dataset.action === 'admin-preparer') { if (await agir('admin-preparer')) avis('Téléchargement', 'Dans un terminal : donnees/suivi/a-reillustrer-admin.'); return; }
+  if (b.dataset.action === 'admin-patch') { if (await agir('admin-patch')) avis('Session PATCH ouverte', 'Dans .wt-master, avec la consigne des images.'); return; }
   if (b.dataset.reprendre) { if (await agir('reprendre', { id: b.dataset.reprendre, dossier: b.dataset.dossier })) avis('Session rouverte', 'Le terminal arrive.'); return; }
   if (b.dataset.filtre !== undefined) {
     filtre = b.dataset.filtre;
@@ -543,7 +615,7 @@ $('f-note').addEventListener('submit', async (ev) => {
 $('cherche').addEventListener('input', () => etat && rendreReste(etat));
 document.addEventListener('keydown', (ev) => {
   if (ev.target.matches('input') || ev.ctrlKey || ev.altKey || ev.metaKey) return;
-  const page = { 1: 'accueil', 2: 'reste', 3: 'patchs', 4: 'activite' }[ev.key];
+  const page = { 1: 'accueil', 2: 'reste', 3: 'patchs', 4: 'activite', 5: 'admin' }[ev.key];
   if (page) aller(page);
   if (ev.key === '/') { ev.preventDefault(); aller('reste'); $('cherche').focus(); }
 });
@@ -556,6 +628,8 @@ try { const p = PARAMS.get('page') || localStorage.getItem('page'); if (p && $('
 if (!FIGE) new EventSource('/api/vie?k=' + encodeURIComponent(K)); // tient le serveur en vie tant que la fenêtre est ouverte
 lire();
 if (!FIGE) setInterval(() => lire(), 4000);
+lireAdmin();
+if (!FIGE) setInterval(() => { if ($('p-admin').classList.contains('vue')) lireAdmin(); }, 8000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) lire(); });
 </script>
 </body>
