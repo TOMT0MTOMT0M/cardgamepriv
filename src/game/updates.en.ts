@@ -56,6 +56,7 @@ export const UPDATES_EN: UpdateMonth[] = [
           '⭐ 24 cards move up to 5★: Gyarados, Alakazam, Flareon, Sage, the Reaver, Prime, Oni and Ion Vandals, AK Vulcan, AWP Asiimov, Malenia, Silksong, Clair Obscur, Ken, Illidan, Dota 2, Celeste…',
           '🪂 Fortnite: Midas, Peely and Jonesy are now 5★, ten iconic outfits are 4★.',
           '🔪 22 CS knives with dull finishes go from 5★ to 4★; Wakfu classes lose one star (Dofus ones don’t change).',
+          '🖼️ Leon, Jin, Kazuya, Tommy Vercetti, Gordon Freeman and Phoenix Wright are reframed to fill the card; Joker and John Marston now stand alone on theirs.',
           'If you already own these cards, they follow their new rarity.',
         ],
       },

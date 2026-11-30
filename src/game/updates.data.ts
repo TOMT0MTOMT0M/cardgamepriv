@@ -92,6 +92,7 @@ export const UPDATES: UpdateMonth[] = [
           '⭐ 24 cartes montent à 5★ : Léviator, Alakazam, Pyroli, Sage, les Vandal Pilleur, Primordial, Oni et Ion, AK Vulcan, AWP Asiimov, Malenia, Silksong, Clair Obscur, Ken, Illidan, Dota 2, Celeste…',
           '🪂 Fortnite : Midas, Peely et Jonesy en 5★, dix tenues cultes en 4★.',
           '🔪 22 couteaux CS aux finitions ternes passent de 5★ à 4★ ; les classes de Wakfu perdent une étoile (celles de Dofus ne bougent pas).',
+          '🖼️ Léon, Jin, Kazuya, Tommy Vercetti, Gordon Freeman et Phoenix Wright sont recadrés en pleine carte ; Joker et John Marston sont seuls sur la leur.',
           'Si tu as déjà ces cartes, elles suivent leur nouvelle rareté.',
         ],
       },

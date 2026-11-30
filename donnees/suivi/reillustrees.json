@@ -89,6 +89,11 @@
   "image": "russie.webp",
   "t": 1794923620
  },
+ "jv-ace-attorney-phoenix-wright": {
+  "file": "ace-attorney--phoenix-wright-r2611300259.jpg",
+  "image": "jv-ace-attorney-phoenix-wright.jpg",
+  "t": 1796003972
+ },
  "jv-alan-wake-control-alan-wake-ii": {
   "file": "alan-wake-control--alan-wake-ii-r2611132242.jpg",
   "image": "jv-alan-wake-control-alan-wake-ii.jpg",
@@ -174,6 +179,16 @@
   "image": "jv-gta-michael-de-santa.jpg",
   "t": 1794498872
  },
+ "jv-gta-tommy-vercetti": {
+  "file": "gta--tommy-vercetti-r2611300259.jpg",
+  "image": "jv-gta-tommy-vercetti.jpg",
+  "t": 1796003972
+ },
+ "jv-half-life-gordon-freeman": {
+  "file": "half-life--gordon-freeman-r2611300259.jpg",
+  "image": "jv-half-life-gordon-freeman.jpg",
+  "t": 1796003972
+ },
  "jv-halo-master-chief": {
   "file": "halo--master-chief-r2611151732.jpg",
   "image": "jv-halo-master-chief.jpg",
@@ -194,6 +209,11 @@
   "image": "jv-overwatch-tracer.jpg",
   "t": 1794498872
  },
+ "jv-persona-joker": {
+  "file": "persona--joker-r2611300259.png",
+  "image": "jv-persona-joker.png",
+  "t": 1796003972
+ },
  "jv-ratchet-and-clank-ratchet": {
   "file": "ratchet-and-clank--ratchet-r2611110028.png",
   "image": "ratchet.png",
@@ -208,6 +228,16 @@
   "file": "red-dead-redemption--arthur-morgan-r2611252256.jpg",
   "image": "010.webp",
   "t": 1795643814
+ },
+ "jv-red-dead-redemption-john-marston": {
+  "file": "red-dead-redemption--john-marston-r2611300259.png",
+  "image": "jv-red-dead-redemption-john-marston.png",
+  "t": 1796003972
+ },
+ "jv-resident-evil-leon-s-kennedy": {
+  "file": "resident-evil--leon-s-kennedy-r2611300259.jpg",
+  "image": "jv-resident-evil-leon-s-kennedy.jpg",
+  "t": 1796003972
  },
  "jv-summoners-war-jubelle": {
   "file": "summoners-war-jubelle-r2611272029.jpg",
@@ -228,6 +258,16 @@
   "file": "summoners-war--zaiross-dragon-feu-r2611132242.jpg",
   "image": "jv-summoners-war-zaiross-dragon-feu.jpg",
   "t": 1794609745
+ },
+ "jv-tekken-jin-kazama": {
+  "file": "tekken--jin-kazama-r2611300259.jpg",
+  "image": "jv-tekken-jin-kazama.jpg",
+  "t": 1796003972
+ },
+ "jv-tekken-kazuya-mishima": {
+  "file": "tekken--kazuya-mishima-r2611300259.jpg",
+  "image": "jv-tekken-kazuya-mishima.jpg",
+  "t": 1796003972
  },
  "jv-the-witcher-geralt-de-riv": {
   "file": "the-witcher--geralt-de-riv-r2611242027.jpg",
