@@ -42,6 +42,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Novembre 2026',
     entries: [
       {
+        date: '30 nov.', title: '📺 717 cartes Télé', tag: 'nouveau',
+        points: [
+          '📺 Un nouveau groupe « Télé » dans la Pop Culture : 717 cartes, 12 albums (Koh-Lanta, Fort Boyard, téléréalité, jeux télévisés, télé-crochets, animateurs, chaînes…), dont 74 × 6★.',
+          '🗳️ Vos réponses au sondage télé ont servi à choisir les cartes.',
+        ],
+      },
+      {
         // (30/11, v3.0.4, demande de Hugo) filtres des succès d'albums
         date: '30 nov.', title: '♛ Succès d’albums : deux filtres', tag: 'amélioré',
         points: ['♛ Dans Succès → Succès d’albums : « En tête » montre les titres que tu as déjà ou dont tu mènes la course, « ♥ Je veux » ceux de tes albums voulus.'],

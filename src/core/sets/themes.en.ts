@@ -307,6 +307,7 @@ export const GROUPS: Record<string, string> = {
   "raquettes": "Racket sports",
   "series": "TV series",
   "stars": "Actors & actresses",
+  "tele": "Television",
   "valorant": "Valorant",
   "voitures": "Cars",
   "youtubeurs": "YouTube",

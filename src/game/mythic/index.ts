@@ -39,6 +39,8 @@ const SCENES: Record<string, Loader> = {
   berserk: () => import('./scenes/eclipse'),
   musique: () => import('./scenes/vinyle'),
   series: () => import('./scenes/tele'),
+  // (30/11) groupe « Télé » : la télé cathodique aussi
+  tele: () => import('./scenes/tele'),
   films: () => import('./scenes/cinema'),
   dessins: () => import('./scenes/celluloids'),
   stars: () => import('./scenes/tapisRouge'),
