@@ -64,6 +64,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎮 84 requested heroes arrive', tag: 'nouveau',
+        points: [
+          '🕹️ Video games: Warhammer, Final Fantasy, Elden Ring, Bloodborne (new album), Cyberpunk, Hades, Red Dead…',
+          '🎬 Pop Culture: Anna, Pippin and Merry, KPop Demon Hunters, The Hangover, Gumball, Teletubbies, Totally Spies…',
+          '✨ All from 4★ to 6★, with 3 new 6★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎄 Tonight 10 pm: the Christmas update', tag: 'nouveau',
         points: [
           '⏸️ The game takes a break from 8 pm to 10 pm (Paris time) to install V3. Your collection is kept: cards, coins, boosters, achievements.',

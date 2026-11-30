@@ -5648,5 +5648,425 @@
 "file": "billy-russo.jpg",
 "art": "c",
 "src": "lot6-albums"
+},
+"jv-bioshock-persos-petite-sur": {
+"file": "bioshock-persos-petite-sur.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-bloodborne-lady-maria-de-la-tour-astrale": {
+"file": "bloodborne-lady-maria-de-la-tour-astrale.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-bloodborne-le-chasseur": {
+"file": "bloodborne-le-chasseur.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-bloodborne-gehrman-le-premier-chasseur": {
+"file": "bloodborne-gehrman-le-premier-chasseur.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-bloodborne-pere-gascoigne": {
+"file": "bloodborne-pere-gascoigne.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-call-of-duty-viktor-reznov": {
+"file": "call-of-duty-viktor-reznov.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-call-of-duty-edward-richtofen": {
+"file": "call-of-duty-edward-richtofen.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-call-of-duty-general-shepherd": {
+"file": "call-of-duty-general-shepherd.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-clash-of-clans-supercell-roi-des-barbares": {
+"file": "clash-of-clans-supercell-roi-des-barbares.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-crash-bandicoot-coco-bandicoot": {
+"file": "crash-bandicoot-coco-bandicoot.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-cyberpunk-persos-panam-palmer": {
+"file": "cyberpunk-persos-panam-palmer.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-cyberpunk-persos-v-cyberpunk-2077": {
+"file": "cyberpunk-persos-v-cyberpunk-2077.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-cyberpunk-persos-jackie-welles": {
+"file": "cyberpunk-persos-jackie-welles.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-cyberpunk-persos-judy-alvarez": {
+"file": "cyberpunk-persos-judy-alvarez.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-dark-souls-gwyn-seigneur-des-cendres": {
+"file": "dark-souls-gwyn-seigneur-des-cendres.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-dark-souls-roi-sans-nom": {
+"file": "dark-souls-roi-sans-nom.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-diablo-le-boucher": {
+"file": "diablo-le-boucher.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-diablo-imperius": {
+"file": "diablo-imperius.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-dragon-quest-l-eclaire-dqxi": {
+"file": "dragon-quest-l-eclaire-dqxi.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-elden-ring-persos-maliketh-la-lame-d-ebene": {
+"file": "elden-ring-persos-maliketh-la-lame-d-ebene.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-elden-ring-persos-messmer-l-empaleur": {
+"file": "elden-ring-persos-messmer-l-empaleur.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-elden-ring-persos-morgott-roi-des-reprouves": {
+"file": "elden-ring-persos-morgott-roi-des-reprouves.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-elden-ring-persos-godrick-le-greffe": {
+"file": "elden-ring-persos-godrick-le-greffe.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-elden-ring-persos-margit-le-dechu": {
+"file": "elden-ring-persos-margit-le-dechu.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-pampa": {
+"file": "final-fantasy-pampa.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-grenat-di-alexandros": {
+"file": "final-fantasy-grenat-di-alexandros.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-jenova": {
+"file": "final-fantasy-jenova.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-odin": {
+"file": "final-fantasy-odin.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-rikku": {
+"file": "final-fantasy-rikku.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-final-fantasy-tomberry": {
+"file": "final-fantasy-tomberry.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-five-nights-at-freddy-s-golden-freddy": {
+"file": "five-nights-at-freddy-s-golden-freddy.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-five-nights-at-freddy-s-william-afton": {
+"file": "five-nights-at-freddy-s-william-afton.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-hades-persos-cerbere-hades": {
+"file": "hades-persos-cerbere-hades.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-hades-persos-poseidon-hades": {
+"file": "hades-persos-poseidon-hades.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-hades-persos-zeus-hades": {
+"file": "hades-persos-zeus-hades.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-red-dead-redemption-sadie-adler": {
+"file": "red-dead-redemption-sadie-adler.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-red-dead-redemption-hosea-matthews": {
+"file": "red-dead-redemption-hosea-matthews.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-red-dead-redemption-micah-bell": {
+"file": "red-dead-redemption-micah-bell.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-resident-evil-licker": {
+"file": "resident-evil-licker.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-resident-evil-tyran-t-002": {
+"file": "resident-evil-tyran-t-002.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-sekiro-elden-ring-activision-loup-sekiro": {
+"file": "sekiro-elden-ring-activision-loup-sekiro.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-sekiro-elden-ring-activision-genichiro-ashina": {
+"file": "sekiro-elden-ring-activision-genichiro-ashina.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-starcraft-artanis": {
+"file": "starcraft-artanis.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-the-witcher-gaunter-de-meure": {
+"file": "the-witcher-gaunter-de-meure.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-undertale-deltarune-frisk": {
+"file": "undertale-deltarune-frisk.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-valve-divers-scout-tf2": {
+"file": "valve-divers-scout-tf2.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-l-empereur-de-l-humanite": {
+"file": "warhammer-l-empereur-de-l-humanite.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-horus-lupercal": {
+"file": "warhammer-horus-lupercal.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-roboute-guilliman": {
+"file": "warhammer-roboute-guilliman.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-space-marines": {
+"file": "warhammer-space-marines.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-abaddon-le-fleau": {
+"file": "warhammer-abaddon-le-fleau.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-demetrian-titus": {
+"file": "warhammer-demetrian-titus.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-necrons": {
+"file": "warhammer-necrons.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-orks": {
+"file": "warhammer-orks.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-warhammer-tyranides": {
+"file": "warhammer-tyranides.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-zelda-korogu": {
+"file": "zelda-korogu.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"jv-zelda-zora": {
+"file": "zelda-zora.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-yumi-ishiyama": {
+"file": "yumi-ishiyama.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-johnny-castle": {
+"file": "johnny-castle.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-bruno-madrigal": {
+"file": "bruno-madrigal.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-jinu": {
+"file": "jinu.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-mira-kpop-demon-hunters": {
+"file": "mira-kpop-demon-hunters.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-zoey-kpop-demon-hunters": {
+"file": "zoey-kpop-demon-hunters.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-maitre-shifu": {
+"file": "maitre-shifu.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-sally-l-etrange-noel-de-m-jack": {
+"file": "sally-l-etrange-noel-de-m-jack.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-anna-la-reine-des-neiges": {
+"file": "anna-la-reine-des-neiges.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-darwin-watterson": {
+"file": "darwin-watterson.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-gumball-watterson": {
+"file": "gumball-watterson.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-pippin-le-seigneur-des-anneaux": {
+"file": "pippin-le-seigneur-des-anneaux.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-merry-le-seigneur-des-anneaux": {
+"file": "merry-le-seigneur-des-anneaux.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-bernard-latour": {
+"file": "bernard-latour.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-pascal-latour": {
+"file": "pascal-latour.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-po-teletubbies": {
+"file": "po-teletubbies.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-dipsy": {
+"file": "dipsy.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-laa-laa": {
+"file": "laa-laa.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-mary-poppins": {
+"file": "mary-poppins.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-alex-totally-spies": {
+"file": "alex-totally-spies.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-sam-totally-spies": {
+"file": "sam-totally-spies.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-alan-garner": {
+"file": "alan-garner.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-phil-wenneck": {
+"file": "phil-wenneck.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-stu-price": {
+"file": "stu-price.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-bloom": {
+"file": "bloom.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-yakari": {
+"file": "yakari.jpg",
+"art": "c",
+"src": "futures-hugo"
+},
+"pop-sharko": {
+"file": "sharko.jpg",
+"art": "c",
+"src": "futures-hugo"
 }
 }
