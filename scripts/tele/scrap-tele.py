@@ -747,6 +747,14 @@ def sortie(a):
 def telecharge(a):
     from PIL import Image
     R, choix = load('candidats.json', {}), load('choix.json', {})
+    # sans choix de Hugo : la meilleure image sûre (choix-auto.json ; une ligne corrigée à la main y est gardée)
+    auto, notes = load('choix-auto.json', {}), load('notes.json', {})
+    for i, e in notes.items():
+        if e not in ('X', '-') and i not in choix and i not in auto and R.get(i):
+            auto[i] = next((x['url'] for x in R[i] if x['sur']), R[i][0]['url'])
+    auto = {i: u for i, u in auto.items() if i not in choix and notes.get(i) not in ('X', '-', None)}
+    save('choix-auto.json', auto)
+    choix = {**auto, **choix}
     if not choix:
         sys.exit('pas de choix.json : ouvrir donnees/tele/CHOISIR.html, choisir, enregistrer')
     I = os.path.join(D, 'images')
