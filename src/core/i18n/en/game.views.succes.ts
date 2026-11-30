@@ -58,4 +58,8 @@ export const en: PartOf<typeof fr> = {
   'sc.opGot': 'New opening: “{name}”',
   'sc.opUse': 'Use it',
   'sc.opUsed': '“{name}” opening picked for all your boosters.',
+  'sc.stReady': 'To collect',
+  'sc.stDone': 'Done',
+  'sc.stOn': 'In progress',
+  'sc.stNone': 'Not started',
 };

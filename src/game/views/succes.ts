@@ -19,6 +19,23 @@ import { OPEN_COSM } from '../atelierOnce';
 import { UNIQUE_TITLES, uniqueTitleLabel, uniqueTitleProgress, uniqueTitleSet, type UniqueTitle } from '../../core/uniqueTitles';
 import { celebrateUniqueTitle, holderOf, onUniqueTitles } from '../uniqueTitle';
 import { fmtDate } from '../../core/i18n';
+import { titleBadge } from '../titleBadges';
+import { BADGE_ART, CS, medaillon } from '../badgeArt';
+import type { TitleRaceRow } from '../ecoExtras';
+
+/**
+ * (V3, 30/11, retours Hugo) médaillon d'une échelle de succès : le symbole du badge du jeu le plus proche de sa
+ * mécanique (src/game/badgeArt.ts), dans la couleur d'avancement de la tuile (`--st`, information) ; sinon un cercle.
+ */
+const LADDER_SYM: Record<string, string> = {
+  packsOpened: 'p100', uniques: 'half', worldUniques: 'half', gamingUniques: 'half', popUniques: 'half', sportUniques: 'half', allThemes: 'half',
+  mythics: 'mythic', legendaries: 'mythic', secrets: 'secret', fullSubthemes: 'full', tradesDone: 'trade', contractsSigned: 'contract', streak: 'streak',
+  gamesPlayed: 'p1000', gamesWon: 'p1000', rouletteWins: 'p1000', wasTop: 'p1000', seasonPodiums: 'p1000', seasonWins: 'p1000', season0Top: 'p1000', season0Player: 'p1000',
+  bebouLevel: 'first',
+};
+const ladderMedal = (stat: string) => medaillon(BADGE_ART[LADDER_SYM[stat]]?.sym ?? CS(0, 0, 14, 3), 'var(--st)', undefined, 'bd sc-md');
+/** pourcentage affiché : arrondi vers le bas (100 % seulement quand tout y est) */
+const pctOf = (have: number, total: number) => (total > 0 ? Math.floor((have / total) * 100) : 0);
 
 /**
  * SUCCÈS (#/succes, onglet de la navigation — retours live n°1) : les 36 succès de l'espace Jeux (src/core/economy.ts),
@@ -106,7 +123,29 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       x.setAttribute('aria-selected', String(on));
     });
     el.querySelectorAll<HTMLElement>('[data-in]').forEach((x) => (x.hidden = x.dataset.in !== tab || (x === primesBlock && !backend.eco.snapshot)));
-    if (tab === 'albums') recap.hidden = true;
+    if (tab === 'albums') {
+      recap.hidden = true;
+      void loadRace();
+    }
+  }
+  /**
+   * (V3, 30/11, retours Hugo) COURSE AUX TITRES : le meneur de chaque titre parmi tout le club (convex/titleRace.ts,
+   * un seul document tenu par le cron du classement). Lu à l'ouverture de l'onglet, au plus une fois par minute ; pas
+   * d'abonnement. Liste vide (pas encore calculée) : la tuile n'affiche pas de meneur.
+   */
+  let race: Map<string, TitleRaceRow> | null = null;
+  let raceAt = 0;
+  async function loadRace() {
+    if (Date.now() - raceAt < 60_000) return;
+    raceAt = Date.now();
+    try {
+      const rows = await backend.eco.titleRace();
+      race = rows.length ? new Map(rows.map((r) => [r.titleId, r])) : null;
+    } catch {
+      race = null;
+      raceAt = 0;
+    }
+    if (el.isConnected && tab === 'albums') renderTitles();
   }
   el.querySelectorAll<HTMLButtonElement>('.sc-tabs button').forEach((b) =>
     b.addEventListener('click', () => {
@@ -253,9 +292,10 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
     const ops = opsAhead(l, lvl);
     c.innerHTML = `
       <button class="sc-pl-h" aria-expanded="${open}">
-        <span class="sc-pl-top"><b class="sc-name">${esc(l.label)}</b>${ops.length ? `<i class="sc-op-mark" title="${esc(t('sc.opMark'))}" aria-label="${esc(t('sc.opMark'))}"></i>` : ''}<span class="sc-tier">${lvl}/${l.steps.length}</span></span>
-        <i class="sc-pb"><i style="width:${(pct * 100).toFixed(1)}%"></i></i>
-        <em class="sc-n">${ready ? t('sc.plReady') : next ? `${fmtCoins(Math.min(cur, next.target))} / ${fmtCoins(next.target)}` : t('sc.done')}</em>
+        <span class="sc-pl-top"><span class="sc-pl-md">${ladderMedal(l.stat)}</span><span class="sc-pl-st">${ready ? t('sc.stReady') : all ? t('sc.stDone') : stage === 'none' ? t('sc.stNone') : t('sc.stOn')}</span></span>
+        <b class="sc-name">${esc(l.label)}</b>
+        <span class="sc-pl-k"><span class="sc-tier">${t('sc.tierLow', { n: lvl, total: l.steps.length })}</span>${ops.length ? `<i class="sc-op-mark" title="${esc(t('sc.opMark'))}" aria-label="${esc(t('sc.opMark'))}"></i>` : ''}</span>
+        <span class="sc-pl-pr"><i class="sc-pb"><i style="width:${(pct * 100).toFixed(1)}%"></i></i><em class="sc-n">${ready ? t('sc.plReady') : next ? `${fmtCoins(Math.min(cur, next.target))} / ${fmtCoins(next.target)}` : t('sc.done')}</em></span>
       </button>
       <div class="sc-more"${open ? '' : ' hidden'}>
         ${next ? `<span class="sc-how">${t('sc.missing', { n: fmtCoins(left), label: esc(next.label), how: esc(next.how) })}</span><span class="sc-rw-l">${t('sc.reward')} ${rewardHtml(next)}</span>` : `<span class="sc-how">${t('sc.plAllDone', { label: esc(l.steps[l.steps.length - 1].label) })}</span>`}
@@ -320,10 +360,21 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       const ready = !by && pr.done;
       const c = h('article', `ut-card ${by ? (mine ? 'mine' : 'taken') : 'free'}${ready ? ' ready' : ''}`);
       c.style.setProperty('--ut', ut.tint);
-      c.innerHTML = `<div class="ut-top"><span>${CROWN}${esc(set?.label ?? '')}</span><span class="ut-st">${by ? (mine ? t('ut.mine') : t('ut.taken')) : t('ut.free')}</span></div>
+      const setName = esc(set?.label ?? '');
+      // (V3, 30/11, retours Hugo) titre libre : qui mène la course (tout le club) ; moi si j'ai au moins autant que lui
+      const lead = race?.get(ut.id);
+      const total = pr.total || lead?.total || 0;
+      const meLead = !!race && pr.have > 0 && (!lead || lead.userId === me || pr.have > lead.have);
+      const leadHtml = meLead
+        ? `<span class="ut-lead is-me">${CROWN}<span>${t('ut.leadMe', { pct: pctOf(pr.have, total) })}</span></span>`
+        : lead
+          ? `<span class="ut-lead">${CROWN}<span>${t('ut.lead', { name: `<b>${esc(lead.name)}</b>`, pct: pctOf(lead.have, total) })}</span></span>`
+          : `<span>${t('ut.beFirst')}</span>`;
+      c.innerHTML = `<div class="ut-top"><span class="ut-bd">${titleBadge(ut.id, ut.tint)}</span><span class="ut-st">${by ? (mine ? t('ut.mine') : t('ut.taken')) : t('ut.free')}</span></div>
         <b class="ut-name">${esc(uniqueTitleLabel(ut))}</b>
-        <div class="ut-who">${by ? `<b>${esc(by.name)}</b><small>${t('ut.since', { date: fmtDate(by.at, { day: 'numeric', month: 'short' }) })}</small>` : ready ? `<button class="btn-primary ut-claim">${t('ut.claim')}</button>` : `<span>${t('ut.beFirst')}</span>`}</div>
-        <div class="ut-pr${pr.done ? ' full' : ''}" aria-label="${t('ut.progressA', { have: pr.have, total: pr.total })}"><i style="--p:${pr.total ? (pr.have / pr.total).toFixed(4) : 0}"></i><span>${fmtCoins(pr.have)} / ${fmtCoins(pr.total)}</span></div>`;
+        <p class="ut-how">${by ? t('ut.howDone', { set: setName }) : t('ut.how', { set: setName })}</p>
+        <div class="ut-pr${pr.done ? ' full' : ''}" aria-label="${t('ut.progressA', { have: pr.have, total: pr.total })}"><i style="--p:${pr.total ? (pr.have / pr.total).toFixed(4) : 0}"></i><span>${t('ut.prog', { have: fmtCoins(pr.have), total: fmtCoins(pr.total), pct: pctOf(pr.have, pr.total) })}</span></div>
+        <div class="ut-who">${by ? `<b>${esc(by.name)}</b><small>${t('ut.since', { date: fmtDate(by.at, { day: 'numeric', month: 'short' }) })}</small>` : ready ? `<button class="btn-primary ut-claim">${t('ut.claim')}</button>` : leadHtml}</div>`;
       c.querySelector<HTMLElement>('.ut-claim')?.addEventListener('click', (e) => void claimTitle(ut, e.currentTarget as HTMLElement));
       grid.append(c);
     }

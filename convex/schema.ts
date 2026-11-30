@@ -1240,6 +1240,17 @@ export default defineSchema({
   })
     .index('by_title', ['titleId'])
     .index('by_user', ['userId']),
+  /**
+   * (V3, 30/11) COURSE AUX TITRES (tenue par convex/rankInc.ts `updateRace`, lue par convex/titleRace.ts) : en UN document (`key` 'lead'), le joueur le plus avancé sur
+   * l'album de chaque titre unique (`t` id du titre, `u` joueur, `n` pseudo, `h` cartes, `of` total). Tenu par le cron
+   * du classement (saveRanks) et refreshMyRank à partir des compteurs qu'ils viennent de calculer (`rankInc`) : aucune
+   * collection relue pour lui. Lu par `titleRace:race` (page Succès, onglet albums, à l'ouverture). Vide : pas de meneur affiché.
+   */
+  titleRace: defineTable({
+    key: v.string(),
+    rows: v.array(v.object({ t: v.string(), u: v.id('users'), n: v.string(), h: v.number(), of: v.number() })),
+    at: v.number(),
+  }).index('by_key', ['key']),
 
   // ───────────────────────────── (20/11) ABONNEMENT (convex/abo.ts, règles : src/core/abo.ts)
   /** Carte « Bebou » proposée par un abonné (une par joueur, modifiable tant que l'équipe ne l'a pas intégrée). */

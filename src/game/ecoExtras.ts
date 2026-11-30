@@ -35,9 +35,20 @@ export interface AboPage {
   poll: AboPoll | null;
 }
 
+/** (V3, 30/11) le joueur le plus avancé sur l'album d'un titre unique, parmi tout le club (convex/titleRace.ts) */
+export interface TitleRaceRow {
+  titleId: string;
+  userId: string;
+  name: string;
+  have: number;
+  total: number;
+}
+
 export interface ExtrasBackend {
   /** les titres uniques déjà remportés (tout le club) */
   watchTitles(cb: (list: UniqueTitleHolder[]) => void): () => void;
+  /** (V3, 30/11) course aux titres : le meneur de chaque titre (lecture ponctuelle, tenue par le cron du classement) */
+  titleRace(): Promise<TitleRaceRow[]>;
   /** réclame un titre (ou tous ceux que je peux avoir) ; renvoie les ids remportés */
   claimTitles(titleId?: string): Promise<string[]>;
   /** ouvre une case du calendrier ; `debugDay` (équipe / démo) simule le jour de décembre */

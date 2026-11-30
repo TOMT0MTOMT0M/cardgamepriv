@@ -20,4 +20,9 @@ export const en: PartOf<typeof fr> = {
   'ut.claim': 'Claim',
   'ut.lost': '{name} was faster: “{title}” is taken.',
   'ut.progressA': '{have} cards out of {total}',
+  'ut.how': 'Be the first to complete the {set} album',
+  'ut.howDone': 'First to complete the {set} album',
+  'ut.prog': '{have} / {total} · {pct}%',
+  'ut.lead': 'Leading: {name} · {pct}%',
+  'ut.leadMe': 'You lead the race · {pct}%',
 };

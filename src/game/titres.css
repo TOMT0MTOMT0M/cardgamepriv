@@ -48,6 +48,27 @@
 @media (max-width: 900px) { .ut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .ut-card { min-height: 132px; padding: 12px; } }
 
+/* (V3, 30/11, retours Hugo) l'insigne du titre en tête de tuile, comment le gagner, mon %, et qui mène la course */
+.ut-card .ut-top { align-items: flex-start; }
+.ut-top > .ut-bd { flex: none; display: block; width: 46px; height: 46px; overflow: visible; }
+.ut-bd svg { display: block; width: 100%; height: 100%; }
+.ut-card.free:not(.ready) .ut-bd { opacity: 0.8; }
+.ut-how { margin: -4px 0 0; font: 500 11.5px/1.4 var(--mono); color: var(--ink-3); text-wrap: pretty; }
+.ut-card .ut-pr { margin-top: auto; }
+.ut-card .ut-who { margin-top: 0; }
+.ut-lead { display: inline-flex; align-items: center; gap: 6px; min-width: 0; line-height: 1.35; }
+.ut-lead > span { min-width: 0; }
+.ut-lead svg { flex: none; color: var(--ink-3); }
+.ut-lead b { font-weight: 600; color: #fff; overflow-wrap: anywhere; }
+/* (classe `is-me` : `.me` est déjà prise par le bandeau du haut, style.css) */
+.ut-lead.is-me { color: var(--ut); }
+.ut-lead.is-me svg { color: var(--ut); }
+@media (max-width: 420px) {
+  .ut-top > .ut-bd { width: 38px; height: 38px; }
+  .ut-how { font-size: 10.5px; }
+  .ut-who { font-size: 11px; }
+}
+
 /* ── la cérémonie (titre remporté) ── */
 .ut-win { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 24px; overflow: hidden; background: rgba(0, 0, 0, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: ut-in var(--dur-emphatique) var(--ease-entree) both; }
 .ut-win.is-leaving { animation: ut-out var(--dur-emphatique) var(--ease-sortie) forwards; }

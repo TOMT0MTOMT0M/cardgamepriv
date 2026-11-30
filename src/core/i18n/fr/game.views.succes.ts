@@ -58,5 +58,9 @@ export const fr = {
   'sc.opGot': 'Nouvelle ouverture : « {name} »',
   'sc.opUse': 'L’utiliser',
   'sc.opUsed': 'Ouverture « {name} » choisie pour tous tes boosters.',
+  'sc.stReady': 'À encaisser',
+  'sc.stDone': 'Terminé',
+  'sc.stOn': 'En cours',
+  'sc.stNone': 'À commencer',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

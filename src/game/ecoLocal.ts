@@ -348,6 +348,7 @@ export function createLocalEco(host: LocalEcoHost) {
     coins,
     grantPacks: (n) => host.grantPacks(n),
     ownedIds: () => host.ownedIds(),
+    bots: () => host.bots(),
     feed: (m) => host.feed(m),
     watch,
     act,

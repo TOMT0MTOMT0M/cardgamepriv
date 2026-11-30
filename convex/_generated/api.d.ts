@@ -65,6 +65,7 @@ import type * as seasons from "../seasons.js";
 import type * as session from "../session.js";
 import type * as suggestions from "../suggestions.js";
 import type * as survey from "../survey.js";
+import type * as titleRace from "../titleRace.js";
 import type * as titres from "../titres.js";
 import type * as trades from "../trades.js";
 import type * as users from "../users.js";
@@ -134,6 +135,7 @@ declare const fullApi: ApiFromModules<{
   session: typeof session;
   suggestions: typeof suggestions;
   survey: typeof survey;
+  titleRace: typeof titleRace;
   titres: typeof titres;
   trades: typeof trades;
   users: typeof users;
