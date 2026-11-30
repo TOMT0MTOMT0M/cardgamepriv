@@ -30,6 +30,11 @@ Laissés exprès :
 
 À faire : essai de Tom au téléphone (liste dans EN-COURS) ; coût Convex à remesurer en prod après la sortie de la V3 (`node scripts/cout-convex.mjs`).
 
+## Relecture ultrareview (30/11, session `.wt-master`)
+- **Fait** : PR de relecture seule (#1, `9f0589b..f2b7e3f`, 52 fichiers ; fermée, branches supprimées) → `/code-review ultra 1` : 0 bug grave, 6 remarques mineures. Corrigées sur `v2` (`d8fb7b7`) : lecture de `calcCache` bornée à 3 s (`READ_PATIENCE_MS` : un Cache Storage muet bloquait reflets Pokébox, `preloadNoise` de l'ouverture et cuisson des sons, le délai de 5 s des workers n'étant armé qu'après la lecture) ; `bebou-plis` purgé des autres versions / tailles une fois par session (`creaseSweep`, il survit aux patchs depuis `maj.ts`) ; CLAUDE.md « Pièges connus » : versions des caches de calcul à monter (`TEX_REV`, `NOISE_REV`, `LABEL_VERSION`, `CREASE_VERSION`, `SOUND_REV`). Laissées : 640 ms en dur de `pop2` (copie de `pop`, aucun jeton à 640 ms : un jeton changerait l'animation), `?demo` sur la page labo (`net.state.configured` faux : plus d'envoi des retours, labo seulement), matières de la roue écrites deux fois (`packWheel3d.ts`, `slot()` / `prepare()`).
+- **Vérifié** : `npm run typecheck` 0 ; lien V3 republié le 30/11 (`mettre-en-ligne-v2.cmd`, sans erreur). Pas d'essai dans le navigateur, pas de test automatique sur `calcCache`.
+- **À vérifier par Tom** : deux lancements de suite au téléphone sur le lien V3 ; au 2e, ouverture, reflets Pokébox et sons identiques au 1er.
+
 ## Fait (27/11, 23 h)
 - **Master prompt écrit**, prêt à coller dans une session neuve ouverte dans le dossier racine : `.claude-tmp/audit-perf/MASTER-PROMPT.md` (dossier hors git, PC de Tom seulement).
   - 82 agents, par un workflow : 50 Haiku (un lot de code chacun) → 10 Opus (contre-examen, cherchent d'abord à réfuter) → 1 Fable (synthèse + 20 axes) → 20 Sonnet (approfondissement) → 1 Fable (compte rendu).
@@ -55,8 +60,9 @@ Laissés exprès :
 - Pendant les mesures : téléphone posé, déverrouillé, Chrome au premier plan, sans y toucher.
 
 ## Reste
-- [ ] Lancer le master prompt (session neuve, dossier racine).
-- [ ] Lire `.claude-tmp/audit-perf/COMPTE-RENDU.md`, puis décider des corrections (chantier à part).
+- [x] Lancer le master prompt (session neuve, dossier racine).
+- [x] Lire `.claude-tmp/audit-perf/COMPTE-RENDU.md`, puis décider des corrections (faites le 28/11, relues le 30/11).
+- [ ] Essai de Tom au téléphone sur le lien V3 (corrections du 28/11 + relecture du 30/11).
 - [ ] Non couvert par le prompt : iPhone, téléphone plus faible, jeu connecté (le mode démo ne passe pas par Convex). Pour le jeu connecté : Tom se connecte sur le téléphone avant le lancement et l'adresse du point 4 de l'étape 0 est changée.
 
 ## Pièges
