@@ -2,7 +2,7 @@ import { errText } from '../../core/errors';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
 import { locale, t as tr } from '../../core/i18n';
-import type { ActivityItem, GameBackend, PlayerCard, Profile } from '../backend';
+import { isOnline, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
 import { createLeaderboard } from './leaderboard';
 import { challengeHref, friendBtn } from './friends';
 import { soundOn, soundVolume, type Shell } from '../shell';
@@ -93,11 +93,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   el.innerHTML = `
     <div class="pf-wrap">
       <i class="pf-bg" hidden aria-hidden="true"></i>
+      <div class="pf-top">
       <div class="pf-banner"><button class="btn-ghost pf-banner-btn" hidden>${tr('pf.customizeBtn')}</button></div>
       <div class="pf-head"></div>
       <div class="pf-tabs" data-seg-key="pf-tabs" role="tablist">
         <button role="tab" data-tab="tableau" class="on">${tr('pf.board')}</button><button role="tab" data-tab="collection">Collection</button><button role="tab" data-tab="amis" hidden>${tr('pf.tabFriends')}</button><button role="tab" data-tab="activite">${tr('pf.activity')}</button><button role="tab" data-tab="classement">${tr('pf.ranking')}</button><button role="tab" data-tab="reglages" hidden>${tr('pf.tabSettings')}</button> <!-- i18n-ok -->
       </div>
+      </div>
+      <div class="pf-body">
       <div class="pf-pane p-tableau">
         <div class="pf-sec pf-case-sec">
           <div class="pf-tray">
@@ -124,8 +127,9 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       </div>
       <div class="pf-pane p-activite" hidden><div class="pf-activity"></div></div>
       <div class="pf-pane p-classement" hidden></div>
-      <div class="pf-pane p-amis" hidden><div class="pf-sec pf-friends-sec"><div class="pf-sec-t"><h2>${tr('pf.tabFriends')}</h2><span class="pf-tools"><a class="btn-ghost pf-amis-go" href="#/amis">${tr('pf.myFriends')}</a></span></div><div class="pf-friends"></div><div class="muted pf-friends-none" hidden>${tr('pf.friendsNone')}</div></div></div>
+      <div class="pf-pane p-amis" hidden><div class="pf-sec pf-friends-sec"><div class="pf-sec-t"><h2>${tr('pf.tabFriends')}</h2><span class="pf-tools"><a class="btn-ghost pf-amis-go" href="#/amis">${tr('pf.addFriend')}</a></span></div><div class="pf-friends"></div><div class="muted pf-friends-none" hidden>${tr('pf.friendsNone')}</div></div></div>
       <div class="pf-pane p-reglages" hidden><div class="pf-set"></div></div>
+      </div>
     </div>
     <div class="viewer-ui" hidden><button class="close" aria-label="${tr('pf.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div><div class="v-hint">${tr('pf.spin')}</div></div>`;
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
@@ -829,10 +833,10 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
 
   /** onglet Amis : mes amis (la donnée n'existe que pour moi côté client : sur le profil d'un autre, l'onglet est caché) */
   function renderFriends() {
-    const list = isMe() ? backend.state.friends : [];
+    const list = isMe() ? backend.state.social.friends : []; // amis acceptés seulement (`state.friends` = tous les joueurs)
     q('.pf-friends-none').hidden = !!list.length;
     friendsEl.innerHTML = list
-      .map((f) => `<a class="pf-friend" href="#/profil/${encodeURIComponent(f.id)}"><span class="pf-fa">${f.avatarUrl ? `<img src="${esc(f.avatarUrl)}" alt="">` : esc(f.name.slice(0, 1))}</span><span class="pf-fn">${esc(f.name)}</span><span class="pf-fp">${plural(f.packsOpened, 'booster')}</span>${f.online ? '<i class="on"></i>' : ''}</a>`)
+      .map((f) => `<a class="pf-friend" href="#/profil/${encodeURIComponent(f.userId)}"><span class="pf-fa">${f.avatarUrl ? `<img src="${esc(f.avatarUrl)}" alt="">` : esc(f.name.slice(0, 1))}</span><span class="pf-fn">${esc(f.name)}</span><span class="pf-fp">${plural(f.packsOpened, 'booster')}</span>${isOnline(f) ? '<i class="on"></i>' : ''}</a>`)
       .join('');
   }
 

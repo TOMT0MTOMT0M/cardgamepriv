@@ -17,6 +17,7 @@ export const fr = {
   'pf.stars': 'Étoiles',
   'pf.more': 'Voir plus',
   'pf.myFriends': 'Mes amis',
+  'pf.addFriend': 'Ajouter un ami',
   'pf.close': 'Fermer',
   'pf.spin': 'glisse pour la faire tourner',
   'pf.newTitle': { one: '{n} nouveau', other: '{n} nouveaux' },
