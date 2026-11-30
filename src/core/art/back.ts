@@ -1,52 +1,33 @@
 import { type Ctx, roundRect } from './canvas';
 import { BASE_H, BASE_W } from './subjects';
-
-const TAU = Math.PI * 2;
+import { FONT_PACK } from '../fonts';
 
 /**
- * (V3, 30/11) DOS UNIQUE « AUTOCOLLANT » — le même pour toutes les cartes, dans la langue des sachets (core/packSticker.ts) :
- * une encre à plat (le turquoise du Bébou pack), des rayures ton sur ton, un filet, et UN autocollant découpé au centre
- * (macaron à l'encre noire, liseré de découpe clair, patte Bébou). Plus de thème, plus de métal, plus de gravure : une
- * seule toile de couleur, aucune police (rien à attendre avant de peindre), aucun flou, aucun grain.
+ * (V3, 30/11) DOS UNIQUE « AUTOCOLLANT » — le même pour toutes les cartes du jeu, dans la langue des sachets
+ * (core/packSticker.ts) : une encre à plat, des rayures ton sur ton, un filet, et UN autocollant au centre, la pastille
+ * noire « Bébou » que portent tous les sachets. La couleur n'est celle d'AUCUN sachet (Gaming noir, Pop orange, Sport
+ * jaune, World vert citron, Bébou turquoise, boosters du moment gris / rouge / bordeaux / indigo / bleu / corail) :
+ * c'est le papier crème de leurs autocollants, commun à tous. Plus de thème, plus de métal, plus de gravure : une seule
+ * toile de couleur, aucun flou, aucun grain.
  */
 export const BACK = {
-  /** encre du fond (le turquoise du Bébou pack) */
-  ground: '#10d0d8',
+  /** encre du fond (le papier des autocollants) */
+  ground: '#fbf4e2',
   /** rayures ton sur ton */
-  stripe: '#0fc2ca',
+  stripe: '#f1e7cf',
   /** filet du bord */
-  line: '#0a9aa3',
-  /** macaron de l'autocollant (l'encre des autocollants des sachets) */
+  line: '#d6c8aa',
+  /** pastille de la marque (l'encre des autocollants des sachets) */
   ink: '#141016',
-  /** liseré de découpe et patte (papier) */
-  cut: '#f4f1ea',
 } as const;
 
-/** macaron cranté de l'autocollant, centré sur l'origine */
-function burst(g: Ctx, r0: number, r1: number, n: number) {
-  g.beginPath();
-  for (let i = 0; i < n * 2; i++) {
-    const a = (i / (n * 2)) * TAU, r = i % 2 ? r0 : r1;
-    if (i === 0) g.moveTo(r * Math.cos(a), r * Math.sin(a));
-    else g.lineTo(r * Math.cos(a), r * Math.sin(a));
-  }
-  g.closePath();
-}
-
-/** patte Bébou (un coussinet, quatre doigts), centrée sur l'origine, ≈ 190 de large */
-function paw(g: Ctx) {
-  g.beginPath();
-  g.ellipse(0, 38, 62, 50, 0, 0, TAU);
-  for (const [x, y, rot] of [[-72, -22, -0.5], [-28, -68, -0.16], [28, -68, 0.16], [72, -22, 0.5]] as const) {
-    g.moveTo(x + 24, y);
-    g.ellipse(x, y, 23, 30, rot, 0, TAU);
-  }
-  g.fill();
-}
+const BRAND = 'Bébou'; // i18n-ok (marque)
+const BRAND_PX = 150;
+/** police de la marque (Matcha World, celle du nom moulé des sachets) : `generateBackArt` repeint le dos à son arrivée */
+export const BACK_FONT = `400 ${BRAND_PX}px "Matcha World"`;
 
 /** Peint le dos (repère 768 × 1072). Une seule toile : la couleur. */
 export function paintBack(g: Ctx) {
-  const cx = BASE_W / 2, cy = BASE_H / 2;
   g.save();
   g.fillStyle = BACK.ground;
   g.fillRect(0, 0, BASE_W, BASE_H);
@@ -64,27 +45,20 @@ export function paintBack(g: Ctx) {
   g.lineWidth = 4;
   roundRect(g, 34, 34, BASE_W - 68, BASE_H - 68, 26);
   g.stroke();
-  // autocollant : ombre portée nette, liseré de découpe, macaron, patte
-  g.translate(cx, cy);
-  g.rotate(-0.14);
-  g.lineJoin = 'round';
-  g.save();
-  g.translate(5, 9);
-  g.fillStyle = g.strokeStyle = 'rgba(0, 40, 48, 0.32)';
-  g.lineWidth = 30;
-  burst(g, 172, 206, 14);
+  // autocollant : la pastille noire de la marque, légèrement de travers, avec son ombre portée nette
+  g.translate(BASE_W / 2, BASE_H / 2);
+  g.rotate(-0.1);
+  g.font = `400 ${BRAND_PX}px ${FONT_PACK}`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  const w = Math.min(600, g.measureText(BRAND).width + 150), h = 236;
+  g.fillStyle = 'rgba(60, 44, 20, 0.28)';
+  roundRect(g, -w / 2 + 5, -h / 2 + 9, w, h, h / 2);
   g.fill();
-  g.stroke();
-  g.restore();
-  g.fillStyle = g.strokeStyle = BACK.cut;
-  g.lineWidth = 30;
-  burst(g, 172, 206, 14);
-  g.fill();
-  g.stroke();
   g.fillStyle = BACK.ink;
+  roundRect(g, -w / 2, -h / 2, w, h, h / 2);
   g.fill();
-  g.fillStyle = BACK.cut;
-  g.translate(0, 6);
-  paw(g);
+  g.fillStyle = BACK.ground;
+  g.fillText(BRAND, 0, 8, w - 110);
   g.restore();
 }

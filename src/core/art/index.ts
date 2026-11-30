@@ -4,14 +4,14 @@ import '@fontsource/ibm-plex-mono/500.css';
 import { CARDS, IMAGE_PALETTE, cardForRarity, isSecretPhotoSet, type CardData } from '../cardData';
 import { RARITIES, rarity as getRarity, starCount, type RarityId } from '../rarity';
 import { rng } from '../ease';
-import { makeCanvas, releaseCanvas, type Ctx } from './canvas';
+import { ctx2d, makeCanvas, releaseCanvas, type Ctx } from './canvas';
 import { BASE_H, BASE_W, SUBJECTS, WIN, finishLayer } from './subjects';
 import { FONT_MONO, FONT_TITLE } from './designs/common';
 import { design as resolveDesign, CLASSIC_WIN, bebou, suisseLandscapeBand, type CardDesign } from './designs';
 import { paintBebouFrame } from './designs/bebou';
 import { universe } from '../universes';
 import { cardFamily, catalogEntry } from '../sets/themes';
-import { paintBack } from './back';
+import { paintBack, BACK_FONT } from './back';
 import { cardImage, ensureCardImages, loadCardImage, setImageLimits } from './images';
 import { PORTRAIT_MAX, coverBand, fillsOnFace, paintCoverSubject, paintImageSubject } from './imageSubject';
 import { paintPortraitSubject } from './portraitSubject';
@@ -72,7 +72,7 @@ let fontsAll: Promise<void> | null = null;
 function loadFonts(strict = false): Promise<void> {
   if (!fontsAll) {
     const italic = Promise.all([document.fonts.load(`italic 400 27px ${FONT_TITLE}`), document.fonts.load(`italic 500 40px ${FONT_TITLE}`)]);
-    const core = Promise.all([document.fonts.load(`700 44px ${FONT_TITLE}`), document.fonts.load(`600 44px ${FONT_TITLE}`), document.fonts.load(`500 19px ${FONT_MONO}`), document.fonts.load(`600 19px ${FONT_MONO}`), document.fonts.load(`700 19px ${FONT_MONO}`), document.fonts.load(`400 14px ${FONT_MONO}`)]);
+    const core = Promise.all([document.fonts.load(`700 44px ${FONT_TITLE}`), document.fonts.load(`600 44px ${FONT_TITLE}`), document.fonts.load(`500 19px ${FONT_MONO}`), document.fonts.load(`600 19px ${FONT_MONO}`), document.fonts.load(`700 19px ${FONT_MONO}`), document.fonts.load(`400 14px ${FONT_MONO}`), document.fonts.load(BACK_FONT)]);
     fontsAll = Promise.all([core, italic]).then(() => undefined, () => undefined);
     fontsReady = Promise.all([core, Promise.race([italic, new Promise((r) => setTimeout(r, 1500))])]).then(() => undefined, () => undefined);
   }
@@ -553,11 +553,27 @@ export interface BackArt {
  * `release` : toile vidée après l'envoi au GPU et au dispose (cf. `ArtOptions.release`).
  */
 export function generateBackArt(scale = 1, release = false): BackArt {
-  const b = makeCanvas(Math.round(BASE_W * scale), Math.round(BASE_H * scale));
+  const W = Math.round(BASE_W * scale), H = Math.round(BASE_H * scale);
+  const b = makeCanvas(W, H);
   prep(b.g, scale);
   paintBack(b.g);
   const color = tex(b.c, true, 8, release);
-  return { color, dispose: () => (color.dispose(), release && releaseCanvas(b.c)) };
+  let dead = false;
+  // la marque est écrite dans la police des sachets : si elle n'est pas encore là, le dos est repeint à son arrivée
+  if (!document.fonts.check(BACK_FONT))
+    void document.fonts.load(BACK_FONT).then(
+      () => {
+        if (dead) return;
+        if (b.c.width !== W) (b.c.width = W), (b.c.height = H); // toile vidée après le premier envoi (`release`)
+        const g = ctx2d(b.c);
+        prep(g, scale);
+        paintBack(g);
+        if (release) color.onUpdate = () => ((color.onUpdate = null), releaseCanvas(b.c));
+        color.needsUpdate = true;
+      },
+      () => undefined,
+    );
+  return { color, dispose: () => ((dead = true), color.dispose(), release && releaseCanvas(b.c)) };
 }
 
 /** Raccourci : art de la carte + dos, enregistrés dans un Bag. */
