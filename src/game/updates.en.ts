@@ -11,6 +11,7 @@ export const UPDATES_EN: UpdateMonth[] = [
           '⭐ Nearly 2,800 cards changed stars across the 4 themes: Verstappen, Kaido, Doc Emmett Brown and Coca-Cola go up, lesser-known cards go down. Your collection follows automatically.',
           '🧹 Duplicates merged (London, Rubius, Kevin Owens…) and 4 meaningless food cards removed: refunded at Forge price.',
           '✏️ Names fixed, including every “?” in the food albums.',
+          '🎲 Boosters: big stars are rarer again. A 6★ in about 1 booster in 63 (was 40), a 5★ or better in 1 in 11 (was 8). The TV booster, pity and God pack are unchanged.',
         ],
       },
     ],

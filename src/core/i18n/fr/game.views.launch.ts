@@ -21,7 +21,7 @@ export const fr = {
   'launch.odds': 'Taux de drop par carte',
   'launch.oddsN': 'Booster normal',
   'launch.oddsE': 'Pack Télé',
-  'launch.oddsFoot': '5 cartes par booster, la dernière toujours 3★ ou mieux. Une 6★ dans 1 Pack Télé sur 10 environ, contre 1 booster sur 40 d’habitude.',
+  'launch.oddsFoot': '5 cartes par booster, la dernière toujours 3★ ou mieux. Une 6★ dans 1 Pack Télé sur 10 environ, contre 1 booster sur 63 d’habitude.',
   'launch.new': 'Nouveau',
   'launch.pkT': 'Nouveaux boosters',
   'launch.pkD': 'Des sachets entièrement redessinés, un par thème, et le booster du moment aux couleurs de l’événement. Avec de nouvelles ouvertures à gagner : Retroussé, Fenêtre…',

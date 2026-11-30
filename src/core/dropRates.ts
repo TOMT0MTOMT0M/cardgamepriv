@@ -9,11 +9,14 @@
  * (`GUARANTEED_WEIGHTS`), toujours révélé en dernier. On tire d'abord l'étoile, puis une carte au hasard parmi celles
  * du pool qui portent cette étoile.
  *
+ * (01/12, Hugo et Tom) taux baissés, beaucoup de boosters ouverts par jour : 6★ 1 booster sur 40 → 63, 5★ ou mieux 1 sur 8 → 11,
+ * 4★ ou mieux 41 % → 35 %. Le booster d'événement ne change pas.
+ *
  * Objectifs de dopamine (calculés par `packOdds()`, cf. LAB_NOTES) :
  *  - chaque booster a son moment : au moins une rare (3★) garantie ;
- *  - une épique (4★) ou mieux dans ~2 boosters sur 5 ;
- *  - une légendaire (5★) ou mieux dans ~1 booster sur 8 ;
- *  - une mythique (6★) dans ~1 booster sur 40 ;
+ *  - une épique (4★) ou mieux dans ~1 booster sur 3 ;
+ *  - une légendaire (5★) ou mieux dans ~1 booster sur 11 ;
+ *  - une mythique (6★) dans ~1 booster sur 63 ;
  *  - la carte SECRÈTE (Bébou) : tirage à part, 1 / nb total de cartes par bébou pack (packRules.ts).
  */
 export type StarRarityId = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
@@ -22,29 +25,29 @@ export const STAR_RARITIES: readonly StarRarityId[] = ['common', 'uncommon', 'ra
 
 /** Emplacements 1 à 4 (en %, total 100). */
 export const SLOT_WEIGHTS: Record<StarRarityId, number> = {
-  common: 58.25,
+  common: 59,
   uncommon: 27,
   rare: 10,
-  epic: 3.5,
-  legendary: 1,
-  mythic: 0.25,
+  epic: 3.05,
+  legendary: 0.8,
+  mythic: 0.15,
 };
 
 /** Emplacement 5, garanti rare ou mieux (en %, total 100). */
 export const GUARANTEED_WEIGHTS: Record<StarRarityId, number> = {
   common: 0,
   uncommon: 0,
-  rare: 71.5,
-  epic: 21,
-  legendary: 6,
-  mythic: 1.5,
+  rare: 76,
+  epic: 18.2,
+  legendary: 4.8,
+  mythic: 1,
 };
 
 /**
  * (30/11, Tom) BOOSTER D'ÉVÉNEMENT (src/core/events.ts) : plus cher (10 × un booster), donc meilleurs taux. Part des cartes
- * tirées visée : 6★ 2 %, 5★ 4 %, 4★ 10 % (au lieu de 0,5 / 2 / 7) ; le reste suit (3★ 23,4 %, 2★ 21,6 %, 1★ 39 %).
+ * tirées visée : 6★ 2 %, 5★ 4 %, 4★ 10 % (au lieu de 0,3 / 1,6 / 6) ; le reste suit (3★ 23,4 %, 2★ 21,6 %, 1★ 39 %).
  * Même forme que les autres boosters : 4 emplacements libres + 1 garanti 3★ ou mieux. Au moins une 6★ dans ≈ 1 booster
- * sur 10 (au lieu de 1 sur 40), une 5★ ou mieux dans ≈ 1 sur 4.
+ * sur 10 (au lieu de 1 sur 63), une 5★ ou mieux dans ≈ 1 sur 4.
  */
 export const EVENT_SLOT_WEIGHTS: Record<StarRarityId, number> = {
   common: 48.75,

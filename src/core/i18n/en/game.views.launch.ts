@@ -21,7 +21,7 @@ export const en: PartOf<typeof fr> = {
   'launch.odds': 'Drop rates per card',
   'launch.oddsN': 'Normal booster',
   'launch.oddsE': 'TV Pack',
-  'launch.oddsFoot': '5 cards per booster, the last one always 3★ or better. A 6★ in about 1 TV Pack out of 10, versus 1 booster out of 40 usually.',
+  'launch.oddsFoot': '5 cards per booster, the last one always 3★ or better. A 6★ in about 1 TV Pack out of 10, versus 1 booster out of 63 usually.',
   'launch.new': 'New',
   'launch.pkT': 'New boosters',
   'launch.pkD': 'Fully redesigned packs, one per theme, and the limited booster in the event’s colours. Plus new pack openings to win: Roll-Down, Window…',
