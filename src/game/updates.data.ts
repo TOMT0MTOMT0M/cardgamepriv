@@ -86,6 +86,15 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '⚽ 95 footballeurs rejoignent le Sport', tag: 'nouveau',
+        points: [
+          '🌟 Yamal, Haaland, Bellingham, Vinícius Júnior, Pedri, Rodri, Hakimi, Donnarumma, Olise, Musiala, Barcola, Zaïre-Emery, Saliba, Maignan…',
+          '🕰️ Des anciens aussi : Romário, Sócrates, George Weah, Higuita, Valderrama, Francescoli, Jairzinho, Rivelino, Tostão.',
+          '✨ 24 sont des 6★ et 33 des 5★. Ils sont rangés par poste : attaquants, milieux, défenseurs, gardiens.',
+          '⬆️ 8 cartes gagnent des étoiles : Kvaratskhelia passe en 6★ ; Putellas, Bernardo Silva, Kimmich et João Neves en 5★ ; Chevalier, Safonov et Pacho en 4★.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎤 264 artistes rejoignent la Musique', tag: 'nouveau',
         points: [
           '🇫🇷 75 artistes français : GIMS, Aya Nakamura, SDM, Tiakola, Werenoi, David Guetta, DJ Snake, Magic System, Louane, Freeze Corleone, Théodora, Ziak…',

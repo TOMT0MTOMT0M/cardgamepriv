@@ -50,6 +50,15 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '⚽ 95 footballers join Sport', tag: 'nouveau',
+        points: [
+          '🌟 Yamal, Haaland, Bellingham, Vinícius Júnior, Pedri, Rodri, Hakimi, Donnarumma, Olise, Musiala, Barcola, Zaïre-Emery, Saliba, Maignan…',
+          '🕰️ Legends too: Romário, Sócrates, George Weah, Higuita, Valderrama, Francescoli, Jairzinho, Rivelino, Tostão.',
+          '✨ 24 are 6★ and 33 are 5★. They are sorted by position: forwards, midfielders, defenders, goalkeepers.',
+          '⬆️ 8 cards gain stars: Kvaratskhelia moves up to 6★; Putellas, Bernardo Silva, Kimmich and João Neves to 5★; Chevalier, Safonov and Pacho to 4★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎤 264 artists join Music', tag: 'nouveau',
         points: [
           '🇫🇷 75 French artists: GIMS, Aya Nakamura, SDM, Tiakola, Werenoi, David Guetta, DJ Snake, Magic System, Louane, Freeze Corleone, Théodora, Ziak…',
