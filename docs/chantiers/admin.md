@@ -14,12 +14,19 @@ _30/11/2026 — Tom + Claude (session cloud reliée au PC de Tom). Branche `patc
 - `cardFixes` + `imageStorageId`, `validatedAt`, `validatedBy` (optionnels). Pas d'index ajouté (`by_creation_time`).
 - `adminDash` : `drops6`, `imageUploadUrl`, `proposeImage` (action ; lien téléchargé par le serveur, 12 Mo max, png / jpg / webp / avif / gif), `validateImage`, internes `imagesToApply`, `markApplied`, `saveProposal`, `storageMeta`. `fixes` rend l'image du stockage. Coût : lecture à la demande seulement.
 
+## Suite (30/11 soir) : l'admin DANS le lanceur — v2.1.63 (détail : `v2.1.63.md`)
+- Retour de Tom sur le lanceur de v2.1.61 : « action inconnue », illisible, pas visuel ; veut le bot Opus en direct et tout dans le lanceur. Cause d'« action inconnue » : page rechargée seule, serveur `serveur.mjs` resté l'ancien → le serveur se relance maintenant seul (même port, même jeton) quand il change.
+- Serveur (prod `bafb5d1`) : `imageJobs.steps` (étapes du passage) + `convex/lanceurAdmin.ts` (fonctions internes pour la CLI de l'équipe : `direct`, `bot`, `memoire`, `botAction`, `drops`, `uploadUrl`, `proposer`, `valider`).
+- Lanceur (`v2` `e7fdeb0`, `10a813f`) : 🤖 Réparateur (statut, en direct, à décider avant → après, remplacées, file, historique, mémoire), ⭐ 6★ tirés (cartes par jour, tiroir lien / photo / valider), 🧰 Outils. Lu seulement page ouverte et visible.
+
 ## Vérifié
+- (v2.1.63) typecheck + `tsc -p convex` = 0, `test:server` 53 / 332 (dont `lanceurAdmin.test.ts`), en ligne (OK, sauvegarde, MP « Hugo : envoyé ») ; vues lues sur la vraie base (14 passages, 1,75 $, 4 fiches à décider, 308 tirages) ; captures du lanceur sans fenêtre : réparateur, 6★ tirés, tiroir.
 - `tsc` app + `tsc -p convex` = 0 (`patch-admin` et `v2`), `check:i18n` = 0, `adminDrops.test.ts` (3 tests) + `adminDash.test.ts` + `events.test.ts` verts (dans la VM, binaires Linux de `.claude-tmp/tsx-linux/`).
 - Lanceur : `serveur.mjs --sans-fenetre`, `/api/admin` répond (lanceurs listés), page 200, script de la page sans erreur de syntaxe.
 - **Pas vu à l'écran** (session cloud) : la page admin, l'aperçu peint, le lanceur.
 
 ## À vérifier (Tom / Hugo)
+- (v2.1.63) Fermer et rouvrir le lanceur UNE fois (Hugo : `git pull` de `v2` avant) → Admin : cliquer « Publier » ou « Refuser » sur Shelob / Don Eladio ; dans 6★ tirés, envoyer un lien puis une photo, valider. Les étapes en direct s'affichent au prochain passage du bot.
 - Après mise en ligne : `/admin/#drops` au téléphone — cartes peintes comme sur Discord, changer une image (lien puis photo), aperçu, valider.
 - Si l'aperçu montre l'image brute au lieu de la carte : le stockage Convex refuse la lecture croisée → à corriger (proxy par une fonction HTTP).
 - Connexion Discord depuis la fenêtre du lanceur, puis lanceur › Admin.
@@ -28,3 +35,6 @@ _30/11/2026 — Tom + Claude (session cloud reliée au PC de Tom). Branche `patc
 - [x] (30/11 ≈ 17 h 42) **Publié en v2.1.61** (tag `v2.1.61`, `a335dea`) depuis `.wt-admin` : `patch-admin` fusionné, note joueur courte FR + EN, report sur `v2` (`ffaa6c0` + ours `6fd95c7`), sauvegarde, MP du bot envoyé — `v2.1.61.md`.
 - [x] (30/11) `.wt-admin` retiré depuis le PC (`git worktree remove`) ; branches `patch-admin` et `patch-v2.1.61` sur GitHub.
 - [ ] Tom + Hugo : les vérifs ci-dessus au téléphone ; Hugo : `git pull` de `v2` puis relancer le lanceur Claude pour la catégorie Admin.
+- [x] (30/11 ≈ 18 h 09) **v2.1.63 en ligne** (tag `v2.1.63`, `bafb5d1` ; v2 `65006f0` + `e7fdeb0` + ours `14591f4`, correctif `10a813f`) ; `.wt-lanceur` retiré.
+- [ ] Décision de Tom : le bot publie-t-il seul les images de sites non reconnus ? (ses remarques dans les fiches : « je te fais confiance ») — `isTrustedHost` / `MIN_CONFIDENCE` dans `imageAgentRun.ts`, patch serveur.
+- [ ] Pas refait dans le lanceur (fenêtre à part) : Retours, Joueurs, Événements, Alertes, Journal de `/admin/`.
