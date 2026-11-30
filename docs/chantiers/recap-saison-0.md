@@ -17,7 +17,19 @@ final), « jours de connexion » = **jours où le joueur a obtenu une carte**.
   appui long = pause, Échap / retour), `recapOnce.ts` (une fois, après la visite V3, `?recap` pour tester), bouton
   « Récap saison 0 » au profil (sa ligne au-dessus des onglets), démo = récap tiré de la sauvegarde. Note FR + EN (Décembre 2026).
 
-## Vérifié
+## v3.0.4 (30/11 21 h 43, `b60be3d`, publié par `publier-patch.cmd`, oui de Tom) — demandes de Hugo (Discord 21 h 22)
+- **Saison 0 figée à 22 h** au lieu de minuit : `SEASON_CLOSE_AT['2026-11']` (`src/core/seasons.ts`) ; le cron horaire de
+  22 h ferme la saison (classement recalculé, récompenses, récaps calculés dans la foulée) SANS ouvrir la suivante.
+  Creux 22 h → minuit : rien ne compte. À 0 h, `status` voit « pas de saison ouverte, aucune pour ce mois » → lignes
+  recalculées puis saison `2026-12` ouverte (points de départ = minuit). Test : `convex/seasons.test.ts` (gain du creux
+  absent des deux saisons).
+- Onglet Saison : compte à rebours jusqu'à la clôture avancée ; pendant le creux « La suivante démarre dans … » (`lb.nextSoon`).
+- Note de patch : récap daté du 30 nov., « figé à 22 h, saison 1 à minuit ».
+- **Succès d'albums : filtres** « En tête » (titre à moi, ou titre libre dont je mène la course `titleRace`) et « ♥ Je
+  veux » (titres dont l'ensemble croise un album / une famille voulus, `wishFams`) — `views/succes.ts`.
+- Vérifs : typecheck, `tsc -p convex`, `test:server` 430/430, `check:i18n` = 0. Filtres pas vus à l'écran par Claude.
+
+## Vérifié (v3.0.3)
 - `npm run typecheck`, `npx tsc -p convex --noEmit`, `npm run test:server` 430/430 (dont `convex/seasonRecap.test.ts` : clôture → récaps, lecture, vu, recalcul), `check:i18n` = 0.
 - Démo en Chrome sans fenêtre (390 px) : diapos, cascade des 6★, résumé, bouton du profil. Illustrations absentes dans le worktree (cartes en « ? ») : rendu réel des 6★ pas vu.
 - En ligne après `v3.0.3` : `seasonRecap:mine` répond, `recap-*.js` / `recapOnce-*.js` / `recap-*.css` servis (200).
