@@ -364,9 +364,61 @@ function lireImages() {
     noter(`admin : images validées ${liste ? liste.length : 'ERREUR ' + images.erreur}`);
   });
 }
-function etatAdmin() {
+// (30/11, retour de Tom : « mets-moi tout sur le lanceur admin ») réparateur d'images en direct + 6★ tirés DANS le
+// lanceur. Lus par la CLI Convex de l'équipe (`npx convex login` suffit, déploiement de .env.local à la racine = celui des
+// joueurs) sur les fonctions internes de convex/lanceurAdmin.ts. Seulement quand la page Admin est ouverte et visible,
+// en cache court : `direct` 3 s (1 à 2 documents), `bot` 60 s ou quand un passage finit, `drops` 3 min.
+const convexBin = join(racine, 'node_modules', 'convex', 'bin', 'main.js');
+function convexRun(fn, args = {}, timeout = 120000) {
+  return new Promise((ok, ko) => {
+    if (!existsSync(convexBin)) return ko(new Error('node_modules absent à la racine : npm install'));
+    execFile(process.execPath, [convexBin, 'run', fn, JSON.stringify(args)], { cwd: racine, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 << 20 }, (err, sortie, serr) => {
+      if (err) {
+        const txt = `${serr || ''}\n${err.message || ''}`;
+        const m = txt.match(/Uncaught (?:Convex)?Error:\s*([^\r\n]+)/) || txt.match(/(not logged in|login|Could not find[^\r\n]*|No CONVEX_DEPLOYMENT[^\r\n]*)/i);
+        return ko(new Error((m ? m[1] : txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).pop() || 'erreur Convex').slice(0, 300)));
+      }
+      try { ok(JSON.parse(sortie)); } catch { ok(String(sortie).trim()); }
+    });
+  });
+}
+const vues = {
+  direct: { fn: 'lanceurAdmin:direct', ttl: 3000 },
+  bot: { fn: 'lanceurAdmin:bot', ttl: 60000 },
+  drops: { fn: 'lanceurAdmin:drops', ttl: 180000 },
+  memoire: { fn: 'lanceurAdmin:memoire', ttl: 300000 },
+};
+for (const vue of Object.values(vues)) Object.assign(vue, { data: null, erreur: null, at: 0, enCours: null });
+function rafraichirVue(nom, force = false) {
+  const vue = vues[nom];
+  if (!vue) return Promise.resolve();
+  if (vue.enCours) return vue.enCours;
+  if (!force && Date.now() - vue.at < vue.ttl) return Promise.resolve();
+  vue.enCours = convexRun(vue.fn)
+    .then((d) => { vue.data = d; vue.erreur = null; }, (e) => { vue.erreur = e.message; noter(`admin : ${vue.fn} ERREUR ${e.message}`); })
+    .finally(() => { vue.at = Date.now(); vue.enCours = null; });
+  return vue.enCours;
+}
+const etatVue = (nom) => ({ data: vues[nom].data, erreur: vues[nom].erreur, at: vues[nom].at, enCours: !!vues[nom].enCours });
+function etatAdmin(voir = [], force = []) {
   if (!images.at || Date.now() - images.at > 5 * 60000) lireImages();
-  return { lanceurs: lanceursAdmin(), images, liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 } };
+  for (const nom of voir) rafraichirVue(nom, force.includes(nom)); // sans attendre : la page relit 1 à 4 s plus tard
+  return {
+    lanceurs: lanceursAdmin(), images, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
+    direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'),
+  };
+}
+const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier']);
+const idConvex = (x) => (typeof x === 'string' && /^[a-z0-9]{10,40}$/.test(x) ? x : undefined);
+/** photo choisie dans le lanceur → stockage Convex → proposition (même chemin que /admin/) */
+async function envoyerPhoto(carte, type, octets) {
+  const adresse = await convexRun('lanceurAdmin:uploadUrl');
+  const r = await fetch(adresse, { method: 'POST', headers: { 'content-type': type }, body: octets });
+  if (!r.ok) throw new Error(`stockage Convex : envoi refusé (${r.status})`);
+  const { storageId } = await r.json();
+  const out = await convexRun('lanceurAdmin:proposer', { cardId: carte, storageId, by: moi() });
+  rafraichirVue('drops', true);
+  return out;
 }
 const DOSSIERS = { racine, '.wt-master': master };
 async function action(id, arg) {
@@ -408,6 +460,32 @@ async function action(id, arg) {
       return null;
     }
     case 'admin-images': images.at = 0; lireImages(); return null;
+    // (30/11) gestes du réparateur d'images, comme la fiche du MP : publier, annuler, valider, relancer, oublier une leçon
+    case 'bot': {
+      const a = arg || {};
+      if (!ACTIONS_BOT.has(a.action)) return 'Geste inconnu';
+      const args = { action: a.action, text: String(a.text || '').slice(0, 600) };
+      for (const k of ['fixId', 'jobId', 'lessonId']) if (idConvex(a[k])) args[k] = a[k];
+      const r = await convexRun('lanceurAdmin:botAction', args);
+      rafraichirVue('direct', true); rafraichirVue('bot', true);
+      if (a.action === 'oublier') rafraichirVue('memoire', true);
+      return r.ok ? { msg: r.msg } : r.msg;
+    }
+    // (30/11) 6★ tirés : nouvelle image par lien (le serveur Convex la télécharge), validation pour le prochain patch
+    case 'image-lien': {
+      const a = arg || {};
+      if (typeof a.cardId !== 'string' || !a.cardId || !/^https?:\/\/\S+$/i.test(String(a.url || '').trim())) return 'Colle un lien d’image (http…)';
+      const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
+      rafraichirVue('drops', true);
+      return { msg: `${r.name} : image reçue, regarde l’aperçu puis valide.`, url: r.url };
+    }
+    case 'image-valider': {
+      const a = arg || {};
+      if (!idConvex(a.id)) return 'Ligne inconnue';
+      const msg = await convexRun('lanceurAdmin:valider', { id: a.id, ok: a.ok !== false, by: moi() });
+      rafraichirVue('drops', true); images.at = 0; lireImages();
+      return { msg };
+    }
     case 'admin-preparer':
       if (!existsSync(join(racine, 'scripts', 'images-validees.mjs'))) return 'scripts/images-validees.mjs absent (git pull ?)';
       terminal(racine, 'IMAGES VALIDEES', 'node scripts\\images-validees.mjs');
@@ -428,9 +506,34 @@ async function action(id, arg) {
 }
 
 // ---------- serveur ----------
-const jeton = randomBytes(18).toString('hex');
+// (30/11) relais : le serveur relancé après une mise à jour reprend le port et le jeton de l'ancien (fenêtre gardée)
+const RELAIS = /^(\d{2,5}):([0-9a-f]{36})$/.exec(process.env.LANCEUR_RELAIS || '');
+const jeton = RELAIS ? RELAIS[2] : randomBytes(18).toString('hex');
 const clients = new Set();
-let port = PORT;
+let port = RELAIS ? Number(RELAIS[1]) : PORT;
+
+// (30/11) le lanceur se met à jour tout seul : un `git pull` (garde-fous au démarrage d'une session) qui change ce
+// fichier ou presence.mjs relance le serveur sur le même port avec le même jeton. La page, elle, se recharge déjà
+// quand index.html change. Avant : il fallait fermer et rouvrir le lanceur (« Action inconnue » sinon).
+const fichiersServeur = [fileURLToPath(import.meta.url), join(ici, 'presence.mjs')];
+const versionServeur = () => fichiersServeur.map((f) => { try { return statSync(f).mtimeMs; } catch { return 0; } }).join(':');
+const versionDepart = versionServeur();
+let relance = false;
+function relancerSiMisAJour() {
+  if (relance || SANS_FENETRE || versionServeur() === versionDepart) return;
+  relance = true;
+  noter('lanceur mis à jour sur le disque : redémarrage sur le même port');
+  for (const c of clients) { try { c.end(); } catch {} }
+  const suite = () => {
+    spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+      detached: true, stdio: 'ignore', windowsHide: true, cwd: process.cwd(), env: { ...process.env, LANCEUR_RELAIS: `${port}:${jeton}` },
+    }).unref();
+    process.exit(0);
+  };
+  serveur.close(suite);
+  serveur.closeAllConnections?.();
+  setTimeout(suite, 3000);
+}
 
 function repondre(res, code, corps, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -445,7 +548,30 @@ const serveur = createServer(async (req, res) => {
     if (!url.pathname.startsWith('/api/')) return repondre(res, 404, { erreur: 'inconnu' });
     if ((req.headers['x-jeton'] || url.searchParams.get('k')) !== jeton) return repondre(res, 403, { erreur: 'jeton refusé' });
     if (url.pathname === '/api/etat') return repondre(res, 200, etatComplet());
-    if (url.pathname === '/api/admin') return repondre(res, 200, etatAdmin());
+    if (url.pathname === '/api/admin') {
+      const liste = (p) => (url.searchParams.get(p) || '').split(',').filter((n) => n in vues);
+      return repondre(res, 200, etatAdmin(liste('voir'), liste('force')));
+    }
+    // (30/11) photo pour une 6★ tirée : octets bruts (12 Mo max), envoyés au stockage Convex puis proposés
+    if (url.pathname === '/api/photo' && req.method === 'POST') {
+      const carte = url.searchParams.get('carte') || '';
+      const type = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+      if (!/^[a-z0-9][a-z0-9_-]{1,80}$/i.test(carte)) return repondre(res, 400, { erreur: 'Carte inconnue' });
+      if (!/^image\/(png|jpeg|webp|avif|gif)$/.test(type)) return repondre(res, 400, { erreur: 'Photo en png, jpg, webp, avif ou gif seulement' });
+      const bouts = [];
+      let taille = 0;
+      for await (const bout of req) {
+        taille += bout.length;
+        if (taille > 12 << 20) return repondre(res, 413, { erreur: 'Image trop lourde (12 Mo max)' });
+        bouts.push(bout);
+      }
+      try {
+        const r = await envoyerPhoto(carte, type, Buffer.concat(bouts));
+        return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, regarde l’aperçu puis valide.`, url: r.url });
+      } catch (e) {
+        return repondre(res, 400, { erreur: e.message });
+      }
+    }
     if (url.pathname === '/api/vie') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
       res.write('retry: 2000\n\n');
@@ -457,8 +583,11 @@ const serveur = createServer(async (req, res) => {
       let corps = '';
       for await (const bout of req) { corps += bout; if (corps.length > 4000) return repondre(res, 413, { erreur: 'trop long' }); }
       const { id, arg } = JSON.parse(corps || '{}');
-      const erreur = await action(id, arg);
-      return repondre(res, erreur ? 400 : 200, erreur ? { erreur } : { ok: true });
+      let r;
+      try { r = await action(id, arg); } catch (e) { r = e.message || 'erreur'; }
+      // null = fait ; texte = refus ou erreur ; objet = fait, avec un message (et parfois une adresse d'image)
+      if (typeof r === 'string') return repondre(res, 400, { erreur: r });
+      return repondre(res, 200, { ok: true, ...(r || {}) });
     }
     return repondre(res, 404, { erreur: 'inconnu' });
   } catch (e) {
@@ -501,10 +630,24 @@ function fermer() {
 }
 
 async function demarrer() {
-  if (!SANS_FENETRE && await dejaOuvert()) return;
-  await new Promise((ok) => {
+  if (!SANS_FENETRE && !RELAIS && await dejaOuvert()) return;
+  if (RELAIS) {
+    // l'ancien serveur libère le port : quelques essais avant de prendre n'importe lequel (la fenêtre serait perdue)
+    for (let essai = 0; essai < 20; essai++) {
+      const pris = await new Promise((ok) => {
+        const fin = (e) => { serveur.off('listening', bon); ok(!e); };
+        const bon = () => { serveur.off('error', fin); ok(true); };
+        serveur.once('error', fin);
+        serveur.once('listening', bon);
+        serveur.listen(port, '127.0.0.1');
+      });
+      if (pris) break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  if (!serveur.listening) await new Promise((ok) => {
     serveur.once('error', () => { port = 0; serveur.listen(0, '127.0.0.1', ok); });
-    serveur.listen(SANS_FENETRE ? 0 : PORT, '127.0.0.1', ok);
+    serveur.listen(SANS_FENETRE ? 0 : RELAIS ? port : PORT, '127.0.0.1', ok);
   });
   port = serveur.address().port;
   mkdirSync(tmp, { recursive: true });
@@ -512,7 +655,8 @@ async function demarrer() {
   noter(`lanceur ouvert (port ${port}, ${moi()}${SANS_FENETRE ? ', essai' : ''})`);
 
   // le veilleur pousse notre présence (sessions, note) tant que le lanceur ou une session Claude est ouvert
-  if (!SANS_FENETRE) spawn(process.execPath, [join(ici, 'presence.mjs'), '--veille'], { detached: true, stdio: 'ignore', windowsHide: true, cwd: racine }).unref();
+  if (!SANS_FENETRE && !RELAIS) spawn(process.execPath, [join(ici, 'presence.mjs'), '--veille'], { detached: true, stdio: 'ignore', windowsHide: true, cwd: racine }).unref();
+  setInterval(relancerSiMisAJour, 5000);
 
   tourGit(false).then(() => tourGit(true));
   lireSites();
@@ -529,6 +673,7 @@ async function demarrer() {
     if (!SANS_FENETRE && Date.now() - seulDepuis > 20000) fermer();
   }, 5000);
 
+  if (RELAIS) return; // la fenêtre est déjà ouverte : elle se reconnecte seule
   if (!SANS_FENETRE) navigateur(`http://127.0.0.1:${port}/?k=${jeton}`);
   else console.log(`http://127.0.0.1:${port}/?k=${jeton}`);
 }
