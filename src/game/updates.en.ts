@@ -6,6 +6,19 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '🎄 Version 3: the Christmas update', tag: 'nouveau', featured: true,
+        lead: 'V3 is here, just in time for Christmas. Your collection is safe: cards, coins, boosters, achievements – nothing was lost.',
+        points: [
+          '📺 TV Pack: the limited booster, for one week (until 7 December, 10 pm Paris time). 1 free right away then 1 every hour (3 in reserve, 5 for subscribers), 2,500 coins each, without touching your normal boosters.',
+          '🍀 TV Pack: much better rates – 2% 6★, 4% 5★ and 10% 4★ per card. A 6★ in about 1 booster out of 10, versus 1 out of 40 usually.',
+          '🎨 New boosters: fully redesigned packs, one per theme, and the limited booster in the event’s colours. New pack openings to win: Roll-Down, Window…',
+          '🎖️ New achievements: bigger rewards (up to 12,500 coins + 20 boosters), 27 very long tiers and pack openings to unlock.',
+          '♛ Album achievements: be the first to complete a collection to win its unique title and badge, yours alone forever (Marvel MCU → “Avenger”). 83 titles up for grabs, in Achievements → Album achievements.',
+          '🛒 Also: a rebuilt market, auctions, sharper profiles, new notifications (details just below).',
+          '🎄 Tomorrow, 1 December: the Advent calendar opens in the Event tab.',
+        ],
+      },
+      {
         date: '28 Nov', title: 'V3: new market, auctions, event booster, achievements', tag: 'nouveau',
         points: [
           '🛒 Market redone: Buy · Sell · Trades · My activity. The card is the listing: price, gap to the suggested price, seller. Sell = your collection as a grid, duplicates first.',

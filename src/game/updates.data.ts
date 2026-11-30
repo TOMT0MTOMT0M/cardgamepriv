@@ -34,12 +34,27 @@ export const CARDS_TOKEN = '{CARTES}';
  * Annonce du moment : à la PROCHAINE visite (une seule fois par appareil), le jeu ouvre la page des mises à jour
  * (src/game/announce.ts). Changer cet identifiant à chaque nouvelle annonce qui mérite d'être montrée d'office.
  */
-export const ANNOUNCE_ID = 'v2-0-2026-11-14';
+// (30/11) sortie de la V3 : l'annonce « Version 3 » s'ouvre une fois chez chacun après l'écran de sortie (22 h)
+export const ANNOUNCE_ID = 'v3-0-2026-11-30';
 
 export const UPDATES: UpdateMonth[] = [
   {
     month: 'Novembre 2026',
     entries: [
+      {
+        // (30/11, sortie de la V3 à 22 h) annonce mise en avant, ouverte une fois chez chacun (ANNOUNCE_ID)
+        date: '30 nov.', title: '🎄 Version 3 : la mise à jour de Noël', tag: 'nouveau', featured: true,
+        lead: 'La V3 est là, juste à temps pour Noël. Ta collection est gardée : cartes, pièces, boosters, succès, rien ne s’est perdu.',
+        points: [
+          '📺 Pack Télé : le booster du moment, pendant une semaine (jusqu’au 7 décembre 22 h). 1 offert tout de suite puis 1 par heure (3 en réserve, 5 pour les abonnés), 2 500 pièces l’unité, sans toucher à tes boosters normaux.',
+          '🍀 Pack Télé : bien meilleurs taux — 2 % de 6★, 4 % de 5★ et 10 % de 4★ par carte. Une 6★ dans 1 booster sur 10 environ, contre 1 sur 40 d’habitude.',
+          '🎨 Nouveaux boosters : des sachets entièrement redessinés, un par thème, et le booster du moment aux couleurs de l’événement. De nouvelles ouvertures à gagner : Retroussé, Fenêtre…',
+          '🎖️ Nouveaux succès : récompenses revues à la hausse (jusqu’à 12 500 pièces + 20 boosters), 27 paliers très longs et des ouvertures de booster à débloquer.',
+          '♛ Succès d’albums : sois le premier à compléter une collection pour gagner son titre unique et son badge, à toi seul pour toujours (Marvel MCU → « Avenger »). 83 titres à prendre, dans Succès → Succès d’albums.',
+          '🛒 Et aussi : marché refait, enchères, profils plus nets, nouvelles notifications (détail juste en dessous).',
+          '🎄 Demain 1er décembre : le calendrier de l’Avent s’ouvre dans l’onglet Événement.',
+        ],
+      },
       {
         // (V3, lots des agents du 27/11 : marche, encheres, boosters, succes, social, notifs, convex)
         date: '28 nov.', title: 'V3 : marché refait, enchères, booster de l’événement, succès', tag: 'nouveau',
