@@ -213,7 +213,7 @@
 2;Tout le monde a son mot à dire;émission;;;3 sûres / 3;France 2;Sidonie Bonnec (depuis 2017), Bruno Guillon (depuis 2025);2017;;3075;tele-tout-le-monde-a-son-mot-a-dire;https://fr.wikipedia.org/wiki/Tout_le_monde_a_son_mot_%C3%A0_dire
 2;La Boîte à secrets;émission;;;2 sûres / 6;France 3;Faustine Bollaert;2019;;2676;tele-la-boite-a-secrets;https://fr.wikipedia.org/wiki/La_Bo%C3%AEte_%C3%A0_secrets
 2;La Trilogie du samedi;émission;;;0 sûres / 4;M6;;1997;2008;2556;tele-la-trilogie-du-samedi;https://fr.wikipedia.org/wiki/La_Trilogie_du_samedi
-1;Le Dessous des cartes;émission;;;1 sûres / 5;Arte (depuis 1992);Émilie Aubry (depuis 2017);;;1890;tele-le-dessous-des-cartes;https://fr.wikipedia.org/wiki/Le_Dessous_des_cartes
+1;Le Dessous des cartes;émission;;;0 sûres / 4;Arte (depuis 1992);Émilie Aubry (depuis 2017);;;1890;tele-le-dessous-des-cartes;https://fr.wikipedia.org/wiki/Le_Dessous_des_cartes
 1;C politique;émission;;;1 sûres / 5;France 5;Thomas Snégaroff (depuis 2022);2009;;1878;tele-c-politique;https://fr.wikipedia.org/wiki/C_politique
 1;La Grande Librairie;émission;;;2 sûres / 6;France 5;Augustin Trapenard (depuis septembre 2022)-François Busnel (2008-2022);2008;;1734;tele-la-grande-librairie;https://fr.wikipedia.org/wiki/La_Grande_Librairie
 1;Complément d'enquête;émission;;;4 sûres / 9;France 2;Virginie Vilar (depuis 2024), Tristan Waleckx (depuis 2021);2001;;1732;tele-complement-d-enquete;https://fr.wikipedia.org/wiki/Compl%C3%A9ment_d%27enqu%C3%AAte
@@ -347,13 +347,13 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 5;Arthur;animateur;Pyramide, Qui veut gagner des millions ?, Vendredi tout est permis avec Arthur, Le Grand Concours, Le Grand Concours des animateurs, Nice People;même nom en jeu, autre sujet : Arthur (Code Geass, rare);1 sûres / 1;;;;;15936;tele-arthur;https://fr.wikipedia.org/wiki/Arthur_%28animateur%29
 5;Steevy Boulay;candidat;Loft Story;;1 sûres / 1;;;;;15408;tele-steevy-boulay;https://fr.wikipedia.org/wiki/Steevy_Boulay
 5;Olivier Minne;personnalité;Fort Boyard;;2 sûres / 2;;;;;15314;tele-olivier-minne;https://fr.wikipedia.org/wiki/Olivier_Minne
-5;Laurence Boccolini;animateur;Je suis une célébrité, sortez-moi de là !;;1 sûres / 5;;;;;14451;tele-laurence-boccolini;https://fr.wikipedia.org/wiki/Laurence_Boccolini
+5;Laurence Boccolini;animateur;Je suis une célébrité, sortez-moi de là !;;0 sûres / 4;;;;;14451;tele-laurence-boccolini;https://fr.wikipedia.org/wiki/Laurence_Boccolini
 5;Christophe Dechavanne;animateur;Coucou c'est nous !, Ciel, mon mardi !, Je suis une célébrité, sortez-moi de là !;;1 sûres / 1;;;;;13375;tele-christophe-dechavanne;https://fr.wikipedia.org/wiki/Christophe_Dechavanne
 5;Adrien Laurent;candidat;Les Anges;;1 sûres / 1;;;;;13018;tele-adrien-laurent;https://fr.wikipedia.org/wiki/Adrien_Laurent
 5;Maïté;animateur;;;1 sûres / 1;;;;;11114;tele-maite;https://fr.wikipedia.org/wiki/Ma%C3%AFt%C3%A9
 5;Jean-Luc Delarue;animateur;;;0 sûres / 4;;;;;10760;tele-jean-luc-delarue;https://fr.wikipedia.org/wiki/Jean-Luc_Delarue
 5;Vincent Lagaf';animateur;Le Bigdil, Le Juste Prix;;0 sûres / 4;;;;;9951;tele-vincent-lagaf;https://fr.wikipedia.org/wiki/Vincent_Lagaf%27
-5;Clémence Castel;candidat;Koh-Lanta;demandée en 6★ par Judepomme;2 sûres / 3;;;;;9651;tele-clemence-castel;https://fr.wikipedia.org/wiki/Cl%C3%A9mence_Castel
+5;Clémence Castel;candidat;Koh-Lanta;demandée en 6★ par Judepomme;1 sûres / 2;;;;;9651;tele-clemence-castel;https://fr.wikipedia.org/wiki/Cl%C3%A9mence_Castel
 5;Patrice Laffont;personnalité;Fort Boyard;;2 sûres / 2;;;;;8304;tele-patrice-laffont;https://fr.wikipedia.org/wiki/Patrice_Laffont
 5;Cristina Córdula;animateur;;;2 sûres / 3;;;;;8231;tele-cristina-cordula;https://fr.wikipedia.org/wiki/Cristina_C%C3%B3rdula
 5;Kalthoum Sarraï;animateur;;;1 sûres / 4;;;;;7502;tele-kalthoum-sarrai;https://fr.wikipedia.org/wiki/Kalthoum_Sarra%C3%AF
@@ -438,7 +438,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 4;Bertrand Chameroy;animateur;;;1 sûres / 1;;;;;6091;tele-bertrand-chameroy;https://fr.wikipedia.org/wiki/Bertrand_Chameroy
 4;Jean-Pierre Coffe;animateur;;;1 sûres / 1;;;;;5927;tele-jean-pierre-coffe;https://fr.wikipedia.org/wiki/Jean-Pierre_Coffe
 4;Pierre-Jean Chalençon;animateur;;;1 sûres / 1;;;;;5916;tele-pierre-jean-chalencon;https://fr.wikipedia.org/wiki/Pierre-Jean_Chalen%C3%A7on
-4;Tex;animateur;;;1 sûres / 3;;;;;5732;tele-tex;https://fr.wikipedia.org/wiki/Tex_%28humoriste%29
+4;Tex;animateur;;;0 sûres / 2;;;;;5732;tele-tex;https://fr.wikipedia.org/wiki/Tex_%28humoriste%29
 4;Léon Zitrone;animateur;;;1 sûres / 1;;;;;5686;tele-leon-zitrone;https://fr.wikipedia.org/wiki/L%C3%A9on_Zitrone
 4;Guy Lux;animateur;;;1 sûres / 2;;;;;5662;tele-guy-lux;https://fr.wikipedia.org/wiki/Guy_Lux
 4;Michel Denisot;animateur;Le Grand Journal;;1 sûres / 2;;;;;5457;tele-michel-denisot;https://fr.wikipedia.org/wiki/Michel_Denisot
@@ -447,12 +447,12 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 4;Caroline Receveur;candidat;Secret Story;;0 sûres / 4;;;;;5268;tele-caroline-receveur;https://fr.wikipedia.org/wiki/Caroline_Receveur
 4;Bernard Pivot;animateur;Apostrophes;;2 sûres / 2;;;;;5056;tele-bernard-pivot;https://fr.wikipedia.org/wiki/Bernard_Pivot
 4;Laurent Maistret;candidat;Koh-Lanta;;1 sûres / 1;;;;;5044;tele-laurent-maistret;https://fr.wikipedia.org/wiki/Laurent_Maistret
-4;Philippe Risoli;animateur;Le Juste Prix, L'École des fans;;1 sûres / 5;;;;;4838;tele-philippe-risoli;https://fr.wikipedia.org/wiki/Philippe_Risoli
+4;Philippe Risoli;animateur;Le Juste Prix, L'École des fans;;0 sûres / 4;;;;;4838;tele-philippe-risoli;https://fr.wikipedia.org/wiki/Philippe_Risoli
 4;Mélanie Da Cruz;candidat;Secret Story;;1 sûres / 1;;;;;4736;tele-melanie-da-cruz;https://fr.wikipedia.org/wiki/M%C3%A9lanie_Da_Cruz
 4;Yves Lecoq;animateur;;;1 sûres / 1;;;;;4588;tele-yves-lecoq;https://fr.wikipedia.org/wiki/Yves_Lecoq
 4;Philippe de Dieuleveult;animateur;;;1 sûres / 5;;;;;4552;tele-philippe-de-dieuleveult;https://fr.wikipedia.org/wiki/Philippe_de_Dieuleveult
 4;Hubert Auriol;animateur;;;1 sûres / 1;;;;;4426;tele-hubert-auriol;https://fr.wikipedia.org/wiki/Hubert_Auriol
-4;Évelyne Thomas;animateur;C'est mon choix;;1 sûres / 6;;;;;4020;tele-evelyne-thomas;https://fr.wikipedia.org/wiki/%C3%89velyne_Thomas
+4;Évelyne Thomas;animateur;C'est mon choix;;0 sûres / 5;;;;;4020;tele-evelyne-thomas;https://fr.wikipedia.org/wiki/%C3%89velyne_Thomas
 4;Bernard de La Villardière;animateur;;;1 sûres / 1;;;;;3808;tele-bernard-de-la-villardiere;https://fr.wikipedia.org/wiki/Bernard_de_La_Villardi%C3%A8re
 4;Grégoire Delachaux;candidat;Koh-Lanta;demandé en 6★ par Judepomme;0 sûres / 3;;;;;0;tele-gregoire-delachaux;
 4;Jade Handi;candidat;Koh-Lanta;demandée en 6★ par Judepomme;0 sûres / 4;;;;;0;tele-jade-handi;
@@ -521,7 +521,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 3;Jonathan Lambert;animateur;;;1 sûres / 1;;;;;7401;tele-jonathan-lambert;https://fr.wikipedia.org/wiki/Jonathan_Lambert
 3;Laurent Romejko;animateur;Des chiffres et des lettres;;1 sûres / 1;;;;;7399;tele-laurent-romejko;https://fr.wikipedia.org/wiki/Laurent_Romejko
 3;Évelyne Leclercq;animateur;;;1 sûres / 1;;;;;7339;tele-evelyne-leclercq;https://fr.wikipedia.org/wiki/%C3%89velyne_Leclercq
-3;Bruno Guillon;animateur;Intervilles, On n'demande qu'à en rire, Tout le monde a son mot à dire, Les Z'amours, Chacun son tour;;1 sûres / 5;;;;;7291;tele-bruno-guillon;https://fr.wikipedia.org/wiki/Bruno_Guillon
+3;Bruno Guillon;animateur;Intervilles, On n'demande qu'à en rire, Tout le monde a son mot à dire, Les Z'amours, Chacun son tour;;0 sûres / 4;;;;;7291;tele-bruno-guillon;https://fr.wikipedia.org/wiki/Bruno_Guillon
 3;Énora Malagré;animateur;;;1 sûres / 1;;;;;7264;tele-enora-malagre;https://fr.wikipedia.org/wiki/%C3%89nora_Malagr%C3%A9
 3;Pascal Bataille;animateur;Y'a que la vérité qui compte;;1 sûres / 1;;;;;6973;tele-pascal-bataille;https://fr.wikipedia.org/wiki/Pascal_Bataille
 3;Danièle Gilbert;animateur;;;1 sûres / 1;;;;;6955;tele-daniele-gilbert;https://fr.wikipedia.org/wiki/Dani%C3%A8le_Gilbert
@@ -581,7 +581,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 2;Karima Charni;candidat;Star Academy;;1 sûres / 1;;;;;11358;tele-karima-charni;https://fr.wikipedia.org/wiki/Karima_Charni
 2;Sophie Thalmann;animateur;;;1 sûres / 1;;;;;11186;tele-sophie-thalmann;https://fr.wikipedia.org/wiki/Sophie_Thalmann
 2;Élodie Villemus;animateur;Quatre mariages pour une lune de miel;;0 sûres / 4;;;;;11032;tele-elodie-villemus;https://fr.wikipedia.org/wiki/%C3%89lodie_Villemus
-2;Marie Portolano;animateur;La maison des Maternelles;;1 sûres / 5;;;;;10970;tele-marie-portolano;https://fr.wikipedia.org/wiki/Marie_Portolano
+2;Marie Portolano;animateur;La maison des Maternelles;;0 sûres / 4;;;;;10970;tele-marie-portolano;https://fr.wikipedia.org/wiki/Marie_Portolano
 2;Margot Laffite;animateur;;;1 sûres / 1;;;;;10870;tele-margot-laffite;https://fr.wikipedia.org/wiki/Margot_Laffite
 2;Patrick Cohen;animateur;;;0 sûres / 5;;;;;10844;tele-patrick-cohen;https://fr.wikipedia.org/wiki/Patrick_Cohen
 2;Thomas Sotto;animateur;;;1 sûres / 1;;;;;10752;tele-thomas-sotto;https://fr.wikipedia.org/wiki/Thomas_Sotto
@@ -592,18 +592,18 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 2;Carole Gaessler;animateur;Des racines et des ailes;;0 sûres / 4;;;;;10199;tele-carole-gaessler;https://fr.wikipedia.org/wiki/Carole_Gaessler
 1;Guy Carlier;animateur;;;2 sûres / 2;;;;;9827;tele-guy-carlier;https://fr.wikipedia.org/wiki/Guy_Carlier
 1;Michel Polac;animateur;Droit de réponse;;1 sûres / 1;;;;;9725;tele-michel-polac;https://fr.wikipedia.org/wiki/Michel_Polac
-1;Étienne Carbonnier;animateur;;;1 sûres / 5;;;;;9675;tele-etienne-carbonnier;https://fr.wikipedia.org/wiki/%C3%89tienne_Carbonnier
+1;Étienne Carbonnier;animateur;;;0 sûres / 4;;;;;9675;tele-etienne-carbonnier;https://fr.wikipedia.org/wiki/%C3%89tienne_Carbonnier
 1;Patrick de Carolis;animateur;;;1 sûres / 1;;;;;9389;tele-patrick-de-carolis;https://fr.wikipedia.org/wiki/Patrick_de_Carolis
 1;Marie-Laure Augry;animateur;;;1 sûres / 1;;;;;8968;tele-marie-laure-augry;https://fr.wikipedia.org/wiki/Marie-Laure_Augry
 1;Denise Glaser;animateur;;;1 sûres / 5;;;;;8839;tele-denise-glaser;https://fr.wikipedia.org/wiki/Denise_Glaser
 1;Jacqueline Joubert;animateur;;;2 sûres / 2;;;;;8741;tele-jacqueline-joubert;https://fr.wikipedia.org/wiki/Jacqueline_Joubert
-1;Sylvie Jenaly;animateur;Super Nanny;;1 sûres / 5;;;;;8723;tele-sylvie-jenaly;https://fr.wikipedia.org/wiki/Sylvie_Jenaly
+1;Sylvie Jenaly;animateur;Super Nanny;;0 sûres / 4;;;;;8723;tele-sylvie-jenaly;https://fr.wikipedia.org/wiki/Sylvie_Jenaly
 1;Mohamed Bouhafsi;animateur;C à vous;;0 sûres / 4;;;;;8700;tele-mohamed-bouhafsi;https://fr.wikipedia.org/wiki/Mohamed_Bouhafsi
 1;Virginie Sainsily;animateur;;;1 sûres / 1;;;;;8578;tele-virginie-sainsily;https://fr.wikipedia.org/wiki/Virginie_Sainsily
-1;Ismaël Khelifa;animateur;Échappées belles;;1 sûres / 5;;;;;8573;tele-ismael-khelifa;https://fr.wikipedia.org/wiki/Isma%C3%ABl_Khelifa
+1;Ismaël Khelifa;animateur;Échappées belles;;0 sûres / 4;;;;;8573;tele-ismael-khelifa;https://fr.wikipedia.org/wiki/Isma%C3%ABl_Khelifa
 1;Georges de Caunes;animateur;;;2 sûres / 2;;;;;8504;tele-georges-de-caunes;https://fr.wikipedia.org/wiki/Georges_de_Caunes
 1;Agathe Lecaron;animateur;Télématin, MasterChef;;0 sûres / 4;;;;;8460;tele-agathe-lecaron;https://fr.wikipedia.org/wiki/Agathe_Lecaron
-1;Élizabeth Martichoux;animateur;;;1 sûres / 5;;;;;8180;tele-elizabeth-martichoux;https://fr.wikipedia.org/wiki/%C3%89lizabeth_Martichoux
+1;Élizabeth Martichoux;animateur;;;0 sûres / 4;;;;;8180;tele-elizabeth-martichoux;https://fr.wikipedia.org/wiki/%C3%89lizabeth_Martichoux
 1;Camille Vigogne Le Coat;animateur;;;0 sûres / 2;;;;;8101;tele-camille-vigogne-le-coat;https://fr.wikipedia.org/wiki/Camille_Vigogne_Le_Coat
 1;Jill Vandermeulen;candidat;Star Academy;;1 sûres / 1;;;;;7986;tele-jill-vandermeulen;https://fr.wikipedia.org/wiki/Jill_Vandermeulen
 1;Sidonie Bonnec;animateur;Tout le monde a son mot à dire;;1 sûres / 1;;;;;7717;tele-sidonie-bonnec;https://fr.wikipedia.org/wiki/Sidonie_Bonnec
@@ -616,7 +616,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 1;Florian Gazan;animateur;;;1 sûres / 1;;;;;6674;tele-florian-gazan;https://fr.wikipedia.org/wiki/Florian_Gazan
 1;Ladislas de Hoyos;animateur;;;0 sûres / 3;;;;;6614;tele-ladislas-de-hoyos;https://fr.wikipedia.org/wiki/Ladislas_de_Hoyos
 1;Yoann Sover;animateur;KD2A;;1 sûres / 1;;;;;6528;tele-yoann-sover;https://fr.wikipedia.org/wiki/Yoann_Sover
-1;Nathalie Iannetta;animateur;;;1 sûres / 5;;;;;6518;tele-nathalie-iannetta;https://fr.wikipedia.org/wiki/Nathalie_Iannetta
+1;Nathalie Iannetta;animateur;;;0 sûres / 4;;;;;6518;tele-nathalie-iannetta;https://fr.wikipedia.org/wiki/Nathalie_Iannetta
 1;Thomas Hugues;animateur;;;1 sûres / 1;;;;;6512;tele-thomas-hugues;https://fr.wikipedia.org/wiki/Thomas_Hugues
 1;Maxime Switek;animateur;;;1 sûres / 2;;;;;6350;tele-maxime-switek;https://fr.wikipedia.org/wiki/Maxime_Switek
 1;Malika Ménard;animateur;;;1 sûres / 1;;;;;6325;tele-malika-menard;https://fr.wikipedia.org/wiki/Malika_M%C3%A9nard
@@ -631,7 +631,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 1;Jean-Pierre Elkabbach;animateur;;;2 sûres / 2;;;;;5702;tele-jean-pierre-elkabbach;https://fr.wikipedia.org/wiki/Jean-Pierre_Elkabbach
 1;François-Henri de Virieu;animateur;;;1 sûres / 1;;;;;5558;tele-francois-henri-de-virieu;https://fr.wikipedia.org/wiki/Fran%C3%A7ois-Henri_de_Virieu
 1;Jean-Marc Bloch;animateur;;;1 sûres / 1;;;;;5496;tele-jean-marc-bloch;https://fr.wikipedia.org/wiki/Jean-Marc_Bloch
-1;Linda Lorin;animateur;Invitation au voyage;;1 sûres / 2;;;;;5210;tele-linda-lorin;https://fr.wikipedia.org/wiki/Linda_Lorin
+1;Linda Lorin;animateur;Invitation au voyage;;0 sûres / 1;;;;;5210;tele-linda-lorin;https://fr.wikipedia.org/wiki/Linda_Lorin
 1;Véronika Loubry;animateur;;;0 sûres / 4;;;;;5168;tele-veronika-loubry;https://fr.wikipedia.org/wiki/V%C3%A9ronika_Loubry
 1;Sophie Garel;animateur;;;1 sûres / 5;;;;;5132;tele-sophie-garel;https://fr.wikipedia.org/wiki/Sophie_Garel
 1;Frédéric Taddeï;animateur;Ce soir;;2 sûres / 2;;;;;5104;tele-frederic-taddei;https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Tadde%C3%AF
@@ -656,7 +656,7 @@ X;Vivement dimanche prochain;émission;;;1 sûres / 5;France 2;Michel Drucker;19
 1;Anne Depetrini;animateur;;;1 sûres / 1;;;;;3936;tele-anne-depetrini;https://fr.wikipedia.org/wiki/Anne_Depetrini
 1;Sébastien Thoen;animateur;Action discrète;;1 sûres / 5;;;;;3930;tele-sebastien-thoen;https://fr.wikipedia.org/wiki/S%C3%A9bastien_Thoen
 1;Rachid Arhab;animateur;;;1 sûres / 1;;;;;3892;tele-rachid-arhab;https://fr.wikipedia.org/wiki/Rachid_Arhab
-1;Myriam Seurat;animateur;;;1 sûres / 5;;;;;3877;tele-myriam-seurat;https://fr.wikipedia.org/wiki/Myriam_Seurat
+1;Myriam Seurat;animateur;;;0 sûres / 4;;;;;3877;tele-myriam-seurat;https://fr.wikipedia.org/wiki/Myriam_Seurat
 1;Éric Dussart;animateur;;;1 sûres / 1;;;;;3872;tele-eric-dussart;https://fr.wikipedia.org/wiki/%C3%89ric_Dussart
 1;Xavier de Moulins;animateur;;;1 sûres / 1;;;;;3860;tele-xavier-de-moulins;https://fr.wikipedia.org/wiki/Xavier_de_Moulins
 1;Aurélie Konaté;candidat;Star Academy;;0 sûres / 4;;;;;3830;tele-aurelie-konate;https://fr.wikipedia.org/wiki/Aur%C3%A9lie_Konat%C3%A9

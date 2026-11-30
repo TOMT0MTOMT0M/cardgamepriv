@@ -359,7 +359,7 @@ def liste(a):
 
 
 # ───────────────────────────── étape 2 : les images
-SKIP = re.compile(r'^((File|Fichier|Image):)?(defaut|défaut|default)|image manquante|no.?image|flag of|drapeau|blason|icon|pencil|disambig|wp-orange|info simple|commons-logo|medal|arrow|loudspeaker|signature|audience|crystal|nuvola|lock-|\.(ogg|oga|webm|pdf|ogv|tiff?)$', re.I)
+SKIP = re.compile(r'^(File:|Fichier:|Image:)?(defaut|défaut|default)[ .]|image manquante|no.?image|flag of|drapeau|blason|icon|pencil|disambig|wp-orange|info simple|commons-logo|medal|arrow|loudspeaker|signature|audience|crystal|nuvola|lock-|\.(ogg|oga|webm|pdf|ogv|tiff?)$', re.I)
 
 
 def infos(base, refs):
