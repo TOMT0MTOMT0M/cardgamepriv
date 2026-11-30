@@ -7,3 +7,5 @@
 
 Pour ajouter des cartes : `noms.txt` (Nom ; Émission ; Type), puis `liste`, `images`, `sortie`. Gemini donne des noms, jamais d'adresses.
 Wikimedia : ≈ 10 requêtes par minute sans compte, ne pas accélérer. `CHOISIR.html` et `candidats.json` sont hors git : `images` puis `sortie` les refont.
+
+**Notes de Hugo reçues (30/11)** : `tele-notes-hugo.xlsx` → `notes.json` (priment). 181 cartes 1★ à 3★ sans image sûre supprimées (`supprimees.csv`, pour les remettre : leur note dans `notes.json` à la place de « - »). Hugo choisit les images des 4★ à 6★ dans `CHOISIR.html`.

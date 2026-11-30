@@ -639,7 +639,7 @@ def images(a):
 # ───────────────────────────── étape 3 : Excel, CSV, page de choix
 def etoiles(cartes):
     """Proposition seulement (c'est Hugo qui décide) : etoiles.txt, sinon 2."""
-    T = {}
+    T, notes = {}, load('notes.json', {})  # notes.json : étoiles de Hugo (X = non, - = supprimée faute d'image), elles priment
     f = os.path.join(D, 'etoiles.txt')
     for l in open(f, encoding='utf8') if os.path.exists(f) else []:
         m = re.match(r'([1-6X=]) ([EP]): (.*)', l)
@@ -654,8 +654,15 @@ def etoiles(cartes):
         k = next((k for k in ((g, norm(c['nom'])), (g, norm(nu(c['nom'])))) if k in T), None)
         vues.add(k)
         e = T.get(k) or '2'
-        c['etoiles'] = e if e in 'X=' else int(e)
+        c['etoiles'] = notes.get(c['id']) or (e if e in 'X=' else int(e))
     print('   etoiles.txt, absentes de la liste :', sorted(n for k, n in set(T) - vues))
+
+
+def qualite(c, im):
+    """0 = aucune image sûre, 1 = sûre mais petite ou simple logo, 2 = bonne"""
+    if not any(x['sur'] for x in im):
+        return 0
+    return 2 if any(x['sur'] and min(x['w'], x['h']) >= 350 and (not x.get('logo') or c['type'] in ('émission', 'chaîne')) for x in im) else 1
 
 
 def sortie(a):
@@ -673,6 +680,7 @@ def sortie(a):
             jeu[norm(x[5])].append(f'{x[5]} ({x[3]}, {x[6]})')
     etoiles(cartes)
     rang = lambda c: 7 - c['etoiles'] if isinstance(c['etoiles'], int) else 8
+    cartes = [c for c in cartes if c['etoiles'] != '-']
     cartes.sort(key=lambda c: (c['type'] != 'émission', rang(c), -score(c)))
     H = ['Étoiles', 'Carte', 'Type', 'Émission', 'Remarque', 'Images', 'Chaîne', 'Présentation', 'Début', 'Fin', 'Vues par mois', 'ID', 'Page']
     rows, deja = [], []
@@ -726,7 +734,7 @@ def sortie(a):
             for cell in f[1]:
                 cell.font, cell.fill = Font(bold=True, color='FFFFFF'), PatternFill('solid', fgColor='44405A')
         wb.save(x)
-    page = [{'i': c['id'], 'n': c['nom'], 't': c['type'], 'e': c.get('emission') or c.get('chaine', ''), 's': c['etoiles'], 'd': False,
+    page = [{'i': c['id'], 'n': c['nom'], 't': c['type'], 'e': c.get('emission') or c.get('chaine', ''), 's': c['etoiles'], 'd': False, 'q': qualite(c, R[c['id']]),
              'c': [{k: y[k] for k in ('url', 'w', 'h', 'src', 'sur', 'titre')} for y in R[c['id']]]} for c in cartes if c['id'] in R and c['etoiles'] not in ('=', 'X')]
     modele = open(os.path.join(ICI, 'choisir.html'), encoding='utf8').read()
     open(os.path.join(D, 'CHOISIR.html'), 'w', encoding='utf8').write(modele.replace('/*DONNEES*/[]', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')))
