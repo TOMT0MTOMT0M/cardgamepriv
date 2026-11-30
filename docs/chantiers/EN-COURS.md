@@ -38,7 +38,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Jeux vidéo : familles dont le jeu et les personnages sont séparés (Elden Ring, Cyberpunk, BioShock, Hades, Apex…), cartes mal rangées (KOTOR, GoldenEye, Angry Birds 2)
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
-- [ ] **Audit de cohérence (30/11)** : Hugo corrige `donnees/coherence/COHERENCE-30-11.xlsx` (étoiles des 4 thèmes, images, noms, doublons, oublis), puis Claude applique (étoiles et noms dans `Etoiles-8.xlsx`, images par `reillustrer.py`)
+- [ ] **Audit de cohérence (30/11)** : Hugo corrige `donnees/coherence/COHERENCE-30-11.xlsx` (étoiles des 4 thèmes, images, noms, doublons, oublis), **case vide = proposition acceptée partout, suggestions de baisse comprises** (Hugo, 30/11 23 h 50 ; prime sur l’onglet LISEZ-MOI) ; il veut les 21 oublis, notes dans « Ta décision » ; puis Claude applique (étoiles et noms dans `Etoiles-8.xlsx`, images par `reillustrer.py`)
 - [ ] Cohérence restante : intrus sans album, noms en « ? », étoiles absurdes, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md`, `oublis.md`
 - [ ] Licences à étoffer / scraper par l'Excel Gemini (`licences.md`)
   - Mangas / animés : Blue Lock, Demon Slayer, Détective Conan, Eyeshield 21, Haikyu, My Hero Academia, Seven Deadly Sins, Sailor Moon, Solo Leveling, Sword Art Online, Tokyo Ghoul
