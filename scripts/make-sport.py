@@ -621,7 +621,8 @@ def gen(xlsx):
     q = lambda s: json.dumps(s, ensure_ascii=False)
     subs = [s for s in ORDER if any(c['sub'] == s for c in cards)]
     missing = [s for s in ORDER if s not in subs]
-    taken_ids = existing(r'\bid: ["\']([a-z0-9-]+)["\']') - {'sport', 'esport'}
+    # « paralympiques » : themesCore.ts reprend cet id pour son regroupement à l'écran, ce n'est pas une collision
+    taken_ids = existing(r'\bid: ["\']([a-z0-9-]+)["\']') - {'sport', 'esport', 'paralympiques'}
     sub_ids, codes = {}, {}
     used_codes = existing(r'\bcode: ["\']([A-Z0-9]+)["\']') | {'SPT', 'ESP'}
     for s in subs:

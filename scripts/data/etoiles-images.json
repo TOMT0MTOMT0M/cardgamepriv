@@ -5,9 +5,9 @@
 "src": "fourni-hugo:kaedehara_kazuha genshin.webp"
 },
 "jv-genshin-impact-shogun-raiden": {
-"file": "genshin-impact-shogun-raiden-r2611252257.jpg",
+"file": "genshin-impact-shogun-raiden-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:shogun raiden genshin.webp"
+"src": "reillustre:jv-genshin-impact-shogun-raiden.jpg"
 },
 "jv-summoners-war-artamiel": {
 "file": "summoners-war-artamiel.jpg",
@@ -20,14 +20,14 @@
 "src": "fourni-hugo:giana summoner wars.jpg"
 },
 "jv-summoners-war-ragdoll": {
-"file": "summoners-war-ragdoll.jpg",
+"file": "summoners-war-ragdoll-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:ragdoll summoner wars.avif"
+"src": "reillustre:jv-summoners-war-ragdoll.jpg"
 },
 "jv-summoners-war-zerath": {
-"file": "summoners-war-zerath.jpg",
+"file": "summoners-war-zerath-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:zerath summoner war.webp"
+"src": "reillustre:jv-summoners-war-zerath.jpg"
 },
 "jv-summoners-war-lucifer": {
 "file": "summoners-war-lucifer.jpg",
@@ -50,9 +50,9 @@
 "src": "fourni-hugo:seara summoners wars.avif"
 },
 "jv-wakfu-iop": {
-"file": "wakfu-iop.jpg",
+"file": "wakfu-iop-r2611300308.jpg",
 "art": "i",
-"src": "fourni-hugo:wakfu iop.jpg"
+"src": "reillustre:jv-wakfu-iop.jpg"
 },
 "jv-wakfu-cra": {
 "file": "wakfu-cra.jpg",
@@ -130,9 +130,9 @@
 "src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_SkirkNew.png"
 },
 "jv-genshin-impact-tartaglia": {
-"file": "genshin-impact-tartaglia.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Tartaglia.png"
+"file": "genshin-impact-tartaglia-r2611300308.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-tartaglia.jpg"
 },
 "jv-genshin-impact-varka": {
 "file": "genshin-impact-varka.png",
@@ -265,14 +265,14 @@
 "src": "fourni-hugo:iop dofus.png"
 },
 "jv-dofus-sacrieur": {
-"file": "dofus-sacrieur.jpg",
+"file": "dofus-sacrieur-r2611300308.jpg",
 "art": "i",
-"src": "fourni-hugo:sacrieur dofus.jpg"
+"src": "reillustre:jv-dofus-sacrieur.jpg"
 },
 "jv-dofus-dofus-turquoise": {
-"file": "dofus-dofus-turquoise-e8-r2611252257.jpg",
+"file": "dofus-dofus-turquoise-e8-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:dofus turquoise.jpg"
+"src": "reillustre:jv-dofus-dofus-turquoise.jpg"
 },
 "jv-dofus-dofus-emeraude": {
 "file": "dofus-dofus-emeraude-e8.png",
@@ -280,9 +280,9 @@
 "src": "dofusdb-items:https://api.dofusdb.fr/img/items/23002.png"
 },
 "jv-dofus-dofus-pourpre": {
-"file": "dofus-dofus-pourpre-e8-r2611252257.jpg",
+"file": "dofus-dofus-pourpre-e8-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:dofus pourpre.jpg"
+"src": "reillustre:jv-dofus-dofus-pourpre.jpg"
 },
 "jv-dofus-dofus-ocre": {
 "file": "dofus-dofus-ocre-e8.png",
@@ -455,9 +455,9 @@
 "src": "anilist:https://s4.anilist.co/file/anilistcdn/character/large/b7407-D8MYzhbuy8zu.jpg"
 },
 "jv-dofus-cra": {
-"file": "dofus-cra.jpg",
+"file": "dofus-cra-r2611300308.jpg",
 "art": "c",
-"src": "fourni-hugo:cra dofus.jpeg"
+"src": "reillustre:jv-dofus-cra.jpg"
 },
 "pop-vegeto": {
 "file": "vegeto.jpg",
