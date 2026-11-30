@@ -25,4 +25,9 @@ export const en: PartOf<typeof fr> = {
   'ut.prog': '{have} / {total} · {pct}%',
   'ut.lead': 'Leading: {name} · {pct}%',
   'ut.leadMe': 'You lead the race · {pct}%',
+  'ut.filterA': 'Filter titles',
+  'ut.fLead': 'Leading',
+  'ut.fWant': '♥ I want',
+  'ut.noLead': 'You are not leading any race yet.',
+  'ut.noWant': 'No album wanted: in your collection, tap “♥ I want the album” to follow its title here.',
 };

@@ -24,5 +24,10 @@ export const fr = {
   'ut.prog': '{have} / {total} · {pct} %',
   'ut.lead': 'En tête : {name} · {pct} %',
   'ut.leadMe': 'Tu mènes la course · {pct} %',
+  'ut.filterA': 'Filtrer les titres',
+  'ut.fLead': 'En tête',
+  'ut.fWant': '♥ Je veux',
+  'ut.noLead': 'Tu ne mènes aucune course pour l’instant.',
+  'ut.noWant': 'Aucun album voulu : dans ta collection, touche « ♥ Je veux l’album » pour suivre son titre ici.',
 } as const;
 addFr(fr);

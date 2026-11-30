@@ -4,7 +4,7 @@ import type { GameBackend, LeaderRow } from '../backend';
 import type { Shell } from '../shell';
 import { accentColor, frameOf, titleOf } from '../../core/cosmetics';
 import { framed, titleHtml } from '../cosmeticArt';
-import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
+import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonCloseAt, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
 import { errMsg, esc, fmtN, fmtPct, h, plural, toast } from '../ui';
 import { friendBtn } from './friends';
 import '../progression.css';
@@ -136,10 +136,11 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
     const me = backend.state.user?.id;
     const inIt = !!cur && !!me && cur.bases.some((b) => b.userId === me);
     seasonEl.innerHTML = cur
-      ? `<div class="lb-ss-h"><span class="lb-ss-k">${tr('lb.season')}</span><b>${esc(seasonLabel(cur.key))}</b><span class="lb-ss-end">${tr('lb.endsIn', { t: until(seasonEndAt(Date.now()) - Date.now()) })}</span></div>` +
+      ? `<div class="lb-ss-h"><span class="lb-ss-k">${tr('lb.season')}</span><b>${esc(seasonLabel(cur.key))}</b><span class="lb-ss-end">${tr('lb.endsIn', { t: until(Math.max(0, seasonCloseAt(cur.key, Date.now()) - Date.now())) })}</span></div>` +
         `<p class="lb-ss-rule">${tr('lb.rule', { joining: me && !inIt ? tr('lb.joining') : '' })}</p>` +
         `<ol class="lb-ss-rw">${rewardRows(cur.key)}</ol>`
-      : '<p class="muted lb-ss-rule">' + tr('lb.firstSoon') + '</p>';
+      : // (30/11) creux entre une clôture avancée et le changement de mois (saison 0 figée à 22 h, saison 1 à minuit)
+        '<p class="muted lb-ss-rule">' + (season?.past.length ? tr('lb.nextSoon', { t: until(Math.max(0, seasonEndAt(Date.now()) - Date.now())) }) : tr('lb.firstSoon')) + '</p>';
     const past = season?.past ?? [];
     if (!past.length) return void (pastEl.innerHTML = '<div class="lb-ss-t">' + tr('lb.past') + '</div><p class="muted">' + tr('lb.noPast') + '</p>');
     pastEl.innerHTML =

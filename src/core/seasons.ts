@@ -92,6 +92,18 @@ export function seasonEndAt(now: number): number {
   return hi;
 }
 
+/**
+ * (30/11 21 h 30, décision de Hugo) CLÔTURE AVANCÉE : la saison 0 se fige le 30/11 à 22 h (heure de Paris), au passage
+ * du cron horaire, et la saison 1 ne s'ouvre qu'au changement de mois (minuit) : deux heures de creux où rien ne compte.
+ * Le récap « Wrapped » part dès la clôture (les joueurs de 22 h - 23 h l'ont tout de suite).
+ */
+export const SEASON_CLOSE_AT: Readonly<Record<string, number>> = { '2026-11': Date.UTC(2026, 10, 30, 21, 0, 0) };
+
+/** Fin de la saison `key` vue à l'instant `now` : clôture avancée, sinon changement de mois. */
+export function seasonCloseAt(key: string, now: number): number {
+  return SEASON_CLOSE_AT[key] ?? seasonEndAt(now);
+}
+
 /** point de départ d'un joueur dans la saison */
 export interface SeasonBase {
   userId: string;

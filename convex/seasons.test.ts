@@ -84,12 +84,14 @@ describe('saisons : cron', () => {
     b = await t.query(api.seasons.board, {});
     expect(b.current?.bases.map((x) => x.userId).sort()).toEqual([alice.userId, bob.userId, carol.userId].sort());
     // rien à faire tant que le mois ne change pas
-    expect((await t.action(internal.seasons.tick, { now: paris('2026-11-30T23:00:00') })).action).toBe('none');
+    expect((await t.action(internal.seasons.tick, { now: paris('2026-11-30T21:00:00') })).action).toBe('none');
 
-    // fin du mois : alice 1re (seule à avoir gagné des cartes), récompensée ; bob et carol rien
+    // (30/11) clôture avancée de la saison 0 à 22 h : alice 1re (seule à avoir gagné des cartes), récompensée ; bob et
+    // carol rien ; pas de saison suivante avant minuit
     const before = await t.run(async (ctx) => (await ctx.db.get(alice.userId))!);
-    const r = await t.action(internal.seasons.tick, { now: paris('2026-12-01T00:30:00') });
+    const r = await t.action(internal.seasons.tick, { now: paris('2026-11-30T22:00:00') });
     expect(r.action).toBe('closed');
+    expect((await t.query(api.seasons.board, {})).current).toBeNull();
     const a1 = await t.run(async (ctx) => (await ctx.db.get(alice.userId))!);
     expect(a1.seasonWins).toBe(1);
     expect(a1.seasonPodiums).toBe(1);
@@ -97,6 +99,16 @@ describe('saisons : cron', () => {
     expect(a1.godPacks).toBe(1);
     const bob1 = await t.run(async (ctx) => (await ctx.db.get(bob.userId))!);
     expect(bob1.seasonPodiums).toBeUndefined();
+    // creux : rien ne s'ouvre ni ne se rouvre ; ce qu'alice gagne maintenant ne compte pour aucune saison
+    const p = await t.mutation(api.packs.preparePack, { sessionToken: alice.token, packKind: 'bebou' });
+    await t.mutation(api.packs.revealPack, { sessionToken: alice.token, packId: p._id });
+    expect((await t.action(internal.seasons.tick, { now: paris('2026-11-30T23:00:00') })).action).toBe('none');
+    expect((await t.action(internal.seasons.tick, { now: paris('2026-12-01T00:00:00') })).action).toBe('opened');
+    const rowA = await t.run(async (ctx) => (await ctx.db.query('rankRows').collect()).find((x) => x.userId === alice.userId)!);
+    const baseA = (await t.query(api.seasons.board, {})).current?.bases.find((x) => x.userId === alice.userId);
+    expect(baseA?.packs).toBe((rowA.row as { packsOpened: number }).packsOpened);
+    expect(baseA?.packs).toBe(3);
+    const a1b = await t.run(async (ctx) => (await ctx.db.get(alice.userId))!);
     b = await t.query(api.seasons.board, {});
     expect(b.current?.key).toBe('2026-12');
     expect(b.past.length).toBe(1);
@@ -110,7 +122,7 @@ describe('saisons : cron', () => {
     await t.action(internal.seasons.tick, { now: paris('2026-12-01T01:30:00') });
     const a2 = await t.run(async (ctx) => (await ctx.db.get(alice.userId))!);
     expect(a2.seasonWins).toBe(1);
-    expect(a2.packBalance).toBe(a1.packBalance);
+    expect(a2.packBalance).toBe(a1b.packBalance);
     expect((await t.query(api.seasons.board, {})).past.length).toBe(1);
 
     // les cosmétiques de saison se débloquent : titre « Champion de saison » et cadre « Podium de saison »

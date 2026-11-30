@@ -18,6 +18,7 @@ export const en: PartOf<typeof fr> = {
   'lb.others': 'the others',
   'lb.played': '{packs} from one card earned',
   'lb.firstSoon': 'The first season starts within the hour: from then on, every different card earned counts.',
+  'lb.nextSoon': 'The season is over. The next one starts in {t}: from then on, every different card earned counts.',
   'lb.past': 'Past seasons',
   'lb.noPast': 'No finished season yet: the first podium will be engraved here at the end of the month.',
   'lb.seasonOf': 'Season {s}',

@@ -3,21 +3,20 @@ import type { UpdateMonth } from './updates.data';
 
 export const UPDATES_EN: UpdateMonth[] = [
   {
-    month: 'December 2026',
+    month: 'November 2026',
     entries: [
       {
-        date: '1 Dec', title: '🏁 Your season 0 recap', tag: 'nouveau',
+        date: '30 Nov', title: '♛ Album achievements: two filters', tag: 'amélioré',
+        points: ['♛ In Achievements → Album achievements: “Leading” shows the titles you already hold or whose race you lead, “♥ I want” those of your wanted albums.'],
+      },
+      {
+        date: '30 Nov', title: '🏁 Your season 0 recap', tag: 'nouveau',
         points: [
-          '🏁 Season 0 is over: ranking locked at midnight sharp, rewards handed out. Season 1 begins, everyone starts from zero on the season leaderboard.',
+          '🏁 Season 0 is over: ranking locked on 30 November at 10 pm (Paris time), rewards handed out. Season 1 begins at midnight: everyone starts from zero on the season leaderboard (nothing counts between 10 pm and midnight).',
           '🎞️ Your season 0 recap opens once on its own: your rank, boosters opened, days played, your 6★, your finest card and more, in a few screens.',
           '👤 Watch it again anytime from your profile (“Season 0 recap”).',
         ],
       },
-    ],
-  },
-  {
-    month: 'November 2026',
-    entries: [
       {
         date: '30 Nov', title: '🎄 Version 3: the Christmas update', tag: 'nouveau', featured: true,
         lead: 'V3 is here, just in time for Christmas. Your collection is safe: cards, coins, boosters, achievements – nothing was lost.',

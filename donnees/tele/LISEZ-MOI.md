@@ -9,3 +9,5 @@ Pour ajouter des cartes : `noms.txt` (Nom ; Émission ; Type), puis `liste`, `im
 Wikimedia : ≈ 10 requêtes par minute sans compte, ne pas accélérer. `CHOISIR.html` et `candidats.json` sont hors git : `images` puis `sortie` les refont.
 
 **Notes de Hugo reçues (30/11)** : `tele-notes-hugo.xlsx` → `notes.json` (priment). 181 cartes 1★ à 3★ sans image sûre supprimées (`supprimees.csv`, pour les remettre : leur note dans `notes.json` à la place de « - »). Hugo choisit les images des 4★ à 6★ dans `CHOISIR.html`.
+
+**Images (30/11)** : `choix.json` = choix de Hugo, `choix-auto.json` = choix de Claude (« attente » = rien de juste), `cadres.json` = cadrages forcés. `telecharge` puis `python scripts/tele/recadre.py <yunet.onnx>` : 717 cartes plein cadre dans `cartes/` (hors git, sur le PC de Hugo) ; 19 en attente d'image. Reste : valider les planches, ranger en albums, créer les cartes.
