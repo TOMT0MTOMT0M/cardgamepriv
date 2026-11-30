@@ -117,3 +117,11 @@ body[data-route='abonnement'] .views { pointer-events: auto; }
 .abonnement { overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + env(safe-area-inset-top) + 18px) 20px calc(40px + env(safe-area-inset-bottom)); background: #000; isolation: isolate; }
 .abonnement::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; pointer-events: none; background: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.3px) 0 0 / 22px 22px; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
 @media (max-width: 640px) { .abonnement { padding-left: 14px; padding-right: 14px; } }
+
+/* lien Wero : gros bouton ; le QR (pour scanner depuis un autre appareil) seulement sur ordinateur */
+.ab-link { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; min-height: 48px; margin: 4px 0; text-decoration: none; }
+.ab-qr, .ab-qr-l { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ab-qr { display: block; width: 235px; max-width: 100%; height: auto; margin: 6px 0 0; border-radius: var(--r-box); }
+  .ab-qr-l { display: block; }
+}
