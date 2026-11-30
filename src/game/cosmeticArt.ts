@@ -11,7 +11,7 @@
  */
 import './cosmetiques.css';
 import type { Cosmetic, Matter } from '../core/cosmetics';
-import { titleStyleOf } from '../core/cosmetics';
+import { titleStyleOf, accentColor, mediaPos } from '../core/cosmetics';
 import { esc } from './ui';
 import { badgeMedal } from './badgeArt';
 
@@ -247,6 +247,17 @@ export function framed(f: Cosmetic, ava: string, o: { light?: boolean; cls?: str
   const c = ownColor(f);
   return `<span class="cf${o.cls ? ` ${o.cls}` : ''}" data-frame="${esc(f.id)}"${c ? ` style="--fc:${c}"` : ''}>${o.under ?? ''}<span class="cf-ph">${ava}</span>${frameSvg(f, o.light)}</span>`;
 }
+
+/** (30/11) cadrage d'une photo ou d'une bannière : attribut style (l'image couvre son cadre, déplacée et agrandie) */
+export const posStyle = (pos?: string) => {
+  const p = mediaPos(pos);
+  return p ? ` style="object-position:${p.x}% ${p.y}%;transform:scale(${p.z});transform-origin:${p.x}% ${p.y}%"` : '';
+};
+/** (30/11) couleur du pseudo : attribut style */
+export const nameStyle = (color?: string) => {
+  const c = accentColor(color);
+  return c ? ` style="color:${c}"` : '';
+};
 
 /** Le titre porté, dans son style d'écriture (src/game/atelier.css). */
 export const titleHtml = (label: string, styleId?: string, cls = '') => `<span class="pf-title ts ts-${titleStyleOf(styleId).id}${cls ? ` ${cls}` : ''}">${esc(label)}</span>`;

@@ -474,11 +474,13 @@ export const setCosmetics = mutation({
     // (14/11, refonte de la personnalisation) fond du profil, style d'écriture du titre
     background: v.optional(v.string()), titleStyle: v.optional(v.string()),
     // (v2.1.13) animation de profil (cosmétiques de Noël)
-    pfx: v.optional(v.string()) },
-  handler: async (ctx, { sessionToken, banner, frame, title, badges, accent, vitrine, vitrineColor, background, titleStyle, pfx }) => {
+    pfx: v.optional(v.string()),
+    // (30/11) couleur du pseudo, cadrage de la photo et de la bannière (absents = ancien client : gardés ; « none » = retirés)
+    nameColor: v.optional(v.string()), avatarPos: v.optional(v.string()), bannerPos: v.optional(v.string()) },
+  handler: async (ctx, { sessionToken, banner, frame, title, badges, accent, vitrine, vitrineColor, background, titleStyle, pfx, nameColor, avatarPos, bannerPos }) => {
     const user = await requireUser(ctx, sessionToken);
     const stats = await statsCached(ctx, user); // (audit 12/11, A6-11) sans relire l'inventaire si la ligne de classement est à jour
-    const clean = cleanCosmetics({ banner, frame, title, badges, accent, vitrine, vitrineColor, background, titleStyle, pfx: pfx ?? user.cosmetics?.pfx }, stats); // pfx absent = onglet d'avant v2.1.13 : on garde l'animation choisie
+    const clean = cleanCosmetics({ banner, frame, title, badges, accent, vitrine, vitrineColor, background, titleStyle, pfx: pfx ?? user.cosmetics?.pfx, nameColor: nameColor ?? user.cosmetics?.nameColor, avatarPos: avatarPos ?? user.cosmetics?.avatarPos, bannerPos: bannerPos ?? user.cosmetics?.bannerPos }, stats); // pfx absent = onglet d'avant v2.1.13 : on garde l'animation choisie
     // (11/11) l'animation d'ouverture se choisit ailleurs (fiche booster, `setOpening`) : on la garde telle quelle
     const opening = user.cosmetics?.opening;
     await ctx.db.patch(user._id, { cosmetics: opening ? { ...clean, opening } : clean });
@@ -527,6 +529,11 @@ export const setProfileMedia = mutation({
   handler: async (ctx, { sessionToken, kind, storageId }) => {
     const user = await requireUser(ctx, sessionToken);
     const field = kind === 'avatar' ? 'avatarMedia' : 'bannerMedia';
+    // (30/11) le cadrage de l'ancienne image ne vaut plus
+    if (user.cosmetics?.[kind === 'avatar' ? 'avatarPos' : 'bannerPos']) {
+      const { avatarPos, bannerPos, ...rest } = user.cosmetics;
+      await ctx.db.patch(user._id, { cosmetics: kind === 'avatar' ? { ...rest, ...(bannerPos ? { bannerPos } : {}) } : { ...rest, ...(avatarPos ? { avatarPos } : {}) } });
+    }
     const old = user[field];
     if (storageId && storageId !== old) {
       const meta = await ctx.db.system.get(storageId);

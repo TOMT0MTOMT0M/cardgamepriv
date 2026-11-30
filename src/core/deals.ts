@@ -120,6 +120,8 @@ export const EMPTY_PANEL: CardPanel = { owners: [], sellers: [], wanters: [], pr
 
 /** (30/11, Hugo) « Demander » : mes doublons que je peux donner en échange — ceux que l'autre veut d'abord */
 export const GIVE_PICK_MAX = 60;
+/** (30/11, Hugo) « Proposer » : ses doublons parmi lesquels je choisis ce que je reçois */
+export const GET_PICK_MAX = 400;
 export interface GiveOption extends DealCard {
   /** dans ses envies (carte, album ou famille) */
   wished: boolean;

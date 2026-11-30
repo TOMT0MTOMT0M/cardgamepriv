@@ -315,6 +315,9 @@ export function createOnlineBackend(): GameBackend {
     async giveOptions(toId, get) {
       return (await net.ask(api.deals.giveOptions, { toUserId: toId as Id<'users'>, get })).options;
     },
+    async getOptions(toId, give) {
+      return (await net.ask(api.deals.getOptions, { toUserId: toId as Id<'users'>, give })).options;
+    },
     async tradePickOptions(tradeId) {
       return (await net.ask(api.deals.pickOptions, { tradeId: tradeId as Id<'trades'> })).options;
     },

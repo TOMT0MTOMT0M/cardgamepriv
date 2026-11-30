@@ -39,7 +39,7 @@ async function previewOf(cardId: string): Promise<MusicPreview | null> {
   const g = e && subthemeById(e.subthemeId)?.group?.id;
   if (g === 'anime') return t.anime[e!.subthemeId] ?? null;
   if (g === 'dessins') return (lang() === 'en' ? t.cartoonEn[e!.subthemeId] : undefined) ?? t.cartoon[e!.subthemeId] ?? null;
-  if (g === 'series' || g === 'films' || g === 'jeux-video') return t.screen[e!.subthemeId] ?? null;
+  if (g === 'series' || g === 'films' || g === 'tele' || g === 'jeux-video') return t.screen[e!.subthemeId] ?? null;
   return null;
 }
 

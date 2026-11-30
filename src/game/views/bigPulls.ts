@@ -11,8 +11,8 @@ import { observeRealCard } from '../cardImages';
  * page d'accueil (boutique). Ordinateur et téléphone en portrait : colonne de gauche, fil VERTICAL en éventail.
  *
  * Retours live n°1 :
- * - le fil DÉFILE TOUT SEUL, en continu et en boucle (contenu doublé, aucun à-coup), et se met en PAUSE au survol de
- *   la souris (ou quand on le fait défiler à la main / au doigt) ;
+ * - le fil DÉFILE TOUT SEUL, en continu et en boucle (contenu doublé, aucun à-coup), et se met en PAUSE quand une
+ *   carte est ouverte en grand (ou quand on le fait défiler à la main / au doigt) ;
  * - toucher un tirage = la carte en grand (visionneuse, fermeture croix / clic hors de la carte / Échap) ;
  * - item revu : carte plus grande, pseudo COMPLET (il passe à la ligne au lieu d'être coupé), nom de la carte,
  *   « il y a X min » sur sa propre ligne.
@@ -27,7 +27,7 @@ import { observeRealCard } from '../cardImages';
  * carte) : autour, seulement le joueur et « il y a X h » ; toucher = la carte en grand, comme dans la Collection.
  *
  * Retours live 02 : même chose sur ORDINATEUR — la colonne des gros tirages passe à GAUCHE (les packs à droite), en
- * éventail, défilement auto (pause au survol), tirages plus grands (pseudo + nom de la carte lisibles).
+ * éventail, défilement auto, tirages plus grands (pseudo + nom de la carte lisibles).
  */
 export interface BigPullsWidget {
   el: HTMLElement;
@@ -37,7 +37,7 @@ export interface BigPullsWidget {
 
 const DAY = 86_400_000;
 /** vitesse du défilement automatique (px / s) */
-const SPEED = 24;
+const SPEED = 14;
 /**
  * Colonne verticale en éventail : téléphone en portrait (style.css, « retours 03/11 soir ») et, depuis les retours live 02,
  * ORDINATEUR aussi (colonne de gauche, tirages plus grands : style.css, bloc lot G). Téléphone en paysage : fil masqué.
@@ -146,9 +146,19 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
     requestAnimationFrame(() => {
       if (my !== renders) return;
       clones = false;
-      if (!reduced && pulls.length > 1 && overflow() > 4) {
-        list.append(...pulls.map((p) => item(p, false, true)));
-        clones = true;
+      if (!reduced && pulls.length > 1) {
+        // (30/11, Hugo) le fil défile TOUJOURS, même court : autant de copies qu'il en faut pour remplir la colonne et boucler
+        vertical = getComputedStyle(list).flexDirection === 'column';
+        const last = list.lastElementChild as HTMLElement;
+        const first = list.firstElementChild as HTMLElement;
+        const len = vertical ? last.offsetTop + last.offsetHeight - first.offsetTop : last.offsetLeft + last.offsetWidth - first.offsetLeft;
+        const box = vertical ? list.clientHeight : list.clientWidth;
+        if (len > 0 && box > 0) {
+          const copies = Math.min(8, Math.max(1, Math.ceil(box / len)));
+          for (let k = 0; k < copies; k++) list.append(...pulls.map((p) => item(p, false, true)));
+          perLoop = pulls.length;
+          clones = true;
+        }
       }
       // (audit UX2-19) défilement automatique : l'aimantation (scroll-snap) le ramenait en arrière par à-coups → coupée
       // tant que le fil défile tout seul, rendue au doigt (hold)
@@ -167,18 +177,18 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
   let period = 0;
   let clones = false;
   let renders = 0;
+  /** tirages d'un tour (sans les copies) */
+  let perLoop = 0;
   let vertical = false;
-  let hover = false;
   let holdUntil = 0;
   let dragged = false;
   let last = 0;
-  const overflow = () => (vertical ? list.scrollHeight - list.clientHeight : list.scrollWidth - list.clientWidth);
   const getScroll = () => (vertical ? list.scrollTop : list.scrollLeft);
   const setScroll = (v: number) => (vertical ? (list.scrollTop = v) : (list.scrollLeft = v));
   function measure() {
     vertical = getComputedStyle(list).flexDirection === 'column';
     const kids = list.children as HTMLCollectionOf<HTMLElement>;
-    const n = Math.floor(kids.length / 2);
+    const n = perLoop;
     period = clones && n >= 1 && kids[n] ? (vertical ? kids[n].offsetTop - kids[0].offsetTop : kids[n].offsetLeft - kids[0].offsetLeft) : 0;
     // éventail : positions mesurées une fois (offsetTop ignore les transformations), relues seulement au rendu
     fanOn = vertical && fanMq.matches;
@@ -238,8 +248,6 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
     sig = '';
     render();
   }).observe(list);
-  list.addEventListener('mouseenter', () => (hover = true));
-  list.addEventListener('mouseleave', () => (hover = false));
   // à la main (molette, doigt) : le défilement automatique laisse la main quelques secondes
   const hold = () => {
     holdUntil = performance.now() + 2500;
@@ -340,7 +348,8 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
     raf = requestAnimationFrame(tick);
     const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
     last = t;
-    if (hover || t < holdUntil) return;
+    // (30/11, Hugo) plus de pause au survol (au doigt, elle restait bloquée) : seulement une carte ouverte en grand, ou le fil tenu
+    if (t < holdUntil || el.closest('.shop.viewing')) return;
     pos += SPEED * dt;
     if (pos >= period) pos -= period;
     else if (pos < 0) pos += period;

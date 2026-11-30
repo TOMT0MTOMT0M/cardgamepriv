@@ -514,7 +514,25 @@ export interface CosmeticChoice {
   titleStyle?: string;
   /** (v2.1.13) animation de profil (PROFILE_FX) */
   pfx?: string;
+  /** (30/11) couleur du pseudo : id d'ACCENTS ou « #rrggbb » */
+  nameColor?: string;
+  /** (30/11) cadrage de la photo et de la bannière : « x,y,zoom » (x et y en %, zoom 1 → MEDIA_ZOOM_MAX) */
+  avatarPos?: string;
+  bannerPos?: string;
 }
+
+export const MEDIA_ZOOM_MAX = 4;
+/** « x,y,zoom » valide et borné, ou undefined (absent, illisible, ou le cadrage par défaut : centré, sans zoom) */
+export function mediaPos(v?: string): { x: number; y: number; z: number } | undefined {
+  const m = /^(\d{1,3}(?:\.\d{1,2})?),(\d{1,3}(?:\.\d{1,2})?),(\d(?:\.\d{1,2})?)$/.exec(v ?? '');
+  if (!m) return undefined;
+  const [x, y, z] = [Math.min(100, Number(m[1])), Math.min(100, Number(m[2])), Math.min(MEDIA_ZOOM_MAX, Math.max(1, Number(m[3])))];
+  return x === 50 && y === 50 && z === 1 ? undefined : { x, y, z };
+}
+const cleanPos = (v?: string) => {
+  const p = mediaPos(v);
+  return p && `${p.x},${p.y},${p.z}`;
+};
 
 const find = (list: Cosmetic[], id: string | undefined) => (id ? list.find((c) => c.id === id) : undefined);
 
@@ -538,6 +556,9 @@ export function cleanCosmetics(choice: CosmeticChoice, stats: PlayerStats): Cosm
   const accent = color(choice.accent);
   const vitrine = ok(VITRINES, choice.vitrine);
   const vitrineColor = color(choice.vitrineColor);
+  const nameColor = color(choice.nameColor);
+  const avatarPos = cleanPos(choice.avatarPos);
+  const bannerPos = cleanPos(choice.bannerPos);
   // (14/11) fond et style de titre : le choix par défaut (« Aucun », « Usiné ») n'est pas rangé
   const background = ok(BACKGROUNDS, choice.background);
   const titleStyle = ok(TITLE_STYLES, choice.titleStyle);
@@ -546,7 +567,7 @@ export function cleanCosmetics(choice: CosmeticChoice, stats: PlayerStats): Cosm
     const a = (v ?? '').toLowerCase();
     return CUSTOM_ACCENT.test(a) ? a : ok(list, v) ?? ok(legacy, v);
   };
-  return { banner: pick(BANNERS, LEGACY_BANNERS, choice.banner), frame: pick(FRAMES, LEGACY_FRAMES, choice.frame), title: ok(TITLES, choice.title), badges, ...(accent ? { accent } : {}), ...(vitrine ? { vitrine } : {}), ...(vitrineColor ? { vitrineColor } : {}), ...(background && background !== BACKGROUNDS[0].id ? { background } : {}), ...(titleStyle && titleStyle !== TITLE_STYLES[0].id ? { titleStyle } : {}), ...(pfx && pfx !== PROFILE_FX[0].id ? { pfx } : {}) };
+  return { banner: pick(BANNERS, LEGACY_BANNERS, choice.banner), frame: pick(FRAMES, LEGACY_FRAMES, choice.frame), title: ok(TITLES, choice.title), badges, ...(accent ? { accent } : {}), ...(vitrine ? { vitrine } : {}), ...(vitrineColor ? { vitrineColor } : {}), ...(background && background !== BACKGROUNDS[0].id ? { background } : {}), ...(titleStyle && titleStyle !== TITLE_STYLES[0].id ? { titleStyle } : {}), ...(pfx && pfx !== PROFILE_FX[0].id ? { pfx } : {}), ...(nameColor ? { nameColor } : {}), ...(avatarPos ? { avatarPos } : {}), ...(bannerPos ? { bannerPos } : {}) };
 }
 
 /**

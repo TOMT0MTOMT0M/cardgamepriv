@@ -1069,6 +1069,12 @@ export function createLocalBackend(): GameBackend {
       const mine = Object.values(save.inv).filter((c) => c.rarity === get.rarity && c.count >= 2 && c.cardId !== get.cardId && !save.tradeProtected?.includes(c.cardId) && !save.wishlist?.includes(c.cardId));
       return sortGives(mine.map((c) => ({ cardId: c.cardId, rarity: c.rarity, wished: false, lacking: !bot.inv[cardKey(c)] }))).slice(0, GIVE_PICK_MAX);
     },
+    async getOptions(toId, give) {
+      await delay(60);
+      const bot = save.bots.find((b) => b.id === toId);
+      if (!bot) return [];
+      return rankGives(Object.values(bot.inv).filter((c) => c.rarity === give.rarity && c.count >= 2 && c.cardId !== give.cardId), new Set(save.wishlist ?? []), save.wishFams).map((c) => ({ cardId: c.cardId, rarity: c.rarity }));
+    },
     async tradePickOptions(tradeId) {
       await delay(60);
       const t = save.trades.find((x) => x.id === tradeId && x.status === 'pending' && x.toId === 'me' && x.quick);

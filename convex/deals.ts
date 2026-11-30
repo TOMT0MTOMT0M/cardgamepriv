@@ -14,6 +14,7 @@ import {
   DEALS_OWNERS_TRY,
   DEALS_WISH_SCAN,
   PICK_MAX,
+  GET_PICK_MAX,
   GIVE_PICK_MAX,
   sortGives,
   type GiveOption,
@@ -403,6 +404,20 @@ export const giveOptions = query({
     const options: GiveOption[] = [];
     for (const c of cands) options.push({ ...c, wished: wantsCard(other.wishlist, other.wishFams, c.cardId), lacking: !((await invRow(ctx, other._id, c))?.count) });
     return { options: sortGives(options), reads: reads() };
+  },
+});
+
+/** (30/11, Hugo) « Proposer » mon doublon : SES doublons proposables de cette étoile, pour CHOISIR ce que je reçois (lu au toucher). */
+export const getOptions = query({
+  args: { sessionToken: v.optional(v.string()), toUserId: v.id('users'), give: v.object({ cardId: v.string(), rarity: rarityValidator }) },
+  handler: async (raw, { sessionToken, toUserId, give }): Promise<{ options: DealCard[]; reads: number }> => {
+    const { ctx, reads } = counting(raw);
+    const me = await getUserByToken(ctx, sessionToken);
+    const other = await ctx.db.get(toUserId);
+    if (!me || !other || other.bannedAt || me._id === toUserId || give.rarity === 'secret') return { options: [], reads: reads() };
+    // (mes envies d'abord ; « il te manque » : le jeu connaît ma collection, rien de plus à lire)
+    const cands = rankGives((await proposableOf(ctx, other, give.rarity)).filter((c) => c.cardId !== give.cardId), new Set(me.wishlist ?? []), me.wishFams);
+    return { options: cands.slice(0, GET_PICK_MAX), reads: reads() };
   },
 });
 

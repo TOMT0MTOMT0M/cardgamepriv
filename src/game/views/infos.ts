@@ -2,7 +2,7 @@ import { lang, t as tr } from '../../core/i18n';
 import '../../core/i18n/fr/game.views.infos'; // (textes de ce module, version anglaise)
 import type { Shell } from '../shell';
 import { esc, fmtN, h } from '../ui';
-import { CARDS_TOKEN, UPDATES, type UpdateMonth } from '../updates.data';
+import { CARDS_TOKEN, UPDATES, type UpdateEntry, type UpdateMonth } from '../updates.data';
 import { PACK_CAP, PACK_REGEN_MS } from '../../core/packRegen';
 import { PACK_PRICE, fmtCoins } from '../../core/economy';
 import { PITY_LIMIT } from '../../core/pity';
@@ -38,29 +38,40 @@ function point(p: string): string {
 /** espaces insécables de la typo française : jamais un « ou un ! seul en début de ligne */
 const nbsp = (s: string) => s.replace(/« /g, '«\u00a0').replace(/ ([»!?:;])/g, '\u00a0$1');
 
-/** Les entrées les plus récentes sont dépliées ; les autres se lisent d'un toucher (le titre suffit pour s'y retrouver). */
-const OPEN_ENTRIES = 2;
+/**
+ * (30/11, demande de Hugo) Les GROSSES mises à jour (`featured`) en tête, dépliées pour la plus récente ; le reste du mois
+ * rangé par type, replié (le titre suffit pour s'y retrouver) : nouvelles cartes, nouveautés, améliorations, corrections.
+ */
+type Group = 'big' | 'cards' | 'new' | 'up' | 'fix';
+const GROUPS: Group[] = ['big', 'cards', 'new', 'up', 'fix'];
+const CARDS_RE = /\d[\d\s\u00a0\u202f,]*(?:nouvelles? )?(?:cartes|cards|h[ée]ros|heroes|footballeurs|footballers|artistes|artists|acteurs|actors|chansons|songs|albums)|nouvelles cartes|new cards/i; // i18n-ok (titres FR et EN)
+const groupOf = (e: UpdateEntry): Group => (e.featured ? 'big' : e.tag === 'corrigé' ? 'fix' : e.tag === 'amélioré' ? 'up' : CARDS_RE.test(e.title) ? 'cards' : 'new'); // i18n-ok (valeurs de données)
 
 export function createUpdatesView(shell: Shell): InfoView {
   const el = h('section', 'view infos');
   // (version anglaise, lot 7) notes en anglais : fichier à part (updates.en.ts), téléchargé seulement en anglais
   const render = (list: UpdateMonth[]) => {
-  let n = 0;
-  el.innerHTML = `<div class="if-wrap if-maj">
-    <header class="if-head"><span class="kicker">${tr('if.updKicker')}</span><h1>${tr('if.whatsNew')}</h1><p class="muted">${tr('if.updSub')}</p></header>
-    ${list.map((m) => `<section class="if-month"><h2>${esc(m.month)}</h2>${m.intro ? `<p class="if-intro">${esc(m.intro)}</p>` : ''}
-      ${m.entries
-        .map((e) => {
-          const tag = e.tag === 'amélioré' ? 'up' : e.tag === 'corrigé' ? 'fix' : 'new'; // i18n-ok (valeurs de données)
-          const nb = e.points.length;
-          return `<details class="if-entry${e.featured ? ' if-feat' : ''}"${n++ < OPEN_ENTRIES || e.featured ? ' open' : ''}>
-            <summary><span class="if-e-h"><span class="if-date">${esc(e.date)}</span><span class="if-tag t-${tag}">${TAG_LABEL()[e.tag]}</span></span>
+  let big = 0;
+  const entry = (e: UpdateEntry) => {
+    const tag = e.tag === 'amélioré' ? 'up' : e.tag === 'corrigé' ? 'fix' : 'new'; // i18n-ok (valeurs de données)
+    const nb = e.points.length;
+    return `<details class="if-entry${e.featured ? ' if-feat' : ''}"${e.featured && big++ === 0 ? ' open' : ''}>
+            <summary><span class="if-e-h"><span class="if-date">${esc(e.date)}</span>${e.featured ? `<span class="if-tag t-${tag}">${TAG_LABEL()[e.tag]}</span>` : ''}</span>
               <span class="if-e-t"><h3>${esc(e.title)}</h3><span class="if-e-n">${nb} ${tr('if.changeWord', { n: nb })}</span></span></summary>
             ${e.lead ? `<p class="if-lead">${esc(nbsp(e.lead.split(CARDS_TOKEN).join(fmtN(PUBLIC_CARD_COUNT))))}</p>` : ''}
             <ul class="if-points">${e.points.map((x) => point(x.split(CARDS_TOKEN).join(fmtN(PUBLIC_CARD_COUNT)))).join('')}</ul>
           </details>`;
-        })
-        .join('')}
+  };
+  const section = (m: UpdateMonth) =>
+    GROUPS.map((g) => {
+      const l = m.entries.filter((e) => groupOf(e) === g);
+      if (!l.length) return '';
+      return g === 'big' ? l.map(entry).join('') : `<section class="if-grp"><h3 class="if-grp-t">${tr(`if.grp.${g}`)} <small>${l.length}</small></h3>${l.map(entry).join('')}</section>`;
+    }).join('');
+  el.innerHTML = `<div class="if-wrap if-maj">
+    <header class="if-head"><span class="kicker">${tr('if.updKicker')}</span><h1>${tr('if.whatsNew')}</h1><p class="muted">${tr('if.updSub')}</p></header>
+    ${list.map((m) => `<section class="if-month"><h2>${esc(m.month)}</h2>${m.intro ? `<p class="if-intro">${esc(m.intro)}</p>` : ''}
+      ${section(m)}
     </section>`).join('')}
   </div>`;
   };

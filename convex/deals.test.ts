@@ -161,6 +161,16 @@ describe('Demander en un toucher', () => {
     expect(await countOf(t, bob.userId, B)).toBe(1);
     expect(await countOf(t, alice.userId, A)).toBe(1);
   });
+  test('(30/11) proposer mon doublon en CHOISISSANT ce que je reçois : ses doublons proposables, mes envies d’abord', async () => {
+    const { t, alice, bob } = await scene();
+    await give(t, bob.userId, D, 2);
+    await give(t, bob.userId, B, 1);
+    await wish(t, alice.userId, [D]);
+    const o = await t.query(api.deals.getOptions, { sessionToken: alice.token, toUserId: bob.userId, give: { cardId: C, rarity: 'common' } });
+    expect(o.options.map((x) => x.cardId)).toEqual([D, A]); // B : son seul exemplaire
+    const r = await t.mutation(api.deals.quick, { sessionToken: alice.token, toUserId: bob.userId, get: { cardId: A, rarity: 'common' }, give: { cardId: C, rarity: 'common' } });
+    expect(r.get.cardId).toBe(A);
+  });
   test('proposer mon doublon à qui le cherche : le serveur choisit ce que je reçois', async () => {
     const { t, alice, bob, carol } = await scene();
     const r = await t.mutation(api.deals.quick, { sessionToken: alice.token, toUserId: bob.userId, give: { cardId: C, rarity: 'common' } });

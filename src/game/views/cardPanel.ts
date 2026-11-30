@@ -155,6 +155,7 @@ export function chooseGive(backend: GameBackend, to: { userId: string; name: str
     title: tr('cp.chooseT'),
     sub: tr('cp.chooseSub', { to: to.name, get: nameOf(card.cardId) }),
     empty: tr('cp.chooseNone'),
+    compose: () => openComposer(to.userId, card),
     load: async () => {
       const list = await backend.giveOptions(to.userId, card);
       if (!list.length) {
@@ -171,11 +172,10 @@ export function chooseGive(backend: GameBackend, to: { userId: string; name: str
     },
   });
 }
-/** « Proposer » mon doublon à quelqu'un qui le cherche : le serveur choisit ce que je reçois. */
-export async function offerTo(backend: GameBackend, to: { userId: string; name: string }, card: DealCard, btn?: HTMLElement): Promise<boolean> {
+/** « Proposer » mon doublon à quelqu'un qui le cherche, contre la carte choisie (`get`). */
+async function offerTo(backend: GameBackend, to: { userId: string; name: string }, card: DealCard, get: DealCard): Promise<boolean> {
   try {
-    const p = backend.quickTrade(to.userId, undefined, card);
-    const r = await (btn ? busyButton(btn, p) : p);
+    const r = await backend.quickTrade(to.userId, get, card);
     invalidatePanel(card.cardId);
     toast(tr(r.iWant ? 'cp.offeredWish' : 'cp.offered', { to: to.name, give: nameOf(r.give.cardId), get: nameOf(r.get.cardId) }), 'ok');
     return true;
@@ -184,9 +184,40 @@ export async function offerTo(backend: GameBackend, to: { userId: string; name: 
     return false;
   }
 }
-/** Composeur manuel (« Composer moi-même »), avec ce joueur et cette carte déjà demandée. */
-export function openComposer(userId?: string, get?: DealCard) {
+/**
+ * (30/11, Hugo) « Proposer » : JE choisis la carte que je reçois parmi ses doublons de même étoile — mes envies en tête,
+ * puis celles qui me manquent. Une autre carte, une autre étoile, plusieurs cartes : le composeur, mon doublon déjà posé.
+ */
+export function chooseGet(backend: GameBackend, to: { userId: string; name: string }, card: DealCard, onDone?: () => void) {
+  const compose = () => openComposer(to.userId, undefined, card);
+  const close = pickCardSheet({
+    title: tr('cp.chooseGetT'),
+    sub: tr('cp.chooseGetSub', { to: to.name, give: nameOf(card.cardId) }),
+    empty: tr('cp.chooseGetNone', { to: to.name }),
+    compose,
+    load: async () => {
+      const list = await backend.getOptions(to.userId, card);
+      if (!list.length) {
+        close();
+        toast(tr('cp.chooseGetNone', { to: to.name }), 'info');
+        compose();
+      }
+      const mine = new Set(backend.state.collection.map((c) => `${c.cardId}|${c.rarity}`));
+      const wish = new Set(backend.state.wishlist);
+      const rank = (c: DealCard) => (wish.has(c.cardId) ? 0 : mine.has(`${c.cardId}|${c.rarity}`) ? 2 : 1);
+      return [...list].sort((a, b) => rank(a) - rank(b)).map((c) => ({ ...c, tag: [tr('cp.tagWish'), tr('cp.tagMiss'), tr('cp.tagOwn')][rank(c)] }));
+    },
+    onPick: async (c) => {
+      const ok = await offerTo(backend, to, card, { cardId: c.cardId, rarity: c.rarity });
+      if (ok && onDone) setTimeout(onDone, 0);
+      return ok;
+    },
+  });
+}
+/** Composeur manuel (« Composer moi-même »), avec ce joueur, la carte demandée et / ou la carte donnée déjà posées. */
+export function openComposer(userId?: string, get?: DealCard, give?: DealCard) {
   try {
+    if (give) sessionStorage.setItem('bebou.tradeGive', `${give.cardId}:${give.rarity}`);
     if (userId) sessionStorage.setItem('bebou.tradeWith', userId);
     if (get) sessionStorage.setItem('bebou.tradeGet', `${get.cardId}:${get.rarity}`);
   } catch {
@@ -303,9 +334,7 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
         if (me.proposable > 0) {
           b = h('button', 'btn-ghost ow-go cp-offer', tr('cp.offer'));
           b.title = tr('cp.offerTitle');
-          b.addEventListener('click', async () => {
-            if (await offerTo(backend, { userId: w.userId, name: w.name }, card, b)) close();
-          });
+          b.addEventListener('click', () => chooseGet(backend, { userId: w.userId, name: w.name }, card, close));
         }
         list.append(row('cp-wants', esc(w.name), me.proposable > 0 ? tr('cp.seeksDup') : tr('cp.seeks'), w.online, b));
       }

@@ -121,7 +121,7 @@ export function createAbonnementView(backend: GameBackend, shell: Shell): Abonne
     payEl.innerHTML = `<b class="ab-h">${on ? tr('ab.renew') : tr('ab.pay')}</b>
       <ol class="ab-steps">
         <li class="ab-wero"><i>1</i><span><b>${tr('ab.s1', { n: page?.priceEur ?? SUB_PRICE_EUR })}</b><a class="btn-primary ab-link" href="${WERO_LINK}" target="_blank" rel="noopener">${tr('ab.payWero', { n: page?.priceEur ?? SUB_PRICE_EUR })}</a><img class="ab-qr" src="/wero-qr.png" width="235" height="169" alt=""><small class="ab-qr-l">${tr('ab.qr')}</small>${to ? `<small>${tr('ab.s1or')} ${tr('ab.s1how', { n: page?.priceEur ?? SUB_PRICE_EUR })}</small><button type="button" class="ab-to ab-copy" title="${tr('ab.copy')}" aria-label="${tr('ab.copyAria', { to: esc(to) })}">${esc(to)}<em>${tr('ab.copy')}</em></button>` : `<small>${tr('ab.s1none')}</small>`}</span></li>
-        <li><i>2</i><span><b>${tr('ab.s2')}</b>${s.askedAt ? `<small>${tr('ab.paidDone')}</small>` : ''}</span>${s.askedAt ? '' : `<button class="btn-primary ab-paid"${to ? '' : ' disabled'}>${tr('ab.paid')}</button>`}</li>
+        <li><i>2</i><span><b>${tr('ab.s2')}</b>${s.askedAt ? `<small>${tr('ab.paidDone')}</small>` : ''}</span>${s.askedAt ? '' : `<button class="btn-primary ab-paid">${tr('ab.paid')}</button>`}</li>
         <li><i>3</i><span><b>${tr('ab.s3')}</b></span></li>
       </ol>`;
     payEl.querySelector('.ab-copy')?.addEventListener('click', async () => {

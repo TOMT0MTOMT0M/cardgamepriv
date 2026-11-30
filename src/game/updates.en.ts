@@ -6,6 +6,32 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '🎨 Profile: coloured name, photo and banner framing', tag: 'nouveau',
+        points: [
+          '🎨 Customise › Colour: pick your name colour too. Your profile colour now surrounds the buttons and the showcase.',
+          '🖼️ Photo or banner pencil › Reframe: move and zoom your image or GIF.',
+          '🏁 The season 0 recap is in Leaderboard › Season.',
+          '✨ Big draws slowly scroll on their own.',
+        ],
+      },
+      {
+        date: '30 Nov', title: '🔧 Subscription: “I have paid”', tag: 'corrigé',
+        points: ['🔧 The “I have paid” button is no longer greyed out: the team is notified as soon as you tap it.'],
+      },
+      {
+        date: '30 Nov', title: '🤝 Trades: you pick the card', tag: 'amélioré',
+        points: [
+          '🤝 “Offer” a duplicate to a player looking for it: you pick the card you get among their duplicates, your wishes first. “Compose it myself” for another card, other stars or several cards.',
+          '💬 Same choice in the chat (“Offer a trade”) and in For you (“Give another card” shows all your duplicates).',
+          '🎵 TV 6★ cards have their music: the show’s theme when it exists, otherwise a mood track.',
+          '📰 Updates sorted by type, the big ones on top.',
+        ],
+      },
+      {
+        date: '30 Nov', title: '📱 Phone header', tag: 'corrigé',
+        points: ['📱 During an event, the profile picture stays on the same line as your reserves.'],
+      },
+      {
         date: '30 Nov', title: '📺 Limited booster in the header', tag: 'amélioré',
         points: ['📺 The limited booster reserve and the time left are now at the top, left of your boosters: the shop banner is gone. Tap the pill to open its sheet.', '🏁 Leaderboard: a past season’s podium shows the real rank, ties included.'],
       },

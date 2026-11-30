@@ -687,3 +687,9 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 .me .user { position: relative; }
 .me .user .am-badge { position: absolute; bottom: -3px; right: -5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: var(--r-ctl); background: #fff; color: #000; font: 600 10px/15px var(--mono); text-align: center; box-shadow: 0 0 0 2px #000; pointer-events: none; }
 .me .user .am-badge[hidden] { display: none; }
+
+/* (30/11, demande de Hugo) la couleur du profil entoure ses boutons, la vitrine et le cadre de la vitrine */
+.profile.has-accent .pf-banner-btn, .profile.has-accent .pf-actions .btn-ghost, .profile.has-accent .pf-tools .btn-ghost, .profile.has-accent .pf-tools .chip { border-color: color-mix(in srgb, var(--pa) 75%, transparent); }
+.profile.has-accent .pf-top, .profile.has-accent .pf-body { border-color: color-mix(in srgb, var(--pa) 45%, transparent); }
+.profile.has-accent .pf-case { border-color: color-mix(in srgb, var(--pa) 75%, transparent); }
+.profile .pf-case.has-vc { border-color: color-mix(in srgb, var(--vc, var(--pa, #fff)) 75%, transparent); }

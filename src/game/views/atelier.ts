@@ -23,24 +23,24 @@ import type { RarityId } from '../../core/rarity';
 import { catalogEntry } from '../../core/sets/themes';
 import { ACHIEVEMENTS, achievementStats, emptyEcon } from '../../core/economy';
 import {
-  ACCENTS, BACKGROUNDS, BADGES, BANNERS, DRAWN_FRAMES, FRAMES, PROFILE_FX, TITLES, TITLE_STYLES, VITRINES, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX,
+  ACCENTS, BACKGROUNDS, BADGES, BANNERS, DRAWN_FRAMES, FRAMES, PROFILE_FX, TITLES, TITLE_STYLES, VITRINES, MEDIA_ZOOM_MAX, mediaPos, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX,
   accentColor, accordOf, backgroundOf, badgeOf, bannerColor, bannerOf, cosmeticGone, fmtMo, frameOf, titleOf, vitrineOf,
   type Cosmetic, type CosmeticChoice, type PlayerStats, type ProfileMediaKind,
 } from '../../core/cosmetics';
-import { accordFx, badgeIcon, framed, icon, pfxHtml, titleHtml, type IconName } from '../cosmeticArt';
+import { accordFx, badgeIcon, framed, icon, nameStyle, posStyle, pfxHtml, titleHtml, type IconName } from '../cosmeticArt';
 import { mountBgShader } from '../bgShader';
 import { busyButton, errMsg, esc, fmtN, popLayer, pushLayer, thumbUrl, toast } from '../ui';
 
 export type AtelierFam = 'background' | 'banner' | 'frame' | 'title' | 'accent' | 'vitrine' | 'badge';
 /** champ modifié par une tuile (une famille peut en porter deux : titre + écriture, vitrine + sa couleur) */
-type Kind = 'background' | 'banner' | 'pfx' | 'frame' | 'tstyle' | 'title' | 'accent' | 'vitrine' | 'vcolor' | 'badge';
+type Kind = 'background' | 'banner' | 'pfx' | 'frame' | 'tstyle' | 'title' | 'accent' | 'vitrine' | 'vcolor' | 'ncolor' | 'badge';
 
 export interface AtelierCtx {
   backend: GameBackend;
   shell: Shell;
   name: string;
   /** la photo telle qu'elle s'affiche (img, GIF, initiale) */
-  avaHtml: () => string;
+  avaHtml: (pos?: string) => string;
   /** adresse de la photo si c'est une image (les tuiles en montrent une version FIXE : 40 GIF animés coûteraient cher) */
   avaUrl: () => string;
   bannerUrl: () => string;
@@ -63,6 +63,8 @@ export interface Atelier {
   close: () => void;
   /** la photo ou la bannière a changé : l'aperçu et les tuiles se redessinent */
   refresh: () => void;
+  /** (30/11) nouvelle image : son cadrage repart de zéro */
+  resetPos: (k: 'avatarPos' | 'bannerPos') => void;
 }
 
 const FAMS: Array<{ id: AtelierFam; icon: IconName; kinds: Kind[] }> = [
@@ -71,14 +73,14 @@ const FAMS: Array<{ id: AtelierFam; icon: IconName; kinds: Kind[] }> = [
   { id: 'banner', icon: 'banner', kinds: ['banner', 'pfx'] },
   { id: 'frame', icon: 'frame', kinds: ['frame'] },
   { id: 'title', icon: 'title', kinds: ['tstyle', 'title'] },
-  { id: 'accent', icon: 'accent', kinds: ['accent'] },
+  { id: 'accent', icon: 'accent', kinds: ['accent', 'ncolor'] },
   { id: 'vitrine', icon: 'vitrine', kinds: ['vitrine', 'vcolor'] },
   { id: 'badge', icon: 'badge', kinds: ['badge'] },
 ];
 /** clé « nouveau » (localStorage `bebou.cosm.seen`, profile.ts) d'une tuile */
-const FRESH_KEY: Record<Kind, string> = { background: 'background', banner: 'banner', pfx: 'pfx', frame: 'frame', tstyle: 'tstyle', title: 'title', accent: 'accent', vitrine: 'vitrine', vcolor: 'accent', badge: 'badge' };
+const FRESH_KEY: Record<Kind, string> = { background: 'background', banner: 'banner', pfx: 'pfx', frame: 'frame', tstyle: 'tstyle', title: 'title', accent: 'accent', vitrine: 'vitrine', vcolor: 'accent', ncolor: 'accent', badge: 'badge' };
 const HEX = /^#[0-9a-f]{6}$/i;
-const LIST: Record<Exclude<Kind, 'vcolor'>, Cosmetic[]> = { background: BACKGROUNDS, banner: BANNERS, pfx: PROFILE_FX, frame: FRAMES, tstyle: TITLE_STYLES, title: TITLES, accent: ACCENTS, vitrine: VITRINES, badge: BADGES };
+const LIST: Record<Exclude<Kind, 'vcolor' | 'ncolor'>, Cosmetic[]> = { background: BACKGROUNDS, banner: BANNERS, pfx: PROFILE_FX, frame: FRAMES, tstyle: TITLE_STYLES, title: TITLES, accent: ACCENTS, vitrine: VITRINES, badge: BADGES };
 
 export function openAtelier(ctx: AtelierCtx): Atelier {
   const { shell, stats } = ctx;
@@ -111,7 +113,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
   // ── lecture du brouillon (valeurs par défaut comprises)
   const cur = (k: Kind, c: CosmeticChoice = draft): string =>
     k === 'background' ? c.background ?? 'none' : k === 'banner' ? c.banner ?? BANNERS[0].id : k === 'pfx' ? c.pfx ?? PROFILE_FX[0].id : k === 'frame' ? c.frame ?? 'none' : k === 'tstyle' ? c.titleStyle ?? TITLE_STYLES[0].id
-      : k === 'title' ? c.title ?? '' : k === 'accent' ? c.accent ?? ACCENTS[0].id : k === 'vitrine' ? c.vitrine ?? VITRINES[0].id : k === 'vcolor' ? c.vitrineColor ?? '' : '';
+      : k === 'title' ? c.title ?? '' : k === 'accent' ? c.accent ?? ACCENTS[0].id : k === 'vitrine' ? c.vitrine ?? VITRINES[0].id : k === 'vcolor' ? c.vitrineColor ?? '' : k === 'ncolor' ? c.nameColor ?? '' : '';
   const put = (k: Kind, id: string) => {
     if (k === 'background') draft.background = id === 'none' ? undefined : id;
     else if (k === 'banner') draft.banner = id;
@@ -122,8 +124,9 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     else if (k === 'accent') draft.accent = id === ACCENTS[0].id ? undefined : id;
     else if (k === 'vitrine') draft.vitrine = id === VITRINES[0].id ? undefined : id;
     else if (k === 'vcolor') draft.vitrineColor = id || undefined;
+    else if (k === 'ncolor') draft.nameColor = id || undefined;
   };
-  const item = (k: Kind, id: string): Cosmetic | undefined => (k === 'vcolor' ? ACCENTS.find((a) => a.id === id) : LIST[k].find((c) => c.id === id));
+  const item = (k: Kind, id: string): Cosmetic | undefined => (k === 'vcolor' || k === 'ncolor' ? ACCENTS.find((a) => a.id === id) : LIST[k].find((c) => c.id === id));
   const isLocked = (k: Kind, id: string) => {
     const c = item(k, id);
     return !!c && !c.unlock(stats);
@@ -135,7 +138,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     const n = Math.min(achS[a.stat] ?? 0, a.target);
     return { text: `${fmtN(n)}/${fmtN(a.target)}`, part: a.target ? n / a.target : 0 };
   };
-  const KINDS: Kind[] = ['background', 'banner', 'pfx', 'frame', 'tstyle', 'title', 'accent', 'vitrine', 'vcolor'];
+  const KINDS: Kind[] = ['background', 'banner', 'pfx', 'frame', 'tstyle', 'title', 'accent', 'vitrine', 'vcolor', 'ncolor'];
   const changes = () => {
     let n = 0, tries = 0;
     for (const k of KINDS)
@@ -144,6 +147,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
         if (isLocked(k, cur(k))) tries++;
       }
     if ((draft.badges ?? []).join() !== (saved.badges ?? []).join()) n++;
+    for (const k of ['avatarPos', 'bannerPos'] as const) if ((draft[k] ?? '') !== (saved[k] ?? '')) n++;
     return { n, tries };
   };
   /** ce qui part au serveur : le brouillon, sans les essais (un verrouillé revient à ce qui était enregistré) */
@@ -210,7 +214,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     const bc = bannerColor(draft.banner);
     const tHtml = title ? titleHtml(title.label, draft.titleStyle) : '';
     const menu = (kind: ProfileMediaKind, has: boolean) =>
-      `<span class="at-menu" data-menu="${kind}" hidden><button type="button" data-media="${kind}">${icon('swapImg', 15)}<span>${has ? tr('at.replace') : tr('at.import')}</span></button>${has ? `<button type="button" data-media="${kind}" data-rm="1">${icon('trash', 15)}<span>${tr('at.remove')}</span></button>` : ''}</span>`;
+      `<span class="at-menu" data-menu="${kind}" hidden><button type="button" data-media="${kind}">${icon('swapImg', 15)}<span>${has ? tr('at.replace') : tr('at.import')}</span></button>${(kind === 'avatar' ? ctx.avaUrl() : has) ? `<button type="button" data-reframe="${kind}">${icon('frame', 15)}<span>${tr('at.reframe')}</span></button>` : ''}${has ? `<button type="button" data-media="${kind}" data-rm="1">${icon('trash', 15)}<span>${tr('at.remove')}</span></button>` : ''}</span>`;
     const max = ctx.backend.state.mode === 'demo' ? PROFILE_MEDIA_DEMO_MAX : PROFILE_MEDIA_MAX;
     pv.dataset.view = view;
     // le fond : le CSS (fixe) et, pour Braise / Orage / Nébuleuse / Synthwave, son shader — reposé seulement s'il change
@@ -224,18 +228,18 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     }
     pvIn.innerHTML = `
       <div class="at-pv-profil">
-        <div class="at-bn${bUrl && bc ? ' bn-color' : ''}" style="background:${bn.css ?? ''};--bnc:${bc ?? 'transparent'}">${bUrl ? `<img src="${esc(bUrl)}" alt="" decoding="async">` : ''}
+        <div class="at-bn${bUrl && bc ? ' bn-color' : ''}" style="background:${bn.css ?? ''};--bnc:${bc ?? 'transparent'}">${bUrl ? `<span class="at-bn-m"><img${posStyle(draft.bannerPos)} src="${esc(bUrl)}" alt="" decoding="async"></span>` : ''}
           ${draft.pfx ? pfxHtml(draft.pfx) : ''}<button type="button" class="at-pen" data-pen="banner" aria-label="${tr('at.editBanner')}" aria-expanded="false">${icon('pen')}</button>${menu('banner', !!bUrl)}</div>
         <div class="at-id">
-          <div class="at-ava">${framed(fr, ctx.avaHtml(), { under: acc ? accordFx(acc.matter) : '' })}
+          <div class="at-ava">${framed(fr, ctx.avaHtml(draft.avatarPos ?? ''), { under: acc ? accordFx(acc.matter) : '' })}
             <button type="button" class="at-pen" data-pen="avatar" aria-label="${tr('at.editPhoto')}" aria-expanded="false">${icon('pen')}</button>${menu('avatar', ctx.hasAvatar())}</div>
-          <div class="at-who"><b class="at-name">${esc(ctx.name)}</b>${tHtml}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>
+          <div class="at-who"><b class="at-name"${nameStyle(draft.nameColor)}>${esc(ctx.name)}</b>${tHtml}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>
         </div>
         <p class="at-accord${acc ? ' on' : ''}">${icon('link')}<span><b>${acc ? tr(acc.full ? 'at.accordFull' : 'at.accord', { name: tr(`at.m.${acc.matter}` as MsgKey) }) : tr('at.noAccord')}</b><small>${acc ? tr(`at.d.${acc.matter}` as MsgKey) + (acc.full ? ` ${tr('at.fullD')}` : '') : tr('at.noAccordD')}</small></span></p>
         <small class="at-rules">${tr('at.mediaRules', { max: max >= 1024 * 1024 ? fmtMo(max) : `${Math.round(max / 1024)} Ko` })}</small>
       </div>
       <div class="at-pv-vit"><div class="at-k">${tr('at.kVitrine')}</div><div class="at-case deal-${dealt % 2}${acc?.full ? ' full' : ''}" style="background:${vit.css ?? ''}">${cards(3)}</div></div>
-      <div class="at-pv-list"><div class="at-k">${tr('at.kList')}</div><div class="at-row">${framed(fr, ctx.avaHtml(), { light: true })}<span class="at-row-id"><b>${esc(ctx.name)}</b>${title ? titleHtml(title.label, draft.titleStyle, 'ts-light') : ''}</span><small>${tr('at.light')}</small></div></div>`;
+      <div class="at-pv-list"><div class="at-k">${tr('at.kList')}</div><div class="at-row">${framed(fr, ctx.avaHtml(draft.avatarPos ?? ''), { light: true })}<span class="at-row-id"><b${nameStyle(draft.nameColor)}>${esc(ctx.name)}</b>${title ? titleHtml(title.label, draft.titleStyle, 'ts-light') : ''}</span><small>${tr('at.light')}</small></div></div>`;
   }
 
   // ── barre du haut : état + Annuler / Enregistrer (seulement s'il y a un changement)
@@ -251,7 +255,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
   // (v2.1.40) un cosmétique d'un succès « contrat » pas gagné n'est plus proposé (contrats retirés le 01/12)
   const openedAt = Date.now();
   const live = (list: Cosmetic[]) => list.filter((c) => !cosmeticGone(c, stats, openedAt));
-  const famItems = (f: AtelierFam): Cosmetic[] => live(f === 'title' ? [...TITLE_STYLES, ...TITLES] : f === 'banner' ? [...BANNERS, ...PROFILE_FX] : f === 'vitrine' ? VITRINES : LIST[f as Exclude<Kind, 'vcolor' | 'tstyle'>]);
+  const famItems = (f: AtelierFam): Cosmetic[] => live(f === 'title' ? [...TITLE_STYLES, ...TITLES] : f === 'banner' ? [...BANNERS, ...PROFILE_FX] : f === 'vitrine' ? VITRINES : LIST[f as Exclude<Kind, 'vcolor' | 'ncolor' | 'tstyle'>]);
   function renderFams() {
     famsEl.innerHTML = FAMS.map((f) => {
       const all = famItems(f.id), ok = all.filter((c) => c.unlock(stats)).length;
@@ -272,7 +276,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     if (k === 'pfx') return `<i class="at-sw at-sw-bn at-sw-fx" style="background:${bannerOf(draft.banner).css || '#0b1020'}">${c.id === 'none' ? '' : pfxHtml(c.id)}</i>`;
     if (k === 'tstyle') return titleHtml(titleOf(draft.title)?.label ?? tr('at.sampleTitle'), c.id);
     if (k === 'title') return titleHtml(c.label, draft.titleStyle);
-    if (k === 'accent' || k === 'vcolor') return `<i class="at-ac" style="--c:${c.css}"></i>`;
+    if (k === 'accent' || k === 'vcolor' || k === 'ncolor') return `<i class="at-ac" style="--c:${c.css}"></i>`;
     if (k === 'vitrine') return `<i class="at-vit" style="background:${c.css ?? ''}">${cards(3)}</i>`;
     return `<span class="pf-badge">${badgeIcon(c.id)} <i>${esc(c.label)}</i></span>`;
   }
@@ -299,7 +303,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
       ${pr ? `<i class="at-bar-p" style="width:${Math.round(pr.part * 100)}%"></i>` : ''}</button>`;
   }
   /** couleur libre (bannière, anneau, couleur du profil, couleur de la vitrine) : une tuile comme les autres */
-  function freeTile(k: 'banner' | 'frame' | 'accent' | 'vcolor'): string {
+  function freeTile(k: 'banner' | 'frame' | 'accent' | 'vcolor' | 'ncolor'): string {
     const v = cur(k);
     const on = HEX.test(v);
     return `<label class="at-tile at-free${on ? ' on' : ''}${on && HEX.test(cur(k, saved)) && cur(k, saved) === v ? ' eq' : ''}" data-kind="${k}">
@@ -354,7 +358,10 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     } else if (fam === 'title') {
       const none = filter === 'lock' ? '' : `<button type="button" class="at-tile at-k-title${cur('title') ? '' : ' on'}${cur('title', saved) ? '' : ' eq'}" data-kind="title" data-id="" aria-pressed="${!cur('title')}"><span class="at-no">00</span><span class="at-art"><i class="at-dash"></i></span><span class="at-lab"><span class="at-nm">${tr('at.none')}</span>${cur('title', saved) ? '' : icon('check', 15)}</span></button>`;
       html = sec(tr('at.sec.style'), tiles('tstyle', TITLE_STYLES)) + sec(tr('at.sec.titles'), none + tiles('title', TITLES));
-    } else if (fam === 'accent') html = tiles('accent', ACCENTS) + (filter === 'lock' ? '' : freeTile('accent'));
+    } else if (fam === 'accent') {
+      const white = filter === 'lock' ? '' : `<button type="button" class="at-tile at-k-ncolor${cur('ncolor') ? '' : ' on'}${cur('ncolor', saved) ? '' : ' eq'}" data-kind="ncolor" data-id="" aria-pressed="${!cur('ncolor')}"><span class="at-no">00</span><span class="at-art"><i class="at-ac" style="--c:#ffffff"></i></span><span class="at-lab"><span class="at-nm">${tr('at.nameWhite')}</span></span></button>`;
+      html = sec(tr('at.sec.accent'), tiles('accent', ACCENTS) + (filter === 'lock' ? '' : freeTile('accent'))) + sec(tr('at.sec.ncolor'), white + tiles('ncolor', ACCENTS) + (filter === 'lock' ? '' : freeTile('ncolor')));
+    }
     else if (fam === 'vitrine') {
       const like = filter === 'lock' ? '' : `<button type="button" class="at-tile at-k-vcolor${cur('vcolor') ? '' : ' on'}${cur('vcolor', saved) ? '' : ' eq'}" data-kind="vcolor" data-id="" aria-pressed="${!cur('vcolor')}"><span class="at-no">00</span><span class="at-art"><i class="at-ac" style="--c:var(--pa)"></i></span><span class="at-lab"><span class="at-nm">${tr('at.likeProfile')}</span>${cur('vcolor', saved) ? '' : icon('check', 15)}</span></button>`;
       html = sec(tr('at.sec.decor'), tiles('vitrine', VITRINES)) + sec(tr('at.sec.vcolor'), like + tiles('vcolor', ACCENTS) + (filter === 'lock' ? '' : freeTile('vcolor')));
@@ -473,9 +480,102 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
       pen.setAttribute('aria-expanded', String(open));
       return;
     }
+    const fr = t.closest<HTMLButtonElement>('[data-reframe]');
+    if (fr) return reframe(fr.dataset.reframe as ProfileMediaKind);
     const act = t.closest<HTMLButtonElement>('[data-media]');
     if (act) ctx.media(act.dataset.media as ProfileMediaKind, !!act.dataset.rm, act);
   });
+  /**
+   * (30/11, demande de Hugo) CADRER la photo ou la bannière : glisser pour déplacer, molette / pincement / curseur pour
+   * agrandir. Rangé dans le brouillon (« x,y,zoom ») : enregistré avec le reste.
+   */
+  function reframe(kind: ProfileMediaKind) {
+    const key = kind === 'avatar' ? 'avatarPos' : 'bannerPos';
+    const url = kind === 'avatar' ? ctx.avaUrl() : ctx.bannerUrl();
+    if (!url) return;
+    const bn = document.querySelector<HTMLElement>('.profile .pf-banner');
+    const ratio = kind === 'avatar' ? 1 : bn && bn.clientWidth > 50 && bn.clientHeight > 20 ? bn.clientWidth / bn.clientHeight : 5;
+    const p0 = mediaPos(draft[key]) ?? { x: 50, y: 50, z: 1 };
+    let { x, y, z } = p0;
+    const veil = document.createElement('div');
+    veil.className = 'at-fr-veil';
+    veil.innerHTML = `<div class="at-fr" role="dialog" aria-modal="true" aria-label="${tr('at.reframe')}">
+      <h3>${tr('at.reframe')}</h3><p>${tr('at.reframeD')}</p>
+      <div class="at-fr-box${kind === 'avatar' ? ' round' : ''}" style="aspect-ratio:${ratio.toFixed(3)}"><img src="${esc(url)}" alt="" draggable="false"></div>
+      <label class="at-fr-z"><span>${tr('at.zoom')}</span><input type="range" min="1" max="${MEDIA_ZOOM_MAX}" step="0.01" value="${z}"></label>
+      <div class="at-fr-acts"><button type="button" class="btn-ghost" data-fr="reset">${tr('at.recenter')}</button><button type="button" class="btn-ghost" data-fr="no">${tr('at.cancel')}</button><button type="button" class="btn-primary" data-fr="ok">${tr('at.reframeOk')}</button></div></div>`;
+    const box = veil.querySelector<HTMLElement>('.at-fr-box')!, img = veil.querySelector('img')!, range = veil.querySelector<HTMLInputElement>('input')!;
+    const draw = () => {
+      img.style.objectPosition = img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(${z})`;
+      range.value = String(z);
+    };
+    /** ce qui dépasse du cadre, en pixels : un pixel de doigt = 100 / dépassement % */
+    const over = () => {
+      const w = box.clientWidth, hh = box.clientHeight, r = (img.naturalWidth || 1) / (img.naturalHeight || 1);
+      return [Math.max(w, hh * r) * z - w, Math.max(hh, w / r) * z - hh];
+    };
+    const clamp = (v: number) => Math.min(100, Math.max(0, v));
+    const pts = new Map<number, { x: number; y: number }>();
+    const dist = () => {
+      const [a, b] = [...pts.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    };
+    box.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      box.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    });
+    box.addEventListener('pointermove', (e) => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      const d0 = pts.size === 2 ? dist() : 0;
+      const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && d0 > 0) z = Math.min(MEDIA_ZOOM_MAX, Math.max(1, (z * dist()) / d0));
+      else {
+        const [ox, oy] = over();
+        if (ox > 1) x = clamp(x - (dx / ox) * 100);
+        if (oy > 1) y = clamp(y - (dy / oy) * 100);
+      }
+      draw();
+    });
+    for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, (e) => pts.delete((e as PointerEvent).pointerId));
+    box.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      z = Math.min(MEDIA_ZOOM_MAX, Math.max(1, z * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
+      draw();
+    }, { passive: false });
+    range.addEventListener('input', () => ((z = Number(range.value)), draw()));
+    const shut = () => {
+      popLayer(shut);
+      document.removeEventListener('keydown', onKey, true);
+      veil.remove();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      shut();
+    };
+    veil.addEventListener('click', (e) => {
+      if (e.target === veil) return shut();
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-fr]');
+      if (!b) return;
+      if (b.dataset.fr === 'reset') return ((x = y = 50), (z = 1), draw());
+      if (b.dataset.fr === 'ok') {
+        const v = `${Math.round(x * 10) / 10},${Math.round(y * 10) / 10},${Math.round(z * 100) / 100}`;
+        draft[key] = mediaPos(v) ? v : undefined;
+        shell.sfx.tick(1.2, 0.04);
+        shut();
+        return sync({ grid: false });
+      }
+      shut();
+    });
+    document.addEventListener('keydown', onKey, true);
+    el.append(veil);
+    pushLayer(shut);
+    draw();
+  }
   let done = false;
   const close = (kept: CosmeticChoice | null = null) => {
     if (done) return;
@@ -493,7 +593,7 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     if (b.classList.contains('at-close')) return close();
     if (b.classList.contains('at-cancel')) {
       // retour à ce qui est enregistré, sans fermer : on peut continuer à choisir
-      Object.assign(draft, { background: saved.background, banner: saved.banner, pfx: saved.pfx, frame: saved.frame, titleStyle: saved.titleStyle, title: saved.title, accent: saved.accent, vitrine: saved.vitrine, vitrineColor: saved.vitrineColor, badges: [...(saved.badges ?? [])] });
+      Object.assign(draft, { background: saved.background, banner: saved.banner, pfx: saved.pfx, frame: saved.frame, titleStyle: saved.titleStyle, title: saved.title, accent: saved.accent, vitrine: saved.vitrine, vitrineColor: saved.vitrineColor, nameColor: saved.nameColor, avatarPos: saved.avatarPos, bannerPos: saved.bannerPos, badges: [...(saved.badges ?? [])] });
       return sync();
     }
     if (b.classList.contains('at-save')) {
@@ -520,6 +620,9 @@ export function openAtelier(ctx: AtelierCtx): Atelier {
     refresh: () => {
       stillImg = null;
       sync();
+    },
+    resetPos: (k) => {
+      draft[k] = saved[k] = undefined;
     },
   };
 }
