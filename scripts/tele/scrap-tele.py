@@ -296,7 +296,7 @@ def liste(a):
     f = os.path.join(D, 'noms.txt')
     for l in open(f, encoding='utf8') if os.path.exists(f) else []:
         if l.strip() and not l.startswith('#'):
-            manuel.append(([y.strip() for y in l.split(';')] + ['', ''])[:3])
+            manuel.append(([y.strip() for y in l.split(';')] + [''] * 4)[:5])
     em = [t for t in dict.fromkeys(em) if not NON.search(t) and t not in pe]
     P, W = textes(em + [t for t in pe if not NON.search(t)])
     cartes, rejet = [], collections.Counter()
@@ -340,12 +340,17 @@ def liste(a):
         c['emission'] = c['emission'] or ', '.join(dict.fromkeys(pres.get(norm(c['nom']), [])))[:150]
     cartes = em_l + pe_l
     deja = {norm(c['nom']) for c in cartes}
-    for n, e, t in manuel:
+    demandes = {norm(x[0]): x[3] for x in manuel if x[3]}
+    for n, e, t, d, al in manuel:
         if norm(n) not in deja:
             deja.add(norm(n))
-            cartes.append({'nom': n, 'titre': '', 'id': 'tele-' + slug(n), 'type': t or 'à la main', 'emission': e, 'source': 'noms.txt', 'vues': 0})
+            cartes.append({'nom': n, 'titre': '', 'id': 'tele-' + slug(n), 'type': t or 'à la main', 'emission': e, 'source': 'noms.txt', 'vues': 0, 'alias': al})
+    meme = collections.Counter(norm(c['nom']) for c in cartes)
     vus = collections.Counter()
     for c in cartes:
+        if meme[norm(c['nom'])] > 1 and c['titre'] and '(' in c['titre']:
+            c['nom'] = c['titre']  # « Journal de 20 heures (TF1) » / « (France 2) »
+        c['remarque'] = demandes.get(norm(c['nom']), '')
         vus[c['id']] += 1
         if vus[c['id']] > 1:
             c['id'] += f'-{vus[c["id"]]}'
@@ -421,8 +426,11 @@ def jetons(c):
 
 
 def contient(titre, c):
-    t = norm(titre).replace(' ', '')
-    return all(j in t for j in jetons(c))
+    mots = norm(titre).split()
+    if c['source'] == 'noms.txt' and len(norm(c['nom']).split()) == 1:  # un prénom seul : mot entier, et l'émission citée
+        em = [m for m in norm(c.get('emission', '')).split() if len(m) > 3]
+        return norm(c['nom']) in mots and all(m in mots for m in em)
+    return all(j in ''.join(mots) for j in jetons(c))
 
 
 def tvmaze(c, e):
@@ -438,6 +446,8 @@ def tvmaze(c, e):
         L = (get(f'https://api.tvmaze.com/shows/{tid}/images') or []) if tid else []
         return [{'url': o['url'], 'w': o.get('width') or 0, 'h': o.get('height') or 0, 'src': 'tvmaze ' + (x['type'] or ''), 'sur': True, 'titre': x['type'] or ''}
                 for x in L[:6] for o in [x.get('resolutions', {}).get('original')] if o]
+    if ' ' not in norm(c['nom']):
+        return []
     for x in get('https://api.tvmaze.com/search/people', {'q': c['nom']}) or []:
         p = x['person']
         if norm(p['name']) == norm(c['nom']) and p.get('image') and (p.get('country') or {}).get('code') in ('FR', None):
@@ -549,6 +559,8 @@ def images(a):
         L += tvmaze(c, ent(c)) + tmdb(c, ent(c))
         if a.video or len([x for x in L if not x.get('logo') and (not x['w'] or min(x['w'], x['h']) >= 300)]) < 2:
             L += dailymotion(c)
+            if c.get('alias'):  # nom d'usage à l'écran : le titre doit aussi citer l'émission (règle du prénom seul)
+                L += dailymotion({**c, 'nom': c['alias']})
         vus, out = set(), []
         for x in sorted(L, key=lambda x: -note(x, c)):
             k = norm(x['titre']) if 'wik' in x['src'] or 'commons' in x['src'] else x['url']
@@ -569,41 +581,61 @@ def images(a):
 
 # ───────────────────────────── étape 3 : Excel, CSV, page de choix
 def etoiles(cartes):
-    """Proposition seulement (c'est Hugo qui décide) : rang de notoriété, émissions et personnes séparément."""
-    for grp in (True, False):
-        L = sorted((c for c in cartes if (c['type'] == 'émission') == grp and c['titre']), key=lambda c: -score(c))
-        for i, c in enumerate(L):
-            r = i / len(L)
-            c['etoiles'] = 6 if r < .03 else 5 if r < .10 else 4 if r < .25 else 3 if r < .50 else 2 if r < .75 else 1
+    """Proposition seulement (c'est Hugo qui décide) : etoiles.txt, sinon 2 pour les plus vues et 1 pour le reste."""
+    T = {}
+    f = os.path.join(D, 'etoiles.txt')
+    for l in open(f, encoding='utf8') if os.path.exists(f) else []:
+        m = re.match(r'([1-6X=]) ([EP]): (.*)', l)
+        for n in m.group(3).split(';') if m else []:
+            k = (m.group(2), norm(n))
+            if k in T:
+                print('   etoiles.txt, en double :', n.strip())
+            T[k] = m.group(1)
+    vues = set()
     for c in cartes:
-        c.setdefault('etoiles', 3)
+        g = 'E' if c['type'] == 'émission' else 'P'
+        k = next((k for k in ((g, norm(c['nom'])), (g, norm(nu(c['nom'])))) if k in T), None)
+        vues.add(k)
+        e = T.get(k) or ('2' if c['vues'] >= (2000 if g == 'E' else 10000) else '1')
+        c['etoiles'] = e if e in 'X=' else int(e)
+    print('   etoiles.txt, absentes de la liste :', sorted(n for k, n in set(T) - vues))
 
 
 def sortie(a):
     import openpyxl
-    from openpyxl.styles import Font, PatternFill
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.formatting.rule import CellIsRule
     from openpyxl.worksheet.datavalidation import DataValidation
     cartes = load('liste.json') or sys.exit('lancer « liste » d’abord')
     R = load('candidats.json', {})
-    deja = collections.defaultdict(list)
+    votes = load('votes.json', {})
+    jeu = collections.defaultdict(list)
     for l in open(a.catalogue, encoding='utf8') if a.catalogue else []:
         x = l.rstrip('\n').split('\t')
         if len(x) > 6:
-            deja[norm(x[5])].append(f'{x[5]} ({x[3]}, {x[6]})')
+            jeu[norm(x[5])].append(f'{x[5]} ({x[3]}, {x[6]})')
     etoiles(cartes)
-    cartes.sort(key=lambda c: (c['type'] != 'émission', -c['etoiles'], -score(c)))
-    H = ['Étoiles', 'Carte', 'Type', 'Émission', 'Chaîne', 'Présentation', 'Début', 'Fin', 'Vues par mois', 'Moy. depuis 2015', 'Images', 'Déjà en jeu', 'ID', 'Page']
-    rows = []
+    rang = lambda c: 7 - c['etoiles'] if isinstance(c['etoiles'], int) else 8
+    cartes.sort(key=lambda c: (c['type'] != 'émission', rang(c), -score(c)))
+    H = ['Étoiles', 'Carte', 'Type', 'Émission', 'Remarque', 'Images', 'Chaîne', 'Présentation', 'Début', 'Fin', 'Vues par mois', 'ID', 'Page']
+    rows, deja = [], []
     for c in cartes:
         im = R.get(c['id'])
         etat = 'pas cherchée' if im is None else 'aucune' if not im else f'{sum(x["sur"] for x in im)} sûres / {len(im)}'
-        rows.append([c['etoiles'], c['nom'], c['type'], c.get('emission', ''), c.get('chaine', ''), c.get('presentateur', ''), c.get('debut', ''), c.get('fin', ''), c['vues'], c.get('moyenne', ''), etat,
-                     '; '.join(deja.get(norm(c['nom']), [])[:2]), c['id'], 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(c['titre'].replace(' ', '_')) if c['titre'] else ''])
+        v = votes.get(nu(c['nom']), 0) if c['type'] == 'émission' else 0
+        j = jeu.get(norm(c['nom']), [])
+        rem = [f'sondage : {v} voix' if v else '', c.get('remarque', '')]
+        if c['etoiles'] == '=':
+            deja.append([c['nom'], c['type'], c.get('emission', ''), '; '.join(j[:2]) or 'prévu dans un lot des oublis (5 ou 7)', '; '.join(x for x in rem if x)])
+            continue
+        rem.append('même nom en jeu, autre sujet : ' + '; '.join(j[:2]) if j else '')
+        rows.append([c['etoiles'], c['nom'], c['type'], c.get('emission', ''), '; '.join(x for x in rem if x), etat, c.get('chaine', ''), c.get('presentateur', ''), c.get('debut', ''), c.get('fin', ''),
+                     c['vues'], c['id'], 'https://fr.wikipedia.org/wiki/' + urllib.parse.quote(c['titre'].replace(' ', '_')) if c['titre'] else ''])
     # un texte qui commence par = + - @ ne doit pas devenir une formule
     rows = [["'" + v if isinstance(v, str) and v[:1] in ('=', '+', '-', '@') else v for v in r] for r in rows]
     with open(os.path.join(D, 'tele.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         csv.writer(f, delimiter=';').writerows([H] + rows)
-    x = os.path.join(D, 'tele.xlsx')
+    x, n = os.path.join(D, 'tele.xlsx'), len(rows) + 1
     if os.path.exists(x) and not a.ecraser:
         print('tele.xlsx existe déjà (peut-être noté par Hugo) : gardé. --ecraser pour le refaire.')
     else:
@@ -612,20 +644,37 @@ def sortie(a):
         ws.title = 'Télé'
         for r in [H] + rows:
             ws.append(r)
-        for l, w in zip('ABCDEFGHIJKLMN', (8, 34, 13, 28, 24, 34, 7, 7, 12, 12, 16, 34, 30, 40)):
+        for l, w in zip('ABCDEFGHIJKLM', (8, 34, 13, 26, 48, 15, 24, 32, 7, 7, 11, 28, 40)):
             ws.column_dimensions[l].width = w
-        for cell in ws[1]:
-            cell.font, cell.fill = Font(bold=True, color='FFFFFF'), PatternFill('solid', fgColor='44405A')
+        for (cell,) in ws.iter_rows(min_row=2, max_col=1):
+            cell.font, cell.alignment = Font(bold=True), Alignment(horizontal='center')
         dv = DataValidation(type='list', formula1='"6,5,4,3,2,1,X"', allow_blank=True)
         ws.add_data_validation(dv)
-        dv.add(f'A2:A{len(rows) + 1}')
-        ws.freeze_panes, ws.auto_filter.ref = 'C2', f'A1:N{len(rows) + 1}'
+        dv.add(f'A2:A{n + 80}')
+        for k, v in {1: 'D9D9D9', 2: 'C6E0B4', 3: 'BDD7EE', 4: 'D9C3F0', 5: 'FFE699', 6: 'F8B4B4'}.items():
+            ws.conditional_formatting.add(f'A2:A{n + 80}', CellIsRule(operator='equal', formula=[str(k)], fill=PatternFill('solid', bgColor=v)))
+        ws.freeze_panes, ws.auto_filter.ref = 'C2', f'A1:M{n}'
+        dj = wb.create_sheet('Déjà en jeu')
+        for r in [['Carte', 'Type', 'Émission', 'Carte en jeu', 'Remarque']] + deja:
+            dj.append(r)
+        for l, w in zip('ABCDE', (28, 13, 26, 50, 50)):
+            dj.column_dimensions[l].width = w
+        k = wb.create_sheet('Compteur')
+        k.append(['Étoiles', 'Émissions', 'Autres', 'Total'])
+        for i, e in enumerate((6, 5, 4, 3, 2, 1, 'X'), 2):
+            q = f'"{e}"' if e == 'X' else e
+            k.append([e, f"=COUNTIFS('Télé'!A$2:A${n + 80},{q},'Télé'!C$2:C${n + 80},\"émission\")", f'=D{i}-B{i}', f"=COUNTIF('Télé'!A$2:A${n + 80},{q})"])
+        for f in wb:
+            for cell in f[1]:
+                cell.font, cell.fill = Font(bold=True, color='FFFFFF'), PatternFill('solid', fgColor='44405A')
         wb.save(x)
-    page = [{'i': c['id'], 'n': c['nom'], 't': c['type'], 'e': c.get('emission') or c.get('chaine', ''), 's': c['etoiles'], 'd': bool(deja.get(norm(c['nom']))),
-             'c': [{k: y[k] for k in ('url', 'w', 'h', 'src', 'sur', 'titre')} for y in R[c['id']]]} for c in cartes if c['id'] in R]
+    page = [{'i': c['id'], 'n': c['nom'], 't': c['type'], 'e': c.get('emission') or c.get('chaine', ''), 's': c['etoiles'], 'd': False,
+             'c': [{k: y[k] for k in ('url', 'w', 'h', 'src', 'sur', 'titre')} for y in R[c['id']]]} for c in cartes if c['id'] in R and c['etoiles'] not in ('=', 'X')]
     modele = open(os.path.join(ICI, 'choisir.html'), encoding='utf8').read()
     open(os.path.join(D, 'CHOISIR.html'), 'w', encoding='utf8').write(modele.replace('/*DONNEES*/[]', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')))
-    print(len(rows), 'lignes, étoiles proposées', dict(sorted(collections.Counter(c['etoiles'] for c in cartes).items())), '| déjà en jeu :', sum(bool(r[11]) for r in rows))
+    for g in (True, False):
+        print('émissions' if g else 'autres', dict(sorted(collections.Counter(str(r[0]) for r in rows if (r[2] == 'émission') == g).items())))
+    print(len(rows), 'lignes ;', len(deja), 'déjà en jeu ; page de choix :', len(page))
 
 
 # ───────────────────────────── étape 4 : télécharger seulement ce qui est choisi

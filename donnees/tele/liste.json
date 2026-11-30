@@ -15,7 +15,8 @@
   "nom": "Star Academy",
   "image_infobox": "Starc-ac-logo-2025.svg",
   "id": "tele-star-academy",
-  "vues": 85092
+  "vues": 85092,
+  "remarque": ""
  },
  {
   "titre": "N'oubliez pas les paroles !",
@@ -33,7 +34,8 @@
   "nom": "N'oubliez pas les paroles !",
   "image_infobox": "LOGO NOPLP 2024.jpg",
   "id": "tele-n-oubliez-pas-les-paroles",
-  "vues": 67752
+  "vues": 67752,
+  "remarque": ""
  },
  {
   "titre": "Les Douze Coups de midi",
@@ -51,7 +53,8 @@
   "nom": "Les Douze Coups de midi",
   "image_infobox": "Les douze coups de midi logo 3.png",
   "id": "tele-les-douze-coups-de-midi",
-  "vues": 60470
+  "vues": 60470,
+  "remarque": ""
  },
  {
   "titre": "Koh-Lanta",
@@ -69,7 +72,8 @@
   "nom": "Koh-Lanta",
   "image_infobox": "Logo koh lanta 2022.png",
   "id": "tele-koh-lanta",
-  "vues": 40017
+  "vues": 40017,
+  "remarque": ""
  },
  {
   "titre": "Tout le monde veut prendre sa place",
@@ -87,7 +91,8 @@
   "nom": "Tout le monde veut prendre sa place",
   "image_infobox": "TLM LOGO PRINT 02 V2 2 (1).jpg",
   "id": "tele-tout-le-monde-veut-prendre-sa-place",
-  "vues": 18786
+  "vues": 18786,
+  "remarque": ""
  },
  {
   "titre": "Wanted : Attrape-moi si tu peux !",
@@ -103,13 +108,14 @@
   "nom": "Wanted : Attrape-moi si tu peux !",
   "image_infobox": null,
   "id": "tele-wanted-attrape-moi-si-tu-peux",
-  "vues": 18087
+  "vues": 18087,
+  "remarque": ""
  },
  {
   "titre": "Groland",
   "q": "Q3116908",
   "desc": "pays fictif sujet de plusieurs émissions de télévision humoristiques françaises",
-  "chaine": "- drapeau Canal+",
+  "chaine": "- Canal+",
   "debut": "1992",
   "fin": "2026",
   "genre": "Divertissement, Journal (1992-2001, 2002-2016), Zapping (2001-2002, 2016-2026)",
@@ -119,7 +125,8 @@
   "nom": "Groland",
   "image_infobox": "Groland 2025 Logo.png",
   "id": "tele-groland",
-  "vues": 12403
+  "vues": 12403,
+  "remarque": ""
  },
  {
   "titre": "Quotidien (émission de télévision)",
@@ -137,7 +144,8 @@
   "nom": "Quotidien",
   "image_infobox": "Quotidien Logo Saison 8 noir.png",
   "id": "tele-quotidien",
-  "vues": 11182
+  "vues": 11182,
+  "remarque": ""
  },
  {
   "titre": "LOL : qui rit, sort !",
@@ -154,7 +162,8 @@
   "nom": "LOL : qui rit, sort !",
   "image_infobox": "LOL qui rit, sort ! - logo.png",
   "id": "tele-lol-qui-rit-sort",
-  "vues": 10669
+  "vues": 10669,
+  "remarque": ""
  },
  {
   "titre": "Les Traîtres",
@@ -172,7 +181,8 @@
   "nom": "Les Traîtres",
   "image_infobox": "Les Traîtres.png",
   "id": "tele-les-traitres",
-  "vues": 10614
+  "vues": 10614,
+  "remarque": ""
  },
  {
   "titre": "La France a un incroyable talent",
@@ -190,7 +200,8 @@
   "nom": "La France a un incroyable talent",
   "image_infobox": "La France a un incroyable talent.png",
   "id": "tele-la-france-a-un-incroyable-talent",
-  "vues": 10478
+  "vues": 10478,
+  "remarque": ""
  },
  {
   "titre": "Cauchemar en cuisine (France)",
@@ -208,7 +219,8 @@
   "nom": "Cauchemar en cuisine",
   "image_infobox": "Logo Cauchemar en cuisine.png",
   "id": "tele-cauchemar-en-cuisine",
-  "vues": 9950
+  "vues": 9950,
+  "remarque": ""
  },
  {
   "titre": "The Voice : La Plus Belle Voix",
@@ -226,7 +238,8 @@
   "nom": "The Voice : La Plus Belle Voix",
   "image_infobox": "Logo The Voice 2026.png",
   "id": "tele-the-voice-la-plus-belle-voix",
-  "vues": 9758
+  "vues": 9758,
+  "remarque": ""
  },
  {
   "titre": "Faites entrer l'accusé",
@@ -244,7 +257,8 @@
   "nom": "Faites entrer l'accusé",
   "image_infobox": "Faites entrer l'accusé Logo.svg",
   "id": "tele-faites-entrer-l-accuse",
-  "vues": 9579
+  "vues": 9579,
+  "remarque": ""
  },
  {
   "titre": "Secret Story Afrique",
@@ -262,7 +276,8 @@
   "nom": "Secret Story Afrique",
   "image_infobox": "Secret_Story_Afrique_Logo.png",
   "id": "tele-secret-story-afrique",
-  "vues": 9230
+  "vues": 9230,
+  "remarque": ""
  },
  {
   "titre": "Danse avec les stars",
@@ -279,7 +294,8 @@
   "nom": "Danse avec les stars",
   "image_infobox": "Logo Danse Avec Les Stars.png",
   "id": "tele-danse-avec-les-stars",
-  "vues": 8576
+  "vues": 8576,
+  "remarque": ""
  },
  {
   "titre": "J'irai dormir chez vous",
@@ -297,7 +313,8 @@
   "nom": "J'irai dormir chez vous",
   "image_infobox": "RMC S00334306 program logo.png",
   "id": "tele-j-irai-dormir-chez-vous",
-  "vues": 8334
+  "vues": 8334,
+  "remarque": ""
  },
  {
   "titre": "Tout beau, tout neuf",
@@ -315,7 +332,8 @@
   "nom": "Tout beau, tout neuf",
   "image_infobox": "Tout beau, tout n9uf logo.png",
   "id": "tele-tout-beau-tout-neuf",
-  "vues": 8222
+  "vues": 8222,
+  "remarque": ""
  },
  {
   "titre": "Le Meilleur Pâtissier",
@@ -333,14 +351,15 @@
   "nom": "Le Meilleur Pâtissier",
   "image_infobox": "Logo de Le-meilleur-patissier.png",
   "id": "tele-le-meilleur-patissier",
-  "vues": 7869
+  "vues": 7869,
+  "remarque": ""
  },
  {
   "titre": "Fort Boyard (jeu télévisé)",
   "q": "Q92096",
   "desc": "jeu télévisé français, diffusé depuis 1990",
   "presentateur": "Cyril Féraud (depuis 2026)",
-  "chaine": "{{nombre| France 2}} (depuis 1992), {{nombre| France 4}} (redif. depuis 2014), Réunion 1re (redif.), Tipik (depuis 2020)",
+  "chaine": "nombre (depuis 1992), nombre (redif. depuis 2014), Réunion 1re (redif.), Tipik (depuis 2020)",
   "debut": "1990",
   "genre": "Jeu télévisé, divertissement",
   "statut": "En cours",
@@ -351,7 +370,8 @@
   "nom": "Fort Boyard",
   "image_infobox": "Logo-FortBoyard 2026.png",
   "id": "tele-fort-boyard",
-  "vues": 7822
+  "vues": 7822,
+  "remarque": ""
  },
  {
   "titre": "L'Heure de vérité",
@@ -368,7 +388,8 @@
   "nom": "L'Heure de vérité",
   "image_infobox": null,
   "id": "tele-l-heure-de-verite",
-  "vues": 7498
+  "vues": 7498,
+  "remarque": ""
  },
  {
   "titre": "L'amour est dans le pré",
@@ -386,7 +407,8 @@
   "nom": "L'amour est dans le pré",
   "image_infobox": "Logo de L'amour-est-dans-le-pré.png",
   "id": "tele-l-amour-est-dans-le-pre",
-  "vues": 7392
+  "vues": 7392,
+  "remarque": ""
  },
  {
   "titre": "Club Dorothée",
@@ -404,7 +426,8 @@
   "nom": "Club Dorothée",
   "image_infobox": "ClubDo1992.svg",
   "id": "tele-club-dorothee",
-  "vues": 7252
+  "vues": 7252,
+  "remarque": ""
  },
  {
   "titre": "Mot de passe (jeu télévisé)",
@@ -422,14 +445,15 @@
   "nom": "Mot de passe",
   "image_infobox": "Ghw8PvjXYAACbN4.jpg",
   "id": "tele-mot-de-passe",
-  "vues": 7231
+  "vues": 7231,
+  "remarque": ""
  },
  {
   "titre": "Rendez-vous en terre inconnue",
   "q": "Q3425270",
   "desc": "émission de télévision française",
   "presentateur": "Frédéric Lopez (2004-2018 & 2025), Raphaël de Casabianca (2018-2024), Laury Thilleman (depuis 2025)",
-  "chaine": "drapeau France 2, drapeau La Trois",
+  "chaine": "France 2, La Trois",
   "debut": "2004",
   "genre": "Documentaire",
   "societe": "Société Européenne de Production (épisode 1 à 4), Adenium Productions (depuis l'épisode 5), Bonne Pioche (épisode 5 à 13)",
@@ -439,7 +463,8 @@
   "nom": "Rendez-vous en terre inconnue",
   "image_infobox": "Rendez-vous_en_terre_inconnue.png",
   "id": "tele-rendez-vous-en-terre-inconnue",
-  "vues": 6994
+  "vues": 6994,
+  "remarque": ""
  },
  {
   "titre": "Affaire conclue",
@@ -456,7 +481,8 @@
   "nom": "Affaire conclue",
   "image_infobox": "Affaire conclue logo 2017.png",
   "id": "tele-affaire-conclue",
-  "vues": 6870
+  "vues": 6870,
+  "remarque": ""
  },
  {
   "titre": "C'est pas sorcier",
@@ -473,7 +499,8 @@
   "nom": "C'est pas sorcier",
   "image_infobox": "C'estpassorcierLogo.jpg",
   "id": "tele-c-est-pas-sorcier",
-  "vues": 6034
+  "vues": 6034,
+  "remarque": ""
  },
  {
   "titre": "Touche pas à mon poste !",
@@ -491,14 +518,15 @@
   "nom": "Touche pas à mon poste !",
   "image_infobox": "Logo-tpmp-2021.png",
   "id": "tele-touche-pas-a-mon-poste",
-  "vues": 6016
+  "vues": 6016,
+  "remarque": ""
  },
  {
   "titre": "Un dimanche à la campagne (émission de télévision)",
   "q": "Q123501332",
   "desc": "émission de télévision française",
   "presentateur": "Frédéric Lopez",
-  "chaine": "drapeau France 2",
+  "chaine": "France 2",
   "debut": "2022",
   "genre": "Magazine",
   "statut": "en cours",
@@ -509,14 +537,15 @@
   "nom": "Un dimanche à la campagne",
   "image_infobox": "Un_dimanche_à_la_campagne.png",
   "id": "tele-un-dimanche-a-la-campagne",
-  "vues": 5950
+  "vues": 5950,
+  "remarque": ""
  },
  {
   "titre": "Les Guignols de l'info",
   "q": "Q1417739",
   "desc": "programme télévisé satirique français, de 1988 à 2018",
   "presentateur": "PPD (du 29 août 1988 à juin 2016 et la dernière, le 22 juin 2018), Anne Sinclair (de 1988 à 1989), Christine Ockrent (de 1989 à 1990), Harry Roselmack (de septembre 2010 à juin 2011) (vendredi uniquem",
-  "chaine": "drapeau Canal+ - drapeau drapeau BeTV",
+  "chaine": "Canal+ - BeTV",
   "debut": "1988",
   "fin": "2018",
   "genre": "Émission satirique",
@@ -527,7 +556,8 @@
   "nom": "Les Guignols de l'info",
   "image_infobox": "Les Guignols de l'Info Logo.png",
   "id": "tele-les-guignols-de-l-info",
-  "vues": 5822
+  "vues": 5822,
+  "remarque": ""
  },
  {
   "titre": "Secrets d'Histoire",
@@ -545,7 +575,8 @@
   "nom": "Secrets d'Histoire",
   "image_infobox": "Logo Secrets d'histoire (2017).svg",
   "id": "tele-secrets-d-histoire",
-  "vues": 5722
+  "vues": 5722,
+  "remarque": ""
  },
  {
   "titre": "La Roue de la fortune",
@@ -563,7 +594,8 @@
   "nom": "La Roue de la fortune",
   "image_infobox": "LA ROUE DE LA FORTUNE - 2025.png",
   "id": "tele-la-roue-de-la-fortune",
-  "vues": 5654
+  "vues": 5654,
+  "remarque": ""
  },
  {
   "titre": "The Voice Kids (France)",
@@ -580,7 +612,8 @@
   "nom": "The Voice Kids",
   "image_infobox": "TheVoiceKids2018.jpeg",
   "id": "tele-the-voice-kids",
-  "vues": 5462
+  "vues": 5462,
+  "remarque": ""
  },
  {
   "titre": "Quelle époque ! (émission de télévision)",
@@ -598,7 +631,8 @@
   "nom": "Quelle époque !",
   "image_infobox": "Quelle époque ! - logo.png",
   "id": "tele-quelle-epoque",
-  "vues": 5420
+  "vues": 5420,
+  "remarque": ""
  },
  {
   "titre": "Pyramide (jeu télévisé)",
@@ -616,7 +650,8 @@
   "nom": "Pyramide",
   "image_infobox": "Pyramide - Logo A2 (1991).png",
   "id": "tele-pyramide",
-  "vues": 5178
+  "vues": 5178,
+  "remarque": ""
  },
  {
   "titre": "Samedi d'en rire",
@@ -634,7 +669,8 @@
   "nom": "Samedi d'en rire",
   "image_infobox": null,
   "id": "tele-samedi-d-en-rire",
-  "vues": 5079
+  "vues": 5079,
+  "remarque": ""
  },
  {
   "titre": "On n'est pas couché",
@@ -652,7 +688,8 @@
   "nom": "On n'est pas couché",
   "image_infobox": "ONPC_(logo).png",
   "id": "tele-on-n-est-pas-couche",
-  "vues": 5077
+  "vues": 5077,
+  "remarque": ""
  },
  {
   "titre": "Télématin",
@@ -668,7 +705,8 @@
   "nom": "Télématin",
   "image_infobox": "Télématin.png",
   "id": "tele-telematin",
-  "vues": 4789
+  "vues": 4789,
+  "remarque": ""
  },
  {
   "titre": "Non élucidé",
@@ -686,14 +724,15 @@
   "nom": "Non élucidé",
   "image_infobox": "Non Elucidé logo.png",
   "id": "tele-non-elucide",
-  "vues": 4622
+  "vues": 4622,
+  "remarque": ""
  },
  {
   "titre": "Les Rencontres du Papotin",
   "q": "Q124724904",
   "desc": "émission de télévision française",
   "presentateur": "Julien Bancilhon (modérateur)",
-  "chaine": "drapeau France 2, drapeau La Une",
+  "chaine": "France 2, La Une",
   "debut": "2022",
   "genre": "Magazine",
   "statut": "En cours",
@@ -704,7 +743,8 @@
   "nom": "Les Rencontres du Papotin",
   "image_infobox": "Les Rencontres du Papotin.png",
   "id": "tele-les-rencontres-du-papotin",
-  "vues": 4600
+  "vues": 4600,
+  "remarque": ""
  },
  {
   "titre": "C à vous",
@@ -722,7 +762,8 @@
   "nom": "C à vous",
   "image_infobox": "Logo C à vous.svg",
   "id": "tele-c-a-vous",
-  "vues": 4506
+  "vues": 4506,
+  "remarque": ""
  },
  {
   "titre": "Strip-Tease (émission de télévision)",
@@ -740,7 +781,8 @@
   "nom": "Strip-Tease",
   "image_infobox": "StripTeaseFR3 Logo.png",
   "id": "tele-strip-tease",
-  "vues": 4486
+  "vues": 4486,
+  "remarque": ""
  },
  {
   "titre": "Nouvelle Star",
@@ -758,7 +800,8 @@
   "nom": "Nouvelle Star",
   "image_infobox": "Logo Nouvelle Star.png",
   "id": "tele-nouvelle-star",
-  "vues": 4470
+  "vues": 4470,
+  "remarque": ""
  },
  {
   "titre": "Des chiffres et des lettres",
@@ -776,14 +819,15 @@
   "nom": "Des chiffres et des lettres",
   "image_infobox": "Logo Des chiffres et des lettres 2016.png",
   "id": "tele-des-chiffres-et-des-lettres",
-  "vues": 4410
+  "vues": 4410,
+  "remarque": ""
  },
  {
   "titre": "Secret Story",
   "q": "Q13419757",
   "desc": "émission française de télé-réalité",
   "presentateur": "Christophe Beaugrand (saison 9 -), La Voix (saison 1 -)",
-  "chaine": "drapeau TF1 (2007-2014 et 2024: émission complète, 2015: hebdo, 2016-2017 et depuis 2025: hebdo de lancement), drapeau TFX (2024: after et rediffusion, 2025: émission complète, depuis 2026: rediffusio",
+  "chaine": "TF1 (2007-2014 et 2024: émission complète, 2015: hebdo, 2016-2017 et depuis 2025: hebdo de lancement), TFX (2024: after et rediffusion, 2025: émission complète, depuis 2026: rediffusion), [[TMC (chaîn",
   "debut": "2007",
   "genre": "Jeu télévisé, téléréalité",
   "statut": "En pause",
@@ -794,7 +838,8 @@
   "nom": "Secret Story",
   "image_infobox": "SecretStory2024-1.webp",
   "id": "tele-secret-story",
-  "vues": 4218
+  "vues": 4218,
+  "remarque": ""
  },
  {
   "titre": "Les Cinquante",
@@ -812,7 +857,8 @@
   "nom": "Les Cinquante",
   "image_infobox": "Les_Cinquante.png",
   "id": "tele-les-cinquante",
-  "vues": 4087
+  "vues": 4087,
+  "remarque": ""
  },
  {
   "titre": "Perdu de vue",
@@ -830,7 +876,8 @@
   "nom": "Perdu de vue",
   "image_infobox": "Perdu de vue TF1.svg",
   "id": "tele-perdu-de-vue",
-  "vues": 4056
+  "vues": 4056,
+  "remarque": ""
  },
  {
   "titre": "Mask Singer",
@@ -848,7 +895,8 @@
   "nom": "Mask Singer",
   "image_infobox": "Logo Mask Singer (saison 4).png",
   "id": "tele-mask-singer",
-  "vues": 4047
+  "vues": 4047,
+  "remarque": ""
  },
  {
   "titre": "Super Nanny",
@@ -866,14 +914,15 @@
   "nom": "Super Nanny",
   "image_infobox": "SuperNanny.png",
   "id": "tele-super-nanny",
-  "vues": 4044
+  "vues": 4044,
+  "remarque": ""
  },
  {
   "titre": "Pékin Express",
   "q": "Q18046240",
   "desc": "programme télévisé français",
   "presentateur": "Stéphane Rotenberg, (depuis la saison 1)",
-  "chaine": "drapeau M6, Gulli (rediffusion), drapeaudrapeau RTL Club",
+  "chaine": "M6, Gulli (rediffusion), RTL Club",
   "debut": "2006",
   "genre": "Téléréalité de compétition",
   "statut": "En cours de production",
@@ -884,7 +933,8 @@
   "nom": "Pékin Express",
   "image_infobox": "Pékin Express - Au royaume des dragons.png",
   "id": "tele-pekin-express",
-  "vues": 3945
+  "vues": 3945,
+  "remarque": ""
  },
  {
   "titre": "Au bout de l'enquête, la fin du crime parfait ?",
@@ -902,7 +952,8 @@
   "nom": "Au bout de l'enquête, la fin du crime parfait ?",
   "image_infobox": "Logo Au-bout-de-l'enquête.png",
   "id": "tele-au-bout-de-l-enquete-la-fin-du-crime-parfait",
-  "vues": 3898
+  "vues": 3898,
+  "remarque": ""
  },
  {
   "titre": "Intervilles",
@@ -920,7 +971,8 @@
   "nom": "Intervilles",
   "image_infobox": "INTERVILLES - 2025.png",
   "id": "tele-intervilles",
-  "vues": 3840
+  "vues": 3840,
+  "remarque": ""
  },
  {
   "titre": "100 % logique",
@@ -938,7 +990,8 @@
   "nom": "100 % logique",
   "image_infobox": "100%_logique.png",
   "id": "tele-100-logique",
-  "vues": 3808
+  "vues": 3808,
+  "remarque": ""
  },
  {
   "titre": "Y'a que la vérité qui compte",
@@ -955,7 +1008,8 @@
   "nom": "Y'a que la vérité qui compte",
   "image_infobox": null,
   "id": "tele-y-a-que-la-verite-qui-compte",
-  "vues": 3795
+  "vues": 3795,
+  "remarque": ""
  },
  {
   "titre": "La Villa des cœurs brisés",
@@ -973,14 +1027,15 @@
   "nom": "La Villa des cœurs brisés",
   "image_infobox": "Logo La-Villa-des-coeurs-brisés.png",
   "id": "tele-la-villa-des-coeurs-brises",
-  "vues": 3754
+  "vues": 3754,
+  "remarque": ""
  },
  {
   "titre": "Loups-garous (émission de télévision)",
   "q": "Q130883653",
   "desc": "émission de télévision",
   "presentateur": "Fary et Panayotis Pascot",
-  "chaine": "drapeau Canal+",
+  "chaine": "Canal+",
   "debut": "2024",
   "genre": "Jeu télévisé, Téléréalité, Divertissement",
   "societe": "JAAD Productions et Presque Prod",
@@ -990,7 +1045,8 @@
   "nom": "Loups-garous",
   "image_infobox": "Loups-Garous TV Logo.png",
   "id": "tele-loups-garous",
-  "vues": 3720
+  "vues": 3720,
+  "remarque": ""
  },
  {
   "titre": "Nouvelle École (émission de téléréalité)",
@@ -1008,7 +1064,8 @@
   "nom": "Nouvelle École",
   "image_infobox": "Nouvelle_école.png",
   "id": "tele-nouvelle-ecole",
-  "vues": 3660
+  "vues": 3660,
+  "remarque": ""
  },
  {
   "titre": "Top Chef",
@@ -1025,7 +1082,8 @@
   "nom": "Top Chef",
   "image_infobox": "Logo de Top-Chef.png",
   "id": "tele-top-chef",
-  "vues": 3611
+  "vues": 3611,
+  "remarque": ""
  },
  {
   "titre": "On n'demande qu'à en rire",
@@ -1043,7 +1101,8 @@
   "nom": "On n'demande qu'à en rire",
   "image_infobox": "On n'demande qu'à en rire logo.png",
   "id": "tele-on-n-demande-qu-a-en-rire",
-  "vues": 3534
+  "vues": 3534,
+  "remarque": ""
  },
  {
   "titre": "Questions pour un champion",
@@ -1061,7 +1120,8 @@
   "nom": "Questions pour un champion",
   "image_infobox": "Logo QPUC 2016.jpg",
   "id": "tele-questions-pour-un-champion",
-  "vues": 3508
+  "vues": 3508,
+  "remarque": ""
  },
  {
   "titre": "Bonjour ! La Matinale TF1",
@@ -1078,7 +1138,8 @@
   "nom": "Bonjour ! La Matinale TF1",
   "image_infobox": "Logo \"Bonjour La Matinale TF1\".png",
   "id": "tele-bonjour-la-matinale-tf1",
-  "vues": 3488
+  "vues": 3488,
+  "remarque": ""
  },
  {
   "titre": "Frenchie Shore",
@@ -1096,7 +1157,8 @@
   "nom": "Frenchie Shore",
   "image_infobox": "Frenchie Shore.png",
   "id": "tele-frenchie-shore",
-  "vues": 3424
+  "vues": 3424,
+  "remarque": ""
  },
  {
   "titre": "Échappées belles",
@@ -1114,7 +1176,8 @@
   "nom": "Échappées belles",
   "image_infobox": "Echappées belles.png",
   "id": "tele-echappees-belles",
-  "vues": 3360
+  "vues": 3360,
+  "remarque": ""
  },
  {
   "titre": "Taratata",
@@ -1131,7 +1194,8 @@
   "nom": "Taratata",
   "image_infobox": "TARATATA.svg",
   "id": "tele-taratata",
-  "vues": 3326
+  "vues": 3326,
+  "remarque": ""
  },
  {
   "titre": "Les Marseillais",
@@ -1148,7 +1212,8 @@
   "nom": "Les Marseillais",
   "image_infobox": "Logo Les-Marseillais.png",
   "id": "tele-les-marseillais",
-  "vues": 3264
+  "vues": 3264,
+  "remarque": ""
  },
  {
   "titre": "C dans l'air",
@@ -1165,7 +1230,8 @@
   "nom": "C dans l'air",
   "image_infobox": "Nouveau logo C Dans l'air 2019 (Reproduction personnelle).png",
   "id": "tele-c-dans-l-air",
-  "vues": 3234
+  "vues": 3234,
+  "remarque": ""
  },
  {
   "titre": "Silence, ça pousse !",
@@ -1183,7 +1249,8 @@
   "nom": "Silence, ça pousse !",
   "image_infobox": "Silence ca pousse 2010 logo.png",
   "id": "tele-silence-ca-pousse",
-  "vues": 3188
+  "vues": 3188,
+  "remarque": ""
  },
  {
   "titre": "Des trains pas comme les autres",
@@ -1200,7 +1267,8 @@
   "nom": "Des trains pas comme les autres",
   "image_infobox": "Logo Des trains pas comme les autres.svg",
   "id": "tele-des-trains-pas-comme-les-autres",
-  "vues": 3148
+  "vues": 3148,
+  "remarque": ""
  },
  {
   "titre": "L'Équipe du soir",
@@ -1217,7 +1285,8 @@
   "nom": "L'Équipe du soir",
   "image_infobox": "LEquipeDuSoir logo.png",
   "id": "tele-l-equipe-du-soir",
-  "vues": 3124
+  "vues": 3124,
+  "remarque": ""
  },
  {
   "titre": "Tout le monde a son mot à dire",
@@ -1235,7 +1304,8 @@
   "nom": "Tout le monde a son mot à dire",
   "image_infobox": "Logo de Tout-le-monde-a-son-mot-a-dire.png",
   "id": "tele-tout-le-monde-a-son-mot-a-dire",
-  "vues": 3075
+  "vues": 3075,
+  "remarque": ""
  },
  {
   "titre": "Le Bigdil",
@@ -1252,7 +1322,8 @@
   "nom": "Le Bigdil",
   "image_infobox": "BIGDIL 24.png",
   "id": "tele-le-bigdil",
-  "vues": 3064
+  "vues": 3064,
+  "remarque": ""
  },
  {
   "titre": "Vivement dimanche (émission de télévision)",
@@ -1270,7 +1341,8 @@
   "nom": "Vivement dimanche",
   "image_infobox": "Vivement dimanche logo 2011.png",
   "id": "tele-vivement-dimanche",
-  "vues": 3005
+  "vues": 3005,
+  "remarque": ""
  },
  {
   "titre": "Le Juste Prix",
@@ -1288,7 +1360,8 @@
   "nom": "Le Juste Prix",
   "image_infobox": "Logo Juste Prix 2024 (M6).png",
   "id": "tele-le-juste-prix",
-  "vues": 2901
+  "vues": 2901,
+  "remarque": ""
  },
  {
   "titre": "L'Île de la tentation",
@@ -1306,7 +1379,8 @@
   "nom": "L'Île de la tentation",
   "image_infobox": "L'île_de_la_tentation.jpg",
   "id": "tele-l-ile-de-la-tentation",
-  "vues": 2862
+  "vues": 2862,
+  "remarque": ""
  },
  {
   "titre": "Popstars (France)",
@@ -1322,7 +1396,8 @@
   "nom": "Popstars",
   "image_infobox": "Logo Popstars France 2024.png",
   "id": "tele-popstars",
-  "vues": 2849
+  "vues": 2849,
+  "remarque": ""
  },
  {
   "titre": "Loft Story (M6)",
@@ -1340,7 +1415,8 @@
   "nom": "Loft Story",
   "image_infobox": "Loft-story-logo-hd.jpg",
   "id": "tele-loft-story",
-  "vues": 2826
+  "vues": 2826,
+  "remarque": ""
  },
  {
   "titre": "Qui veut gagner des millions ?",
@@ -1358,7 +1434,8 @@
   "nom": "Qui veut gagner des millions ?",
   "image_infobox": "QuiVeutGagnerdesMillions2026.png",
   "id": "tele-qui-veut-gagner-des-millions",
-  "vues": 2743
+  "vues": 2743,
+  "remarque": ""
  },
  {
   "titre": "Les Minikeums",
@@ -1376,7 +1453,8 @@
   "nom": "Les Minikeums",
   "image_infobox": "Minikeums.JPG",
   "id": "tele-les-minikeums",
-  "vues": 2726
+  "vues": 2726,
+  "remarque": ""
  },
  {
   "titre": "Les Enfants de la télé (France)",
@@ -1394,7 +1472,8 @@
   "nom": "Les Enfants de la télé",
   "image_infobox": "Logo Les enfants de la télé (2025).webp",
   "id": "tele-les-enfants-de-la-tele",
-  "vues": 2725
+  "vues": 2725,
+  "remarque": ""
  },
  {
   "titre": "La Boîte à secrets",
@@ -1412,7 +1491,8 @@
   "nom": "La Boîte à secrets",
   "image_infobox": "Logo La Boîte à secrets.jpg",
   "id": "tele-la-boite-a-secrets",
-  "vues": 2676
+  "vues": 2676,
+  "remarque": ""
  },
  {
   "titre": "Vintage Mecanic",
@@ -1429,7 +1509,8 @@
   "nom": "Vintage Mecanic",
   "image_infobox": "Logo Vintage Mecanic.jpg",
   "id": "tele-vintage-mecanic",
-  "vues": 2665
+  "vues": 2665,
+  "remarque": ""
  },
  {
   "titre": "Crimes (émission de télévision)",
@@ -1447,7 +1528,8 @@
   "nom": "Crimes",
   "image_infobox": "Crimes logo.jpg",
   "id": "tele-crimes",
-  "vues": 2653
+  "vues": 2653,
+  "remarque": ""
  },
  {
   "titre": "Les Anges (émission de téléréalité)",
@@ -1465,7 +1547,8 @@
   "nom": "Les Anges",
   "image_infobox": null,
   "id": "tele-les-anges",
-  "vues": 2639
+  "vues": 2639,
+  "remarque": ""
  },
  {
   "titre": "Slam (jeu télévisé)",
@@ -1483,7 +1566,8 @@
   "nom": "Slam",
   "image_infobox": "LOGO-SLAM.png",
   "id": "tele-slam",
-  "vues": 2638
+  "vues": 2638,
+  "remarque": ""
  },
  {
   "titre": "L'Île aux enfants",
@@ -1500,7 +1584,8 @@
   "nom": "L'Île aux enfants",
   "image_infobox": "Casimir 20061112 Paris Jouets Collections.jpg",
   "id": "tele-l-ile-aux-enfants",
-  "vues": 2578
+  "vues": 2578,
+  "remarque": ""
  },
  {
   "titre": "La Trilogie du samedi",
@@ -1514,7 +1599,8 @@
   "nom": "La Trilogie du samedi",
   "image_infobox": null,
   "id": "tele-la-trilogie-du-samedi",
-  "vues": 2556
+  "vues": 2556,
+  "remarque": ""
  },
  {
   "titre": "L'École des fans (France)",
@@ -1531,7 +1617,8 @@
   "nom": "L'École des fans",
   "image_infobox": null,
   "id": "tele-l-ecole-des-fans",
-  "vues": 2538
+  "vues": 2538,
+  "remarque": ""
  },
  {
   "titre": "La Classe (émission de télévision)",
@@ -1549,7 +1636,8 @@
   "nom": "La Classe",
   "image_infobox": "Fabrice1978.jpg",
   "id": "tele-la-classe",
-  "vues": 2447
+  "vues": 2447,
+  "remarque": ""
  },
  {
   "titre": "Les Dossiers de l'écran",
@@ -1566,7 +1654,8 @@
   "nom": "Les Dossiers de l'écran",
   "image_infobox": null,
   "id": "tele-les-dossiers-de-l-ecran",
-  "vues": 2356
+  "vues": 2356,
+  "remarque": ""
  },
  {
   "titre": "Journal de 20 heures (France 2)",
@@ -1579,10 +1668,11 @@
   "fin": "",
   "type": "émission",
   "source": "emission de television",
-  "nom": "Journal de 20 heures",
+  "nom": "Journal de 20 heures (France 2)",
   "image_infobox": "Logo 20H France 2 (2026).png",
   "id": "tele-journal-de-20-heures",
-  "vues": 2348
+  "vues": 2348,
+  "remarque": ""
  },
  {
   "titre": "N'oubliez pas les paroles ! : Le tournoi des maestros",
@@ -1599,7 +1689,8 @@
   "nom": "N'oubliez pas les paroles ! : Le tournoi des maestros",
   "image_infobox": "N'oubliez pas les paroles logo 2013.png",
   "id": "tele-n-oubliez-pas-les-paroles-le-tournoi-des-maestros",
-  "vues": 2340
+  "vues": 2340,
+  "remarque": ""
  },
  {
   "titre": "28 minutes",
@@ -1617,7 +1708,8 @@
   "nom": "28 minutes",
   "image_infobox": "Logo_28_minutes.png",
   "id": "tele-28-minutes",
-  "vues": 2256
+  "vues": 2256,
+  "remarque": ""
  },
  {
   "titre": "Nulle part ailleurs",
@@ -1634,7 +1726,8 @@
   "nom": "Nulle part ailleurs",
   "image_infobox": "Nulle Part Ailleurs Logo.png",
   "id": "tele-nulle-part-ailleurs",
-  "vues": 2246
+  "vues": 2246,
+  "remarque": ""
  },
  {
   "titre": "Vendredi tout est permis avec Arthur",
@@ -1652,7 +1745,8 @@
   "nom": "Vendredi tout est permis avec Arthur",
   "image_infobox": "Vendredi tout est permis logo 2021.png",
   "id": "tele-vendredi-tout-est-permis-avec-arthur",
-  "vues": 2229
+  "vues": 2229,
+  "remarque": ""
  },
  {
   "titre": "In ze boîte",
@@ -1670,7 +1764,8 @@
   "nom": "In ze boîte",
   "image_infobox": "In ze boîte 2012.png",
   "id": "tele-in-ze-boite",
-  "vues": 2180
+  "vues": 2180,
+  "remarque": ""
  },
  {
   "titre": "After Foot",
@@ -1684,7 +1779,8 @@
   "nom": "After Foot",
   "image_infobox": "After-foot-logo-2023.svg",
   "id": "tele-after-foot",
-  "vues": 2179
+  "vues": 2179,
+  "remarque": ""
  },
  {
   "titre": "Le Jeu de la vérité (émission de télévision)",
@@ -1701,7 +1797,8 @@
   "nom": "Le Jeu de la vérité",
   "image_infobox": null,
   "id": "tele-le-jeu-de-la-verite",
-  "vues": 2148
+  "vues": 2148,
+  "remarque": ""
  },
  {
   "titre": "Le Grand Concours",
@@ -1719,7 +1816,8 @@
   "nom": "Le Grand Concours",
   "image_infobox": null,
   "id": "tele-le-grand-concours",
-  "vues": 2130
+  "vues": 2130,
+  "remarque": ""
  },
  {
   "titre": "Motus (jeu télévisé)",
@@ -1737,7 +1835,8 @@
   "nom": "Motus",
   "image_infobox": "Motus-Logo.jpg",
   "id": "tele-motus",
-  "vues": 2120
+  "vues": 2120,
+  "remarque": ""
  },
  {
   "titre": "Thalassa (émission de télévision)",
@@ -1754,7 +1853,8 @@
   "nom": "Thalassa",
   "image_infobox": "805c48ce-phpb2bhxp.png",
   "id": "tele-thalassa",
-  "vues": 2105
+  "vues": 2105,
+  "remarque": ""
  },
  {
   "titre": "Tournez manège !",
@@ -1772,7 +1872,8 @@
   "nom": "Tournez manège !",
   "image_infobox": null,
   "id": "tele-tournez-manege",
-  "vues": 2096
+  "vues": 2096,
+  "remarque": ""
  },
  {
   "titre": "Une famille en or",
@@ -1790,7 +1891,8 @@
   "nom": "Une famille en or",
   "image_infobox": "Une famille en or logo 2012.png",
   "id": "tele-une-famille-en-or",
-  "vues": 2082
+  "vues": 2082,
+  "remarque": ""
  },
  {
   "titre": "Drag Race France",
@@ -1808,7 +1910,8 @@
   "nom": "Drag Race France",
   "image_infobox": "DRFLogo.png",
   "id": "tele-drag-race-france",
-  "vues": 2060
+  "vues": 2060,
+  "remarque": ""
  },
  {
   "titre": "Téléthon en France",
@@ -1824,7 +1927,8 @@
   "nom": "Téléthon en France",
   "image_infobox": "AFM Telethon.svg",
   "id": "tele-telethon-en-france",
-  "vues": 1996
+  "vues": 1996,
+  "remarque": ""
  },
  {
   "titre": "On a tout essayé",
@@ -1842,7 +1946,8 @@
   "nom": "On a tout essayé",
   "image_infobox": "Onatoutessayé.jpg",
   "id": "tele-on-a-tout-essaye",
-  "vues": 1989
+  "vues": 1989,
+  "remarque": ""
  },
  {
   "titre": "Bienvenue chez nous",
@@ -1860,7 +1965,8 @@
   "nom": "Bienvenue chez nous",
   "image_infobox": "Logo Bienvenue chez nous.jpg",
   "id": "tele-bienvenue-chez-nous",
-  "vues": 1980
+  "vues": 1980,
+  "remarque": ""
  },
  {
   "titre": "Pascal, le grand frère",
@@ -1877,7 +1983,8 @@
   "nom": "Pascal, le grand frère",
   "image_infobox": null,
   "id": "tele-pascal-le-grand-frere",
-  "vues": 1938
+  "vues": 1938,
+  "remarque": ""
  },
  {
   "titre": "Zouzous",
@@ -1894,7 +2001,8 @@
   "nom": "Zouzous",
   "image_infobox": "Ensemble des logos Zouzous (2).png",
   "id": "tele-zouzous",
-  "vues": 1925
+  "vues": 1925,
+  "remarque": ""
  },
  {
   "titre": "Le Dessous des cartes",
@@ -1912,7 +2020,8 @@
   "nom": "Le Dessous des cartes",
   "image_infobox": "defaut 2.svg",
   "id": "tele-le-dessous-des-cartes",
-  "vues": 1890
+  "vues": 1890,
+  "remarque": ""
  },
  {
   "titre": "C politique",
@@ -1930,7 +2039,8 @@
   "nom": "C politique",
   "image_infobox": "C politique.png",
   "id": "tele-c-politique",
-  "vues": 1878
+  "vues": 1878,
+  "remarque": ""
  },
  {
   "titre": "Téléfoot",
@@ -1948,7 +2058,8 @@
   "nom": "Téléfoot",
   "image_infobox": "Telefoot-logo-2024.png",
   "id": "tele-telefoot",
-  "vues": 1869
+  "vues": 1869,
+  "remarque": ""
  },
  {
   "titre": "Le Bébête Show",
@@ -1966,7 +2077,8 @@
   "nom": "Le Bébête Show",
   "image_infobox": "Le Bébête show 0000.jpg",
   "id": "tele-le-bebete-show",
-  "vues": 1827
+  "vues": 1827,
+  "remarque": ""
  },
  {
   "titre": "Récré A2",
@@ -1984,7 +2096,8 @@
   "nom": "Récré A2",
   "image_infobox": "Récré A2.svg",
   "id": "tele-recre-a2",
-  "vues": 1790
+  "vues": 1790,
+  "remarque": ""
  },
  {
   "titre": "La Bataille : La Malédiction de l'île",
@@ -2002,7 +2115,8 @@
   "nom": "La Bataille : La Malédiction de l'île",
   "image_infobox": "Logo La Bataille.jpg",
   "id": "tele-la-bataille-la-malediction-de-l-ile",
-  "vues": 1779
+  "vues": 1779,
+  "remarque": ""
  },
  {
   "titre": "La Ferme Célébrités",
@@ -2018,7 +2132,8 @@
   "nom": "La Ferme Célébrités",
   "image_infobox": "Logo-la-ferme-3.jpg",
   "id": "tele-la-ferme-celebrites",
-  "vues": 1774
+  "vues": 1774,
+  "remarque": ""
  },
  {
   "titre": "J'irai dormir chez les Gaulois",
@@ -2036,14 +2151,15 @@
   "nom": "J'irai dormir chez les Gaulois",
   "image_infobox": null,
   "id": "tele-j-irai-dormir-chez-les-gaulois",
-  "vues": 1762
+  "vues": 1762,
+  "remarque": ""
  },
  {
   "titre": "Le Grand Journal",
   "q": "Q3223246",
   "desc": "émission de télévision française",
   "presentateur": "Michel Denisot (2004-2013), Daphné Bürki (coprésentatrice, 2012-2013), Antoine de Caunes (2013-2015), Maïtena Biraben (2015-2016), Victor Robert (2016-2017)",
-  "chaine": "drapeau Canal+, drapeau drapeau Be 1",
+  "chaine": "Canal+, Be 1",
   "debut": "2004",
   "fin": "2017",
   "genre": "Talk-show",
@@ -2054,7 +2170,8 @@
   "nom": "Le Grand Journal",
   "image_infobox": "LGJ 2015.jpg",
   "id": "tele-le-grand-journal",
-  "vues": 1754
+  "vues": 1754,
+  "remarque": ""
  },
  {
   "titre": "Cash Investigation",
@@ -2072,7 +2189,8 @@
   "nom": "Cash Investigation",
   "image_infobox": "Logo cash investigation.jpeg",
   "id": "tele-cash-investigation",
-  "vues": 1750
+  "vues": 1750,
+  "remarque": ""
  },
  {
   "titre": "La Carte aux trésors",
@@ -2090,7 +2208,8 @@
   "nom": "La Carte aux trésors",
   "image_infobox": "La carte aux trésors logo 2018.png",
   "id": "tele-la-carte-aux-tresors",
-  "vues": 1748
+  "vues": 1748,
+  "remarque": ""
  },
  {
   "titre": "C'est Canteloup",
@@ -2108,7 +2227,8 @@
   "nom": "C'est Canteloup",
   "image_infobox": "Logo C'est Canteloup.png",
   "id": "tele-c-est-canteloup",
-  "vues": 1743
+  "vues": 1743,
+  "remarque": ""
  },
  {
   "titre": "The Floor, à la conquête du sol",
@@ -2126,7 +2246,8 @@
   "nom": "The Floor, à la conquête du sol",
   "image_infobox": "The Floor, à la conquête du sol.png",
   "id": "tele-the-floor-a-la-conquete-du-sol",
-  "vues": 1740
+  "vues": 1740,
+  "remarque": ""
  },
  {
   "titre": "La Grande Librairie",
@@ -2144,7 +2265,8 @@
   "nom": "La Grande Librairie",
   "image_infobox": "Logo La Grande Librairie 2011.png",
   "id": "tele-la-grande-librairie",
-  "vues": 1734
+  "vues": 1734,
+  "remarque": ""
  },
  {
   "titre": "Complément d'enquête",
@@ -2162,7 +2284,8 @@
   "nom": "Complément d'enquête",
   "image_infobox": "Logo Complément d'Enquête 2.png",
   "id": "tele-complement-d-enquete",
-  "vues": 1732
+  "vues": 1732,
+  "remarque": ""
  },
  {
   "titre": "Wheeler Dealers France",
@@ -2180,7 +2303,8 @@
   "nom": "Wheeler Dealers France",
   "image_infobox": "Logo WDF France.jpg",
   "id": "tele-wheeler-dealers-france",
-  "vues": 1716
+  "vues": 1716,
+  "remarque": ""
  },
  {
   "titre": "Les Ch'tis",
@@ -2197,7 +2321,8 @@
   "nom": "Les Ch'tis",
   "image_infobox": null,
   "id": "tele-les-ch-tis",
-  "vues": 1710
+  "vues": 1710,
+  "remarque": ""
  },
  {
   "titre": "Ça va se savoir ! (émission de télévision)",
@@ -2214,7 +2339,8 @@
   "nom": "Ça va se savoir !",
   "image_infobox": "CVSS.gif",
   "id": "tele-ca-va-se-savoir",
-  "vues": 1709
+  "vues": 1709,
+  "remarque": ""
  },
  {
   "titre": "MasterChef (France)",
@@ -2231,7 +2357,8 @@
   "nom": "MasterChef",
   "image_infobox": null,
   "id": "tele-masterchef",
-  "vues": 1698
+  "vues": 1698,
+  "remarque": ""
  },
  {
   "titre": "La Dernière Séance (émission de télévision)",
@@ -2247,7 +2374,8 @@
   "nom": "La Dernière Séance",
   "image_infobox": "Palace cinéma beaumont.JPG",
   "id": "tele-la-derniere-seance",
-  "vues": 1690
+  "vues": 1690,
+  "remarque": ""
  },
  {
   "titre": "Tout le monde en parle (France)",
@@ -2265,7 +2393,8 @@
   "nom": "Tout le monde en parle",
   "image_infobox": null,
   "id": "tele-tout-le-monde-en-parle",
-  "vues": 1688
+  "vues": 1688,
+  "remarque": ""
  },
  {
   "titre": "Gym Tonic",
@@ -2280,7 +2409,8 @@
   "nom": "Gym Tonic",
   "image_infobox": null,
   "id": "tele-gym-tonic",
-  "vues": 1688
+  "vues": 1688,
+  "remarque": ""
  },
  {
   "titre": "Le Maillon faible",
@@ -2298,7 +2428,8 @@
   "nom": "Le Maillon faible",
   "image_infobox": "Logo Le Maillon Faible 2024.webp",
   "id": "tele-le-maillon-faible",
-  "vues": 1684
+  "vues": 1684,
+  "remarque": ""
  },
  {
   "titre": "Morning Live",
@@ -2314,7 +2445,8 @@
   "nom": "Morning Live",
   "image_infobox": "MorningLiveM6.jpg",
   "id": "tele-morning-live",
-  "vues": 1681
+  "vues": 1681,
+  "remarque": ""
  },
  {
   "titre": "Qui veut être mon associé ?",
@@ -2331,7 +2463,8 @@
   "nom": "Qui veut être mon associé ?",
   "image_infobox": "Logo Qui-veut-être-mon-associé.jpg",
   "id": "tele-qui-veut-etre-mon-associe",
-  "vues": 1662
+  "vues": 1662,
+  "remarque": ""
  },
  {
   "titre": "Les Visiteurs du mercredi",
@@ -2346,7 +2479,8 @@
   "nom": "Les Visiteurs du mercredi",
   "image_infobox": null,
   "id": "tele-les-visiteurs-du-mercredi",
-  "vues": 1644
+  "vues": 1644,
+  "remarque": ""
  },
  {
   "titre": "Money Drop",
@@ -2364,7 +2498,8 @@
   "nom": "Money Drop",
   "image_infobox": "Money drop logo.png",
   "id": "tele-money-drop",
-  "vues": 1630
+  "vues": 1630,
+  "remarque": ""
  },
  {
   "titre": "Les Z'amours",
@@ -2382,7 +2517,8 @@
   "nom": "Les Z'amours",
   "image_infobox": "Les Z'amours (logo).png",
   "id": "tele-les-z-amours",
-  "vues": 1624
+  "vues": 1624,
+  "remarque": ""
  },
  {
   "titre": "Ça peut vous arriver",
@@ -2396,7 +2532,8 @@
   "nom": "Ça peut vous arriver",
   "image_infobox": null,
   "id": "tele-ca-peut-vous-arriver",
-  "vues": 1610
+  "vues": 1610,
+  "remarque": ""
  },
  {
   "titre": "Le Petit Journal (émission de télévision)",
@@ -2413,7 +2550,8 @@
   "nom": "Le Petit Journal",
   "image_infobox": "Logo Petit Journal.jpg",
   "id": "tele-le-petit-journal",
-  "vues": 1584
+  "vues": 1584,
+  "remarque": ""
  },
  {
   "titre": "Chacun son tour (jeu télévisé)",
@@ -2431,13 +2569,14 @@
   "nom": "Chacun son tour",
   "image_infobox": "Logo Chacun son tour.png",
   "id": "tele-chacun-son-tour",
-  "vues": 1576
+  "vues": 1576,
+  "remarque": ""
  },
  {
   "titre": "Le Journal du hard",
   "q": "Q3223769",
   "desc": "",
-  "chaine": "- drapeau Canal+",
+  "chaine": "- Canal+",
   "debut": "1991",
   "genre": "Journal",
   "statut": "En cours",
@@ -2448,7 +2587,8 @@
   "nom": "Le Journal du hard",
   "image_infobox": null,
   "id": "tele-le-journal-du-hard",
-  "vues": 1527
+  "vues": 1527,
+  "remarque": ""
  },
  {
   "titre": "Le Mag de la santé",
@@ -2465,7 +2605,8 @@
   "nom": "Le Mag de la santé",
   "image_infobox": "Logo Le-Magazine-de-la-Santé.png",
   "id": "tele-le-mag-de-la-sante",
-  "vues": 1508
+  "vues": 1508,
+  "remarque": ""
  },
  {
   "titre": "KD2A",
@@ -2483,7 +2624,8 @@
   "nom": "KD2A",
   "image_infobox": "KD2AFrance2.jpg",
   "id": "tele-kd2a",
-  "vues": 1503
+  "vues": 1503,
+  "remarque": ""
  },
  {
   "titre": "L'Équipe de Greg",
@@ -2500,7 +2642,8 @@
   "nom": "L'Équipe de Greg",
   "image_infobox": "Logo L'Equipe de Greg.png",
   "id": "tele-l-equipe-de-greg",
-  "vues": 1495
+  "vues": 1495,
+  "remarque": ""
  },
  {
   "titre": "Le Jour où tout a basculé",
@@ -2518,7 +2661,8 @@
   "nom": "Le Jour où tout a basculé",
   "image_infobox": "Le Jour où tout a basculé logo.png",
   "id": "tele-le-jour-ou-tout-a-bascule",
-  "vues": 1479
+  "vues": 1479,
+  "remarque": ""
  },
  {
   "titre": "Turbo (émission de télévision)",
@@ -2535,7 +2679,8 @@
   "nom": "Turbo",
   "image_infobox": "Turbo-m6-logo.svg",
   "id": "tele-turbo",
-  "vues": 1478
+  "vues": 1478,
+  "remarque": ""
  },
  {
   "titre": "L'Agence (émission de télévision)",
@@ -2552,7 +2697,8 @@
   "nom": "L'Agence",
   "image_infobox": null,
   "id": "tele-l-agence",
-  "vues": 1476
+  "vues": 1476,
+  "remarque": ""
  },
  {
   "titre": "C'est toujours pas sorcier",
@@ -2568,7 +2714,8 @@
   "nom": "C'est toujours pas sorcier",
   "image_infobox": null,
   "id": "tele-c-est-toujours-pas-sorcier",
-  "vues": 1467
+  "vues": 1467,
+  "remarque": ""
  },
  {
   "titre": "Avis de recherche (émission de télévision)",
@@ -2586,7 +2733,8 @@
   "nom": "Avis de recherche",
   "image_infobox": null,
   "id": "tele-avis-de-recherche",
-  "vues": 1446
+  "vues": 1446,
+  "remarque": ""
  },
  {
   "titre": "Cinéma de minuit",
@@ -2603,7 +2751,8 @@
   "nom": "Cinéma de minuit",
   "image_infobox": null,
   "id": "tele-cinema-de-minuit",
-  "vues": 1442
+  "vues": 1442,
+  "remarque": ""
  },
  {
   "titre": "Ça cartoon",
@@ -2621,7 +2770,8 @@
   "nom": "Ça cartoon",
   "image_infobox": "Ca cartoon 2003.png",
   "id": "tele-ca-cartoon",
-  "vues": 1438
+  "vues": 1438,
+  "remarque": ""
  },
  {
   "titre": "À prendre ou à laisser (jeu télévisé)",
@@ -2638,7 +2788,8 @@
   "nom": "À prendre ou à laisser",
   "image_infobox": "APRENDREOUALAISSER-LOGO-2014.png",
   "id": "tele-a-prendre-ou-a-laisser",
-  "vues": 1428
+  "vues": 1428,
+  "remarque": ""
  },
  {
   "titre": "Top Gear France",
@@ -2655,7 +2806,8 @@
   "nom": "Top Gear France",
   "image_infobox": "TopGearFranceLogo.jpg",
   "id": "tele-top-gear-france",
-  "vues": 1418
+  "vues": 1418,
+  "remarque": ""
  },
  {
   "titre": "Burger Quiz",
@@ -2673,7 +2825,8 @@
   "nom": "Burger Quiz",
   "image_infobox": "Burger Quiz.png",
   "id": "tele-burger-quiz",
-  "vues": 1410
+  "vues": 1410,
+  "remarque": ""
  },
  {
   "titre": "Quatre mariages pour une lune de miel",
@@ -2691,7 +2844,8 @@
   "nom": "Quatre mariages pour une lune de miel",
   "image_infobox": "Logo 4 MPLM.jpg",
   "id": "tele-quatre-mariages-pour-une-lune-de-miel",
-  "vues": 1409
+  "vues": 1409,
+  "remarque": ""
  },
  {
   "titre": "N'oubliez pas votre brosse à dents",
@@ -2708,7 +2862,8 @@
   "nom": "N'oubliez pas votre brosse à dents",
   "image_infobox": "Logo N'oubliez pas votre brosse à dents.jpg",
   "id": "tele-n-oubliez-pas-votre-brosse-a-dents",
-  "vues": 1400
+  "vues": 1400,
+  "remarque": ""
  },
  {
   "titre": "Un dîner presque parfait",
@@ -2725,7 +2880,8 @@
   "nom": "Un dîner presque parfait",
   "image_infobox": "Un diner presque parfait 2008 logo.svg",
   "id": "tele-un-diner-presque-parfait",
-  "vues": 1394
+  "vues": 1394,
+  "remarque": ""
  },
  {
   "titre": "Journal de 20 heures (TF1)",
@@ -2738,10 +2894,11 @@
   "fin": "",
   "type": "émission",
   "source": "emission de television",
-  "nom": "Journal de 20 heures",
+  "nom": "Journal de 20 heures (TF1)",
   "image_infobox": "Logo LE20H TF1.png",
   "id": "tele-journal-de-20-heures-2",
-  "vues": 1380
+  "vues": 1380,
+  "remarque": ""
  },
  {
   "titre": "Champs-Élysées (émission de télévision)",
@@ -2757,7 +2914,8 @@
   "nom": "Champs-Élysées",
   "image_infobox": "Champs élysées 2012.jpg",
   "id": "tele-champs-elysees",
-  "vues": 1378
+  "vues": 1378,
+  "remarque": ""
  },
  {
   "titre": "Le Petit Rapporteur",
@@ -2775,7 +2933,8 @@
   "nom": "Le Petit Rapporteur",
   "image_infobox": "Petit rapporteur.png",
   "id": "tele-le-petit-rapporteur",
-  "vues": 1378
+  "vues": 1378,
+  "remarque": ""
  },
  {
   "titre": "La Revue de presse",
@@ -2792,7 +2951,8 @@
   "nom": "La Revue de presse",
   "image_infobox": "La Revue de presse logo.png",
   "id": "tele-la-revue-de-presse",
-  "vues": 1378
+  "vues": 1378,
+  "remarque": ""
  },
  {
   "titre": "Jamel Comedy Club",
@@ -2808,7 +2968,8 @@
   "nom": "Jamel Comedy Club",
   "image_infobox": "Logo actuel du Jamel Comedy Club.png",
   "id": "tele-jamel-comedy-club",
-  "vues": 1364
+  "vues": 1364,
+  "remarque": ""
  },
  {
   "titre": "Le Grand Échiquier (émission de télévision)",
@@ -2826,7 +2987,8 @@
   "nom": "Le Grand Échiquier",
   "image_infobox": null,
   "id": "tele-le-grand-echiquier",
-  "vues": 1350
+  "vues": 1350,
+  "remarque": ""
  },
  {
   "titre": "Des racines et des ailes",
@@ -2843,7 +3005,8 @@
   "nom": "Des racines et des ailes",
   "image_infobox": "Logo Des racines et des ailes.jpg",
   "id": "tele-des-racines-et-des-ailes",
-  "vues": 1316
+  "vues": 1316,
+  "remarque": ""
  },
  {
   "titre": "Voyage en cuisine",
@@ -2860,7 +3023,8 @@
   "nom": "Voyage en cuisine",
   "image_infobox": null,
   "id": "tele-voyage-en-cuisine",
-  "vues": 1307
+  "vues": 1307,
+  "remarque": ""
  },
  {
   "titre": "Tfou",
@@ -2877,7 +3041,8 @@
   "nom": "Tfou",
   "image_infobox": "Tfou-logo.png",
   "id": "tele-tfou",
-  "vues": 1306
+  "vues": 1306,
+  "remarque": ""
  },
  {
   "titre": "Les Jeux de 20 heures",
@@ -2894,7 +3059,8 @@
   "nom": "Les Jeux de 20 heures",
   "image_infobox": "Logo-Jeux-20h.png",
   "id": "tele-les-jeux-de-20-heures",
-  "vues": 1302
+  "vues": 1302,
+  "remarque": ""
  },
  {
   "titre": "Stade 2",
@@ -2912,7 +3078,8 @@
   "nom": "Stade 2",
   "image_infobox": "Stade 2 (depuis 2017).svg",
   "id": "tele-stade-2",
-  "vues": 1284
+  "vues": 1284,
+  "remarque": ""
  },
  {
   "titre": "Croque-vacances",
@@ -2929,7 +3096,8 @@
   "nom": "Croque-vacances",
   "image_infobox": null,
   "id": "tele-croque-vacances",
-  "vues": 1268
+  "vues": 1268,
+  "remarque": ""
  },
  {
   "titre": "La maison des Maternelles",
@@ -2947,7 +3115,8 @@
   "nom": "La maison des Maternelles",
   "image_infobox": "Logo les maternelles XXL.jpg",
   "id": "tele-la-maison-des-maternelles",
-  "vues": 1256
+  "vues": 1256,
+  "remarque": ""
  },
  {
   "titre": "Envoyé spécial",
@@ -2963,7 +3132,8 @@
   "nom": "Envoyé spécial",
   "image_infobox": "Envoyé Spécial logo.svg",
   "id": "tele-envoye-special",
-  "vues": 1255
+  "vues": 1255,
+  "remarque": ""
  },
  {
   "titre": "Action discrète",
@@ -2980,7 +3150,8 @@
   "nom": "Action discrète",
   "image_infobox": "Action-discrete.jpg",
   "id": "tele-action-discrete",
-  "vues": 1245
+  "vues": 1245,
+  "remarque": ""
  },
  {
   "titre": "Les Marseillais vs le Reste du monde",
@@ -2998,7 +3169,8 @@
   "nom": "Les Marseillais vs le Reste du monde",
   "image_infobox": null,
   "id": "tele-les-marseillais-vs-le-reste-du-monde",
-  "vues": 1236
+  "vues": 1236,
+  "remarque": ""
  },
  {
   "titre": "Journal de 13 heures (TF1)",
@@ -3011,10 +3183,11 @@
   "fin": "",
   "type": "émission",
   "source": "emission de television",
-  "nom": "Journal de 13 heures",
+  "nom": "Journal de 13 heures (TF1)",
   "image_infobox": "Logo LE13H TF1.png",
   "id": "tele-journal-de-13-heures",
-  "vues": 1194
+  "vues": 1194,
+  "remarque": ""
  },
  {
   "titre": "Attention à la marche !",
@@ -3032,7 +3205,8 @@
   "nom": "Attention à la marche !",
   "image_infobox": "Attention à la marche ! - Logo (2008-2010).png",
   "id": "tele-attention-a-la-marche",
-  "vues": 1186
+  "vues": 1186,
+  "remarque": ""
  },
  {
   "titre": "Une saison au zoo",
@@ -3049,7 +3223,8 @@
   "nom": "Une saison au zoo",
   "image_infobox": "Logo-saison-zoo-1.png",
   "id": "tele-une-saison-au-zoo",
-  "vues": 1178
+  "vues": 1178,
+  "remarque": ""
  },
  {
   "titre": "Pawn Stars, les rois des enchères",
@@ -3065,7 +3240,8 @@
   "nom": "Pawn Stars, les rois des enchères",
   "image_infobox": "Pawn Stars logo-large.png",
   "id": "tele-pawn-stars-les-rois-des-encheres",
-  "vues": 1164
+  "vues": 1164,
+  "remarque": ""
  },
  {
   "titre": "Sept à huit",
@@ -3083,7 +3259,8 @@
   "nom": "Sept à huit",
   "image_infobox": "Sept à huit - Logo FR.png",
   "id": "tele-sept-a-huit",
-  "vues": 1159
+  "vues": 1159,
+  "remarque": ""
  },
  {
   "titre": "Le Plus Grand Cabaret du monde",
@@ -3101,7 +3278,8 @@
   "nom": "Le Plus Grand Cabaret du monde",
   "image_infobox": "Le Plus Grand Cabaret du Monde.png",
   "id": "tele-le-plus-grand-cabaret-du-monde",
-  "vues": 1158
+  "vues": 1158,
+  "remarque": ""
  },
  {
   "titre": "Au théâtre ce soir",
@@ -3116,7 +3294,8 @@
   "nom": "Au théâtre ce soir",
   "image_infobox": null,
   "id": "tele-au-theatre-ce-soir",
-  "vues": 1156
+  "vues": 1156,
+  "remarque": ""
  },
  {
   "titre": "C'est mon choix",
@@ -3134,7 +3313,8 @@
   "nom": "C'est mon choix",
   "image_infobox": "C'est mon choix logo 2015.png",
   "id": "tele-c-est-mon-choix",
-  "vues": 1146
+  "vues": 1146,
+  "remarque": ""
  },
  {
   "titre": "La Piste aux étoiles",
@@ -3152,7 +3332,8 @@
   "nom": "La Piste aux étoiles",
   "image_infobox": "LogoPisteEtoiles.png",
   "id": "tele-la-piste-aux-etoiles",
-  "vues": 1145
+  "vues": 1145,
+  "remarque": ""
  },
  {
   "titre": "La Guerre des trônes : La Véritable Histoire de l'Europe",
@@ -3169,7 +3350,8 @@
   "nom": "La Guerre des trônes : La Véritable Histoire de l'Europe",
   "image_infobox": "La Guerre des trônes la veritable histoire de lEurope.png",
   "id": "tele-la-guerre-des-trones-la-veritable-histoire-de-l-europe",
-  "vues": 1145
+  "vues": 1145,
+  "remarque": ""
  },
  {
   "titre": "Le Pensionnat de Chavagnes",
@@ -3185,7 +3367,8 @@
   "nom": "Le Pensionnat de Chavagnes",
   "image_infobox": "Pensionnat-chavagnes.jpg",
   "id": "tele-le-pensionnat-de-chavagnes",
-  "vues": 1138
+  "vues": 1138,
+  "remarque": ""
  },
  {
   "titre": "Ça commence aujourd'hui (émission de télévision)",
@@ -3202,7 +3385,8 @@
   "nom": "Ça commence aujourd'hui",
   "image_infobox": "Ça commence aujourd'hui logo 2017.png",
   "id": "tele-ca-commence-aujourd-hui",
-  "vues": 1127
+  "vues": 1127,
+  "remarque": ""
  },
  {
   "titre": "1, rue Sésame",
@@ -3218,7 +3402,8 @@
   "nom": "1, rue Sésame",
   "image_infobox": null,
   "id": "tele-1-rue-sesame",
-  "vues": 1106
+  "vues": 1106,
+  "remarque": ""
  },
  {
   "titre": "Mariés au premier regard (France)",
@@ -3236,7 +3421,8 @@
   "nom": "Mariés au premier regard",
   "image_infobox": "Mariés au premier regard (France).png",
   "id": "tele-maries-au-premier-regard",
-  "vues": 1102
+  "vues": 1102,
+  "remarque": ""
  },
  {
   "titre": "Téléshopping",
@@ -3254,7 +3440,8 @@
   "nom": "Téléshopping",
   "image_infobox": "Téléshopping Logo 2020.png",
   "id": "tele-teleshopping",
-  "vues": 1100
+  "vues": 1100,
+  "remarque": ""
  },
  {
   "titre": "Temps X",
@@ -3271,7 +3458,8 @@
   "nom": "Temps X",
   "image_infobox": "PHOTOS IGOR GRICHKA.jpg",
   "id": "tele-temps-x",
-  "vues": 1099
+  "vues": 1099,
+  "remarque": ""
  },
  {
   "titre": "La Une est à vous",
@@ -3288,13 +3476,14 @@
   "nom": "La Une est à vous",
   "image_infobox": null,
   "id": "tele-la-une-est-a-vous",
-  "vues": 1099
+  "vues": 1099,
+  "remarque": ""
  },
  {
   "titre": "L'Académie des neuf",
   "q": "Q19404327",
   "desc": "",
-  "chaine": "drapeau Antenne 2 (1982-1987), drapeau NRJ 12 (2015), drapeau RTBF drapeau AB3 (2015-2016)",
+  "chaine": "Antenne 2 (1982-1987), NRJ 12 (2015), RTBF AB3 (2015-2016)",
   "debut": "1982",
   "fin": "1987",
   "genre": "Jeu télévisé",
@@ -3305,7 +3494,8 @@
   "nom": "L'Académie des neuf",
   "image_infobox": null,
   "id": "tele-l-academie-des-neuf",
-  "vues": 1096
+  "vues": 1096,
+  "remarque": ""
  },
  {
   "titre": "Vidéo Gag",
@@ -3323,7 +3513,8 @@
   "nom": "Vidéo Gag",
   "image_infobox": "Vidéo Gag.jpg",
   "id": "tele-video-gag",
-  "vues": 1075
+  "vues": 1075,
+  "remarque": ""
  },
  {
   "titre": "Petits secrets entre voisins",
@@ -3340,7 +3531,8 @@
   "nom": "Petits secrets entre voisins",
   "image_infobox": "Petits secrets entre voisins.png",
   "id": "tele-petits-secrets-entre-voisins",
-  "vues": 1063
+  "vues": 1063,
+  "remarque": ""
  },
  {
   "titre": "La Cuisine des mousquetaires",
@@ -3356,7 +3548,8 @@
   "nom": "La Cuisine des mousquetaires",
   "image_infobox": null,
   "id": "tele-la-cuisine-des-mousquetaires",
-  "vues": 1015
+  "vues": 1015,
+  "remarque": ""
  },
  {
   "titre": "La Séquence du spectateur",
@@ -3373,7 +3566,8 @@
   "nom": "La Séquence du spectateur",
   "image_infobox": "Sequencespectateur1.jpg",
   "id": "tele-la-sequence-du-spectateur",
-  "vues": 998
+  "vues": 998,
+  "remarque": ""
  },
  {
   "titre": "7 sur 7",
@@ -3390,7 +3584,8 @@
   "nom": "7 sur 7",
   "image_infobox": "Sept sur Sept 1997.svg",
   "id": "tele-7-sur-7",
-  "vues": 992
+  "vues": 992,
+  "remarque": ""
  },
  {
   "titre": "Nus et culottés",
@@ -3406,7 +3601,8 @@
   "nom": "Nus et culottés",
   "image_infobox": "Nus et cullotés logo.jpg",
   "id": "tele-nus-et-culottes",
-  "vues": 990
+  "vues": 990,
+  "remarque": ""
  },
  {
   "titre": "Collaro Show",
@@ -3423,7 +3619,8 @@
   "nom": "Collaro Show",
   "image_infobox": null,
   "id": "tele-collaro-show",
-  "vues": 989
+  "vues": 989,
+  "remarque": ""
  },
  {
   "titre": "Enquêtes criminelles : le magazine des faits divers",
@@ -3441,7 +3638,8 @@
   "nom": "Enquêtes criminelles : le magazine des faits divers",
   "image_infobox": "Enquêtes criminelles - le magazine des faits divers.png",
   "id": "tele-enquetes-criminelles-le-magazine-des-faits-divers",
-  "vues": 985
+  "vues": 985,
+  "remarque": ""
  },
  {
   "titre": "Appel à témoins",
@@ -3459,7 +3657,8 @@
   "nom": "Appel à témoins",
   "image_infobox": "Logo Appel à témoins.png",
   "id": "tele-appel-a-temoins",
-  "vues": 980
+  "vues": 980,
+  "remarque": ""
  },
  {
   "titre": "Automoto (émission de télévision)",
@@ -3476,7 +3675,8 @@
   "nom": "Automoto",
   "image_infobox": "Logo Automoto 2018.jpg",
   "id": "tele-automoto",
-  "vues": 979
+  "vues": 979,
+  "remarque": ""
  },
  {
   "titre": "La Meilleure Boulangerie de France",
@@ -3494,7 +3694,8 @@
   "nom": "La Meilleure Boulangerie de France",
   "image_infobox": "Logo La-Meilleure-Boulangerie-de-France.png",
   "id": "tele-la-meilleure-boulangerie-de-france",
-  "vues": 978
+  "vues": 978,
+  "remarque": ""
  },
  {
   "titre": "Coucou c'est nous !",
@@ -3511,7 +3712,8 @@
   "nom": "Coucou c'est nous !",
   "image_infobox": "Logo Coucou c'est nous !.jpeg",
   "id": "tele-coucou-c-est-nous",
-  "vues": 964
+  "vues": 964,
+  "remarque": ""
  },
  {
   "titre": "Le Grand Concours des animateurs",
@@ -3529,7 +3731,8 @@
   "nom": "Le Grand Concours des animateurs",
   "image_infobox": "Logo Le-Grand-Concours-des-Animateurs.png",
   "id": "tele-le-grand-concours-des-animateurs",
-  "vues": 958
+  "vues": 958,
+  "remarque": ""
  },
  {
   "titre": "Alerte à l'hôtel : 30 jours pour tout relancer",
@@ -3547,7 +3750,8 @@
   "nom": "Alerte à l'hôtel : 30 jours pour tout relancer",
   "image_infobox": null,
   "id": "tele-alerte-a-l-hotel-30-jours-pour-tout-relancer",
-  "vues": 958
+  "vues": 958,
+  "remarque": ""
  },
  {
   "titre": "Numéro un (émission de télévision)",
@@ -3562,7 +3766,8 @@
   "nom": "Numéro un",
   "image_infobox": null,
   "id": "tele-numero-un",
-  "vues": 956
+  "vues": 956,
+  "remarque": ""
  },
  {
   "titre": "Apostrophes",
@@ -3579,7 +3784,8 @@
   "nom": "Apostrophes",
   "image_infobox": null,
   "id": "tele-apostrophes",
-  "vues": 928
+  "vues": 928,
+  "remarque": ""
  },
  {
   "titre": "Les Reines de la route",
@@ -3595,7 +3801,8 @@
   "nom": "Les Reines de la route",
   "image_infobox": null,
   "id": "tele-les-reines-de-la-route",
-  "vues": 918
+  "vues": 918,
+  "remarque": ""
  },
  {
   "titre": "Cauchemar à l'hôtel",
@@ -3613,7 +3820,8 @@
   "nom": "Cauchemar à l'hôtel",
   "image_infobox": null,
   "id": "tele-cauchemar-a-l-hotel",
-  "vues": 917
+  "vues": 917,
+  "remarque": ""
  },
  {
   "titre": "M6 Kid",
@@ -3629,7 +3837,8 @@
   "nom": "M6 Kid",
   "image_infobox": "M6 Kid logo 2022.png",
   "id": "tele-m6-kid",
-  "vues": 914
+  "vues": 914,
+  "remarque": ""
  },
  {
   "titre": "Jeux sans frontières",
@@ -3645,7 +3854,8 @@
   "nom": "Jeux sans frontières",
   "image_infobox": "GuyLux-1970-crayon.png",
   "id": "tele-jeux-sans-frontieres",
-  "vues": 906
+  "vues": 906,
+  "remarque": ""
  },
  {
   "titre": "Ludo (émission de télévision)",
@@ -3662,7 +3872,8 @@
   "nom": "Ludo",
   "image_infobox": "Ludo logo 2018.png",
   "id": "tele-ludo",
-  "vues": 902
+  "vues": 902,
+  "remarque": ""
  },
  {
   "titre": "Le Théâtre de Bouvard",
@@ -3680,7 +3891,8 @@
   "nom": "Le Théâtre de Bouvard",
   "image_infobox": "LeThéâtredeBouvardLogo.jpg",
   "id": "tele-le-theatre-de-bouvard",
-  "vues": 900
+  "vues": 900,
+  "remarque": ""
  },
  {
   "titre": "Laissez-vous guider",
@@ -3697,7 +3909,8 @@
   "nom": "Laissez-vous guider",
   "image_infobox": "Logo Laissez-vous guider.png",
   "id": "tele-laissez-vous-guider",
-  "vues": 900
+  "vues": 900,
+  "remarque": ""
  },
  {
   "titre": "Les Enfants du rock",
@@ -3714,7 +3927,8 @@
   "nom": "Les Enfants du rock",
   "image_infobox": "Logotype-Les-Enfants-du-Rock-Robial.jpg",
   "id": "tele-les-enfants-du-rock",
-  "vues": 896
+  "vues": 896,
+  "remarque": ""
  },
  {
   "titre": "La Méthode Cauet",
@@ -3731,7 +3945,8 @@
   "nom": "La Méthode Cauet",
   "image_infobox": null,
   "id": "tele-la-methode-cauet",
-  "vues": 892
+  "vues": 892,
+  "remarque": ""
  },
  {
   "titre": "Mon incroyable fiancé",
@@ -3749,7 +3964,8 @@
   "nom": "Mon incroyable fiancé",
   "image_infobox": "Incroyablefiance.jpg",
   "id": "tele-mon-incroyable-fiance",
-  "vues": 885
+  "vues": 885,
+  "remarque": ""
  },
  {
   "titre": "Le Village préféré des Français",
@@ -3766,7 +3982,8 @@
   "nom": "Le Village préféré des Français",
   "image_infobox": "Lvpdf logo.png",
   "id": "tele-le-village-prefere-des-francais",
-  "vues": 884
+  "vues": 884,
+  "remarque": ""
  },
  {
   "titre": "Recherche appartement ou maison",
@@ -3784,7 +4001,8 @@
   "nom": "Recherche appartement ou maison",
   "image_infobox": "Logo Recherche-appartement-ou-maison.png",
   "id": "tele-recherche-appartement-ou-maison",
-  "vues": 880
+  "vues": 880,
+  "remarque": ""
  },
  {
   "titre": "Greg le millionnaire",
@@ -3802,7 +4020,8 @@
   "nom": "Greg le millionnaire",
   "image_infobox": null,
   "id": "tele-greg-le-millionnaire",
-  "vues": 875
+  "vues": 875,
+  "remarque": ""
  },
  {
   "titre": "Hugo Délire",
@@ -3819,7 +4038,8 @@
   "nom": "Hugo Délire",
   "image_infobox": null,
   "id": "tele-hugo-delire",
-  "vues": 866
+  "vues": 866,
+  "remarque": ""
  },
  {
   "titre": "Ciel, mon mardi !",
@@ -3837,7 +4057,8 @@
   "nom": "Ciel, mon mardi !",
   "image_infobox": null,
   "id": "tele-ciel-mon-mardi",
-  "vues": 866
+  "vues": 866,
+  "remarque": ""
  },
  {
   "titre": "Météo à la carte",
@@ -3854,7 +4075,8 @@
   "nom": "Météo à la carte",
   "image_infobox": "Météo à la carte logo 2012.png",
   "id": "tele-meteo-a-la-carte",
-  "vues": 865
+  "vues": 865,
+  "remarque": ""
  },
  {
   "titre": "Les Pouvoirs extraordinaires du corps humain",
@@ -3872,7 +4094,8 @@
   "nom": "Les Pouvoirs extraordinaires du corps humain",
   "image_infobox": "Logo Les Pouvoirs du corps humain.svg",
   "id": "tele-les-pouvoirs-extraordinaires-du-corps-humain",
-  "vues": 856
+  "vues": 856,
+  "remarque": ""
  },
  {
   "titre": "Droit de réponse (émission de télévision)",
@@ -3889,7 +4112,8 @@
   "nom": "Droit de réponse",
   "image_infobox": null,
   "id": "tele-droit-de-reponse",
-  "vues": 855
+  "vues": 855,
+  "remarque": ""
  },
  {
   "titre": "Cocoricocoboy",
@@ -3905,7 +4129,8 @@
   "nom": "Cocoricocoboy",
   "image_infobox": null,
   "id": "tele-cocoricocoboy",
-  "vues": 854
+  "vues": 854,
+  "remarque": ""
  },
  {
   "titre": "Frou-frou (émission de télévision)",
@@ -3923,7 +4148,8 @@
   "nom": "Frou-frou",
   "image_infobox": null,
   "id": "tele-frou-frou",
-  "vues": 852
+  "vues": 852,
+  "remarque": ""
  },
  {
   "titre": "Tous ensemble",
@@ -3941,7 +4167,8 @@
   "nom": "Tous ensemble",
   "image_infobox": null,
   "id": "tele-tous-ensemble",
-  "vues": 836
+  "vues": 836,
+  "remarque": ""
  },
  {
   "titre": "50 minutes inside",
@@ -3958,7 +4185,8 @@
   "nom": "50 minutes inside",
   "image_infobox": "50INS.jpeg",
   "id": "tele-50-minutes-inside",
-  "vues": 834
+  "vues": 834,
+  "remarque": ""
  },
  {
   "titre": "Graines de star",
@@ -3976,7 +4204,8 @@
   "nom": "Graines de star",
   "image_infobox": null,
   "id": "tele-graines-de-star",
-  "vues": 834
+  "vues": 834,
+  "remarque": ""
  },
  {
   "titre": "Ninja Warrior : Le Parcours des héros",
@@ -3994,7 +4223,8 @@
   "nom": "Ninja Warrior : Le Parcours des héros",
   "image_infobox": "Ninja-warriors-logo.jpg",
   "id": "tele-ninja-warrior-le-parcours-des-heros",
-  "vues": 833
+  "vues": 833,
+  "remarque": ""
  },
  {
   "titre": "D&CO",
@@ -4012,7 +4242,8 @@
   "nom": "D&CO",
   "image_infobox": "Logo-deco-emission-M6.png",
   "id": "tele-d-co",
-  "vues": 826
+  "vues": 826,
+  "remarque": ""
  },
  {
   "titre": "On est en direct",
@@ -4030,7 +4261,8 @@
   "nom": "On est en direct",
   "image_infobox": "On est en direct - logo.jpg",
   "id": "tele-on-est-en-direct",
-  "vues": 824
+  "vues": 824,
+  "remarque": ""
  },
  {
   "titre": "Vis ma vie",
@@ -4047,7 +4279,8 @@
   "nom": "Vis ma vie",
   "image_infobox": null,
   "id": "tele-vis-ma-vie",
-  "vues": 822
+  "vues": 822,
+  "remarque": ""
  },
  {
   "titre": "Mystères (émission de télévision)",
@@ -4065,7 +4298,8 @@
   "nom": "Mystères",
   "image_infobox": null,
   "id": "tele-mysteres",
-  "vues": 820
+  "vues": 820,
+  "remarque": ""
  },
  {
   "titre": "La Vie secrète des chats",
@@ -4083,7 +4317,8 @@
   "nom": "La Vie secrète des chats",
   "image_infobox": "La vie secrète des chats - logo.png",
   "id": "tele-la-vie-secrete-des-chats",
-  "vues": 820
+  "vues": 820,
+  "remarque": ""
  },
  {
   "titre": "Le 1945",
@@ -4099,7 +4334,8 @@
   "nom": "Le 1945",
   "image_infobox": "LE1945 2014 Blue2023 Remake.png",
   "id": "tele-le-1945",
-  "vues": 820
+  "vues": 820,
+  "remarque": ""
  },
  {
   "titre": "Vu (émission de télévision)",
@@ -4116,7 +4352,8 @@
   "nom": "Vu",
   "image_infobox": "Vu 2019.jpg",
   "id": "tele-vu",
-  "vues": 816
+  "vues": 816,
+  "remarque": ""
  },
  {
   "titre": "Fa si la chanter",
@@ -4134,7 +4371,8 @@
   "nom": "Fa si la chanter",
   "image_infobox": null,
   "id": "tele-fa-si-la-chanter",
-  "vues": 814
+  "vues": 814,
+  "remarque": ""
  },
  {
   "titre": "Zone interdite (émission de télévision)",
@@ -4151,7 +4389,8 @@
   "nom": "Zone interdite",
   "image_infobox": "Zone interdite 2014.jpg",
   "id": "tele-zone-interdite",
-  "vues": 805
+  "vues": 805,
+  "remarque": ""
  },
  {
   "titre": "E=M6",
@@ -4169,7 +4408,8 @@
   "nom": "E=M6",
   "image_infobox": "Logo e=m6.jpg",
   "id": "tele-e-m6",
-  "vues": 800
+  "vues": 800,
+  "remarque": ""
  },
  {
   "titre": "Union libre (émission de télévision)",
@@ -4187,7 +4427,8 @@
   "nom": "Union libre",
   "image_infobox": null,
   "id": "tele-union-libre",
-  "vues": 794
+  "vues": 794,
+  "remarque": ""
  },
  {
   "titre": "The Island (émission de télévision)",
@@ -4205,7 +4446,8 @@
   "nom": "The Island",
   "image_infobox": "Logo The Island Célébriés M6.png",
   "id": "tele-the-island",
-  "vues": 776
+  "vues": 776,
+  "remarque": ""
  },
  {
   "titre": "Comment ça va bien !",
@@ -4223,7 +4465,8 @@
   "nom": "Comment ça va bien !",
   "image_infobox": "Logo Comment ça va bien 2015 1.svg",
   "id": "tele-comment-ca-va-bien",
-  "vues": 775
+  "vues": 775,
+  "remarque": ""
  },
  {
   "titre": "Face à l'info",
@@ -4240,7 +4483,8 @@
   "nom": "Face à l'info",
   "image_infobox": "FACEALINFO-2019.svg",
   "id": "tele-face-a-l-info",
-  "vues": 770
+  "vues": 770,
+  "remarque": ""
  },
  {
   "titre": "Journal de 13 heures (France 2)",
@@ -4253,10 +4497,11 @@
   "fin": "",
   "type": "émission",
   "source": "emission de television",
-  "nom": "Journal de 13 heures",
+  "nom": "Journal de 13 heures (France 2)",
   "image_infobox": "Logo 13H France 2 (2026).png",
   "id": "tele-journal-de-13-heures-2",
-  "vues": 764
+  "vues": 764,
+  "remarque": ""
  },
  {
   "titre": "Sacrée Soirée",
@@ -4274,7 +4519,8 @@
   "nom": "Sacrée Soirée",
   "image_infobox": "Sacrée Soirée TF1.png",
   "id": "tele-sacree-soiree",
-  "vues": 760
+  "vues": 760,
+  "remarque": ""
  },
  {
   "titre": "Restons zen",
@@ -4291,7 +4537,8 @@
   "nom": "Restons zen",
   "image_infobox": "Restons Zen.jpg",
   "id": "tele-restons-zen",
-  "vues": 760
+  "vues": 760,
+  "remarque": ""
  },
  {
   "titre": "Canal Football Club",
@@ -4309,7 +4556,8 @@
   "nom": "Canal Football Club",
   "image_infobox": "Logo Canal Football Club 2022.png",
   "id": "tele-canal-football-club",
-  "vues": 760
+  "vues": 760,
+  "remarque": ""
  },
  {
   "titre": "Seul face à la nature",
@@ -4327,7 +4575,8 @@
   "nom": "Seul face à la nature",
   "image_infobox": null,
   "id": "tele-seul-face-a-la-nature",
-  "vues": 760
+  "vues": 760,
+  "remarque": ""
  },
  {
   "titre": "Le Quiz des Champions",
@@ -4345,7 +4594,8 @@
   "nom": "Le Quiz des Champions",
   "image_infobox": null,
   "id": "tele-le-quiz-des-champions",
-  "vues": 752
+  "vues": 752,
+  "remarque": ""
  },
  {
   "titre": "Capital (émission de télévision)",
@@ -4363,7 +4613,8 @@
   "nom": "Capital",
   "image_infobox": "Capital logo.jpg",
   "id": "tele-capital",
-  "vues": 736
+  "vues": 736,
+  "remarque": ""
  },
  {
   "titre": "Le Monde de Jamy",
@@ -4381,7 +4632,8 @@
   "nom": "Le Monde de Jamy",
   "image_infobox": "Logo Le Monde de Jamy 2.png",
   "id": "tele-le-monde-de-jamy",
-  "vues": 731
+  "vues": 731,
+  "remarque": ""
  },
  {
   "titre": "Co-Co Boy",
@@ -4398,7 +4650,8 @@
   "nom": "Co-Co Boy",
   "image_infobox": null,
   "id": "tele-co-co-boy",
-  "vues": 727
+  "vues": 727,
+  "remarque": ""
  },
  {
   "titre": "La Télé des Inconnus",
@@ -4414,7 +4667,8 @@
   "nom": "La Télé des Inconnus",
   "image_infobox": "Logo La Télé des Inconnus.png",
   "id": "tele-la-tele-des-inconnus",
-  "vues": 724
+  "vues": 724,
+  "remarque": ""
  },
  {
   "titre": "Message à caractère informatif",
@@ -4427,7 +4681,8 @@
   "nom": "Message à caractère informatif",
   "image_infobox": "Capture MACI1.png",
   "id": "tele-message-a-caractere-informatif",
-  "vues": 722
+  "vues": 722,
+  "remarque": ""
  },
  {
   "titre": "Opération séduction aux Caraïbes",
@@ -4444,7 +4699,8 @@
   "nom": "Opération séduction aux Caraïbes",
   "image_infobox": null,
   "id": "tele-operation-seduction-aux-caraibes",
-  "vues": 721
+  "vues": 721,
+  "remarque": ""
  },
  {
   "titre": "Ça se discute",
@@ -4462,7 +4718,8 @@
   "nom": "Ça se discute",
   "image_infobox": "CasediscuteFrance2.jpg",
   "id": "tele-ca-se-discute",
-  "vues": 719
+  "vues": 719,
+  "remarque": ""
  },
  {
   "titre": "Arte Journal",
@@ -4479,7 +4736,8 @@
   "nom": "Arte Journal",
   "image_infobox": "Logo Arte Journal (2018).jpg",
   "id": "tele-arte-journal",
-  "vues": 715
+  "vues": 715,
+  "remarque": ""
  },
  {
   "titre": "La Nuit des héros",
@@ -4497,14 +4755,15 @@
   "nom": "La Nuit des héros",
   "image_infobox": null,
   "id": "tele-la-nuit-des-heros",
-  "vues": 714
+  "vues": 714,
+  "remarque": ""
  },
  {
   "titre": "La Chasse aux trésors",
   "q": "Q142154230",
   "desc": "",
   "presentateur": "Philippe Gildas (1981-1982), Jean Lanzi (1982), Didier Lecat (1982-1984)",
-  "chaine": "drapeau Antenne 2, drapeau Radio-Canada, drapeau RTBF1, drapeau RTL Télé Luxembourg, drapeau RTL Télévision, drapeau TMC, drapeau TSR",
+  "chaine": "Antenne 2, Radio-Canada, RTBF1, RTL Télé Luxembourg, RTL Télévision, TMC, TSR",
   "debut": "1981",
   "fin": "1984",
   "genre": "Jeu télévisé",
@@ -4513,7 +4772,8 @@
   "nom": "La Chasse aux trésors",
   "image_infobox": "Treasure Hunt - geograph.org.uk - 89115.jpg",
   "id": "tele-la-chasse-aux-tresors",
-  "vues": 708
+  "vues": 708,
+  "remarque": ""
  },
  {
   "titre": "Que le meilleur gagne",
@@ -4531,7 +4791,8 @@
   "nom": "Que le meilleur gagne",
   "image_infobox": "Que le meilleur gagne logo 2012.png",
   "id": "tele-que-le-meilleur-gagne",
-  "vues": 706
+  "vues": 706,
+  "remarque": ""
  },
  {
   "titre": "Nice People",
@@ -4549,7 +4810,8 @@
   "nom": "Nice People",
   "image_infobox": null,
   "id": "tele-nice-people",
-  "vues": 705
+  "vues": 705,
+  "remarque": ""
  },
  {
   "titre": "Prodiges",
@@ -4567,7 +4829,8 @@
   "nom": "Prodiges",
   "image_infobox": "Logo Prodiges.png",
   "id": "tele-prodiges",
-  "vues": 702
+  "vues": 702,
+  "remarque": ""
  },
  {
   "titre": "Hit Machine",
@@ -4585,7 +4848,8 @@
   "nom": "Hit Machine",
   "image_infobox": "Hit Machine Logo Corporate par Gédéon.png",
   "id": "tele-hit-machine",
-  "vues": 698
+  "vues": 698,
+  "remarque": ""
  },
  {
   "titre": "Sans aucun doute",
@@ -4603,7 +4867,8 @@
   "nom": "Sans aucun doute",
   "image_infobox": "LogoSAD 2013.jpg",
   "id": "tele-sans-aucun-doute",
-  "vues": 692
+  "vues": 692,
+  "remarque": ""
  },
  {
   "titre": "Destination X : sauront-ils se repérer ?",
@@ -4621,7 +4886,8 @@
   "nom": "Destination X : sauront-ils se repérer ?",
   "image_infobox": "Logo Destination X.png",
   "id": "tele-destination-x-sauront-ils-se-reperer",
-  "vues": 681
+  "vues": 681,
+  "remarque": ""
  },
  {
   "titre": "Surprise sur prise !",
@@ -4639,7 +4905,8 @@
   "nom": "Surprise sur prise !",
   "image_infobox": null,
   "id": "tele-surprise-sur-prise",
-  "vues": 675
+  "vues": 675,
+  "remarque": ""
  },
  {
   "titre": "Bachelor, le gentleman célibataire",
@@ -4655,7 +4922,8 @@
   "nom": "Bachelor, le gentleman célibataire",
   "image_infobox": "BachelorM6.jpg",
   "id": "tele-bachelor-le-gentleman-celibataire",
-  "vues": 673
+  "vues": 673,
+  "remarque": ""
  },
  {
   "titre": "H.I.P. H.O.P.",
@@ -4672,7 +4940,8 @@
   "nom": "H.I.P. H.O.P.",
   "image_infobox": null,
   "id": "tele-h-i-p-h-o-p",
-  "vues": 670
+  "vues": 670,
+  "remarque": ""
  },
  {
   "titre": "Les Nuls, l'émission",
@@ -4689,7 +4958,8 @@
   "nom": "Les Nuls, l'émission",
   "image_infobox": null,
   "id": "tele-les-nuls-l-emission",
-  "vues": 666
+  "vues": 666,
+  "remarque": ""
  },
  {
   "titre": "Dimanche Martin",
@@ -4706,7 +4976,8 @@
   "nom": "Dimanche Martin",
   "image_infobox": null,
   "id": "tele-dimanche-martin",
-  "vues": 654
+  "vues": 654,
+  "remarque": ""
  },
  {
   "titre": "On ne peut pas plaire à tout le monde",
@@ -4722,7 +4993,8 @@
   "nom": "On ne peut pas plaire à tout le monde",
   "image_infobox": "Onnepeutpasplaireàtoutlemonde.jpg",
   "id": "tele-on-ne-peut-pas-plaire-a-tout-le-monde",
-  "vues": 651
+  "vues": 651,
+  "remarque": ""
  },
  {
   "titre": "The Circle France",
@@ -4737,7 +5009,8 @@
   "nom": "The Circle France",
   "image_infobox": "Logo The-Circle-Game (France).jpeg",
   "id": "tele-the-circle-france",
-  "vues": 648
+  "vues": 648,
+  "remarque": ""
  },
  {
   "titre": "TF!",
@@ -4754,7 +5027,8 @@
   "nom": "TF!",
   "image_infobox": "TF 2001.png",
   "id": "tele-tf",
-  "vues": 648
+  "vues": 648,
+  "remarque": ""
  },
  {
   "titre": "Clique (émission de télévision)",
@@ -4772,7 +5046,8 @@
   "nom": "Clique",
   "image_infobox": "Clique (émission de télévision).png",
   "id": "tele-clique",
-  "vues": 644
+  "vues": 644,
+  "remarque": ""
  },
  {
   "titre": "Confessions intimes",
@@ -4790,7 +5065,8 @@
   "nom": "Confessions intimes",
   "image_infobox": "CONFESSIONS INTIMES.jpg",
   "id": "tele-confessions-intimes",
-  "vues": 642
+  "vues": 642,
+  "remarque": ""
  },
  {
   "titre": "Apocalypse, la Première Guerre mondiale",
@@ -4805,7 +5081,8 @@
   "nom": "Apocalypse, la Première Guerre mondiale",
   "image_infobox": "APOCALYPSE 1ERE GUERRE MONDIALE.png",
   "id": "tele-apocalypse-la-premiere-guerre-mondiale",
-  "vues": 641
+  "vues": 641,
+  "remarque": ""
  },
  {
   "titre": "Canal Rugby Club",
@@ -4823,7 +5100,8 @@
   "nom": "Canal Rugby Club",
   "image_infobox": "Logo Canal Rugby Club 2015.png",
   "id": "tele-canal-rugby-club",
-  "vues": 640
+  "vues": 640,
+  "remarque": ""
  },
  {
   "titre": "Tattoo Cover",
@@ -4841,7 +5119,8 @@
   "nom": "Tattoo Cover",
   "image_infobox": "Logo programme tattoocover.png",
   "id": "tele-tattoo-cover",
-  "vues": 632
+  "vues": 632,
+  "remarque": ""
  },
  {
   "titre": "La Quotidienne (émission de télévision)",
@@ -4859,7 +5138,8 @@
   "nom": "La Quotidienne",
   "image_infobox": "La Quotidienne logo 2016.png",
   "id": "tele-la-quotidienne",
-  "vues": 628
+  "vues": 628,
+  "remarque": ""
  },
  {
   "titre": "Les Carnets de Julie",
@@ -4877,7 +5157,8 @@
   "nom": "Les Carnets de Julie",
   "image_infobox": null,
   "id": "tele-les-carnets-de-julie",
-  "vues": 623
+  "vues": 623,
+  "remarque": ""
  },
  {
   "titre": "Culture Pub",
@@ -4893,7 +5174,8 @@
   "nom": "Culture Pub",
   "image_infobox": "Logo-culture-pub1.jpg",
   "id": "tele-culture-pub",
-  "vues": 620
+  "vues": 620,
+  "remarque": ""
  },
  {
   "titre": "La Minute nécessaire de monsieur Cyclopède",
@@ -4908,7 +5190,8 @@
   "nom": "La Minute nécessaire de monsieur Cyclopède",
   "image_infobox": null,
   "id": "tele-la-minute-necessaire-de-monsieur-cyclopede",
-  "vues": 620
+  "vues": 620,
+  "remarque": ""
  },
  {
   "titre": "Un jour, un destin",
@@ -4925,7 +5208,8 @@
   "nom": "Un jour, un destin",
   "image_infobox": "Un jour un destin 2008 logo.png",
   "id": "tele-un-jour-un-destin",
-  "vues": 620
+  "vues": 620,
+  "remarque": ""
  },
  {
   "titre": "Super Moscato Show",
@@ -4939,7 +5223,8 @@
   "nom": "Super Moscato Show",
   "image_infobox": "SMS-logo-2023.svg",
   "id": "tele-super-moscato-show",
-  "vues": 618
+  "vues": 618,
+  "remarque": ""
  },
  {
   "titre": "Témoin numéro 1",
@@ -4957,7 +5242,8 @@
   "nom": "Témoin numéro 1",
   "image_infobox": null,
   "id": "tele-temoin-numero-1",
-  "vues": 615
+  "vues": 615,
+  "remarque": ""
  },
  {
   "titre": "Duels en familles",
@@ -4975,7 +5261,8 @@
   "nom": "Duels en familles",
   "image_infobox": null,
   "id": "tele-duels-en-familles",
-  "vues": 614
+  "vues": 614,
+  "remarque": ""
  },
  {
   "titre": "Youpi ! L'école est finie",
@@ -4993,7 +5280,8 @@
   "nom": "Youpi ! L'école est finie",
   "image_infobox": "Youpi ! L'école est finie LOGO 1989.jpg",
   "id": "tele-youpi-l-ecole-est-finie",
-  "vues": 611
+  "vues": 611,
+  "remarque": ""
  },
  {
   "titre": "Mille et une vies",
@@ -5011,7 +5299,8 @@
   "nom": "Mille et une vies",
   "image_infobox": "Mvies.jpg",
   "id": "tele-mille-et-une-vies",
-  "vues": 604
+  "vues": 604,
+  "remarque": ""
  },
  {
   "titre": "La Bataille des couples",
@@ -5029,7 +5318,8 @@
   "nom": "La Bataille des couples",
   "image_infobox": "Logo La-Bataille-des-Couples.png",
   "id": "tele-la-bataille-des-couples",
-  "vues": 597
+  "vues": 597,
+  "remarque": ""
  },
  {
   "titre": "Qui est qui ?",
@@ -5047,14 +5337,15 @@
   "nom": "Qui est qui ?",
   "image_infobox": null,
   "id": "tele-qui-est-qui",
-  "vues": 596
+  "vues": 596,
+  "remarque": ""
  },
  {
   "titre": "X Factor (France)",
   "q": "Q3570531",
   "desc": "émission de télévision franco-belge de télé-crochet musicale",
   "presentateur": "Sandrine Corman (saison 2), Jérôme Anthony (saison 2)",
-  "chaine": "drapeau M6, drapeau RTL-TVI",
+  "chaine": "M6, RTL-TVI",
   "debut": "2009",
   "fin": "2011",
   "genre": "Télé-crochet, musicale",
@@ -5065,7 +5356,8 @@
   "nom": "X Factor",
   "image_infobox": "XFactor.jpg",
   "id": "tele-x-factor",
-  "vues": 589
+  "vues": 589,
+  "remarque": ""
  },
  {
   "titre": "Ce soir (ou jamais !)",
@@ -5083,7 +5375,8 @@
   "nom": "Ce soir",
   "image_infobox": "Ce-Soir-ou-Jamais-logo.jpg",
   "id": "tele-ce-soir",
-  "vues": 580
+  "vues": 580,
+  "remarque": ""
  },
  {
   "titre": "Ushuaïa Nature",
@@ -5100,7 +5393,8 @@
   "nom": "Ushuaïa Nature",
   "image_infobox": "Ushuaïa Nature logo.jpg",
   "id": "tele-ushuaia-nature",
-  "vues": 576
+  "vues": 576,
+  "remarque": ""
  },
  {
   "titre": "Lego Masters (France)",
@@ -5118,7 +5412,8 @@
   "nom": "Lego Masters",
   "image_infobox": "Logo de Lego Masters.jpg",
   "id": "tele-lego-masters",
-  "vues": 570
+  "vues": 570,
+  "remarque": ""
  },
  {
   "titre": "Le Village dans les nuages",
@@ -5133,7 +5428,8 @@
   "nom": "Le Village dans les nuages",
   "image_infobox": null,
   "id": "tele-le-village-dans-les-nuages",
-  "vues": 569
+  "vues": 569,
+  "remarque": ""
  },
  {
   "titre": "Faut pas rêver",
@@ -5151,7 +5447,8 @@
   "nom": "Faut pas rêver",
   "image_infobox": "FPR LOGO 2016.jpg",
   "id": "tele-faut-pas-rever",
-  "vues": 568
+  "vues": 568,
+  "remarque": ""
  },
  {
   "titre": "Les Enquêtes impossibles",
@@ -5168,7 +5465,8 @@
   "nom": "Les Enquêtes impossibles",
   "image_infobox": "Les Enquêtes impossibles.png",
   "id": "tele-les-enquetes-impossibles",
-  "vues": 566
+  "vues": 566,
+  "remarque": ""
  },
  {
   "titre": "L'Équipe d'Estelle",
@@ -5185,7 +5483,8 @@
   "nom": "L'Équipe d'Estelle",
   "image_infobox": "L'Équipe d'Estelle - logo.png",
   "id": "tele-l-equipe-d-estelle",
-  "vues": 560
+  "vues": 560,
+  "remarque": ""
  },
  {
   "titre": "Drag Race France All Stars",
@@ -5203,7 +5502,8 @@
   "nom": "Drag Race France All Stars",
   "image_infobox": "DRFRASLogo.png",
   "id": "tele-drag-race-france-all-stars",
-  "vues": 559
+  "vues": 559,
+  "remarque": ""
  },
  {
   "titre": "Invitation au voyage (émission de télévision)",
@@ -5220,7 +5520,8 @@
   "nom": "Invitation au voyage",
   "image_infobox": null,
   "id": "tele-invitation-au-voyage",
-  "vues": 556
+  "vues": 556,
+  "remarque": ""
  },
  {
   "titre": "Norbert, commis d'office",
@@ -5237,7 +5538,8 @@
   "nom": "Norbert, commis d'office",
   "image_infobox": "Logo norbert-commis-doffice.png",
   "id": "tele-norbert-commis-d-office",
-  "vues": 553
+  "vues": 553,
+  "remarque": ""
  },
  {
   "titre": "Disney Parade",
@@ -5253,7 +5555,8 @@
   "nom": "Disney Parade",
   "image_infobox": "Disney Parade - logo 1989.jpg",
   "id": "tele-disney-parade",
-  "vues": 552
+  "vues": 552,
+  "remarque": ""
  },
  {
   "titre": "Le Pensionnat de Sarlat",
@@ -5268,7 +5571,8 @@
   "nom": "Le Pensionnat de Sarlat",
   "image_infobox": "Pensionnat-sarlat.png",
   "id": "tele-le-pensionnat-de-sarlat",
-  "vues": 550
+  "vues": 550,
+  "remarque": ""
  },
  {
   "titre": "Le Monument préféré des Français",
@@ -5284,7 +5588,8 @@
   "nom": "Le Monument préféré des Français",
   "image_infobox": "F Belfort fortress flags.jpg",
   "id": "tele-le-monument-prefere-des-francais",
-  "vues": 548
+  "vues": 548,
+  "remarque": ""
  },
  {
   "titre": "La Maison France 5",
@@ -5302,7 +5607,8 @@
   "nom": "La Maison France 5",
   "image_infobox": "La maison France 5 2010 logo.png",
   "id": "tele-la-maison-france-5",
-  "vues": 544
+  "vues": 544,
+  "remarque": ""
  },
  {
   "titre": "En aparté",
@@ -5320,7 +5626,8 @@
   "nom": "En aparté",
   "image_infobox": "En Aparté 2001.svg",
   "id": "tele-en-aparte",
-  "vues": 543
+  "vues": 543,
+  "remarque": ""
  },
  {
   "titre": "Sexy Folies",
@@ -5336,7 +5643,8 @@
   "nom": "Sexy Folies",
   "image_infobox": null,
   "id": "tele-sexy-folies",
-  "vues": 536
+  "vues": 536,
+  "remarque": ""
  },
  {
   "titre": "Le Convoi de l'extrême",
@@ -5353,7 +5661,8 @@
   "nom": "Le Convoi de l'extrême",
   "image_infobox": "Le-convoi-de-l'extreme-S11-capture-6TER.png",
   "id": "tele-le-convoi-de-l-extreme",
-  "vues": 536
+  "vues": 536,
+  "remarque": ""
  },
  {
   "titre": "Le Jour du Seigneur (émission de télévision)",
@@ -5370,7 +5679,8 @@
   "nom": "Le Jour du Seigneur",
   "image_infobox": "LE JOUR DU SEIGNEUR - 2021.png",
   "id": "tele-le-jour-du-seigneur",
-  "vues": 534
+  "vues": 534,
+  "remarque": ""
  },
  {
   "titre": "Aujourd'hui Madame",
@@ -5388,7 +5698,8 @@
   "nom": "Aujourd'hui Madame",
   "image_infobox": null,
   "id": "tele-aujourd-hui-madame",
-  "vues": 527
+  "vues": 527,
+  "remarque": ""
  },
  {
   "titre": "Vivement dimanche prochain",
@@ -5406,7 +5717,8 @@
   "nom": "Vivement dimanche prochain",
   "image_infobox": "Vivement dimanche prochain logo 2011.png",
   "id": "tele-vivement-dimanche-prochain",
-  "vues": 520
+  "vues": 520,
+  "remarque": ""
  },
  {
   "titre": "C'est du propre !",
@@ -5423,7 +5735,8 @@
   "nom": "C'est du propre !",
   "image_infobox": "C'est du propre logo 2005.svg",
   "id": "tele-c-est-du-propre",
-  "vues": 516
+  "vues": 516,
+  "remarque": ""
  },
  {
   "titre": "C l'hebdo",
@@ -5441,7 +5754,8 @@
   "nom": "C l'hebdo",
   "image_infobox": "Logo C l'hebdo.jpg",
   "id": "tele-c-l-hebdo",
-  "vues": 514
+  "vues": 514,
+  "remarque": ""
  },
  {
   "titre": "Le Schmilblic",
@@ -5458,7 +5772,8 @@
   "nom": "Le Schmilblic",
   "image_infobox": null,
   "id": "tele-le-schmilblic",
-  "vues": 512
+  "vues": 512,
+  "remarque": ""
  },
  {
   "titre": "La Vie des Botes",
@@ -5474,7 +5789,8 @@
   "nom": "La Vie des Botes",
   "image_infobox": null,
   "id": "tele-la-vie-des-botes",
-  "vues": 511
+  "vues": 511,
+  "remarque": ""
  },
  {
   "titre": "Combien ça coûte ?",
@@ -5492,7 +5808,8 @@
   "nom": "Combien ça coûte ?",
   "image_infobox": "Combien ça coûte.png",
   "id": "tele-combien-ca-coute",
-  "vues": 508
+  "vues": 508,
+  "remarque": ""
  },
  {
   "titre": "Je suis une célébrité, sortez-moi de là !",
@@ -5510,7 +5827,8 @@
   "nom": "Je suis une célébrité, sortez-moi de là !",
   "image_infobox": null,
   "id": "tele-je-suis-une-celebrite-sortez-moi-de-la",
-  "vues": 508
+  "vues": 508,
+  "remarque": ""
  },
  {
   "titre": "La Parenthèse inattendue",
@@ -5527,7 +5845,8 @@
   "nom": "La Parenthèse inattendue",
   "image_infobox": "La parenthèse inattendue.png",
   "id": "tele-la-parenthese-inattendue",
-  "vues": 500
+  "vues": 500,
+  "remarque": ""
  },
  {
   "titre": "Tellement vrai",
@@ -5545,7 +5864,8 @@
   "nom": "Tellement vrai",
   "image_infobox": "Tellementd Vravi Logo Png.png",
   "id": "tele-tellement-vrai",
-  "vues": 500
+  "vues": 500,
+  "remarque": ""
  },
  {
   "titre": "Mosimann",
@@ -5557,7 +5877,8 @@
   "nom": "Mosimann",
   "image_infobox": "Mosimann à Estival Open Air.png",
   "id": "tele-mosimann",
-  "vues": 187370
+  "vues": 187370,
+  "remarque": "demandé en 6★ par Judepomme (« ? »)"
  },
  {
   "titre": "Patrick Sabatier",
@@ -5569,7 +5890,8 @@
   "nom": "Patrick Sabatier",
   "image_infobox": "PatrickSabatier-StudioHarcourt-1980.png",
   "id": "tele-patrick-sabatier",
-  "vues": 101106
+  "vues": 101106,
+  "remarque": ""
  },
  {
   "titre": "Sonia Mabrouk",
@@ -5581,7 +5903,8 @@
   "nom": "Sonia Mabrouk",
   "image_infobox": "Sonia Mabrouk 01.jpg",
   "id": "tele-sonia-mabrouk",
-  "vues": 88898
+  "vues": 88898,
+  "remarque": ""
  },
  {
   "titre": "Léa Salamé",
@@ -5593,7 +5916,8 @@
   "nom": "Léa Salamé",
   "image_infobox": "Photo Léa Salamé.jpg",
   "id": "tele-lea-salame",
-  "vues": 79066
+  "vues": 79066,
+  "remarque": ""
  },
  {
   "titre": "Cyril Hanouna",
@@ -5605,7 +5929,8 @@
   "nom": "Cyril Hanouna",
   "image_infobox": "Pieds dans le plat hanouna 2 (cropped).jpg",
   "id": "tele-cyril-hanouna",
-  "vues": 65964
+  "vues": 65964,
+  "remarque": ""
  },
  {
   "titre": "Sofia Essaïdi",
@@ -5617,7 +5942,8 @@
   "nom": "Sofia Essaïdi",
   "image_infobox": "Sofia Essaïdi NRJ Music Awards 2012 - 3.jpg",
   "id": "tele-sofia-essaidi",
-  "vues": 57204
+  "vues": 57204,
+  "remarque": ""
  },
  {
   "titre": "Michel Drucker",
@@ -5629,7 +5955,8 @@
   "nom": "Michel Drucker",
   "image_infobox": "MichelDrucker-StudioHarcourt-1987.png",
   "id": "tele-michel-drucker",
-  "vues": 55464
+  "vues": 55464,
+  "remarque": ""
  },
  {
   "titre": "Karine Le Marchand",
@@ -5641,7 +5968,8 @@
   "nom": "Karine Le Marchand",
   "image_infobox": null,
   "id": "tele-karine-le-marchand",
-  "vues": 51318
+  "vues": 51318,
+  "remarque": "demandée en 6★ par Judepomme"
  },
  {
   "titre": "Jenifer",
@@ -5653,7 +5981,8 @@
   "nom": "Jenifer",
   "image_infobox": "Jenifer Reims 96534.jpg",
   "id": "tele-jenifer",
-  "vues": 49322
+  "vues": 49322,
+  "remarque": ""
  },
  {
   "titre": "Thierry Le Luron",
@@ -5665,7 +5994,8 @@
   "nom": "Thierry Le Luron",
   "image_infobox": null,
   "id": "tele-thierry-le-luron",
-  "vues": 42590
+  "vues": 42590,
+  "remarque": ""
  },
  {
   "titre": "Igor et Grichka Bogdanoff",
@@ -5677,7 +6007,8 @@
   "nom": "Igor et Grichka Bogdanoff",
   "image_infobox": "Présentation équipe DMBC, 10 septembre 2016 - 5.jpg",
   "id": "tele-igor-et-grichka-bogdanoff",
-  "vues": 41630
+  "vues": 41630,
+  "remarque": ""
  },
  {
   "titre": "Iris Mittenaere",
@@ -5689,7 +6020,8 @@
   "nom": "Iris Mittenaere",
   "image_infobox": "Iris Mittenaere 2016.05.07 (cropped).jpg",
   "id": "tele-iris-mittenaere",
-  "vues": 41616
+  "vues": 41616,
+  "remarque": ""
  },
  {
   "titre": "Nagui",
@@ -5701,7 +6033,8 @@
   "nom": "Nagui",
   "image_infobox": "Nagui Cannes 2019.jpg",
   "id": "tele-nagui",
-  "vues": 41060
+  "vues": 41060,
+  "remarque": ""
  },
  {
   "titre": "Mercotte",
@@ -5713,7 +6046,8 @@
   "nom": "Mercotte",
   "image_infobox": "Salon chocolat Paris 2017 Mercotte 3116c.jpg",
   "id": "tele-mercotte",
-  "vues": 39107
+  "vues": 39107,
+  "remarque": ""
  },
  {
   "titre": "Marguerite (chanteuse)",
@@ -5725,7 +6059,8 @@
   "nom": "Marguerite",
   "image_infobox": "MARGUERITE Camila Alves HD-7 (cropped).jpg",
   "id": "tele-marguerite",
-  "vues": 37990
+  "vues": 37990,
+  "remarque": ""
  },
  {
   "titre": "Grégory Lemarchal",
@@ -5737,7 +6072,8 @@
   "nom": "Grégory Lemarchal",
   "image_infobox": "Tableau de Grégory Lemarchal par Jean-Loup Othenin-Girard.jpg",
   "id": "tele-gregory-lemarchal",
-  "vues": 37890
+  "vues": 37890,
+  "remarque": ""
  },
  {
   "titre": "Delphine Wespiser",
@@ -5749,7 +6085,8 @@
   "nom": "Delphine Wespiser",
   "image_infobox": "Delphine Wespiser (Elsenheim) (3) (cropped).jpg",
   "id": "tele-delphine-wespiser",
-  "vues": 36710
+  "vues": 36710,
+  "remarque": ""
  },
  {
   "titre": "Helena Noguerra",
@@ -5761,7 +6098,8 @@
   "nom": "Helena Noguerra",
   "image_infobox": "Paris - Salon du livre de Paris 2017 - Helena Noguerra - 005.jpg",
   "id": "tele-helena-noguerra",
-  "vues": 36590
+  "vues": 36590,
+  "remarque": ""
  },
  {
   "titre": "Alain Duhamel",
@@ -5773,7 +6111,8 @@
   "nom": "Alain Duhamel",
   "image_infobox": null,
   "id": "tele-alain-duhamel",
-  "vues": 34834
+  "vues": 34834,
+  "remarque": ""
  },
  {
   "titre": "Pascal Praud",
@@ -5785,7 +6124,8 @@
   "nom": "Pascal Praud",
   "image_infobox": null,
   "id": "tele-pascal-praud",
-  "vues": 34627
+  "vues": 34627,
+  "remarque": ""
  },
  {
   "titre": "Amanda Lear",
@@ -5797,7 +6137,8 @@
   "nom": "Amanda Lear",
   "image_infobox": "Amanda Lear 2010 a.jpg",
   "id": "tele-amanda-lear",
-  "vues": 34298
+  "vues": 34298,
+  "remarque": ""
  },
  {
   "titre": "Ambre (chanteuse)",
@@ -5809,7 +6150,8 @@
   "nom": "Ambre",
   "image_infobox": "Star Academy 2025 Amber Jadah.jpg",
   "id": "tele-ambre",
-  "vues": 34126
+  "vues": 34126,
+  "remarque": ""
  },
  {
   "titre": "Marine (chanteuse)",
@@ -5821,7 +6163,8 @@
   "nom": "Marine",
   "image_infobox": null,
   "id": "tele-marine",
-  "vues": 33476
+  "vues": 33476,
+  "remarque": ""
  },
  {
   "titre": "Élodie Frégé",
@@ -5833,7 +6176,8 @@
   "nom": "Élodie Frégé",
   "image_infobox": "Elodie Frégé Cabourg 2017.jpg",
   "id": "tele-elodie-frege",
-  "vues": 32433
+  "vues": 32433,
+  "remarque": ""
  },
  {
   "titre": "Flavie Flament",
@@ -5845,7 +6189,8 @@
   "nom": "Flavie Flament",
   "image_infobox": "Flavie Flament.jpg",
   "id": "tele-flavie-flament",
-  "vues": 32362
+  "vues": 32362,
+  "remarque": ""
  },
  {
   "titre": "Jamel Debbouze",
@@ -5857,7 +6202,8 @@
   "nom": "Jamel Debbouze",
   "image_infobox": "Festival des Vieilles Charrues 2019 - Jamel Debbouze - 010.jpg",
   "id": "tele-jamel-debbouze",
-  "vues": 31806
+  "vues": 31806,
+  "remarque": ""
  },
  {
   "titre": "Faustine Bollaert",
@@ -5869,7 +6215,8 @@
   "nom": "Faustine Bollaert",
   "image_infobox": "Faustine Bollaert.png",
   "id": "tele-faustine-bollaert",
-  "vues": 31547
+  "vues": 31547,
+  "remarque": ""
  },
  {
   "titre": "Nicolas Demorand",
@@ -5881,7 +6228,8 @@
   "nom": "Nicolas Demorand",
   "image_infobox": null,
   "id": "tele-nicolas-demorand",
-  "vues": 31322
+  "vues": 31322,
+  "remarque": ""
  },
  {
   "titre": "Antoine de Caunes",
@@ -5893,7 +6241,8 @@
   "nom": "Antoine de Caunes",
   "image_infobox": null,
   "id": "tele-antoine-de-caunes",
-  "vues": 31075
+  "vues": 31075,
+  "remarque": ""
  },
  {
   "titre": "Clara Morgane",
@@ -5905,7 +6254,8 @@
   "nom": "Clara Morgane",
   "image_infobox": "Clara morgan france bleu champagne 1008361.jpg",
   "id": "tele-clara-morgane",
-  "vues": 30262
+  "vues": 30262,
+  "remarque": ""
  },
  {
   "titre": "Philippe Lellouche",
@@ -5917,7 +6267,8 @@
   "nom": "Philippe Lellouche",
   "image_infobox": "Philippe Lellouche Cannes 2013.jpg",
   "id": "tele-philippe-lellouche",
-  "vues": 29560
+  "vues": 29560,
+  "remarque": ""
  },
  {
   "titre": "Afida Turner",
@@ -5929,7 +6280,8 @@
   "nom": "Afida Turner",
   "image_infobox": null,
   "id": "tele-afida-turner",
-  "vues": 29061
+  "vues": 29061,
+  "remarque": ""
  },
  {
   "titre": "Benjamin Castaldi",
@@ -5941,7 +6293,8 @@
   "nom": "Benjamin Castaldi",
   "image_infobox": null,
   "id": "tele-benjamin-castaldi",
-  "vues": 29048
+  "vues": 29048,
+  "remarque": ""
  },
  {
   "titre": "Dorothée (animatrice)",
@@ -5953,7 +6306,8 @@
   "nom": "Dorothée",
   "image_infobox": "Dorothee 20080318 Salon du livre 6.jpg",
   "id": "tele-dorothee",
-  "vues": 28417
+  "vues": 28417,
+  "remarque": ""
  },
  {
   "titre": "Élise Lucet",
@@ -5965,7 +6319,8 @@
   "nom": "Élise Lucet",
   "image_infobox": null,
   "id": "tele-elise-lucet",
-  "vues": 28135
+  "vues": 28135,
+  "remarque": ""
  },
  {
   "titre": "Christine Kelly",
@@ -5977,7 +6332,8 @@
   "nom": "Christine Kelly",
   "image_infobox": null,
   "id": "tele-christine-kelly",
-  "vues": 27958
+  "vues": 27958,
+  "remarque": ""
  },
  {
   "titre": "Éric Naulleau",
@@ -5989,7 +6345,8 @@
   "nom": "Éric Naulleau",
   "image_infobox": "Eric Naulleau Cannes.JPG",
   "id": "tele-eric-naulleau",
-  "vues": 27670
+  "vues": 27670,
+  "remarque": ""
  },
  {
   "titre": "Guillaume Pley",
@@ -6001,7 +6358,8 @@
   "nom": "Guillaume Pley",
   "image_infobox": null,
   "id": "tele-guillaume-pley",
-  "vues": 27357
+  "vues": 27357,
+  "remarque": ""
  },
  {
   "titre": "Isabelle Ithurburu",
@@ -6013,7 +6371,8 @@
   "nom": "Isabelle Ithurburu",
   "image_infobox": "Isabelle Ithurburu au match du Stade Toulousain -Oyonax 30 mai 2015.jpg",
   "id": "tele-isabelle-ithurburu",
-  "vues": 26980
+  "vues": 26980,
+  "remarque": ""
  },
  {
   "titre": "Julia Vignali",
@@ -6025,7 +6384,8 @@
   "nom": "Julia Vignali",
   "image_infobox": null,
   "id": "tele-julia-vignali",
-  "vues": 26414
+  "vues": 26414,
+  "remarque": ""
  },
  {
   "titre": "Audrey Pulvar",
@@ -6037,7 +6397,8 @@
   "nom": "Audrey Pulvar",
   "image_infobox": "Audrey Pulvar Deauville 2017.jpg",
   "id": "tele-audrey-pulvar",
-  "vues": 25928
+  "vues": 25928,
+  "remarque": ""
  },
  {
   "titre": "Nicolas Hulot",
@@ -6049,7 +6410,8 @@
   "nom": "Nicolas Hulot",
   "image_infobox": "Nicolas Hulot 2015 (cropped).jpg",
   "id": "tele-nicolas-hulot",
-  "vues": 25558
+  "vues": 25558,
+  "remarque": ""
  },
  {
   "titre": "Cyril Féraud",
@@ -6061,7 +6423,8 @@
   "nom": "Cyril Féraud",
   "image_infobox": "FIL 2016 - Cyril Féraud 4738.jpg",
   "id": "tele-cyril-feraud",
-  "vues": 25500
+  "vues": 25500,
+  "remarque": ""
  },
  {
   "titre": "Yann Barthès",
@@ -6073,7 +6436,8 @@
   "nom": "Yann Barthès",
   "image_infobox": "Yann Barthès.jpg",
   "id": "tele-yann-barthes",
-  "vues": 25285
+  "vues": 25285,
+  "remarque": "demandé en 6★ par Peluche"
  },
  {
   "titre": "Laury Thilleman",
@@ -6085,7 +6449,8 @@
   "nom": "Laury Thilleman",
   "image_infobox": "Laury Thilleman Deauville 2017 (cropped).jpg",
   "id": "tele-laury-thilleman",
-  "vues": 25173
+  "vues": 25173,
+  "remarque": ""
  },
  {
   "titre": "Anne Sinclair",
@@ -6097,7 +6462,8 @@
   "nom": "Anne Sinclair",
   "image_infobox": null,
   "id": "tele-anne-sinclair",
-  "vues": 24978
+  "vues": 24978,
+  "remarque": ""
  },
  {
   "titre": "Nolwenn Leroy",
@@ -6109,7 +6475,8 @@
   "nom": "Nolwenn Leroy",
   "image_infobox": "Nolwenn Leroy le 15 sept 2018.jpg",
   "id": "tele-nolwenn-leroy",
-  "vues": 24756
+  "vues": 24756,
+  "remarque": ""
  },
  {
   "titre": "Laurent Delahousse",
@@ -6121,7 +6488,8 @@
   "nom": "Laurent Delahousse",
   "image_infobox": "Portrait_de_Laurent_Delahousse.jpg",
   "id": "tele-laurent-delahousse",
-  "vues": 24638
+  "vues": 24638,
+  "remarque": ""
  },
  {
   "titre": "Aymeric Caron",
@@ -6133,7 +6501,8 @@
   "nom": "Aymeric Caron",
   "image_infobox": "Paris - Salon du livre 2013 - Aymeric Caron 001.jpg",
   "id": "tele-aymeric-caron",
-  "vues": 24612
+  "vues": 24612,
+  "remarque": ""
  },
  {
   "titre": "Ali Baddou",
@@ -6145,7 +6514,8 @@
   "nom": "Ali Baddou",
   "image_infobox": "Ali Baddou César 2016.jpg",
   "id": "tele-ali-baddou",
-  "vues": 24370
+  "vues": 24370,
+  "remarque": ""
  },
  {
   "titre": "Norbert Tarayre",
@@ -6157,7 +6527,8 @@
   "nom": "Norbert Tarayre",
   "image_infobox": null,
   "id": "tele-norbert-tarayre",
-  "vues": 23929
+  "vues": 23929,
+  "remarque": ""
  },
  {
   "titre": "Bernard Tapie",
@@ -6169,7 +6540,8 @@
   "nom": "Bernard Tapie",
   "image_infobox": "Bernard Tapie 1994.jpg",
   "id": "tele-bernard-tapie",
-  "vues": 23915
+  "vues": 23915,
+  "remarque": ""
  },
  {
   "titre": "Louise Bourgoin",
@@ -6181,7 +6553,8 @@
   "nom": "Louise Bourgoin",
   "image_infobox": "Louise Bourgoin Cannes 2010.jpg",
   "id": "tele-louise-bourgoin",
-  "vues": 23610
+  "vues": 23610,
+  "remarque": ""
  },
  {
   "titre": "Apolline de Malherbe",
@@ -6193,7 +6566,8 @@
   "nom": "Apolline de Malherbe",
   "image_infobox": null,
   "id": "tele-apolline-de-malherbe",
-  "vues": 23494
+  "vues": 23494,
+  "remarque": ""
  },
  {
   "titre": "Danny Khezzar",
@@ -6205,7 +6579,8 @@
   "nom": "Danny Khezzar",
   "image_infobox": "Danny khezzar.png",
   "id": "tele-danny-khezzar",
-  "vues": 23470
+  "vues": 23470,
+  "remarque": ""
  },
  {
   "titre": "Laurence Ferrari",
@@ -6217,7 +6592,8 @@
   "nom": "Laurence Ferrari",
   "image_infobox": "Laurence Ferrari Cannes 2017.jpg",
   "id": "tele-laurence-ferrari",
-  "vues": 21716
+  "vues": 21716,
+  "remarque": ""
  },
  {
   "titre": "Patrick Poivre d'Arvor",
@@ -6229,7 +6605,8 @@
   "nom": "Patrick Poivre d'Arvor",
   "image_infobox": "PPDA Cannes 2016.jpg",
   "id": "tele-patrick-poivre-d-arvor",
-  "vues": 21579
+  "vues": 21579,
+  "remarque": ""
  },
  {
   "titre": "Raphaël Enthoven",
@@ -6241,7 +6618,8 @@
   "nom": "Raphaël Enthoven",
   "image_infobox": null,
   "id": "tele-raphael-enthoven",
-  "vues": 21492
+  "vues": 21492,
+  "remarque": ""
  },
  {
   "titre": "Marc-Olivier Fogiel",
@@ -6253,7 +6631,8 @@
   "nom": "Marc-Olivier Fogiel",
   "image_infobox": "Marc-Olivier Fogiel à Toulouse en novembre 2009 (cropped).jpg",
   "id": "tele-marc-olivier-fogiel",
-  "vues": 21343
+  "vues": 21343,
+  "remarque": ""
  },
  {
   "titre": "Jean-Luc Reichmann",
@@ -6265,7 +6644,8 @@
   "nom": "Jean-Luc Reichmann",
   "image_infobox": "Jean-Luc Reichmann (cropped).jpg",
   "id": "tele-jean-luc-reichmann",
-  "vues": 21178
+  "vues": 21178,
+  "remarque": ""
  },
  {
   "titre": "Eddy Mitchell",
@@ -6277,7 +6657,8 @@
   "nom": "Eddy Mitchell",
   "image_infobox": "EddyMitchell-StudioHarcourt-1980.png",
   "id": "tele-eddy-mitchell",
-  "vues": 20774
+  "vues": 20774,
+  "remarque": ""
  },
  {
   "titre": "Anne-Élisabeth Lemoine",
@@ -6289,7 +6670,8 @@
   "nom": "Anne-Élisabeth Lemoine",
   "image_infobox": null,
   "id": "tele-anne-elisabeth-lemoine",
-  "vues": 20696
+  "vues": 20696,
+  "remarque": ""
  },
  {
   "titre": "Camille Combal",
@@ -6301,7 +6683,8 @@
   "nom": "Camille Combal",
   "image_infobox": "Camille_Combal_lors_du_ZEVENT_2026.jpg",
   "id": "tele-camille-combal",
-  "vues": 20150
+  "vues": 20150,
+  "remarque": ""
  },
  {
   "titre": "Patrick Sébastien",
@@ -6313,7 +6696,8 @@
   "nom": "Patrick Sébastien",
   "image_infobox": "Patrick_Sébastien,_en_concert_à_Somain_le_2_juillet_2022_pour_la_30ème_fête_du_parc.jpg",
   "id": "tele-patrick-sebastien",
-  "vues": 20064
+  "vues": 20064,
+  "remarque": ""
  },
  {
   "titre": "Sophia Aram",
@@ -6325,7 +6709,8 @@
   "nom": "Sophia Aram",
   "image_infobox": null,
   "id": "tele-sophia-aram",
-  "vues": 19956
+  "vues": 19956,
+  "remarque": ""
  },
  {
   "titre": "Jean-Michel Aphatie",
@@ -6337,7 +6722,8 @@
   "nom": "Jean-Michel Aphatie",
   "image_infobox": "Jean-Michel.Aphatie.jpg",
   "id": "tele-jean-michel-aphatie",
-  "vues": 19914
+  "vues": 19914,
+  "remarque": ""
  },
  {
   "titre": "Bernard Montiel",
@@ -6349,7 +6735,8 @@
   "nom": "Bernard Montiel",
   "image_infobox": "Bernard_Montiel_Cabourg_2016.jpg",
   "id": "tele-bernard-montiel",
-  "vues": 19887
+  "vues": 19887,
+  "remarque": ""
  },
  {
   "titre": "Thierry Ardisson",
@@ -6361,7 +6748,8 @@
   "nom": "Thierry Ardisson",
   "image_infobox": null,
   "id": "tele-thierry-ardisson",
-  "vues": 19846
+  "vues": 19846,
+  "remarque": ""
  },
  {
   "titre": "Stéphane Bern",
@@ -6373,7 +6761,8 @@
   "nom": "Stéphane Bern",
   "image_infobox": "Stéphane Bern Luxembourg Royal Wedding 2012.jpg",
   "id": "tele-stephane-bern",
-  "vues": 19484
+  "vues": 19484,
+  "remarque": "demandé en 6★ par kuzkette"
  },
  {
   "titre": "Camille Cerf (Miss France)",
@@ -6385,7 +6774,8 @@
   "nom": "Camille Cerf",
   "image_infobox": "Camille Cerf Globes de cristal 2018.jpg",
   "id": "tele-camille-cerf",
-  "vues": 19085
+  "vues": 19085,
+  "remarque": ""
  },
  {
   "titre": "Lorànt Deutsch",
@@ -6397,7 +6787,8 @@
   "nom": "Lorànt Deutsch",
   "image_infobox": null,
   "id": "tele-lorant-deutsch",
-  "vues": 19046
+  "vues": 19046,
+  "remarque": ""
  },
  {
   "titre": "Caroline Roux",
@@ -6409,7 +6800,8 @@
   "nom": "Caroline Roux",
   "image_infobox": "Caroline Roux 2022.jpg",
   "id": "tele-caroline-roux",
-  "vues": 18964
+  "vues": 18964,
+  "remarque": ""
  },
  {
   "titre": "Alain Chabat",
@@ -6421,7 +6813,8 @@
   "nom": "Alain Chabat",
   "image_infobox": "Alain Chabat au Festival Lumière 2019.jpg",
   "id": "tele-alain-chabat",
-  "vues": 18916
+  "vues": 18916,
+  "remarque": ""
  },
  {
   "titre": "Gilles Verdez",
@@ -6433,7 +6826,8 @@
   "nom": "Gilles Verdez",
   "image_infobox": "Gilles Verdez.png",
   "id": "tele-gilles-verdez",
-  "vues": 18740
+  "vues": 18740,
+  "remarque": ""
  },
  {
   "titre": "Frank Lebœuf",
@@ -6445,7 +6839,8 @@
   "nom": "Frank Lebœuf",
   "image_infobox": "Frank Leboeuf.jpg",
   "id": "tele-frank-leboeuf",
-  "vues": 18731
+  "vues": 18731,
+  "remarque": ""
  },
  {
   "titre": "Anne-Claire Coudray",
@@ -6457,7 +6852,8 @@
   "nom": "Anne-Claire Coudray",
   "image_infobox": null,
   "id": "tele-anne-claire-coudray",
-  "vues": 18134
+  "vues": 18134,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pierre Castaldi",
@@ -6469,7 +6865,8 @@
   "nom": "Jean-Pierre Castaldi",
   "image_infobox": "Jean_Pierre_Castaldi_-_Septembre_2017.jpg",
   "id": "tele-jean-pierre-castaldi",
-  "vues": 17864
+  "vues": 17864,
+  "remarque": ""
  },
  {
   "titre": "Valérie Bègue",
@@ -6481,7 +6878,8 @@
   "nom": "Valérie Bègue",
   "image_infobox": "Valérie_Bègue_signat_des_autographe_à_l'hipodrome_de_pau_le_13_janvier_2008_vue_7.JPG",
   "id": "tele-valerie-begue",
-  "vues": 17826
+  "vues": 17826,
+  "remarque": ""
  },
  {
   "titre": "Karine Ferri",
@@ -6493,7 +6891,8 @@
   "nom": "Karine Ferri",
   "image_infobox": "Karine Ferri - 2015.jpg",
   "id": "tele-karine-ferri",
-  "vues": 17561
+  "vues": 17561,
+  "remarque": ""
  },
  {
   "titre": "Helena (chanteuse)",
@@ -6505,7 +6904,8 @@
   "nom": "Helena",
   "image_infobox": "Héléna Bailly - finale Star Academy.jpg",
   "id": "tele-helena",
-  "vues": 17543
+  "vues": 17543,
+  "remarque": ""
  },
  {
   "titre": "Mélissa Theuriau",
@@ -6517,7 +6917,8 @@
   "nom": "Mélissa Theuriau",
   "image_infobox": "Melissa Theuriau (crop).jpg",
   "id": "tele-melissa-theuriau",
-  "vues": 17213
+  "vues": 17213,
+  "remarque": ""
  },
  {
   "titre": "Vincent Perrot",
@@ -6529,7 +6930,8 @@
   "nom": "Vincent Perrot",
   "image_infobox": null,
   "id": "tele-vincent-perrot",
-  "vues": 16955
+  "vues": 16955,
+  "remarque": ""
  },
  {
   "titre": "Laurent Ruquier",
@@ -6541,7 +6943,8 @@
   "nom": "Laurent Ruquier",
   "image_infobox": "Casino de Paris 2013 - Laurent Ruquier.jpg",
   "id": "tele-laurent-ruquier",
-  "vues": 16660
+  "vues": 16660,
+  "remarque": ""
  },
  {
   "titre": "Cyril Cinélu",
@@ -6553,7 +6956,8 @@
   "nom": "Cyril Cinélu",
   "image_infobox": "Concertstarac6runiondu1ua5.jpg",
   "id": "tele-cyril-cinelu",
-  "vues": 16496
+  "vues": 16496,
+  "remarque": ""
  },
  {
   "titre": "Magali Berdah",
@@ -6565,7 +6969,8 @@
   "nom": "Magali Berdah",
   "image_infobox": "Magali Berdah.jpg",
   "id": "tele-magali-berdah",
-  "vues": 16180
+  "vues": 16180,
+  "remarque": ""
  },
  {
   "titre": "Adèle Van Reeth",
@@ -6577,7 +6982,8 @@
   "nom": "Adèle Van Reeth",
   "image_infobox": null,
   "id": "tele-adele-van-reeth",
-  "vues": 16134
+  "vues": 16134,
+  "remarque": ""
  },
  {
   "titre": "Alexia Laroche-Joubert",
@@ -6589,7 +6995,8 @@
   "nom": "Alexia Laroche-Joubert",
   "image_infobox": "Alexia Laroche-Joubert Globes de cristal 2018.jpg",
   "id": "tele-alexia-laroche-joubert",
-  "vues": 16104
+  "vues": 16104,
+  "remarque": ""
  },
  {
   "titre": "Magalie Vaé",
@@ -6601,7 +7008,8 @@
   "nom": "Magalie Vaé",
   "image_infobox": "Magalie Vaé Portrait.png",
   "id": "tele-magalie-vae",
-  "vues": 15974
+  "vues": 15974,
+  "remarque": ""
  },
  {
   "titre": "Arthur (animateur)",
@@ -6613,7 +7021,8 @@
   "nom": "Arthur",
   "image_infobox": null,
   "id": "tele-arthur",
-  "vues": 15936
+  "vues": 15936,
+  "remarque": ""
  },
  {
   "titre": "Michaël Youn",
@@ -6625,7 +7034,8 @@
   "nom": "Michaël Youn",
   "image_infobox": "Michael Youn Cannes 2018.jpg",
   "id": "tele-michael-youn",
-  "vues": 15906
+  "vues": 15906,
+  "remarque": ""
  },
  {
   "titre": "Philippe Etchebest",
@@ -6637,7 +7047,8 @@
   "nom": "Philippe Etchebest",
   "image_infobox": null,
   "id": "tele-philippe-etchebest",
-  "vues": 15896
+  "vues": 15896,
+  "remarque": ""
  },
  {
   "titre": "Maryse Gildas",
@@ -6649,7 +7060,8 @@
   "nom": "Maryse Gildas",
   "image_infobox": "Maryse Gildas 2010.jpg",
   "id": "tele-maryse-gildas",
-  "vues": 15784
+  "vues": 15784,
+  "remarque": ""
  },
  {
   "titre": "Alessandra Sublet",
@@ -6661,7 +7073,8 @@
   "nom": "Alessandra Sublet",
   "image_infobox": "Alessandra Sublet in 2020.png",
   "id": "tele-alessandra-sublet",
-  "vues": 15774
+  "vues": 15774,
+  "remarque": ""
  },
  {
   "titre": "David Pujadas",
@@ -6673,7 +7086,8 @@
   "nom": "David Pujadas",
   "image_infobox": "David Pujadas USA.jpg",
   "id": "tele-david-pujadas",
-  "vues": 15644
+  "vues": 15644,
+  "remarque": ""
  },
  {
   "titre": "Steevy Boulay",
@@ -6685,7 +7099,8 @@
   "nom": "Steevy Boulay",
   "image_infobox": "Steevy Boulay.jpg",
   "id": "tele-steevy-boulay",
-  "vues": 15408
+  "vues": 15408,
+  "remarque": ""
  },
  {
   "titre": "Lucie Bernardoni",
@@ -6697,7 +7112,8 @@
   "nom": "Lucie Bernardoni",
   "image_infobox": "Lucie_BERNARDONI_au_Sentier.JPG",
   "id": "tele-lucie-bernardoni",
-  "vues": 15390
+  "vues": 15390,
+  "remarque": ""
  },
  {
   "titre": "Olivier Minne",
@@ -6709,7 +7125,8 @@
   "nom": "Olivier Minne",
   "image_infobox": null,
   "id": "tele-olivier-minne",
-  "vues": 15314
+  "vues": 15314,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pierre Foucault",
@@ -6721,7 +7138,8 @@
   "nom": "Jean-Pierre Foucault",
   "image_infobox": null,
   "id": "tele-jean-pierre-foucault",
-  "vues": 15300
+  "vues": 15300,
+  "remarque": ""
  },
  {
   "titre": "Audrey Crespo-Mara",
@@ -6733,7 +7151,8 @@
   "nom": "Audrey Crespo-Mara",
   "image_infobox": null,
   "id": "tele-audrey-crespo-mara",
-  "vues": 15196
+  "vues": 15196,
+  "remarque": ""
  },
  {
   "titre": "Leïla Kaddour-Boudadi",
@@ -6745,7 +7164,8 @@
   "nom": "Leïla Kaddour-Boudadi",
   "image_infobox": null,
   "id": "tele-leila-kaddour-boudadi",
-  "vues": 15184
+  "vues": 15184,
+  "remarque": ""
  },
  {
   "titre": "Annelise Hesme",
@@ -6757,7 +7177,8 @@
   "nom": "Annelise Hesme",
   "image_infobox": "Annelise Hesme (cropped).jpg",
   "id": "tele-annelise-hesme",
-  "vues": 15120
+  "vues": 15120,
+  "remarque": ""
  },
  {
   "titre": "Julie Andrieu",
@@ -6769,7 +7190,8 @@
   "nom": "Julie Andrieu",
   "image_infobox": null,
   "id": "tele-julie-andrieu",
-  "vues": 14994
+  "vues": 14994,
+  "remarque": ""
  },
  {
   "titre": "Jean-Jacques Bourdin",
@@ -6781,7 +7203,8 @@
   "nom": "Jean-Jacques Bourdin",
   "image_infobox": "Jean-Jacques Bourdin 2024.jpg",
   "id": "tele-jean-jacques-bourdin",
-  "vues": 14914
+  "vues": 14914,
+  "remarque": ""
  },
  {
   "titre": "Églantine Éméyé",
@@ -6793,7 +7216,8 @@
   "nom": "Églantine Éméyé",
   "image_infobox": "Eglantine Emeyé 2013.jpg",
   "id": "tele-eglantine-emeye",
-  "vues": 14857
+  "vues": 14857,
+  "remarque": ""
  },
  {
   "titre": "Paul Amar",
@@ -6805,7 +7229,8 @@
   "nom": "Paul Amar",
   "image_infobox": null,
   "id": "tele-paul-amar",
-  "vues": 14688
+  "vues": 14688,
+  "remarque": ""
  },
  {
   "titre": "Cyril Lignac",
@@ -6817,7 +7242,8 @@
   "nom": "Cyril Lignac",
   "image_infobox": "Salon chocolat Paris 2017 Cyril Lignac 2949c.jpg",
   "id": "tele-cyril-lignac",
-  "vues": 14628
+  "vues": 14628,
+  "remarque": ""
  },
  {
   "titre": "Gérard Holtz",
@@ -6829,7 +7255,8 @@
   "nom": "Gérard Holtz",
   "image_infobox": "Gérard Holtz.JPG",
   "id": "tele-gerard-holtz",
-  "vues": 14584
+  "vues": 14584,
+  "remarque": ""
  },
  {
   "titre": "Laurence Boccolini",
@@ -6841,7 +7268,8 @@
   "nom": "Laurence Boccolini",
   "image_infobox": "defaut.svg",
   "id": "tele-laurence-boccolini",
-  "vues": 14451
+  "vues": 14451,
+  "remarque": ""
  },
  {
   "titre": "Chantal Lauby",
@@ -6853,7 +7281,8 @@
   "nom": "Chantal Lauby",
   "image_infobox": "Chantal Lauby Cannes 2014.jpg",
   "id": "tele-chantal-lauby",
-  "vues": 14126
+  "vues": 14126,
+  "remarque": ""
  },
  {
   "titre": "Jordan De Luxe",
@@ -6865,7 +7294,8 @@
   "nom": "Jordan De Luxe",
   "image_infobox": "Jordandeluxe.png",
   "id": "tele-jordan-de-luxe",
-  "vues": 14124
+  "vues": 14124,
+  "remarque": ""
  },
  {
   "titre": "Marie Drucker",
@@ -6877,7 +7307,8 @@
   "nom": "Marie Drucker",
   "image_infobox": "Marie Drucker par Charlotte Schousboe.jpg",
   "id": "tele-marie-drucker",
-  "vues": 14106
+  "vues": 14106,
+  "remarque": ""
  },
  {
   "titre": "Jacques Martin (animateur)",
@@ -6889,7 +7320,8 @@
   "nom": "Jacques Martin",
   "image_infobox": "Jacques Martin Cannes.jpg",
   "id": "tele-jacques-martin",
-  "vues": 13861
+  "vues": 13861,
+  "remarque": ""
  },
  {
   "titre": "Karen Cheryl",
@@ -6901,7 +7333,8 @@
   "nom": "Karen Cheryl",
   "image_infobox": "Isabelle Morizet 2016.jpg",
   "id": "tele-karen-cheryl",
-  "vues": 13635
+  "vues": 13635,
+  "remarque": ""
  },
  {
   "titre": "Olivia Ruiz",
@@ -6913,7 +7346,8 @@
   "nom": "Olivia Ruiz",
   "image_infobox": "Olivia Ruiz.jpg",
   "id": "tele-olivia-ruiz",
-  "vues": 13502
+  "vues": 13502,
+  "remarque": ""
  },
  {
   "titre": "Yves Mourousi",
@@ -6925,7 +7359,8 @@
   "nom": "Yves Mourousi",
   "image_infobox": "YvesMourousi-Toulouse-1983.png",
   "id": "tele-yves-mourousi",
-  "vues": 13386
+  "vues": 13386,
+  "remarque": ""
  },
  {
   "titre": "Christophe Dechavanne",
@@ -6937,7 +7372,8 @@
   "nom": "Christophe Dechavanne",
   "image_infobox": "Christophe Dechavanne Cannes.jpg",
   "id": "tele-christophe-dechavanne",
-  "vues": 13375
+  "vues": 13375,
+  "remarque": ""
  },
  {
   "titre": "Tina Kieffer",
@@ -6949,7 +7385,8 @@
   "nom": "Tina Kieffer",
   "image_infobox": null,
   "id": "tele-tina-kieffer",
-  "vues": 13372
+  "vues": 13372,
+  "remarque": ""
  },
  {
   "titre": "Daphné Roulier",
@@ -6961,7 +7398,8 @@
   "nom": "Daphné Roulier",
   "image_infobox": "Daphné Roulier 2011.jpg",
   "id": "tele-daphne-roulier",
-  "vues": 13324
+  "vues": 13324,
+  "remarque": ""
  },
  {
   "titre": "Céline Géraud",
@@ -6973,7 +7411,8 @@
   "nom": "Céline Géraud",
   "image_infobox": "Céline Géraud - 2018 (cropped).jpg",
   "id": "tele-celine-geraud",
-  "vues": 13141
+  "vues": 13141,
+  "remarque": ""
  },
  {
   "titre": "Claire Chazal",
@@ -6985,7 +7424,8 @@
   "nom": "Claire Chazal",
   "image_infobox": "CHAZAL Claire-24x30-2009.jpg",
   "id": "tele-claire-chazal",
-  "vues": 13136
+  "vues": 13136,
+  "remarque": ""
  },
  {
   "titre": "Anisha Jo",
@@ -6997,7 +7437,8 @@
   "nom": "Anisha Jo",
   "image_infobox": "Anisha Jo Gagnante - Star Academy 2022.jpg",
   "id": "tele-anisha-jo",
-  "vues": 13109
+  "vues": 13109,
+  "remarque": ""
  },
  {
   "titre": "Daniel Riolo",
@@ -7009,7 +7450,8 @@
   "nom": "Daniel Riolo",
   "image_infobox": "DanielRiolo 022023.png",
   "id": "tele-daniel-riolo",
-  "vues": 13103
+  "vues": 13103,
+  "remarque": ""
  },
  {
   "titre": "Adrien Laurent",
@@ -7021,7 +7463,8 @@
   "nom": "Adrien Laurent",
   "image_infobox": null,
   "id": "tele-adrien-laurent",
-  "vues": 13018
+  "vues": 13018,
+  "remarque": ""
  },
  {
   "titre": "Jamy Gourmaud",
@@ -7033,7 +7476,8 @@
   "nom": "Jamy Gourmaud",
   "image_infobox": null,
   "id": "tele-jamy-gourmaud",
-  "vues": 12996
+  "vues": 12996,
+  "remarque": "demandé en 6★ par Azorod"
  },
  {
   "titre": "Pierre Garnier (chanteur)",
@@ -7045,7 +7489,8 @@
   "nom": "Pierre Garnier",
   "image_infobox": "P2N2025PierreGarnier 3.jpg",
   "id": "tele-pierre-garnier",
-  "vues": 12878
+  "vues": 12878,
+  "remarque": ""
  },
  {
   "titre": "Georges-Alain Jones",
@@ -7057,7 +7502,8 @@
   "nom": "Georges-Alain Jones",
   "image_infobox": null,
   "id": "tele-georges-alain-jones",
-  "vues": 12752
+  "vues": 12752,
+  "remarque": ""
  },
  {
   "titre": "Anne-Sophie Lapix",
@@ -7069,7 +7515,8 @@
   "nom": "Anne-Sophie Lapix",
   "image_infobox": "Anne-Sophie Lapix Cannes 2018.jpg",
   "id": "tele-anne-sophie-lapix",
-  "vues": 12728
+  "vues": 12728,
+  "remarque": ""
  },
  {
   "titre": "Sophie Davant",
@@ -7081,7 +7528,8 @@
   "nom": "Sophie Davant",
   "image_infobox": "Sophie Davant 2025.jpg",
   "id": "tele-sophie-davant",
-  "vues": 12512
+  "vues": 12512,
+  "remarque": ""
  },
  {
   "titre": "Mallory Gabsi",
@@ -7093,7 +7541,8 @@
   "nom": "Mallory Gabsi",
   "image_infobox": null,
   "id": "tele-mallory-gabsi",
-  "vues": 12442
+  "vues": 12442,
+  "remarque": ""
  },
  {
   "titre": "Marine Lorphelin",
@@ -7105,7 +7554,8 @@
   "nom": "Marine Lorphelin",
   "image_infobox": "Marine Lorphelin Cannes 2014 (cropped).jpg",
   "id": "tele-marine-lorphelin",
-  "vues": 12422
+  "vues": 12422,
+  "remarque": ""
  },
  {
   "titre": "Claire Fournier",
@@ -7117,7 +7567,8 @@
   "nom": "Claire Fournier",
   "image_infobox": "Claire Fournier (cropped).jpg",
   "id": "tele-claire-fournier",
-  "vues": 12388
+  "vues": 12388,
+  "remarque": ""
  },
  {
   "titre": "Édouard Baer",
@@ -7129,7 +7580,8 @@
   "nom": "Édouard Baer",
   "image_infobox": "Edouard Baer Cabourg 2018.jpg",
   "id": "tele-edouard-baer",
-  "vues": 12105
+  "vues": 12105,
+  "remarque": ""
  },
  {
   "titre": "Marine Vignes",
@@ -7141,7 +7593,8 @@
   "nom": "Marine Vignes",
   "image_infobox": null,
   "id": "tele-marine-vignes",
-  "vues": 11932
+  "vues": 11932,
+  "remarque": ""
  },
  {
   "titre": "Frédéric Beigbeder",
@@ -7153,7 +7606,8 @@
   "nom": "Frédéric Beigbeder",
   "image_infobox": "Frédéric Beigbeder 2.jpg",
   "id": "tele-frederic-beigbeder",
-  "vues": 11877
+  "vues": 11877,
+  "remarque": ""
  },
  {
   "titre": "Élodie Gossuin",
@@ -7165,7 +7619,8 @@
   "nom": "Élodie Gossuin",
   "image_infobox": "Elodie Gossuin juin 2001 (cropped).jpg",
   "id": "tele-elodie-gossuin",
-  "vues": 11864
+  "vues": 11864,
+  "remarque": ""
  },
  {
   "titre": "Béatrice Schönberg",
@@ -7177,7 +7632,8 @@
   "nom": "Béatrice Schönberg",
   "image_infobox": null,
   "id": "tele-beatrice-schonberg",
-  "vues": 11779
+  "vues": 11779,
+  "remarque": ""
  },
  {
   "titre": "Antoine de Maximy",
@@ -7189,7 +7645,8 @@
   "nom": "Antoine de Maximy",
   "image_infobox": null,
   "id": "tele-antoine-de-maximy",
-  "vues": 11744
+  "vues": 11744,
+  "remarque": ""
  },
  {
   "titre": "Ophélie Meunier",
@@ -7201,7 +7658,8 @@
   "nom": "Ophélie Meunier",
   "image_infobox": "Ophélie Meunier César 2016.jpg",
   "id": "tele-ophelie-meunier",
-  "vues": 11724
+  "vues": 11724,
+  "remarque": ""
  },
  {
   "titre": "Michel Constantin",
@@ -7213,7 +7671,8 @@
   "nom": "Michel Constantin",
   "image_infobox": "MichelConstantin-1974-Italie.png",
   "id": "tele-michel-constantin",
-  "vues": 11682
+  "vues": 11682,
+  "remarque": ""
  },
  {
   "titre": "Gauthier Le Bret",
@@ -7225,7 +7684,8 @@
   "nom": "Gauthier Le Bret",
   "image_infobox": null,
   "id": "tele-gauthier-le-bret",
-  "vues": 11596
+  "vues": 11596,
+  "remarque": ""
  },
  {
   "titre": "Jean-Luc Lemoine",
@@ -7237,7 +7697,8 @@
   "nom": "Jean-Luc Lemoine",
   "image_infobox": "Jean-Luc Lemoine Saverne 2023 (2).jpg",
   "id": "tele-jean-luc-lemoine",
-  "vues": 11548
+  "vues": 11548,
+  "remarque": ""
  },
  {
   "titre": "Daniela Lumbroso",
@@ -7249,7 +7710,8 @@
   "nom": "Daniela Lumbroso",
   "image_infobox": "Daniela Lumbroso Cabourg 2016.jpg",
   "id": "tele-daniela-lumbroso",
-  "vues": 11472
+  "vues": 11472,
+  "remarque": ""
  },
  {
   "titre": "Damien Thévenot",
@@ -7261,7 +7723,8 @@
   "nom": "Damien Thévenot",
   "image_infobox": null,
   "id": "tele-damien-thevenot",
-  "vues": 11400
+  "vues": 11400,
+  "remarque": ""
  },
  {
   "titre": "Mustapha El Atrassi",
@@ -7273,7 +7736,8 @@
   "nom": "Mustapha El Atrassi",
   "image_infobox": "Mustapha El Atrassi NRJ 2010 (cropped).jpg",
   "id": "tele-mustapha-el-atrassi",
-  "vues": 11385
+  "vues": 11385,
+  "remarque": ""
  },
  {
   "titre": "Karima Charni",
@@ -7285,7 +7749,8 @@
   "nom": "Karima Charni",
   "image_infobox": "Karima Charni Star Academy 2025.jpg",
   "id": "tele-karima-charni",
-  "vues": 11358
+  "vues": 11358,
+  "remarque": ""
  },
  {
   "titre": "Monsieur Poulpe",
@@ -7297,7 +7762,8 @@
   "nom": "Monsieur Poulpe",
   "image_infobox": null,
   "id": "tele-monsieur-poulpe",
-  "vues": 11328
+  "vues": 11328,
+  "remarque": ""
  },
  {
   "titre": "Jean-Luc Lahaye",
@@ -7309,7 +7775,8 @@
   "nom": "Jean-Luc Lahaye",
   "image_infobox": "JL-Lahaye.jpg",
   "id": "tele-jean-luc-lahaye",
-  "vues": 11262
+  "vues": 11262,
+  "remarque": ""
  },
  {
   "titre": "Sophie Thalmann",
@@ -7321,7 +7788,8 @@
   "nom": "Sophie Thalmann",
   "image_infobox": "Sophie Thalmann 2013 2.jpg",
   "id": "tele-sophie-thalmann",
-  "vues": 11186
+  "vues": 11186,
+  "remarque": ""
  },
  {
   "titre": "Maïté",
@@ -7333,7 +7801,8 @@
   "nom": "Maïté",
   "image_infobox": null,
   "id": "tele-maite",
-  "vues": 11114
+  "vues": 11114,
+  "remarque": ""
  },
  {
   "titre": "Hélène Darroze",
@@ -7345,7 +7814,8 @@
   "nom": "Hélène Darroze",
   "image_infobox": null,
   "id": "tele-helene-darroze",
-  "vues": 11056
+  "vues": 11056,
+  "remarque": ""
  },
  {
   "titre": "Denis Brogniart",
@@ -7357,7 +7827,8 @@
   "nom": "Denis Brogniart",
   "image_infobox": null,
   "id": "tele-denis-brogniart",
-  "vues": 11045
+  "vues": 11045,
+  "remarque": ""
  },
  {
   "titre": "Élodie Villemus",
@@ -7369,7 +7840,8 @@
   "nom": "Élodie Villemus",
   "image_infobox": null,
   "id": "tele-elodie-villemus",
-  "vues": 11032
+  "vues": 11032,
+  "remarque": ""
  },
  {
   "titre": "Marie Portolano",
@@ -7381,7 +7853,8 @@
   "nom": "Marie Portolano",
   "image_infobox": "defaut.svg",
   "id": "tele-marie-portolano",
-  "vues": 10970
+  "vues": 10970,
+  "remarque": ""
  },
  {
   "titre": "Margot Laffite",
@@ -7393,7 +7866,8 @@
   "nom": "Margot Laffite",
   "image_infobox": null,
   "id": "tele-margot-laffite",
-  "vues": 10870
+  "vues": 10870,
+  "remarque": ""
  },
  {
   "titre": "Patrick Cohen",
@@ -7405,7 +7879,8 @@
   "nom": "Patrick Cohen",
   "image_infobox": null,
   "id": "tele-patrick-cohen",
-  "vues": 10844
+  "vues": 10844,
+  "remarque": ""
  },
  {
   "titre": "Camille Lacourt",
@@ -7417,7 +7892,8 @@
   "nom": "Camille Lacourt",
   "image_infobox": "Camille Lacourt.jpg",
   "id": "tele-camille-lacourt",
-  "vues": 10836
+  "vues": 10836,
+  "remarque": ""
  },
  {
   "titre": "Philippe Gildas",
@@ -7429,7 +7905,8 @@
   "nom": "Philippe Gildas",
   "image_infobox": null,
   "id": "tele-philippe-gildas",
-  "vues": 10801
+  "vues": 10801,
+  "remarque": ""
  },
  {
   "titre": "Rachel Legrain-Trapani",
@@ -7441,7 +7918,8 @@
   "nom": "Rachel Legrain-Trapani",
   "image_infobox": "Rachel Legrain-Trapani.jpg",
   "id": "tele-rachel-legrain-trapani",
-  "vues": 10773
+  "vues": 10773,
+  "remarque": ""
  },
  {
   "titre": "Jean-Luc Delarue",
@@ -7453,7 +7931,8 @@
   "nom": "Jean-Luc Delarue",
   "image_infobox": null,
   "id": "tele-jean-luc-delarue",
-  "vues": 10760
+  "vues": 10760,
+  "remarque": ""
  },
  {
   "titre": "Thomas Sotto",
@@ -7465,7 +7944,8 @@
   "nom": "Thomas Sotto",
   "image_infobox": "ThomasSottoEurope1.png",
   "id": "tele-thomas-sotto",
-  "vues": 10752
+  "vues": 10752,
+  "remarque": ""
  },
  {
   "titre": "Stéphane Collaro",
@@ -7477,7 +7957,8 @@
   "nom": "Stéphane Collaro",
   "image_infobox": null,
   "id": "tele-stephane-collaro",
-  "vues": 10746
+  "vues": 10746,
+  "remarque": ""
  },
  {
   "titre": "Frédérique Bel",
@@ -7489,7 +7970,8 @@
   "nom": "Frédérique Bel",
   "image_infobox": "Frederique Bel En Corps 2022 (cropped).jpg",
   "id": "tele-frederique-bel",
-  "vues": 10734
+  "vues": 10734,
+  "remarque": ""
  },
  {
   "titre": "Daniel Prévost",
@@ -7501,7 +7983,8 @@
   "nom": "Daniel Prévost",
   "image_infobox": "Daniel Prévost en octobre 2013, Waterloo.jpg",
   "id": "tele-daniel-prevost",
-  "vues": 10704
+  "vues": 10704,
+  "remarque": ""
  },
  {
   "titre": "Christophe Barbier",
@@ -7513,7 +7996,8 @@
   "nom": "Christophe Barbier",
   "image_infobox": "Christophe Barbier, 2021 (cropped).jpg",
   "id": "tele-christophe-barbier",
-  "vues": 10696
+  "vues": 10696,
+  "remarque": ""
  },
  {
   "titre": "André Manoukian",
@@ -7525,7 +8009,8 @@
   "nom": "André Manoukian",
   "image_infobox": "Portrait de André Manoukian - ZEVENT 2026 par Mickaël Schauli.jpg",
   "id": "tele-andre-manoukian",
-  "vues": 10622
+  "vues": 10622,
+  "remarque": ""
  },
  {
   "titre": "Philippe Besson",
@@ -7537,7 +8022,8 @@
   "nom": "Philippe Besson",
   "image_infobox": "Philippe Besson salon radio france 2011.jpg",
   "id": "tele-philippe-besson",
-  "vues": 10616
+  "vues": 10616,
+  "remarque": ""
  },
  {
   "titre": "Maya Lauqué",
@@ -7549,7 +8035,8 @@
   "nom": "Maya Lauqué",
   "image_infobox": "Maya Lauqué - La Quotidienne Saison 4.jpg",
   "id": "tele-maya-lauque",
-  "vues": 10524
+  "vues": 10524,
+  "remarque": ""
  },
  {
   "titre": "Joël Robuchon",
@@ -7561,7 +8048,8 @@
   "nom": "Joël Robuchon",
   "image_infobox": "Joël Robuchon.jpg",
   "id": "tele-joel-robuchon",
-  "vues": 10511
+  "vues": 10511,
+  "remarque": ""
  },
  {
   "titre": "Franz-Olivier Giesbert",
@@ -7573,7 +8061,8 @@
   "nom": "Franz-Olivier Giesbert",
   "image_infobox": "Festival automobile international 2012 - Photocall - Franz-Olivier Giesbert - 012.jpg",
   "id": "tele-franz-olivier-giesbert",
-  "vues": 10488
+  "vues": 10488,
+  "remarque": ""
  },
  {
   "titre": "Arlette Chabot",
@@ -7585,7 +8074,8 @@
   "nom": "Arlette Chabot",
   "image_infobox": null,
   "id": "tele-arlette-chabot",
-  "vues": 10433
+  "vues": 10433,
+  "remarque": ""
  },
  {
   "titre": "Jeanne (chanteuse)",
@@ -7597,7 +8087,8 @@
   "nom": "Jeanne",
   "image_infobox": "Jeanne Viard Star Academy 2025.jpg",
   "id": "tele-jeanne",
-  "vues": 10414
+  "vues": 10414,
+  "remarque": ""
  },
  {
   "titre": "Patrick Roy (animateur)",
@@ -7609,7 +8100,8 @@
   "nom": "Patrick Roy",
   "image_infobox": null,
   "id": "tele-patrick-roy",
-  "vues": 10383
+  "vues": 10383,
+  "remarque": ""
  },
  {
   "titre": "Ruth Elkrief",
@@ -7621,7 +8113,8 @@
   "nom": "Ruth Elkrief",
   "image_infobox": null,
   "id": "tele-ruth-elkrief",
-  "vues": 10372
+  "vues": 10372,
+  "remarque": ""
  },
  {
   "titre": "Pierre Desproges",
@@ -7633,7 +8126,8 @@
   "nom": "Pierre Desproges",
   "image_infobox": null,
   "id": "tele-pierre-desproges",
-  "vues": 10368
+  "vues": 10368,
+  "remarque": ""
  },
  {
   "titre": "Bruno Solo",
@@ -7645,7 +8139,8 @@
   "nom": "Bruno Solo",
   "image_infobox": "Bruno Solo 2014.jpg",
   "id": "tele-bruno-solo",
-  "vues": 10347
+  "vues": 10347,
+  "remarque": ""
  },
  {
   "titre": "Capucine Anav",
@@ -7657,7 +8152,8 @@
   "nom": "Capucine Anav",
   "image_infobox": "MKr378385 Capucine Anav (Cannes 2025).jpg",
   "id": "tele-capucine-anav",
-  "vues": 10324
+  "vues": 10324,
+  "remarque": ""
  },
  {
   "titre": "Estelle Denis",
@@ -7669,7 +8165,8 @@
   "nom": "Estelle Denis",
   "image_infobox": null,
   "id": "tele-estelle-denis",
-  "vues": 10311
+  "vues": 10311,
+  "remarque": ""
  },
  {
   "titre": "Jules-Édouard Moustic",
@@ -7681,7 +8178,8 @@
   "nom": "Jules-Édouard Moustic",
   "image_infobox": "Jules-Édouard Moustic 2007.jpg",
   "id": "tele-jules-edouard-moustic",
-  "vues": 10307
+  "vues": 10307,
+  "remarque": ""
  },
  {
   "titre": "Valérie Trierweiler",
@@ -7693,7 +8191,8 @@
   "nom": "Valérie Trierweiler",
   "image_infobox": "Valérie Trierweiler, 2012.jpg",
   "id": "tele-valerie-trierweiler",
-  "vues": 10234
+  "vues": 10234,
+  "remarque": ""
  },
  {
   "titre": "Carole Gaessler",
@@ -7705,7 +8204,8 @@
   "nom": "Carole Gaessler",
   "image_infobox": null,
   "id": "tele-carole-gaessler",
-  "vues": 10199
+  "vues": 10199,
+  "remarque": ""
  },
  {
   "titre": "Mathieu Blanchard",
@@ -7717,7 +8217,8 @@
   "nom": "Mathieu Blanchard",
   "image_infobox": "Sierre-Zinal 2022 Mathieu Blanchard.jpg",
   "id": "tele-mathieu-blanchard",
-  "vues": 9984
+  "vues": 9984,
+  "remarque": ""
  },
  {
   "titre": "Vincent Lagaf'",
@@ -7729,7 +8230,8 @@
   "nom": "Vincent Lagaf'",
   "image_infobox": null,
   "id": "tele-vincent-lagaf",
-  "vues": 9951
+  "vues": 9951,
+  "remarque": ""
  },
  {
   "titre": "Denise Fabre",
@@ -7741,7 +8243,8 @@
   "nom": "Denise Fabre",
   "image_infobox": "Denise Fabre par Claude Truong-Ngoc juillet 2013.jpg",
   "id": "tele-denise-fabre",
-  "vues": 9944
+  "vues": 9944,
+  "remarque": ""
  },
  {
   "titre": "Guy Carlier",
@@ -7753,7 +8256,8 @@
   "nom": "Guy Carlier",
   "image_infobox": "Guy Carlier à l'antenne.jpg",
   "id": "tele-guy-carlier",
-  "vues": 9827
+  "vues": 9827,
+  "remarque": ""
  },
  {
   "titre": "Ophélie Winter",
@@ -7765,7 +8269,8 @@
   "nom": "Ophélie Winter",
   "image_infobox": "Ophélie Winter 1997.jpg",
   "id": "tele-ophelie-winter",
-  "vues": 9732
+  "vues": 9732,
+  "remarque": ""
  },
  {
   "titre": "Michel Polac",
@@ -7777,7 +8282,8 @@
   "nom": "Michel Polac",
   "image_infobox": "Michel Polac - 2007.jpg",
   "id": "tele-michel-polac",
-  "vues": 9725
+  "vues": 9725,
+  "remarque": ""
  },
  {
   "titre": "Mélanie Taravant",
@@ -7789,7 +8295,8 @@
   "nom": "Mélanie Taravant",
   "image_infobox": "Mélanie_Taravant.jpg",
   "id": "tele-melanie-taravant",
-  "vues": 9689
+  "vues": 9689,
+  "remarque": ""
  },
  {
   "titre": "Étienne Carbonnier",
@@ -7801,7 +8308,8 @@
   "nom": "Étienne Carbonnier",
   "image_infobox": "Défaut.svg",
   "id": "tele-etienne-carbonnier",
-  "vues": 9675
+  "vues": 9675,
+  "remarque": ""
  },
  {
   "titre": "Karl Zéro",
@@ -7813,7 +8321,8 @@
   "nom": "Karl Zéro",
   "image_infobox": null,
   "id": "tele-karl-zero",
-  "vues": 9674
+  "vues": 9674,
+  "remarque": ""
  },
  {
   "titre": "Doria Tillier",
@@ -7825,7 +8334,8 @@
   "nom": "Doria Tillier",
   "image_infobox": "Doria Tillier Cabourg 2019.jpg",
   "id": "tele-doria-tillier",
-  "vues": 9672
+  "vues": 9672,
+  "remarque": ""
  },
  {
   "titre": "Clémence Castel",
@@ -7837,7 +8347,8 @@
   "nom": "Clémence Castel",
   "image_infobox": "defaut.svg",
   "id": "tele-clemence-castel",
-  "vues": 9651
+  "vues": 9651,
+  "remarque": "demandée en 6★ par Judepomme"
  },
  {
   "titre": "Mireille Dumas",
@@ -7849,7 +8360,8 @@
   "nom": "Mireille Dumas",
   "image_infobox": null,
   "id": "tele-mireille-dumas",
-  "vues": 9488
+  "vues": 9488,
+  "remarque": ""
  },
  {
   "titre": "Maïtena Biraben",
@@ -7861,7 +8373,8 @@
   "nom": "Maïtena Biraben",
   "image_infobox": "Eric GIRARDIN député de la Marne - RMC (cropped).jpg",
   "id": "tele-maitena-biraben",
-  "vues": 9465
+  "vues": 9465,
+  "remarque": ""
  },
  {
   "titre": "Patrick de Carolis",
@@ -7873,7 +8386,8 @@
   "nom": "Patrick de Carolis",
   "image_infobox": "De Carolis.jpg",
   "id": "tele-patrick-de-carolis",
-  "vues": 9389
+  "vues": 9389,
+  "remarque": ""
  },
  {
   "titre": "Julien Courbet",
@@ -7885,7 +8399,8 @@
   "nom": "Julien Courbet",
   "image_infobox": "Julien Courbet sanspub(cropped).jpg",
   "id": "tele-julien-courbet",
-  "vues": 9346
+  "vues": 9346,
+  "remarque": ""
  },
  {
   "titre": "Laurent Mariotte",
@@ -7897,7 +8412,8 @@
   "nom": "Laurent Mariotte",
   "image_infobox": "Laurent Mariotte, dans sa maison des Vosges (cropped).jpg",
   "id": "tele-laurent-mariotte",
-  "vues": 9202
+  "vues": 9202,
+  "remarque": ""
  },
  {
   "titre": "Jacky (animateur)",
@@ -7909,7 +8425,8 @@
   "nom": "Jacky",
   "image_infobox": "Jacky (animateur).jpg",
   "id": "tele-jacky",
-  "vues": 9194
+  "vues": 9194,
+  "remarque": ""
  },
  {
   "titre": "Christophe Hondelatte",
@@ -7921,7 +8438,8 @@
   "nom": "Christophe Hondelatte",
   "image_infobox": null,
   "id": "tele-christophe-hondelatte",
-  "vues": 9154
+  "vues": 9154,
+  "remarque": ""
  },
  {
   "titre": "Michel Cymes",
@@ -7933,7 +8451,8 @@
   "nom": "Michel Cymes",
   "image_infobox": null,
   "id": "tele-michel-cymes",
-  "vues": 9109
+  "vues": 9109,
+  "remarque": ""
  },
  {
   "titre": "Sandrine Quétier",
@@ -7945,7 +8464,8 @@
   "nom": "Sandrine Quétier",
   "image_infobox": "Sandrine Quetier 2013.jpg",
   "id": "tele-sandrine-quetier",
-  "vues": 9100
+  "vues": 9100,
+  "remarque": ""
  },
  {
   "titre": "Anaïs Grangerac",
@@ -7957,7 +8477,8 @@
   "nom": "Anaïs Grangerac",
   "image_infobox": null,
   "id": "tele-anais-grangerac",
-  "vues": 9006
+  "vues": 9006,
+  "remarque": ""
  },
  {
   "titre": "Matthieu Delormeau",
@@ -7969,7 +8490,8 @@
   "nom": "Matthieu Delormeau",
   "image_infobox": null,
   "id": "tele-matthieu-delormeau",
-  "vues": 8985
+  "vues": 8985,
+  "remarque": ""
  },
  {
   "titre": "Marie-Laure Augry",
@@ -7981,7 +8503,8 @@
   "nom": "Marie-Laure Augry",
   "image_infobox": null,
   "id": "tele-marie-laure-augry",
-  "vues": 8968
+  "vues": 8968,
+  "remarque": ""
  },
  {
   "titre": "Pascal Sevran",
@@ -7993,7 +8516,8 @@
   "nom": "Pascal Sevran",
   "image_infobox": null,
   "id": "tele-pascal-sevran",
-  "vues": 8894
+  "vues": 8894,
+  "remarque": ""
  },
  {
   "titre": "Frédéric Lopez",
@@ -8005,7 +8529,8 @@
   "nom": "Frédéric Lopez",
   "image_infobox": "Frédéric Lopez - Monte-Carlo Television Festival.jpg",
   "id": "tele-frederic-lopez",
-  "vues": 8885
+  "vues": 8885,
+  "remarque": ""
  },
  {
   "titre": "Cartman (animateur)",
@@ -8017,7 +8542,8 @@
   "nom": "Cartman",
   "image_infobox": null,
   "id": "tele-cartman",
-  "vues": 8874
+  "vues": 8874,
+  "remarque": ""
  },
  {
   "titre": "Nabilla Benattia",
@@ -8029,7 +8555,8 @@
   "nom": "Nabilla Benattia",
   "image_infobox": "Nabilla-2023.jpg",
   "id": "tele-nabilla-benattia",
-  "vues": 8842
+  "vues": 8842,
+  "remarque": ""
  },
  {
   "titre": "Denise Glaser",
@@ -8041,7 +8568,8 @@
   "nom": "Denise Glaser",
   "image_infobox": null,
   "id": "tele-denise-glaser",
-  "vues": 8839
+  "vues": 8839,
+  "remarque": ""
  },
  {
   "titre": "Jacqueline Joubert",
@@ -8053,7 +8581,8 @@
   "nom": "Jacqueline Joubert",
   "image_infobox": null,
   "id": "tele-jacqueline-joubert",
-  "vues": 8741
+  "vues": 8741,
+  "remarque": ""
  },
  {
   "titre": "Sylvie Jenaly",
@@ -8065,7 +8594,8 @@
   "nom": "Sylvie Jenaly",
   "image_infobox": "Défaut.svg",
   "id": "tele-sylvie-jenaly",
-  "vues": 8723
+  "vues": 8723,
+  "remarque": ""
  },
  {
   "titre": "Mohamed Bouhafsi",
@@ -8077,7 +8607,8 @@
   "nom": "Mohamed Bouhafsi",
   "image_infobox": null,
   "id": "tele-mohamed-bouhafsi",
-  "vues": 8700
+  "vues": 8700,
+  "remarque": ""
  },
  {
   "titre": "Patrice Carmouze",
@@ -8089,7 +8620,8 @@
   "nom": "Patrice Carmouze",
   "image_infobox": "Bayrou Bercy 2007-04-18 n7.jpg",
   "id": "tele-patrice-carmouze",
-  "vues": 8688
+  "vues": 8688,
+  "remarque": ""
  },
  {
   "titre": "Virginie Sainsily",
@@ -8101,7 +8633,8 @@
   "nom": "Virginie Sainsily",
   "image_infobox": "Virginie Sainsily.jpg",
   "id": "tele-virginie-sainsily",
-  "vues": 8578
+  "vues": 8578,
+  "remarque": ""
  },
  {
   "titre": "Ismaël Khelifa",
@@ -8113,7 +8646,8 @@
   "nom": "Ismaël Khelifa",
   "image_infobox": "Defaut.svg",
   "id": "tele-ismael-khelifa",
-  "vues": 8573
+  "vues": 8573,
+  "remarque": ""
  },
  {
   "titre": "Georges de Caunes",
@@ -8125,7 +8659,8 @@
   "nom": "Georges de Caunes",
   "image_infobox": "GeorgesDeCaunes-1953-Harcourt.png",
   "id": "tele-georges-de-caunes",
-  "vues": 8504
+  "vues": 8504,
+  "remarque": ""
  },
  {
   "titre": "Augustin Trapenard",
@@ -8137,7 +8672,8 @@
   "nom": "Augustin Trapenard",
   "image_infobox": "Augustin Trapenard 2017.jpg",
   "id": "tele-augustin-trapenard",
-  "vues": 8488
+  "vues": 8488,
+  "remarque": ""
  },
  {
   "titre": "Agathe Lecaron",
@@ -8149,7 +8685,8 @@
   "nom": "Agathe Lecaron",
   "image_infobox": null,
   "id": "tele-agathe-lecaron",
-  "vues": 8460
+  "vues": 8460,
+  "remarque": ""
  },
  {
   "titre": "Gérard Klein (acteur)",
@@ -8161,7 +8698,8 @@
   "nom": "Gérard Klein",
   "image_infobox": "Gérard Klein 2008.jpg",
   "id": "tele-gerard-klein",
-  "vues": 8322
+  "vues": 8322,
+  "remarque": ""
  },
  {
   "titre": "Patrice Laffont",
@@ -8173,7 +8711,8 @@
   "nom": "Patrice Laffont",
   "image_infobox": "Patrice Laffont VL. Media.jpg",
   "id": "tele-patrice-laffont",
-  "vues": 8304
+  "vues": 8304,
+  "remarque": ""
  },
  {
   "titre": "Laurent Baffie",
@@ -8185,7 +8724,8 @@
   "nom": "Laurent Baffie",
   "image_infobox": "Laurent Baffie Cannes.jpg",
   "id": "tele-laurent-baffie",
-  "vues": 8278
+  "vues": 8278,
+  "remarque": ""
  },
  {
   "titre": "Cristina Córdula",
@@ -8197,7 +8737,8 @@
   "nom": "Cristina Córdula",
   "image_infobox": "Cristina Cordula 1.jpg",
   "id": "tele-cristina-cordula",
-  "vues": 8231
+  "vues": 8231,
+  "remarque": ""
  },
  {
   "titre": "Élizabeth Martichoux",
@@ -8209,7 +8750,8 @@
   "nom": "Élizabeth Martichoux",
   "image_infobox": "Defaut.svg",
   "id": "tele-elizabeth-martichoux",
-  "vues": 8180
+  "vues": 8180,
+  "remarque": ""
  },
  {
   "titre": "William Leymergie",
@@ -8221,7 +8763,8 @@
   "nom": "William Leymergie",
   "image_infobox": "leymergie.jpg",
   "id": "tele-william-leymergie",
-  "vues": 8161
+  "vues": 8161,
+  "remarque": ""
  },
  {
   "titre": "Camille Vigogne Le Coat",
@@ -8233,7 +8776,8 @@
   "nom": "Camille Vigogne Le Coat",
   "image_infobox": null,
   "id": "tele-camille-vigogne-le-coat",
-  "vues": 8101
+  "vues": 8101,
+  "remarque": ""
  },
  {
   "titre": "Stéphane Marie",
@@ -8245,7 +8789,8 @@
   "nom": "Stéphane Marie",
   "image_infobox": "Stéphane-Marie Saint-Pierre-d'Arthéglise2.jpg",
   "id": "tele-stephane-marie",
-  "vues": 8090
+  "vues": 8090,
+  "remarque": ""
  },
  {
   "titre": "Patxi Garat",
@@ -8257,7 +8802,8 @@
   "nom": "Patxi Garat",
   "image_infobox": null,
   "id": "tele-patxi-garat",
-  "vues": 8042
+  "vues": 8042,
+  "remarque": ""
  },
  {
   "titre": "Ebony Cham",
@@ -8269,7 +8815,8 @@
   "nom": "Ebony Cham",
   "image_infobox": null,
   "id": "tele-ebony-cham",
-  "vues": 8011
+  "vues": 8011,
+  "remarque": ""
  },
  {
   "titre": "Isabelle Morini-Bosc",
@@ -8281,7 +8828,8 @@
   "nom": "Isabelle Morini-Bosc",
   "image_infobox": "Isabelle Morini-Bosc 2014.jpg",
   "id": "tele-isabelle-morini-bosc",
-  "vues": 7990
+  "vues": 7990,
+  "remarque": ""
  },
  {
   "titre": "Jill Vandermeulen",
@@ -8293,7 +8841,8 @@
   "nom": "Jill Vandermeulen",
   "image_infobox": "Jill vandermeulen.png",
   "id": "tele-jill-vandermeulen",
-  "vues": 7986
+  "vues": 7986,
+  "remarque": ""
  },
  {
   "titre": "Christine Bravo",
@@ -8305,7 +8854,8 @@
   "nom": "Christine Bravo",
   "image_infobox": null,
   "id": "tele-christine-bravo",
-  "vues": 7872
+  "vues": 7872,
+  "remarque": ""
  },
  {
   "titre": "Loana",
@@ -8317,7 +8867,8 @@
   "nom": "Loana",
   "image_infobox": "Loana 2009.jpg",
   "id": "tele-loana",
-  "vues": 7764
+  "vues": 7764,
+  "remarque": ""
  },
  {
   "titre": "Valérie Bénaïm",
@@ -8329,7 +8880,8 @@
   "nom": "Valérie Bénaïm",
   "image_infobox": null,
   "id": "tele-valerie-benaim",
-  "vues": 7743
+  "vues": 7743,
+  "remarque": ""
  },
  {
   "titre": "Philippe Collin (auteur)",
@@ -8341,7 +8893,8 @@
   "nom": "Philippe Collin",
   "image_infobox": "Philippe Collin (2018).jpg",
   "id": "tele-philippe-collin",
-  "vues": 7742
+  "vues": 7742,
+  "remarque": ""
  },
  {
   "titre": "Jean-Marc Morandini",
@@ -8353,7 +8906,8 @@
   "nom": "Jean-Marc Morandini",
   "image_infobox": "Jean-Marc Morandini le 8 avril 2009.jpg",
   "id": "tele-jean-marc-morandini",
-  "vues": 7737
+  "vues": 7737,
+  "remarque": ""
  },
  {
   "titre": "Waly Dia",
@@ -8365,7 +8919,8 @@
   "nom": "Waly Dia",
   "image_infobox": "Huma2023WalyDia.jpg",
   "id": "tele-waly-dia",
-  "vues": 7729
+  "vues": 7729,
+  "remarque": ""
  },
  {
   "titre": "Sidonie Bonnec",
@@ -8377,7 +8932,8 @@
   "nom": "Sidonie Bonnec",
   "image_infobox": null,
   "id": "tele-sidonie-bonnec",
-  "vues": 7717
+  "vues": 7717,
+  "remarque": ""
  },
  {
   "titre": "Mareva Galanter",
@@ -8389,7 +8945,8 @@
   "nom": "Mareva Galanter",
   "image_infobox": "Mareva Galanter (cropped).jpg",
   "id": "tele-mareva-galanter",
-  "vues": 7686
+  "vues": 7686,
+  "remarque": ""
  },
  {
   "titre": "Alexandre Debanne",
@@ -8401,7 +8958,8 @@
   "nom": "Alexandre Debanne",
   "image_infobox": "Foulée des Brettes - Villabé - 2016-09-18 - zIMG 4863.jpg",
   "id": "tele-alexandre-debanne",
-  "vues": 7678
+  "vues": 7678,
+  "remarque": ""
  },
  {
   "titre": "Ariane Carletti",
@@ -8413,7 +8971,8 @@
   "nom": "Ariane Carletti",
   "image_infobox": null,
   "id": "tele-ariane-carletti",
-  "vues": 7532
+  "vues": 7532,
+  "remarque": ""
  },
  {
   "titre": "Philippe Gougler",
@@ -8425,7 +8984,8 @@
   "nom": "Philippe Gougler",
   "image_infobox": null,
   "id": "tele-philippe-gougler",
-  "vues": 7505
+  "vues": 7505,
+  "remarque": ""
  },
  {
   "titre": "Kalthoum Sarraï",
@@ -8437,7 +8997,8 @@
   "nom": "Kalthoum Sarraï",
   "image_infobox": null,
   "id": "tele-kalthoum-sarrai",
-  "vues": 7502
+  "vues": 7502,
+  "remarque": ""
  },
  {
   "titre": "C. Jérôme",
@@ -8449,7 +9010,8 @@
   "nom": "C. Jérôme",
   "image_infobox": null,
   "id": "tele-c-jerome",
-  "vues": 7418
+  "vues": 7418,
+  "remarque": ""
  },
  {
   "titre": "Harry Roselmack",
@@ -8461,7 +9023,8 @@
   "nom": "Harry Roselmack",
   "image_infobox": "Harry Roselmack Cannes 2016 cr.jpg",
   "id": "tele-harry-roselmack",
-  "vues": 7405
+  "vues": 7405,
+  "remarque": ""
  },
  {
   "titre": "Jonathan Lambert",
@@ -8473,7 +9036,8 @@
   "nom": "Jonathan Lambert",
   "image_infobox": "Salon du livre de Paris 2011 - Jonathan Lambert - 001.jpg",
   "id": "tele-jonathan-lambert",
-  "vues": 7401
+  "vues": 7401,
+  "remarque": ""
  },
  {
   "titre": "Laurent Romejko",
@@ -8485,7 +9049,8 @@
   "nom": "Laurent Romejko",
   "image_infobox": "Laurent Romejko(1).jpg",
   "id": "tele-laurent-romejko",
-  "vues": 7399
+  "vues": 7399,
+  "remarque": ""
  },
  {
   "titre": "Ariane Brodier",
@@ -8497,7 +9062,8 @@
   "nom": "Ariane Brodier",
   "image_infobox": "Ariane Brodier.jpg",
   "id": "tele-ariane-brodier",
-  "vues": 7380
+  "vues": 7380,
+  "remarque": ""
  },
  {
   "titre": "Évelyne Leclercq",
@@ -8509,7 +9075,8 @@
   "nom": "Évelyne Leclercq",
   "image_infobox": null,
   "id": "tele-evelyne-leclercq",
-  "vues": 7339
+  "vues": 7339,
+  "remarque": ""
  },
  {
   "titre": "Bruno Guillon",
@@ -8521,7 +9088,8 @@
   "nom": "Bruno Guillon",
   "image_infobox": "Defaut.svg",
   "id": "tele-bruno-guillon",
-  "vues": 7291
+  "vues": 7291,
+  "remarque": ""
  },
  {
   "titre": "Sophie Jovillard",
@@ -8533,7 +9101,8 @@
   "nom": "Sophie Jovillard",
   "image_infobox": "Sophie Jovillard.jpg",
   "id": "tele-sophie-jovillard",
-  "vues": 7268
+  "vues": 7268,
+  "remarque": ""
  },
  {
   "titre": "Énora Malagré",
@@ -8545,7 +9114,8 @@
   "nom": "Énora Malagré",
   "image_infobox": null,
   "id": "tele-enora-malagre",
-  "vues": 7264
+  "vues": 7264,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pierre Pernaut",
@@ -8557,7 +9127,8 @@
   "nom": "Jean-Pierre Pernaut",
   "image_infobox": "Jean-Pierre Pernaut (cropped).jpg",
   "id": "tele-jean-pierre-pernaut",
-  "vues": 7186
+  "vues": 7186,
+  "remarque": ""
  },
  {
   "titre": "Julien Lepers",
@@ -8569,7 +9140,8 @@
   "nom": "Julien Lepers",
   "image_infobox": "Julien Lepers-IMG 0281.JPG",
   "id": "tele-julien-lepers",
-  "vues": 7144
+  "vues": 7144,
+  "remarque": ""
  },
  {
   "titre": "Tania de Montaigne",
@@ -8581,7 +9153,8 @@
   "nom": "Tania de Montaigne",
   "image_infobox": "Tania de Montaigne - Atlantide 2017.jpg",
   "id": "tele-tania-de-montaigne",
-  "vues": 6999
+  "vues": 6999,
+  "remarque": ""
  },
  {
   "titre": "Pascal Bataille",
@@ -8593,7 +9166,8 @@
   "nom": "Pascal Bataille",
   "image_infobox": "Pascal Bataille 2025.jpg",
   "id": "tele-pascal-bataille",
-  "vues": 6973
+  "vues": 6973,
+  "remarque": ""
  },
  {
   "titre": "Thomas Isle",
@@ -8605,7 +9179,8 @@
   "nom": "Thomas Isle",
   "image_infobox": "La Quotidienne la suite (cropped) - Thomas Isle.jpg",
   "id": "tele-thomas-isle",
-  "vues": 6958
+  "vues": 6958,
+  "remarque": ""
  },
  {
   "titre": "Danièle Gilbert",
@@ -8617,7 +9192,8 @@
   "nom": "Danièle Gilbert",
   "image_infobox": "Danièle Gilbert et Frédéric Mitterrand (cropped).jpg",
   "id": "tele-daniele-gilbert",
-  "vues": 6955
+  "vues": 6955,
+  "remarque": ""
  },
  {
   "titre": "Frédéric Mitterrand",
@@ -8629,7 +9205,8 @@
   "nom": "Frédéric Mitterrand",
   "image_infobox": "Réception pour les Français de Shanghai 20100430 - 10.jpg",
   "id": "tele-frederic-mitterrand",
-  "vues": 6948
+  "vues": 6948,
+  "remarque": ""
  },
  {
   "titre": "Sabine Quindou",
@@ -8641,7 +9218,8 @@
   "nom": "Sabine Quindou",
   "image_infobox": "Sabine Quindou et Georges Pernoud.jpg",
   "id": "tele-sabine-quindou",
-  "vues": 6942
+  "vues": 6942,
+  "remarque": ""
  },
  {
   "titre": "Yoann Riou",
@@ -8653,7 +9231,8 @@
   "nom": "Yoann Riou",
   "image_infobox": null,
   "id": "tele-yoann-riou",
-  "vues": 6886
+  "vues": 6886,
+  "remarque": ""
  },
  {
   "titre": "Juliette Arnaud",
@@ -8665,7 +9244,8 @@
   "nom": "Juliette Arnaud",
   "image_infobox": "Juliette Arnaud à La Dernière 06 (cropped).jpg",
   "id": "tele-juliette-arnaud",
-  "vues": 6841
+  "vues": 6841,
+  "remarque": ""
  },
  {
   "titre": "Catherine Laborde",
@@ -8677,7 +9257,8 @@
   "nom": "Catherine Laborde",
   "image_infobox": null,
   "id": "tele-catherine-laborde",
-  "vues": 6838
+  "vues": 6838,
+  "remarque": ""
  },
  {
   "titre": "Jacques Pradel",
@@ -8689,7 +9270,8 @@
   "nom": "Jacques Pradel",
   "image_infobox": null,
   "id": "tele-jacques-pradel",
-  "vues": 6764
+  "vues": 6764,
+  "remarque": ""
  },
  {
   "titre": "Stefan Etcheverry",
@@ -8701,7 +9283,8 @@
   "nom": "Stefan Etcheverry",
   "image_infobox": null,
   "id": "tele-stefan-etcheverry",
-  "vues": 6726
+  "vues": 6726,
+  "remarque": ""
  },
  {
   "titre": "Arnaud Poivre d'Arvor",
@@ -8713,7 +9296,8 @@
   "nom": "Arnaud Poivre d'Arvor",
   "image_infobox": "Arnaud Poivre d’Arvor.jpg",
   "id": "tele-arnaud-poivre-d-arvor",
-  "vues": 6696
+  "vues": 6696,
+  "remarque": ""
  },
  {
   "titre": "Nathalie Simon",
@@ -8725,7 +9309,8 @@
   "nom": "Nathalie Simon",
   "image_infobox": null,
   "id": "tele-nathalie-simon",
-  "vues": 6687
+  "vues": 6687,
+  "remarque": ""
  },
  {
   "titre": "Florian Gazan",
@@ -8737,7 +9322,8 @@
   "nom": "Florian Gazan",
   "image_infobox": null,
   "id": "tele-florian-gazan",
-  "vues": 6674
+  "vues": 6674,
+  "remarque": ""
  },
  {
   "titre": "Ladislas de Hoyos",
@@ -8749,7 +9335,8 @@
   "nom": "Ladislas de Hoyos",
   "image_infobox": null,
   "id": "tele-ladislas-de-hoyos",
-  "vues": 6614
+  "vues": 6614,
+  "remarque": ""
  },
  {
   "titre": "Pierre Bellemare",
@@ -8761,7 +9348,8 @@
   "nom": "Pierre Bellemare",
   "image_infobox": null,
   "id": "tele-pierre-bellemare",
-  "vues": 6596
+  "vues": 6596,
+  "remarque": ""
  },
  {
   "titre": "Issa Doumbia",
@@ -8773,7 +9361,8 @@
   "nom": "Issa Doumbia",
   "image_infobox": "Issa Doumbia NRJ 2013.jpg",
   "id": "tele-issa-doumbia",
-  "vues": 6570
+  "vues": 6570,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pascal Lacoste",
@@ -8785,7 +9374,8 @@
   "nom": "Jean-Pascal Lacoste",
   "image_infobox": null,
   "id": "tele-jean-pascal-lacoste",
-  "vues": 6559
+  "vues": 6559,
+  "remarque": ""
  },
  {
   "titre": "Yoann Sover",
@@ -8797,7 +9387,8 @@
   "nom": "Yoann Sover",
   "image_infobox": "YOANN SOVER.jpg",
   "id": "tele-yoann-sover",
-  "vues": 6528
+  "vues": 6528,
+  "remarque": ""
  },
  {
   "titre": "Nathalie Iannetta",
@@ -8809,7 +9400,8 @@
   "nom": "Nathalie Iannetta",
   "image_infobox": "Defaut.svg",
   "id": "tele-nathalie-iannetta",
-  "vues": 6518
+  "vues": 6518,
+  "remarque": ""
  },
  {
   "titre": "Thomas Hugues",
@@ -8821,7 +9413,8 @@
   "nom": "Thomas Hugues",
   "image_infobox": "Thomas Hugues 14 février 2008.jpg",
   "id": "tele-thomas-hugues",
-  "vues": 6512
+  "vues": 6512,
+  "remarque": ""
  },
  {
   "titre": "Louis Bodin",
@@ -8833,7 +9426,8 @@
   "nom": "Louis Bodin",
   "image_infobox": "Louis Bodin in 2017.png",
   "id": "tele-louis-bodin",
-  "vues": 6478
+  "vues": 6478,
+  "remarque": ""
  },
  {
   "titre": "Maxime Switek",
@@ -8845,7 +9439,8 @@
   "nom": "Maxime Switek",
   "image_infobox": "Maxime Switek.jpg",
   "id": "tele-maxime-switek",
-  "vues": 6350
+  "vues": 6350,
+  "remarque": ""
  },
  {
   "titre": "Malika Ménard",
@@ -8857,7 +9452,8 @@
   "nom": "Malika Ménard",
   "image_infobox": "Malika Ménard à Caen en 2010.JPG",
   "id": "tele-malika-menard",
-  "vues": 6325
+  "vues": 6325,
+  "remarque": ""
  },
  {
   "titre": "Inès Vandamme",
@@ -8869,7 +9465,8 @@
   "nom": "Inès Vandamme",
   "image_infobox": null,
   "id": "tele-ines-vandamme",
-  "vues": 6292
+  "vues": 6292,
+  "remarque": ""
  },
  {
   "titre": "Benoît Delépine",
@@ -8881,7 +9478,8 @@
   "nom": "Benoît Delépine",
   "image_infobox": "Benoit Delepine.jpg",
   "id": "tele-benoit-delepine",
-  "vues": 6290
+  "vues": 6290,
+  "remarque": ""
  },
  {
   "titre": "Kareen Guiock Thuram",
@@ -8893,7 +9491,8 @@
   "nom": "Kareen Guiock Thuram",
   "image_infobox": null,
   "id": "tele-kareen-guiock-thuram",
-  "vues": 6270
+  "vues": 6270,
+  "remarque": ""
  },
  {
   "titre": "Fabrice (animateur)",
@@ -8905,7 +9504,8 @@
   "nom": "Fabrice",
   "image_infobox": "Fabrice1978.jpg",
   "id": "tele-fabrice",
-  "vues": 6258
+  "vues": 6258,
+  "remarque": ""
  },
  {
   "titre": "Luis Fernandez (football)",
@@ -8917,7 +9517,8 @@
   "nom": "Luis Fernandez",
   "image_infobox": "LuisFernandezPSG.jpg",
   "id": "tele-luis-fernandez",
-  "vues": 6198
+  "vues": 6198,
+  "remarque": ""
  },
  {
   "titre": "Jérémy Chatelain",
@@ -8929,7 +9530,8 @@
   "nom": "Jérémy Chatelain",
   "image_infobox": null,
   "id": "tele-jeremy-chatelain",
-  "vues": 6183
+  "vues": 6183,
+  "remarque": ""
  },
  {
   "titre": "Alain Minc",
@@ -8941,7 +9543,8 @@
   "nom": "Alain Minc",
   "image_infobox": null,
   "id": "tele-alain-minc",
-  "vues": 6164
+  "vues": 6164,
+  "remarque": ""
  },
  {
   "titre": "François Corbier",
@@ -8953,7 +9556,8 @@
   "nom": "François Corbier",
   "image_infobox": null,
   "id": "tele-francois-corbier",
-  "vues": 6120
+  "vues": 6120,
+  "remarque": ""
  },
  {
   "titre": "Bruce Toussaint",
@@ -8965,7 +9569,8 @@
   "nom": "Bruce Toussaint",
   "image_infobox": "Bruce Toussaint Deauville 2012.jpg",
   "id": "tele-bruce-toussaint",
-  "vues": 6116
+  "vues": 6116,
+  "remarque": ""
  },
  {
   "titre": "Émilie Broussouloux",
@@ -8977,7 +9582,8 @@
   "nom": "Émilie Broussouloux",
   "image_infobox": "Emilie Broussouloux.png",
   "id": "tele-emilie-broussouloux",
-  "vues": 6106
+  "vues": 6106,
+  "remarque": ""
  },
  {
   "titre": "Laurent Fontaine",
@@ -8989,7 +9595,8 @@
   "nom": "Laurent Fontaine",
   "image_infobox": null,
   "id": "tele-laurent-fontaine",
-  "vues": 6092
+  "vues": 6092,
+  "remarque": ""
  },
  {
   "titre": "Bertrand Chameroy",
@@ -9001,7 +9608,8 @@
   "nom": "Bertrand Chameroy",
   "image_infobox": null,
   "id": "tele-bertrand-chameroy",
-  "vues": 6091
+  "vues": 6091,
+  "remarque": ""
  },
  {
   "titre": "Jimmy Mohamed",
@@ -9013,7 +9621,8 @@
   "nom": "Jimmy Mohamed",
   "image_infobox": null,
   "id": "tele-jimmy-mohamed",
-  "vues": 6016
+  "vues": 6016,
+  "remarque": ""
  },
  {
   "titre": "Philippe Tesson",
@@ -9025,7 +9634,8 @@
   "nom": "Philippe Tesson",
   "image_infobox": null,
   "id": "tele-philippe-tesson",
-  "vues": 6008
+  "vues": 6008,
+  "remarque": ""
  },
  {
   "titre": "Daphné Bürki",
@@ -9037,7 +9647,8 @@
   "nom": "Daphné Bürki",
   "image_infobox": "Daphné Burki Deauville 2012.jpg",
   "id": "tele-daphne-burki",
-  "vues": 5992
+  "vues": 5992,
+  "remarque": ""
  },
  {
   "titre": "Christophe Beaugrand",
@@ -9049,7 +9660,8 @@
   "nom": "Christophe Beaugrand",
   "image_infobox": null,
   "id": "tele-christophe-beaugrand",
-  "vues": 5987
+  "vues": 5987,
+  "remarque": ""
  },
  {
   "titre": "Pierre Tchernia",
@@ -9061,7 +9673,8 @@
   "nom": "Pierre Tchernia",
   "image_infobox": null,
   "id": "tele-pierre-tchernia",
-  "vues": 5932
+  "vues": 5932,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pierre Coffe",
@@ -9073,7 +9686,8 @@
   "nom": "Jean-Pierre Coffe",
   "image_infobox": null,
   "id": "tele-jean-pierre-coffe",
-  "vues": 5927
+  "vues": 5927,
+  "remarque": ""
  },
  {
   "titre": "Jean-Marie Cavada",
@@ -9085,7 +9699,8 @@
   "nom": "Jean-Marie Cavada",
   "image_infobox": "Cavada, J. M.-2518.jpg",
   "id": "tele-jean-marie-cavada",
-  "vues": 5923
+  "vues": 5923,
+  "remarque": ""
  },
  {
   "titre": "Élisabeth Quin",
@@ -9097,7 +9712,8 @@
   "nom": "Élisabeth Quin",
   "image_infobox": "Élisabeth Quin - La nuit se lève — Librairie Mollat (cropped).jpg",
   "id": "tele-elisabeth-quin",
-  "vues": 5922
+  "vues": 5922,
+  "remarque": ""
  },
  {
   "titre": "Pierre-Jean Chalençon",
@@ -9109,7 +9725,8 @@
   "nom": "Pierre-Jean Chalençon",
   "image_infobox": null,
   "id": "tele-pierre-jean-chalencon",
-  "vues": 5916
+  "vues": 5916,
+  "remarque": ""
  },
  {
   "titre": "Mathieu Edward",
@@ -9121,7 +9738,8 @@
   "nom": "Mathieu Edward",
   "image_infobox": null,
   "id": "tele-mathieu-edward",
-  "vues": 5890
+  "vues": 5890,
+  "remarque": ""
  },
  {
   "titre": "Mory Sacko",
@@ -9133,7 +9751,8 @@
   "nom": "Mory Sacko",
   "image_infobox": null,
   "id": "tele-mory-sacko",
-  "vues": 5846
+  "vues": 5846,
+  "remarque": ""
  },
  {
   "titre": "Gérard Leclerc (journaliste)",
@@ -9145,7 +9764,8 @@
   "nom": "Gérard Leclerc",
   "image_infobox": "GérardLeclerc2010n02.jpg",
   "id": "tele-gerard-leclerc",
-  "vues": 5794
+  "vues": 5794,
+  "remarque": ""
  },
  {
   "titre": "Stéphane Plaza",
@@ -9157,7 +9777,8 @@
   "nom": "Stéphane Plaza",
   "image_infobox": null,
   "id": "tele-stephane-plaza",
-  "vues": 5791
+  "vues": 5791,
+  "remarque": ""
  },
  {
   "titre": "Alex Goude",
@@ -9169,7 +9790,8 @@
   "nom": "Alex Goude",
   "image_infobox": null,
   "id": "tele-alex-goude",
-  "vues": 5734
+  "vues": 5734,
+  "remarque": ""
  },
  {
   "titre": "Tex (humoriste)",
@@ -9181,7 +9803,8 @@
   "nom": "Tex",
   "image_infobox": "Defaut.svg",
   "id": "tele-tex",
-  "vues": 5732
+  "vues": 5732,
+  "remarque": ""
  },
  {
   "titre": "Jean-Pierre Elkabbach",
@@ -9193,7 +9816,8 @@
   "nom": "Jean-Pierre Elkabbach",
   "image_infobox": "Jean-Pierre Elkabbach01.JPG",
   "id": "tele-jean-pierre-elkabbach",
-  "vues": 5702
+  "vues": 5702,
+  "remarque": ""
  },
  {
   "titre": "Laurent Luyat",
@@ -9205,7 +9829,8 @@
   "nom": "Laurent Luyat",
   "image_infobox": "FIL2024 Luyat Mazoyer (cropped).jpg",
   "id": "tele-laurent-luyat",
-  "vues": 5686
+  "vues": 5686,
+  "remarque": ""
  },
  {
   "titre": "Léon Zitrone",
@@ -9217,7 +9842,8 @@
   "nom": "Léon Zitrone",
   "image_infobox": "LeonZitrone-StudioHarcourt-1960.png",
   "id": "tele-leon-zitrone",
-  "vues": 5686
+  "vues": 5686,
+  "remarque": ""
  },
  {
   "titre": "Guy Lux",
@@ -9229,7 +9855,8 @@
   "nom": "Guy Lux",
   "image_infobox": null,
   "id": "tele-guy-lux",
-  "vues": 5662
+  "vues": 5662,
+  "remarque": ""
  },
  {
   "titre": "Claude Dartois",
@@ -9241,7 +9868,8 @@
   "nom": "Claude Dartois",
   "image_infobox": "Claude Dartois à l'aéroport (cropped).jpg",
   "id": "tele-claude-dartois",
-  "vues": 5649
+  "vues": 5649,
+  "remarque": "demandé en 6★ par Judepomme et Fhasa"
  },
  {
   "titre": "Thierry Beccaro",
@@ -9253,7 +9881,8 @@
   "nom": "Thierry Beccaro",
   "image_infobox": "Thierry Beccaro.jpg",
   "id": "tele-thierry-beccaro",
-  "vues": 5628
+  "vues": 5628,
+  "remarque": ""
  },
  {
   "titre": "Juan Arbeláez",
@@ -9265,7 +9894,8 @@
   "nom": "Juan Arbeláez",
   "image_infobox": null,
   "id": "tele-juan-arbelaez",
-  "vues": 5621
+  "vues": 5621,
+  "remarque": ""
  },
  {
   "titre": "Emma Daumas",
@@ -9277,7 +9907,8 @@
   "nom": "Emma Daumas",
   "image_infobox": "Emma Daumas Portrait.png",
   "id": "tele-emma-daumas",
-  "vues": 5582
+  "vues": 5582,
+  "remarque": ""
  },
  {
   "titre": "François-Henri de Virieu",
@@ -9289,7 +9920,8 @@
   "nom": "François-Henri de Virieu",
   "image_infobox": "Fhvirieu03.JPG",
   "id": "tele-francois-henri-de-virieu",
-  "vues": 5558
+  "vues": 5558,
+  "remarque": ""
  },
  {
   "titre": "Jean-Marc Bloch",
@@ -9301,7 +9933,8 @@
   "nom": "Jean-Marc Bloch",
   "image_infobox": "Jean-Marc Bloch présente son livre.jpg",
   "id": "tele-jean-marc-bloch",
-  "vues": 5496
+  "vues": 5496,
+  "remarque": ""
  },
  {
   "titre": "Jean Imbert (cuisinier)",
@@ -9313,7 +9946,8 @@
   "nom": "Jean Imbert",
   "image_infobox": "JeanImbert.jpg",
   "id": "tele-jean-imbert",
-  "vues": 5462
+  "vues": 5462,
+  "remarque": ""
  },
  {
   "titre": "Michel Denisot",
@@ -9325,7 +9959,8 @@
   "nom": "Michel Denisot",
   "image_infobox": "Michel Denisot à Cannes en 2010 - Extracted.JPG",
   "id": "tele-michel-denisot",
-  "vues": 5457
+  "vues": 5457,
+  "remarque": ""
  },
  {
   "titre": "Sylvain Levy",
@@ -9337,7 +9972,8 @@
   "nom": "Sylvain Levy",
   "image_infobox": null,
   "id": "tele-sylvain-levy",
-  "vues": 5413
+  "vues": 5413,
+  "remarque": ""
  },
  {
   "titre": "Alexandra Lorska",
@@ -9349,7 +9985,8 @@
   "nom": "Alexandra Lorska",
   "image_infobox": null,
   "id": "tele-alexandra-lorska",
-  "vues": 5386
+  "vues": 5386,
+  "remarque": ""
  },
  {
   "titre": "Alain Gillot-Pétré",
@@ -9361,7 +9998,8 @@
   "nom": "Alain Gillot-Pétré",
   "image_infobox": null,
   "id": "tele-alain-gillot-petre",
-  "vues": 5382
+  "vues": 5382,
+  "remarque": ""
  },
  {
   "titre": "Liane Foly",
@@ -9373,7 +10011,8 @@
   "nom": "Liane Foly",
   "image_infobox": "Photo LF HD LFRET copyright nedel 2022.jpg",
   "id": "tele-liane-foly",
-  "vues": 5318
+  "vues": 5318,
+  "remarque": ""
  },
  {
   "titre": "Raphaël Mezrahi",
@@ -9385,7 +10024,8 @@
   "nom": "Raphaël Mezrahi",
   "image_infobox": "Raphaël mezrahi 2017.jpg",
   "id": "tele-raphael-mezrahi",
-  "vues": 5300
+  "vues": 5300,
+  "remarque": ""
  },
  {
   "titre": "Mac Lesggy",
@@ -9397,7 +10037,8 @@
   "nom": "Mac Lesggy",
   "image_infobox": "Avec mac lesggy (cropped).jpeg",
   "id": "tele-mac-lesggy",
-  "vues": 5294
+  "vues": 5294,
+  "remarque": ""
  },
  {
   "titre": "Caroline Receveur",
@@ -9409,7 +10050,8 @@
   "nom": "Caroline Receveur",
   "image_infobox": null,
   "id": "tele-caroline-receveur",
-  "vues": 5268
+  "vues": 5268,
+  "remarque": ""
  },
  {
   "titre": "Axelle Laffont",
@@ -9421,7 +10063,8 @@
   "nom": "Axelle Laffont",
   "image_infobox": "Axelle Laffont Deauville 2013.jpg",
   "id": "tele-axelle-laffont",
-  "vues": 5254
+  "vues": 5254,
+  "remarque": ""
  },
  {
   "titre": "Linda Lorin",
@@ -9433,7 +10076,8 @@
   "nom": "Linda Lorin",
   "image_infobox": "Defaut.svg",
   "id": "tele-linda-lorin",
-  "vues": 5210
+  "vues": 5210,
+  "remarque": ""
  },
  {
   "titre": "Philippe Vandel",
@@ -9445,7 +10089,8 @@
   "nom": "Philippe Vandel",
   "image_infobox": "P.vandel.jpg",
   "id": "tele-philippe-vandel",
-  "vues": 5186
+  "vues": 5186,
+  "remarque": ""
  },
  {
   "titre": "Véronika Loubry",
@@ -9457,7 +10102,8 @@
   "nom": "Véronika Loubry",
   "image_infobox": null,
   "id": "tele-veronika-loubry",
-  "vues": 5168
+  "vues": 5168,
+  "remarque": ""
  },
  {
   "titre": "Frédéric Courant",
@@ -9469,7 +10115,8 @@
   "nom": "Frédéric Courant",
   "image_infobox": "Fête de la science 2016 - Cité des Sciences et de l'Industrie - 007.jpg",
   "id": "tele-frederic-courant",
-  "vues": 5144
+  "vues": 5144,
+  "remarque": ""
  },
  {
   "titre": "Sophie Garel",
@@ -9481,7 +10128,8 @@
   "nom": "Sophie Garel",
   "image_infobox": null,
   "id": "tele-sophie-garel",
-  "vues": 5132
+  "vues": 5132,
+  "remarque": ""
  },
  {
   "titre": "Sébastien Folin",
@@ -9493,7 +10141,8 @@
   "nom": "Sébastien Folin",
   "image_infobox": null,
   "id": "tele-sebastien-folin",
-  "vues": 5110
+  "vues": 5110,
+  "remarque": ""
  },
  {
   "titre": "Julien Lieb",
@@ -9505,7 +10154,8 @@
   "nom": "Julien Lieb",
   "image_infobox": "Julien Lieb.jpg",
   "id": "tele-julien-lieb",
-  "vues": 5104
+  "vues": 5104,
+  "remarque": ""
  },
  {
   "titre": "Frédéric Taddeï",
@@ -9517,7 +10167,8 @@
   "nom": "Frédéric Taddeï",
   "image_infobox": "Frédéric Taddei.jpg",
   "id": "tele-frederic-taddei",
-  "vues": 5104
+  "vues": 5104,
+  "remarque": ""
  },
  {
   "titre": "Thierry Marx",
@@ -9529,7 +10180,8 @@
   "nom": "Thierry Marx",
   "image_infobox": "Thierry Marx.jpg",
   "id": "tele-thierry-marx",
-  "vues": 5087
+  "vues": 5087,
+  "remarque": ""
  },
  {
   "titre": "Philippe Candeloro",
@@ -9541,7 +10193,8 @@
   "nom": "Philippe Candeloro",
   "image_infobox": "Philippe Candeloro 2020 -2.jpg",
   "id": "tele-philippe-candeloro",
-  "vues": 5086
+  "vues": 5086,
+  "remarque": ""
  },
  {
   "titre": "Nicolas Waldorf",
@@ -9553,7 +10206,8 @@
   "nom": "Nicolas Waldorf",
   "image_infobox": "Nicolas Waldorf en 2021.png",
   "id": "tele-nicolas-waldorf",
-  "vues": 5086
+  "vues": 5086,
+  "remarque": ""
  },
  {
   "titre": "Patrick Puydebat",
@@ -9565,7 +10219,8 @@
   "nom": "Patrick Puydebat",
   "image_infobox": "Patrick Puydebat 2010.jpg",
   "id": "tele-patrick-puydebat",
-  "vues": 5081
+  "vues": 5081,
+  "remarque": ""
  },
  {
   "titre": "Bernard Pivot",
@@ -9577,7 +10232,8 @@
   "nom": "Bernard Pivot",
   "image_infobox": "Bernard Pivot.jpg",
   "id": "tele-bernard-pivot",
-  "vues": 5056
+  "vues": 5056,
+  "remarque": ""
  },
  {
   "titre": "Laurent Maistret",
@@ -9589,7 +10245,8 @@
   "nom": "Laurent Maistret",
   "image_infobox": "Laurent Maistret (cropped).jpg",
   "id": "tele-laurent-maistret",
-  "vues": 5044
+  "vues": 5044,
+  "remarque": ""
  },
  {
   "titre": "Laurie Cholewa",
@@ -9601,7 +10258,8 @@
   "nom": "Laurie Cholewa",
   "image_infobox": "Laurie Cholewa Cannes 2018.jpg",
   "id": "tele-laurie-cholewa",
-  "vues": 5044
+  "vues": 5044,
+  "remarque": ""
  },
  {
   "titre": "Carinne Teyssandier",
@@ -9613,7 +10271,8 @@
   "nom": "Carinne Teyssandier",
   "image_infobox": null,
   "id": "tele-carinne-teyssandier",
-  "vues": 5020
+  "vues": 5020,
+  "remarque": ""
  },
  {
   "titre": "Magloire",
@@ -9625,7 +10284,8 @@
   "nom": "Magloire",
   "image_infobox": null,
   "id": "tele-magloire",
-  "vues": 5001
+  "vues": 5001,
+  "remarque": ""
  },
  {
   "titre": "François Busnel",
@@ -9637,7 +10297,8 @@
   "nom": "François Busnel",
   "image_infobox": "François Busnel - Rencontres nationales de la librairie française (48178461296).jpg",
   "id": "tele-francois-busnel",
-  "vues": 4944
+  "vues": 4944,
+  "remarque": ""
  },
  {
   "titre": "Kamini",
@@ -9649,7 +10310,8 @@
   "nom": "Kamini",
   "image_infobox": "Kamini at Series Mania 2026.jpg",
   "id": "tele-kamini",
-  "vues": 4930
+  "vues": 4930,
+  "remarque": ""
  },
  {
   "titre": "Sylvain Augier",
@@ -9661,7 +10323,8 @@
   "nom": "Sylvain Augier",
   "image_infobox": null,
   "id": "tele-sylvain-augier",
-  "vues": 4908
+  "vues": 4908,
+  "remarque": ""
  },
  {
   "titre": "Philippe Risoli",
@@ -9673,7 +10336,8 @@
   "nom": "Philippe Risoli",
   "image_infobox": "defaut.svg",
   "id": "tele-philippe-risoli",
-  "vues": 4838
+  "vues": 4838,
+  "remarque": ""
  },
  {
   "titre": "Virginie de Clausade",
@@ -9685,7 +10349,8 @@
   "nom": "Virginie de Clausade",
   "image_infobox": "Virginie de Clausade - FIFCL 2019.jpg",
   "id": "tele-virginie-de-clausade",
-  "vues": 4828
+  "vues": 4828,
+  "remarque": ""
  },
  {
   "titre": "Vincent Desagnat",
@@ -9697,7 +10362,8 @@
   "nom": "Vincent Desagnat",
   "image_infobox": "Vincent desagnat 2009 Casio cropped.jpg",
   "id": "tele-vincent-desagnat",
-  "vues": 4778
+  "vues": 4778,
+  "remarque": ""
  },
  {
   "titre": "François-Régis Gaudry",
@@ -9709,7 +10375,8 @@
   "nom": "François-Régis Gaudry",
   "image_infobox": null,
   "id": "tele-francois-regis-gaudry",
-  "vues": 4769
+  "vues": 4769,
+  "remarque": ""
  },
  {
   "titre": "Mélanie Da Cruz",
@@ -9721,7 +10388,8 @@
   "nom": "Mélanie Da Cruz",
   "image_infobox": "Mélanie Da Cruz.jpg",
   "id": "tele-melanie-da-cruz",
-  "vues": 4736
+  "vues": 4736,
+  "remarque": ""
  },
  {
   "titre": "Sophie Darel",
@@ -9733,7 +10401,8 @@
   "nom": "Sophie Darel",
   "image_infobox": "Sophiea darel.jpg",
   "id": "tele-sophie-darel",
-  "vues": 4695
+  "vues": 4695,
+  "remarque": ""
  },
  {
   "titre": "Pierre Sled",
@@ -9745,7 +10414,8 @@
   "nom": "Pierre Sled",
   "image_infobox": "Press conference of Amaury Vassili (cropped).jpg",
   "id": "tele-pierre-sled",
-  "vues": 4660
+  "vues": 4660,
+  "remarque": ""
  },
  {
   "titre": "Jean-Claude Bourret",
@@ -9757,7 +10427,8 @@
   "nom": "Jean-Claude Bourret",
   "image_infobox": null,
   "id": "tele-jean-claude-bourret",
-  "vues": 4654
+  "vues": 4654,
+  "remarque": ""
  },
  {
   "titre": "Thomas Séraphine",
@@ -9769,7 +10440,8 @@
   "nom": "Thomas Séraphine",
   "image_infobox": null,
   "id": "tele-thomas-seraphine",
-  "vues": 4652
+  "vues": 4652,
+  "remarque": ""
  },
  {
   "titre": "Hélène Gateau",
@@ -9781,7 +10453,8 @@
   "nom": "Hélène Gateau",
   "image_infobox": null,
   "id": "tele-helene-gateau",
-  "vues": 4650
+  "vues": 4650,
+  "remarque": ""
  },
  {
   "titre": "Jean-Edern Hallier",
@@ -9793,7 +10466,8 @@
   "nom": "Jean-Edern Hallier",
   "image_infobox": null,
   "id": "tele-jean-edern-hallier",
-  "vues": 4595
+  "vues": 4595,
+  "remarque": ""
  },
  {
   "titre": "Maxime Biaggi",
@@ -9805,7 +10479,8 @@
   "nom": "Maxime Biaggi",
   "image_infobox": "Maxime Biaggi en 2025.jpg",
   "id": "tele-maxime-biaggi",
-  "vues": 4592
+  "vues": 4592,
+  "remarque": ""
  },
  {
   "titre": "Yves Lecoq",
@@ -9817,7 +10492,8 @@
   "nom": "Yves Lecoq",
   "image_infobox": "Yves Lecoq.jpg",
   "id": "tele-yves-lecoq",
-  "vues": 4588
+  "vues": 4588,
+  "remarque": ""
  },
  {
   "titre": "Jérôme Anthony",
@@ -9829,7 +10505,8 @@
   "nom": "Jérôme Anthony",
   "image_infobox": "Jérôme Anthony - Monte-Carlo Television Festival.JPG",
   "id": "tele-jerome-anthony",
-  "vues": 4568
+  "vues": 4568,
+  "remarque": ""
  },
  {
   "titre": "Søren Prévost",
@@ -9841,7 +10518,8 @@
   "nom": "Søren Prévost",
   "image_infobox": null,
   "id": "tele-sren-prevost",
-  "vues": 4554
+  "vues": 4554,
+  "remarque": ""
  },
  {
   "titre": "Philippe de Dieuleveult",
@@ -9853,7 +10531,8 @@
   "nom": "Philippe de Dieuleveult",
   "image_infobox": null,
   "id": "tele-philippe-de-dieuleveult",
-  "vues": 4552
+  "vues": 4552,
+  "remarque": ""
  },
  {
   "titre": "Michal (chanteur)",
@@ -9865,7 +10544,8 @@
   "nom": "Michal",
   "image_infobox": "Michal.jpg",
   "id": "tele-michal",
-  "vues": 4534
+  "vues": 4534,
+  "remarque": ""
  },
  {
   "titre": "Bruno Masure",
@@ -9877,7 +10557,8 @@
   "nom": "Bruno Masure",
   "image_infobox": "Bruno Masure.jpg",
   "id": "tele-bruno-masure",
-  "vues": 4534
+  "vues": 4534,
+  "remarque": ""
  },
  {
   "titre": "Éric Jean-Jean",
@@ -9889,7 +10570,8 @@
   "nom": "Éric Jean-Jean",
   "image_infobox": "Eric Jean-Jean 2011.jpg",
   "id": "tele-eric-jean-jean",
-  "vues": 4524
+  "vues": 4524,
+  "remarque": ""
  },
  {
   "titre": "Francesca Antoniotti",
@@ -9901,7 +10583,8 @@
   "nom": "Francesca Antoniotti",
   "image_infobox": null,
   "id": "tele-francesca-antoniotti",
-  "vues": 4514
+  "vues": 4514,
+  "remarque": ""
  },
  {
   "titre": "Valérie Damidot",
@@ -9913,7 +10596,8 @@
   "nom": "Valérie Damidot",
   "image_infobox": "Valérie Damidot salon 2010.jpg",
   "id": "tele-valerie-damidot",
-  "vues": 4503
+  "vues": 4503,
+  "remarque": ""
  },
  {
   "titre": "Jean-Baptiste Boursier",
@@ -9925,7 +10609,8 @@
   "nom": "Jean-Baptiste Boursier",
   "image_infobox": null,
   "id": "tele-jean-baptiste-boursier",
-  "vues": 4498
+  "vues": 4498,
+  "remarque": ""
  },
  {
   "titre": "Mickaël Vendetta",
@@ -9937,7 +10622,8 @@
   "nom": "Mickaël Vendetta",
   "image_infobox": "Mickael_Vendetta_2014.jpg",
   "id": "tele-mickael-vendetta",
-  "vues": 4480
+  "vues": 4480,
+  "remarque": ""
  },
  {
   "titre": "Marie-Ange Nardi",
@@ -9949,7 +10635,8 @@
   "nom": "Marie-Ange Nardi",
   "image_infobox": null,
   "id": "tele-marie-ange-nardi",
-  "vues": 4470
+  "vues": 4470,
+  "remarque": ""
  },
  {
   "titre": "Anouk Klein",
@@ -9961,7 +10648,8 @@
   "nom": "Anouk Klein",
   "image_infobox": "Anouk Klein Star Academy 2025.jpg",
   "id": "tele-anouk-klein",
-  "vues": 4440
+  "vues": 4440,
+  "remarque": ""
  },
  {
   "titre": "Hubert Auriol",
@@ -9973,7 +10661,8 @@
   "nom": "Hubert Auriol",
   "image_infobox": "Festival automobile international 2012 - Photocall - Hubert Auriol - 010.jpg",
   "id": "tele-hubert-auriol",
-  "vues": 4426
+  "vues": 4426,
+  "remarque": ""
  },
  {
   "titre": "Yvan Le Bolloc'h",
@@ -9985,7 +10674,8 @@
   "nom": "Yvan Le Bolloc'h",
   "image_infobox": null,
   "id": "tele-yvan-le-bolloc-h",
-  "vues": 4419
+  "vues": 4419,
+  "remarque": ""
  },
  {
   "titre": "Keen'V",
@@ -9997,7 +10687,8 @@
   "nom": "Keen'V",
   "image_infobox": "Keen V NRJ Music Awards 2013.jpg",
   "id": "tele-keen-v",
-  "vues": 4391
+  "vues": 4391,
+  "remarque": ""
  },
  {
   "titre": "Mouloud Achour (journaliste)",
@@ -10009,7 +10700,8 @@
   "nom": "Mouloud Achour",
   "image_infobox": "MouloudAchour.jpg",
   "id": "tele-mouloud-achour",
-  "vues": 4382
+  "vues": 4382,
+  "remarque": ""
  },
  {
   "titre": "Catherine Ceylac",
@@ -10021,7 +10713,8 @@
   "nom": "Catherine Ceylac",
   "image_infobox": "Catherine Ceylac par Sylvie Lancrenon.jpg",
   "id": "tele-catherine-ceylac",
-  "vues": 4353
+  "vues": 4353,
+  "remarque": ""
  },
  {
   "titre": "André Bouchet",
@@ -10033,7 +10726,8 @@
   "nom": "André Bouchet",
   "image_infobox": "André Bouchet lors de son rôle dans Passe-Partout dans Fort Boyard en 2021.jpg",
   "id": "tele-andre-bouchet",
-  "vues": 4328
+  "vues": 4328,
+  "remarque": ""
  },
  {
   "titre": "Wendy Bouchard",
@@ -10045,7 +10739,8 @@
   "nom": "Wendy Bouchard",
   "image_infobox": "Wendy Bouchard.jpg",
   "id": "tele-wendy-bouchard",
-  "vues": 4292
+  "vues": 4292,
+  "remarque": ""
  },
  {
   "titre": "Anaïs Baydemir",
@@ -10057,7 +10752,8 @@
   "nom": "Anaïs Baydemir",
   "image_infobox": null,
   "id": "tele-anais-baydemir",
-  "vues": 4255
+  "vues": 4255,
+  "remarque": ""
  },
  {
   "titre": "Isabelle Giordano",
@@ -10069,7 +10765,8 @@
   "nom": "Isabelle Giordano",
   "image_infobox": "Isabelle Giordano Cannes 2018.jpg",
   "id": "tele-isabelle-giordano",
-  "vues": 4234
+  "vues": 4234,
+  "remarque": ""
  },
  {
   "titre": "Nelson Monfort",
@@ -10081,7 +10778,8 @@
   "nom": "Nelson Monfort",
   "image_infobox": null,
   "id": "tele-nelson-monfort",
-  "vues": 4119
+  "vues": 4119,
+  "remarque": ""
  },
  {
   "titre": "Georges Beller",
@@ -10093,7 +10791,8 @@
   "nom": "Georges Beller",
   "image_infobox": "Georges Beller.jpg",
   "id": "tele-georges-beller",
-  "vues": 4094
+  "vues": 4094,
+  "remarque": ""
  },
  {
   "titre": "Emma (chanteuse, 2002)",
@@ -10105,7 +10804,8 @@
   "nom": "Emma",
   "image_infobox": null,
   "id": "tele-emma",
-  "vues": 4089
+  "vues": 4089,
+  "remarque": ""
  },
  {
   "titre": "Jérôme Pitorin",
@@ -10117,7 +10817,8 @@
   "nom": "Jérôme Pitorin",
   "image_infobox": "Portrait Jérôme Pitorin.jpg",
   "id": "tele-jerome-pitorin",
-  "vues": 4042
+  "vues": 4042,
+  "remarque": ""
  },
  {
   "titre": "Péri Cochin",
@@ -10129,7 +10830,8 @@
   "nom": "Péri Cochin",
   "image_infobox": "Péri Cochin.jpg",
   "id": "tele-peri-cochin",
-  "vues": 4042
+  "vues": 4042,
+  "remarque": ""
  },
  {
   "titre": "Linda Hardy",
@@ -10141,7 +10843,8 @@
   "nom": "Linda Hardy",
   "image_infobox": "Linda Hardy 2014.jpg",
   "id": "tele-linda-hardy",
-  "vues": 4038
+  "vues": 4038,
+  "remarque": ""
  },
  {
   "titre": "Évelyne Thomas",
@@ -10153,7 +10856,8 @@
   "nom": "Évelyne Thomas",
   "image_infobox": "defaut.svg",
   "id": "tele-evelyne-thomas",
-  "vues": 4020
+  "vues": 4020,
+  "remarque": ""
  },
  {
   "titre": "Nathalie Marquay",
@@ -10165,7 +10869,8 @@
   "nom": "Nathalie Marquay",
   "image_infobox": "Jean-Pierre Pernaut Nathalie Marquay (cropped).jpg",
   "id": "tele-nathalie-marquay",
-  "vues": 3968
+  "vues": 3968,
+  "remarque": ""
  },
  {
   "titre": "Sophie Favier",
@@ -10177,7 +10882,8 @@
   "nom": "Sophie Favier",
   "image_infobox": "Sophie Favier.png",
   "id": "tele-sophie-favier",
-  "vues": 3964
+  "vues": 3964,
+  "remarque": ""
  },
  {
   "titre": "Alexis Laipsker",
@@ -10189,7 +10895,8 @@
   "nom": "Alexis Laipsker",
   "image_infobox": "Alexis Laipsker récompensé du célèbre Prix Cognac.jpg",
   "id": "tele-alexis-laipsker",
-  "vues": 3955
+  "vues": 3955,
+  "remarque": ""
  },
  {
   "titre": "Anne Depetrini",
@@ -10201,7 +10908,8 @@
   "nom": "Anne Depetrini",
   "image_infobox": "Anne Depetrini 2018.jpg",
   "id": "tele-anne-depetrini",
-  "vues": 3936
+  "vues": 3936,
+  "remarque": ""
  },
  {
   "titre": "Sébastien Thoen",
@@ -10213,7 +10921,8 @@
   "nom": "Sébastien Thoen",
   "image_infobox": null,
   "id": "tele-sebastien-thoen",
-  "vues": 3930
+  "vues": 3930,
+  "remarque": ""
  },
  {
   "titre": "Séverine Ferrer",
@@ -10225,7 +10934,8 @@
   "nom": "Séverine Ferrer",
   "image_infobox": "Séverine Ferrer.jpg",
   "id": "tele-severine-ferrer",
-  "vues": 3906
+  "vues": 3906,
+  "remarque": ""
  },
  {
   "titre": "Rachid Arhab",
@@ -10237,7 +10947,8 @@
   "nom": "Rachid Arhab",
   "image_infobox": "Rachid_Arhab.Photo_Ph.BRIZARD.jpg",
   "id": "tele-rachid-arhab",
-  "vues": 3892
+  "vues": 3892,
+  "remarque": ""
  },
  {
   "titre": "Myriam Seurat",
@@ -10249,7 +10960,8 @@
   "nom": "Myriam Seurat",
   "image_infobox": "Defaut.svg",
   "id": "tele-myriam-seurat",
-  "vues": 3877
+  "vues": 3877,
+  "remarque": ""
  },
  {
   "titre": "Éric Dussart",
@@ -10261,7 +10973,8 @@
   "nom": "Éric Dussart",
   "image_infobox": null,
   "id": "tele-eric-dussart",
-  "vues": 3872
+  "vues": 3872,
+  "remarque": ""
  },
  {
   "titre": "Xavier de Moulins",
@@ -10273,7 +10986,8 @@
   "nom": "Xavier de Moulins",
   "image_infobox": "Paris - Salon du livre 2012 - Xavier de Moulins - 005.jpg",
   "id": "tele-xavier-de-moulins",
-  "vues": 3860
+  "vues": 3860,
+  "remarque": ""
  },
  {
   "titre": "Manu Katché",
@@ -10285,7 +10999,8 @@
   "nom": "Manu Katché",
   "image_infobox": "Manu Katche by Stuart Mentiply.jpg",
   "id": "tele-manu-katche",
-  "vues": 3834
+  "vues": 3834,
+  "remarque": ""
  },
  {
   "titre": "Aurélie Konaté",
@@ -10297,7 +11012,8 @@
   "nom": "Aurélie Konaté",
   "image_infobox": null,
   "id": "tele-aurelie-konate",
-  "vues": 3830
+  "vues": 3830,
+  "remarque": ""
  },
  {
   "titre": "Claude Pierrard",
@@ -10309,7 +11025,8 @@
   "nom": "Claude Pierrard",
   "image_infobox": "Claude Pierrard.jpg",
   "id": "tele-claude-pierrard",
-  "vues": 3820
+  "vues": 3820,
+  "remarque": ""
  },
  {
   "titre": "Philippe Manœuvre",
@@ -10321,7 +11038,8 @@
   "nom": "Philippe Manœuvre",
   "image_infobox": "Philippe Manoeuvre (cropped).jpg",
   "id": "tele-philippe-manoeuvre",
-  "vues": 3817
+  "vues": 3817,
+  "remarque": ""
  },
  {
   "titre": "Julien Arnaud",
@@ -10333,7 +11051,8 @@
   "nom": "Julien Arnaud",
   "image_infobox": null,
   "id": "tele-julien-arnaud",
-  "vues": 3816
+  "vues": 3816,
+  "remarque": ""
  },
  {
   "titre": "Bernard de La Villardière",
@@ -10345,7 +11064,8 @@
   "nom": "Bernard de La Villardière",
   "image_infobox": "Bernard de La Villardière par Claude Truong-Ngoc novembre 2015.jpg",
   "id": "tele-bernard-de-la-villardiere",
-  "vues": 3808
+  "vues": 3808,
+  "remarque": ""
  },
  {
   "nom": "Père Fouras",
@@ -10354,7 +11074,9 @@
   "type": "personnage",
   "emission": "Fort Boyard",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "Passe-Partout",
@@ -10363,7 +11085,9 @@
   "type": "personnage",
   "emission": "Fort Boyard",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par tchoupiv2"
  },
  {
   "nom": "Passe-Muraille",
@@ -10372,7 +11096,9 @@
   "type": "personnage",
   "emission": "Fort Boyard",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "La Boule",
@@ -10381,7 +11107,9 @@
   "type": "personnage",
   "emission": "Fort Boyard",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "Félindra",
@@ -10390,7 +11118,9 @@
   "type": "personnage",
   "emission": "Fort Boyard",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "Teheiura",
@@ -10399,7 +11129,9 @@
   "type": "candidat",
   "emission": "Koh-Lanta",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Judepomme"
  },
  {
   "nom": "Moundir",
@@ -10408,7 +11140,141 @@
   "type": "candidat",
   "emission": "Koh-Lanta",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Judepomme"
+ },
+ {
+  "nom": "Freddy Boucher",
+  "titre": "",
+  "id": "tele-freddy-boucher",
+  "type": "candidat",
+  "emission": "Koh-Lanta",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Freddy",
+  "remarque": "demandé en 6★ par Judepomme"
+ },
+ {
+  "nom": "Grégoire Delachaux",
+  "titre": "",
+  "id": "tele-gregoire-delachaux",
+  "type": "candidat",
+  "emission": "Koh-Lanta",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Grégoire",
+  "remarque": "demandé en 6★ par Judepomme"
+ },
+ {
+  "nom": "Jade Handi",
+  "titre": "",
+  "id": "tele-jade-handi",
+  "type": "candidat",
+  "emission": "Koh-Lanta",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Jade",
+  "remarque": "demandée en 6★ par Judepomme"
+ },
+ {
+  "nom": "Ugo Lartiche",
+  "titre": "",
+  "id": "tele-ugo-lartiche",
+  "type": "candidat",
+  "emission": "Koh-Lanta",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Ugo",
+  "remarque": "demandé en 6★ par Judepomme"
+ },
+ {
+  "nom": "Philippe Duron",
+  "titre": "",
+  "id": "tele-philippe-duron",
+  "type": "candidat",
+  "emission": "Koh-Lanta",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Philippe",
+  "remarque": "demandé en 6★ par Judepomme (« Philippe » : gagnant 2010, à confirmer, sinon Philippe Bizet)"
+ },
+ {
+  "nom": "Didier",
+  "titre": "",
+  "id": "tele-didier",
+  "type": "candidat",
+  "emission": "L'amour est dans le pré",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Judepomme (saison 14)"
+ },
+ {
+  "nom": "Patrice et Justine",
+  "titre": "",
+  "id": "tele-patrice-et-justine",
+  "type": "candidat",
+  "emission": "L'amour est dans le pré",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandés en 6★ par Judepomme (saison 18)"
+ },
+ {
+  "nom": "Gilou",
+  "titre": "",
+  "id": "tele-gilou",
+  "type": "candidat",
+  "emission": "L'amour est dans le pré",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "Gilles",
+  "remarque": "demandé en 6★ par Judepomme (saison 19, Gilles dit Gilou)"
+ },
+ {
+  "nom": "Jean-Louis",
+  "titre": "",
+  "id": "tele-jean-louis",
+  "type": "candidat",
+  "emission": "L'amour est dans le pré",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Judepomme (saison 21)"
+ },
+ {
+  "nom": "Thierry",
+  "titre": "",
+  "id": "tele-thierry",
+  "type": "candidat",
+  "emission": "L'amour est dans le pré",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Judepomme (saisons 10 et 17)"
+ },
+ {
+  "nom": "Éloi Spinnler",
+  "titre": "",
+  "id": "tele-eloi-spinnler",
+  "type": "chef",
+  "emission": "",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": "demandé en 6★ par Outplay (aucune émission trouvée, pas vu dans Top Chef : plutôt album Chefs ?)"
+ },
+ {
+  "nom": "Nikos Aliagas",
+  "titre": "",
+  "id": "tele-nikos-aliagas",
+  "type": "animateur",
+  "emission": "",
+  "source": "noms.txt",
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "Totem d'immunité",
@@ -10417,7 +11283,9 @@
   "type": "objet",
   "emission": "Koh-Lanta",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  },
  {
   "nom": "Boule noire",
@@ -10426,6 +11294,8 @@
   "type": "objet",
   "emission": "Motus",
   "source": "noms.txt",
-  "vues": 0
+  "vues": 0,
+  "alias": "",
+  "remarque": ""
  }
 ]

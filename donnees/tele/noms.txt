@@ -1,12 +1,31 @@
 # Noms à ajouter à la main : personnages, objets, candidats, épreuves… qui n'ont pas de page Wikipédia à eux.
-# Une ligne = Nom ; Émission ; Type. Gemini peut remplir CETTE liste : des noms, jamais d'adresses d'images.
+# Une ligne = Nom ; Émission ; Type ; Remarque ; Nom d'usage à l'écran. Gemini peut remplir CETTE liste : des noms, jamais d'adresses d'images.
+# Un nom déjà trouvé par « liste » n'est pas doublé, il reçoit seulement la remarque.
 Père Fouras ; Fort Boyard ; personnage
-Passe-Partout ; Fort Boyard ; personnage
+Passe-Partout ; Fort Boyard ; personnage ; demandé en 6★ par tchoupiv2
 Passe-Muraille ; Fort Boyard ; personnage
 La Boule ; Fort Boyard ; personnage
 Félindra ; Fort Boyard ; personnage
-Claude Dartois ; Koh-Lanta ; candidat
-Teheiura ; Koh-Lanta ; candidat
-Moundir ; Koh-Lanta ; candidat
+Claude Dartois ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme et Fhasa
+Teheiura ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme
+Moundir ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme
+Freddy Boucher ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Freddy
+Grégoire Delachaux ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Grégoire
+Clémence Castel ; Koh-Lanta ; candidat ; demandée en 6★ par Judepomme
+Jade Handi ; Koh-Lanta ; candidat ; demandée en 6★ par Judepomme ; Jade
+Ugo Lartiche ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme ; Ugo
+Philippe Duron ; Koh-Lanta ; candidat ; demandé en 6★ par Judepomme (« Philippe » : gagnant 2010, à confirmer, sinon Philippe Bizet) ; Philippe
+Didier ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 14)
+Patrice et Justine ; L'amour est dans le pré ; candidat ; demandés en 6★ par Judepomme (saison 18)
+Gilou ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 19, Gilles dit Gilou) ; Gilles
+Jean-Louis ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saison 21)
+Thierry ; L'amour est dans le pré ; candidat ; demandé en 6★ par Judepomme (saisons 10 et 17)
+Éloi Spinnler ; ; chef ; demandé en 6★ par Outplay (aucune émission trouvée, pas vu dans Top Chef : plutôt album Chefs ?)
+Karine Le Marchand ; ; ; demandée en 6★ par Judepomme
+Mosimann ; ; ; demandé en 6★ par Judepomme (« ? »)
+Yann Barthès ; ; ; demandé en 6★ par Peluche
+Stéphane Bern ; ; ; demandé en 6★ par kuzkette
+Jamy Gourmaud ; ; ; demandé en 6★ par Azorod
+Nikos Aliagas ; ; animateur
 Totem d'immunité ; Koh-Lanta ; objet
 Boule noire ; Motus ; objet
