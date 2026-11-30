@@ -8,3 +8,8 @@
 
 Quand des images sont là : demander à Claude « importe les futures cartes ». Fiche technique : `docs/chantiers/licences.md`.
 Ne pas utiliser les URL d'images inventées par une IA ; Fandom refuse les robots (à la main seulement).
+
+## Ajout du 30/11 — cartes mises de côté des lots d'oublis (Pop Culture)
+
+107 cartes notées par Hugo, pas encore créées, ajoutées à la même liste Excel et au même outil : 50 héros du lot 3, 57 cartes des albums du lot 6 entièrement sans image (Winx, Gumball, Very Bad Trip, Mary Poppins, Boule & Bill, Kid Paddle, Yakari, et le reste de L'Étrange Noël de M. Jack et de KPop Demon Hunters).
+Détail pour l'import (album, lot, album déjà créé ou non) : `oublis-reportes.json`. Les images des cartes DÉJÀ en jeu mais sans photo ne vont PAS ici (elles créeraient des doublons).
