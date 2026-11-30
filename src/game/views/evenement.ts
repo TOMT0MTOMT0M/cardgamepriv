@@ -77,7 +77,8 @@ export function createEvenementView(backend: GameBackend, shell: Shell): Eveneme
   let events: PackEvent[] = [];
 
   const opened = () => backend.eco.snapshot?.advent?.opened ?? [];
-  const canDebug = () => backend.state.mode !== 'online' || !!backend.eco.snapshot?.isAdmin;
+  // (30/11) outils de test du calendrier : démo / hors ligne seulement (l'admin n'est plus dans le jeu en ligne)
+  const canDebug = () => backend.state.mode !== 'online';
   const today = () => debugDay ?? adventDay(Date.now());
   const sfx = (fn: () => void) => {
     try {

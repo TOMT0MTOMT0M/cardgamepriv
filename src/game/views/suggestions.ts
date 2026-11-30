@@ -3,8 +3,7 @@ import { locale, t as tr, type MsgKey } from '../../core/i18n';
 import type { GameBackend, SuggestionKind, SuggestionStatus, SuggestionView } from '../backend';
 import type { Shell } from '../shell';
 import { THEMES, catalogEntry, subthemeById } from '../../core/sets/themes';
-import { busyButton, errMsg, esc, fold, h, plural, thumbUrl, toast } from '../ui';
-import { SURVEYS, SURVEY_ID, type SurveyOption } from '../../core/survey';
+import { busyButton, errMsg, esc, fold, h, thumbUrl, toast } from '../ui';
 
 /**
  * SUGGESTIONS (#/suggestions, onglet de la navigation — 04/11) : chaque joueur peut nous envoyer proprement
@@ -12,8 +11,8 @@ import { SURVEYS, SURVEY_ID, type SurveyOption } from '../../core/survey';
  *  - une MODIFICATION DE DESIGN d'une carte (la carte, ce qui ne va pas, le lien ou le fichier d'une image proposée),
  *  - une demande d'AJOUT de carte / de série (anime, joueur, jeu…),
  *  - une autre suggestion libre.
- * En dessous : ses envois et leur statut. Admin (users.isAdmin) : la file complète, filtrable, avec les statuts
- * nouvelle / vue / acceptée / refusée / traitée et une note.
+ * En dessous : ses envois et leur statut. (30/11) La file de l'équipe (statuts, note, sondage) n'est plus dans le jeu :
+ * page admin, onglet « Retours » (src/admin/main.ts).
  */
 export interface SuggestionsView {
   el: HTMLElement;
@@ -55,7 +54,7 @@ export function createSuggestionsView(backend: GameBackend, shell: Shell): Sugge
     <div class="sg-wrap">
       <header class="sg-head"><span class="kicker">SUGGESTIONS</span><h1>${tr('sg.title')}</h1>
         <p class="muted">${tr('sg.intro')}</p></header>
-      <div class="sg-tabs seg" role="tablist"><button class="on" data-tab="send">${tr('sg.send')}</button><button data-tab="mine">${tr('sg.mine')}</button><button data-tab="admin" hidden>File admin</button></div>
+      <div class="sg-tabs seg" role="tablist"><button class="on" data-tab="send">${tr('sg.send')}</button><button data-tab="mine">${tr('sg.mine')}</button></div>
       <form class="sg-form" novalidate>
         <fieldset class="sg-kinds"><legend>${tr('sg.about')}</legend>
           ${KINDS().map(([k, l, d], i) => `<label class="sg-kind"><input type="radio" name="kind" value="${k}"${i === 0 ? ' checked' : ''}><b>${l}</b><small>${d}</small></label>`).join('')}
@@ -86,11 +85,6 @@ export function createSuggestionsView(backend: GameBackend, shell: Shell): Sugge
         <div class="sg-send"><button type="submit" class="btn-primary">${tr('sg.send')}</button></div>
       </form>
       <div class="sg-mine" hidden></div>
-      <div class="sg-admin" hidden>
-        <details class="sg-survey"><summary>${tr('sg.survey')} <em class="sg-sv-n"></em></summary><div class="sg-sv-body"><p class="muted">${tr('common.loading2')}</p></div></details>
-        <div class="sg-filters seg"></div>
-        <div class="sg-list"></div>
-      </div>
     </div>`;
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const form = $<HTMLFormElement>('.sg-form');
@@ -106,8 +100,7 @@ export function createSuggestionsView(backend: GameBackend, shell: Shell): Sugge
   const preview = $<HTMLImageElement>('.sg-preview');
   let cardId: string | undefined;
   let file: File | null = null;
-  let tab: 'send' | 'mine' | 'admin' = 'send';
-  let adminStatus: SuggestionStatus | undefined = 'nouvelle';
+  let tab: 'send' | 'mine' = 'send';
 
   const kind = () => (form.querySelector<HTMLInputElement>('input[name=kind]:checked')?.value ?? 'bug') as SuggestionKind;
   const PROMPTS: Record<SuggestionKind, [string, string]> = {
@@ -217,23 +210,20 @@ export function createSuggestionsView(backend: GameBackend, shell: Shell): Sugge
     el.querySelectorAll<HTMLElement>('.sg-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
     form.hidden = t !== 'send';
     $('.sg-mine').hidden = t !== 'mine';
-    $('.sg-admin').hidden = t !== 'admin';
     if (t === 'mine') void loadMine();
-    if (t === 'admin') void loadAdmin();
   }
 
   const when = (ms: number) => new Date(ms).toLocaleDateString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  function itemHtml(s: SuggestionView, admin: boolean) {
+  function itemHtml(s: SuggestionView) {
     const e = s.cardId ? catalogEntry(s.cardId) : undefined;
     const kindL = KINDS().find((k) => k[0] === s.kind)?.[1] ?? s.kind;
     return `<article class="sg-item st-${s.status}" data-id="${s.id}">
-      <header><span class="sg-k">${kindL}${s.category ? ` · ${esc(s.category)}` : ''}</span><span class="sg-st">${STATUS()[s.status]}</span><time>${when(s.createdAt)}</time>${admin && s.author ? `<span class="sg-a">${esc(s.author)}</span>` : ''}</header>
+      <header><span class="sg-k">${kindL}${s.category ? ` · ${esc(s.category)}` : ''}</span><span class="sg-st">${STATUS()[s.status]}</span><time>${when(s.createdAt)}</time></header>
       ${e ? `<div class="sg-cardref"><img alt="" src="${thumbUrl(e)}"><span><b>${esc(e.name)}</b><small>${esc(subthemeById(e.subthemeId)?.label ?? '')} · ${esc(s.cardId!)}</small></span></div>` : ''}
       ${s.text ? `<p>${esc(s.text).replace(/\n/g, '<br>')}</p>` : ''}
       ${s.imageUrl ? `<p class="sg-link">${tr('sg.suggestedImg')} <a href="${esc(s.imageUrl)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.imageUrl.length > 70 ? s.imageUrl.slice(0, 70) + '…' : s.imageUrl)}</a></p>` : ''}
       ${s.screenshotUrl ? `<a class="sg-shot" href="${esc(s.screenshotUrl)}" target="_blank" rel="noopener"><img alt="Capture jointe" loading="lazy" src="${esc(s.screenshotUrl)}"></a>` : ''}
       ${s.adminNote ? `<p class="sg-note"><b>${tr('sg.reply')}</b> ${esc(s.adminNote)}</p>` : ''}
-      ${admin ? `<div class="sg-adm">${(Object.keys(STATUS()) as SuggestionStatus[]).map((k) => `<button type="button" data-st="${k}" class="${k === s.status ? 'on' : ''}">${STATUS()[k]}</button>`).join('')}<input class="sg-note-in" placeholder="${tr('sg.replyA')}" maxlength="500" value="${esc(s.adminNote ?? '')}"></div>${s.page || s.ua ? `<small class="sg-meta">${esc(s.page ?? '')} · ${esc(s.ua ?? '')}</small>` : ''}` : ''}
     </article>`;
   }
   async function loadMine() {
@@ -241,75 +231,18 @@ export function createSuggestionsView(backend: GameBackend, shell: Shell): Sugge
     box.innerHTML = '<p class="muted">' + tr('common.loading2') + '</p>';
     try {
       const list = await backend.mySuggestions();
-      box.innerHTML = list.length ? list.map((s) => itemHtml(s, false)).join('') : '<p class="muted sg-empty">' + tr('sg.nothingSent') + '</p>';
+      box.innerHTML = list.length ? list.map((s) => itemHtml(s)).join('') : '<p class="muted sg-empty">' + tr('sg.nothingSent') + '</p>';
     } catch (err) {
       box.innerHTML = `<p class="muted">${esc(errMsg(err))}</p>`;
     }
   }
-  /** (v1.0.10) résultats du sondage, en tête de la file admin */
-  async function loadSurvey() {
-    const body = $('.sg-sv-body');
-    try {
-      const r = await backend.surveyResults(SURVEY_ID);
-      $('.sg-sv-n').textContent = plural(r.total, tr('sg.replyW'));
-      const def = SURVEYS[SURVEY_ID] ?? { universes: [], features: [] };
-      const voters = r.ratings.reduce((a, b) => a + b, 0);
-      const avg = voters ? r.ratings.reduce((a, n, i) => a + n * (i + 1), 0) / voters : 0;
-      const bars = (title: string, opts: SurveyOption[], counts: Record<string, number>) => {
-        const rows = opts.map((o) => ({ o, n: counts[o.id] ?? 0 })).sort((a, b) => b.n - a.n);
-        const max = Math.max(1, ...rows.map((x) => x.n));
-        return `<h3>${title}</h3><ol class="sg-sv-bars">${rows.map(({ o, n }) => `<li><span>${esc(o.label)}</span><i style="--w:${(n / max) * 100}%"></i><b>${n}</b></li>`).join('')}</ol>`;
-      };
-      body.innerHTML = r.total
-        ? `${voters ? `<p class="sg-sv-avg">Note moyenne <b>${avg.toFixed(1).replace('.', ',')} / 5</b> <span class="muted">(${plural(voters, 'note')} · ${r.ratings.map((n, i) => `${i + 1}★ ${n}`).join(' · ')})</span></p>` : ''}
-          ${def.universes.length ? bars(tr('sg.tvShows'), def.universes, r.universes) : ''}
-          ${def.features.length ? bars(tr('sg.features'), def.features, r.features) : ''}
-          ${r.texts.length ? `<h3>${tr('sg.written')}</h3>${r.texts.map((x) => `<article class="sg-item"><header><span class="sg-k">${esc(x.author)}</span>${x.rating ? `<span class="sg-st">${x.rating}★</span>` : ''}<time>${when(x.createdAt)}</time></header>${x.names ? `<p><b>Noms :</b> ${esc(x.names)}</p>` : ''}${x.comment ? `<p>${esc(x.comment).replace(/\n/g, '<br>')}</p>` : ''}</article>`).join('')}` : ''}`
-        : '<p class="muted sg-empty">' + tr('sg.noAnswer') + '</p>';
-    } catch (err) {
-      body.innerHTML = `<p class="muted">${esc(errMsg(err))}</p>`;
-    }
-  }
-  async function loadAdmin() {
-    void loadSurvey();
-    const list = $('.sg-list');
-    list.innerHTML = '<p class="muted">' + tr('common.loading2') + '</p>';
-    try {
-      const r = await backend.adminSuggestions(adminStatus);
-      $('.sg-filters').innerHTML = [`<button data-f="" class="${!adminStatus ? 'on' : ''}">${tr('sg.all')}</button>`, ...(Object.keys(STATUS()) as SuggestionStatus[]).map((k) => `<button data-f="${k}" class="${adminStatus === k ? 'on' : ''}">${STATUS()[k]} <em>${r.counts[k]}</em></button>`)].join('');
-      list.innerHTML = r.items.length ? r.items.map((s) => itemHtml(s, true)).join('') : '<p class="muted sg-empty">' + tr('sg.nothingHere') + '</p>';
-    } catch (err) {
-      list.innerHTML = `<p class="muted">${esc(errMsg(err))}</p>`;
-    }
-  }
-  $('.sg-filters').addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-f]');
-    if (!b) return;
-    adminStatus = (b.dataset.f || undefined) as SuggestionStatus | undefined;
-    void loadAdmin();
-  });
-  $('.sg-list').addEventListener('click', async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-st]');
-    if (!b) return;
-    const item = b.closest<HTMLElement>('.sg-item')!;
-    const note = item.querySelector<HTMLInputElement>('.sg-note-in')?.value ?? '';
-    try {
-      await busyButton(b, backend.setSuggestionStatus(item.dataset.id!, b.dataset.st as SuggestionStatus, note));
-      void loadAdmin();
-    } catch (err) {
-      toast(errMsg(err), 'err');
-    }
-  });
-
   syncKind();
   return {
     el,
     enter() {
       shell.show(null);
       shell.setDimmed(true);
-      $<HTMLElement>('.sg-tabs button[data-tab=admin]').hidden = !(backend.eco.snapshot?.isAdmin || backend.eco.snapshot?.isModerator);
       if (tab === 'mine') void loadMine();
-      if (tab === 'admin') void loadAdmin();
     },
     leave() {},
   };

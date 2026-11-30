@@ -1,7 +1,7 @@
 import { v } from 'convex/values';
 import { internalMutation } from './_generated/server';
 import { internal } from './_generated/api';
-import type { Doc } from './_generated/dataModel';
+import type { Doc, Id } from './_generated/dataModel';
 import type { MutationCtx } from './_generated/server';
 import { CATALOG_CARDS, catalogCard } from './cardsCatalog';
 import type { RarityId } from './cardsCatalog';
@@ -561,17 +561,25 @@ export const RETENTION_DAYS = 30;
  * Le fil d'activité reste à 30 jours (profil, dernière activité d'un ami).
  */
 export const PACK_RETENTION_DAYS = 2;
+/** (admin 30/11) 6★ / secrètes tirés : la liste « 6★ tirés » de l'admin montre 7 jours, puis ils s'effacent */
+export const DROP_RETENTION_DAYS = 7;
 const PURGE_BATCH = 250;
 
 export const purgeOld = internalMutation({
-  args: { part: v.optional(v.union(v.literal('packs'), v.literal('feed'))), deleted: v.optional(v.number()) },
+  args: { part: v.optional(v.union(v.literal('packs'), v.literal('feed'), v.literal('drops'))), deleted: v.optional(v.number()) },
   handler: async (ctx, { part = 'packs', deleted = 0 }): Promise<{ part: string; deleted: number; done: boolean }> => {
-    const cutoff = Date.now() - (part === 'packs' ? PACK_RETENTION_DAYS : RETENTION_DAYS) * 24 * 3600_000;
+    const cutoff = Date.now() - (part === 'packs' ? PACK_RETENTION_DAYS : part === 'drops' ? DROP_RETENTION_DAYS : RETENTION_DAYS) * 24 * 3600_000;
     const old =
       part === 'packs'
         ? await ctx.db.query('packOpens').withIndex('by_status', (q) => q.eq('status', 'revealed').lt('_creationTime', cutoff)).take(PURGE_BATCH)
-        : await ctx.db.query('activityFeed').withIndex('by_createdAt', (q) => q.lt('createdAt', cutoff)).take(PURGE_BATCH);
-    for (const d of old) await ctx.db.delete(d._id);
+        : part === 'drops'
+          ? await ctx.db.query('dropShots').withIndex('by_creation_time', (q) => q.lt('_creationTime', cutoff)).take(PURGE_BATCH)
+          : await ctx.db.query('activityFeed').withIndex('by_createdAt', (q) => q.lt('createdAt', cutoff)).take(PURGE_BATCH);
+    for (const d of old) {
+      const sid = (d as { storageId?: Id<'_storage'> }).storageId;
+      if (sid) await ctx.storage.delete(sid).catch(() => undefined);
+      await ctx.db.delete(d._id);
+    }
     deleted += old.length;
     if (old.length === PURGE_BATCH) {
       // (v2.1.32) lots espacés : le premier passage retire ≈ 28 jours de boosters d'un coup
@@ -580,6 +588,10 @@ export const purgeOld = internalMutation({
     }
     if (part === 'packs') {
       await ctx.scheduler.runAfter(0, internal.migrations.purgeOld, { part: 'feed', deleted });
+      return { part, deleted, done: false };
+    }
+    if (part === 'feed') {
+      await ctx.scheduler.runAfter(0, internal.migrations.purgeOld, { part: 'drops', deleted });
       return { part, deleted, done: false };
     }
     if (deleted) console.log(`[migrations] purgeOld : ${deleted} lignes de plus de ${RETENTION_DAYS} jours retirées`);

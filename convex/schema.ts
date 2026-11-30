@@ -884,6 +884,11 @@ export default defineSchema({
     cardId: v.string(),
     note: v.string(),
     imageUrl: v.optional(v.string()),
+    /** (admin 30/11) photo envoyée depuis l'admin (téléphone) au lieu d'un lien ; retirée du stockage une fois la carte corrigée */
+    imageStorageId: v.optional(v.id('_storage')),
+    /** (admin 30/11) image regardée en aperçu puis validée : part au prochain patch (`scripts/images-validees.mjs`) */
+    validatedAt: v.optional(v.number()),
+    validatedBy: v.optional(v.string()),
     status: v.union(v.literal('afaire'), v.literal('fait')),
     suggestionId: v.optional(v.id('suggestions')),
     byName: v.string(),

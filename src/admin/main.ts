@@ -11,6 +11,7 @@ import { CANAL } from '../core/canal';
 import { SURVEYS, SURVEY_ID, SURVEY_PREV_ID } from '../core/survey';
 import { siteUrl } from '../core/siteRoot';
 import { viewEvenements } from './events';
+import { viewDrops } from './drops';
 
 /**
  * DASHBOARD ADMIN (V2, 10/11) — /admin/, réservé à Tom et Hugo (vérifié côté serveur : convex/adminDash.ts).
@@ -18,14 +19,30 @@ import { viewEvenements } from './events';
  * minutes quand l'onglet est visible). Même session que le jeu (même site → même jeton dans le navigateur).
  * Onglets : Accueil · Retours (bugs, cartes, ajouts, idées, sondage) · Cartes à corriger · Joueurs · Alertes ·
  * Outils (commandes, lanceurs PC) · Journal (qui a fait quoi depuis le dashboard).
+ * (30/11) Tout l'admin est ici (plus rien dans le jeu) + onglet « 6★ tirés » (src/admin/drops.ts) ; connexion directe
+ * sur cette page (Discord ou pseudo + mot de passe) : utilisable depuis un téléphone ou la fenêtre du lanceur Claude.
  */
 
 // ───────────────────────────── connexion ─────────────────────────────
 const URL_ = (import.meta.env.VITE_CONVEX_URL as string | undefined)?.trim();
 const client = URL_ ? new ConvexHttpClient(URL_) : null;
+const LS_TOKEN = 'cardlab.session_token';
+/** (30/11) retour de Discord (`#auth_token=…`, convex/http.ts) : même clé que le jeu, la session vaut pour les deux */
+const authError = (() => {
+  const h = location.hash;
+  if (!h.startsWith('#auth_token=') && !h.startsWith('#auth_error=')) return '';
+  history.replaceState(null, '', location.pathname + location.search);
+  if (h.startsWith('#auth_error=')) return decodeURIComponent(h.slice('#auth_error='.length));
+  try {
+    localStorage.setItem(LS_TOKEN, decodeURIComponent(h.slice('#auth_token='.length)));
+  } catch {
+    /* navigation privée : session pour cet onglet seulement */
+  }
+  return '';
+})();
 const token = (() => {
   try {
-    return localStorage.getItem('cardlab.session_token') ?? '';
+    return localStorage.getItem(LS_TOKEN) ?? '';
   } catch {
     return '';
   }
@@ -191,6 +208,7 @@ function cardPicker(root: HTMLElement, onPick: (id: string) => void) {
 // ───────────────────────────── squelette ─────────────────────────────
 const TABS = [
   ['accueil', 'Accueil'],
+  ['drops', '6★ tirés'],
   ['retours', 'Retours'],
   ['cartes', 'Cartes à corriger'],
   ['joueurs', 'Joueurs'],
@@ -1019,6 +1037,28 @@ async function viewGuide(v: HTMLElement, sub: string) {
 
 const VIEWS: Record<Tab, (v: HTMLElement, sub: string) => Promise<void>> = {
   accueil: viewAccueil,
+  // (30/11) 6★ / secrètes tirés sur 7 jours, image à changer : src/admin/drops.ts
+  drops: (v) =>
+    viewDrops(v, {
+      ask: (f, a) => ask(f as Q, a),
+      call: (f, a) => call(f as M, a),
+      run: (f, a) => run(f as A, a),
+      busy,
+      esc,
+      fullDate,
+      toast,
+      catalog,
+      openSheet(html) {
+        const s = $('#sheet');
+        s.hidden = false;
+        document.body.classList.add('locked');
+        s.innerHTML = `<div class="sheet-bg"></div><div class="sheet-in d6-sheet">${html}</div>`;
+        $('.sheet-bg', s).addEventListener('click', closeSheet);
+        return $('.sheet-in', s);
+      },
+      closeSheet,
+      convexUrl: URL_ ?? '',
+    }),
   retours: viewRetours,
   cartes: viewCartes,
   joueurs: viewJoueurs,
@@ -1053,16 +1093,50 @@ const VIEWS: Record<Tab, (v: HTMLElement, sub: string) => Promise<void>> = {
 function gate(title: string, text: string) {
   app.innerHTML = `<div class="gate"><h1>${esc(title)}</h1><p>${text}</p><a class="btn accent" href="../jeu/">Aller au jeu</a></div>`;
 }
+/**
+ * (30/11) Connexion directe sur la page admin (téléphone, fenêtre du lanceur Claude) : Discord comme dans le jeu, ou
+ * pseudo + mot de passe (convex/pwAuth.ts). Le jeton est rangé sous la même clé que le jeu.
+ */
+function loginGate(title: string, text: string) {
+  const site = (import.meta.env.VITE_CONVEX_SITE_URL as string | undefined)?.trim().replace(/\/$/, '') || URL_?.replace(/\.convex\.cloud\/?$/, '.convex.site') || '';
+  const back = location.origin + location.pathname;
+  app.innerHTML = `<div class="gate"><h1>${esc(title)}</h1><p>${text}</p>
+    ${authError ? `<p class="red small">Connexion Discord refusée (${esc(authError.slice(0, 60))}).</p>` : ''}
+    <a class="btn accent" href="${esc(`${site}/auth/discord?returnTo=${encodeURIComponent(back)}`)}">Se connecter avec Discord</a>
+    <form class="panel login">
+      <input name="name" autocomplete="username" placeholder="Pseudo" required>
+      <input name="password" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+      <button class="btn" type="submit">Se connecter avec un mot de passe</button>
+      <p class="red small" hidden></p>
+    </form></div>`;
+  const f = $<HTMLFormElement>('form.login');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(f);
+    const b = $<HTMLButtonElement>('button', f);
+    b.disabled = true;
+    try {
+      const r = await client!.action(api.pwAuth.login, { name: String(fd.get('name') ?? '').trim(), password: String(fd.get('password') ?? '') });
+      localStorage.setItem(LS_TOKEN, r.token);
+      location.reload();
+    } catch (err) {
+      const p = $('p.red', f);
+      p.hidden = false;
+      p.textContent = errMsg(err);
+      b.disabled = false;
+    }
+  });
+}
 async function boot() {
   if (!client) return gate('Pas de serveur', 'Ce build n’a pas d’adresse Convex (VITE_CONVEX_URL).');
-  if (!token) return gate('Connecte-toi d’abord', 'Ouvre le jeu sur ce même site, connecte-toi avec ton compte (Tom ou Hugo), puis reviens sur cette page.');
+  if (!token) return loginGate('Admin Bébou', 'Connecte-toi avec ton compte (Tom ou Hugo).');
   let me: FunctionReturnType<typeof api.adminDash.whoami>;
   try {
     me = await client.query(api.adminDash.whoami, { sessionToken: token });
   } catch (e) {
     return gate('Serveur injoignable', esc(errMsg(e)) + (CANAL === 'prod' ? '<br><small>Si le dashboard vient d’arriver, il sera en prod au prochain patch.</small>' : ''));
   }
-  if (!me.ok) return me.reason === 'login' ? gate('Session expirée', 'Reconnecte-toi dans le jeu, puis reviens ici.') : gate('Accès réservé', `Ce dashboard est réservé à Tom et Hugo${me.name ? ` (tu es connecté en tant que ${esc(me.name)})` : ''}.`);
+  if (!me.ok) return me.reason === 'login' ? loginGate('Session expirée', 'Reconnecte-toi.') : gate('Accès réservé', `Ce dashboard est réservé à Tom et Hugo${me.name ? ` (tu es connecté en tant que ${esc(me.name)})` : ''}.`);
   shell(me);
   addEventListener('hashchange', () => {
     closeSheet();
