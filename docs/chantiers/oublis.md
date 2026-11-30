@@ -5,7 +5,7 @@
 ## Ce qui a été fait le 30/11
 1. **Audit** des 4 thèmes (41 356 cartes lues par nom) : `coherence-themes.md`. Presque aucune carte dans le mauvais thème ; mauvais albums + gros oublis.
 2. **v2.1.49** (en ligne) : 528 cartes dans le bon album, 79 doublons fusionnés, 13 « pas sportifs » retirés, remboursés au prix de la Forge (`REFUND_30_11`). Nidoran et Desert Eagle gardés. Détail : `v2.1.49.md`.
-3. **v2.1.50** (en ligne) : lot 1 Musique, 264 artistes notés par Hugo, 94 × 6★ avec extrait. Détail et images à refaire : `v2.1.50.md`.
+3. **v2.1.50** (en ligne, `650616f`) : lot 1 Musique, 264 artistes notés par Hugo, 94 × 6★ avec extrait. Détail et images à refaire : `v2.1.50.md`.
 4. Pourquoi ces cartes manquaient : jamais importées (pas une purge). « GIMS déjà vu » = son nom imprimé sous le titre de 4 chansons.
 
 ## Méthode (validée par Hugo) pour un lot
