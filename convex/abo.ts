@@ -188,6 +188,19 @@ export async function activate(ctx: MutationCtx, u: Doc<'users'>, months: number
   return subUntil;
 }
 
+/** (30/11) Ligne de commande : `npx convex run abo:cliActivate '{"name":"Hugo","months":12}'` (équipe ; noté au journal admin). */
+export const cliActivate = internalMutation({
+  args: { name: v.string(), months: v.number() },
+  handler: async (ctx, { name, months }) => {
+    const L = (await ctx.db.query('users').collect()).filter((u) => u.displayName === name && isStaff(u));
+    if (L.length !== 1) throw new ConvexError(`${L.length} membre(s) de l'équipe nommé(s) ${name}`);
+    const n = Math.max(1, Math.min(SUB_MAX_MONTHS, Math.floor(months)));
+    const until = await activate(ctx, L[0], n);
+    await log(ctx, L[0], 'abo.activate', `+${n} mois (équipe, ligne de commande)`, name);
+    return until;
+  },
+});
+
 export const remind = internalMutation({
   args: { userId: v.id('users'), until: v.number() },
   handler: async (ctx, { userId, until }) => {

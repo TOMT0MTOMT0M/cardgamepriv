@@ -1,71 +1,28 @@
 /* ═════════════ ÉVÉNEMENTS LIMITÉS — le « booster du moment » (V2, 11/11) — views/shop.ts, views/packSheet.ts
-   Bandeau en tête de la boutique (rien quand aucun événement n'est en cours), fiche du booster. Noir et blanc, une
+   Pastille dans l'en-tête à gauche de la réserve (main.ts ; rien sans événement en cours), fiche du booster. Noir et blanc, une
    seule couleur : celle de l'événement (--ev), en point et en filet, comme son sachet. Titres en Bold Frame, petites
    capitales en Inter. Durées et courbes : jetons de motion.ts. « Effets réduits » : plus de pulsation. */
 
-.ev-band {
+.me .ev-pill {
   --ev: #ffffff;
-  display: flex; align-items: center; gap: 10px;
-  width: 100%; min-height: 52px; padding: 8px 14px 8px 12px;
-  border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, var(--ev) 55%, var(--gm-line-2, rgba(255, 255, 255, 0.24)));
-  background: #000; color: var(--ink); text-align: left; cursor: pointer;
-  transition: border-color var(--dur-rapide) var(--ease-standard), background-color var(--dur-rapide) var(--ease-standard), transform var(--dur-rapide) var(--ease-standard);
+  display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 10px 5px;
+  border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, var(--ev) 70%, var(--gm-line-2));
+  color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: border-color var(--dur-rapide) var(--ease-standard), transform var(--dur-rapide) var(--ease-standard);
 }
-.ev-band[hidden] { display: none; }
-.ev-band:hover, .ev-band.on { border-color: var(--ev); background: color-mix(in srgb, var(--ev) 9%, #000); }
-.ev-band:active { transform: scale(0.98); }
-.ev-band:focus-visible { outline: 2px solid var(--ev); outline-offset: 2px; }
-.ev-dot { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--ev); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev) 22%, transparent); }
-.ev-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ev-k { font: 600 9.5px/1.1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
-.ev-n { font: 500 19px/1.05 var(--title); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-left { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-variant-numeric: tabular-nums; }
-.ev-left small { font: 500 9.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
-.ev-left b { font: 600 13px/1.1 var(--mono); white-space: nowrap; }
-/* (V3, packs événement) réserve propre du booster d'événement : « 2/3 », et « +1 dans 42 min » tant qu'elle n'est pas pleine */
-.ev-res { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding-right: 10px; border-right: 1px solid var(--gm-line); font-variant-numeric: tabular-nums; }
-.ev-res[hidden] { display: none; }
-.ev-res small { font: 500 9.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
-.ev-res b { font: 600 13px/1.1 var(--mono); white-space: nowrap; }
-.ev-res.empty b { color: var(--ink-3); }
-.ev-res:not([hidden]) ~ .ev-left { padding-left: 0; }
-.ev-band .ev-k { overflow: hidden; text-overflow: ellipsis; }
-
-/* tout nouveau : le point respire jusqu'au premier toucher */
-.ev-band.new .ev-dot { animation: ev-breathe calc(var(--dur-emphatique) * 5) var(--ease-standard) infinite; }
-@keyframes ev-breathe {
-  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev) 22%, transparent); }
-  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ev) 0%, transparent); }
-}
-@media not all { .ev-band.new .ev-dot { animation: none; } }
-@media not all { .ev-band.new .ev-dot { animation: none; } }
-
-/* ordinateur : en tête de la vitrine, au-dessus du grand booster (la colonne de droite est prise par la fiche posée) */
-@media (min-width: 861px) {
-  .shop-home .ev-band {
-    position: absolute; z-index: 3; top: calc(var(--top) + env(safe-area-inset-top) + 14px); left: 50%;
-    width: min(420px, 34vw); transform: translateX(-50%);
-  }
-  .shop-home .ev-band:active { transform: translateX(-50%) scale(0.98); }
-}
-/* téléphone : en haut, à droite de la colonne des gros tirages (portrait), hors du flux de la vitrine */
-@media (max-width: 860px) {
-  .shop-home > .shop-left > .ev-band, .shop-home .ev-band {
-    position: absolute; z-index: 3; top: calc(var(--top) + env(safe-area-inset-top) + 6px); right: 10px; left: 136px;
-    width: auto; min-height: 46px; padding: 6px 12px 6px 10px; gap: 8px;
-  }
-  .ev-n { font-size: 16px; }
-  .ev-k, .ev-left small, .ev-res small { font-size: 8.5px; }
-  .ev-left b, .ev-res b { font-size: 12px; }
-  .ev-res { padding-right: 8px; }
-}
-@media (max-width: 860px) and (orientation: landscape) {
-  .shop-home .ev-band { left: auto; width: min(320px, 46vw); }
-}
-@media (max-width: 380px) {
-  .shop-home .ev-band { left: 130px; right: 8px; }
-  .ev-k { letter-spacing: 0.14em; }
-}
+.me .ev-pill[hidden] { display: none; }
+.me .ev-pill:hover { border-color: #fff; }
+.me .ev-pill:active { transform: scale(0.97); }
+.me .ev-pill:focus-visible { outline: 2px solid var(--ev); outline-offset: 2px; }
+.me .ev-pill .p-ico { flex: none; width: 14px; height: 17px; color: var(--ev); }
+.me .ev-pill .p-txt { display: flex; flex-direction: column; line-height: 1.05; }
+.me .ev-pill b { font-size: 15px; color: #fff; }
+.me .ev-pill .ev-t { font-size: 12px; letter-spacing: 0.04em; color: var(--ink-3); }
+.me .ev-pill.empty b { color: var(--ink-3); }
+@media (max-width: 860px), (pointer: coarse) { .me .ev-pill { min-height: 40px; } }
+@media (max-width: 600px) { .me .ev-pill { gap: 5px; padding: 4px 8px 5px; } .me .ev-pill .ev-t { font-size: 10.5px; letter-spacing: 0; } }
+/* téléphone étroit : l'icône s'efface, les chiffres restent */
+@media (max-width: 400px) { .me .ev-pill .p-ico { display: none; } .me .ev-pill { padding: 4px 7px 5px; } }
 
 /* fiche du booster du moment : filet et temps restant à la couleur de l'événement */
 .pack-sheet.ps-event .ps-ev-left b { color: var(--acc); font-variant-numeric: tabular-nums; }

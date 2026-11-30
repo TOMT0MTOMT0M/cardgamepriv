@@ -41,7 +41,7 @@ const STEPS = (name: string): Step[] => [
 /** (13/11) nouveautés et gros changements de la V2 (updates.data.ts, « 14 nov. — Version 2 ») */
 const V2_STEPS = (name: string): Step[] => [
   { label: t('gd.v2'), text: t('gd.v2D', { name }) },
-  { nav: '', target: ['.ev-band'], label: t('gd.event'), text: t('gd.eventD') },
+  { nav: '', target: ['.ev-pill'], label: t('gd.event'), text: t('gd.eventD') },
   { target: ['.chat-launch'], label: t('gd.chat'), text: t('gd.chatD') },
   { nav: 'echanges', target: ['button[role="tab"][data-z="echanges"]'], label: t('gd.simple'), text: t('gd.simpleD') },
   { target: ['button[role="tab"][data-z="acheter"]'], label: t('gd.market'), text: t('gd.marketD') },
@@ -58,7 +58,7 @@ const V2_STEPS = (name: string): Step[] => [
  */
 const V3_STEPS = (name: string): Step[] => [
   { label: t('gd.v3'), text: t('gd.v3D', { name }) },
-  { nav: '', target: ['.ev-band'], label: t('gd.tv'), text: t('gd.tvD') },
+  { nav: '', target: ['.ev-pill'], label: t('gd.tv'), text: t('gd.tvD') },
   { target: ['.packs-row', '.open-btn'], label: t('gd.packs'), text: t('gd.packsD') },
   { nav: 'succes', target: ['.sc-grid'], label: t('gd.sc'), text: t('gd.scD') },
   { target: ['.sc-op-mark', '.sc-grid'], label: t('gd.op'), text: t('gd.opD') },

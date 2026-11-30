@@ -23,7 +23,7 @@ import type { WildExperiment } from '../../experiments/041-pokemon-wild/index';
 import { rarity } from '../../core/rarity';
 import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, toast, imageReportButton } from '../ui';
 import { createPackSheet, shopPacks, type SheetPack } from './packSheet';
-import { EVENT_CAP, EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
+import { EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
 import '../evenements.css';
 import { preloadArt } from '../preload';
 import { isTouch } from '../../core/renderer';
@@ -329,11 +329,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   const ctaBtn = cta.querySelector<HTMLButtonElement>('button')!;
   const tapHint = el.querySelector<HTMLElement>('.tap-hint')!;
   const tapGhost = el.querySelector<HTMLElement>('.tap-ghost')!;
-  /** (11/11) bandeau du booster du moment (evenements.css) : rien du tout quand aucun événement n'est en cours */
-  const band = h('button', 'ev-band', `<i class="ev-dot" aria-hidden="true"></i><span class="ev-txt"><span class="ev-k" data-t="shop.eventLabel">${tr('shop.eventLabel')}</span><b class="ev-n"></b></span><span class="ev-res" hidden><small></small><b></b></span><span class="ev-left"><small data-t="shop.evLeft">${tr('shop.evLeft')}</small><b data-ev-left="0"></b></span>`);
-  band.type = 'button';
-  band.hidden = true;
-  el.querySelector('.shop-left')!.prepend(band);
   let wantEventSheet = false;
 
   /**
@@ -585,7 +580,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     const to = list.findIndex((b) => b.key === k);
     const dir = o.dir ?? (to >= from ? 1 : -1);
     selected = k;
-    band.classList.remove('on');
     if (DOCK.matches) sheet.show(k);
     try {
       localStorage.setItem('bebou.booster', k);
@@ -628,7 +622,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       b.setAttribute('aria-selected', String(b.dataset.key === EVENT_KEY));
     }
     if (o.scroll !== false && WHEEL.matches && list[mod(Math.round(target ?? pos))]?.key !== EVENT_KEY) spinToIndex(list.findIndex((b) => b.key === EVENT_KEY));
-    band.classList.add('on');
     const sp = backend.state.sealed;
     if (sp && keyOf(sp) !== EVENT_KEY) {
       sheet.sync();
@@ -1043,12 +1036,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     thumbs.delete(EVENT_KEY);
     opening.setEventBooster(ev);
     syncEventSleeve();
-    band.hidden = !ev;
     if (ev) {
-      band.style.setProperty('--ev', ev.accent);
-      band.querySelector('.ev-n')!.textContent = ev.name;
-      band.querySelector<HTMLElement>('[data-ev-left]')!.dataset.evLeft = String(ev.endAt);
-      band.setAttribute('aria-label', tr('shop.eventNow', { name: ev.name }));
       tickEvent();
       announceEvent(ev);
       if (wantEventSheet && mode === 'pick') {
@@ -1059,7 +1047,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       // fini pendant qu'on le regardait : retour au Bebou Pack (un booster déjà tiré reste ouvrable)
       if (sheet.isOpen()) sheet.close();
       selected = 'bebou';
-      band.classList.remove('on');
       if (mode === 'pick') select('bebou', { scroll: true });
     }
     if (mode === 'pick') {
@@ -1078,16 +1065,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       const end = Number(b.dataset.evLeft);
       if (end > 0) setText(b, fmtLeft(end - now));
     }
-    // (V3, packs événement) réserve propre du booster d'événement et sa recharge (1 / h)
-    const u = backend.state.user;
-    const resEl = band.querySelector<HTMLElement>('.ev-res')!;
-    if (resEl.hidden !== (!ev || !u)) resEl.hidden = !ev || !u;
-    if (ev && u) {
-      const r = liveReserve(u, ev, now);
-      setText(resEl.querySelector('b')!, `${r.balance}/${u.evCap ?? EVENT_CAP}`);
-      setText(resEl.querySelector('small')!, r.balance < (u.evCap ?? EVENT_CAP) && r.nextAt ? tr('shop.evNext', { time: fmtLeft(r.nextAt - now) }) : tr('shop.evRes'));
-      resEl.classList.toggle('empty', r.balance <= 0);
-    }
   }
   window.setInterval(() => ev && el.isConnected && !document.hidden && tickEvent(), 1000);
   /**
@@ -1103,9 +1080,8 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
   }
   function announceEvent(e: PackEvent) {
     const seen = seenEvents();
-    if (seen.includes(e.id)) return void band.classList.remove('new');
-    band.classList.add('new');
-    // sorti pendant qu'on joue : un message en plus (au chargement, le bandeau en tête de la boutique suffit)
+    if (seen.includes(e.id)) return;
+    // sorti pendant qu'on joue : un message en plus (au chargement, la pastille de l'en-tête suffit)
     if (performance.now() - bootAt > 15_000) toast(tr('shop.eventNew', { name: e.name, left: fmtLeft(e.endAt - Date.now()) }), 'info');
     try {
       localStorage.setItem(EV_SEEN, JSON.stringify([...seen, e.id].slice(-20)));
@@ -1113,13 +1089,6 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       /* stockage bloqué : le message reviendra */
     }
   }
-  band.addEventListener('click', () => {
-    if (!ev || mode !== 'pick') return;
-    haptics.pulse(6);
-    band.classList.remove('new');
-    if (DOCK.matches) select(EVENT_KEY);
-    else sheet.open(EVENT_KEY); // (la fiche appelle onSelect → select : le booster passe au centre)
-  });
   backend.watchEvents?.(setEvents);
 
   // ── état (booster scellé pas encore ouvert : bandeau + bouton direct)

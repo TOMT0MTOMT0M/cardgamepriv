@@ -20,7 +20,8 @@ import { PITY_LIMIT, pityLeft } from '../core/pity';
 import { COIN_ICON, createWallet } from './views/wallet';
 import { armPin, clearPins, payOut } from './views/coinHopper';
 import { fmtCoins } from '../core/economy';
-import { collectionSig, liveRegen, packCapOfMe, type GameBackend } from './backend';
+import { collectionSig, liveEventRegen, liveRegen, packCapOfMe, type GameBackend } from './backend';
+import { EVENT_CAP, fmtLeft, liveEvent, type PackEvent } from '../core/events';
 import { boardAttention } from './backend';
 import { wishSales } from './wishSales';
 import { PACK_REGEN_MS, boostLeft, fmtCountdown } from '../core/packRegen';
@@ -557,8 +558,13 @@ function renderMe() {
     meEl.innerHTML = `<div class="me-st"></div><div class="me-id">${demo}${ls}${snd}${login}</div>`;
   } else {
     const ava = u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="">` : `<span class="ava">${esc(u.name.slice(0, 1))}</span>`;
-    meEl.innerHTML = `<div class="me-st"><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: packCapOfMe(u) })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/<i class="p-cap">${packCapOfMe(u)}</i></span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i><b class="badge am-badge" hidden></b></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link mm-sub" href="#/abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">${tr('nav.sub')}</span></a><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
+    meEl.innerHTML = `<div class="me-st"><a class="ev-pill" href="#/boutique/event" hidden>${PACK_ICON}<span class="p-txt"><b></b><span class="ev-t"></span></span></a><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: packCapOfMe(u) })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/<i class="p-cap">${packCapOfMe(u)}</i></span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i><b class="badge am-badge" hidden></b></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link mm-sub" href="#/abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">${tr('nav.sub')}</span></a><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
     tickPacks();
+    tickEvent();
+    meEl.querySelector('.ev-pill')?.addEventListener('click', () => {
+      // fiche déjà demandée puis fermée : la même adresse ne relancerait rien
+      if (location.hash === '#/boutique/event') history.replaceState(null, '', '#/');
+    });
     navDots?.sync(); // (le menu du profil vient d'être refait : sa pastille « Mises à jour » aussi)
   }
   meEl.querySelector('.login')?.addEventListener('click', () => backend.login());
@@ -900,10 +906,38 @@ function tickPacks() {
     window.dispatchEvent(new CustomEvent('bebou:packs', { detail: r.balance }));
   }
 }
+/**
+ * (30/11, demande de Hugo) BOOSTER DU MOMENT dans l'en-tête, à gauche de la réserve classique : sa réserve et le temps
+ * restant. Remplace le bandeau de la boutique (trop de place). Rien quand aucun événement n'est en cours.
+ */
+let evNow: PackEvent[] = [];
+function tickEvent() {
+  const el = meEl.querySelector<HTMLElement>('.ev-pill');
+  if (!el) return;
+  const u = backend.state.user;
+  const now = Date.now();
+  const e = u ? liveEvent(evNow, now) : null;
+  if (el.hidden !== !e) el.hidden = !e;
+  if (!e || !u) return;
+  const r = liveEventRegen(u, e, now);
+  const cap = u.evCap ?? EVENT_CAP;
+  const left = fmtLeft(e.endAt - now);
+  if (el.style.getPropertyValue('--ev') !== e.accent) el.style.setProperty('--ev', e.accent);
+  setText(el.querySelector('b')!, `${r.balance}/${cap}`);
+  setText(el.querySelector('.ev-t')!, left);
+  el.classList.toggle('empty', r.balance <= 0);
+  const next = r.balance < cap && r.nextAt ? ` (${tr('shop.evNext', { time: fmtLeft(r.nextAt - now) })})` : '';
+  const tip = `${tr('shop.eventNow', { name: e.name })} · ${tr('shop.evRes')} ${r.balance}/${cap}${next} · ${tr('shop.evLeft')} ${left}`;
+  if (el.title !== tip) {
+    el.title = tip;
+    el.setAttribute('aria-label', tip);
+  }
+}
 // onglet caché (PERF2-16) : plus de compteur ni de barre à mettre à jour, seulement le titre de l'onglet (« (3) Bébou »
 // reste visible dans la barre des onglets) ; au retour, tout se remet à l'heure tout de suite
-setInterval(() => (document.hidden ? updateTitle() : tickPacks()), 1000);
-document.addEventListener('visibilitychange', () => document.hidden || tickPacks());
+setInterval(() => (document.hidden ? updateTitle() : (tickPacks(), tickEvent())), 1000);
+queueMicrotask(() => backend.watchEvents?.((list) => ((evNow = list), tickEvent())));
+document.addEventListener('visibilitychange', () => document.hidden || (tickPacks(), tickEvent()));
 
 let shell: Shell;
 
