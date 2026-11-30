@@ -50,6 +50,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🦸 35 heroes are back in their albums', tag: 'nouveau',
+        points: [
+          '🌟 8 are 6★: Aladdin, Scar, Olaf, Donkey, Tom, Scrooge McDuck, Lucy (Elfen Lied) and Hannibal Lecter.',
+          '🎬 Also: Jafar, Puss in Boots, Captain Hook, Tinker Bell, Pluto, Bob the Builder, Samurai Jack, Raphael, Team Rocket, Tyson and Kai…',
+        ],
+      },
+      {
         date: '30 Nov', title: '⚽ 95 footballers join Sport', tag: 'nouveau',
         points: [
           '🌟 Yamal, Haaland, Bellingham, Vinícius Júnior, Pedri, Rodri, Hakimi, Donnarumma, Olise, Musiala, Barcola, Zaïre-Emery, Saliba, Maignan…',
