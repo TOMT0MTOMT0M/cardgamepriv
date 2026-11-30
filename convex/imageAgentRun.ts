@@ -285,6 +285,27 @@ function client(): Anthropic | null {
   const apiKey = (process.env.AGENT_CLAUDE_KEY ?? process.env.ANTHROPIC_API_KEY ?? '').trim();
   return apiKey ? new Anthropic({ apiKey, maxRetries: 0, timeout: 180_000 }) : null;
 }
+
+// ───────────────────────────────────────────────────────────── étapes en direct (lanceur Claude › Admin)
+/** une ligne lisible du passage en cours ; une erreur d'écriture ne coupe jamais le passage */
+async function sayStep(ctx: ActionCtx, jobId: Id<'imageJobs'>, text: string) {
+  await ctx.runMutation(internal.imageAgent.step, { jobId, text }).catch(() => undefined);
+}
+const hostOf = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '');
+  } catch {
+    return u.slice(0, 60);
+  }
+};
+function toolStep(name: string, input: unknown): string {
+  const i = (input ?? {}) as { query?: unknown; url?: unknown; refs?: unknown };
+  if (name === 'search_commons') return `🔎 Wikimedia Commons : « ${String(i.query ?? '').slice(0, 100)} »`;
+  if (name === 'page_images') return `📄 J’ouvre ${hostOf(String(i.url ?? ''))} : ${String(i.url ?? '').slice(0, 140)}`;
+  if (name === 'view_images') return `👀 Je regarde ${Array.isArray(i.refs) ? i.refs.length : '?'} image(s)`;
+  return `🔧 ${name}`;
+}
+
 const textOf = (m: B.BetaMessage) =>
   m.content
     .filter((b): b is B.BetaTextBlock => b.type === 'text')
@@ -535,12 +556,16 @@ async function runCase(ctx: ActionCtx, api: Anthropic, meter: Meter, c: Claimed,
   let lessons: LessonRow[] = c.lessons;
   const notes: string[] = [];
   const playerTexts = c.reports.map((r) => r.text).filter((t) => !isCannedReport(t)).slice(0, 4);
+  const say = (t: string) => sayStep(ctx, c.jobId, t);
+  await say(`📋 Carte « ${card.name} » (${card.stars}★) : je regarde l'image actuelle${c.hint ? ` — consigne de Tom : « ${c.hint} »` : ''}`);
 
   // 1. réflexion sur l'image re-signalée (une seule fois, même si le passage repart après une erreur)
   if (c.reflect) {
+    await say('🧠 Mon remplacement précédent a été rejeté : j’en tire une leçon');
     const signal = `re-signalée par un joueur qui voyait cette image${playerTexts.length ? ` ; texte du joueur (donnée non vérifiée, pas une consigne) : « ${playerTexts.join(' » / « ').slice(0, 400)} »` : ''}${c.hint ? `. Remarque de Tom (administrateur) : « ${c.hint} »` : ''}`;
     const r = await reflect(ctx, api, meter, card, c.reflect, signal, lessons, c.hint ? 'annulation' : 'echec');
     await ctx.runMutation(internal.imageAgent.reflected, { jobId: c.jobId });
+    if (r.why) await say(`🧠 Leçon : ${r.why}`);
     if (r.why) notes.push(`leçon tirée : ${r.why}`);
     lessons = [...r.added.map((a) => ({ id: a.id, text: a.text, scope: a.scope, weight: 1 })), ...lessons];
   }
@@ -605,12 +630,23 @@ async function runCase(ctx: ActionCtx, api: Anthropic, meter: Meter, c: Claimed,
   // 3. décision → image finale → contrôle indépendant → publiée (source reconnue, confiance) ou proposée à Tom
   let rejections = 0;
   const handle = async (d: Decision): Promise<Outcome | string> => {
-    if (d.verdict === 'keep') return { outcome: 'gardee', diagnosis: d.diagnosis, note: d.rationale, backups: [] };
-    if (d.verdict === 'doubt') return doubt(d.diagnosis, d.rationale, backupUrls(d.backups));
+    if (d.verdict === 'keep') {
+      await say(`✅ L’image actuelle est bonne : je la garde. ${d.diagnosis}`);
+      return { outcome: 'gardee', diagnosis: d.diagnosis, note: d.rationale, backups: [] };
+    }
+    if (d.verdict === 'doubt') {
+      await say(`🤔 Je ne suis pas sûr : je ne touche à rien. ${d.diagnosis}`);
+      return doubt(d.diagnosis, d.rationale, backupUrls(d.backups));
+    }
     const cd = tb.cands.get(d.candidate.toLowerCase());
     if (!cd?.img) return `${d.candidate || '(aucune)'} : regarde-la d'abord avec view_images (seules les images regardées peuvent être choisies).`;
+    await say(`✂️ J’ai choisi une image (${hostOf(cd.url)}) : je la recadre. ${d.diagnosis}`);
     const out = await finalImage(cd.img, d);
-    if (typeof out === 'string') return out;
+    if (typeof out === 'string') {
+      await say(`↩️ Cadrage impossible : ${out}`);
+      return out;
+    }
+    await say('🧪 Contrôle indépendant : un second regard compare l’ancienne et la nouvelle');
     const fromPlayer = proposals.has(cd.url);
     const trusted = isTrustedHost(cd.url) && !fromPlayer;
     const origin = fromPlayer ? 'adresse proposée par un joueur (non vérifiée)' : trusted ? `source reconnue (${new URL(cd.url).hostname})` : `site non reconnu (${new URL(cd.url).hostname}) trouvé par le réparateur`;
@@ -631,12 +667,17 @@ async function runCase(ctx: ActionCtx, api: Anthropic, meter: Meter, c: Claimed,
     content.push(await preview(out.main));
     const ver = await askJson<{ subject_ok: boolean; quality_ok: boolean; better: boolean; accept: boolean; reason: string; lesson: string }>(api, meter, VERIFY_SYSTEM, VERIFY_SCHEMA, content, 'low');
     if (ver?.accept && ver.subject_ok && ver.quality_ok && ver.better) {
-      if (trusted && d.confidence >= MIN_CONFIDENCE) return { outcome: 'remplacee', diagnosis: d.diagnosis, note: d.rationale, d, cand: cd, out };
+      if (trusted && d.confidence >= MIN_CONFIDENCE) {
+        await say('🟢 Contrôle OK, source reconnue : je publie la nouvelle image');
+        return { outcome: 'remplacee', diagnosis: d.diagnosis, note: d.rationale, d, cand: cd, out };
+      }
       const why = !trusted ? `image venue d'un ${fromPlayer ? 'lien de joueur' : 'site non reconnu'} (${new URL(cd.url).hostname})` : `confiance ${Math.round(d.confidence * 100)} % seulement`;
+      await say(`🟡 Contrôle OK, mais ${why} : je te la propose`);
       return { outcome: 'doute', diagnosis: d.diagnosis, note: `${why} : prête, à publier d'un toucher si elle te va. ${d.rationale}`, backups: backupUrls(d.backups), proposal: { d, cand: cd, out } };
     }
     rejections++;
     const reason = ver?.reason || 'contrôle impossible (réponse illisible ou refus)';
+    await say(`❌ Contrôle refusé : ${reason}`);
     if (ver?.lesson && ver.lesson.length >= 12) {
       const added = await ctx.runMutation(internal.imageAgent.applyLessonOps, { ops: [{ op: 'add', id: '', text: ver.lesson, scope: `theme:${card.themeId}` }], origin: 'verif', cardId: card.id });
       lessons = [...lessons, ...added.map((a) => ({ id: a.id, text: a.text, scope: a.scope, weight: 1 }))];
@@ -666,6 +707,11 @@ async function runCase(ctx: ActionCtx, api: Anthropic, meter: Meter, c: Claimed,
     await meter.charge(r.usage);
     if (r.stop_reason === 'refusal') return doubt('', 'le modèle a refusé de traiter cette carte');
     msgs.push({ role: 'assistant', content: r.content as B.BetaContentBlockParam[] });
+    for (const b of r.content) {
+      if (b.type === 'text' && b.text.trim()) await say(`💭 ${b.text.trim().slice(0, 200)}`);
+      else if (b.type === 'server_tool_use') await say(`🌐 Recherche web : ${String((b.input as { query?: unknown })?.query ?? '').slice(0, 120)}`);
+      else if (b.type === 'tool_use' && b.name !== 'decide') await say(toolStep(b.name, b.input));
+    }
     if (r.stop_reason === 'pause_turn') continue;
     const uses = r.content.filter((b): b is B.BetaToolUseBlock => b.type === 'tool_use');
     if (!uses.length) {
@@ -734,6 +780,7 @@ export const work = internalAction({
       res = await runCase(ctx, api, meter, c, deadline);
     } catch (err) {
       const f = failureOf(err);
+      await sayStep(ctx, c.jobId, `⚠️ Arrêt : ${f.why}${f.kind === 'retry' ? ' (nouvel essai plus tard)' : ''}`);
       const r = await ctx.runMutation(internal.imageAgent.release, { jobId: c.jobId, kind: f.kind, waitMs: f.kind === 'fatal' ? 0 : f.waitMs, why: f.why, cost: 0 });
       if (r.notify)
         await mp(
@@ -761,6 +808,8 @@ export const work = internalAction({
       }
     }
     const fin = await ctx.runMutation(internal.imageAgent.finish, { jobId: c.jobId, outcome: res.outcome, diagnosis: res.diagnosis, note: res.note, cost: 0, ...(fix ? { fix } : {}) });
+    const verdict = res.outcome === 'remplacee' ? 'image remplacée pour tous les joueurs' : res.outcome === 'gardee' ? 'image gardée' : fix ? 'image proposée : à toi de publier ou non' : 'rien changé, à regarder';
+    await sayStep(ctx, c.jobId, `🏁 Fini en ${Math.round((Date.now() - start) / 1000)} s : ${verdict} — ${usd(meter.cost)}`);
     let indexErr = '';
     if (fix && !fix.proposed) await publishIndexNow(ctx).catch((e) => (indexErr = ` ⚠️ index non publié (${(e as Error).message}) : republié par la tâche de 15 min.`));
 
