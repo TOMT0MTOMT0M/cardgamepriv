@@ -152,7 +152,17 @@ function syncPushOnce() {
   setTimeout(ask, 6000);
 }
 // (ouverture 07/11) compte à rebours jusqu'à l'ouverture officielle (convex/launch.ts) — par-dessus le chargement
-if (backend.state.mode === 'online') void import('./views/launch').then((m) => m.createLaunchGate(backend));
+// (v2.1.60) + le son du jeu pour la musique de Noël (`shell` arrive plus tard : lu au moment de jouer)
+if (backend.state.mode === 'online')
+  void import('./views/launch').then((m) =>
+    m.createLaunchGate(backend, () => {
+      try {
+        return shell?.sfx ?? null;
+      } catch {
+        return null; // pas encore déclaré (chargement en cours)
+      }
+    }),
+  );
 // (V2) lien admin : badge « V2 — test » + jeu réservé à l'équipe ; prod : rien (src/core/canal.ts)
 mountCanalBadge();
 if (CANAL === 'v2') void import('./v2gate').then((m) => m.createV2Gate(backend));

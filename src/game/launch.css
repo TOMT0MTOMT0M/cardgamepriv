@@ -1,0 +1,87 @@
+/* (30/11, v2.1.60) ÉCRAN DE LA SORTIE DE LA MAJ DE NOËL — src/game/views/launch.ts. Base `.lc` dans style.css. */
+.lc-noel { align-items: start; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: radial-gradient(110% 55% at 50% -8%, rgba(200, 35, 44, 0.26), transparent 62%), radial-gradient(90% 40% at 50% 108%, rgba(141, 145, 155, 0.14), transparent 70%), #000; }
+.lc-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.75; }
+.lc-noel .lc-scan { z-index: 0; }
+.lc-noel .lc-in { position: relative; z-index: 1; width: 100%; max-width: 560px; padding-bottom: 8px; }
+.lc-noel .lc-logo { margin-bottom: clamp(22px, 5vh, 48px); }
+
+.lc-kick { margin: 0 0 12px; font: 600 12px var(--mono); letter-spacing: 0.32em; text-transform: uppercase; color: #ff7a7f; }
+.lc-nt { margin: 0 0 clamp(24px, 4.5vh, 40px); font: 800 clamp(34px, 9.6vw, 64px)/1 var(--title); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 42px rgba(200, 35, 44, 0.45); }
+.lc-noel .lc-k { margin-bottom: 10px; }
+.lc-noel .lc-time { font-size: clamp(64px, 19vw, 150px); }
+.lc-noel .lc-when { margin-top: clamp(14px, 2.6vh, 22px); }
+.lc-pause { margin: 18px auto 0; max-width: 36ch; font: 400 14.5px/1.5 var(--title); color: var(--ink-2); }
+
+.lc-mus { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.35); color: var(--ink-3); font: 500 11px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: color var(--dur-standard), border-color var(--dur-standard), background var(--dur-standard); }
+.lc-mus.on { color: var(--ink); border-color: rgba(255, 122, 127, 0.55); }
+.lc-mus:hover, .lc-mus:focus-visible { background: rgba(255, 255, 255, 0.07); }
+
+/* cartes de contenu */
+.lc-card { width: 100%; margin-top: 14px; padding: 20px 18px 18px; text-align: left; border: 1px solid var(--gm-line, rgba(255, 255, 255, 0.12)); border-radius: var(--r-box); background: rgba(12, 12, 15, 0.86); }
+.lc-tv { margin-top: clamp(34px, 7vh, 60px); border-color: rgba(141, 145, 155, 0.5); background: linear-gradient(180deg, rgba(141, 145, 155, 0.12), rgba(12, 12, 15, 0.9) 42%); }
+.lc-tag { margin: 0 0 6px; font: 600 11px var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.lc-card h2 { margin: 0 0 8px; font: 700 22px/1.15 var(--title); letter-spacing: -0.005em; color: var(--ink); }
+.lc-card p { margin: 0; font: 400 14px/1.5 var(--title); color: var(--ink-2); }
+
+.lc-tv-h { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.lc-tv-h h2 { margin: 0; font-size: 28px; }
+.lc-tv-ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(141, 145, 155, 0.55); border-radius: var(--r-ctl); color: #d3d6dc; background: rgba(141, 145, 155, 0.12); }
+.lc-tv-ic svg { width: 36px; height: 36px; }
+.lc-tv .lc-tag { color: #b9bcc4; }
+
+.lc-rules { list-style: none; counter-reset: lc-r; margin: 16px 0 18px; padding: 0; display: grid; gap: 10px; }
+.lc-rules li { counter-increment: lc-r; display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; font: 400 13.5px/1.45 var(--title); }
+.lc-rules li::before { content: counter(lc-r, decimal-leading-zero); grid-row: span 2; padding-top: 2px; font: 600 12px var(--mono); color: var(--ink-3); }
+.lc-rules b { font-weight: 700; color: var(--ink); }
+.lc-rules span { color: var(--ink-3); }
+
+.lc-odds { width: 100%; border-collapse: collapse; font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
+.lc-odds caption { caption-side: top; text-align: left; padding-bottom: 8px; font: 600 11px var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+.lc-odds th, .lc-odds td { padding: 7px 4px; border-top: 1px solid var(--gm-line, rgba(255, 255, 255, 0.1)); text-align: right; }
+.lc-odds thead th, .lc-odds thead td { border-top: 0; padding-bottom: 6px; font: 600 10px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.lc-odds thead th:last-child { color: #c9ccd3; }
+.lc-odds tbody th { text-align: left; font-weight: 700; }
+.lc-star { color: var(--st); }
+.lc-odds td { color: var(--ink-3); }
+.lc-odds td:last-child { color: var(--ink); }
+.lc-odds td b { font-weight: 700; }
+.lc-odds td i { font-style: normal; font-size: 0.68em; margin-left: 5px; color: #7fdc9a; vertical-align: 1px; }
+.lc-odds tbody tr:first-child td:last-child b { color: var(--st); }
+.lc-card .lc-foot { margin-top: 12px; font-size: 12.5px; color: var(--ink-3); }
+
+/* nouveaux boosters : les 6 sachets par thème, en éventail */
+.lc-packs { display: flex; gap: 6px; margin-bottom: 14px; }
+.lc-packs svg { width: 24px; height: 34px; transform: rotate(calc((var(--i) - 2.5) * 4deg)); }
+.lc-packs path { fill: var(--pk); stroke: rgba(255, 255, 255, 0.28); stroke-width: 0.8; }
+.lc-packs rect { fill: rgba(255, 255, 255, 0.85); }
+/* nouveaux succès : les 5 niveaux, le 5e nouveau */
+.lc-lv { display: flex; align-items: flex-end; gap: 5px; height: 34px; margin-bottom: 14px; }
+.lc-lv span { display: grid; place-items: end center; width: 18px; height: calc(var(--n) * 5px + 9px); padding-bottom: 2px; border-radius: 3px 3px 1px 1px; background: rgba(255, 255, 255, calc(0.08 + var(--n) * 0.06)); font: 700 9px var(--mono); color: rgba(0, 0, 0, 0.6); }
+.lc-lv span:last-child { background: #d9982a; box-shadow: 0 0 14px rgba(217, 152, 42, 0.5); color: #1a1205; }
+.lc-duo { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; margin-top: 12px; }
+.lc-duo .lc-card { margin-top: 0; }
+@media (min-width: 560px) { .lc-duo { grid-template-columns: 1fr 1fr; } }
+
+/* titre unique : exemple Marvel MCU → « Avenger » */
+.lc-ut { margin-top: 12px; border-color: rgba(255, 138, 122, 0.42); background: radial-gradient(80% 70% at 100% 0%, rgba(255, 138, 122, 0.12), transparent 70%), rgba(12, 12, 15, 0.9); }
+.lc-ut .lc-tag { color: #ff9f92; }
+.lc-ut-ex { display: flex; align-items: center; gap: 16px; margin: 16px 0 0; padding: 14px 16px; border: 1px solid rgba(255, 138, 122, 0.3); border-radius: var(--r-box); background: rgba(0, 0, 0, 0.45); }
+.lc-ut-m { flex: none; width: 76px; height: 76px; filter: drop-shadow(0 0 14px rgba(255, 138, 122, 0.4)); }
+.lc-ut-m svg { display: block; width: 100%; height: 100%; }
+.lc-ut-ex figcaption { display: grid; gap: 3px; min-width: 0; }
+.lc-ut-ex small { font: 600 10px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
+.lc-ut-ex b { font: 800 26px/1.05 var(--title); color: var(--ut); }
+.lc-ut-ex span { font: 400 12.5px/1.4 var(--title); color: var(--ink-2); }
+
+.lc-more { margin: 22px auto 0; max-width: 40ch; font: 400 13.5px/1.5 var(--title); color: var(--ink-3); }
+.lc-noel .lc-staff { position: static; transform: none; margin: 18px auto 0; }
+
+@media (max-width: 380px) {
+  .lc-card { padding: 18px 14px 16px; }
+  .lc-tv-h h2 { font-size: 24px; }
+  .lc-ut-m { width: 62px; height: 62px; }
+  .lc-ut-ex b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-mus { transition: none; }
+}

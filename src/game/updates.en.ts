@@ -51,6 +51,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🎄 Tonight 10 pm: the Christmas update', tag: 'nouveau',
+        points: [
+          '⏸️ The game takes a break from 8 pm to 10 pm (Paris time) to install V3. Your collection is kept: cards, coins, boosters, achievements.',
+          '📺 During the break, the release screen shows everything: the TV Pack (limited booster for one week, its rules and rates), the new boosters, the new achievements and the unique album titles.',
+        ],
+      },
+      {
         date: '30 Nov', title: '📚 23 new Pop Culture albums', tag: 'nouveau',
         points: [
           '⚔️ Anime: Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki K., Reborn!',
