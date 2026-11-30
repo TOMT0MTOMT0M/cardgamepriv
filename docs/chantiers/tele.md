@@ -19,8 +19,8 @@ typecheck, `tsc -p convex`, `test:server` 431, `check:i18n` 0 ; catalogue avant 
 - [ ] Musiques de téléréalité : Hugo au cas par cas (pas de musique de repli).
 - [x] (30/11, tri avec Hugo) Bébou Magizz : activer l'abonnement si payé ; destinataire Wero vide dans l'admin.
 - [ ] Séries de fiction télé françaises prévues et pas faites : Nos chers voisins, Soda, Ici tout commence, Demain nous appartient (bloc « Séries TV »).
-- [ ] TPMP est rangé dans « Info & journalistes » (devrait être « Émissions & magazines »).
-- [ ] Titres coupés en 6★ : Incroyable Talent, TPMP, Cauchemar en cuisine (image horizontale).
+- [x] (30/11, sur `v2`) TPMP est rangé dans « Info & journalistes » (devrait être « Émissions & magazines »).
+- [x] (30/11, sur `v2`) Titres coupés en 6★ : Incroyable Talent, TPMP, Cauchemar en cuisine (image horizontale).
 
 ## Pièges
 - Avant de publier, `npx convex run seasons:status` (ou toute lecture qui dépend du nouveau code) dit si une autre publication est en cours : le tag n'arrive qu'à la fin.
