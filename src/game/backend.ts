@@ -666,6 +666,8 @@ export interface SuggestionInput {
   imageUrl?: string;
   category?: string;
   page?: string;
+  /** (30/11) signalement d'image : fichier que le joueur voyait (réparateur automatique, convex/imageAgent.ts) */
+  shown?: string;
 }
 export interface SuggestionView {
   id: string;

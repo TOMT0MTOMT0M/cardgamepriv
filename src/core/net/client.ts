@@ -1298,7 +1298,7 @@ class GameNetClient {
     return await this.client!.mutation(api.dropShots.attach, { sessionToken, cardId, mintNumber, storageId });
   }
   // ─── suggestions des joueurs (onglet Suggestions) ───
-  public async submitSuggestion(o: { kind: 'bug' | 'design' | 'ajout' | 'autre'; text: string; cardId?: string; imageUrl?: string; category?: string; page?: string }, file: Blob | null) {
+  public async submitSuggestion(o: { kind: 'bug' | 'design' | 'ajout' | 'autre'; text: string; cardId?: string; imageUrl?: string; category?: string; page?: string; shown?: string }, file: Blob | null) {
     const sessionToken = this.requireToken();
     let screenshot: Id<'_storage'> | undefined;
     if (file) {

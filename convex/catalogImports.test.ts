@@ -56,7 +56,8 @@ function bundleGraph(): Promise<Graph> {
       write: false,
       metafile: true,
       logLevel: 'silent',
-      external: ['convex', 'convex/*', 'node:*', 'web-push', 'crypto'],
+      // (30/11, patch v2.1.57) paquets Node du réparateur d'images (convex/imageAgentRun.ts, « use node ») : sans catalogue
+      external: ['convex', 'convex/*', 'node:*', 'web-push', 'crypto', 'sharp', '@aws-sdk/*', '@anthropic-ai/sdk', '@anthropic-ai/sdk/*'],
     });
     const outs: Metafile['outputs'] = res.metafile.outputs;
     const reach = (o: string, seen: Set<string>) => {
@@ -126,6 +127,8 @@ describe('catalogue de cartes côté serveur (audit perf V3 n°10)', () => {
     const g = await bundleGraph();
     const heavy = [...g].filter(([, files]) => files.has(INSTALL)).map(([m]) => m);
     // (28/11) 31 sur 56 ; avant ce lot : 42 sur 53. À faire baisser, jamais monter sans raison
-    expect(heavy.length).toBeLessThanOrEqual(31);
+    // (30/11, patch v2.1.57) 32 : convex/imageAgent.ts (réparateur d'images) lit la fiche de la carte dans le catalogue du
+    // serveur — jamais ce qu'envoie le téléphone ; ≈ 100 exécutions par jour (tâche de 15 min, coûts, passages)
+    expect(heavy.length).toBeLessThanOrEqual(32);
   });
 });

@@ -119,7 +119,7 @@ export const en: Dict = {
   'img.report': 'Image looks wrong',
   'img.alreadyToast': 'Already reported: we’re on it.',
   'img.reportLabel': 'Image to check (broken or missing) — {name}',
-  'img.reportedToast': 'Image reported, thanks: it’ll be fixed.',
+  'img.reportedToast': 'Image reported, thanks: it’ll be checked and replaced if needed.',
 
   // ───── src/game/ui.ts ─────
   'auth.login': 'Log in',

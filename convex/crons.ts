@@ -33,6 +33,9 @@ crons.interval('saisons : fin du mois', { hours: 1 }, internal.seasons.tick, {})
 crons.hourly('encheres : cloture a 21 h', { minuteUTC: 1 }, internal.auctions.closeTick, {});
 // ── fin enchères
 crons.daily('retention : boosters ouverts de plus de 2 jours, fil de plus de 30 jours', { hourUTC: 4, minuteUTC: 30 }, internal.migrations.purgeOld, {});
+// (30/11) réparateur d'images automatique (convex/imageAgent.ts) : passages plantés repris, pause levée, file relancée,
+// images tenues 14 jours confirmées, mémoire fusionnée quand elle grossit (lit quelques documents par index : coût négligeable)
+crons.interval('images auto : file et memoire', { minutes: 15 }, internal.imageAgent.tick, {});
 
 // ── (V3, lot notifications) rappels push : « ta série s'arrête à minuit » à 20 h, « missions / cadeau du jour » de 9 h
 // à 21 h (heure de Paris, calculée dans rappels.remindTick : la tâche passe chaque heure pile et ne lit que les joueurs

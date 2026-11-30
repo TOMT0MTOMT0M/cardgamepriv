@@ -42,7 +42,7 @@ export const fr = {
   'img.report': 'Image à revoir',
   'img.alreadyToast': 'Déjà signalée : on s’en occupe.',
   'img.reportLabel': 'Image à revoir (buguée ou absente) — {name}',
-  'img.reportedToast': 'Image signalée, merci : elle sera corrigée.',
+  'img.reportedToast': 'Image signalée, merci : elle va être vérifiée et remplacée si besoin.',
 
   // ───── src/game/ui.ts ─────
   'auth.login': 'Se connecter',
