@@ -1,5 +1,5 @@
 /**
- * Noms anglais des cartes (popculture.ts, 387 cartes) — GÉNÉRÉ par scripts/make-catalogue-en.py (ne pas éditer à la main). Chargé par le jeu SEULEMENT en
+ * Noms anglais des cartes (popculture.ts, 388 cartes) — GÉNÉRÉ par scripts/make-catalogue-en.py (ne pas éditer à la main). Chargé par le jeu SEULEMENT en
  * anglais (src/core/sets/catalog.en.ts). Id de carte → nom anglais, seulement quand il diffère du nom actuel.
  */
 export const EN: Record<string, string> = {
@@ -250,6 +250,7 @@ export const EN: Record<string, string> = {
   "pop-m-white": "Mr. White",
   "pop-maitre-hibou": "Friend Owl",
   "pop-maitre-hibou-winnie-l-ourson": "Owl",
+  "pop-maitre-shifu": "Master Shifu",
   "pop-malefique": "Maleficent",
   "pop-marc-aurele": "Marcus Aurelius",
   "pop-marin-le-monde-de-nemo": "Marlin",

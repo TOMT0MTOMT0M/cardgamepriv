@@ -61,6 +61,14 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎮 84 héros réclamés arrivent', tag: 'nouveau',
+        points: [
+          '🕹️ Jeux vidéo : Warhammer, Final Fantasy, Elden Ring, Bloodborne (nouvel album), Cyberpunk, Hades, Red Dead…',
+          '🎬 Pop Culture : Anna, Pippin et Merry, KPop Demon Hunters, Very Bad Trip, Gumball, les Télétubbies, Totally Spies…',
+          '✨ Toutes de la 4★ à la 6★, avec 3 nouvelles 6★.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎄 Ce soir 22 h : sortie de la MAJ de Noël', tag: 'nouveau',
         points: [
           '⏸️ Le jeu fait une pause de 20 h à 22 h pour installer la V3. Ta collection est gardée : cartes, pièces, boosters, succès.',

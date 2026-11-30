@@ -42,6 +42,13 @@ NEW_SUBS = {
     # (lot 7) le groupe doit exister dans le thème : Fruits & légumes avec la nourriture, Transports avec les voitures
     'fruits-legumes': ('Fruits & légumes', 'FLG', 'nourriture', 'Fruits & vegetables'),
     'transports': ('Transports', 'TRN', 'voitures', 'Transport'),
+    # (v2.1.62) futures cartes : nouveaux albums
+    'jv-bloodborne': ('Bloodborne', 'BDB', 'jeux-video', 'Bloodborne'),
+    'very-bad-trip': ('Very Bad Trip', 'VBT', 'films', 'The Hangover'),
+    'le-monde-incroyable-de-gumball': ('Le Monde incroyable de Gumball', 'GUM', 'dessins', 'The Amazing World of Gumball'),
+    'mary-poppins': ('Mary Poppins', 'MPP', 'films', 'Mary Poppins'),
+    'winx-club': ('Winx Club', 'WNX', 'dessins', 'Winx Club'),
+    'yakari': ('Yakari', 'YKR', 'dessins', 'Yakari'),
     # (lot 6) albums absents
     'kingdom-manga': ('Kingdom', 'KGD', 'anime', 'Kingdom'),
     'gundam': ('Gundam', 'GDM', 'anime', 'Gundam'),
