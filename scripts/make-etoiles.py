@@ -42,6 +42,30 @@ NEW_SUBS = {
     # (lot 7) le groupe doit exister dans le thème : Fruits & légumes avec la nourriture, Transports avec les voitures
     'fruits-legumes': ('Fruits & légumes', 'FLG', 'nourriture', 'Fruits & vegetables'),
     'transports': ('Transports', 'TRN', 'voitures', 'Transport'),
+    # (lot 6) albums absents
+    'kingdom-manga': ('Kingdom', 'KGD', 'anime', 'Kingdom'),
+    'gundam': ('Gundam', 'GDM', 'anime', 'Gundam'),
+    'fate': ('Fate', 'FTE', 'anime', 'Fate'),
+    'madoka-magica': ('Puella Magi Madoka Magica', 'MDK', 'anime', 'Puella Magi Madoka Magica'),
+    'initial-d': ('Initial D', 'IN1', 'anime', 'Initial D'),
+    'moi-moche-et-mechant': ('Moi, moche et méchant & Minions', 'MMM', 'films', 'Despicable Me & Minions'),
+    'bambi': ('Bambi', 'BMB', 'films', 'Bambi'),
+    'les-101-dalmatiens': ('Les 101 Dalmatiens', 'DLM', 'films', '101 Dalmatians'),
+    'winnie-l-ourson': ("Winnie l'ourson", 'WNP', 'films', 'Winnie-the-Pooh'),
+    'l-etrange-noel-de-m-jack': ("L'Étrange Noël de M. Jack", 'NBC', 'films', 'The Nightmare Before Christmas'),
+    'kpop-demon-hunters': ('KPop Demon Hunters', 'KDH', 'films', 'KPop Demon Hunters'),
+    'hazbin-hotel': ('Hazbin Hotel', 'HZB', 'dessins', 'Hazbin Hotel'),
+    'k-on': ('K-On!', 'KO1', 'anime', 'K-On!'),
+    'claymore': ('Claymore', 'CLY', 'anime', 'Claymore'),
+    'kakegurui': ('Kakegurui', 'KKG', 'anime', 'Kakegurui'),
+    'saiki-kusuo': ('Saiki Kusuo', 'SK1', 'anime', 'The Disastrous Life of Saiki K.'),
+    'reborn': ('Reborn!', 'RBN', 'anime', 'Reborn!'),
+    'coraline': ('Coraline', 'CRL', 'films', 'Coraline'),
+    'la-planete-des-singes': ('La Planète des singes', 'PDS', 'films', 'Planet of the Apes'),
+    'le-grinch': ('Le Grinch', 'GR1', 'films', 'The Grinch'),
+    'marsupilami': ('Marsupilami', 'MSP', 'dessins', 'Marsupilami'),
+    'wandavision': ('WandaVision', 'WDV', 'series', 'WandaVision'),
+    'the-punisher': ('The Punisher', 'PNS', 'series', 'The Punisher'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {

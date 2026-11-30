@@ -51,6 +51,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '📚 23 new Pop Culture albums', tag: 'nouveau',
+        points: [
+          '⚔️ Anime: Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki K., Reborn!',
+          '🎬 Movies, series and cartoons: Despicable Me, Bambi, 101 Dalmatians, Winnie-the-Pooh, Coraline, Planet of the Apes, Hazbin Hotel, The Punisher…',
+          '✨ 168 cards, including 19 6★. Some artwork is coming soon.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🖼️ Reported images now fix themselves', tag: 'amélioré',
         points: [
           '🔎 Tap 🖼 under a card whose image looks wrong: within minutes it’s checked and, if needed, replaced by a better image for everyone.',

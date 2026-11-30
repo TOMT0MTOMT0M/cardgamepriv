@@ -87,6 +87,14 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '📚 23 nouveaux albums Pop Culture', tag: 'nouveau',
+        points: [
+          '⚔️ Animés : Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki, Reborn!',
+          '🎬 Films, séries et dessins animés : Moi, moche et méchant, Bambi, Les 101 Dalmatiens, Winnie l’ourson, Coraline, La Planète des singes, Hazbin Hotel, Le Punisher…',
+          '✨ 168 cartes, dont 19 en 6★. Certaines illustrations arrivent bientôt.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🖼️ Les images signalées se réparent toutes seules', tag: 'amélioré',
         points: [
           '🔎 Touche 🖼 sous une carte dont l’image ne va pas : quelques minutes plus tard, elle est vérifiée et, si besoin, remplacée par une meilleure image, pour tout le monde.',

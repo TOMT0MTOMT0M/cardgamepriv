@@ -5208,5 +5208,445 @@
 "file": "geo-telepherique.jpg",
 "art": "c",
 "src": "lot7-monde"
+},
+"pop-ei-sei": {
+"file": "ei-sei.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-hyou-kingdom-manga": {
+"file": "hyou-kingdom-manga.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kyou-kai": {
+"file": "kyou-kai.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-ou-ki": {
+"file": "ou-ki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-ka-ryou-ten": {
+"file": "ka-ryou-ten.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-ri-boku": {
+"file": "ri-boku.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-heki": {
+"file": "heki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mou-bu": {
+"file": "mou-bu.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-yo-tan-wa": {
+"file": "yo-tan-wa.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-ryo-fui": {
+"file": "ryo-fui.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-shou-bun-kun": {
+"file": "shou-bun-kun.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-amuro-ray": {
+"file": "amuro-ray.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-char-aznable": {
+"file": "char-aznable.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-athrun-zala": {
+"file": "athrun-zala.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-heero-yuy": {
+"file": "heero-yuy.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kira-yamato": {
+"file": "kira-yamato.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-setsuna-f-seiei": {
+"file": "setsuna-f-seiei.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-suletta-mercury": {
+"file": "suletta-mercury.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-banagher-links": {
+"file": "banagher-links.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kamille-bidan": {
+"file": "kamille-bidan.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-miorine-rembran": {
+"file": "miorine-rembran.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-sayla-mass": {
+"file": "sayla-mass.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-bright-noa": {
+"file": "bright-noa.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-gilgamesh-fate": {
+"file": "gilgamesh-fate.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-rin-tohsaka": {
+"file": "rin-tohsaka.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-saber-artoria-pendragon": {
+"file": "saber-artoria-pendragon.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-archer-emiya": {
+"file": "archer-emiya.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kirei-kotomine": {
+"file": "kirei-kotomine.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kiritsugu-emiya": {
+"file": "kiritsugu-emiya.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-lancer-cu-chulainn": {
+"file": "lancer-cu-chulainn.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-shirou-emiya": {
+"file": "shirou-emiya.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-illyasviel-von-einzbern": {
+"file": "illyasviel-von-einzbern.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-iskandar": {
+"file": "iskandar.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-rider-medusa": {
+"file": "rider-medusa.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-sakura-matou": {
+"file": "sakura-matou.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-berserker-heracles": {
+"file": "berserker-heracles.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-caster-medee": {
+"file": "caster-medee.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-jeanne-d-arc-fate": {
+"file": "jeanne-d-arc-fate.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mash-kyrielight": {
+"file": "mash-kyrielight.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-waver-velvet": {
+"file": "waver-velvet.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-madoka-kaname": {
+"file": "madoka-kaname.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-homura-akemi": {
+"file": "homura-akemi.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kyouko-sakura": {
+"file": "kyouko-sakura.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mami-tomoe": {
+"file": "mami-tomoe.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-sayaka-miki": {
+"file": "sayaka-miki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-hitomi-shizuki": {
+"file": "hitomi-shizuki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-takumi-fujiwara": {
+"file": "takumi-fujiwara.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-toyota-ae86-trueno": {
+"file": "toyota-ae86-trueno.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-keisuke-takahashi": {
+"file": "keisuke-takahashi.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-bunta-fujiwara": {
+"file": "bunta-fujiwara.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-itsuki-takeuchi": {
+"file": "itsuki-takeuchi.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-takeshi-nakazato": {
+"file": "takeshi-nakazato.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-natsuki-mogi": {
+"file": "natsuki-mogi.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-gru": {
+"file": "gru.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-panpan": {
+"file": "panpan.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-cruella-d-enfer": {
+"file": "cruella-d-enfer.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-alastor": {
+"file": "alastor.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-charlie-morningstar": {
+"file": "charlie-morningstar.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-yui-hirasawa": {
+"file": "yui-hirasawa.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-azusa-nakano": {
+"file": "azusa-nakano.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mio-akiyama": {
+"file": "mio-akiyama.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-ritsu-tainaka": {
+"file": "ritsu-tainaka.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-tsumugi-kotobuki": {
+"file": "tsumugi-kotobuki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-clare": {
+"file": "clare.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-teresa": {
+"file": "teresa.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-priscilla": {
+"file": "priscilla.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-miria": {
+"file": "miria.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-raki": {
+"file": "raki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-yumeko-jabami": {
+"file": "yumeko-jabami.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kirari-momobami": {
+"file": "kirari-momobami.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mary-saotome": {
+"file": "mary-saotome.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kusuo-saiki": {
+"file": "kusuo-saiki.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-kokomi-teruhashi": {
+"file": "kokomi-teruhashi.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-riki-nendou": {
+"file": "riki-nendou.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-shun-kaidou": {
+"file": "shun-kaidou.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-reborn": {
+"file": "reborn.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-tsunayoshi-sawada": {
+"file": "tsunayoshi-sawada.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-hayato-gokudera": {
+"file": "hayato-gokudera.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-mukuro-rokudo": {
+"file": "mukuro-rokudo.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-takeshi-yamamoto": {
+"file": "takeshi-yamamoto.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-cesar": {
+"file": "cesar.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-koba": {
+"file": "koba.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-cornelius": {
+"file": "cornelius.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-le-grinch": {
+"file": "le-grinch.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-le-marsupilami": {
+"file": "le-marsupilami.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-monica-rambeau": {
+"file": "monica-rambeau.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-the-punisher": {
+"file": "the-punisher.jpg",
+"art": "c",
+"src": "lot6-albums"
+},
+"pop-billy-russo": {
+"file": "billy-russo.jpg",
+"art": "c",
+"src": "lot6-albums"
 }
 }
