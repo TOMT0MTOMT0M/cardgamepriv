@@ -18,6 +18,7 @@ typecheck, `tsc -p convex`, `test:server` 431, `check:i18n` 0 ; catalogue avant 
 - [ ] 19 cartes 4★ / 5★ sans image : `donnees/tele/EN-ATTENTE.md`.
 - [ ] Musiques de téléréalité : Hugo au cas par cas (pas de musique de repli).
 - [ ] Bébou Magizz : activer l'abonnement si payé ; destinataire Wero vide dans l'admin.
+- [ ] Séries de fiction télé françaises prévues et pas faites : Nos chers voisins, Soda, Ici tout commence, Demain nous appartient (bloc « Séries TV »).
 - [ ] TPMP est rangé dans « Info & journalistes » (devrait être « Émissions & magazines »).
 - [ ] Titres coupés en 6★ : Incroyable Talent, TPMP, Cauchemar en cuisine (image horizontale).
 
@@ -25,3 +26,19 @@ typecheck, `tsc -p convex`, `test:server` 431, `check:i18n` 0 ; catalogue avant 
 - Avant de publier, `npx convex run seasons:status` (ou toute lecture qui dépend du nouveau code) dit si une autre publication est en cours : le tag n'arrive qu'à la fin.
 - `.wt-master` local en retard : `git -C .wt-master merge --ff-only origin/master` avant `publier-patch.cmd` ; `convex/_generated` modifié = fins de ligne.
 - Heredoc Bash : les `\b` et les apostrophes se perdent, écrire les scripts avec Write.
+
+## Le booster d'événement (Tom, 30/11 ; en ligne)
+- 1 semaine (7 jours par défaut dans `/admin/` → Événements ; bouton « 1 semaine ») ; **un événement par mois**, la Télé est le premier.
+- 1 booster offert par heure, réserve de 3 ; **5 pour les abonnés et les 2 admins** (`isAdmin` : Tom et Hugo), `eventCapOf` dans `src/core/events.ts`.
+- Prix : 2 500 pièces = 10 × un booster (`EVENT_PACK_PRICE`), achat un par un.
+- **Taux propres** (`EVENT_SLOT_WEIGHTS` / `EVENT_GUARANTEED_WEIGHTS`, `src/core/dropRates.ts`) — part des cartes tirées :
+
+  | | 6★ Mythique | 5★ Légendaire | 4★ Épique | 3★ | 2★ | 1★ |
+  |---|---|---|---|---|---|---|
+  | booster normal | 0,5 % | 2 % | 7 % | 22,3 % | 21,6 % | 46,6 % |
+  | **booster d'événement** | **2 %** | **4 %** | **10 %** | 23,4 % | 21,6 % | 39 % |
+
+  Au moins une 6★ dans ≈ 1 booster sur 10 (au lieu de 1 sur 40), une 5★ ou mieux dans ≈ 1 sur 4. Pity, god pack : inchangés. La fiche du booster affiche ces taux toute seule (`packTrueOdds`).
+
+## À ne pas oublier
+- `scripts/controle-joueurs.mjs` (chance des joueurs) suppose les taux normaux : un joueur qui ouvre beaucoup de boosters d'événement y paraîtra chanceux.
