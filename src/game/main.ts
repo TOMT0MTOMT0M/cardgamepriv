@@ -26,6 +26,7 @@ import { wishSales } from './wishSales';
 import { PACK_REGEN_MS, boostLeft, fmtCountdown } from '../core/packRegen';
 import { initLang, lang, onLang, setLang, t as tr } from './lang';
 import type { MsgKey } from '../core/i18n';
+import { subActive } from '../core/abo';
 import { relabel } from './ui';
 import { closeLayers, closePanels, esc, h, loadSeen, navigate, panelHidden, panelShown, setToastSound, syncPanelTriggers, toast } from './ui';
 import { preloadOwned } from './preload';
@@ -227,12 +228,11 @@ top.innerHTML = `
     <a href="#/jeux" data-r="jeux">${tr('nav.games')}</a>
     <a href="#/classement" data-r="classement">${tr('nav.ranking')}</a>
     <a href="#/succes" data-r="succes">${tr('nav.achievements')}<b class="badge ach-badge" hidden></b></a>
-    <a href="#/amis" data-r="amis">${tr('nav.friends')}<b class="badge am-badge" hidden></b></a>
     <i class="nav-pill" aria-hidden="true"></i>
     <button class="nav-more" tabindex="-1" aria-hidden="true">›</button>
   </nav>
   <div class="nav-extra" role="group" aria-label="${tr('nav.extraAria')}">
-    <a href="#/abonnement" data-r="abonnement" title="${tr('nav.sub')}" aria-label="${tr('nav.sub')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+    <a class="nav-sub" href="#/abonnement" data-r="abonnement" title="${tr('nav.sub')}">${tr('nav.sub')}</a>
     <a href="#/maj" data-r="maj" title="${tr('nav.updates')}" aria-label="${tr('nav.updates')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/tuto" data-r="tuto" title="${tr('nav.tutorial')}" aria-label="${tr('nav.tutorial')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/suggestions" data-r="suggestions" title="Suggestions" aria-label="Suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="badge sg-badge" hidden></b></a> <!-- i18n-ok -->
@@ -253,7 +253,7 @@ top.querySelector('nav a[data-r="collection"]')!.append(freshBadge);
 
 /** (version anglaise) libellés de l'en-tête refaits en place (les pastilles et écouteurs restent) au changement de langue */
 function relabelTop() {
-  const NAV: Record<string, MsgKey> = { '': 'nav.shop', evenement: 'nav.event', echanges: 'nav.trades', jeux: 'nav.games', classement: 'nav.ranking', succes: 'nav.achievements', amis: 'nav.friends' };
+  const NAV: Record<string, MsgKey> = { '': 'nav.shop', evenement: 'nav.event', echanges: 'nav.trades', jeux: 'nav.games', classement: 'nav.ranking', succes: 'nav.achievements' };
   top.querySelectorAll<HTMLElement>('nav a[data-r]').forEach((a) => {
     const k = NAV[a.dataset.r ?? ''];
     if (k && a.firstChild?.nodeType === Node.TEXT_NODE) a.firstChild.textContent = tr(k);
@@ -261,6 +261,8 @@ function relabelTop() {
   top.querySelector('.skip')!.textContent = tr('nav.skip');
   navEl.setAttribute('aria-label', tr('nav.aria'));
   top.querySelector('.nav-extra')?.setAttribute('aria-label', tr('nav.extraAria'));
+  const sa = top.querySelector<HTMLElement>('.nav-sub');
+  if (sa) (sa.textContent = tr('nav.sub'), sa.setAttribute('title', tr('nav.sub')));
   for (const [r, k] of [['maj', 'nav.updates'], ['tuto', 'nav.tutorial']] as const) {
     const a = top.querySelector<HTMLElement>(`.nav-extra a[data-r="${r}"]`);
     a?.setAttribute('title', tr(k));
@@ -513,6 +515,8 @@ function layoutMenu() {
     meEl.querySelector('.user')?.setAttribute('aria-expanded', 'true');
   }
   syncMenuDot();
+  syncFriendLink();
+  syncSubNeon();
 }
 /** Pastille de l'avatar (téléphone) : missions à réclamer, série ou cadeau du jour. */
 function syncMenuDot() {
@@ -553,7 +557,7 @@ function renderMe() {
     meEl.innerHTML = `<div class="me-st"></div><div class="me-id">${demo}${ls}${snd}${login}</div>`;
   } else {
     const ava = u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="">` : `<span class="ava">${esc(u.name.slice(0, 1))}</span>`;
-    meEl.innerHTML = `<div class="me-st"><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: packCapOfMe(u) })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/<i class="p-cap">${packCapOfMe(u)}</i></span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${ls}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link" href="#/abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">${tr('nav.sub')}</span></a><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
+    meEl.innerHTML = `<div class="me-st"><span class="packs-w"><a class="packs" href="#/" title="${tr('hdr.packsTitle', { min: PACK_REGEN_MS / 60000, cap: packCapOfMe(u) })}">${PACK_ICON}<span class="p-txt"><span class="p-n"><b></b>/<i class="p-cap">${packCapOfMe(u)}</i></span><span class="p-next"></span></span><i class="p-bar"><i></i></i></a><span class="p-boost" hidden></span></span><button class="coin-btn" title="${tr('hdr.walletTitle')}" aria-label="${tr('hdr.wallet')}" aria-controls="pop-wallet" aria-expanded="false">${COIN_ICON}<b>${fmtCoinsShort(backend.eco.snapshot?.coins ?? 0)}</b><i class="w-dot" hidden></i></button><button class="icon msn-btn" title="${tr('hdr.missions')}" aria-label="${tr('hdr.missions')}" aria-controls="pop-missions" aria-expanded="false">${MISSION_ICON}<b class="msn-n" hidden></b><span class="mm-l">Missions</span></button><button class="icon st-btn" title="${tr('hdr.streakTitle')}" aria-label="${tr('hdr.streakTitle')}" aria-controls="pop-status" data-which="streak" aria-expanded="false">${STREAK_ICON}<b class="st-n" aria-hidden="true"></b><span class="mm-l">${tr('hdr.streak')}</span></button><span class="pt-cnt" role="status">${PITY_ICON}<b class="pt-n"></b></span></div><div class="me-id">${demo}${snd}<button class="user${currentRoute === 'profil' ? ' on' : ''}" title="${tr('hdr.profileTitle', { name: esc(u.name) })}" aria-label="${tr('hdr.profile')}" aria-controls="pop-me" aria-expanded="false">${ava}<i class="u-dot" hidden></i><b class="badge am-badge" hidden></b></button><div class="me-menu" id="pop-me" role="dialog" aria-label="${tr('hdr.profileMenu')}" inert><a class="mm-prof" href="#/profil">${ava}<span><b>${esc(u.name)}</b><em>${tr('hdr.seeProfile')}</em></span></a><button class="icon mm-reload" title="${tr('hdr.repairTitle')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mm-l">${tr('hdr.repair')}</span></button><a class="icon mm-link mm-sub" href="#/abonnement" data-r="abonnement"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">${tr('nav.sub')}</span></a><a class="icon mm-link" href="#/maj" data-r="maj"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.updates')}</span></a><a class="icon mm-link" href="#/tuto" data-r="tuto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mm-l">${tr('nav.tutorial')}</span></a><a class="icon mm-link" href="#/suggestions" data-r="suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="mm-l">Suggestions</span><b class="badge mm-sg" hidden></b></a></div></div>`; // i18n-ok
     tickPacks();
     navDots?.sync(); // (le menu du profil vient d'être refait : sa pastille « Mises à jour » aussi)
   }
@@ -663,18 +667,25 @@ backend.onChange(syncMissionBadge);
  */
 function syncFriendLink() {
   // (retours live 02, §10) AMIS est désormais un ONGLET de la navigation (amis + parrainage) : la pastille y est
-  const a = top.querySelector<HTMLElement>('nav a[data-r="amis"]');
+  // (30/11) l'onglet Amis vit dans le profil : la pastille des demandes reçues passe sur l'avatar
+  const a = meEl.querySelector<HTMLElement>('.user');
   const so = backend.state.social;
-  if (!a) return;
+  const b = a?.querySelector<HTMLElement>('.am-badge');
+  if (!a || !b) return;
   const n = so.ready ? so.incoming.length : 0;
-  const b = a.querySelector<HTMLElement>('.am-badge')!;
   if (b.hidden !== (n === 0)) b.hidden = n === 0;
   if (b.textContent !== String(n)) b.textContent = String(n);
-  const label = n ? tr('hdr.friendReqs', { n }) : tr('nav.friends.aria');
+  const label = n ? tr('hdr.friendReqs', { n }) : tr('hdr.profile');
   if (a.getAttribute('aria-label') !== label) (a.setAttribute('aria-label', label), (a.title = label));
-  a.classList.toggle('ready', n > 0);
-  placePill(false);
 }
+/** (30/11) « Abonnement » clignote en néon tant que le joueur n'est pas abonné (en-tête ordinateur + menu du téléphone). */
+function syncSubNeon() {
+  const snap = backend.eco.snapshot;
+  const off = !!backend.state.user && !!snap && !subActive({ subUntil: snap.sub?.until ?? 0 });
+  document.querySelectorAll<HTMLElement>('.nav-sub, .mm-sub').forEach((a) => a.classList.toggle('sub-off', off));
+}
+backend.eco.onChange(syncSubNeon);
+backend.onChange(syncSubNeon);
 let friendSeen: { inc: Set<string>; out: Map<string, string>; friends: Set<string> } | null = null;
 backend.onChange((st) => {
   const so = st.social;

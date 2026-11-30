@@ -51,7 +51,9 @@ body[data-route='abonnement'] .views { pointer-events: auto; }
 .ab-steps li > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .ab-steps b { font: 600 14px var(--title); }
 .ab-steps small { font: 400 12px/1.45 var(--mono); color: var(--ink-2); }
-.ab-to { color: #fff; font-weight: 600; user-select: all; -webkit-user-select: all; }
+.ab-to { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 40px; padding: 0 12px; border: 1px solid var(--gm-line-2); border-radius: var(--r-ctl); background: none; color: #fff; font: 600 15px var(--mono); letter-spacing: 0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--dur-rapide), border-color var(--dur-rapide); }
+.ab-to:hover { background: rgba(255, 255, 255, 0.08); border-color: #fff; }
+.ab-to em { font: 400 11px var(--mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 .ab-steps .btn-primary, .ab-steps .btn-ghost { flex: none; }
 
 /* la ligne « Abonnés » */
