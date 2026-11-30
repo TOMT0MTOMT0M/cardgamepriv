@@ -189,5 +189,5 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   console.log(`[mesure coût] empreinte : pièces ${ua.coins} · boosters ouverts ${ua.totalPacksOpened} · réserve ${ua.packBalance} · pity ${ua.pityCount} · parrain payé ${ua.referralPaid} · ${dump.inventory.length} lignes · ${dump.pendingJobs.length} rappel(s)`);
   expect(ua.totalPacksOpened).toBe(21);
   expect(ua.referralPaid).toBe(true);
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"4cb82e6aa9f90a06"`);
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"9e73e46dff1c1034"`);
 });
