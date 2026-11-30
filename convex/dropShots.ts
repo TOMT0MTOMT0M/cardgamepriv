@@ -51,13 +51,37 @@ export const uploadUrl = mutation({
   },
 });
 
+/**
+ * (30/11) `attach` ne reçoit qu'un identifiant : le fichier n'est supprimé ou adopté que s'il s'agit d'un envoi RÉCENT
+ * que rien d'autre n'utilise (profil, suggestion, carte à corriger, autre drop). Sinon un joueur pourrait faire
+ * supprimer, ou publier sur Discord, le fichier d'un autre en recopiant son identifiant. Le jeu envoie puis rattache
+ * en quelques secondes ; au pire le secours poste l'illustration.
+ */
+const UPLOAD_FRESH_MS = 5 * 60_000;
+async function freshUpload(ctx: MutationCtx, storageId: Id<'_storage'>) {
+  const meta = await ctx.db.system.get(storageId);
+  if (!meta || Date.now() - meta._creationTime > UPLOAD_FRESH_MS) return null;
+  if (await ctx.db.query('profileMedia').withIndex('by_storage', (q) => q.eq('storageId', storageId)).first()) return null;
+  // une suggestion qui l'utilise est forcément plus récente que le fichier : rien d'autre à lire
+  const sugg = await ctx.db.query('suggestions').withIndex('by_creation_time', (q) => q.gte('_creationTime', meta._creationTime)).collect();
+  if (sugg.some((s) => s.screenshot === storageId)) return null;
+  const fixes = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).collect();
+  if (fixes.some((f) => f.imageStorageId === storageId)) return null;
+  // un drop qui l'attend a été créé peu avant l'envoi (une heure de marge)
+  const drops = await ctx.db.query('dropShots').withIndex('by_creation_time', (q) => q.gte('_creationTime', meta._creationTime - 3_600_000)).collect();
+  if (drops.some((d) => d.storageId === storageId)) return null;
+  return meta;
+}
+
 /** Le jeu a envoyé l'image de la carte : rattachée au drop en attente, puis message posté tout de suite. */
 export const attach = mutation({
   args: { sessionToken: v.string(), cardId: v.string(), mintNumber: v.number(), storageId: v.id('_storage') },
   handler: async (ctx, { sessionToken, cardId, mintNumber, storageId }) => {
     const user = await requireUser(ctx, sessionToken);
-    const meta = await ctx.db.system.get(storageId);
-    if (!meta) throw new ConvexError(fe('dropShots.1'));
+    if (!(await ctx.db.system.get(storageId))) throw new ConvexError(fe('dropShots.1'));
+    const meta = await freshUpload(ctx, storageId);
+    // pas un envoi récent et libre : refusé SANS y toucher
+    if (!meta) return { ok: false as const, error: 'fichier refusé' };
     const drop = await ctx.db
       .query('dropShots')
       .withIndex('by_user_card', (q) => q.eq('userId', user._id).eq('cardId', cardId).eq('mintNumber', mintNumber))
