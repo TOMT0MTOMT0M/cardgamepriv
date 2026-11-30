@@ -61,6 +61,14 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '📚 23 nouveaux albums Pop Culture', tag: 'nouveau',
+        points: [
+          '⚔️ Animés : Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki, Reborn!',
+          '🎬 Films, séries et dessins animés : Moi, moche et méchant, Bambi, Les 101 Dalmatiens, Winnie l’ourson, Coraline, La Planète des singes, Hazbin Hotel, Le Punisher…',
+          '✨ 168 cartes, dont 19 en 6★. Certaines illustrations arrivent bientôt.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🐍 L’AK-47 | Fire Serpent passe en 3D', tag: 'amélioré',
         points: [
           '🐍 Comme le Dragon Lore et le Howl, la 6★ AK-47 | Fire Serpent sort de sa carte en 3D : le serpent sur l’arme, le bois de la crosse et du garde-main.',

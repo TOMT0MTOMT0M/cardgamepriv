@@ -26,6 +26,14 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '📚 23 new Pop Culture albums', tag: 'nouveau',
+        points: [
+          '⚔️ Anime: Kingdom, Gundam, Fate, Madoka Magica, Initial D, K-On!, Claymore, Kakegurui, Saiki K., Reborn!',
+          '🎬 Movies, series and cartoons: Despicable Me, Bambi, 101 Dalmatians, Winnie-the-Pooh, Coraline, Planet of the Apes, Hazbin Hotel, The Punisher…',
+          '✨ 168 cards, including 19 6★. Some artwork is coming soon.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🐍 The AK-47 | Fire Serpent goes 3D', tag: 'amélioré',
         points: [
           '🐍 Like the Dragon Lore and the Howl, the 6★ AK-47 | Fire Serpent now comes out of its card in 3D: the serpent on the rifle, the wooden stock and handguard.',
