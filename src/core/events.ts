@@ -184,7 +184,9 @@ export function checkEvent(e: { name: string; startAt: number; endAt: number; ac
   if (!isHex(e.accent)) return 'Couleur invalide (#rrggbb).'; // i18n-ok
   if ((e.subthemes?.length ?? 0) > EVENT_LIMITS.subthemes) return `${EVENT_LIMITS.subthemes} sous-thèmes au plus.`; // i18n-ok
   if ((e.cards?.length ?? 0) > EVENT_LIMITS.cards) return `${EVENT_LIMITS.cards} cartes à part au plus (sinon, choisis un sous-thème).`; // i18n-ok
-  if (!eventCards(e).length) return 'Le booster serait vide : choisis au moins un sous-thème ou une carte.'; // i18n-ok
+  // (30/11, Tom : « mets tout en place mais avec un booster vide pour le moment ») un événement SANS cartes est
+  // accepté : sa réserve se remplit, la boutique le montre « BIENTÔT » (shop.ts, `eventPack`), le serveur refuse de
+  // l'ouvrir (packRoll.ts `isValidPackRequest`) et l'annonce aux joueurs attend les cartes (convex/events.ts `tick`).
   return null;
 }
 

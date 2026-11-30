@@ -111,7 +111,8 @@ describe('booster du moment : règles pures', () => {
     expect(checkEvent({ ...ok, endAt: now + 90 * 24 * H })).toMatch(/60 jours/);
     expect(checkEvent({ ...ok, name: 'x' })).toMatch(/nom/);
     expect(checkEvent({ ...ok, accent: 'rouge' })).toMatch(/Couleur/);
-    expect(checkEvent({ ...ok, subthemes: [], cards: [] })).toMatch(/vide/);
+    // (30/11) un booster sans cartes est accepté (« BIENTÔT » à la boutique, ouverture refusée : ligne 50)
+    expect(checkEvent({ ...ok, subthemes: [], cards: [] })).toBeNull();
     const list = [{ startAt: now - H, endAt: now + H }, { startAt: now + 2 * H, endAt: now + 3 * H }];
     expect(liveEvent(list, now)).toBe(list[0]);
     expect(liveEvent(list, now + 1.5 * H)).toBeNull();
@@ -134,6 +135,27 @@ describe('booster du moment : serveur', () => {
     await expect(t.mutation(api.events.adminRemove, { sessionToken: alice.token, id })).rejects.toThrow(/⟦(events\.5)[⟧{]/);
     const log = await t.run((ctx) => ctx.db.query('adminLog').collect());
     expect(log.map((l) => [l.byName, l.action])).toEqual([['hugo', 'evenement']]);
+  });
+
+  test('(30/11) sans cartes : visible, ouverture refusée, pas d’annonce ; cartes ajoutées : annonce et ouverture', async () => {
+    vi.useFakeTimers();
+    const { t, alice, tom } = await setup();
+    const now = Date.now();
+    const empty = { ...base(now + H, now + 48 * H), subthemes: [], cards: [] };
+    const { id } = await t.mutation(api.events.adminSave, { sessionToken: tom.token, ...empty });
+    await t.mutation(api.events.adminStartNow, { sessionToken: tom.token, id });
+    vi.advanceTimersByTime(10);
+    await t.finishInProgressScheduledFunctions();
+    expect(await t.query(api.events.current, {})).toHaveLength(1);
+    expect((await t.run((ctx) => ctx.db.get(id)))!.notifiedAt).toBeUndefined();
+    await expect(t.mutation(api.packs.preparePack, { sessionToken: alice.token, eventId: id })).rejects.toThrow();
+    const ev = (await t.run((ctx) => ctx.db.get(id)))!;
+    await t.mutation(api.events.adminSave, { sessionToken: tom.token, ...base(ev.startAt, ev.endAt), id });
+    vi.advanceTimersByTime(10);
+    await t.finishInProgressScheduledFunctions();
+    expect((await t.run((ctx) => ctx.db.get(id)))!.notifiedAt).toBeDefined();
+    await expect(t.mutation(api.packs.preparePack, { sessionToken: alice.token, eventId: id })).resolves.toMatchObject({ eventId: id });
+    vi.useRealTimers();
   });
 
   test('à venir : invisible et refusé ; avancé : visible, tiré, crédité ; terminé : refusé', async () => {

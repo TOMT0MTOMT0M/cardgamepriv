@@ -128,6 +128,8 @@ function eventPack(e: PackEvent): SheetPack {
     desc: e.blurb ?? contentLabel(e),
     accent: e.accent,
     cards: eventCards(e),
+    // (30/11) événement encore sans cartes (Pack Télé de la sortie V3) : « BIENTÔT », rien à ouvrir ni à acheter
+    soon: eventCards(e).length === 0,
     event: { id: e.id, startAt: e.startAt, endAt: e.endAt, label: contentLabel(e) },
   };
 }
