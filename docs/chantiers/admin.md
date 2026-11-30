@@ -25,5 +25,6 @@ _30/11/2026 — Tom + Claude (session cloud reliée au PC de Tom). Branche `patc
 - Connexion Discord depuis la fenêtre du lanceur, puis lanceur › Admin.
 
 ## Reste
-- [ ] Publier : numéro au moment de publier (`.wt-master` sert à d'autres patchs) — fusionner `patch-admin` dans la branche du patch, note de patch (admins seulement : peut rester sans note joueur), `git merge -s ours` sur `v2`.
-- [ ] Retirer le dossier `.wt-admin` depuis le PC (`git worktree remove .wt-admin`), pas depuis une VM.
+- [x] (30/11 ≈ 17 h 42) **Publié en v2.1.61** (tag `v2.1.61`, `a335dea`) depuis `.wt-admin` : `patch-admin` fusionné, note joueur courte FR + EN, report sur `v2` (`ffaa6c0` + ours `6fd95c7`), sauvegarde, MP du bot envoyé — `v2.1.61.md`.
+- [x] (30/11) `.wt-admin` retiré depuis le PC (`git worktree remove`) ; branches `patch-admin` et `patch-v2.1.61` sur GitHub.
+- [ ] Tom + Hugo : les vérifs ci-dessus au téléphone ; Hugo : `git pull` de `v2` puis relancer le lanceur Claude pour la catégorie Admin.
