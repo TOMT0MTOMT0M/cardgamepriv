@@ -654,3 +654,25 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 /* le cadre de l'avatar garde sa marge d'effets (22 / 14 px à gauche) : on la reprend pour que le rond touche le bord commun */
 .profile .pf-head > .pf-ava-wrap { margin-left: -22px; }
 @media (max-width: 720px) { .profile .pf-head > .pf-ava-wrap { margin-left: -14px; } }
+
+/* ── PROFIL, lisibilité (retours de Tom, 30/11) : deux blocs distincts. HAUT = bannière + tête + onglets, BAS = contenu de l'onglet.
+   Une seule échelle de marge intérieure (--pf-pad : 16 px téléphone, 24 px ordinateur). Le fond débloqué habille les gouttières
+   (hors colonne) ; les deux blocs sont opaques, donc le contenu reste sur fond uni. */
+.profile { --pf-pad: 16px; isolation: isolate; }
+@media (min-width: 721px) { .profile { --pf-pad: 24px; } }
+.profile .pf-wrap { position: static; isolation: auto; gap: var(--pf-pad); }
+.profile .pf-bg { left: 0; right: 0; top: 0; height: min(760px, 100%); border-radius: 0; }
+.profile .pf-top, .profile .pf-body { position: relative; border: 1px solid var(--gm-line); border-radius: var(--r-box); background: #000; }
+.profile .pf-top { display: flex; flex-direction: column; padding-bottom: var(--pf-pad); overflow: clip; }
+.profile .pf-body { padding: var(--pf-pad); display: flex; flex-direction: column; gap: var(--pf-pad); }
+.profile .pf-top .pf-banner { margin: 0 0 -58px; border: 0; border-radius: 0; }
+.profile .pf-top .pf-banner-btn { top: var(--pf-pad); right: var(--pf-pad); }
+.profile .pf-head { padding: 0 var(--pf-pad); column-gap: var(--pf-pad); }
+.profile .pf-head > .pf-ava-wrap { margin-left: 0; }
+.profile .pf-tabs { width: auto; max-width: none; align-self: stretch; margin: var(--pf-pad) var(--pf-pad) 0; }
+.profile .pf-pane { gap: var(--pf-pad); }
+@media (max-width: 720px) {
+  .profile .pf-top .pf-banner { margin-bottom: -38px; }
+  .profile .pf-top .pf-banner-btn { top: 10px; right: 10px; }
+  .profile .pf-body .pf-case { padding: 10px; gap: 8px; }
+}

@@ -18,6 +18,7 @@ export const en: PartOf<typeof fr> = {
   'pf.stars': 'Stars',
   'pf.more': 'See more',
   'pf.myFriends': 'My friends',
+  'pf.addFriend': 'Add a friend',
   'pf.close': 'Close',
   'pf.spin': 'swipe to spin it',
   'pf.newTitle': { one: '{n} new', other: '{n} new' },
