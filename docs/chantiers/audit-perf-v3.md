@@ -62,7 +62,7 @@ Laissés exprès :
 ## Reste
 - [x] Lancer le master prompt (session neuve, dossier racine).
 - [x] Lire `.claude-tmp/audit-perf/COMPTE-RENDU.md`, puis décider des corrections (faites le 28/11, relues le 30/11).
-- [ ] Essai de Tom au téléphone sur le lien V3 (corrections du 28/11 + relecture du 30/11).
+- [x] (30/11, tri avec Hugo) Essai de Tom au téléphone sur le lien V3 (corrections du 28/11 + relecture du 30/11).
 - [ ] Non couvert par le prompt : iPhone, téléphone plus faible, jeu connecté (le mode démo ne passe pas par Convex). Pour le jeu connecté : Tom se connecte sur le téléphone avant le lancement et l'adresse du point 4 de l'étape 0 est changée.
 
 ## Pièges

@@ -34,5 +34,5 @@ Hors relecture, vu en corrigeant :
 ## Reste
 - [x] Lien V3 + staging mis à jour le 30/11 à 19 h 15 (`16a61c2`, index `presence.by_lastSeenAt`, journal « OK », déploiement `95dbc10a`).
 - [x] `catalogImports.test.ts` : seuil 32 → 33 (`lanceurAdmin.ts`, patch v2.1.63, fonctions internes de l'équipe), `67f22ae`, 4 tests OK.
-- [ ] `dropShots.attach` : patch prod (Tom : oui, 30/11) — Tom lance `/patch` ; mise en ligne seulement après son accord.
+- [x] (30/11, tri avec Hugo) `dropShots.attach` : patch prod (Tom : oui, 30/11) — Tom lance `/patch` ; mise en ligne seulement après son accord.
 - [x] Ménage (accord de Tom) : `.wt-revue` retiré, `revue-base`, `revue-serveur`, `fix-revue-v3` supprimées (aussi sur GitHub).

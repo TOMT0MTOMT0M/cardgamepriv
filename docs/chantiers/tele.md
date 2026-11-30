@@ -17,7 +17,7 @@ typecheck, `tsc -p convex`, `test:server` 431, `check:i18n` 0 ; catalogue avant 
 ## Reste
 - [ ] 19 cartes 4★ / 5★ sans image : `donnees/tele/EN-ATTENTE.md`.
 - [ ] Musiques de téléréalité : Hugo au cas par cas (pas de musique de repli).
-- [ ] Bébou Magizz : activer l'abonnement si payé ; destinataire Wero vide dans l'admin.
+- [x] (30/11, tri avec Hugo) Bébou Magizz : activer l'abonnement si payé ; destinataire Wero vide dans l'admin.
 - [ ] Séries de fiction télé françaises prévues et pas faites : Nos chers voisins, Soda, Ici tout commence, Demain nous appartient (bloc « Séries TV »).
 - [ ] TPMP est rangé dans « Info & journalistes » (devrait être « Émissions & magazines »).
 - [ ] Titres coupés en 6★ : Incroyable Talent, TPMP, Cauchemar en cuisine (image horizontale).

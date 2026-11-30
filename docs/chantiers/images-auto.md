@@ -21,6 +21,6 @@ Demande de Tom : « l'outil de report des mauvaises images → un agent sur mes 
 - **Renouveler la clé API** (passée en clair dans la session), la remettre dans `.env.local`, puis `node .wt-master/scripts/images-auto-cles.mjs prod` (et sans `prod` pour le staging) depuis la racine.
 
 ## Reste
-- [ ] Lien V3 : `lanceurs\mettre-en-ligne-v2.cmd` quand le dossier racine est propre.
+- [x] (30/11, tri avec Hugo) Lien V3 : `lanceurs\mettre-en-ligne-v2.cmd` quand le dossier racine est propre.
 - [ ] Captures Discord des tirages (`dropShots.ts`, `packs.ts`) : lire aussi les images corrigées.
 - [ ] Intégrer les remplacements confirmés au catalogue lors d'un patch d'images (`reillustrer.py`), pour vider l'index.
