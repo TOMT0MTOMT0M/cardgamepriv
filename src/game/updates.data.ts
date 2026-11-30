@@ -42,6 +42,10 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Novembre 2026',
     entries: [
       {
+        date: '30 nov.', title: '📺 Booster du moment dans l’en-tête', tag: 'amélioré',
+        points: ['📺 La réserve du booster du moment et le temps restant sont en haut, à gauche de tes boosters : le bandeau de la boutique disparaît. Touche la pastille pour ouvrir sa fiche.'],
+      },
+      {
         date: '30 nov.', title: '📺 717 cartes Télé', tag: 'nouveau',
         points: [
           '📺 Un nouveau groupe « Télé » dans la Pop Culture : 717 cartes, 12 albums (Koh-Lanta, Fort Boyard, téléréalité, jeux télévisés, télé-crochets, animateurs, chaînes…), dont 74 × 6★.',

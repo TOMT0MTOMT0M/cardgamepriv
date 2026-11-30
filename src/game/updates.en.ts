@@ -6,6 +6,10 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '📺 Limited booster in the header', tag: 'amélioré',
+        points: ['📺 The limited booster reserve and the time left are now at the top, left of your boosters: the shop banner is gone. Tap the pill to open its sheet.'],
+      },
+      {
         date: '30 Nov', title: '📺 717 TV cards', tag: 'nouveau',
         points: [
           '📺 A new “Television” group in Pop Culture: 717 cards, 12 albums (Koh-Lanta, Fort Boyard, reality TV, game shows, talent shows, hosts, channels…), including 74 × 6★.',
