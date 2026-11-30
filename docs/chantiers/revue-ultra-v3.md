@@ -32,7 +32,7 @@ Hors relecture, vu en corrigeant :
 - Défi avec de vrais boosters sur le lien V3 : le 1er booster de chaque sorte après le départ ne compte pas (**accepté par Tom, 30/11**).
 
 ## Reste
-- [ ] Lien V3 + staging (déploie l'index `presence.by_lastSeenAt`) : dossier racine à jour (`git pull --rebase --autostash`), puis `cmd.exe //c "C:\Users\Tom\Desktop\cardgamepriv\lanceurs\mettre-en-ligne-v2.cmd" < /dev/null`, lire `logs\`. Aucune migration nouvelle : `fixSealed` et les enchères passent dans les migrations déjà lancées par les lanceurs.
+- [x] Lien V3 + staging mis à jour le 30/11 à 19 h 15 (`16a61c2`, index `presence.by_lastSeenAt`, journal « OK », déploiement `95dbc10a`).
 - [x] `catalogImports.test.ts` : seuil 32 → 33 (`lanceurAdmin.ts`, patch v2.1.63, fonctions internes de l'équipe), `67f22ae`, 4 tests OK.
 - [ ] `dropShots.attach` : patch prod (Tom : oui, 30/11) — Tom lance `/patch` ; mise en ligne seulement après son accord.
 - [x] Ménage (accord de Tom) : `.wt-revue` retiré, `revue-base`, `revue-serveur`, `fix-revue-v3` supprimées (aussi sur GitHub).

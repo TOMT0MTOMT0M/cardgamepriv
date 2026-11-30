@@ -58,7 +58,7 @@ _Mis à jour : 30/11/2026 19 h 10, /cr (Tom : relecture ultra du serveur V3 FAIT
 
 ## Reste à faire
 - [x] (30/11) Relecture ultra du serveur V3 : 10 remarques corrigées sur `v2` (`d1ec327`, `644a6cd`) — `revue-ultra-v3.md`.
-- [ ] Lien V3 avec ces corrections (nouvel index `presence.by_lastSeenAt`) : `mettre-en-ligne-v2.cmd` depuis le dossier racine à jour.
+- [x] (30/11 19 h 15) Lien V3 + staging avec ces corrections (index `presence.by_lastSeenAt`) : journal « OK », `16a61c2`.
 - [ ] **Patch prod `convex/dropShots.ts` `attach`** (Tom : oui, 30/11) : Tom lance `/patch` ; mise en ligne après son accord. Défis (1er booster par sorte non compté) : accepté.
 - [x] (30/11) Ménage de la relecture : `.wt-revue` et les 3 branches `revue-*` / `fix-revue-v3` supprimés.
 - [ ] v2.1.64 (106 images) EN LIGNE : Hugo regarde en jeu. Reste 67 sans image et 220 × 6★ à refaire (`v2.1.64.md`).
