@@ -9,7 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
-| Hugo + Claude | racine / `v2` | Télé + stickers Katowice (patch après v3.0.7) | fait sur `v2`, attend `/patch` de Hugo — `tele.md` |
+| Hugo + Claude | racine / `v2` | Télé + stickers Katowice (patch après v3.0.7) | v3.0.8 EN LIGNE 23 h 28 — `v3.0.8.md` |
 | Hugo + Claude | racine / `v2` | contenu : oublis lots 5 à 7, cohérence, images, licences | voir « Reste à faire » — `oublis.md`, `coherence-themes.md`, `licences.md` |
 | Tom + Claude | racine / `v2` | 3 ouvertures à coder (Pression, Cône, Fatigue) | choisies, pas commencées — `ouvertures-propositions.md` |
 | Tom + Claude | en ligne (`v3.0.3`, `v3.0.4`) | récap et saison 0 | contrôle à minuit — `recap-saison-0.md` |
@@ -29,7 +29,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Cosmétiques à créer : titres niveau 5, cadre 30 000 cartes, fond 25 000 doublons, badge 365 jours
 
 ### Contenu (Hugo)
-- [ ] Publier (`/patch`) : Télé (3 titres 6★, TPMP) et 2 stickers Katowice 2014 6★, prêts sur `v2`
+- [x] v3.0.8 en ligne (30/11 23 h 28) : Télé (3 titres 6★, TPMP), 2 stickers Katowice 2014 6★ — Hugo regarde en jeu
 - [ ] Télé : 19 cartes 4★ / 5★ sans image (`donnees/tele/EN-ATTENTE.md`)
 - [ ] Télé : séries de fiction (Nos chers voisins, Soda, Ici tout commence, Demain nous appartient)
 - [ ] Musiques 6★ : téléréalité au cas par cas (Hugo) ; 11 jeux sans morceau officiel (Mario, Ace Attorney, Animal Crossing, Donkey Kong, Half-Life, Metroid, Dofus, BioShock, Counter-Strike, Pummel Party, Summoners War)
