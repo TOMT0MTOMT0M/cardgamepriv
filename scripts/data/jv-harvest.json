@@ -5394,11 +5394,10 @@
 "t": 1793636007
 },
 "jv-fortnite-renegade-raider": {
-"art": "i",
-"file": "fortnite--renegade-raider.png",
-"s2": 1,
-"src": "fortnite-api:CID_028_Athena_Commando_F",
-"t": 1793635940
+"art": "c",
+"file": "fortnite--renegade-raider-r2611300308.jpg",
+"src": "reillustre:jv-fortnite-renegade-raider.jpg",
+"t": 1796004533
 },
 "jv-fortnite-save-the-world": {
 "art": "c",
@@ -5727,9 +5726,9 @@
 },
 "jv-genshin-impact-hu-tao": {
 "art": "c",
-"file": "genshin-impact--hu-tao-r2611252256.jpg",
-"src": "reillustre:049.webp",
-"t": 1795643814
+"file": "genshin-impact--hu-tao-r2611300308.jpg",
+"src": "reillustre:jv-genshin-impact-hu-tao.jpg",
+"t": 1796004533
 },
 "jv-genshin-impact-keqing": {
 "art": "c",
@@ -9850,9 +9849,9 @@
 },
 "jv-minecraft-epee-en-diamant": {
 "art": "i",
-"file": "minecraft--epee-en-diamant.png",
-"src": "fill:piste:https://static.wikia.nocookie.net/minecraft_gamepedia/images/d/d5/Wooden_Sword_JE2_BE2.png/revision/latest?cb=2020021723",
-"t": 1793914154
+"file": "minecraft--epee-en-diamant-r2611300308.jpg",
+"src": "reillustre:jv-minecraft-epee-en-diamant.jpg",
+"t": 1796004533
 },
 "jv-minecraft-herobrine": {
 "art": "i",
@@ -10646,11 +10645,10 @@
 "t": 1793636682
 },
 "jv-mortal-kombat-scorpion": {
-"art": "i",
-"file": "mortal-kombat--scorpion.png",
-"ok2": 1,
-"src": "wiki:Scorpion (Mortal Kombat)",
-"t": 1793636671
+"art": "c",
+"file": "mortal-kombat--scorpion-r2611300308.jpg",
+"src": "reillustre:jv-mortal-kombat-scorpion.jpg",
+"t": 1796004533
 },
 "jv-mortal-kombat-sektor": {
 "art": "c",
@@ -11351,11 +11349,10 @@
 "t": 1793636783
 },
 "jv-overwatch-hanzo": {
-"art": "i",
-"file": "overwatch--hanzo.png",
-"ok2": 1,
-"src": "wiki:Hanzo (Overwatch)",
-"t": 1793636785
+"art": "c",
+"file": "overwatch--hanzo-r2611300308.jpg",
+"src": "reillustre:jv-overwatch-hanzo.jpg",
+"t": 1796004533
 },
 "jv-overwatch-hazard": {
 "art": "i",
@@ -11427,11 +11424,10 @@
 "t": 1793636786
 },
 "jv-overwatch-mercy": {
-"art": "i",
-"file": "overwatch--mercy.png",
-"ok2": 1,
-"src": "wiki:Mercy (Overwatch)",
-"t": 1793636787
+"art": "c",
+"file": "overwatch--mercy-r2611300308.jpg",
+"src": "reillustre:jv-overwatch-mercy.jpg",
+"t": 1796004533
 },
 "jv-overwatch-moira": {
 "art": "i",
@@ -11539,9 +11535,9 @@
 },
 "jv-overwatch-tracer": {
 "art": "c",
-"file": "overwatch--tracer-r2611121554.jpg",
+"file": "overwatch--tracer-r2611300308.jpg",
 "src": "reillustre:jv-overwatch-tracer.jpg",
-"t": 1794498872
+"t": 1796004533
 },
 "jv-overwatch-venture": {
 "art": "i",
@@ -14335,10 +14331,9 @@
 },
 "jv-pokemon-jeux-pokemon-noir-2-blanc-2": {
 "art": "c",
-"file": "pokemon-jeux--pokemon-noir-2-blanc-2.jpg",
-"ok2": 1,
-"src": "wiki:Pokémon Black and White",
-"t": 1793636982
+"file": "pokemon-jeux--pokemon-noir-2-blanc-2-r2611300308.jpg",
+"src": "reillustre:jv-pokemon-jeux-pokemon-noir-2-blanc-2.jpg",
+"t": 1796004533
 },
 "jv-pokemon-jeux-pokemon-noir-blanc": {
 "art": "c",
@@ -19924,10 +19919,10 @@
 "t": 1793638116
 },
 "jv-tekken-alisa": {
-"art": "i",
-"file": "tekken--alisa.jpg",
-"src": "fill:fandom:tekken.fandom.com/fr:Alisa Bosconovitch/Archives",
-"t": 1793768790
+"art": "c",
+"file": "tekken--alisa-r2611300308.jpg",
+"src": "reillustre:jv-tekken-alisa.jpg",
+"t": 1796004533
 },
 "jv-tekken-angel-tekken": {
 "art": "",
@@ -21786,10 +21781,9 @@
 },
 "jv-warhammer-warhammer-40k-space-marine": {
 "art": "c",
-"file": "warhammer--warhammer-40k-space-marine.jpg",
-"ok2": 1,
-"src": "wiki:Warhammer 40,000: Space Marine",
-"t": 1793638040
+"file": "warhammer--warhammer-40k-space-marine-r2611300308.jpg",
+"src": "reillustre:jv-warhammer-warhammer-40k-space-marine.jpg",
+"t": 1796004533
 },
 "jv-warhammer-warhammer-40k-space-marine-2": {
 "art": "c",
@@ -22724,9 +22718,9 @@
 },
 "jv-zelda-zelda": {
 "art": "c",
-"file": "zelda--zelda-r2611151732.jpg",
+"file": "zelda--zelda-r2611300308.jpg",
 "src": "reillustre:jv-zelda-zelda.jpg",
-"t": 1794763937
+"t": 1796004533
 },
 "jv-zelda-zelda-ii-the-adventure-of-link": {
 "art": "c",

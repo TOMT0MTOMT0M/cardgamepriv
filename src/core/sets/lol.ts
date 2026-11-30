@@ -2162,5 +2162,10 @@ export const lolIsChampion = (e: LolEntry) => e.slug.endsWith('_0');
 /** Identifiant de carte stable (inventaire, mints, échanges). */
 export const lolCardId = (e: LolEntry) => `lol-${e.slug}`;
 
+/**
+ * Illustrations remplacées à la main (nouveau nom : aucun cache ne peut ressortir l'ancienne). `make-gaming-skins.py lol`
+ * réécrit ce fichier : y remettre cette table. (30/11, dossier « 14 images » de Hugo) Urf le lamantin.
+ */
+const LOL_FILE_OVERRIDE: Readonly<Record<string, string>> = { Warwick_2: 'Warwick_2-r2611300308.jpg' };
 /** Nom du fichier d'illustration (relatif à `LOL_INFO.artDir`). */
-export const lolFile = (e: LolEntry) => `${e.slug}.jpg`;
+export const lolFile = (e: LolEntry) => LOL_FILE_OVERRIDE[e.slug] ?? `${e.slug}.jpg`;

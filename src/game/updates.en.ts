@@ -50,6 +50,15 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🖼️ 129 cards have new art', tag: 'amélioré',
+        points: [
+          '🎮 Esport players: the wrong pictures (a car, mangoes, a knee, a painting…) give way to the right photo, including 6★ donk, Mata and Chronicle.',
+          '✨ The 6★ cards that weren’t full art now are: Gojira, Asuna, Hu Tao, the Nissan GT-Rs, Loch Ness, the Dofus…',
+          '🔁 Better pictures on many cards: Goku, Zoro, Tracer, Mercy, Ronaldo, Pogba, John Cena, the Eiffel Tower…',
+          'Your cards stay the same: only the art changes.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🎮 Gaming stars reviewed', tag: 'amélioré',
         points: [
           '✨ 29 cards become 6★: Pikachu, Giratina, Groudon, Kyogre, Reshiram, Latios, Koraidon, Miraidon, Samus, Leon S. Kennedy, Cyberpunk 2077, Arthas, Nathan Drake, Dante, Jin, Kazuya, Joker, Doom Slayer, John Marston, GTA: Vice City, Tommy Vercetti, Sans, Creeper, GLaDOS, Gordon Freeman, Phoenix Wright, Yasuo, Thresh and the AK-47 | Fire Serpent.',

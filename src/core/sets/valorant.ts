@@ -1052,6 +1052,8 @@ const VALORANT_FILE_OVERRIDE: Readonly<Record<string, string>> = {
   '1e58de9c-4950-5125-93e9-a0aee9f98746': '1e58de9c-4950-5125-93e9-a0aee9f98746-r2611171353.jpg',
   'a3bfb853-43b2-7238-a4f1-ad90e9e46bcc': 'a3bfb853-43b2-7238-a4f1-ad90e9e46bcc-r2611171353.jpg',
   '9f0d8ba9-4140-b941-57d3-a7ad57c6b417': '9f0d8ba9-4140-b941-57d3-a7ad57c6b417-r2611201333.jpg',
+  // (30/11, dossier « 14 images » de Hugo) Cypher
+  '117ed9e3-49f3-6512-3ccf-0cada7e3823b': '117ed9e3-49f3-6512-3ccf-0cada7e3823b-r2611300308.jpg',
 };
 export const valorantFile = (e: ValorantEntry) => VALORANT_FILE_OVERRIDE[e.uuid] ?? `${e.uuid}.png`;
 

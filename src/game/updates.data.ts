@@ -86,6 +86,15 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🖼️ 129 cartes ont une nouvelle image', tag: 'amélioré',
+        points: [
+          '🎮 Joueurs esport : les mauvaises images (voiture, mangues, genou, peinture…) laissent place à la bonne photo, dont donk, Mata et Chronicle en 6★.',
+          '✨ Les 6★ qui n’étaient pas en pleine carte le sont : Gojira, Asuna, Hu Tao, les Nissan GT-R, le Loch Ness, les Dofus…',
+          '🔁 De plus belles images pour de nombreuses cartes : Sangoku, Zoro, Tracer, Mercy, Ronaldo, Pogba, John Cena, la tour Eiffel…',
+          'Tes cartes restent les mêmes : seule l’illustration change.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎮 Les étoiles du Gaming revues', tag: 'amélioré',
         points: [
           '✨ 29 cartes passent 6★ : Pikachu, Giratina, Groudon, Kyogre, Reshiram, Latios, Koraidon, Miraidon, Samus, Léon S. Kennedy, Cyberpunk 2077, Arthas, Nathan Drake, Dante, Jin, Kazuya, Joker, Doom Slayer, John Marston, GTA: Vice City, Tommy Vercetti, Sans, Creeper, GLaDOS, Gordon Freeman, Phoenix Wright, Yasuo, Thresh et l’AK-47 | Fire Serpent.',
