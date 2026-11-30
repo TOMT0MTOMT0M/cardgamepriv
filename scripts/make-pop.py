@@ -38,8 +38,11 @@ BASE = 17471  # lignes du tri de base (Tri-etoiles-popculture.xlsx)
 #   Patch-pop-chansons-11-11.xlsx (11/11/2026) : 56 chansons 6★ + Finn l'Humain (Adventure Time) 6★ (N° 17478 → 17534)
 #   Patch-pop-ajouts-11-11.xlsx (11/11/2026) : rééquilibrage 1★–4★ — 1 843 personnages d'animés + 1 136 chansons (N° 17535 → 20513)
 #   Patch-pop-ajouts-23-11.xlsx (23/11/2026) : Rocket (Galactik Football) 6★ (N° 20514)
-PATCHES = ['Patch-pop-berserk.xlsx', 'Patch-pop-chansons-11-11.xlsx', 'Patch-pop-ajouts-11-11.xlsx', 'Patch-pop-ajouts-23-11.xlsx']
+#   Patch-pop-ajouts-30-11.xlsx (30/11/2026) : 264 artistes oubliés, lot 1 Musique (N° 20756 → 21019)
+PATCHES = ['Patch-pop-berserk.xlsx', 'Patch-pop-chansons-11-11.xlsx', 'Patch-pop-ajouts-11-11.xlsx', 'Patch-pop-ajouts-23-11.xlsx', 'Patch-pop-ajouts-30-11.xlsx']
 TOTAL = 20514  # BASE + patchs
+# numéros des patchs APRÈS la couche Etoiles (20515 → 20755 = ses ajouts Pop, numérotés à la suite de TOTAL par themesCore) : aucune carte renumérotée
+LATER = range(20756, 21020)
 
 # ── blocs d'affichage. Ids de groupe : ceux des anciens sous-thèmes vides du thème (films, series, anime, musique,
 # youtubeurs) pour garder les liens d'avant, + dessins / stars.
@@ -117,8 +120,8 @@ def read_rows(xlsx):
                      'label': TYPE_FR.get(t, t), 'stars': int(col('Étoiles finales')), 'url': str(col('Image URL') or '').strip()})
     assert len(rows) == BASE, f'{len(rows)} lignes ({BASE} attendues)'
     rows += patch_rows()
-    assert len(rows) == TOTAL, f'{len(rows)} lignes avec les patchs ({TOTAL} attendues)'
-    assert sorted(r['n'] for r in rows) == list(range(1, TOTAL + 1)), f'colonne N° : 1 → {TOTAL} attendu'
+    assert len(rows) == TOTAL + len(LATER), f'{len(rows)} lignes avec les patchs ({TOTAL + len(LATER)} attendues)'
+    assert sorted(r['n'] for r in rows) == list(range(1, TOTAL + 1)) + list(LATER), f'colonne N° : 1 → {TOTAL} puis {LATER} attendu'
     assert all(1 <= r['stars'] <= 6 for r in rows)
     # bloc de chaque sous-thème
     by_sub = collections.defaultdict(list)

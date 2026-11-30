@@ -61,6 +61,14 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎤 264 artistes rejoignent la Musique', tag: 'nouveau',
+        points: [
+          '🇫🇷 75 artistes français : GIMS, Aya Nakamura, SDM, Tiakola, Werenoi, David Guetta, DJ Snake, Magic System, Louane, Freeze Corleone, Théodora, Ziak…',
+          '🌍 189 artistes du monde : The Beatles, Rihanna, Taylor Swift, Coldplay, Lady Gaga, The Rolling Stones, Pink Floyd, Billie Eilish, Travis Scott, Amy Winehouse, Mozart…',
+          '✨ 94 sont des 6★, chacune avec son extrait ; 95 sont des 5★.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🗂️ Les cartes mieux rangées', tag: 'corrigé',
         points: [
           '🐾 Monde : oiseaux, poissons, insectes et reptiles quittent « Mammifères » ; villes et monuments quittent « Sites naturels » ; les plats étrangers, snacks, boissons et desserts quittent « Plats français ».',

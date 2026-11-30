@@ -501,6 +501,17 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   }
   // numéro suivant : par album (sans `size`) ou sur tout le thème (Pop, Sport)
   const next = new Map<string, number>();
+  // (v2.1.50) numéros au-delà de `size` déjà portés par un gros set (lot 1 Musique : 20756 → 21019) : jamais redonnés
+  const taken = new Set<string>();
+  const last = new Map<string, number>();
+  for (const st of subs)
+    if (st.size)
+      for (const c of st.cards)
+        if (c.num > st.size) {
+          const k = `t:${st.themeId}`;
+          taken.add(`${k}:${c.num}`);
+          last.set(k, Math.max(last.get(k) ?? 0, c.num));
+        }
   const nextNum = (st: SubTheme) => {
     const k = st.size ? `t:${st.themeId}` : st.id;
     if (!next.has(k)) {
@@ -508,7 +519,8 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
       if (!st.size) for (const c of st.cards) m = Math.max(m, c.num);
       next.set(k, m);
     }
-    const n = next.get(k)! + 1;
+    let n = next.get(k)! + 1;
+    while (taken.has(`${k}:${n}`)) n++;
     next.set(k, n);
     return n;
   };
@@ -526,7 +538,7 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
     st.cards.push(e);
   }
   // tailles des thèmes numérotés en entier (« /20514 » → la nouvelle taille)
-  for (const st of subs) if (st.size) st.size = Math.max(st.size, next.get(`t:${st.themeId}`) ?? 0);
+  for (const st of subs) if (st.size) st.size = Math.max(st.size, next.get(`t:${st.themeId}`) ?? 0, last.get(`t:${st.themeId}`) ?? 0);
   const emptied = new Set(ETOILES_EMPTIED);
   return subs.filter((st) => st.cards.length || !emptied.has(st.id));
 }
