@@ -26,4 +26,4 @@
 ## Fait (30/11, Hugo + Claude) — ajouts Gaming, rien d'importé
 - Excel de Gemini relu (572 cartes) : 27 doublons d'autres pôles retirés, étoiles et noms corrigés → `.claude-tmp/gemini-jv/nouvelles-cartes-jeux-video-corrige.xlsx` (545 cartes).
 - Récolte sur wikis indépendants : images dans `.claude-tmp/gemini-jv/images/`, journal `recolte2.json` (champ `etat` vide = bonne). Fandom refuse les téléchargements automatiques : ne pas l'utiliser.
-- Reste : `images-a-trouver.xlsx` + `PROMPT-IMAGES.txt` (Gemini, par lots de 40), puis import par `donnees/patchs/` (modèle `Patch-jv-ajouts-23-11.xlsx`) et `make-jeux-video.py`.
+- Planches validées par Hugo (196 bonnes). Gemini n'a pas d'accès web : images par `.claude-tmp/gemini-jv/OUTIL-IMAGES.html` → dossier `images-hugo/` (nom = id). Puis import par `donnees/patchs/` (modèle `Patch-jv-ajouts-23-11.xlsx`) et `make-jeux-video.py`.
