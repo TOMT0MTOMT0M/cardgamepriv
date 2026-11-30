@@ -44,3 +44,9 @@ Demande de Tom (30/11, 17 h 25) : bloquer le site de 20 h à 22 h avec « SORTIE
 - [ ] Événement « Pack Télé » 30/11 22 h → 07/12 22 h dans `/admin/` (Hugo)
 - [ ] Le texte « Pack Télé » de l'écran et des notes suppose ces dates : si l'événement change, corriger `launch.tvD` / la note V3
 - [ ] Après la soirée : coût Convex à remesurer (`cout-convex.mjs`), `METTRE-EN-LIGNE-v2.1.60.cmd` reste dans `.wt-master` (non suivi)
+
+## Demandes de Hugo avant l’ouverture (30/11 soir, `14e8be8`, EN LIGNE en v3.0.1)
+**Fait** : étoiles Warcraft (24 cartes) + Tarou Sakamoto 6★, Hélène → Vereesa Coursevent (base `Etoiles-8.xlsx` + régénération ; Outer Wilds était déjà 5★) ; musiques 6★ de 21 jeux + opening Sakamoto Days ; « Demander » : choix du doublon donné, envies d’abord (`deals.giveOptions`) ; marché 30 places, 50 abonnés et admins (`marketCapOf`, `users.marketCap`) ; ×5 / ×10 « Direct 4★ » : boosters sautés crédités en un appel (`creditMany`) ; saison 0 : ex æquo par ids (`SEASON_TIES`).
+**Vérifié** (avant publication) : typecheck, `tsc -p convex`, `check:i18n`, `test:server` 69 fichiers / 426 tests (1 ignoré), `test:rolls`, build. v3.0.1 : tag posé, version servie `d0ac816` qui contient `14e8be8` (publication non lancée par la session de Hugo).
+**À vérifier** : en jeu (cases dans EN-COURS) ; rendu et musiques ni vus ni écoutés. L’onglet de la saison en cours n’affiche pas l’ex æquo (seul le classement figé le fait).
+**Piège** : la v3.0.0 est partie quelques instants avant le push de ces changements → v3.0.1. Plusieurs sessions poussaient sur `v2` : travail fait dans un dossier à part (`.wt-lot`, supprimé).
