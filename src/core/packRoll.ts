@@ -8,7 +8,7 @@
  *    Les étoiles sont réparties par sous-thème côté données ; on tire l'étoile puis une carte du pool à cette étoile.
  * 3. Si le plan l'a décidé, la dernière carte devient un Bébou au hasard.
  */
-import { GUARANTEED_WEIGHTS, SLOT_WEIGHTS, rollStar, type StarRarityId } from './dropRates';
+import { EVENT_GUARANTEED_WEIGHTS, EVENT_SLOT_WEIGHTS, GUARANTEED_WEIGHTS, SLOT_WEIGHTS, rollStar, type StarRarityId } from './dropRates';
 import { planPack, type PackKind } from './packRules';
 import { PITY_LIMIT } from './pity';
 import { BEBOU_SECRET_CHANCE, BEBOU_THEME, THEMES, WORLD_SECRET_CHANCE, catalogInstalled, themeById, themeOpen, type CatalogEntry, type CatalogRarity } from './sets/themes';
@@ -115,7 +115,8 @@ export function rollPackEx(req: PackRequest, rand: () => number = Math.random): 
       continue;
     }
     const last = slot === plan.size - 1;
-    const weights = god ? GOD_WEIGHTS : last ? GUARANTEED_WEIGHTS : SLOT_WEIGHTS;
+    // (30/11) booster d'événement : ses propres taux, meilleurs (dropRates.ts)
+    const weights = god ? GOD_WEIGHTS : last ? (req.event ? EVENT_GUARANTEED_WEIGHTS : GUARANTEED_WEIGHTS) : req.event ? EVENT_SLOT_WEIGHTS : SLOT_WEIGHTS;
     let star: StarRarityId = !god && last && req.forceMythic && pool.get('mythic')?.length ? 'mythic' : rollStar(weights, rand);
     // thème sans carte de cette étoile (petit thème) : on descend, puis on remonte, jusqu'à trouver
     if (!pool.get(star)?.length) {
@@ -201,7 +202,7 @@ export function packTrueOdds(req: PackRequest, pityLimit = PITY_LIMIT): PackTrue
     for (const r of STARS) if (w[r] > 0) d.set(fall(r), (d.get(fall(r)) ?? 0) + w[r] / tot);
     return d;
   };
-  const FREE = dist(SLOT_WEIGHTS), GUAR = dist(GUARANTEED_WEIGHTS), GODW = dist(GOD_WEIGHTS);
+  const FREE = dist(req.event ? EVENT_SLOT_WEIGHTS : SLOT_WEIGHTS), GUAR = dist(req.event ? EVENT_GUARANTEED_WEIGHTS : GUARANTEED_WEIGHTS), GODW = dist(GOD_WEIGHTS);
   const FORCED = new Map<StarRarityId, number>([[has('mythic') ? 'mythic' : fall('mythic'), 1]]);
   const theme = req.kind === 'theme' ? themeById(req.themeId ?? '') : undefined;
   const themeSecrets = theme ? theme.cards.filter((c) => c.rarity === 'secret').length : 0;

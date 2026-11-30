@@ -48,6 +48,7 @@ export const UPDATES: UpdateMonth[] = [
           '🔨 Enchères : mets une carte aux enchères (24, 48 ou 72 h, clôture à 21 h). Tes pièces sont bloquées tant que tu es en tête et rendues tout de suite si quelqu’un surenchérit. Une offre dans les 5 dernières minutes prolonge l’enchère de 5 min.',
           '♥ Une carte que tu veux mise en vente ou aux enchères te prévient (notification + pastille). Dans le chat, une carte jointe dit si elle te manque, avec « Proposer un échange ».',
           '⏳ Booster de l’événement : sa propre réserve, 1 offert par heure (3 au plus, 5 pour les abonnés), et il s’achète 2 500 pièces. Il ne prend plus un booster normal.',
+          '🍀 Booster de l’événement : bien meilleurs taux — 2 % de 6★, 4 % de 5★ et 10 % de 4★ par carte (une 6★ dans 1 booster sur 10 environ). Un événement par mois, pendant une semaine.',
           '🎖️ Succès : récompenses revues (en boosters, jusqu’à 12 500 pièces + 20 boosters), 27 nouveaux paliers très longs, et l’aperçu des ouvertures de booster à gagner.',
           '👤 Profils plus nets : en-tête aligné, bannière plus grande, l’animation de profil se voit sur une bannière GIF. Bouton « Défier » sur un profil et sur la ligne d’un ami.',
           '👥 Ajouter un ami : les joueurs s’affichent dès 2 lettres. Pack Battle et Battle Royale : règles en 3 étapes.',

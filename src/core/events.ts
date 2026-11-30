@@ -109,8 +109,9 @@ export interface EventStore {
   ahead?: number;
 }
 
-/** Réserve maximale d'événement (3, ou 5 pour un abonné). */
-export const eventCapOf = (u: { subUntil?: number } | null | undefined, now = Date.now()) => EVENT_CAP + (subActive(u, now) ? SUB_EXTRA_EVENT_PACKS : 0);
+/** Réserve maximale d'événement (3, ou 5 pour un abonné et pour les 2 admins — Tom et Hugo, décision du 30/11). */
+export const eventCapOf = (u: { subUntil?: number; isAdmin?: boolean } | null | undefined, now = Date.now()) =>
+  EVENT_CAP + (subActive(u, now) || u?.isAdmin ? SUB_EXTRA_EVENT_PACKS : 0);
 
 /**
  * Réserve d'événement à `now` (recharge comprise, arrêtée à la fin de l'événement). `stored` d'un autre événement (ou

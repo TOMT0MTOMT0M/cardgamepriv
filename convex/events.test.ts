@@ -5,8 +5,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { api } from './_generated/api';
 import schema from './schema';
 import { THEMES } from '../src/core/sets/themes';
-import { GUARANTEED_WEIGHTS, SLOT_WEIGHTS, STAR_RARITIES } from '../src/core/dropRates';
-import { checkEvent, demoEvent, eventCards, fmtLeft, liveEvent } from '../src/core/events';
+import { EVENT_GUARANTEED_WEIGHTS, EVENT_SLOT_WEIGHTS, STAR_RARITIES } from '../src/core/dropRates';
+import { EVENT_CAP, SUB_EXTRA_EVENT_PACKS, checkEvent, demoEvent, eventCapOf, eventCards, fmtLeft, liveEvent } from '../src/core/events';
 import { cardPackChance, isValidPackRequest, rollPackEx, type PackRequest } from '../src/core/packRoll';
 import { PITY_LIMIT } from '../src/core/pity';
 
@@ -50,7 +50,24 @@ describe('booster du moment : règles pures', () => {
     expect(isValidPackRequest({ kind: 'theme', event: { id: 'vide' } })).toBe(false);
   });
 
-  test('mêmes taux par étoile que les autres boosters (emplacements 1-4 et garanti)', () => {
+  test('(30/11) taux propres au booster d\'événement : 6★ 2 %, 5★ 4 %, 4★ 10 % des cartes tirées', () => {
+    for (const w of [EVENT_SLOT_WEIGHTS, EVENT_GUARANTEED_WEIGHTS]) expect(STAR_RARITIES.reduce((a, r) => a + w[r], 0)).toBeCloseTo(100, 9);
+    const share = (r: (typeof STAR_RARITIES)[number]) => (4 * EVENT_SLOT_WEIGHTS[r] + EVENT_GUARANTEED_WEIGHTS[r]) / 5;
+    expect(share('mythic')).toBeCloseTo(2, 9);
+    expect(share('legendary')).toBeCloseTo(4, 9);
+    expect(share('epic')).toBeCloseTo(10, 9);
+    expect(EVENT_GUARANTEED_WEIGHTS.common + EVENT_GUARANTEED_WEIGHTS.uncommon).toBe(0);
+  });
+
+  test('(30/11) réserve d\'événement : 3, 5 pour un abonné ou un admin', () => {
+    const now = Date.now();
+    expect(eventCapOf({}, now)).toBe(EVENT_CAP);
+    expect(eventCapOf({ subUntil: now + H }, now)).toBe(EVENT_CAP + SUB_EXTRA_EVENT_PACKS);
+    expect(eventCapOf({ isAdmin: true }, now)).toBe(EVENT_CAP + SUB_EXTRA_EVENT_PACKS);
+    expect(eventCapOf({ isAdmin: true, subUntil: now + H }, now)).toBe(5);
+  });
+
+  test('tirage aux taux du booster d\'événement (emplacements 1-4 et garanti)', () => {
     const rand = seeded(11);
     const N = 30_000;
     const free: Record<string, number> = {};
@@ -66,8 +83,8 @@ describe('booster du moment : règles pures', () => {
       });
     }
     for (const r of STAR_RARITIES) {
-      expect(Math.abs((free[r] ?? 0) / (4 * N) - SLOT_WEIGHTS[r] / 100)).toBeLessThan(0.012);
-      expect(Math.abs((sure[r] ?? 0) / N - GUARANTEED_WEIGHTS[r] / 100)).toBeLessThan(0.012);
+      expect(Math.abs((free[r] ?? 0) / (4 * N) - EVENT_SLOT_WEIGHTS[r] / 100)).toBeLessThan(0.012);
+      expect(Math.abs((sure[r] ?? 0) / N - EVENT_GUARANTEED_WEIGHTS[r] / 100)).toBeLessThan(0.012);
     }
     expect(free.secret ?? 0).toBe(0);
     expect(sure.secret ?? 0).toBe(0);

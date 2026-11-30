@@ -91,7 +91,8 @@ export async function viewEvenements(v: HTMLElement, x: AdminCtx) {
   function openForm(e: Ev | null) {
     const now = Date.now();
     const start0 = e?.startAt ?? Math.ceil(now / H) * H;
-    const end0 = e?.endAt ?? start0 + 72 * H;
+    // (30/11, Tom) un événement par mois, pendant une semaine : 7 jours par défaut
+    const end0 = e?.endAt ?? start0 + 168 * H;
     const st = { subthemes: [...(e?.subthemes ?? [])], cards: [...(e?.cards ?? [])], accent: e?.accent ?? ev.EVENT_ACCENTS[0][0] };
     // sous-thèmes et groupes choisissables (tous les thèmes publics)
     const scopes = cat.THEMES.filter((t) => !t.secret).flatMap((t) => cat.subthemeViews(t).filter((sv) => sv.cards.length).map((sv) => ({ id: sv.id, label: sv.label, theme: t.label, n: sv.cards.length, key: `${sv.label} ${t.label}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() })));

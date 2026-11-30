@@ -12,6 +12,7 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🔨 Auctions: put a card up for auction (24, 48 or 72 h, closes at 9 pm). Your coins are held while you lead and returned right away if someone outbids you. A bid in the last 5 minutes extends the auction by 5 min.',
           '♥ A card you want put up for sale or auction notifies you (notification + badge). In chat, a shared card tells you if you’re missing it, with “Propose a trade”.',
           '⏳ Event booster: its own reserve, 1 free every hour (up to 3, 5 for subscribers), and it can be bought for 2,500 coins. It no longer uses a regular booster.',
+          '🍀 Event booster: much better odds — 2% 6★, 4% 5★ and 10% 4★ per card (a 6★ in about 1 booster out of 10). One event a month, for a week.',
           '🎖️ Achievements: rewards reworked (in boosters, up to 12,500 coins + 20 boosters), 27 new very long tiers, and a preview of the booster openings to win.',
           '👤 Cleaner profiles: aligned header, bigger banner, the profile animation now shows over a GIF banner. “Challenge” button on a profile and on a friend’s row.',
           '👥 Add a friend: players show up from 2 letters. Pack Battle and Battle Royale: rules in 3 steps.',
