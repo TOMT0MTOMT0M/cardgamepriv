@@ -1,6 +1,6 @@
-import { t as tr } from '../../core/i18n';
+import { fmtDate, t as tr } from '../../core/i18n';
 import '../../core/i18n/fr/game.views.trades'; // (textes de ce module, version anglaise)
-import { cardKey, lockedCards, type Friend, type GameBackend, type MarketHistoryItem, type PlayerCard, type TradeHistoryItem, type TradeItem, type TradeView } from '../backend';
+import { cardKey, lockedCards, type AuctionItem, type Friend, type GameBackend, type MarketHistoryItem, type PlayerCard, type TradeHistoryItem, type TradeItem, type TradeView } from '../backend';
 import { coinsHtml } from './wallet';
 import type { Shell } from '../shell';
 import type { ViewerScene } from '../scenes/viewer';
@@ -128,6 +128,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       <div class="ex-compose-cta"><button class="btn-ghost ex-compose">${tr('tr.compose')}</button></div>
     </div>
     <div class="ex-zone ex-hist" data-z="activite" hidden>
+      <section class="aw-sec" hidden><h3 class="aw-h">${tr('tr.aw.title')}</h3><ul class="aw-list"></ul></section>
       <div class="starf hx-filters" role="group" aria-label="${tr('tr.h.filterA')}"></div>
       <ol class="history" aria-live="polite"></ol>
     </div>
@@ -236,6 +237,27 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
 
   type Zone = 'acheter' | 'vendre' | 'echanges' | 'activite' | 'compose';
   let zone: Zone = 'acheter';
+  let awStop: (() => void) | null = null;
+  /** Mon activité : mes enchères de la semaine — vendues (à qui, combien), sans offre, gagnées */
+  function renderAuctionWeek(list: AuctionItem[]) {
+    const sec = q('.aw-sec');
+    const me = backend.state.user?.id;
+    sec.hidden = !list.length;
+    q('.aw-list').innerHTML = list
+      .map((a) => {
+        const e = catalogEntry(a.cardId);
+        const mineSale = a.sellerId === me;
+        const res =
+          a.status === 'sold' && mineSale
+            ? tr('tr.aw.sold', { n: fmtCoins(a.bid ?? a.startPrice), name: esc(a.bidderName ?? '?') })
+            : a.status === 'sold'
+              ? tr('tr.aw.won', { n: fmtCoins(a.bid ?? a.startPrice), name: esc(a.sellerName) })
+              : tr('tr.aw.unsold');
+        const cls = a.status === 'sold' ? (mineSale ? 'sold' : 'won') : 'unsold';
+        return `<li class="aw-row ${cls}"><span class="aw-c">${starsHtml(a.rarity)} <b>${esc(e?.name ?? a.cardId)}</b></span><span class="aw-r">${res}</span><small class="aw-d">${a.resolvedAt ? fmtDate(a.resolvedAt, { weekday: 'short', day: 'numeric' }) : ''}</small></li>`;
+      })
+      .join('');
+  }
   const tabBtns = [...el.querySelectorAll<HTMLButtonElement>('.ex-tabs button')];
   function setZone(z: Zone) {
     if (zone === 'compose' && z !== 'compose' && friend) {
@@ -264,6 +286,12 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     if (z === 'activite') {
       renderHistory();
       void loadHistory();
+      // (30/11, décision de Tom) résultats de MES enchères des 7 derniers jours (auctions.board `recent`, déjà calculé
+      // par le serveur) ; abonné seulement tant que l'onglet est à l'écran
+      awStop ??= backend.watchAuctions((b) => renderAuctionWeek(b.recent));
+    } else if (awStop) {
+      awStop();
+      awStop = null;
     }
     if (z === 'compose') renderFriends();
     try {
@@ -1386,6 +1414,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       board.leave();
       market.leave();
       sellMk.leave();
+      awStop?.();
+      awStop = null;
     },
   };
 }

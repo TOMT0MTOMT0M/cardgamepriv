@@ -184,6 +184,15 @@
 .ex-hist .hx-filters .chip { min-height: 40px; padding: 0 14px; }
 .ex-hist .hx-filters .chip small { margin-left: 4px; opacity: 0.7; }
 .ex-hist .history { margin: 0; padding: 0; list-style: none; gap: 8px; }
+/* (30/11) Mon activité : mes enchères de la semaine (vendue / gagnée / sans offre) */
+.ex-hist .aw-sec { margin: 14px 0 4px; }
+.ex-hist .aw-h { margin: 0 0 8px; font: 600 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.ex-hist .aw-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ex-hist .aw-row { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 2px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--gm-line); border-radius: var(--r-box); }
+.ex-hist .aw-c { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-hist .aw-r { grid-column: 1; color: var(--ink-2); font-size: 13px; }
+.ex-hist .aw-row.sold .aw-r b, .ex-hist .aw-row.won .aw-r b { color: var(--ink); }
+.ex-hist .aw-d { grid-column: 2; grid-row: 1; color: var(--ink-3); font: 500 11px var(--mono); }
 .ex-hist .trade.hist { opacity: 1; padding: 12px 14px; }
 .ex-hist .trade.hist .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 14px; }
 .ex-hist .hx-k { font: 600 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
