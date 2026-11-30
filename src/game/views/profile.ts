@@ -1,6 +1,7 @@
 import { errText } from '../../core/errors';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
+import '../../core/i18n/fr/game.views.recap'; // (30/11) bouton « Récap saison 0 »
 import { locale, t as tr } from '../../core/i18n';
 import { isOnline, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
 import { createLeaderboard } from './leaderboard';
@@ -170,6 +171,22 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   let bgStop: () => void = () => {};
 
   const isMe = () => !who || who === backend.state.user?.id;
+  /** (30/11) récap de la saison 0 : lu une fois (puis redemandé au plus tous les quarts d'heure tant qu'il n'existe pas) */
+  let recapP: Promise<Awaited<ReturnType<GameBackend['seasonRecap']>>> | null = null;
+  let recapAt = 0;
+  /** bouton sur sa propre ligne, au-dessus des onglets (dans l'en-tête, il serrait le pseudo au téléphone) */
+  async function recapLater(tabs: HTMLElement | null) {
+    if (!tabs) return;
+    if (!recapP || (Date.now() - recapAt > 15 * 60_000 && !(await recapP))) {
+      recapAt = Date.now();
+      recapP = backend.seasonRecap().catch(() => null);
+    }
+    const r = await recapP;
+    if (!r || !tabs.isConnected || tabs.parentElement?.querySelector('.pf-recap')) return;
+    const b = h('button', 'btn-ghost pf-recap', esc(tr('rc.open')));
+    b.addEventListener('click', () => void import('./recap').then((m) => m.openRecap(r.data)));
+    tabs.before(b);
+  }
   /** avatar : la photo importée (GIF) d'abord, sinon l'avatar Discord, sinon l'initiale */
   const avaHtml = (name: string) =>
     prof?.avatarMedia ? mediaHtml(prof.avatarMedia) : prof?.avatarUrl ? `<img src="${esc(prof.avatarUrl)}" alt="">` : `<span>${esc(name.slice(0, 1) || '?')}</span>`;
@@ -296,6 +313,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       q('.pf-tabs').scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     head.querySelector('.pf-bio-edit')?.addEventListener('click', editBio);
+    // (30/11) mon récap de la saison 0 (« Wrapped ») : bouton dès qu'il est calculé (minuit le 1er décembre)
+    if (me) void recapLater(q<HTMLElement>('.pf-tabs'));
     // (retours de Hugo) onglets réservés à mon profil : Amis, Paramètres (compte, langue, son, notifications…)
     const tabBtn = (t: string) => q<HTMLButtonElement>(`.pf-tabs button[data-tab="${t}"]`);
     tabBtn('amis').hidden = !me;

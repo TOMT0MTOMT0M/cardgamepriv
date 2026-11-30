@@ -219,6 +219,15 @@ export const GLACE = {
   decale: 0.03,
   ouvert: 0.8,
 } as const;
+/**
+ * (30/11) RÉCAP DE LA SAISON 0 (« Wrapped », src/game/views/recap.ts) — en ms : temps d'une diapo avant la suivante
+ * (la barre du haut se remplit), montée des chiffres (compteur), cascade des 6★.
+ */
+export const RECAP = {
+  diapo: 6500,
+  compte: DUR.dramatique * 1.4,
+  cascade: STAGGER.large,
+} as const;
 
 const motionQuery = typeof matchMedia === 'function' ? matchMedia('not all') : null;
 /**

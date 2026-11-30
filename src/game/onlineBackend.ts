@@ -8,6 +8,7 @@ import type { PackRequest } from '../core/packRoll';
 import { createOnlineEco } from './ecoOnline';
 import { adoptAccountLang, lang as curLang, langPicked, onLang } from './lang';
 import type { Social } from './backend';
+import type { SeasonRecap } from '../core/seasonRecap';
 import type { BoardState, ListingOfferView, ListingView } from './backend';
 import { api } from '../../convex/_generated/api';
 import type { Doc } from '../../convex/_generated/dataModel';
@@ -418,6 +419,12 @@ export function createOnlineBackend(): GameBackend {
     },
     async seasonBoard() {
       return await net.seasonBoard();
+    },
+    async seasonRecap() {
+      return (await net.seasonRecap()) as { data: SeasonRecap; seen: boolean } | null;
+    },
+    async markRecapSeen() {
+      await net.markRecapSeen();
     },
     async activity(userId) {
       return (await net.activity(userId as Id<'users'>)).map((a) => ({ id: a._id, kind: a.kind, message: a.message, msgKey: a.msgKey, msgParams: a.msgParams, cardId: a.cardId, cardName: a.cardName, rarity: a.rarity, mintNumber: a.mintNumber, createdAt: a.createdAt }));

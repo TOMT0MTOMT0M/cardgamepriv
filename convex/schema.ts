@@ -1161,6 +1161,20 @@ export default defineSchema({
   })
     .index('by_status', ['status'])
     .index('by_key', ['key']),
+  /**
+   * (30/11, demande de Tom) RÉCAP DE SAISON (« Wrapped » de la saison 0) : calculé une fois à la clôture
+   * (convex/seasonRecap.ts), une ligne par joueur et par saison. `data` : SeasonRecap (src/core/seasonRecap.ts).
+   * `seenAt` : montré d'office une fois (ensuite, depuis le profil). Table à part : rien n'est réécrit sur `users`.
+   */
+  seasonRecaps: defineTable({
+    userId: v.id('users'),
+    key: v.string(),
+    data: v.any(),
+    builtAt: v.number(),
+    seenAt: v.optional(v.number()),
+  })
+    .index('by_user_key', ['userId', 'key'])
+    .index('by_key', ['key']),
 
   // ═══════════════ chantier « défis + mini-jeu » (V2, 11/11) — tables nouvelles, rien ne change pour la V1
   /**

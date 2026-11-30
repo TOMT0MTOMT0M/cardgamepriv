@@ -1373,6 +1373,15 @@ class GameNetClient {
     if (!this.client) return { current: null, past: [] };
     return await this.client.query(api.seasons.board, {});
   }
+  /** (30/11) récap de la saison 0 (« Wrapped ») : lecture ponctuelle, et « vu » une fois montré d'office */
+  public async seasonRecap() {
+    if (!this.client || !this.sessionToken) return null;
+    return await this.client.query(api.seasonRecap.mine, { sessionToken: this.sessionToken });
+  }
+  public async markRecapSeen() {
+    if (!this.client || !this.sessionToken) return;
+    await this.client.mutation(api.seasonRecap.markSeen, { sessionToken: this.sessionToken });
+  }
   public async activity(userId: Id<'users'>) {
     if (!this.client) return [];
     return await this.client.query(api.profiles.activity, { userId, limit: 40 });

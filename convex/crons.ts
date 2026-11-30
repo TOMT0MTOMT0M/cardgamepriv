@@ -24,7 +24,10 @@ crons.interval('annonces : expiration', { minutes: 15 }, internal.listings.expir
 crons.interval('classement : lignes et numero un', { minutes: 30 }, internal.profiles.refreshRanks, {});
 // (11/11, chantier ouvertures-saisons) saisons mensuelles : ouvre la saison, ajoute les nouveaux joueurs, et au changement
 // de mois (Paris) fige le classement, donne les récompenses et ouvre la suivante (idempotent — convex/seasons.ts)
-crons.interval('saisons : fin du mois', { hours: 1 }, internal.seasons.tick, {});
+// (30/11, Tom : « lock la saison 0 et lance la saison 1 à minuit ») toutes les heures À L'HEURE PILE (avant : toutes
+// les heures depuis la mise en ligne, donc n'importe quand entre 0 h et 1 h) : minuit de Paris = 23 h UTC en hiver, 22 h
+// en été, les deux tombent sur une heure pile — la saison se fige à minuit, à quelques secondes près
+crons.hourly('saisons : fin du mois', { minuteUTC: 0 }, internal.seasons.tick, {});
 // (26/11, coût Convex) rétention : boosters ouverts et fil d'activité de plus de 30 jours retirés, par petits lots
 // (convex/migrations.ts, purgeOld — aussi relancée à chaque mise en ligne)
 // ── (V3) enchères au marché (convex/auctions.ts) : clôture à 21 h (Paris) le jour d'échéance. Passage toutes les heures
