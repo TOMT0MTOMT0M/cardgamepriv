@@ -45,9 +45,9 @@ export function paintBack(g: Ctx) {
   g.lineWidth = 4;
   roundRect(g, 34, 34, BASE_W - 68, BASE_H - 68, 26);
   g.stroke();
-  // autocollant : la pastille noire de la marque, légèrement de travers, avec son ombre portée nette
+  // autocollant : la pastille noire de la marque, avec son ombre portée nette. (30/11, Tom) posée DROITE (avant :
+  // légèrement de travers, −0,1 rad)
   g.translate(BASE_W / 2, BASE_H / 2);
-  g.rotate(-0.1);
   g.font = `400 ${BRAND_PX}px ${FONT_PACK}`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
