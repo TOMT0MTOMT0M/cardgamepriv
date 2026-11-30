@@ -11,7 +11,7 @@ import { design as resolveDesign, CLASSIC_WIN, bebou, suisseLandscapeBand, type 
 import { paintBebouFrame } from './designs/bebou';
 import { universe } from '../universes';
 import { cardFamily, catalogEntry } from '../sets/themes';
-import { paintBack, ALU_BACK, type BackStyle } from './back';
+import { paintBack } from './back';
 import { cardImage, ensureCardImages, loadCardImage, setImageLimits } from './images';
 import { PORTRAIT_MAX, coverBand, fillsOnFace, paintCoverSubject, paintImageSubject } from './imageSubject';
 import { paintPortraitSubject } from './portraitSubject';
@@ -545,26 +545,25 @@ export async function generateCardArtAsync(card: CardData, rarityId: RarityId, o
 
 export interface BackArt {
   color: Texture;
-  masks: Texture;
   dispose(): void;
 }
 
-/** `release` : toiles vidées après l'envoi au GPU et au dispose (cf. `ArtOptions.release`). */
-export function generateBackArt(style: BackStyle = ALU_BACK, scale = 1, release = false): BackArt {
-  const W = Math.round(BASE_W * scale), H = Math.round(BASE_H * scale);
-  const b = makeCanvas(W, H), m = makeCanvas(W, H);
+/**
+ * Dos unique de toutes les cartes (core/art/back.ts) : UNE toile de couleur, plus de masques.
+ * `release` : toile vidée après l'envoi au GPU et au dispose (cf. `ArtOptions.release`).
+ */
+export function generateBackArt(scale = 1, release = false): BackArt {
+  const b = makeCanvas(Math.round(BASE_W * scale), Math.round(BASE_H * scale));
   prep(b.g, scale);
-  prep(m.g, scale);
-  paintBack(b.g, m.g, style);
+  paintBack(b.g);
   const color = tex(b.c, true, 8, release);
-  const masks = tex(m.c, false, 8, release);
-  return { color, masks, dispose: () => (color.dispose(), masks.dispose(), release && (releaseCanvas(b.c), releaseCanvas(m.c))) };
+  return { color, dispose: () => (color.dispose(), release && releaseCanvas(b.c)) };
 }
 
 /** Raccourci : art de la carte + dos, enregistrés dans un Bag. */
 export async function cardArtFor(card: CardData, rarityId: RarityId, bag: { add<T extends { dispose(): void }>(o: T): T }, o?: ArtOptions) {
   await Promise.all([ensureFonts(), ensureCardImages([card])]); // la carte peut venir d'un autre set (cardById)
   const art = bag.add(generateCardArt(card, rarityId, o));
-  const back = bag.add(generateBackArt(ALU_BACK, o?.scale ?? 1, !!o?.release));
+  const back = bag.add(generateBackArt(o?.scale ?? 1, !!o?.release));
   return { art, back };
 }

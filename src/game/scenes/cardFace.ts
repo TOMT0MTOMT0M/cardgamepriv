@@ -2,10 +2,8 @@ import { clamp, color, cos, float, floor, mix, positionLocal, sin, step, time, u
 import { Color } from 'three/webgpu';
 import type { Material, Texture } from 'three/webgpu';
 import { gameDesignId, generateBackArt, generateCardArt, generateCardArtAsync, starColor, type ArtOptions, type CardArt } from '../../core/art';
-import { ALU_BACK, type BackStyle } from '../../core/art/back';
 import type { CardData } from '../../core/cardData';
 import type { RarityId } from '../../core/rarity';
-import { catalogEntry, themeById } from '../../core/sets/themes';
 import { HOLO_GLINT_ON, createHoloMaterial, holoFx } from '../../core/holo';
 import { createBackMaterial, createEdgeMaterial } from '../../core/cardMaterial';
 import type { N } from '../../core/tsl';
@@ -90,47 +88,19 @@ function gameArtOptions(cd: CardData, scale: number): ArtOptions {
 }
 
 /**
- * Dos des cartes à la couleur de leur thème (Gaming, Pop Culture…), avec le « B » du Bébou game.
- * Un matériau par thème, créé à la demande et mis en cache : même graphe → même pipeline GPU pour tous.
+ * Dos des cartes (V3, 30/11) : UN seul dos pour toutes les cartes (core/art/back.ts) — une toile, un matériau, envoyés au
+ * GPU avec la scène. Avant : un dos par thème (deux toiles chacun), peint et envoyé au premier affichage du thème.
+ * `forCard` et `toSend` gardent leur forme pour les scènes : même dos pour tous, plus rien à envoyer en cours de route.
  */
-/** alu neutre + 8 % de la teinte du thème */
-function tintAlu(hex: string): string {
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const A = p('#c6c9cf'), B = p(hex);
-  return `#${A.map((v, i) => Math.round(v + (B[i] - v) * 0.09).toString(16).padStart(2, '0')).join('')}`;
-}
 export function themedBacks(bag: { add<T extends { dispose(): void }>(o: T): T }, scale: number) {
-  const cache = new Map<string, Material>();
-  // (perf) les deux textures (couleur, masques) de chaque dos : à envoyer au GPU avant la première image qui le montre
-  const texs = new Map<Material, Texture[]>();
-  const sent = new WeakSet<Material>();
-  const make = (key: string, style: BackStyle) => {
-    const art = bag.add(generateBackArt(style, scale, true));
-    const m = bag.add(createBackMaterial(art));
-    cache.set(key, m);
-    texs.set(m, [art.color, art.masks]);
-    return m;
-  };
-  const fallback = make('default', ALU_BACK);
-  sent.add(fallback); // préchauffé avec la scène (dos des cartes d'essai)
+  const fallback: Material = bag.add(createBackMaterial(bag.add(generateBackArt(scale, true))));
   return {
     fallback,
-    /** dos d'une carte du catalogue (par id) */
-    forCard(cardId: string): Material {
-      const e = catalogEntry(cardId);
-      const t = e ? themeById(e.themeId) : undefined;
-      if (!t) return fallback;
-      // alliage légèrement teinté par le thème (une nuance, pas une couleur) ; (07/11) plus rien de gravé (no brand)
-      return cache.get(t.id) ?? make(t.id, { ...ALU_BACK, ground: tintAlu(t.style.accent), label: t.label.toUpperCase() });
+    forCard(_cardId: string): Material {
+      return fallback;
     },
-    /**
-     * Textures du dos `m` pas encore envoyées au GPU (celles du dos déjà montré ne reviennent pas : liste vide). Le
-     * dos est marqué « envoyé » : l'appelant les envoie tout de suite (`renderer.initTexture`), en une image.
-     */
-    toSend(m: Material): Texture[] {
-      if (sent.has(m)) return [];
-      sent.add(m);
-      return texs.get(m) ?? [];
+    toSend(_m: Material): Texture[] {
+      return [];
     },
   };
 }

@@ -16,9 +16,8 @@ import { applyFontVars, displayCase } from '../../core/fonts';
 /** (11/11) « VICTOIRE » → « Victoire » ; « League of Legends », « MCU » (sigle court) restent tels quels */
 const sentenceIfCaps = (t: string) => (t.length > 3 && t === t.toLocaleUpperCase(locale()) && t !== t.toLocaleLowerCase(locale()) ? displayCase(t) : t);
 import { DUR } from '../../core/motion';
-import { ALU_BACK, paintBack } from '../../core/art/back';
+import { BACK, paintBack } from '../../core/art/back';
 import { BASE_H, BASE_W } from '../../core/art/subjects';
-import { themeById } from '../../core/sets/themes';
 import { soundKit } from './sounds';
 import { ACCENTS, RAINBOW, actorWidth, seeded, type MythicCard, type SceneCanvas, type SceneCtx, type SceneFn } from './kit';
 import './mythic.css';
@@ -307,7 +306,7 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
         cardEl = document.createElement('div');
         cardEl.className = 'mp-card';
         cardEl.style.width = `${cw}px`;
-        cardEl.append(paintCardBack(cw, o.card.theme, mobile));
+        cardEl.append(paintCardBack(cw, mobile));
         // reflet qui balaie la carte (k.glint) : découpé à la forme de la carte
         const clip = document.createElement('span');
         clip.append(document.createElement('i'));
@@ -435,40 +434,26 @@ function playClues(box: HTMLElement, clues: string[], short: boolean, sfx: Retur
   return tl;
 }
 
-/** alu neutre + 9 % de la teinte du thème (même calcul que les dos 3D, scenes/cardFace.ts) */
-function tintAlu(hex: string): string {
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const A = p('#c6c9cf'), B = p(hex);
-  return `#${A.map((v, i) => Math.round(v + (B[i] - v) * 0.09).toString(16).padStart(2, '0')).join('')}`;
-}
-
 /**
  * LE DOS DE LA DOUBLURE (10/11) : la vraie peinture du dos des cartes (core/art/back.ts — alu brossé vertical, deux
  * filets gravés, « B » usiné), à la taille affichée, puis assombrie comme l'éclairage de studio l'assombrit en 3D
  * (mesuré sur la visionneuse : ≈ ×0,78 en haut, ×0,63 en bas, teinte chaude). Avant, la doublure était un dégradé
  * anthracite : au raccord, la carte « changeait de matière ».
  */
-function paintCardBack(cw: number, themeId: string, mobile: boolean): HTMLCanvasElement {
+function paintCardBack(cw: number, mobile: boolean): HTMLCanvasElement {
   const cv = document.createElement('canvas');
   const dpr = Math.min(devicePixelRatio || 1, mobile ? 2 : 2.5);
   const s = Math.min(1, Math.max(0.25, (cw * dpr) / BASE_W));
   cv.width = Math.round(BASE_W * s);
   cv.height = Math.round(BASE_H * s);
-  const mk = document.createElement('canvas');
-  mk.width = cv.width;
-  mk.height = cv.height;
   const g = cv.getContext('2d')!;
-  const m = mk.getContext('2d')!;
   g.setTransform(s, 0, 0, s, 0, 0);
-  m.setTransform(s, 0, 0, s, 0, 0);
   try {
-    const accent = themeById(themeId)?.style.accent;
-    paintBack(g, m, accent && /^#[0-9a-f]{6}$/i.test(accent) ? { ...ALU_BACK, ground: tintAlu(accent) } : ALU_BACK);
+    paintBack(g);
   } catch {
-    g.fillStyle = ALU_BACK.ground;
+    g.fillStyle = BACK.ground;
     g.fillRect(0, 0, BASE_W, BASE_H);
   }
-  mk.width = mk.height = 0;
   g.setTransform(s, 0, 0, s, 0, 0);
   g.globalCompositeOperation = 'multiply';
   const light = g.createLinearGradient(0, 0, 0, BASE_H);

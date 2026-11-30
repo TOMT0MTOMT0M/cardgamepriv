@@ -153,7 +153,7 @@ export default function create(): Experiment {
       await ensureFonts();
       const hit = c.rarity;
       const fillers: RarityId[] = hit === 'common' ? ['common', 'common', 'common', 'common'] : ['common', 'uncommon', 'common', hit === 'uncommon' ? 'common' : 'uncommon'];
-      const bArt = c.bag.add(generateBackArt(undefined, 0.6));
+      const bArt = c.bag.add(generateBackArt(0.6));
       const n = 5;
       for (let k = 0; k < n; k++) {
         const rid = k === n - 1 ? hit : fillers[k];

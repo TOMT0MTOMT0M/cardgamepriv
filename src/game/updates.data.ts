@@ -48,7 +48,7 @@ export const UPDATES: UpdateMonth[] = [
         points: [
           '📺 Pack Télé : le booster du moment, pendant une semaine (jusqu’au 7 décembre 22 h). 1 offert tout de suite puis 1 par heure (3 en réserve, 5 pour les abonnés), 2 500 pièces l’unité, sans toucher à tes boosters normaux.',
           '🍀 Pack Télé : bien meilleurs taux — 2 % de 6★, 4 % de 5★ et 10 % de 4★ par carte. Une 6★ dans 1 booster sur 10 environ, contre 1 sur 40 d’habitude.',
-          '🎨 Nouveaux boosters : des sachets entièrement redessinés, un par thème, et le booster du moment aux couleurs de l’événement. De nouvelles ouvertures à gagner : Retroussé, Fenêtre…',
+          '🎨 Nouveaux boosters : des sachets entièrement redessinés, un par thème, et le booster du moment aux couleurs de l’événement. Le dos des cartes suit : un seul dos, le même pour toutes. De nouvelles ouvertures à gagner : Retroussé, Fenêtre…',
           '🎖️ Nouveaux succès : récompenses revues à la hausse (jusqu’à 12 500 pièces + 20 boosters), 27 paliers très longs et des ouvertures de booster à débloquer.',
           '♛ Succès d’albums : sois le premier à compléter une collection pour gagner son titre unique et son badge, à toi seul pour toujours (Marvel MCU → « Avenger »). 83 titres à prendre, dans Succès → Succès d’albums.',
           '🛒 Et aussi : marché refait, enchères, profils plus nets, nouvelles notifications (détail juste en dessous).',

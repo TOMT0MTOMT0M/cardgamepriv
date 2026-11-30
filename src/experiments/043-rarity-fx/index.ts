@@ -142,7 +142,7 @@ export default function create(): Experiment {
       /** photo pleine (Bébous, KCDQ) : pas de sujet détouré, c'est la photo entière qu'il faut protéger */
       const photo = !!cd.photo;
       const rar = rarity(ctx.rarity);
-      const back = ctx.bag.add(generateBackArt(undefined, L.art));
+      const back = ctx.bag.add(generateBackArt(L.art));
       const backMat = createBackMaterial(back);
       const edgeMat = createEdgeMaterial();
       built.push(backMat, edgeMat);
