@@ -36,10 +36,10 @@ BASE = 7708
 # d'étoiles ; les 4 promotions 6★ de Patch-sport-v1 (Dupont, Inoue, Nakamura, Pogačar) suivent aussi le nouveau tri. Cartes déjà tombées :
 # migrations:resyncRarities + resyncRaritiesOpen à la mise en ligne.
 # (11/11) Patch-sport-v3-ajouts.xlsx : rééquilibrage (6★ ≈ 5 %) — 45 joueurs de Ligue 1 en 1★–3★ (N° 7987 → 8031)
-PATCHES = ['Patch-sport-v1.xlsx', 'Patch-sport-v2-tri.xlsx', 'Patch-sport-v3-ajouts.xlsx', 'Patch-sport-v4-ajouts-30-11.xlsx']
+PATCHES = ['Patch-sport-v1.xlsx', 'Patch-sport-v2-tri.xlsx', 'Patch-sport-v3-ajouts.xlsx', 'Patch-sport-v4-ajouts-30-11.xlsx', 'Patch-sport-v5-ajouts-30-11.xlsx']
 TOTAL = 8031
 # (v2.1.51) lot 2 Foot : numéros APRÈS la couche Etoiles (8032 → 8262 = ses ajouts Sport, numérotés à la suite de TOTAL par themesCore)
-LATER = range(8263, 8358)
+LATER = range(8263, 8564)
 
 # groupe d'affichage → (libellé, sous-thèmes dans l'ordre d'affichage). Chaque sous-thème reste un vrai sous-thème
 # (filtres, contrats, libellé imprimé en grand sur la carte) ; le groupe ne sert qu'à l'affichage (boutique, albums).

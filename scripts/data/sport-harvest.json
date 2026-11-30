@@ -77,6 +77,12 @@
 "src": "reillustre:spt-a-j-styles.jpg",
 "t": 1796004534
 },
+"spt-a-ja-wilson": {
+"art": "c",
+"file": "a-ja-wilson.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-a-p-mccoy": {
 "art": "c",
 "file": "a-p-mccoy.jpg",
@@ -142,6 +148,12 @@
 "file": "aaron-ramsey.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664359
+},
+"spt-aaron-smith": {
+"art": "c",
+"file": "aaron-smith.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-ab-de-villiers": {
 "art": "c",
@@ -1319,6 +1331,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665890
 },
+"spt-alexander-albon": {
+"art": "c",
+"file": "alexander-albon.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-alexander-bolshunov": {
 "art": "c",
 "file": "alexander-bolshunov.jpg",
@@ -1385,11 +1403,23 @@
 "src": "commons.wikimedia.org",
 "t": 1793663512
 },
+"spt-alexander-volkanovski": {
+"art": "c",
+"file": "alexander-volkanovski.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-alexander-wurz": {
 "art": "c",
 "file": "alexander-wurz.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793666236
+},
+"spt-alexander-zverev": {
+"art": "c",
+"file": "alexander-zverev.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-alexandra-dascalu": {
 "art": "c",
@@ -1492,6 +1522,12 @@
 "file": "alexandre-ruiz.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664474
+},
+"spt-alexandre-sarr": {
+"art": "c",
+"file": "alexandre-sarr.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-alexandre-vinokourov": {
 "art": "c",
@@ -1727,6 +1763,12 @@
 "src": "fill:wikipedia:fr:Aliou Cissé",
 "t": 1793768962
 },
+"spt-alireza-firouzja": {
+"art": "c",
+"file": "alireza-firouzja.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-alison-cerutti": {
 "art": "c",
 "file": "alison-cerutti.jpg",
@@ -1876,6 +1918,12 @@
 "file": "alou-diarra.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663660
+},
+"spt-alperen-sengun": {
+"art": "c",
+"file": "alperen-sengun.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-alpha54": {
 "art": "c",
@@ -2122,6 +2170,12 @@
 "file": "amy-rodriguez.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664274
+},
+"spt-an-se-young": {
+"art": "c",
+"file": "an-se-young.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-ana": {
 "art": "c",
@@ -2663,6 +2717,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793666122
 },
+"spt-andrey-rublev": {
+"art": "c",
+"file": "andrey-rublev.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-andrija-prlainovic": {
 "art": "c",
 "file": "andrija-prlainovic.jpg",
@@ -2824,6 +2884,12 @@
 "file": "angel-mccoughtry.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664735
+},
+"spt-angel-reese": {
+"art": "c",
+"file": "angel-reese.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-angela-eiter": {
 "art": "c",
@@ -3179,6 +3245,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662865
 },
+"spt-anthony-edwards": {
+"art": "c",
+"file": "anthony-edwards.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-anthony-forde": {
 "art": "c",
 "file": "anthony-forde.jpg",
@@ -3521,6 +3593,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665898
 },
+"spt-ardie-savea": {
+"art": "c",
+"file": "ardie-savea.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-ardiis": {
 "art": "c",
 "file": "ardiis.jpg",
@@ -3562,6 +3640,12 @@
 "file": "aries-merritt.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665579
+},
+"spt-arizona-cardinals": {
+"art": "i",
+"file": "arizona-cardinals.png",
+"src": "lot4-sport",
+"t": 1796051172
 },
 "spt-arizona-diamondbacks": {
 "art": "i",
@@ -3731,6 +3815,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664789
 },
+"spt-arthur-ashe": {
+"art": "c",
+"file": "arthur-ashe.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-arthur-beetson": {
 "art": "c",
 "file": "arthur-beetson.jpg",
@@ -3742,6 +3832,12 @@
 "file": "",
 "src": "wiki-non",
 "t": 1793666290
+},
+"spt-arthur-fils": {
+"art": "c",
+"file": "arthur-fils.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-arthur-gould": {
 "art": "c",
@@ -3814,6 +3910,12 @@
 "file": "arwind-santos.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664736
+},
+"spt-aryna-sabalenka": {
+"art": "c",
+"file": "aryna-sabalenka.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-as-monaco-basket": {
 "art": "i",
@@ -4031,6 +4133,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664727
 },
+"spt-atlanta-falcons": {
+"art": "i",
+"file": "atlanta-falcons.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-atlanta-hawks": {
 "art": "i",
 "file": "atlanta-hawks.png",
@@ -4156,6 +4264,12 @@
 "file": "austin-aries.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664878
+},
+"spt-auston-matthews": {
+"art": "c",
+"file": "auston-matthews.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-autimatic": {
 "art": "c",
@@ -4433,6 +4547,18 @@
 "src": "en.wikipedia.org",
 "t": 1793664002
 },
+"spt-baltimore-ravens": {
+"art": "i",
+"file": "baltimore-ravens.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
+"spt-bam-adebayo": {
+"art": "c",
+"file": "bam-adebayo.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-bam-bam-bigelow": {
 "art": "c",
 "file": "bam-bam-bigelow.jpg",
@@ -4552,6 +4678,12 @@
 "file": "barry-nicholson.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664349
+},
+"spt-barry-sheene": {
+"art": "c",
+"file": "barry-sheene.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-barry-windham": {
 "art": "c",
@@ -4763,6 +4895,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663557
 },
+"spt-ben-shelton": {
+"art": "c",
+"file": "ben-shelton.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-ben-simmons": {
 "art": "c",
 "file": "ben-simmons.jpg",
@@ -4954,6 +5092,12 @@
 "file": "benoit-pedretti.jpg",
 "src": "fr:Benoît Pedretti",
 "t": 1793667137
+},
+"spt-benoit-saint-denis": {
+"art": "c",
+"file": "benoit-saint-denis.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-benoit-vaugrenard": {
 "art": "c",
@@ -5231,6 +5375,12 @@
 "src": "reillustre:big show catch.jpg",
 "t": 1795181598
 },
+"spt-bilal-coulibaly": {
+"art": "c",
+"file": "bilal-coulibaly.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-bilel-mohsni": {
 "art": "c",
 "file": "bilel-mohsni.jpg",
@@ -5428,6 +5578,12 @@
 "file": "bjorn-bergmann-sigurarson.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663661
+},
+"spt-bjorn-borg": {
+"art": "c",
+"file": "bjorn-borg.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-bjorn-daehlie": {
 "art": "c",
@@ -5830,6 +5986,12 @@
 "file": "borg-warner-trophy.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666589
+},
+"spt-boris-becker": {
+"art": "c",
+"file": "boris-becker.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-boris-diaw": {
 "art": "c",
@@ -6467,6 +6629,12 @@
 "src": "wiki-non",
 "t": 1793664947
 },
+"spt-bryson-dechambeau": {
+"art": "c",
+"file": "bryson-dechambeau.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-buakaw-banchamek": {
 "art": "c",
 "file": "buakaw-banchamek.jpg",
@@ -6484,6 +6652,12 @@
 "file": "bubba-watson.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664410
+},
+"spt-buffalo-bills": {
+"art": "i",
+"file": "buffalo-bills.png",
+"src": "lot4-sport",
+"t": 1796051172
 },
 "spt-buffalo-sabres": {
 "art": "i",
@@ -6593,6 +6767,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664234
 },
+"spt-cade-cunningham": {
+"art": "c",
+"file": "cade-cunningham.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-cadel-evans": {
 "art": "c",
 "file": "cadel-evans.jpg",
@@ -6604,6 +6784,12 @@
 "file": "cadian.jpg",
 "src": "liquipedia.net",
 "t": 1793664904
+},
+"spt-caeleb-dressel": {
+"art": "c",
+"file": "caeleb-dressel.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-cafu": {
 "art": "c",
@@ -6628,6 +6814,12 @@
 "file": "cain-velasquez.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664446
+},
+"spt-caitlin-clark": {
+"art": "c",
+"file": "caitlin-clark.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-caitlyn-jenner": {
 "art": "c",
@@ -6989,6 +7181,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665900
 },
+"spt-carlos-alcaraz": {
+"art": "c",
+"file": "carlos-alcaraz.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-carlos-arroyo": {
 "art": "c",
 "file": "carlos-arroyo.jpg",
@@ -7205,6 +7403,12 @@
 "src": "upload.wikimedia.org",
 "t": 1794352604
 },
+"spt-carolina-panthers": {
+"art": "i",
+"file": "carolina-panthers.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-caroline-drouin": {
 "art": "c",
 "file": "caroline-drouin.jpg",
@@ -7276,6 +7480,12 @@
 "file": "cash-asmussen.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664434
+},
+"spt-casper-ruud": {
+"art": "c",
+"file": "casper-ruud.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-cassandre-beaugrand": {
 "art": "c",
@@ -7402,6 +7612,12 @@
 "file": "cedric-charlier.jpg",
 "src": "kimi-web-img.kimi.ai",
 "t": 1793663246
+},
+"spt-cedric-doumbe": {
+"art": "c",
+"file": "cedric-doumbe.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-cedric-heymans": {
 "art": "c",
@@ -8033,11 +8249,23 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665166
 },
+"spt-charles-leclerc": {
+"art": "c",
+"file": "charles-leclerc.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-charles-oliveira": {
 "art": "c",
 "file": "charles-oliveira.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665237
+},
+"spt-charles-ollivon": {
+"art": "c",
+"file": "charles-ollivon.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-charles-weibel": {
 "art": "c",
@@ -8206,6 +8434,18 @@
 "file": "cheslin-kolbe.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666453
+},
+"spt-chet-holmgren": {
+"art": "c",
+"file": "chet-holmgren.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
+"spt-chicago-bears": {
+"art": "i",
+"file": "chicago-bears.png",
+"src": "lot4-sport",
+"t": 1796051171
 },
 "spt-chicago-blackhawks": {
 "art": "i",
@@ -8891,6 +9131,12 @@
 "src": "wiki-non",
 "t": 1793666334
 },
+"spt-cincinnati-bengals": {
+"art": "i",
+"file": "cincinnati-bengals.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-cincinnati-reds": {
 "art": "i",
 "file": "cincinnati-reds.png",
@@ -8968,6 +9214,12 @@
 "file": "ciro-immobile.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793666077
+},
+"spt-ciryl-gane": {
+"art": "c",
+"file": "ciryl-gane.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-citroen-racing": {
 "art": "i",
@@ -9227,6 +9479,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666065
 },
+"spt-cleveland-browns": {
+"art": "i",
+"file": "cleveland-browns.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-cleveland-cavaliers": {
 "art": "i",
 "file": "cleveland-cavaliers.png",
@@ -9395,6 +9653,12 @@
 "src": "kimi-web-img.kimi.ai",
 "t": 1793663278
 },
+"spt-coco-gauff": {
+"art": "c",
+"file": "coco-gauff.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-cody-rhodes": {
 "art": "c",
 "file": "cody-rhodes.jpg",
@@ -9479,6 +9743,12 @@
 "src": "fr:Coline Mattel",
 "t": 1793667131
 },
+"spt-collin-morikawa": {
+"art": "c",
+"file": "collin-morikawa.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-colorado-avalanche": {
 "art": "i",
 "file": "colorado-avalanche.png",
@@ -9526,6 +9796,12 @@
 "file": "connor-lade.jpg",
 "src": "fr:Connor Lade",
 "t": 1793667183
+},
+"spt-connor-mcdavid": {
+"art": "c",
+"file": "connor-mcdavid.jpg",
+"src": "lot4-sport",
+"t": 1796051173
 },
 "spt-connor-pain": {
 "art": "c",
@@ -9581,6 +9857,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664512
 },
+"spt-cooper-flagg": {
+"art": "c",
+"file": "cooper-flagg.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-copa-america": {
 "art": "i",
 "file": "copa-america.png",
@@ -9628,6 +9910,12 @@
 "file": "corentin-ermenault.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663303
+},
+"spt-corentin-moutet": {
+"art": "c",
+"file": "corentin-moutet.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-corentin-tolisso": {
 "art": "c",
@@ -10145,6 +10433,12 @@
 "src": "fr:Cynthia Cooper",
 "t": 1793667372
 },
+"spt-cyril-baille": {
+"art": "c",
+"file": "cyril-baille.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-cyril-dumoulin": {
 "art": "c",
 "file": "cyril-dumoulin.jpg",
@@ -10240,6 +10534,12 @@
 "file": "dalilah-muhammad.jpg",
 "src": "fr:Dalilah Muhammad",
 "t": 1793667373
+},
+"spt-dallas-cowboys": {
+"art": "i",
+"file": "dallas-cowboys.png",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-dallas-mavericks": {
 "art": "i",
@@ -10618,6 +10918,12 @@
 "file": "danielle-van-de-donk.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663543
+},
+"spt-daniil-medvedev": {
+"art": "c",
+"file": "daniil-medvedev.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-danila-izotov": {
 "art": "c",
@@ -11117,6 +11423,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666459
 },
+"spt-david-popovici": {
+"art": "c",
+"file": "david-popovici.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-david-price": {
 "art": "c",
 "file": "david-price.jpg",
@@ -11567,6 +11879,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666234
 },
+"spt-denver-broncos": {
+"art": "i",
+"file": "denver-broncos.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
 "spt-denver-nuggets": {
 "art": "i",
 "file": "denver-nuggets.png",
@@ -11693,6 +12011,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665662
 },
+"spt-detroit-lions": {
+"art": "i",
+"file": "detroit-lions.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
 "spt-detroit-pistons": {
 "art": "i",
 "file": "detroit-pistons.png",
@@ -11777,6 +12101,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664275
 },
+"spt-dick-fosbury": {
+"art": "c",
+"file": "dick-fosbury.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-dida": {
 "art": "",
 "file": "",
@@ -11830,6 +12160,12 @@
 "file": "didier-olle-nicolle.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665906
+},
+"spt-didier-pironi": {
+"art": "c",
+"file": "didier-pironi.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-didier-roustan": {
 "art": "",
@@ -12184,6 +12520,12 @@
 "file": "dominic-dale.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665735
+},
+"spt-dominic-thiem": {
+"art": "c",
+"file": "dominic-thiem.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-dominik-greif": {
 "art": "c",
@@ -12713,6 +13055,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662837
 },
+"spt-eben-etzebeth": {
+"art": "c",
+"file": "eben-etzebeth.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-ecaterina-stahl-iencic": {
 "art": "c",
 "file": "ecaterina-stahl-iencic.jpg",
@@ -13096,6 +13444,12 @@
 "file": "elena-quirici.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664438
+},
+"spt-elena-rybakina": {
+"art": "c",
+"file": "elena-rybakina.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-elena-vesnina": {
 "art": "c",
@@ -13481,6 +13835,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666566
 },
+"spt-emilien-jacquelin": {
+"art": "c",
+"file": "emilien-jacquelin.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-emilio-sanchez": {
 "art": "c",
 "file": "emilio-sanchez.jpg",
@@ -13529,6 +13889,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665805
 },
+"spt-emma-raducanu": {
+"art": "c",
+"file": "emma-raducanu.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-emmanuel-adebayor": {
 "art": "c",
 "file": "emmanuel-adebayor.jpg",
@@ -13540,6 +13906,12 @@
 "file": "emmanuel-collard.jpg",
 "src": "fr:Emmanuel Collard",
 "t": 1793667193
+},
+"spt-emmanuel-meafou": {
+"art": "c",
+"file": "emmanuel-meafou.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-emmanuel-okwi": {
 "art": "",
@@ -14531,6 +14903,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793666504
 },
+"spt-eric-perrot": {
+"art": "c",
+"file": "eric-perrot.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-eric-young": {
 "art": "c",
 "file": "eric-young.jpg",
@@ -14686,6 +15064,12 @@
 "file": "esteban-chaves.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664903
+},
+"spt-esteban-ocon": {
+"art": "c",
+"file": "esteban-ocon.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-estella-warren": {
 "art": "c",
@@ -15425,6 +15809,12 @@
 "src": "lot2-foot",
 "t": 1796045769
 },
+"spt-fedor-emelianenko": {
+"art": "c",
+"file": "fedor-emelianenko.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-felice-gimondi": {
 "art": "c",
 "file": "felice-gimondi.jpg",
@@ -15748,6 +16138,12 @@
 "file": "finn-balor.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664195
+},
+"spt-finn-russell": {
+"art": "c",
+"file": "finn-russell.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-fiona-ferro": {
 "art": "c",
@@ -16205,6 +16601,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665508
 },
+"spt-francis-ngannou": {
+"art": "c",
+"file": "francis-ngannou.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-francis-obikwelu": {
 "art": "c",
 "file": "francis-obikwelu.jpg",
@@ -16301,6 +16703,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665125
 },
+"spt-franco-colapinto": {
+"art": "c",
+"file": "franco-colapinto.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-franco-mastantuono": {
 "art": "c",
 "file": "franco-mastantuono.jpg",
@@ -16324,6 +16732,18 @@
 "file": "francois-andre-danican-philidor.jpg",
 "src": "fr:François-André Danican Philidor",
 "t": 1793667165
+},
+"spt-francois-cevert": {
+"art": "c",
+"file": "francois-cevert.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
+"spt-francois-cros": {
+"art": "c",
+"file": "francois-cros.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-francois-duval": {
 "art": "c",
@@ -17345,6 +17765,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666460
 },
+"spt-george-russell": {
+"art": "c",
+"file": "george-russell.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-george-smith": {
 "art": "c",
 "file": "george-smith.jpg",
@@ -17735,6 +18161,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664557
 },
+"spt-gilles-villeneuve": {
+"art": "c",
+"file": "gilles-villeneuve.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-gilles-yapi-yapo": {
 "art": "c",
 "file": "gilles-yapi-yapo.jpg",
@@ -17776,6 +18208,12 @@
 "file": "giorgio-rocca.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666542
+},
+"spt-giovanni-mpetshi-perricard": {
+"art": "c",
+"file": "giovanni-mpetshi-perricard.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-giovanni-trapattoni": {
 "art": "c",
@@ -18101,6 +18539,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793664018
 },
+"spt-green-bay-packers": {
+"art": "i",
+"file": "green-bay-packers.png",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-greg-hancock": {
 "art": "c",
 "file": "greg-hancock.jpg",
@@ -18202,6 +18646,12 @@
 "file": "gregorio-paltrinieri.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664471
+},
+"spt-gregory-alldritt": {
+"art": "c",
+"file": "gregory-alldritt.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-gregory-anquetil": {
 "art": "c",
@@ -18305,6 +18755,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666255
 },
+"spt-guerschon-yabusele": {
+"art": "c",
+"file": "guerschon-yabusele.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-guilhem-guirado": {
 "art": "c",
 "file": "guilhem-guirado.jpg",
@@ -18383,11 +18839,23 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664171
 },
+"spt-guillermo-vilas": {
+"art": "c",
+"file": "guillermo-vilas.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-gujon-valur-sigursson": {
 "art": "c",
 "file": "gujon-valur-sigursson.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663705
+},
+"spt-gukesh-dommaraju": {
+"art": "c",
+"file": "gukesh-dommaraju.jpg",
+"src": "lot4-sport",
+"t": 1796051175
 },
 "spt-gumayusi": {
 "art": "c",
@@ -18424,6 +18892,12 @@
 "file": "gustavo-gomez.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663676
+},
+"spt-gustavo-kuerten": {
+"art": "c",
+"file": "gustavo-kuerten.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-guus-hiddink": {
 "art": "c",
@@ -19019,6 +19493,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662814
 },
+"spt-henri-leconte": {
+"art": "c",
+"file": "henri-leconte.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-henri-michel": {
 "art": "c",
 "file": "henri-michel.jpg",
@@ -19193,6 +19673,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666552
 },
+"spt-hifumi-abe": {
+"art": "c",
+"file": "hifumi-abe.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-highlanders": {
 "art": "i",
 "file": "highlanders.png",
@@ -19295,6 +19781,12 @@
 "src": "fill:tom:dossier",
 "t": 1793914165
 },
+"spt-holger-rune": {
+"art": "c",
+"file": "holger-rune.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-holly-holm": {
 "art": "c",
 "file": "holly-holm.jpg",
@@ -19373,6 +19865,12 @@
 "src": "en.wikipedia.org",
 "t": 1793663457
 },
+"spt-houston-texans": {
+"art": "i",
+"file": "houston-texans.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-howard-morenz": {
 "art": "c",
 "file": "howard-morenz.jpg",
@@ -19420,6 +19918,12 @@
 "file": "hugo-broos.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664278
+},
+"spt-hugo-calderano": {
+"art": "c",
+"file": "hugo-calderano.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-hugo-ekitike": {
 "art": "c",
@@ -19655,6 +20159,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662992
 },
+"spt-iga-swiatek": {
+"art": "c",
+"file": "iga-swiatek.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-igli-tare": {
 "art": "c",
 "file": "igli-tare.jpg",
@@ -19721,6 +20231,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664446
 },
+"spt-ilia-topuria": {
+"art": "c",
+"file": "ilia-topuria.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-iliana-rupert": {
 "art": "c",
 "file": "iliana-rupert.jpg",
@@ -19732,6 +20248,12 @@
 "file": "ilias-iliadis.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663276
+},
+"spt-ilie-nastase": {
+"art": "c",
+"file": "ilie-nastase.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-ilijan-micanski": {
 "art": "c",
@@ -19828,6 +20350,12 @@
 "file": "indianapolis-500.png",
 "src": "commons.wikimedia.org",
 "t": 1793663405
+},
+"spt-indianapolis-colts": {
+"art": "i",
+"file": "indianapolis-colts.png",
+"src": "lot4-sport",
+"t": 1796051173
 },
 "spt-indianapolis-motor-speedway": {
 "art": "i",
@@ -20039,6 +20567,12 @@
 "src": "fr:Isabelle Yacoubou",
 "t": 1793667441
 },
+"spt-isack-hadjar": {
+"art": "c",
+"file": "isack-hadjar.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-isaiah-thomas": {
 "art": "c",
 "file": "isaiah-thomas.jpg",
@@ -20062,6 +20596,12 @@
 "file": "islam-el-shehaby.jpg",
 "src": "fr:Islam El Shehaby",
 "t": 1793667430
+},
+"spt-islam-makhachev": {
+"art": "c",
+"file": "islam-makhachev.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-islam-slimani": {
 "art": "c",
@@ -20363,6 +20903,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665666
 },
+"spt-ja-morant": {
+"art": "c",
+"file": "ja-morant.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-jabari-parker": {
 "art": "c",
 "file": "jabari-parker.jpg",
@@ -20386,6 +20932,12 @@
 "file": "jack-dempsey.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793662735
+},
+"spt-jack-draper": {
+"art": "c",
+"file": "jack-draper.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-jack-gibson": {
 "art": "",
@@ -20482,6 +21034,12 @@
 "file": "jackson-richardson.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793662802
+},
+"spt-jacksonville-jaguars": {
+"art": "i",
+"file": "jacksonville-jaguars.png",
+"src": "lot4-sport",
+"t": 1796051173
 },
 "spt-jacky-ickx": {
 "art": "c",
@@ -20633,6 +21191,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663513
 },
+"spt-jakob-ingebrigtsen": {
+"art": "c",
+"file": "jakob-ingebrigtsen.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-jakob-schubert": {
 "art": "c",
 "file": "jakob-schubert.jpg",
@@ -20662,6 +21226,12 @@
 "file": "jakub-swierczok.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664323
+},
+"spt-jalen-brunson": {
+"art": "c",
+"file": "jalen-brunson.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-jalen-rose": {
 "art": "c",
@@ -20764,6 +21334,12 @@
 "file": "",
 "src": "wiki-non",
 "t": 1793665445
+},
+"spt-james-hunt": {
+"art": "c",
+"file": "james-hunt.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-james-j-braddock": {
 "art": "c",
@@ -21041,6 +21617,12 @@
 "src": "liquipedia.net",
 "t": 1794352607
 },
+"spt-jannik-sinner": {
+"art": "c",
+"file": "jannik-sinner.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-jannisz": {
 "art": "c",
 "file": "jannisz.jpg",
@@ -21106,6 +21688,12 @@
 "file": "jasey-jay-anderson.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664523
+},
+"spt-jasmine-paolini": {
+"art": "c",
+"file": "jasmine-paolini.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-jason-acuna": {
 "art": "c",
@@ -21286,6 +21874,12 @@
 "file": "jay-o-shea.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663039
+},
+"spt-jaylen-brown": {
+"art": "c",
+"file": "jaylen-brown.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-jayson-tatum": {
 "art": "c",
@@ -22163,6 +22757,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665506
 },
+"spt-jessica-pegula": {
+"art": "c",
+"file": "jessica-pegula.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-jessicah-schipper": {
 "art": "",
 "file": "",
@@ -22396,6 +22996,12 @@
 "file": "jimmy-connors.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666559
+},
+"spt-jimmy-gressier": {
+"art": "c",
+"file": "jimmy-gressier.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-jimmy-ockford": {
 "art": "",
@@ -22709,6 +23315,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663454
 },
+"spt-joan-benjamin-gaba": {
+"art": "c",
+"file": "joan-benjamin-gaba.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-joan-canellas": {
 "art": "c",
 "file": "joan-canellas.jpg",
@@ -22786,6 +23398,12 @@
 "file": "jochen-mass.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793665165
+},
+"spt-jochen-rindt": {
+"art": "c",
+"file": "jochen-rindt.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-jody-craddock": {
 "art": "c",
@@ -22930,6 +23548,12 @@
 "file": "joel-de-rosnay.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663348
+},
+"spt-joel-embiid": {
+"art": "c",
+"file": "joel-embiid.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-joel-gonzalez": {
 "art": "c",
@@ -23357,6 +23981,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664184
 },
+"spt-jon-rahm": {
+"art": "c",
+"file": "jon-rahm.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-jonah-lomu": {
 "art": "c",
 "file": "jonah-lomu.jpg",
@@ -23392,6 +24022,12 @@
 "file": "jonas-valanciunas.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793664031
+},
+"spt-jonas-vingegaard": {
+"art": "c",
+"file": "jonas-vingegaard.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-jonathan-barnett": {
 "art": "",
@@ -23597,6 +24233,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666347
 },
+"spt-jorge-martin-athlete": {
+"art": "c",
+"file": "jorge-martin-athlete.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-jorge-masvidal": {
 "art": "c",
 "file": "jorge-masvidal.jpg",
@@ -23746,6 +24388,12 @@
 "file": "joseph-thornton.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665232
+},
+"spt-josh-allen": {
+"art": "c",
+"file": "josh-allen.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-josh-barnett": {
 "art": "c",
@@ -23975,6 +24623,12 @@
 "src": "fr:Juan Sebastián Verón",
 "t": 1793667469
 },
+"spt-juan-soto": {
+"art": "c",
+"file": "juan-soto.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-judd-trump": {
 "art": "c",
 "file": "judd-trump.jpg",
@@ -24022,6 +24676,12 @@
 "file": "julen-aguinagalde.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664433
+},
+"spt-jules-bianchi": {
+"art": "c",
+"file": "jules-bianchi.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-jules-cluzel": {
 "art": "c",
@@ -24190,6 +24850,12 @@
 "file": "julien-lizeroux.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665451
+},
+"spt-julien-marchand": {
+"art": "c",
+"file": "julien-marchand.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-julien-sicot": {
 "art": "",
@@ -24382,6 +25048,12 @@
 "file": "justin-braun.jpg",
 "src": "fill:thesportsdb:34154766",
 "t": 1793771508
+},
+"spt-justin-gaethje": {
+"art": "c",
+"file": "justin-gaethje.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-justin-gatlin": {
 "art": "c",
@@ -24593,11 +25265,23 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666542
 },
+"spt-kalle-rovanpera": {
+"art": "c",
+"file": "kalle-rovanpera.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-kalman-markovits": {
 "art": "c",
 "file": "kalman-markovits.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665534
+},
+"spt-kamaru-usman": {
+"art": "c",
+"file": "kamaru-usman.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-kami": {
 "art": "c",
@@ -24634,6 +25318,12 @@
 "file": "kane.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793662738
+},
+"spt-kansas-city-chiefs": {
+"art": "i",
+"file": "kansas-city-chiefs.png",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-kansas-city-royals": {
 "art": "i",
@@ -25012,6 +25702,12 @@
 "file": "kayla-harrison.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664447
+},
+"spt-kaylia-nemour": {
+"art": "c",
+"file": "kaylia-nemour.jpg",
+"src": "lot4-sport",
+"t": 1796051175
 },
 "spt-kayode-odejayi": {
 "art": "c",
@@ -25421,6 +26117,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663457
 },
+"spt-kevin-magnussen": {
+"art": "c",
+"file": "kevin-magnussen.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-kevin-malbec": {
 "art": "",
 "file": "",
@@ -25552,6 +26254,12 @@
 "file": "khaleem-hyland.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664299
+},
+"spt-khamzat-chimaev": {
+"art": "c",
+"file": "khamzat-chimaev.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-khan": {
 "art": "c",
@@ -25702,6 +26410,12 @@
 "file": "kimenzan-tanigoro.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666551
+},
+"spt-kimi-antonelli": {
+"art": "c",
+"file": "kimi-antonelli.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-kimi-raikkonen": {
 "art": "c",
@@ -26345,6 +27059,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664988
 },
+"spt-lamar-jackson": {
+"art": "c",
+"file": "lamar-jackson.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-lamar-neagle": {
 "art": "c",
 "file": "lamar-neagle.jpg",
@@ -26362,6 +27082,12 @@
 "file": "lamarcus-aldridge.jpg",
 "src": "fr:LaMarcus Aldridge",
 "t": 1793667174
+},
+"spt-lamelo-ball": {
+"art": "c",
+"file": "lamelo-ball.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-lamine-kone": {
 "art": "c",
@@ -26386,6 +27112,18 @@
 "file": "lance-storm.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665758
+},
+"spt-lance-stroll": {
+"art": "c",
+"file": "lance-stroll.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
+"spt-lando-norris": {
+"art": "c",
+"file": "lando-norris.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-landon-donovan": {
 "art": "c",
@@ -26500,6 +27238,12 @@
 "file": "lars-frolander.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664483
+},
+"spt-las-vegas-raiders": {
+"art": "i",
+"file": "las-vegas-raiders.png",
+"src": "lot4-sport",
+"t": 1796051171
 },
 "spt-lasha-shavdatuashvili": {
 "art": "c",
@@ -26813,6 +27557,12 @@
 "src": "fr:Lawrence Dallaglio",
 "t": 1793667261
 },
+"spt-lawrence-taylor": {
+"art": "c",
+"file": "lawrence-taylor.jpg",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-layvin-kurzawa": {
 "art": "c",
 "file": "layvin-kurzawa.jpg",
@@ -27076,6 +27826,18 @@
 "file": "",
 "src": "wiki-non",
 "t": 1793664815
+},
+"spt-leon-draisaitl": {
+"art": "c",
+"file": "leon-draisaitl.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
+"spt-leon-marchand": {
+"art": "c",
+"file": "leon-marchand.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-leon-spinks": {
 "art": "c",
@@ -27617,6 +28379,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666284
 },
+"spt-lois-boisson": {
+"art": "c",
+"file": "lois-boisson.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-lois-openda": {
 "art": "c",
 "file": "lois-openda.jpg",
@@ -27695,6 +28463,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665631
 },
+"spt-los-angeles-chargers": {
+"art": "i",
+"file": "los-angeles-chargers.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-los-angeles-clippers": {
 "art": "i",
 "file": "los-angeles-clippers.png",
@@ -27718,6 +28492,12 @@
 "file": "los-angeles-lakers.png",
 "src": "commons.wikimedia.org",
 "t": 1793662942
+},
+"spt-los-angeles-rams": {
+"art": "i",
+"file": "los-angeles-rams.png",
+"src": "lot4-sport",
+"t": 1796051172
 },
 "spt-losc-lille": {
 "art": "i",
@@ -27773,6 +28553,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793666777
 },
+"spt-lou-jeanmonnot": {
+"art": "c",
+"file": "lou-jeanmonnot.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-lou-thesz": {
 "art": "c",
 "file": "lou-thesz.jpg",
@@ -27796,6 +28582,12 @@
 "file": "louis-amedee-de-savoie.jpg",
 "src": "fill:wikipedia:fr:Louis-Amédée de Savoie",
 "t": 1793768962
+},
+"spt-louis-bielle-biarrey": {
+"art": "c",
+"file": "louis-bielle-biarrey.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-louis-chiron": {
 "art": "c",
@@ -27976,6 +28768,12 @@
 "file": "lucas-ocampos.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793665080
+},
+"spt-lucas-pouille": {
+"art": "c",
+"file": "lucas-pouille.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-lucho-gonzalez": {
 "art": "c",
@@ -28432,6 +29230,12 @@
 "file": "ma-lin.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665502
+},
+"spt-ma-long": {
+"art": "c",
+"file": "ma-long.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-maccabi-tel-aviv": {
 "art": "i",
@@ -29140,6 +29944,12 @@
 "file": "marcel-thil.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664816
+},
+"spt-marcell-jacobs": {
+"art": "c",
+"file": "marcell-jacobs.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-marcello-bertinetti": {
 "art": "c",
@@ -30071,6 +30881,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665594
 },
+"spt-maro-itoje": {
+"art": "c",
+"file": "maro-itoje.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-maro-jokovic": {
 "art": "c",
 "file": "maro-jokovic.jpg",
@@ -30545,6 +31361,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662862
 },
+"spt-mathias-gidsel": {
+"art": "c",
+"file": "mathias-gidsel.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-mathieu-bastareaud": {
 "art": "c",
 "file": "mathieu-bastareaud.jpg",
@@ -30634,6 +31456,12 @@
 "file": "mats-sundin.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793666293
+},
+"spt-mats-wilander": {
+"art": "c",
+"file": "mats-wilander.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-matt-barnes": {
 "art": "c",
@@ -30796,6 +31624,12 @@
 "file": "matthias-mayer.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664521
+},
+"spt-matthieu-jalibert": {
+"art": "c",
+"file": "matthieu-jalibert.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-matthijs-de-ligt": {
 "art": "c",
@@ -30971,6 +31805,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664183
 },
+"spt-max-holloway": {
+"art": "c",
+"file": "max-holloway.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-max-mirnyi": {
 "art": "c",
 "file": "max-mirnyi.jpg",
@@ -31025,11 +31865,23 @@
 "src": "upload.wikimedia.org",
 "t": 1793666086
 },
+"spt-maxime-grousset": {
+"art": "c",
+"file": "maxime-grousset.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-maxime-guyon": {
 "art": "c",
 "file": "maxime-guyon.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793665233
+},
+"spt-maxime-lucu": {
+"art": "c",
+"file": "maxime-lucu.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-maxime-machenaud": {
 "art": "c",
@@ -31354,6 +32206,12 @@
 "file": "mia-hamm.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663005
+},
+"spt-miami-dolphins": {
+"art": "i",
+"file": "miami-dolphins.png",
+"src": "lot4-sport",
+"t": 1796051171
 },
 "spt-miami-heat": {
 "art": "i",
@@ -32207,6 +33065,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663246
 },
+"spt-mike-trout": {
+"art": "c",
+"file": "mike-trout.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-mike-tyson": {
 "art": "c",
 "file": "mike-tyson.jpg",
@@ -32489,6 +33353,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664731
 },
+"spt-minnesota-vikings": {
+"art": "i",
+"file": "minnesota-vikings.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
 "spt-minnesota-wild": {
 "art": "i",
 "file": "minnesota-wild.png",
@@ -32590,6 +33460,12 @@
 "file": "miroslav-raduljica.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665677
+},
+"spt-mirra-andreeva": {
+"art": "c",
+"file": "mirra-andreeva.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-misaki-doi": {
 "art": "c",
@@ -32969,6 +33845,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664879
 },
+"spt-mookie-betts": {
+"art": "c",
+"file": "mookie-betts.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-moose": {
 "art": "c",
 "file": "moose.jpg",
@@ -33347,6 +34229,12 @@
 "src": "fill:thesportsdb:34160772",
 "t": 1793771509
 },
+"spt-naomi-osaka": {
+"art": "c",
+"file": "naomi-osaka.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-naoya-inoue": {
 "art": "c",
 "file": "naoya-inoue.jpg",
@@ -33394,6 +34282,12 @@
 "file": "nasser-al-khelaifi.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665331
+},
+"spt-nassourdine-imavov": {
+"art": "c",
+"file": "nassourdine-imavov.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-nastasia-noens": {
 "art": "c",
@@ -33551,6 +34445,12 @@
 "src": "fr:Nathan Hines",
 "t": 1793667531
 },
+"spt-nathan-mackinnon": {
+"art": "c",
+"file": "nathan-mackinnon.jpg",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-nats": {
 "art": "c",
 "file": "nats.jpg",
@@ -33653,6 +34553,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662752
 },
+"spt-nelson-piquet": {
+"art": "c",
+"file": "nelson-piquet.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-nelson-semedo": {
 "art": "c",
 "file": "nelson-semedo.jpg",
@@ -33737,6 +34643,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665459
 },
+"spt-new-england-patriots": {
+"art": "i",
+"file": "new-england-patriots.png",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-new-jersey-devils": {
 "art": "i",
 "file": "new-jersey-devils.png",
@@ -33749,11 +34661,29 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664768
 },
+"spt-new-orleans-saints": {
+"art": "i",
+"file": "new-orleans-saints.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
+"spt-new-york-giants": {
+"art": "i",
+"file": "new-york-giants.png",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-new-york-islanders": {
 "art": "i",
 "file": "new-york-islanders.png",
 "src": "thumb.wikimedia.org",
 "t": 1793664436
+},
+"spt-new-york-jets": {
+"art": "i",
+"file": "new-york-jets.png",
+"src": "lot4-sport",
+"t": 1796051172
 },
 "spt-new-york-knicks": {
 "art": "i",
@@ -33868,6 +34798,12 @@
 "file": "nick-heidfeld.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664398
+},
+"spt-nick-kyrgios": {
+"art": "c",
+"file": "nick-kyrgios.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-nick-matthew": {
 "art": "c",
@@ -34355,6 +35291,12 @@
 "src": "liquipedia.net",
 "t": 1794352665
 },
+"spt-noah-lyles": {
+"art": "c",
+"file": "noah-lyles.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-noahreyli": {
 "art": "c",
 "file": "noahreyli.jpg",
@@ -34799,6 +35741,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664169
 },
+"spt-oliver-bearman": {
+"art": "c",
+"file": "oliver-bearman.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-oliver-halassy": {
 "art": "c",
 "file": "oliver-halassy.jpg",
@@ -35117,6 +36065,12 @@
 "src": "wiki-non",
 "t": 1793666602
 },
+"spt-oscar-piastri": {
+"art": "c",
+"file": "oscar-piastri.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-oscar-pistorius": {
 "art": "c",
 "file": "oscar-pistorius.jpg",
@@ -35405,6 +36359,12 @@
 "src": "fr:Paola Suárez",
 "t": 1793667164
 },
+"spt-paolo-banchero": {
+"art": "c",
+"file": "paolo-banchero.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-paolo-bettini": {
 "art": "c",
 "file": "paolo-bettini.jpg",
@@ -35584,6 +36544,12 @@
 "file": "pascal-pape.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793664513
+},
+"spt-pascal-siakam": {
+"art": "c",
+"file": "pascal-siakam.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-pascal-testroet": {
 "art": "c",
@@ -35777,6 +36743,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664372
 },
+"spt-patrick-mahomes": {
+"art": "c",
+"file": "patrick-mahomes.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-patrick-mills": {
 "art": "c",
 "file": "patrick-mills.jpg",
@@ -35794,6 +36766,12 @@
 "file": "patrick-nyarko.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664311
+},
+"spt-patrick-rafter": {
+"art": "c",
+"file": "patrick-rafter.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-patrick-reed": {
 "art": "c",
@@ -36239,6 +37217,12 @@
 "src": "liquipedia.net",
 "t": 1794352609
 },
+"spt-peato-mauvaka": {
+"art": "c",
+"file": "peato-mauvaka.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-pedri": {
 "art": "c",
 "file": "pedri.jpg",
@@ -36250,6 +37234,12 @@
 "file": "pedro.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663646
+},
+"spt-pedro-acosta": {
+"art": "c",
+"file": "pedro-acosta.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-pedro-goncalves": {
 "art": "c",
@@ -36731,6 +37721,12 @@
 "src": "en.wikipedia.org",
 "t": 1793663471
 },
+"spt-philadelphia-eagles": {
+"art": "i",
+"file": "philadelphia-eagles.png",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-philadelphia-flyers": {
 "art": "i",
 "file": "philadelphia-flyers.png",
@@ -37013,6 +38009,12 @@
 "src": "fr:Pierre Fairbank",
 "t": 1793667301
 },
+"spt-pierre-gasly": {
+"art": "c",
+"file": "pierre-gasly.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-pierre-hojbjerg": {
 "art": "c",
 "file": "pierre-hojbjerg.jpg",
@@ -37180,6 +38182,12 @@
 "file": "pittsburgh-pirates.png",
 "src": "commons.wikimedia.org",
 "t": 1793662864
+},
+"spt-pittsburgh-steelers": {
+"art": "i",
+"file": "pittsburgh-steelers.png",
+"src": "lot4-sport",
+"t": 1796051171
 },
 "spt-pleumjit-thinkaow": {
 "art": "c",
@@ -38014,6 +39022,12 @@
 "file": "real-madrid-club-de-futbol.png",
 "src": "fr.wikipedia.org",
 "t": 1793663191
+},
+"spt-rebeca-andrade": {
+"art": "c",
+"file": "rebeca-andrade.jpg",
+"src": "lot4-sport",
+"t": 1796051175
 },
 "spt-rebecca-adlington": {
 "art": "c",
@@ -39100,6 +40114,12 @@
 "file": "rod-fanni.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665106
+},
+"spt-rod-laver": {
+"art": "c",
+"file": "rod-laver.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-roddy-piper": {
 "art": "c",
@@ -40397,6 +41417,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664732
 },
+"spt-san-francisco-49ers": {
+"art": "i",
+"file": "san-francisco-49ers.png",
+"src": "lot4-sport",
+"t": 1796051171
+},
 "spt-san-francisco-giants": {
 "art": "i",
 "file": "san-francisco-giants.png",
@@ -40673,6 +41699,12 @@
 "src": "fr:Mercedes Moné",
 "t": 1793667574
 },
+"spt-sasha-zhoya": {
+"art": "c",
+"file": "sasha-zhoya.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-saski-baskonia": {
 "art": "i",
 "file": "saski-baskonia.png",
@@ -40799,6 +41831,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793662946
 },
+"spt-scottie-scheffler": {
+"art": "c",
+"file": "scottie-scheffler.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-scottie-wilbekin": {
 "art": "c",
 "file": "scottie-wilbekin.jpg",
@@ -40865,6 +41903,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664891
 },
+"spt-sean-o-malley": {
+"art": "c",
+"file": "sean-o-malley.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-sean-waltman": {
 "art": "c",
 "file": "sean-waltman.jpg",
@@ -40882,6 +41926,12 @@
 "file": "seattle-mariners.png",
 "src": "thumb.wikimedia.org",
 "t": 1793664732
+},
+"spt-seattle-seahawks": {
+"art": "i",
+"file": "seattle-seahawks.png",
+"src": "lot4-sport",
+"t": 1796051172
 },
 "spt-sebastian-brendel": {
 "art": "c",
@@ -41345,6 +42395,12 @@
 "src": "liquipedia.net",
 "t": 1794352605
 },
+"spt-sha-carri-richardson": {
+"art": "c",
+"file": "sha-carri-richardson.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-shahar-peer": {
 "art": "c",
 "file": "shahar-peer.jpg",
@@ -41656,6 +42712,12 @@
 "file": "shiranui-koemon.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665480
+},
+"spt-shirine-boukli": {
+"art": "c",
+"file": "shirine-boukli.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-shoaib-malik": {
 "art": "c",
@@ -42010,6 +43072,12 @@
 "file": "six-invitational.png",
 "src": "liquipedia.net",
 "t": 1793664943
+},
+"spt-siya-kolisi": {
+"art": "c",
+"file": "siya-kolisi.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-skadoodle": {
 "art": "c",
@@ -42857,6 +43925,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664459
 },
+"spt-stefan-edberg": {
+"art": "c",
+"file": "stefan-edberg.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-stefan-frei": {
 "art": "c",
 "file": "stefan-frei.jpg",
@@ -42934,6 +44008,12 @@
 "file": "stefano-tempesti.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665536
+},
+"spt-stefanos-tsitsipas": {
+"art": "c",
+"file": "stefanos-tsitsipas.jpg",
+"src": "lot4-sport",
+"t": 1796051168
 },
 "spt-steffi-graf": {
 "art": "c",
@@ -43379,6 +44459,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664208
 },
+"spt-stipe-miocic": {
+"art": "c",
+"file": "stipe-miocic.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-stirling-moss": {
 "art": "c",
 "file": "stirling-moss.jpg",
@@ -43571,6 +44657,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664186
 },
+"spt-surya-bonaly": {
+"art": "c",
+"file": "surya-bonaly.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-susie-o-neill": {
 "art": "",
 "file": "",
@@ -43714,6 +44806,12 @@
 "file": "sydney-leroux.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793662760
+},
+"spt-sydney-mclaughlin-levrone": {
+"art": "c",
+"file": "sydney-mclaughlin-levrone.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-sylvain-armand": {
 "art": "c",
@@ -43931,6 +45029,12 @@
 "src": "commons.wikimedia.org",
 "t": 1793663471
 },
+"spt-tampa-bay-buccaneers": {
+"art": "i",
+"file": "tampa-bay-buccaneers.png",
+"src": "lot4-sport",
+"t": 1796051172
+},
 "spt-tampa-bay-lightning": {
 "art": "i",
 "file": "tampa-bay-lightning.png",
@@ -44093,6 +45197,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793666234
 },
+"spt-taylor-fritz": {
+"art": "c",
+"file": "taylor-fritz.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-tayson": {
 "art": "c",
 "file": "tayson.jpg",
@@ -44224,6 +45334,12 @@
 "file": "",
 "src": "wiki-non",
 "t": 1793666056
+},
+"spt-tennessee-titans": {
+"art": "i",
+"file": "tennessee-titans.png",
+"src": "lot4-sport",
+"t": 1796051173
 },
 "spt-tensing-norgay": {
 "art": "c",
@@ -44476,6 +45592,12 @@
 "file": "thiago-silva.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663207
+},
+"spt-thibaud-flament": {
+"art": "c",
+"file": "thibaud-flament.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-thibaut-courtois": {
 "art": "c",
@@ -45173,6 +46295,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665753
 },
+"spt-tom-pidcock": {
+"art": "c",
+"file": "tom-pidcock.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-tom-queally": {
 "art": "c",
 "file": "tom-queally.jpg",
@@ -45665,6 +46793,18 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664169
 },
+"spt-trae-young": {
+"art": "c",
+"file": "trae-young.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
+"spt-travis-kelce": {
+"art": "c",
+"file": "travis-kelce.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-travis-pastrana": {
 "art": "c",
 "file": "travis-pastrana.jpg",
@@ -45857,6 +46997,18 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665733
 },
+"spt-tyrese-haliburton": {
+"art": "c",
+"file": "tyrese-haliburton.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
+"spt-tyrese-maxey": {
+"art": "c",
+"file": "tyrese-maxey.jpg",
+"src": "lot4-sport",
+"t": 1796051170
+},
 "spt-tyrese-rice": {
 "art": "c",
 "file": "tyrese-rice.jpg",
@@ -45911,11 +47063,23 @@
 "src": "thumb.wikimedia.org",
 "t": 1793666074
 },
+"spt-ugo-humbert": {
+"art": "c",
+"file": "ugo-humbert.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-ugo-mola": {
 "art": "c",
 "file": "ugo-mola.jpg",
 "src": "commons.wikimedia.org",
 "t": 1793663820
+},
+"spt-uini-atonio": {
+"art": "c",
+"file": "uini-atonio.jpg",
+"src": "lot4-sport",
+"t": 1796051170
 },
 "spt-uk-championship": {
 "art": "c",
@@ -46079,6 +47243,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793664170
 },
+"spt-uta-abe": {
+"art": "c",
+"file": "uta-abe.jpg",
+"src": "lot4-sport",
+"t": 1796051174
+},
 "spt-utah-hockey-club": {
 "art": "i",
 "file": "utah-hockey-club.png",
@@ -46150,6 +47320,12 @@
 "file": "valentin-porte.jpg",
 "src": "fr:Valentin Porte",
 "t": 1793667156
+},
+"spt-valentina-shevchenko": {
+"art": "c",
+"file": "valentina-shevchenko.jpg",
+"src": "lot4-sport",
+"t": 1796051174
 },
 "spt-valentino-rossi": {
 "art": "c",
@@ -47231,6 +48407,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665233
 },
+"spt-washington-commanders": {
+"art": "i",
+"file": "washington-commanders.png",
+"src": "lot4-sport",
+"t": 1796051173
+},
 "spt-washington-nationals": {
 "art": "i",
 "file": "washington-nationals.png",
@@ -48029,6 +49211,12 @@
 "src": "fr:Yannick Jauzion",
 "t": 1793667139
 },
+"spt-yannick-noah": {
+"art": "c",
+"file": "yannick-noah.jpg",
+"src": "lot4-sport",
+"t": 1796051168
+},
 "spt-yannick-nyanga": {
 "art": "c",
 "file": "yannick-nyanga.jpg",
@@ -48329,6 +49517,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793665065
 },
+"spt-yuki-tsunoda": {
+"art": "c",
+"file": "yuki-tsunoda.jpg",
+"src": "lot4-sport",
+"t": 1796051169
+},
 "spt-yulariman": {
 "art": "c",
 "file": "yulariman.jpg",
@@ -48389,6 +49583,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665235
 },
+"spt-yuto-horigome": {
+"art": "c",
+"file": "yuto-horigome.jpg",
+"src": "lot4-sport",
+"t": 1796051175
+},
 "spt-yuurih": {
 "art": "c",
 "file": "yuurih.jpg",
@@ -48430,6 +49630,12 @@
 "file": "zabivaka.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793666338
+},
+"spt-zaccharie-risacher": {
+"art": "c",
+"file": "zaccharie-risacher.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-zach-johnson": {
 "art": "c",
@@ -48640,6 +49846,12 @@
 "file": "zinedine-zidane-r2611110028.jpg",
 "src": "reillustre:zinedine zidane.jpg",
 "t": 1794356898
+},
+"spt-zion-williamson": {
+"art": "c",
+"file": "zion-williamson.jpg",
+"src": "lot4-sport",
+"t": 1796051169
 },
 "spt-ziraat-bankas-ankara": {
 "art": "c",

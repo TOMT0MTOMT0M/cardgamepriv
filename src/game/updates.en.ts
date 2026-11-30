@@ -50,6 +50,15 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 Nov', title: '🏆 206 new Sport cards', tag: 'nouveau',
+        points: [
+          '🎾 Tennis and motorsport: Alcaraz, Sinner, Borg, Leclerc, Norris, George Russell, Rovanperä…',
+          '🏀 Team sports: Anthony Edwards, Embiid, McDavid, Mahomes, and all 32 NFL teams.',
+          '🥊 Combat, Olympic sports and more: Ngannou, Ciryl Gane, Léon Marchand, Noah Lyles, Vingegaard, Firouzja…',
+          '✨ 11 are 6★ and 31 are 5★.',
+        ],
+      },
+      {
         date: '30 Nov', title: '🦸 35 heroes are back in their albums', tag: 'nouveau',
         points: [
           '🌟 8 are 6★: Aladdin, Scar, Olaf, Donkey, Tom, Scrooge McDuck, Lucy (Elfen Lied) and Hannibal Lecter.',
