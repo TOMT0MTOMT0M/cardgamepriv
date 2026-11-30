@@ -42,6 +42,19 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Novembre 2026',
     entries: [
       {
+        date: '30 nov.', title: '🤝 Échanges : tu choisis la carte', tag: 'amélioré',
+        points: [
+          '🤝 « Proposer » un doublon à un joueur qui le cherche : tu choisis la carte que tu reçois parmi ses doublons, tes envies en premier. « Composer moi-même » pour une autre carte, une autre étoile ou plusieurs cartes.',
+          '💬 Même choix dans le chat (« Proposer un échange ») et dans Pour toi (« Donner une autre carte » montre tous tes doublons).',
+          '🎵 Les 6★ Télé ont leur musique : générique de l’émission quand il existe, sinon une musique d’ambiance.',
+          '📰 Mises à jour rangées par type, les grosses en tête.',
+        ],
+      },
+      {
+        date: '30 nov.', title: '📱 En-tête du téléphone', tag: 'corrigé',
+        points: ['📱 Pendant un événement, la photo de profil reste sur la même ligne que les réserves.'],
+      },
+      {
         date: '30 nov.', title: '📺 Booster du moment dans l’en-tête', tag: 'amélioré',
         points: ['📺 La réserve du booster du moment et le temps restant sont en haut, à gauche de tes boosters : le bandeau de la boutique disparaît. Touche la pastille pour ouvrir sa fiche.', '🏁 Classement : le podium d’une saison passée affiche le vrai rang, ex æquo compris.'],
       },

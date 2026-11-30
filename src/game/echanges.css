@@ -178,6 +178,9 @@
 .fy-pc.ask { border-style: dashed; }
 .fy-pc.ask em { color: var(--ink-2); }
 .fy-pf-more { grid-column: 1 / -1; }
+.fy-pf[hidden] { display: none; }
+.fy-pick-f { padding: 10px 18px 16px; border-top: 1px solid var(--gm-line); }
+.fy-pick-f .btn-ghost { width: 100%; min-height: 44px; }
 
 /* (17/11, Hugo) onglet HISTORIQUE : échanges, ventes et achats sur une liste datée, filtrable */
 .ex-hist .hx-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }

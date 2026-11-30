@@ -2778,6 +2778,9 @@ a.btn-primary, a.btn-primary:visited { color: #000000; }
    points séparés par un filet, entrées repliables (les 2 plus récentes ouvertes), lignes plus courtes */
 .if-maj { max-width: 720px; gap: 22px; }
 .if-maj .if-month h2 { margin: 4px 0 12px; }
+.if-grp { margin-top: 22px; }
+.if-maj .if-grp-t { margin: 0 0 10px; font: 600 13px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.if-grp-t small { color: var(--ink-3); font: inherit; }
 .if-maj .if-entry { padding: 0; margin-bottom: 12px; overflow: hidden; }
 .if-maj .if-entry > summary { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 16px 48px 16px 20px; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
 .if-maj .if-entry > summary::-webkit-details-marker { display: none; }

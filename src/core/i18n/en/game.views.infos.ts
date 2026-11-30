@@ -3,12 +3,16 @@ import type { PartOf } from '../../i18n';
 import type { fr } from '../fr/game.views.infos';
 
 export const en: PartOf<typeof fr> = {
+  'if.grp.cards': 'New cards',
+  'if.grp.new': 'New features',
+  'if.grp.up': 'Improvements',
+  'if.grp.fix': 'Fixes',
   'if.tagNew': 'New',
   'if.tagUp': 'Improved',
   'if.tagFix': 'Fixed',
   'if.updKicker': 'UPDATES',
   'if.whatsNew': 'What’s new',
-  'if.updSub': 'Everything that changes on the site. Latest at the top.',
+  'if.updSub': 'Big updates first, then everything else by type.',
   'if.changeWord': { one: 'change', other: 'changes' },
   'if.principle': 'The idea',
   'if.boosters': 'Boosters',

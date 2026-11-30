@@ -2,12 +2,16 @@
 import { addFr } from '../../i18n';
 
 export const fr = {
+  'if.grp.cards': 'Nouvelles cartes',
+  'if.grp.new': 'Nouveautés',
+  'if.grp.up': 'Améliorations',
+  'if.grp.fix': 'Corrections',
   'if.tagNew': 'Nouveau',
   'if.tagUp': 'Amélioré',
   'if.tagFix': 'Corrigé',
   'if.updKicker': 'MISES À JOUR',
   'if.whatsNew': 'Quoi de neuf',
-  'if.updSub': 'Tout ce qui change sur le site. Le plus récent en haut.',
+  'if.updSub': 'Les grosses mises à jour d’abord, puis le reste par type.',
   'if.changeWord': { one: 'nouveauté', other: 'nouveautés' },
   'if.principle': 'Le principe',
   'if.boosters': 'Les boosters',

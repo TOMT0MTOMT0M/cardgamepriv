@@ -549,6 +549,8 @@ export interface GameBackend {
   quickTrade(toId: string, get?: DealCard, give?: DealCard): Promise<{ get: DealCard; give: DealCard; /** (v2.1.38) ce que je donne est dans ses envies */ theyWant?: boolean; /** ce que je reçois est dans les miennes */ iWant?: boolean }>;
   /** « Demander » : les doublons que je peux donner à ce joueur contre `get` (ses envies d'abord) */
   giveOptions(toId: string, get: DealCard): Promise<GiveOption[]>;
+  /** « Proposer » : les doublons de ce joueur que je peux recevoir contre `give` (mes envies d'abord) */
+  getOptions(toId: string, give: DealCard): Promise<DealCard[]>;
   /** le demandeur change sa contrepartie tant que l'autre n'a pas répondu */
   swapTradeGive(tradeId: string, cardId: string): Promise<void>;
   /** « Choisir autre chose » : les doublons proposables du demandeur, même étoile */

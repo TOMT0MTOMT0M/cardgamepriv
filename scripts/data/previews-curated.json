@@ -1266,103 +1266,578 @@
    "Ramenez la coupe à la maison",
    "Vegedream"
   ],
-  "pop-aya-nakamura": ["Djadja", "Aya Nakamura"],
-  "pop-bob-sinclar": ["World, Hold On", "Bob Sinclar"],
-  "pop-calogero": ["Face à la mer", "Calogero"],
-  "pop-christophe-mae": ["On s'attache", "Christophe Maé"],
-  "pop-david-guetta": ["Titanium", "David Guetta"],
-  "pop-dj-snake": ["Turn Down for What", "DJ Snake"],
-  "pop-freeze-corleone": ["Freeze Raël", "Freeze Corleone"],
-  "pop-gims": ["J'me tire", "GIMS"],
-  "pop-grand-corps-malade": ["Mesdames", "Grand Corps Malade"],
-  "pop-jean-michel-jarre": ["Oxygène, Pt. 4", "Jean-Michel Jarre"],
-  "pop-kavinsky": ["Nightcall", "Kavinsky"],
-  "pop-keen-v": ["Rien qu'une fois", "Keen'V"],
-  "pop-khaled": ["C'est la vie", "Khaled"],
-  "pop-les-enfoires": ["La chanson des Restos", "Les Enfoirés"],
-  "pop-louane": ["Avenir", "Louane"],
-  "pop-magic-system": ["Magic in the Air", "Magic System"],
-  "pop-pascal-obispo": ["Lucie", "Pascal Obispo"],
-  "pop-psy-4-de-la-rime": ["Le son des bandits", "Psy 4 de la Rime"],
-  "pop-sdm": ["Bolide allemand", "SDM"],
-  "pop-slimane-musique-fr": ["Viens on s'aime", "Slimane"],
-  "pop-tiakola": ["Meuda", "Tiakola"],
-  "pop-vitaa": ["À fleur de toi", "Vitaa"],
-  "pop-werenoi": ["Laboratoire", "Werenoi"],
-  "pop-2be3": ["Partir un jour", "2Be3"],
-  "pop-coeur-de-pirate": ["Comme des enfants", "Cœur de pirate"],
-  "pop-la-compagnie-creole": ["C'est bon pour le moral", "La Compagnie créole"],
-  "pop-lorenzo-musique-fr": ["Freestyle du sale", "Lorenzo"],
-  "pop-theodora": ["Kongolese sous BBL", "Théodora"],
-  "pop-wejdene": ["Anissa", "Wejdene"],
-  "pop-ziak": ["Fixette", "Ziak", "deezer:1515818532"],
-  "pop-mickey-3d": ["Respire", "Mickey 3D"],
-  "pop-sinsemilia": ["Tout le bonheur du monde", "Sinsemilia"],
-  "pop-21-savage": ["a lot", "21 Savage"],
-  "pop-adele": ["Rolling in the Deep", "Adele"],
-  "pop-alicia-keys": ["No One", "Alicia Keys"],
-  "pop-amy-winehouse": ["Back to Black", "Amy Winehouse", "deezer:2176856"],
-  "pop-aretha-franklin": ["Respect", "Aretha Franklin"],
-  "pop-ariana-grande": ["7 rings", "Ariana Grande"],
-  "pop-avicii": ["Wake Me Up", "Avicii"],
-  "pop-billie-eilish": ["bad guy", "Billie Eilish"],
-  "pop-coldplay": ["Viva La Vida", "Coldplay"],
-  "pop-depeche-mode": ["Enjoy the Silence", "Depeche Mode"],
-  "pop-dire-straits": ["Sultans of Swing", "Dire Straits"],
-  "pop-dmx": ["X Gon' Give It to Ya", "DMX", "itunes:1500500509"],
-  "pop-dua-lipa": ["Levitating", "Dua Lipa"],
-  "pop-frank-ocean": ["Lost", "Frank Ocean"],
-  "pop-george-michael": ["Careless Whisper", "George Michael"],
-  "pop-gorillaz-musique-monde": ["Feel Good Inc.", "Gorillaz"],
-  "pop-hans-zimmer": ["Time", "Hans Zimmer"],
-  "pop-ice-cube": ["It Was a Good Day", "Ice Cube"],
-  "pop-jennifer-lopez": ["On the Floor", "Jennifer Lopez"],
-  "pop-katy-perry": ["Roar", "Katy Perry"],
-  "pop-kurt-cobain": ["Come as You Are", "Nirvana"],
-  "pop-lady-gaga": ["Bad Romance", "Lady Gaga"],
-  "pop-lana-del-rey": ["Summertime Sadness", "Lana Del Rey"],
-  "pop-lil-nas-x": ["Old Town Road", "Lil Nas X"],
-  "pop-ludwig-van-beethoven": ["Für Elise", "Lang Lang", "itunes:1448484233"],
-  "pop-mariah-carey": ["All I Want for Christmas Is You", "Mariah Carey"],
-  "pop-marvin-gaye": ["I Heard It Through the Grapevine", "Marvin Gaye"],
-  "pop-muse": ["Uprising", "Muse"],
-  "pop-nicki-minaj": ["Super Bass", "Nicki Minaj"],
-  "pop-oasis": ["Wonderwall", "Oasis"],
-  "pop-olivia-rodrigo": ["drivers license", "Olivia Rodrigo"],
-  "pop-p-nk": ["So What", "P!nk", "itunes:458933328"],
-  "pop-pink-floyd": ["Wish You Were Here", "Pink Floyd"],
-  "pop-post-malone": ["Circles", "Post Malone"],
-  "pop-prince-musique-monde": ["Kiss", "Prince & The Revolution", "itunes:260336471"],
-  "pop-radiohead": ["Creep", "Radiohead"],
-  "pop-ray-charles": ["Hit the Road Jack", "Ray Charles"],
-  "pop-rihanna": ["Diamonds", "Rihanna"],
-  "pop-robbie-williams": ["Feel", "Robbie Williams"],
-  "pop-sabrina-carpenter": ["Espresso", "Sabrina Carpenter"],
-  "pop-scorpions": ["Wind of Change", "Scorpions"],
-  "pop-selena-gomez": ["Love You Like a Love Song", "Selena Gomez & The Scene"],
-  "pop-skrillex": ["Bangarang", "Skrillex"],
-  "pop-spice-girls": ["Wannabe", "Spice Girls"],
-  "pop-sting": ["Englishman in New York", "Sting"],
-  "pop-taylor-swift": ["Blank Space", "Taylor Swift"],
-  "pop-the-beatles": ["Here Comes the Sun", "The Beatles"],
-  "pop-the-cure": ["Boys Don't Cry", "The Cure"],
-  "pop-the-police": ["Roxanne", "The Police"],
-  "pop-the-rolling-stones": ["Paint It, Black", "The Rolling Stones"],
-  "pop-tina-turner": ["The Best", "Tina Turner"],
-  "pop-travis-scott": ["SICKO MODE", "Travis Scott"],
-  "pop-usher": ["Yeah!", "Usher"],
-  "pop-whitney-houston-musique-monde": ["I Will Always Love You", "Whitney Houston"],
-  "pop-wolfgang-amadeus-mozart-musique-monde": ["Eine kleine Nachtmusik", ""],
-  "pop-alan-walker": ["Faded", "Alan Walker"],
-  "pop-antonio-vivaldi": ["Les Quatre Saisons : Le Printemps", "Orchestre de chambre de Paris", "itunes:388830475"],
-  "pop-frederic-chopin": ["Nocturne op. 9 n° 2", "Arthur Rubinstein", "itunes:594180660"],
-  "pop-hatsune-miku": ["World Is Mine", "Hatsune Miku", "itunes:1697426982"],
-  "pop-jean-sebastien-bach": ["Toccata and Fugue", ""],
-  "pop-mika-musique-monde": ["Grace Kelly", "Mika"],
-  "pop-wham": ["Wake Me Up Before You Go-Go", "Wham!"]
+  "pop-aya-nakamura": [
+   "Djadja",
+   "Aya Nakamura"
+  ],
+  "pop-bob-sinclar": [
+   "World, Hold On",
+   "Bob Sinclar"
+  ],
+  "pop-calogero": [
+   "Face à la mer",
+   "Calogero"
+  ],
+  "pop-christophe-mae": [
+   "On s'attache",
+   "Christophe Maé"
+  ],
+  "pop-david-guetta": [
+   "Titanium",
+   "David Guetta"
+  ],
+  "pop-dj-snake": [
+   "Turn Down for What",
+   "DJ Snake"
+  ],
+  "pop-freeze-corleone": [
+   "Freeze Raël",
+   "Freeze Corleone"
+  ],
+  "pop-gims": [
+   "J'me tire",
+   "GIMS"
+  ],
+  "pop-grand-corps-malade": [
+   "Mesdames",
+   "Grand Corps Malade"
+  ],
+  "pop-jean-michel-jarre": [
+   "Oxygène, Pt. 4",
+   "Jean-Michel Jarre"
+  ],
+  "pop-kavinsky": [
+   "Nightcall",
+   "Kavinsky"
+  ],
+  "pop-keen-v": [
+   "Rien qu'une fois",
+   "Keen'V"
+  ],
+  "pop-khaled": [
+   "C'est la vie",
+   "Khaled"
+  ],
+  "pop-les-enfoires": [
+   "La chanson des Restos",
+   "Les Enfoirés"
+  ],
+  "pop-louane": [
+   "Avenir",
+   "Louane"
+  ],
+  "pop-magic-system": [
+   "Magic in the Air",
+   "Magic System"
+  ],
+  "pop-pascal-obispo": [
+   "Lucie",
+   "Pascal Obispo"
+  ],
+  "pop-psy-4-de-la-rime": [
+   "Le son des bandits",
+   "Psy 4 de la Rime"
+  ],
+  "pop-sdm": [
+   "Bolide allemand",
+   "SDM"
+  ],
+  "pop-slimane-musique-fr": [
+   "Viens on s'aime",
+   "Slimane"
+  ],
+  "pop-tiakola": [
+   "Meuda",
+   "Tiakola"
+  ],
+  "pop-vitaa": [
+   "À fleur de toi",
+   "Vitaa"
+  ],
+  "pop-werenoi": [
+   "Laboratoire",
+   "Werenoi"
+  ],
+  "pop-2be3": [
+   "Partir un jour",
+   "2Be3"
+  ],
+  "pop-coeur-de-pirate": [
+   "Comme des enfants",
+   "Cœur de pirate"
+  ],
+  "pop-la-compagnie-creole": [
+   "C'est bon pour le moral",
+   "La Compagnie créole"
+  ],
+  "pop-lorenzo-musique-fr": [
+   "Freestyle du sale",
+   "Lorenzo"
+  ],
+  "pop-theodora": [
+   "Kongolese sous BBL",
+   "Théodora"
+  ],
+  "pop-wejdene": [
+   "Anissa",
+   "Wejdene"
+  ],
+  "pop-ziak": [
+   "Fixette",
+   "Ziak",
+   "deezer:1515818532"
+  ],
+  "pop-mickey-3d": [
+   "Respire",
+   "Mickey 3D"
+  ],
+  "pop-sinsemilia": [
+   "Tout le bonheur du monde",
+   "Sinsemilia"
+  ],
+  "pop-21-savage": [
+   "a lot",
+   "21 Savage"
+  ],
+  "pop-adele": [
+   "Rolling in the Deep",
+   "Adele"
+  ],
+  "pop-alicia-keys": [
+   "No One",
+   "Alicia Keys"
+  ],
+  "pop-amy-winehouse": [
+   "Back to Black",
+   "Amy Winehouse",
+   "deezer:2176856"
+  ],
+  "pop-aretha-franklin": [
+   "Respect",
+   "Aretha Franklin"
+  ],
+  "pop-ariana-grande": [
+   "7 rings",
+   "Ariana Grande"
+  ],
+  "pop-avicii": [
+   "Wake Me Up",
+   "Avicii"
+  ],
+  "pop-billie-eilish": [
+   "bad guy",
+   "Billie Eilish"
+  ],
+  "pop-coldplay": [
+   "Viva La Vida",
+   "Coldplay"
+  ],
+  "pop-depeche-mode": [
+   "Enjoy the Silence",
+   "Depeche Mode"
+  ],
+  "pop-dire-straits": [
+   "Sultans of Swing",
+   "Dire Straits"
+  ],
+  "pop-dmx": [
+   "X Gon' Give It to Ya",
+   "DMX",
+   "itunes:1500500509"
+  ],
+  "pop-dua-lipa": [
+   "Levitating",
+   "Dua Lipa"
+  ],
+  "pop-frank-ocean": [
+   "Lost",
+   "Frank Ocean"
+  ],
+  "pop-george-michael": [
+   "Careless Whisper",
+   "George Michael"
+  ],
+  "pop-gorillaz-musique-monde": [
+   "Feel Good Inc.",
+   "Gorillaz"
+  ],
+  "pop-hans-zimmer": [
+   "Time",
+   "Hans Zimmer"
+  ],
+  "pop-ice-cube": [
+   "It Was a Good Day",
+   "Ice Cube"
+  ],
+  "pop-jennifer-lopez": [
+   "On the Floor",
+   "Jennifer Lopez"
+  ],
+  "pop-katy-perry": [
+   "Roar",
+   "Katy Perry"
+  ],
+  "pop-kurt-cobain": [
+   "Come as You Are",
+   "Nirvana"
+  ],
+  "pop-lady-gaga": [
+   "Bad Romance",
+   "Lady Gaga"
+  ],
+  "pop-lana-del-rey": [
+   "Summertime Sadness",
+   "Lana Del Rey"
+  ],
+  "pop-lil-nas-x": [
+   "Old Town Road",
+   "Lil Nas X"
+  ],
+  "pop-ludwig-van-beethoven": [
+   "Für Elise",
+   "Lang Lang",
+   "itunes:1448484233"
+  ],
+  "pop-mariah-carey": [
+   "All I Want for Christmas Is You",
+   "Mariah Carey"
+  ],
+  "pop-marvin-gaye": [
+   "I Heard It Through the Grapevine",
+   "Marvin Gaye"
+  ],
+  "pop-muse": [
+   "Uprising",
+   "Muse"
+  ],
+  "pop-nicki-minaj": [
+   "Super Bass",
+   "Nicki Minaj"
+  ],
+  "pop-oasis": [
+   "Wonderwall",
+   "Oasis"
+  ],
+  "pop-olivia-rodrigo": [
+   "drivers license",
+   "Olivia Rodrigo"
+  ],
+  "pop-p-nk": [
+   "So What",
+   "P!nk",
+   "itunes:458933328"
+  ],
+  "pop-pink-floyd": [
+   "Wish You Were Here",
+   "Pink Floyd"
+  ],
+  "pop-post-malone": [
+   "Circles",
+   "Post Malone"
+  ],
+  "pop-prince-musique-monde": [
+   "Kiss",
+   "Prince & The Revolution",
+   "itunes:260336471"
+  ],
+  "pop-radiohead": [
+   "Creep",
+   "Radiohead"
+  ],
+  "pop-ray-charles": [
+   "Hit the Road Jack",
+   "Ray Charles"
+  ],
+  "pop-rihanna": [
+   "Diamonds",
+   "Rihanna"
+  ],
+  "pop-robbie-williams": [
+   "Feel",
+   "Robbie Williams"
+  ],
+  "pop-sabrina-carpenter": [
+   "Espresso",
+   "Sabrina Carpenter"
+  ],
+  "pop-scorpions": [
+   "Wind of Change",
+   "Scorpions"
+  ],
+  "pop-selena-gomez": [
+   "Love You Like a Love Song",
+   "Selena Gomez & The Scene"
+  ],
+  "pop-skrillex": [
+   "Bangarang",
+   "Skrillex"
+  ],
+  "pop-spice-girls": [
+   "Wannabe",
+   "Spice Girls"
+  ],
+  "pop-sting": [
+   "Englishman in New York",
+   "Sting"
+  ],
+  "pop-taylor-swift": [
+   "Blank Space",
+   "Taylor Swift"
+  ],
+  "pop-the-beatles": [
+   "Here Comes the Sun",
+   "The Beatles"
+  ],
+  "pop-the-cure": [
+   "Boys Don't Cry",
+   "The Cure"
+  ],
+  "pop-the-police": [
+   "Roxanne",
+   "The Police"
+  ],
+  "pop-the-rolling-stones": [
+   "Paint It, Black",
+   "The Rolling Stones"
+  ],
+  "pop-tina-turner": [
+   "The Best",
+   "Tina Turner"
+  ],
+  "pop-travis-scott": [
+   "SICKO MODE",
+   "Travis Scott"
+  ],
+  "pop-usher": [
+   "Yeah!",
+   "Usher"
+  ],
+  "pop-whitney-houston-musique-monde": [
+   "I Will Always Love You",
+   "Whitney Houston"
+  ],
+  "pop-wolfgang-amadeus-mozart-musique-monde": [
+   "Eine kleine Nachtmusik",
+   ""
+  ],
+  "pop-alan-walker": [
+   "Faded",
+   "Alan Walker"
+  ],
+  "pop-antonio-vivaldi": [
+   "Les Quatre Saisons : Le Printemps",
+   "Orchestre de chambre de Paris",
+   "itunes:388830475"
+  ],
+  "pop-frederic-chopin": [
+   "Nocturne op. 9 n° 2",
+   "Arthur Rubinstein",
+   "itunes:594180660"
+  ],
+  "pop-hatsune-miku": [
+   "World Is Mine",
+   "Hatsune Miku",
+   "itunes:1697426982"
+  ],
+  "pop-jean-sebastien-bach": [
+   "Toccata and Fugue",
+   ""
+  ],
+  "pop-mika-musique-monde": [
+   "Grace Kelly",
+   "Mika"
+  ],
+  "pop-wham": [
+   "Wake Me Up Before You Go-Go",
+   "Wham!"
+  ],
+  "pop-tele-qui-veut-gagner-des-millions": [
+   "Opening Theme (Who Wants to Be a Millionaire)",
+   "Keith Strachan",
+   "deezer:1133049102"
+  ],
+  "pop-tele-jean-pierre-foucault": [
+   "Opening Theme (Who Wants to Be a Millionaire)",
+   "Keith Strachan",
+   "deezer:1133049102"
+  ],
+  "pop-tele-les-douze-coups-de-midi": [
+   "Les 12 coups de midi (générique)",
+   "Jean-Michel Bernard",
+   "deezer:85341894"
+  ],
+  "pop-tele-emilien": [
+   "Les 12 coups de midi (générique)",
+   "Jean-Michel Bernard",
+   "deezer:85341894"
+  ],
+  "pop-tele-jean-luc-reichmann": [
+   "Les 12 coups de midi (générique)",
+   "Jean-Michel Bernard",
+   "deezer:85341894"
+  ],
+  "pop-tele-vachettes-d-intervilles": [
+   "Shanana",
+   "Citizen's",
+   "deezer:108774540"
+  ],
+  "pop-tele-loft-story": [
+   "Up and Down",
+   "Génération TV",
+   "deezer:2408344"
+  ],
+  "pop-tele-benjamin-castaldi": [
+   "Up and Down",
+   "Génération TV",
+   "deezer:2408344"
+  ],
+  "pop-tele-loana": [
+   "Comme je t'aime",
+   "Loana",
+   "deezer:3554516"
+  ],
+  "pop-tele-nabilla-benattia": [
+   "We Can Make It Right (générique Les Anges)",
+   "Gilles Luka",
+   "deezer:7429133"
+  ],
+  "pop-tele-l-amour-est-dans-le-pre": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-karine-le-marchand": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-didier": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-gilou": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-jean-louis": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-thierry": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-patrice-et-justine": [
+   "Toi et moi",
+   "Guillaume Grand",
+   "deezer:6348373"
+  ],
+  "pop-tele-cyril-hanouna": [
+   "On va la pécho !",
+   "Cyril Hanouna",
+   "deezer:505753322"
+  ],
+  "pop-tele-touche-pas-a-mon-poste": [
+   "On va la pécho !",
+   "Cyril Hanouna",
+   "deezer:505753322"
+  ],
+  "pop-tele-patrick-sebastien": [
+   "Les sardines",
+   "Patrick Sébastien",
+   "deezer:66644816"
+  ],
+  "pop-tele-vincent-lagaf": [
+   "Bo le lavabo",
+   "Vincent Lagaf'",
+   "deezer:3572617251"
+  ],
+  "pop-tele-nagui": [
+   "N'oubliez pas le générique",
+   "Gérard Pullicino",
+   "deezer:4059918231"
+  ],
+  "pop-tele-stephane-bern": [
+   "Secrets d'Histoire (générique)",
+   "Bertrand Allagnat",
+   "deezer:3032508341"
+  ],
+  "pop-tele-michel-drucker": [
+   "Champs-Élysées (générique TV)",
+   "Les Darons",
+   "deezer:4235269542"
+  ],
+  "pop-tele-concours-eurovision-de-la-chanson": [
+   "Te Deum : Prélude",
+   "Charpentier",
+   "deezer:736115312"
+  ],
+  "pop-tele-concours-miss-france": [
+   "Miss France",
+   "Helmut Fritz",
+   "deezer:3730462"
+  ],
+  "pop-tele-genevieve-de-fontenay": [
+   "Miss France",
+   "Helmut Fritz",
+   "deezer:3730462"
+  ],
+  "pop-tele-the-voice-la-plus-belle-voix": [
+   "Mon rêve",
+   "The Voice",
+   "deezer:2817187162"
+  ],
+  "pop-tele-la-france-a-un-incroyable-talent": [
+   "The Show Must Go On",
+   "Queen"
+  ],
+  "pop-tele-mosimann": [
+   "Soon",
+   "Mosimann",
+   "deezer:4042890021"
+  ],
+  "pop-tele-stephane-plaza": [
+   "Our House",
+   "Madness"
+  ],
+  "pop-tele-valerie-damidot": [
+   "Our House",
+   "Madness"
+  ],
+  "pop-tele-cristina-cordula": [
+   "Vogue",
+   "Madonna"
+  ],
+  "pop-tele-pascal-soetens": [
+   "Eye of the Tiger",
+   "Survivor"
+  ],
+  "pop-tele-pekin-express": [
+   "On the Road Again",
+   "Willie Nelson"
+  ],
+  "pop-tele-stephane-rotenberg": [
+   "On the Road Again",
+   "Willie Nelson"
+  ],
+  "pop-tele-pawn-stars-les-rois-des-encheres": [
+   "For the Love of Money",
+   "The O'Jays"
+  ],
+  "pop-tele-club-dorothee": [
+   "Hou ! la menteuse",
+   "Dorothée"
+  ]
  },
  "anime": {
-  "sakamoto-days": ["走れSAKAMOTO", "Vaundy"],
+  "sakamoto-days": [
+   "走れSAKAMOTO",
+   "Vaundy"
+  ],
   "86": [
    "Kyoukaisen",
    "amazarashi"
@@ -2304,27 +2779,100 @@
   ]
  },
  "screen": {
-  "jv-baldur-s-gate": ["Down by the River", "Borislav Slavov"],
-  "jv-battlefield": ["Battlefield 6 Main Theme", "Henry Jackman", "itunes:1840044403"],
-  "jv-castlevania": ["Vampire Killer", "Konami"],
-  "jv-devil-may-cry": ["Devil Trigger", "Casey Edwards"],
-  "jv-doom": ["BFG Division", "Mick Gordon"],
-  "jv-elden-ring-persos": ["Elden Ring", "Tsukasa Saitoh"],
-  "jv-indes-action-recents": ["Main Title", "Jesse Hopkins", "itunes:1464132144"],
-  "jv-kirby": ["Green Greens", "Kirby Sound Team", "itunes:1403344297"],
-  "jv-les-sims": ["The Sims Theme", "Steve Jablonsky", "itunes:1516530124"],
-  "jv-need-for-speed": ["Nine Thou", "Styles of Beyond"],
-  "jv-pac-man-and-arcades-namco": ["Pac-Man Fever", "Buckner & Garcia"],
-  "jv-persona": ["Last Surprise", "Lyn"],
-  "jv-playstation-divers": ["The First Hunter", "Tsukasa Saitoh", "itunes:983475919"],
-  "jv-ratchet-and-clank": ["Rift Apart", "Mark Mothersbaugh", "itunes:1569269971"],
-  "jv-resident-evil": ["Save Theme", "CAPCOM SOUND TEAM", "itunes:1329345431"],
-  "jv-rocket-league-and-courses": ["circles!", "nekodex"],
-  "jv-retro-arcade": ["Tetris Theme (Korobeiniki)", "London Philharmonic Orchestra", "itunes:472993284"],
-  "jv-square-enix-divers": ["Chrono Trigger", "Yasunori Mitsuda"],
-  "jv-warhammer": ["Brood Tidings", "Nima Fakhrara", "itunes:1764369949"],
-  "jv-tekken": ["STORM RISING", "Bandai Namco Game Music", "itunes:1724888818"],
-  "jv-undertale-deltarune": ["Megalovania", "Toby Fox"],
+  "jv-baldur-s-gate": [
+   "Down by the River",
+   "Borislav Slavov"
+  ],
+  "jv-battlefield": [
+   "Battlefield 6 Main Theme",
+   "Henry Jackman",
+   "itunes:1840044403"
+  ],
+  "jv-castlevania": [
+   "Vampire Killer",
+   "Konami"
+  ],
+  "jv-devil-may-cry": [
+   "Devil Trigger",
+   "Casey Edwards"
+  ],
+  "jv-doom": [
+   "BFG Division",
+   "Mick Gordon"
+  ],
+  "jv-elden-ring-persos": [
+   "Elden Ring",
+   "Tsukasa Saitoh"
+  ],
+  "jv-indes-action-recents": [
+   "Main Title",
+   "Jesse Hopkins",
+   "itunes:1464132144"
+  ],
+  "jv-kirby": [
+   "Green Greens",
+   "Kirby Sound Team",
+   "itunes:1403344297"
+  ],
+  "jv-les-sims": [
+   "The Sims Theme",
+   "Steve Jablonsky",
+   "itunes:1516530124"
+  ],
+  "jv-need-for-speed": [
+   "Nine Thou",
+   "Styles of Beyond"
+  ],
+  "jv-pac-man-and-arcades-namco": [
+   "Pac-Man Fever",
+   "Buckner & Garcia"
+  ],
+  "jv-persona": [
+   "Last Surprise",
+   "Lyn"
+  ],
+  "jv-playstation-divers": [
+   "The First Hunter",
+   "Tsukasa Saitoh",
+   "itunes:983475919"
+  ],
+  "jv-ratchet-and-clank": [
+   "Rift Apart",
+   "Mark Mothersbaugh",
+   "itunes:1569269971"
+  ],
+  "jv-resident-evil": [
+   "Save Theme",
+   "CAPCOM SOUND TEAM",
+   "itunes:1329345431"
+  ],
+  "jv-rocket-league-and-courses": [
+   "circles!",
+   "nekodex"
+  ],
+  "jv-retro-arcade": [
+   "Tetris Theme (Korobeiniki)",
+   "London Philharmonic Orchestra",
+   "itunes:472993284"
+  ],
+  "jv-square-enix-divers": [
+   "Chrono Trigger",
+   "Yasunori Mitsuda"
+  ],
+  "jv-warhammer": [
+   "Brood Tidings",
+   "Nima Fakhrara",
+   "itunes:1764369949"
+  ],
+  "jv-tekken": [
+   "STORM RISING",
+   "Bandai Namco Game Music",
+   "itunes:1724888818"
+  ],
+  "jv-undertale-deltarune": [
+   "Megalovania",
+   "Toby Fox"
+  ],
   "arrowverse": [
    "Setting Up the Lair (Main Theme from “Arrow”)",
    "Blake Neely",
@@ -3006,6 +3554,61 @@
    "Genshin Impact Main Theme",
    "Yu-Peng Chen",
    "deezer:995694672"
+  ],
+  "tele-koh-lanta": [
+   "Koh Lanta Aventuri (générique)",
+   "Koh Lanta",
+   "deezer:2271234"
+  ],
+  "tele-fort-boyard": [
+   "Fort Boyard",
+   "Compilation Générique TV",
+   "deezer:3773390"
+  ],
+  "tele-star-academy": [
+   "La musique (Angelica)",
+   "Star Academy",
+   "deezer:1564838"
+  ],
+  "tele-realite": [
+   "I Wanna Chat",
+   "DJ Booty Full",
+   "deezer:1145528"
+  ],
+  "tele-cuisine": [
+   "Le Festin",
+   "Camille"
+  ],
+  "tele-jeux": [
+   "Questions pour un champion (générique)",
+   "Alain Wisniak",
+   "deezer:71380369"
+  ],
+  "tele-jeunesse": [
+   "Boogie Body",
+   "Universal Production Music",
+   "deezer:1568013932"
+  ],
+  "tele-humour": [
+   "Guignols de l'info 93",
+   "Philippe Chany",
+   "deezer:272455"
+  ],
+  "tele-emissions": [
+   "Video Killed the Radio Star",
+   "The Buggles"
+  ],
+  "tele-journal": [
+   "Video Killed the Radio Star",
+   "The Buggles"
+  ],
+  "tele-animateurs": [
+   "Video Killed the Radio Star",
+   "The Buggles"
+  ],
+  "tele-chaines": [
+   "Video Killed the Radio Star",
+   "The Buggles"
   ]
  }
 }

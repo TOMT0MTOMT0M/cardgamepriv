@@ -5,7 +5,7 @@ import { catalogEntry } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import type { Deal, DealCard, ForYou } from '../../core/deals';
 import { errMsg, esc, h, navigate, popLayer, pushLayer, starsHtml, thumbUrl } from '../ui';
-import { askFor, invalidatePanel, offerTo } from './cardPanel';
+import { askFor, chooseGet, invalidatePanel, openComposer } from './cardPanel';
 import '../echanges.css';
 
 /**
@@ -52,7 +52,7 @@ export interface PickAll {
   onAsk: (c: DealCard) => Promise<boolean> | boolean;
 }
 type PickCard = DealCard & { tag?: string; on?: boolean };
-export function pickCardSheet(o: { title: string; sub: string; load: () => Promise<PickCard[]>; empty: string; onPick: (c: DealCard) => Promise<boolean> | boolean; all?: PickAll }): () => void {
+export function pickCardSheet(o: { title: string; sub: string; load: () => Promise<PickCard[]>; empty: string; onPick: (c: DealCard) => Promise<boolean> | boolean; all?: PickAll; /** (30/11) « Composer moi-même » : n'importe quelle carte */ compose?: () => void }): () => void {
   const veil = h('div', 'ow-veil fy-veil');
   // (v2.0.8, retour de Hugo) filtres : « Ses doublons » (échange immédiat, même étoile) ou « Toutes ses cartes » par
   // étoile, avec une recherche — une carte hors doublons part en contre-proposition (l'autre joueur valide)
@@ -61,10 +61,10 @@ export function pickCardSheet(o: { title: string; sub: string; load: () => Promi
     ? `<div class="fy-pf"><div class="seg fy-pf-m" role="radiogroup"><button role="radio" data-m="dup" class="on" aria-checked="true">${tr('fy.pfDup')}</button><button role="radio" data-m="all" aria-checked="false">${tr('fy.pfAll')}</button></div>
       <div class="starf fy-pf-s" hidden>${STARS.map((r, i) => `<button class="chip${r === o.all!.star ? ' on' : ''}" data-r="${r}" style="--rc:${rarity(r).hex}">${i + 1}★</button>`).join('')}</div>
       <input class="search fy-pf-q" type="search" placeholder="${tr('fy.pfSearch')}" autocomplete="off" hidden></div>`
-    : '';
+    : `<div class="fy-pf" hidden><input class="search fy-pf-q" type="search" placeholder="${tr('fy.pfSearch')}" autocomplete="off"></div>`;
   veil.innerHTML = `<div class="ow fy-pick" role="dialog" aria-modal="true" aria-label="${esc(o.title)}">
     <div class="ow-h"><div class="ow-id"><span class="ow-k">${esc(o.title)}</span><span class="ow-me">${esc(o.sub)}</span></div><button class="ow-x" aria-label="${tr('common.close')}">✕</button></div>${filters}
-    <div class="fy-pg" aria-live="polite">${'<span class="fy-pc skel"></span>'.repeat(6)}</div></div>`;
+    <div class="fy-pg" aria-live="polite">${'<span class="fy-pc skel"></span>'.repeat(6)}</div>${o.compose ? `<div class="fy-pick-f"><button class="btn-ghost fy-compose">${tr('fy.compose')}</button></div>` : ''}</div>`;
   let closed = false;
   const close = () => {
     if (closed) return;
@@ -95,7 +95,7 @@ export function pickCardSheet(o: { title: string; sub: string; load: () => Promi
     if (closed) return;
     const instant = new Set((dupList ?? []).map((c) => `${c.cardId}|${c.rarity}`));
     let list: Array<PickCard & { ask?: boolean }>;
-    if (mode === 'dup') list = dupList ?? [];
+    if (mode === 'dup') list = (dupList ?? []).filter((c) => o.all || !qy || fold(nameOf(c.cardId)).includes(qy));
     else {
       const byKey = new Map((dupList ?? []).map((c) => [`${c.cardId}|${c.rarity}`, c]));
       list = (allList ?? [])
@@ -103,7 +103,7 @@ export function pickCardSheet(o: { title: string; sub: string; load: () => Promi
         .map((c): PickCard & { ask?: boolean } => (instant.has(`${c.cardId}|${c.rarity}`) ? { ...byKey.get(`${c.cardId}|${c.rarity}`)! } : { ...c, ask: true }))
         .sort((x, y) => Number(!!x.ask) - Number(!!y.ask) || nameOf(x.cardId).localeCompare(nameOf(y.cardId)));
     }
-    if (!list.length) return void (pg.innerHTML = `<p class="ow-empty">${esc(mode === 'dup' ? o.empty : tr('fy.pfNone'))}</p>`);
+    if (!list.length) return void (pg.innerHTML = `<p class="ow-empty">${esc(mode === 'dup' && !(qy && !o.all) ? o.empty : tr('fy.pfNone'))}</p>`);
     pg.replaceChildren();
     for (const c of list.slice(0, SHOW_MAX)) {
       const e = catalogEntry(c.cardId);
@@ -152,8 +152,21 @@ export function pickCardSheet(o: { title: string; sub: string; load: () => Promi
     );
     qEl.addEventListener('input', () => ((qy = fold(qEl.value.trim())), paint()));
   }
+  veil.querySelector('.fy-compose')?.addEventListener('click', () => {
+    close();
+    // (la feuille rend d'abord sa couche « retour » ; le composeur change de page ensuite)
+    setTimeout(() => o.compose!(), 0);
+  });
+  if (!o.all) {
+    const qEl = veil.querySelector<HTMLInputElement>('.fy-pf-q')!;
+    qEl.addEventListener('input', () => ((qy = fold(qEl.value.trim())), paint()));
+  }
   o.load()
-    .then((list) => ((dupList = list), paint()))
+    .then((list) => {
+      dupList = list;
+      if (!o.all) veil.querySelector<HTMLElement>('.fy-pf')!.hidden = list.length < 10;
+      paint();
+    })
     .catch((err) => !closed && (pg.innerHTML = `<p class="ow-empty err">${esc(errMsg(err))}</p>`));
   return close;
 }
@@ -212,7 +225,7 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
       w.classList.toggle('sent', sent);
       w.innerHTML = `<div class="fy-who"><span class="dot${d.online ? ' on' : ''}" title="${d.online ? tr('fy.online') : tr('fy.offline')}"></span><b>${esc(shortName(d.name))}</b><span class="fy-dup">${tr('fy.hasDup')}</span></div>
         <div class="fy-swap">${cardChip(d.get, tr('fy.youGet'), '<em class="fy-wish">' + tr('fy.inWishes') + '</em>')}<span class="fy-arrow" aria-hidden="true">⇄</span>${cardChip(d.give, tr('fy.youGive'), d.theyWish ? '<em class="fy-wish">' + tr('fy.theyWantIt') + '</em>' : '<em class="fy-lack">' + tr('fy.theyLack') + '</em>')}</div>
-        <div class="fy-act">${d.alts.length && !sent ? `<button class="linkish fy-change">${tr('fy.giveOther')} <small>(${d.alts.length})</small></button>` : '<span></span>'}<button class="${sent ? 'btn-ghost' : 'btn-primary'} fy-ask"${sent ? ' disabled' : ''}>${sent ? tr('fy.asked') : tr('fy.ask')}</button></div>`;
+        <div class="fy-act">${!sent ? `<button class="linkish fy-change">${tr('fy.giveOther')}</button>` : '<span></span>'}<button class="${sent ? 'btn-ghost' : 'btn-primary'} fy-ask"${sent ? ' disabled' : ''}>${sent ? tr('fy.asked') : tr('fy.ask')}</button></div>`;
       w.querySelector('.fy-ask')?.addEventListener('click', async (e) => {
         const b = e.currentTarget as HTMLElement;
         if (await askFor(backend, { userId: d.userId, name: shortName(d.name) }, d.get, b, d.give)) {
@@ -226,7 +239,13 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
         pickCardSheet({
           title: tr('fy.whatGive'),
           sub: tr('fy.oneOfYours', { stars: starsTxt(d.give.rarity), name: shortName(d.name) }),
-          load: async () => all.map((id) => ({ cardId: id, rarity: d.give.rarity, on: id === d.give.cardId, tag: id === d.give.cardId ? 'choisie' : undefined })),
+          compose: () => openComposer(d.userId, d.get),
+          // (30/11, Hugo) tous mes doublons de cette étoile, plus seulement les 5 proposés par le serveur
+          load: async () => {
+            const list = await backend.giveOptions(d.userId, d.get);
+            const ids = [...new Set([...all, ...list.map((x) => x.cardId)])];
+            return ids.map((id) => ({ cardId: id, rarity: d.give.rarity, on: id === d.give.cardId, tag: list.find((x) => x.cardId === id)?.wished ? tr('fy.theyWantIt') : list.find((x) => x.cardId === id)?.lacking ? tr('fy.theyLack') : undefined }));
+          },
           empty: tr('fy.noOther'),
           onPick: (c) => {
             const was = d.give.cardId;
@@ -267,14 +286,14 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
         r.style.setProperty('--rc', rarity(w.card.rarity).hex);
         const e = catalogEntry(w.card.cardId);
         r.innerHTML = `${e ? `<img alt="" loading="lazy" decoding="async" data-zoom="${esc(`${w.card.cardId}|${w.card.rarity}`)}" src="${thumbUrl(e)}">` : ''}<span class="fy-rw"><b>${esc(nameOf(w.card.cardId))}</b><small><span class="dot${w.online ? ' on' : ''}"></span>${tr('fy.seeks', { name: esc(shortName(w.name)), stars: starsTxt(w.card.rarity) })}</small></span><button class="${sent ? 'btn-ghost' : 'btn-ghost'} fy-offer"${sent ? ' disabled' : ''}>${sent ? tr('fy.offered') : tr('fy.offer')}</button>`;
-        r.querySelector('.fy-offer')!.addEventListener('click', async (ev) => {
-          if (await offerTo(backend, { userId: w.userId, name: shortName(w.name) }, w.card, ev.currentTarget as HTMLElement)) {
+        r.querySelector('.fy-offer')!.addEventListener('click', () =>
+          chooseGet(backend, { userId: w.userId, name: shortName(w.name) }, w.card, () => {
             done.add(wKey(w));
             invalidatePanel(w.card.cardId);
             o.chime();
             render();
-          }
-        });
+          }),
+        );
         return r;
       }),
     );

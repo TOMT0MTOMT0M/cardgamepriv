@@ -21,8 +21,23 @@
 .me .ev-pill.empty b { color: var(--ink-3); }
 @media (max-width: 860px), (pointer: coarse) { .me .ev-pill { min-height: 40px; } }
 @media (max-width: 600px) { .me .ev-pill { gap: 5px; padding: 4px 8px 5px; } .me .ev-pill .ev-t { font-size: 10.5px; letter-spacing: 0; } }
-/* téléphone étroit : l'icône s'efface, les chiffres restent */
-@media (max-width: 400px) { .me .ev-pill .p-ico { display: none; } .me .ev-pill { padding: 4px 7px 5px; } }
+/* (30/11) téléphone : la pastille ne doit jamais pousser l'avatar sur une 2e ligne — le groupe prend la place qui reste
+   et se serre (icônes des pastilles effacées) pendant l'événement */
+@media (max-width: 600px) {
+  .me .me-st:has(.ev-pill:not([hidden])), .me-st:has(.ev-pill:not([hidden])) { flex: 1 1 0; min-width: 0; gap: 4px; }
+  .me-st:has(.ev-pill:not([hidden])) .ev-pill .p-ico, .me-st:has(.ev-pill:not([hidden])) .packs .p-ico, .me-st:has(.ev-pill:not([hidden])) .pt-cnt svg { display: none; }
+  .me .ev-pill { height: 36px; min-height: 36px; padding: 3px 9px 4px; }
+  .me-st:has(.ev-pill:not([hidden])) .packs, .me-st:has(.ev-pill:not([hidden])) .coin-btn { padding: 0 9px; gap: 4px; }
+  .me-st:has(.ev-pill:not([hidden])) .packs.full .p-n::after { content: none; }
+  .me-st:has(.ev-pill:not([hidden])) .pt-cnt { padding: 0 7px; }
+  .me .ev-pill .ev-t { font-size: 10px; }
+}
+@media (max-width: 400px) {
+  .me .ev-pill { padding: 3px 7px 4px; }
+  .me-st:has(.ev-pill:not([hidden])) .packs, .me-st:has(.ev-pill:not([hidden])) .coin-btn { padding: 0 7px; }
+  .me-st:has(.ev-pill:not([hidden])) .coin-btn .coin-ico { width: 14px; height: 14px; }
+  .me-st:has(.ev-pill:not([hidden])) .pt-cnt { padding: 0 5px; }
+}
 
 /* fiche du booster du moment : filet et temps restant à la couleur de l'événement */
 .pack-sheet.ps-event .ps-ev-left b { color: var(--acc); font-variant-numeric: tabular-nums; }
