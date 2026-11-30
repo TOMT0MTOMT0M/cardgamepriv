@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 30/11/2026 23 h 10 (Hugo : **tri complet du « Reste à faire »**, 36 points un par un, 23 gardés ; ancienne liste dans `archive/reste-a-faire-30-11.md`)._
+_Mis à jour : 01/12/2026 0 h 40 (Hugo : **v3.0.8 et v3.0.9 EN LIGNE**, saison 1 ouverte et contrôlée). Avant : 30/11/2026 23 h 10 (Hugo : **tri complet du « Reste à faire »**, 36 points un par un, 23 gardés ; ancienne liste dans `archive/reste-a-faire-30-11.md`)._
 
 ## Chantiers ouverts
 
@@ -38,7 +38,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Jeux vidéo : familles dont le jeu et les personnages sont séparés (Elden Ring, Cyberpunk, BioShock, Hades, Apex…), cartes mal rangées (KOTOR, GoldenEye, Angry Birds 2)
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
-- [ ] **Audit de cohérence** : étoiles, noms, doublons appliqués sur `v2`, à publier (`/patch`) ; reste 45 oublis à créer, images au fil des tirages — `coherence-01-12.md`
+- [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
+- [ ] 46 oublis à créer (`donnees/coherence/OUBLIS-48.xlsx`, Tristesse et Colère déjà en attente) : images à trouver ; taux à remesurer vers le 08/12
 - [ ] Cohérence restante : intrus sans album, noms en « ? », étoiles absurdes, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md`, `oublis.md`
 - [ ] Licences à étoffer / scraper par l'Excel Gemini (`licences.md`)
   - Mangas / animés : Blue Lock, Demon Slayer, Détective Conan, Eyeshield 21, Haikyu, My Hero Academia, Seven Deadly Sins, Sailor Moon, Solo Leveling, Sword Art Online, Tokyo Ghoul

@@ -1,4 +1,4 @@
-# Audit de cohérence (30/11 → 01/12, Hugo + Claude) — sur `v2`, PAS en ligne
+# Audit de cohérence (30/11 → 01/12, Hugo + Claude) — EN LIGNE `v3.0.9` (01/12 0 h 35)
 
 - Sources : `donnees/coherence/COHERENCE-30-11.xlsx` (proposition), `etoiles-corrige-hugo.xlsx` (notes de Hugo, vide = accepté).
 - Base `Etoiles-8.xlsx` : 2 790 étoiles, 25 noms, 13 cartes retirées (12 remboursées `REFUND_01_12`, `pop-wankil-studio` transférée à `pop-wankil`).
@@ -8,7 +8,7 @@
 - Publication : `resyncRarities` (collections), `remapCards`, `purgeCards` (remboursement) : tous déjà dans `mettre-en-ligne-prod.cmd`. Pas de schéma.
 
 ## Reste
-- [ ] Oui de Hugo (et de Tom) puis `/patch`.
-- [ ] Oublis : 45 cartes à créer avec une image (notes : Hugo dans l'onglet OUBLIS, « choisi » = Claude note).
+- [x] Publié en v3.0.9.
+- [ ] Oublis : 46 cartes à créer avec une image : `donnees/coherence/OUBLIS-48.xlsx`.
 - [ ] Images de l'onglet IMAGES : Hugo au fil des tirages. Trouvées depuis : Pogačar (photo d'un joueur d'esport), Donatello et Michelangelo (Tortues Ninja : portraits de la Renaissance), Max Mayfield (présentateur météo), Boromir (tableau), Nick Wilde (cosplay), Peter Müller (officier allemand, urgent).
 - [ ] ≈ 70 nouvelles 6★ Pop / Gaming sans musique.
