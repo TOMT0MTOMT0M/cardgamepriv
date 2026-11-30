@@ -40,6 +40,7 @@ import { en as p_game_localBackend } from './en/game.localBackend';
 import { en as p_game_chatLocal } from './en/game.chatLocal';
 import { en as p_game_ecoLocal } from './en/game.ecoLocal';
 import { en as p_game_views_infos } from './en/game.views.infos';
+import { en as p_game_views_recap } from './en/game.views.recap';
 // <imports>
 
 export const en: Dict = {
@@ -70,6 +71,7 @@ export const en: Dict = {
   ...p_game_views_auctions,
   ...p_game_views_forYou,
   ...p_game_views_leaderboard,
+  ...p_game_views_recap,
   ...p_game_views_login,
   ...p_game_survey,
   ...p_game_views_showcaseEditor,

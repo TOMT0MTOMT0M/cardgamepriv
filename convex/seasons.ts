@@ -101,6 +101,8 @@ export const advance = internalMutation({
     }
     await ctx.db.patch(open._id, { status: 'closed', closedAt: now, results });
     await ctx.db.insert('seasons', { key: cur, status: 'open', startAt: now, bases: rows.map(baseOf) });
+    // (30/11) saison 0 figée : le récap de chaque joueur (« Wrapped », convex/seasonRecap.ts) se calcule dans la foulée
+    if (open.key === SEASON0_KEY) await ctx.scheduler.runAfter(0, internal.seasonRecap.build, { key: open.key });
     return { action: 'closed' as const, key: open.key, next: cur, rewarded: results.length };
   },
 });

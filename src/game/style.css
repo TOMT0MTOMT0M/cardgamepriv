@@ -1122,9 +1122,9 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 
 /* ───────────── pastille des protections (♥ ▤ ⌂) d'une vignette brûlable — née avec les contrats, gardée pour la Forge (forge.ts) */
 .ct-prot { position: absolute; top: 5px; left: 5px; z-index: 3; min-width: 20px; height: 20px; padding: 0 4px; border-radius: var(--r-pill); display: grid; place-items: center; background: rgba(0, 0, 0, 0.85); border: 1px solid var(--rose); color: var(--rose-l); font-size: 12px; letter-spacing: 0.08em; }
-/* (V3) gardé à la suppression des contrats : enregistré en <percentage>, il change le rendu de `--r` posé en px par
-   les éclats de l'ouverture (opening.ts, op-fly) — le retirer modifierait cette animation */
-@property --r { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+/* (30/11, décision de Tom) `@property --r` (<percentage>, reste de l'animation `burn-eat` des contrats) RETIRÉ : les
+   éclats de l'ouverture (opening.ts skinBurst, op-fly) posent `--r` en px — valeur refusée → 0 % → ils ne s'écartaient
+   pas. Sans l'enregistrement, ils partent bien de 90 à 210 px autour de la déchirure (glace, étoile). */
 
 
 /* ───────────── échanges : filtres, matchs parfaits, badges d'envies, jauge, contre-proposition, historique, zoom */
@@ -1213,6 +1213,8 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 .pf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); font: 500 11px var(--mono); }
 .pf-badge i { font-style: normal; font-size: 10px; letter-spacing: 0.04em; color: var(--ink-2); }
 .pf-tabs { display: flex; gap: 4px; padding: 3px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(0, 0, 0, 0.72); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+/* (30/11) « Récap saison 0 » (views/recap.ts) : sa propre ligne au-dessus des onglets */
+.pf-recap { display: block; width: 100%; margin: 0 0 10px; border-radius: var(--r-pill); }
 .pf-tabs button { padding: 8px 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); font: 600 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transition: background var(--dur-rapide), color var(--dur-rapide); }
 .pf-tabs button.on { background: var(--rose); color: #000000; }
 .pf-tabs button:not(.on):hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }

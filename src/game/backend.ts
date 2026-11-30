@@ -5,6 +5,7 @@ import type { MissionsState } from '../core/missions';
 import type { StreakState } from '../core/streak';
 import type { CosmeticChoice, OpeningId, PlayerStats } from '../core/cosmetics';
 import type { SeasonBoard } from '../core/seasons';
+import type { SeasonRecap } from '../core/seasonRecap';
 import type { EcoBackend } from './eco';
 import type { ChatApi } from '../core/chat';
 import { EVENT_CAP, eventRegen, type EventStore, type PackEvent } from '../core/events';
@@ -588,6 +589,10 @@ export interface GameBackend {
   leaderboard(onFresh?: (rows: LeaderRow[]) => void): Promise<LeaderRow[]>;
   /** (11/11) saisons mensuelles du classement : la saison en cours (points de départ) et les saisons passées */
   seasonBoard(): Promise<SeasonBoard>;
+  /** (30/11) récap de la saison 0 (« Wrapped ») : null tant qu'il n'est pas calculé (minuit le 1er décembre) */
+  seasonRecap(): Promise<{ data: SeasonRecap; seen: boolean } | null>;
+  /** le récap a été montré d'office : plus jamais tout seul (il reste dans le profil) */
+  markRecapSeen(): Promise<void>;
   /** Fil d'activité d'un joueur. */
   activity(userId: string): Promise<ActivityItem[]>;
   /** Envies : marque / retire une carte (state.wishlist suit). */

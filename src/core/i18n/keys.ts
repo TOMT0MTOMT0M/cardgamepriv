@@ -37,6 +37,7 @@ import type { fr as p_game_localBackend } from './fr/game.localBackend';
 import type { fr as p_game_chatLocal } from './fr/game.chatLocal';
 import type { fr as p_game_ecoLocal } from './fr/game.ecoLocal';
 import type { fr as p_game_views_infos } from './fr/game.views.infos';
+import type { fr as p_game_views_recap } from './fr/game.views.recap';
 // <imports>
 
 export type AllFr = typeof core &
@@ -74,5 +75,6 @@ export type AllFr = typeof core &
   typeof p_game_chatLocal &
   typeof p_game_ecoLocal &
   typeof p_game_views_infos &
+  typeof p_game_views_recap &
   // <parts>
   Record<never, never>;

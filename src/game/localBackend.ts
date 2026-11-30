@@ -16,7 +16,8 @@ import { applyMissionEvent, claimMission, claimMissionBonus, currentMissions, ne
 import { pityAfter, pityForces } from '../core/pity';
 import { STREAK_REWARD, claimStreak as claimStreakState, streakDay, touchStreak, type StreakState } from '../core/streak';
 import { OPENINGS, PROFILE_MEDIA_DEMO_MAX, bestCard, cleanCosmetics, profileMediaProblem, statsFrom, type CosmeticChoice, type OpeningId, type PlayerStats } from '../core/cosmetics';
-import { seasonKey } from '../core/seasons';
+import { SEASON0_KEY, seasonKey } from '../core/seasons';
+import { invSummary, topThemeOf, type SeasonRecap } from '../core/seasonRecap';
 
 /**
  * Essai d'une ouverture en démo : `?demo&ouverture=<id>` la choisit pour la SESSION (succès non vérifié, rien écrit
@@ -1204,6 +1205,23 @@ export function createLocalBackend(): GameBackend {
       const bases = [{ userId: 'me', uniques: 0, packs: 0 }, ...save.bots.map((b) => ({ userId: b.id, uniques: 0, packs: 0 }))];
       return { current: { key: seasonKey(now), startAt: now, bases }, past: [] };
     },
+    // (30/11) démo : récap de la saison 0 tiré de la sauvegarde locale (classement fictif), jamais montré d'office
+    async seasonRecap() {
+      const st = myStats();
+      const now = Date.now();
+      const inv = invSummary(
+        Object.values(save.inv).map((c) => ({ cardId: c.cardId, rarity: c.rarity, bestMintNumber: c.bestMintNumber, firstPulledAt: c.firstPulledAt ?? now - 86_400_000, lastPulledAt: 0 })),
+        now + 1,
+      );
+      const data: SeasonRecap = {
+        key: SEASON0_KEY, name: tr('chat.me'), rank: 4, ranked: save.bots.length + 1, gained: st.uniques, reward: 10, god: false,
+        overallRank: 2, players: save.bots.length + 1, packs: save.opened, packsBeat: 72,
+        ...inv, uniques: st.uniques, total: st.total, topTheme: topThemeOf(st),
+        trades: st.tradesDone, burned: st.burned ?? 0, streak: st.streak,
+      };
+      return { data, seen: true };
+    },
+    async markRecapSeen() {},
     async activity(userId) {
       if (userId === 'me') return (save.activity ?? []).slice(0, 40);
       const b = save.bots.find((x) => x.id === userId);

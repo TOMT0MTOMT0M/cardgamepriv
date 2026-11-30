@@ -352,9 +352,14 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
     const owned = new Set(backend.state.collection.map((c) => c.cardId));
     titlesEl.innerHTML = `<div class="ut-sec-h"><b>${t('ut.sec')}</b><span>${t('ut.secD')}</span></div><div class="ut-grid"></div>`;
     const grid = titlesEl.querySelector<HTMLElement>('.ut-grid')!;
-    for (const ut of UNIQUE_TITLES) {
-      const set = uniqueTitleSet(ut);
+    // (30/11, Tom) du PLUS accompli au moins accompli : titre à moi d'abord, puis mon % de cartes de l'album
+    const order = UNIQUE_TITLES.map((ut) => {
       const pr = uniqueTitleProgress(ut, owned);
+      const by = holderOf(ut.id);
+      return { ut, pr, k: by && by.userId === me ? 2 : pr.total ? pr.have / pr.total : 0 };
+    }).sort((a, b) => b.k - a.k);
+    for (const { ut, pr } of order) {
+      const set = uniqueTitleSet(ut);
       const by = holderOf(ut.id);
       const mine = !!by && by.userId === me;
       const ready = !by && pr.done;
@@ -454,13 +459,17 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       const some = l.steps.some((a) => claimed.has(a.id));
       return filter === 'all' || (filter === 'got' && some) || (filter === 'ready' && ready) || (filter === 'todo' && !all);
     });
-    // à encaisser d'abord, puis en cours (les plus avancés vers le prochain palier), puis terminés
-    const rank = (l: AchievementLadder) => (l.steps.some((a) => claimable.has(a.id)) ? 0 : l.steps.every((a) => claimed.has(a.id)) ? 2 : 1);
-    const prog = (l: AchievementLadder) => {
-      const nx = l.steps[ladderLevel(l, st)];
-      return nx ? Math.min(1, (st[l.stat] ?? 0) / nx.target) : 1;
+    // (30/11, Tom) du PLUS accompli au moins accompli : avancement de toute l'échelle (paliers faits + palier en cours,
+    // comme la couleur de la tuile, ladderCard) ; à égalité, « à encaisser » d'abord. Avant : à encaisser, en cours, terminés.
+    const whole = (l: AchievementLadder) => {
+      const lvl = ladderLevel(l, st);
+      const nx = l.steps[lvl];
+      if (!nx) return 1;
+      const prevT = lvl ? l.steps[lvl - 1].target : 0;
+      return (lvl + Math.min(1, Math.max(0, ((st[l.stat] ?? 0) - prevT) / Math.max(1, nx.target - prevT)))) / l.steps.length;
     };
-    list.sort((a, b) => rank(a) - rank(b) || prog(b) - prog(a));
+    const ready = (l: AchievementLadder) => (l.steps.some((a) => claimable.has(a.id)) ? 0 : 1);
+    list.sort((a, b) => whole(b) - whole(a) || ready(a) - ready(b));
     grid.replaceChildren(...list.map((l) => ladderCard(l, st, claimed, claimable)));
     if (!list.length) grid.innerHTML = `<div class="muted">${filter === 'ready' ? t('sc.nothing') : filter === 'got' ? t('sc.noneYet') : t('sc.allDone')}</div>`;
   }

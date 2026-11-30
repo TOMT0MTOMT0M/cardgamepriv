@@ -3,6 +3,19 @@ import type { UpdateMonth } from './updates.data';
 
 export const UPDATES_EN: UpdateMonth[] = [
   {
+    month: 'December 2026',
+    entries: [
+      {
+        date: '1 Dec', title: '🏁 Your season 0 recap', tag: 'nouveau',
+        points: [
+          '🏁 Season 0 is over: ranking locked at midnight sharp, rewards handed out. Season 1 begins, everyone starts from zero on the season leaderboard.',
+          '🎞️ Your season 0 recap opens once on its own: your rank, boosters opened, days played, your 6★, your finest card and more, in a few screens.',
+          '👤 Watch it again anytime from your profile (“Season 0 recap”).',
+        ],
+      },
+    ],
+  },
+  {
     month: 'November 2026',
     entries: [
       {

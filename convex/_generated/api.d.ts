@@ -61,6 +61,7 @@ import type * as pwAuth from "../pwAuth.js";
 import type * as rankInc from "../rankInc.js";
 import type * as rappels from "../rappels.js";
 import type * as referrals from "../referrals.js";
+import type * as seasonRecap from "../seasonRecap.js";
 import type * as seasons from "../seasons.js";
 import type * as session from "../session.js";
 import type * as suggestions from "../suggestions.js";
@@ -131,6 +132,7 @@ declare const fullApi: ApiFromModules<{
   rankInc: typeof rankInc;
   rappels: typeof rappels;
   referrals: typeof referrals;
+  seasonRecap: typeof seasonRecap;
   seasons: typeof seasons;
   session: typeof session;
   suggestions: typeof suggestions;

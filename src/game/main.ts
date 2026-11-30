@@ -1380,6 +1380,8 @@ async function boot() {
   void import('./survey').then((m) => m.armSurvey(backend));
   // (patch 08/11) annonce du patch : la page des mises à jour s'ouvre une fois, à la prochaine visite (announce.ts)
   void import('./announce').then((m) => m.armAnnounce(backend));
+  // (30/11) récap de la saison 0 (« Wrapped ») : une fois par joueur après la clôture (minuit le 1er décembre)
+  void import('./recapOnce').then((m) => m.armRecap(backend));
   // (13/11) + le tour des nouveautés V2 pour les joueurs d'avant la V2 (une fois, d'office)
   // (15/11) + le passage d'office par « Personnaliser mon profil » (atelierOnce.ts), armé AVANT les tours : il doit voir
   // le compte tel qu'il arrive (tour V2 pas encore marqué « vu ») pour leur laisser la place

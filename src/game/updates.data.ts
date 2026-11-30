@@ -39,6 +39,20 @@ export const ANNOUNCE_ID = 'v3-0-2026-11-30';
 
 export const UPDATES: UpdateMonth[] = [
   {
+    month: 'Décembre 2026',
+    entries: [
+      {
+        // (30/11, demande de Tom) récap de la saison 0 (« Wrapped ») + saison figée à minuit pile
+        date: '1er déc.', title: '🏁 Ton récap de la saison 0', tag: 'nouveau',
+        points: [
+          '🏁 La saison 0 est terminée : classement figé à minuit pile, récompenses données. La saison 1 commence, tout le monde repart à zéro au classement de la saison.',
+          '🎞️ Ton récap de la saison 0 s’ouvre une fois tout seul : ton classement, tes boosters ouverts, tes jours de jeu, tes 6★, ta plus belle carte et le reste, en quelques écrans.',
+          '👤 Tu peux le revoir quand tu veux depuis ton profil (« Récap saison 0 »).',
+        ],
+      },
+    ],
+  },
+  {
     month: 'Novembre 2026',
     entries: [
       {
