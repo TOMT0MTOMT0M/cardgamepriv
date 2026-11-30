@@ -118,7 +118,7 @@ export default function create(): Experiment {
 
       // cartes "de remplissage" recrachées avant la bonne (art aplati basse résolution)
       await ensureFonts();
-      const bArt = c.bag.add(generateBackArt(undefined, 0.5));
+      const bArt = c.bag.add(generateBackArt(0.5));
       for (let i = 0; i < 4; i++) {
         const fArt = c.bag.add(generateCardArt(CARDS[(i * 5 + 2) % CARDS.length], 'common', { scale: 0.5, flatOnly: true }));
         const fm = new MeshBasicNodeMaterial({ map: fArt.flat });

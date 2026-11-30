@@ -97,7 +97,7 @@ export default function create(): Experiment {
         putLayer((art.canvases as Record<string, HTMLCanvasElement>).flat, k);
         art.dispose();
       });
-      const back = generateBackArt(undefined, artScale);
+      const back = generateBackArt(artScale);
       const bc = (back.color as unknown as { image: HTMLCanvasElement }).image;
       putLayer(bc, BINDER_POOL.length);
       back.dispose();

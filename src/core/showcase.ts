@@ -115,7 +115,7 @@ export function designShowcase(designId: string): Experiment {
       const first = cardForRarity(c.rarity);
       index = Math.max(0, CARDS.indexOf(first));
       art = c.bag.add(generateCardArt(first, c.rarity, { design: designId, scale: c.quality === 'mobile' ? 0.7 : 1 }));
-      const back = c.bag.add(generateBackArt(undefined, 0.6));
+      const back = c.bag.add(generateBackArt(0.6));
       holo = createHoloMaterial(art, tier, { aoFromFrame: true });
       holo.uniforms.strength.value = 0.58; // l'illustration reste lisible sous le foil
       // étoiles : B = (k+1)·32/255 → index k ; elles s'allument quand U.lit dépasse k
