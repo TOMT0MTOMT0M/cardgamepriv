@@ -53,7 +53,7 @@ export const uploadUrl = mutation({
 
 /**
  * (30/11) `attach` ne reçoit qu'un identifiant : le fichier n'est supprimé ou adopté que s'il s'agit d'un envoi RÉCENT
- * que rien d'autre n'utilise (profil, suggestion, carte à corriger, autre drop). Sinon un joueur pourrait faire
+ * que rien d'autre n'utilise (profil, suggestion, carte à corriger, carte Bebou, autre drop). Sinon un joueur pourrait faire
  * supprimer, ou publier sur Discord, le fichier d'un autre en recopiant son identifiant. Le jeu envoie puis rattache
  * en quelques secondes ; au pire le secours poste l'illustration.
  */
@@ -67,6 +67,8 @@ async function freshUpload(ctx: MutationCtx, storageId: Id<'_storage'>) {
   if (sugg.some((s) => s.screenshot === storageId)) return null;
   const fixes = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).collect();
   if (fixes.some((f) => f.imageStorageId === storageId)) return null;
+  // (une ligne par abonné ayant proposé une carte : petite table)
+  if ((await ctx.db.query('bebouCards').collect()).some((c) => c.media === storageId)) return null;
   // un drop qui l'attend a été créé peu avant l'envoi (une heure de marge)
   const drops = await ctx.db.query('dropShots').withIndex('by_creation_time', (q) => q.gte('_creationTime', meta._creationTime - 3_600_000)).collect();
   if (drops.some((d) => d.storageId === storageId)) return null;
