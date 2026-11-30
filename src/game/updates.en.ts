@@ -6,6 +6,14 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'November 2026',
     entries: [
       {
+        date: '30 Nov', title: '🔫 2 Katowice 2014 stickers at 6★', tag: 'nouveau',
+        points: ['🔫 iBUYPOWER (Holo) and Titan (Holo), Katowice 2014, join the Counter-Strike stickers at 6★.'],
+      },
+      {
+        date: '30 Nov', title: '📺 TV: images and album fixed', tag: 'corrigé',
+        points: ['🖼️ La France a un incroyable talent, Touche pas à mon poste ! and Cauchemar en cuisine: the title is no longer cut off.', '📺 Touche pas à mon poste ! moves to the “TV shows & magazines” album.'],
+      },
+      {
         date: '30 Nov', title: '🎨 Profile: coloured name, photo and banner framing', tag: 'nouveau',
         points: [
           '🎨 Customise › Colour: pick your name colour too. Your profile colour now surrounds the buttons and the showcase.',

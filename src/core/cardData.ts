@@ -215,7 +215,7 @@ export const lolCards = lazy((): CardData[] => LOL.map((e) => ({
   image: siteUrl(artV(`${LOL_INFO.artDir}/${lolFile(e)}`)),
 })));
 
-/** Sous-thème « Skins CS » : 1 107 cartes (armes, couteaux, gants, stickers), objets détourés comme Valorant. */
+/** Sous-thème « Skins CS » : 1 109 cartes (armes, couteaux, gants, stickers), objets détourés comme Valorant. */
 export const csCards = lazy((): CardData[] => CS.map((e) => ({
   id: csCardId(e),
   num: e.num,
