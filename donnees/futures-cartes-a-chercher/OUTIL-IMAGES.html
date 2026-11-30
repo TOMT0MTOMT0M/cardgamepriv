@@ -20,7 +20,7 @@ function list(){const f=$('fl').value;L=D.filter(c=>f==='4'?c.s>=4:f==='low'?c.s
 function draw(){$('li').replaceChildren(...L.map((c,k)=>{const d=document.createElement('div');d.className='it'+(k===cur?' on':'')+(st[c.id]==='ok'?' ok':st[c.id]==='no'?' no':'');d.textContent=c.s+'★ '+c.n;d.onclick=()=>{cur=k;draw()};return d}));
 const c=L[cur],ok=L.filter(x=>st[x.id]==='ok').length;$('ct').textContent=ok+' / '+L.length+' trouvées';$('n').textContent=c.n;$('i').textContent=c.f+' · '+c.s+'★ · '+c.e+(c.s>=5?' · PORTRAIT, 700 px de haut mini':c.s>=4?' · 700 px de haut mini':' · 450 px de haut mini');
 const g='https://www.google.com/search?tbm=isch&tbs=isz:l'+(c.s>=5?',iar:t':'')+'&q=';const A=[];const a=(t,u,p)=>{const e=document.createElement('a');e.className='b'+(p?' p':'');e.textContent=t;e.href=u;e.target='img-jv';e.rel='noreferrer';A.push(e)};
-if(c.w)a('Page du wiki',c.w,1);a('Google Images',g+encodeURIComponent(c.q+' render'),!c.w);a('Google (artwork)',g+encodeURIComponent(c.q+' official artwork'));$('l').replaceChildren(...A);
+if(c.w)a('Page du wiki',c.w,1);a('Google Images',g+encodeURIComponent(c.q),!c.w);a('Google (artwork)',g+encodeURIComponent(c.q+' official artwork'));$('l').replaceChildren(...A);
 $('z').textContent=st[c.id]==='ok'?'Déjà enregistrée. Recoller pour remplacer.':'Colle l’image ici (Ctrl+V) ou glisse un fichier';const o=document.querySelector('.it.on');if(o)o.scrollIntoView({block:'nearest'})}
 const go=d=>{cur=(cur+d+L.length)%L.length;draw()};
 async function take(b){const c=L[cur],ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','image/avif':'avif'}[b.type];if(!ext){$('m').textContent='Ce n’est pas une image.';return}
