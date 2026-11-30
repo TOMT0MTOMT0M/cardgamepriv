@@ -68,7 +68,8 @@ def title_ok(title, c):
 # patchs (donnees/patchs/, feuille « Nouvelles cartes », mêmes colonnes que le tri) : ajoutés À LA FIN de leur famille,
 # aucune renumérotation (les ids `jv-<famille>-<carte>` et les numéros existants ne bougent pas)
 #   Patch-jv-ajouts-23-11.xlsx (23/11/2026) : Mount & Blade 6★ (Indés action/récents)
-PATCHES = ['Patch-jv-ajouts-23-11.xlsx']
+#   Patch-jv-ajouts-30-11.xlsx (30/11/2026) : 309 cartes, 6 familles nouvelles (Brawl Stars, Clair Obscur, Cuphead, Doki Doki Literature Club, Dota 2, NieR)
+PATCHES = ['Patch-jv-ajouts-23-11.xlsx', 'Patch-jv-ajouts-30-11.xlsx']
 
 
 def patch_rows():
@@ -98,7 +99,7 @@ def read_rows(xlsx):
     fams = collections.OrderedDict()
     for r in rows:
         fams.setdefault(r['fam'], []).append(r)
-    assert len(fams) == 177, f'{len(fams)} familles (177 attendues)'
+    assert len(fams) == 183, f'{len(fams)} familles (183 attendues)'
     out = []
     for fam, cards in fams.items():
         fs = slug(fam)
