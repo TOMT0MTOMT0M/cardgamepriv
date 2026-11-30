@@ -390,10 +390,12 @@ export const fixes = query({
     await requireStaff(ctx, sessionToken);
     const todo = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).order('desc').take(300);
     const done = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'fait')).order('desc').take(60);
-    return [...todo, ...done].map((f) => {
-      const c = catalogCard(f.cardId);
-      return { id: f._id as string, cardId: f.cardId, name: c?.name ?? f.cardId, rarity: c?.baseRarity, subthemeId: c?.subthemeId, note: f.note, imageUrl: f.imageUrl, status: f.status, by: f.byName, fromPlayer: !!f.suggestionId, updatedAt: f.updatedAt };
-    });
+    return await Promise.all(
+      [...todo, ...done].map(async (f) => {
+        const c = catalogCard(f.cardId);
+        return { id: f._id as string, cardId: f.cardId, name: c?.name ?? f.cardId, rarity: c?.baseRarity, subthemeId: c?.subthemeId, note: f.note, imageUrl: await fixImage(ctx, f), validatedAt: f.validatedAt, validatedBy: f.validatedBy, status: f.status, by: f.byName, fromPlayer: !!f.suggestionId, updatedAt: f.updatedAt };
+      }),
+    );
   },
 });
 
@@ -430,6 +432,10 @@ export const setFix = mutation({
     const f = await ctx.db.get(id);
     if (!f) throw new ConvexError('Ligne introuvable.');
     const name = catalogCard(f.cardId)?.name ?? f.cardId;
+    if ((remove || status === 'fait') && f.imageStorageId) {
+      await ctx.storage.delete(f.imageStorageId).catch(() => undefined);
+      if (!remove) await ctx.db.patch(id, { imageStorageId: undefined });
+    }
     if (remove) {
       await ctx.db.delete(id);
       await log(ctx, me, 'carte à corriger', `${name} retirée de la liste`);
@@ -598,5 +604,186 @@ export const rouletteSeed = mutation({
     const msg = `Pot de roulette : ${JSON.stringify(r).slice(0, 220)}`;
     await log(ctx, me, 'roulette', msg);
     return msg;
+  },
+});
+
+// ─────────────────────────────── (admin 30/11) 6★ tirés + images validées ───────────────────────────────
+/*
+ * Demande de Hugo : la liste des 6★ (et secrètes) tirés, jour par jour, sur 7 jours (les lignes `dropShots` plus
+ * anciennes sont purgées par migrations:purgeOld), avec la carte peinte comme sur Discord (peinte dans la page admin,
+ * src/game/dropShot.ts). Sur chaque carte : « Changer l'image » → lien ou photo → copie dans le stockage Convex →
+ * aperçu de la carte avec la nouvelle image → « Valider ». Une image validée ne change RIEN chez les joueurs : elle
+ * part au prochain patch (scripts/images-validees.mjs → scripts/reillustrer.py, nouveau nom de fichier, cache monté),
+ * puis la ligne passe « corrigée » et la photo est retirée du stockage.
+ * Coût : lecture à la demande seulement (bouton ↻), ≤ 500 drops sur 7 jours.
+ */
+
+const DROP_DAYS = 7;
+const IMG_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'];
+const IMG_MAX = 12 * 1024 * 1024;
+
+async function fixImage(ctx: QueryCtx, f: Doc<'cardFixes'>) {
+  if (f.imageStorageId) return (await ctx.storage.getUrl(f.imageStorageId)) ?? undefined;
+  return f.imageUrl;
+}
+
+/** Les 6★ / secrètes tirés sur 7 jours, les plus récents d'abord, avec l'image proposée / validée de la carte. */
+export const drops6 = query({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, { sessionToken }) => {
+    await requireStaff(ctx, sessionToken);
+    const since = Date.now() - DROP_DAYS * DAY;
+    const rows = await ctx.db
+      .query('dropShots')
+      .withIndex('by_creation_time', (q) => q.gt('_creationTime', since))
+      .order('desc')
+      .take(500);
+    const open = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).take(300);
+    const fixOf = new Map<string, Doc<'cardFixes'>>();
+    for (const f of open) if (f.imageUrl || f.imageStorageId) fixOf.set(f.cardId, f);
+    const fixes = new Map<string, { id: string; image?: string; validatedAt?: number; validatedBy?: string; by: string }>();
+    for (const [cardId, f] of fixOf) fixes.set(cardId, { id: f._id, image: await fixImage(ctx, f), validatedAt: f.validatedAt, validatedBy: f.validatedBy, by: f.byName });
+    return rows.map((d) => ({
+      id: d._id as string,
+      at: d.createdAt,
+      player: d.displayName,
+      userId: d.userId as string,
+      cardId: d.cardId,
+      name: catalogCard(d.cardId)?.name ?? d.cardName,
+      rarity: d.rarity,
+      mint: d.mintNumber,
+      isNew: !!d.isNew,
+      posted: !!d.postedAt,
+      fix: fixes.get(d.cardId) ?? null,
+    }));
+  },
+});
+
+/** Envoi d'une photo depuis l'admin (téléphone) : adresse d'envoi du stockage Convex. */
+export const imageUploadUrl = mutation({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, { sessionToken }) => {
+    await requireStaff(ctx, sessionToken);
+    return await ctx.storage.generateUploadUrl();
+  },
+});
+
+export const storageMeta = internalQuery({
+  args: { storageId: v.id('_storage') },
+  handler: async (ctx, { storageId }) => await ctx.db.system.get(storageId),
+});
+
+/** Proposition d'image pour une carte (pas encore validée) : remplace l'image proposée avant, s'il y en avait une. */
+export const saveProposal = internalMutation({
+  args: { byName: v.string(), byUserId: v.id('users'), cardId: v.string(), storageId: v.id('_storage'), source: v.optional(v.string()) },
+  handler: async (ctx, a) => {
+    const c = catalogCard(a.cardId);
+    if (!c) throw new ConvexError('Carte inconnue.');
+    const now = Date.now();
+    const open = (await ctx.db.query('cardFixes').withIndex('by_card', (q) => q.eq('cardId', c.id)).collect()).find((f) => f.status === 'afaire');
+    const note = 'Nouvelle image (6★ tirés)';
+    if (open) {
+      if (open.imageStorageId && open.imageStorageId !== a.storageId) await ctx.storage.delete(open.imageStorageId).catch(() => undefined);
+      await ctx.db.patch(open._id, {
+        imageStorageId: a.storageId,
+        imageUrl: a.source,
+        validatedAt: undefined,
+        validatedBy: undefined,
+        note: open.note.includes(note) ? open.note : [open.note, note].filter(Boolean).join(' · ').slice(0, 800),
+        updatedAt: now,
+      });
+    } else {
+      await ctx.db.insert('cardFixes', { cardId: c.id, note, imageStorageId: a.storageId, ...(a.source ? { imageUrl: a.source } : {}), status: 'afaire', byName: a.byName, createdAt: now, updatedAt: now });
+    }
+    await ctx.db.insert('adminLog', { byUserId: a.byUserId, byName: a.byName, action: 'image proposée', detail: `${c.name}${a.source ? ` — ${a.source}` : ' — photo envoyée'}`.slice(0, 600), at: now });
+    return { name: c.name, url: (await ctx.storage.getUrl(a.storageId)) ?? '' };
+  },
+});
+
+/**
+ * Nouvelle image pour une carte : soit une photo déjà envoyée (`storageId`), soit un lien (`url`) que le serveur
+ * télécharge lui-même → même chemin pour les deux, l'image ne dépend plus du site d'origine, et l'aperçu peut la
+ * peindre (même origine CORS que le stockage Convex).
+ */
+export const proposeImage = action({
+  args: { sessionToken: v.string(), cardId: v.string(), storageId: v.optional(v.id('_storage')), url: v.optional(v.string()) },
+  handler: async (ctx, a): Promise<{ name: string; url: string }> => {
+    const me = await ctx.runQuery(internal.adminDash.staffOf, { sessionToken: a.sessionToken });
+    let storageId = a.storageId;
+    let source: string | undefined;
+    if (!storageId) {
+      const url = a.url?.trim() ?? '';
+      if (!/^https?:\/\/\S+$/i.test(url)) throw new ConvexError('Colle un lien d’image qui commence par http:// ou https://.');
+      let r: Response;
+      try {
+        r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (cardgamepriv admin)' }, redirect: 'follow' });
+      } catch {
+        throw new ConvexError('Lien injoignable : télécharge l’image puis envoie-la en photo.');
+      }
+      const type = (r.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+      if (!r.ok) throw new ConvexError(`Le site refuse l’image (erreur ${r.status}) : télécharge-la puis envoie-la en photo.`);
+      if (!IMG_TYPES.includes(type)) throw new ConvexError('Ce lien n’est pas une image (ouvre l’image seule, puis copie son adresse).');
+      const blob = await r.blob();
+      if (blob.size > IMG_MAX) throw new ConvexError('Image trop lourde (12 Mo max).');
+      storageId = await ctx.storage.store(blob);
+      source = url.slice(0, 1000);
+    } else {
+      const meta = await ctx.runQuery(internal.adminDash.storageMeta, { storageId });
+      if (!meta) throw new ConvexError('Photo introuvable : renvoie-la.');
+      if (!IMG_TYPES.includes(String(meta.contentType ?? '').toLowerCase()) || meta.size > IMG_MAX) {
+        await ctx.storage.delete(storageId);
+        throw new ConvexError('Photo refusée (png, jpg, webp, avif ou gif, 12 Mo max).');
+      }
+    }
+    return await ctx.runMutation(internal.adminDash.saveProposal, { byName: me.name, byUserId: me.id, cardId: a.cardId, storageId, ...(source ? { source } : {}) });
+  },
+});
+
+/** Valider (ou retirer la validation) de l'image proposée d'une carte, après l'aperçu. */
+export const validateImage = mutation({
+  args: { sessionToken: v.string(), id: v.id('cardFixes'), ok: v.boolean() },
+  handler: async (ctx, { sessionToken, id, ok }) => {
+    const me = await requireStaff(ctx, sessionToken);
+    const f = await ctx.db.get(id);
+    if (!f || f.status !== 'afaire') throw new ConvexError('Ligne introuvable (déjà corrigée ?).');
+    if (!f.imageStorageId && !f.imageUrl) throw new ConvexError('Pas d’image proposée pour cette carte.');
+    const name = catalogCard(f.cardId)?.name ?? f.cardId;
+    await ctx.db.patch(id, ok ? { validatedAt: Date.now(), validatedBy: me.displayName, updatedAt: Date.now() } : { validatedAt: undefined, validatedBy: undefined, updatedAt: Date.now() });
+    await log(ctx, me, 'image validée', ok ? `${name} : part au prochain patch` : `${name} : validation retirée`);
+    return ok ? `${name} : image validée, elle part au prochain patch.` : `${name} : validation retirée.`;
+  },
+});
+
+/**
+ * Pour le PC (scripts/images-validees.mjs, via `npx convex run --prod`) : les images validées pas encore appliquées.
+ * Sans jeton : seulement appelable par la ligne de commande (membre de l'équipe Convex).
+ */
+export const imagesToApply = internalQuery({
+  args: {},
+  handler: async (ctx) => {
+    const open = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).take(300);
+    const out: Array<{ id: string; cardId: string; name: string; url: string; source?: string; validatedBy?: string; validatedAt: number }> = [];
+    for (const f of open) {
+      if (!f.validatedAt) continue;
+      const url = await fixImage(ctx, f);
+      if (url) out.push({ id: f._id, cardId: f.cardId, name: catalogCard(f.cardId)?.name ?? f.cardId, url, source: f.imageUrl, validatedBy: f.validatedBy, validatedAt: f.validatedAt });
+    }
+    return out;
+  },
+});
+
+/** Après le patch : lignes passées « corrigées », photos retirées du stockage. */
+export const markApplied = internalMutation({
+  args: { ids: v.array(v.id('cardFixes')), patch: v.optional(v.string()) },
+  handler: async (ctx, { ids, patch }) => {
+    let n = 0;
+    for (const id of ids) {
+      const f = await ctx.db.get(id);
+      if (!f || f.status === 'fait') continue;
+      if (f.imageStorageId) await ctx.storage.delete(f.imageStorageId).catch(() => undefined);
+      await ctx.db.patch(id, { status: 'fait', imageStorageId: undefined, updatedAt: Date.now() });
+      n++;
+    }
+    return `${n} carte(s) passée(s) « corrigée »${patch ? ` (${patch})` : ''}.`;
   },
 });

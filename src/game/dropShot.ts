@@ -14,12 +14,13 @@ import { siteUrl } from '../core/siteRoot';
  */
 export const DROP_SHOT_RARITIES = new Set<string>(['mythic', 'secret']);
 
-export async function paintDropShot(cardId: string, rarity: RarityId): Promise<Blob | null> {
-  if (isWonderId(cardId)) {
+/** `swap` (admin, 30/11) : peindre la carte avec une autre illustration — aperçu d'une image proposée (src/admin/drops.ts). */
+export async function paintDropShot(cardId: string, rarity: RarityId, swap?: string): Promise<Blob | null> {
+  if (isWonderId(cardId) && !swap) {
     const r = await fetch(siteUrl(wonderCapturePath(cardId))).catch(() => null);
     if (r?.ok) return await r.blob();
   }
-  const cd = cardById(cardId);
+  const cd = swap ? { ...cardById(cardId), subject: 'image' as const, image: swap, image2: undefined } : cardById(cardId);
   // l'illustration en pleine taille (pas la miniature des grilles) doit être chargée avant la peinture
   const image = cd.image;
   // (v2.1.29) jamais libérée après coup : c'est la MÊME image que la carte 3D de l'ouverture et que la tuile 5★ / 6★ du

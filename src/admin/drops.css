@@ -1,0 +1,28 @@
+/* DASHBOARD — onglet « 6★ tirés » (admin 30/11). Cartes peintes comme sur Discord, en grille ; téléphone d'abord. */
+.d6-intro { margin: 4px 0 10px; }
+.d6-bar input { width: 100%; }
+.d6-day h2 { margin-top: 22px; }
+.d6-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.d6-tile { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.d6-art { display: block; aspect-ratio: 768 / 1072; border-radius: 10px; background: var(--panel2); overflow: hidden; }
+.d6-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.d6-art img.raw { object-fit: cover; }
+.d6-art.fail { background: repeating-linear-gradient(135deg, var(--panel2) 0 8px, var(--panel) 8px 16px); }
+.d6-art .loading { display: grid; place-items: center; height: 100%; color: var(--muted); }
+.d6-tile:hover .d6-art, .d6-tile:focus-visible .d6-art { outline: 2px solid var(--text); outline-offset: 2px; }
+.d6-meta { display: flex; flex-direction: column; min-width: 0; }
+.d6-meta b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d6-meta small { color: var(--muted); font-size: 12px; }
+.d6-st { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 99px; font: 600 11px Inter, sans-serif; background: var(--bg); border: 1px solid var(--line); }
+.d6-st.st-proposee { color: var(--gold); border-color: var(--gold); }
+.d6-st.st-validee { color: var(--green); border-color: var(--green); }
+.d6-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.d6-cmp figure { margin: 0; }
+.d6-cmp figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; text-align: center; }
+.d6-form { display: grid; gap: 10px; margin-top: 12px; }
+.d6-form h3 { margin: 0; }
+.d6-form input[type='url'] { width: 100%; }
+.d6-file { justify-self: start; }
+.d6-val { margin: 0 0 4px; border-left: 4px solid var(--gold); }
+.d6-val.ok { border-left-color: var(--green); }
+.d6-val p { margin: 0 0 8px; }

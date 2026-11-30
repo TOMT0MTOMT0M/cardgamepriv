@@ -692,18 +692,7 @@ function openEventTab() {
   else if (wait < 2 ** 31 - 1) setTimeout(openEventTab, wait + 1000);
 }
 backend.eco.onChange(() => syncMissionBadge());
-/** (retours 06/11) modérateurs (Hugo, Tom) : pastille des nouvelles suggestions sur l'onglet */
-const sgBadge = top.querySelector<HTMLElement>('.sg-badge');
-backend.eco.onChange((snap) => {
-  if (!sgBadge) return;
-  const n = snap?.isModerator || snap?.isAdmin ? snap.suggestionsNew ?? 0 : 0;
-  const was = sgBadge.hidden ? 0 : Number(sgBadge.textContent);
-  sgBadge.hidden = n === 0;
-  sgBadge.textContent = String(n);
-  const mm = meEl.querySelector<HTMLElement>('.mm-sg');
-  if (mm) (mm.hidden = n === 0), (mm.textContent = String(n));
-  if (n !== was) placePill(false);
-});
+// (30/11) plus de pastille « nouvelles suggestions » pour l'équipe dans le jeu : page admin, onglet Retours
 /** Portefeuille (pièces) : solde dans l'en-tête, « +N » qui s'envole à chaque gain, pastille s'il y a quelque chose à prendre. */
 let wallet: ReturnType<typeof createWallet> | null = null;
 let lastCoins = -1;

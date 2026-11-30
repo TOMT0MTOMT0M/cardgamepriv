@@ -109,8 +109,9 @@ describe('coût des mises en ligne', () => {
       expect(packs.filter((p) => p.status === 'sealed')).toHaveLength(1);
       expect(await ctx.db.query('activityFeed').collect()).toHaveLength(10);
     });
-    // relancée : rien de plus
-    expect(await t.mutation(internal.migrations.purgeOld, { part: 'feed' })).toMatchObject({ deleted: 0, done: true });
+    // relancée : rien de plus ((admin 30/11) le fil enchaîne sur les 6★ tirés de plus de 7 jours, dernière étape)
+    expect(await t.mutation(internal.migrations.purgeOld, { part: 'feed' })).toMatchObject({ deleted: 0, done: false });
+    expect(await t.mutation(internal.migrations.purgeOld, { part: 'drops' })).toMatchObject({ deleted: 0, done: true });
   });
 
   test('invOf (v2.1.24) : toute la collection, dans l’ordre de création comme l’ancien index `by_user`', async () => {
