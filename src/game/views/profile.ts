@@ -1,7 +1,6 @@
 import { errText } from '../../core/errors';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
-import '../../core/i18n/fr/game.views.recap'; // (30/11) bouton « Récap saison 0 »
 import { locale, t as tr } from '../../core/i18n';
 import { isOnline, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
 import { createLeaderboard } from './leaderboard';
@@ -15,6 +14,7 @@ import type { ViewerScene } from '../scenes/viewer';
 import { dropFlight, liftCard, returnCard } from '../sharedFlight';
 import { catalogEntry, PUBLIC_CARD_COUNT } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
+import { nameStyle, posStyle } from '../cosmeticArt';
 import { ACCENTS, BACKGROUNDS, BADGES, BANNERS, FRAMES, PROFILE_FX, TITLE_STYLES, VITRINES, accentColor, profileFxOf, accordOf, backgroundOf, bannerColor, vitrineOf, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX, PROFILE_MEDIA_TYPES, TITLES, badgeOf, bannerOf, frameOf, profileMediaProblem, statsFrom, titleOf, unlockedIds, type Cosmetic, type PlayerStats, type ProfileMediaKind } from '../../core/cosmetics';
 import { segIndicator } from '../../core/morph';
 import { openAtelier, type Atelier, type AtelierFam } from './atelier';
@@ -65,8 +65,10 @@ const fmtMonth = (t: number) => new Date(t).toLocaleDateString(locale(), { month
  * d'un autre domaine : on ne relit jamais ses pixels).
  */
 const lessMotion = matchMedia('not all');
-const mediaHtml = (url: string) =>
-  lessMotion.matches ? `<canvas class="pf-media pf-still" data-src="${esc(url)}" aria-hidden="true"></canvas>` : `<img class="pf-media" src="${esc(url)}" alt="" decoding="async">`;
+const mediaHtml = (url: string, pos?: string) => {
+  const st = posStyle(pos); // (30/11) cadrage choisi par le joueur
+  return lessMotion.matches ? `<canvas class="pf-media pf-still"${st} data-src="${esc(url)}" aria-hidden="true"></canvas>` : `<img class="pf-media"${st} src="${esc(url)}" alt="" decoding="async">`;
+};
 function hydrateStills(root: HTMLElement) {
   root.querySelectorAll<HTMLCanvasElement>('canvas.pf-still[data-src]').forEach((c) => {
     const im = new Image();
@@ -171,25 +173,9 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   let bgStop: () => void = () => {};
 
   const isMe = () => !who || who === backend.state.user?.id;
-  /** (30/11) récap de la saison 0 : lu une fois (puis redemandé au plus tous les quarts d'heure tant qu'il n'existe pas) */
-  let recapP: Promise<Awaited<ReturnType<GameBackend['seasonRecap']>>> | null = null;
-  let recapAt = 0;
-  /** bouton sur sa propre ligne, au-dessus des onglets (dans l'en-tête, il serrait le pseudo au téléphone) */
-  async function recapLater(tabs: HTMLElement | null) {
-    if (!tabs) return;
-    if (!recapP || (Date.now() - recapAt > 15 * 60_000 && !(await recapP))) {
-      recapAt = Date.now();
-      recapP = backend.seasonRecap().catch(() => null);
-    }
-    const r = await recapP;
-    if (!r || !tabs.isConnected || tabs.parentElement?.querySelector('.pf-recap')) return;
-    const b = h('button', 'btn-ghost pf-recap', esc(tr('rc.open')));
-    b.addEventListener('click', () => void import('./recap').then((m) => m.openRecap(r.data)));
-    tabs.before(b);
-  }
   /** avatar : la photo importée (GIF) d'abord, sinon l'avatar Discord, sinon l'initiale */
-  const avaHtml = (name: string) =>
-    prof?.avatarMedia ? mediaHtml(prof.avatarMedia) : prof?.avatarUrl ? `<img src="${esc(prof.avatarUrl)}" alt="">` : `<span>${esc(name.slice(0, 1) || '?')}</span>`;
+  const avaHtml = (name: string, pos = prof?.cosmetics?.avatarPos) =>
+    prof?.avatarMedia ? mediaHtml(prof.avatarMedia, pos) : prof?.avatarUrl ? `<img${posStyle(pos)} src="${esc(prof.avatarUrl)}" alt="">` : `<span>${esc(name.slice(0, 1) || '?')}</span>`;
   lessMotion.addEventListener('change', () => el.isConnected && renderHead());
   const ownedOf = () => (isMe() ? backend.state.collection : cards).filter((c) => catalogEntry(c.cardId));
   /** stats affichées : celles du serveur, sinon (mon profil, avant la réponse) calculées localement */
@@ -273,10 +259,10 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // bannière importée (GIF ou image, retours live 02) : par-dessus la bannière cosmétique, sous le dégradé
     const bUrl = prof?.bannerMedia ?? '';
     const bm = banner.querySelector<HTMLElement>('.pf-bn-media');
-    if ((bm?.dataset.url ?? '') !== bUrl || (bm && bm.dataset.still !== String(lessMotion.matches))) {
+    if ((bm?.dataset.url ?? '') !== bUrl || (bm?.dataset.pos ?? '') !== (cos.bannerPos ?? '') || (bm && bm.dataset.still !== String(lessMotion.matches))) {
       bm?.remove();
       if (bUrl) {
-        banner.insertAdjacentHTML('afterbegin', `<div class="pf-bn-media" data-url="${esc(bUrl)}" data-still="${lessMotion.matches}">${mediaHtml(bUrl)}</div>`);
+        banner.insertAdjacentHTML('afterbegin', `<div class="pf-bn-media" data-url="${esc(bUrl)}" data-pos="${esc(cos.bannerPos ?? '')}" data-still="${lessMotion.matches}">${mediaHtml(bUrl, cos.bannerPos)}</div>`);
         hydrateStills(banner);
       }
     }
@@ -300,7 +286,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     head.innerHTML = `${avaRing(fr, ava, acc ? accordFx(acc.matter) : '')}</div>
       <div class="pf-id">
         <div class="pf-eyebrow">${me ? tr('pf.myProfile') : tr('pf.profile')}</div>
-        <h1>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
+        <h1${nameStyle(cos.nameColor)}>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
         ${title || badges.length ? `<div class="pf-tline">${title ? titleHtml(title.label, cos.titleStyle) : ''}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge" title="${esc(b.label)} · ${esc(b.how)}" aria-label="${esc(b.label)}">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>` : ''}
         ${acc ? `<div class="pf-accord" title="${esc(tr(`at.d.${acc.matter}` as MsgKey))}">${icon('link', 13)}<span>${tr('at.accordOn', { name: tr(`at.m.${acc.matter}` as MsgKey) })}</span></div>` : ''}
         <div class="pf-meta"><span class="pf-bio">${prof?.bio ? `« ${esc(prof.bio)} »` : me ? '<i>' + tr('pf.noInfo') + '</i>' : ''}</span>${prof?.joinedAt ? `<span class="pf-since" title="${tr('pf.since', { date: fmtDate(prof.joinedAt) })}">depuis ${fmtMonth(prof.joinedAt)}</span>` : ''}</div>
@@ -313,8 +299,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       q('.pf-tabs').scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     head.querySelector('.pf-bio-edit')?.addEventListener('click', editBio);
-    // (30/11) mon récap de la saison 0 (« Wrapped ») : bouton dès qu'il est calculé (minuit le 1er décembre)
-    if (me) void recapLater(q<HTMLElement>('.pf-tabs'));
     // (retours de Hugo) onglets réservés à mon profil : Amis, Paramètres (compte, langue, son, notifications…)
     const tabBtn = (t: string) => q<HTMLButtonElement>(`.pf-tabs button[data-tab="${t}"]`);
     tabBtn('amis').hidden = !me;
@@ -407,7 +391,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       backend,
       shell,
       name,
-      avaHtml: () => avaHtml(name),
+      avaHtml: (pos) => avaHtml(name, pos),
       avaUrl: () => prof?.avatarMedia ?? prof?.avatarUrl ?? '',
       hasAvatar: () => !!prof?.avatarMedia,
       bannerUrl: () => prof?.bannerMedia ?? '',
@@ -448,7 +432,10 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       void guarded(`media-${kind}`, btn, async () => {
         try {
           const url = await busyButton(btn, backend.setProfileMedia(kind, file));
-          prof = prof ? { ...prof, [field]: url } : prof;
+          // (30/11) nouvelle image : le cadrage de l'ancienne ne vaut plus
+          const posKey = kind === 'avatar' ? 'avatarPos' : 'bannerPos';
+          prof = prof ? { ...prof, [field]: url, cosmetics: { ...(prof.cosmetics ?? {}), [posKey]: undefined } } : prof;
+          atelier?.resetPos(posKey);
           toast(file ? (kind === 'avatar' ? tr('pf.avatarSaved') : tr('pf.bannerSaved')) : kind === 'avatar' ? tr('pf.avatarRemoved') : tr('pf.bannerRemoved'), 'ok');
           shell.sfx.chime(2, 0.06);
         } catch (e) {

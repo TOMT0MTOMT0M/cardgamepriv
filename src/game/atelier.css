@@ -29,7 +29,21 @@ html.at-open { overflow: hidden; }
 .at-pv-veil { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 38%, rgba(0, 0, 0, 0.72) 100%); }
 .at-bn { position: relative; height: 116px; margin: 12px 12px 0; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
 .at-bn.bn-color { border-color: var(--bnc); }
-.at-bn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.at-bn-m { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.at-bn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* (30/11) cadrer la photo ou la bannière */
+.at-fr-veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.78); }
+.at-fr { width: min(620px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); background: #0a0a0a; }
+.at-fr h3 { margin: 0; font: 600 20px var(--title); }
+.at-fr p { margin: -6px 0 0; font: 400 13px/1.45 var(--mono); color: var(--ink-2); }
+.at-fr-box { position: relative; width: 100%; overflow: hidden; border-radius: var(--r-ctl); border: 1px solid var(--gm-line-2); background: #000; cursor: grab; touch-action: none; user-select: none; }
+.at-fr-box:active { cursor: grabbing; }
+.at-fr-box.round { width: min(260px, 100%); margin: 0 auto; border-radius: 50%; }
+.at-fr-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.at-fr-z { display: flex; align-items: center; gap: 12px; font: 500 12px var(--mono); color: var(--ink-2); }
+.at-fr-z input { flex: 1 1 auto; min-height: 32px; accent-color: #fff; }
+.at-fr-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.at-fr-acts button { min-height: 44px; }
 .at-pen { position: absolute; right: 6px; top: 6px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--gm-line-2); border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.72); color: #ffffff; cursor: pointer; transition: border-color var(--dur-rapide) var(--ease-standard); }
 @media (hover: hover) { .at-pen:hover { border-color: #ffffff; } }
 .at-ava .at-pen { right: -22px; top: auto; bottom: -18px; }

@@ -119,7 +119,7 @@ export default defineSchema({
     /** pochettes de sous-thème choisies à la main (vue Albums) : sous-thème → carte épinglée */
     covers: v.optional(v.record(v.string(), v.string())),
     /** cosmétiques du profil (src/core/cosmetics.ts) : bannière, cadre d'avatar, titre, badges — tout se débloque en jouant */
-    cosmetics: v.optional(v.object({ banner: v.optional(v.string()), frame: v.optional(v.string()), title: v.optional(v.string()), badges: v.optional(v.array(v.string())), accent: v.optional(v.string()), vitrine: v.optional(v.string()), vitrineColor: v.optional(v.string()),
+    cosmetics: v.optional(v.object({ nameColor: v.optional(v.string()), avatarPos: v.optional(v.string()), bannerPos: v.optional(v.string()), banner: v.optional(v.string()), frame: v.optional(v.string()), title: v.optional(v.string()), badges: v.optional(v.array(v.string())), accent: v.optional(v.string()), vitrine: v.optional(v.string()), vitrineColor: v.optional(v.string()),
       /** (14/11, refonte de la personnalisation) fond du profil et style d'écriture du titre (src/core/cosmetics.ts : BACKGROUNDS, TITLE_STYLES) */
       background: v.optional(v.string()), titleStyle: v.optional(v.string()),
       /** (11/11, chantier ouvertures-saisons) animation d'ouverture choisie (src/core/cosmetics.ts, OPENINGS) — absente : la déchirure */

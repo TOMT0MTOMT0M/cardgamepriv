@@ -1133,7 +1133,6 @@ export const SCREEN_THEMES: Record<string, MusicPreview> = {
   "tele-koh-lanta": { url: "", deezer: 2271234, track: "Koh Lanta Aventuri (générique)", artist: "Koh Lanta", link: "https://www.deezer.com/track/2271234" },
   "tele-fort-boyard": { url: "", deezer: 3773390, track: "Fort Boyard", artist: "Compilation Générique TV", link: "https://www.deezer.com/track/3773390" },
   "tele-star-academy": { url: "", deezer: 1564838, track: "La musique (Angelica)", artist: "Star Academy", link: "https://www.deezer.com/track/1564838" },
-  "tele-realite": { url: "", deezer: 1145528, track: "I Wanna Chat", artist: "DJ Booty Full", link: "https://www.deezer.com/track/1145528" },
   "tele-cuisine": { url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/43/8e/1a438e7c-d03a-0440-5f88-d2adbd86250b/mzaf_13616561596727761426.plus.aac.p.m4a", track: "Le Festin", artist: "Camille", link: "https://music.apple.com/fr/album/le-festin/712408302?i=712408739&uo=4" },
   "tele-jeux": { url: "", deezer: 71380369, track: "Questions pour un champion (générique)", artist: "Alain Wisniak", link: "https://www.deezer.com/track/71380369" },
   "tele-jeunesse": { url: "", deezer: 1568013932, track: "Boogie Body", artist: "Universal Production Music", link: "https://www.deezer.com/track/1568013932" },

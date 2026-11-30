@@ -2,7 +2,9 @@ import '../../core/i18n/fr/game.views.leaderboard'; // (textes de ce module, ver
 import { locale, t as tr } from '../../core/i18n';
 import type { GameBackend, LeaderRow } from '../backend';
 import type { Shell } from '../shell';
+import '../../core/i18n/fr/game.views.recap'; // (30/11) bouton « Récap saison 0 »
 import { accentColor, frameOf, titleOf } from '../../core/cosmetics';
+import { nameStyle } from '../cosmeticArt';
 import { framed, titleHtml } from '../cosmeticArt';
 import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonCloseAt, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
 import { errMsg, esc, fmtN, fmtPct, h, plural, toast } from '../ui';
@@ -153,9 +155,25 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
           const pod = [...top, ...[1, 2, 3].slice(top.length).map(() => undefined)];
           return `<section class="lb-ps"><header><b>${tr('lb.seasonOf', { s: esc(seasonOf(p.key)) })}</b><span>${esc(seasonLabel(p.key).split(' ')[1] ?? '')}</span></header><ol class="lb-ps-pod${pod.length > 3 ? ' tie' : ''}">${pod
             .map((r, i) => (r ? `<li class="p${r.rank}"><span class="lb-ps-r">${r.rank}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">${i + 1}</span><span>—</span></li>`))
-            .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}</section>`;
+            .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}${me && p.key === SEASON0_KEY ? `<button type="button" class="btn-ghost lb-recap" hidden>${esc(tr('rc.open'))}</button>` : ''}</section>`;
         })
         .join('');
+    void recapBtn();
+  }
+  /** (30/11, Hugo) mon récap de la saison 0 : ici, sous son podium (avant : dans le profil) ; redemandé au plus tous les quarts d'heure tant qu'il n'existe pas */
+  let recapP: ReturnType<GameBackend['seasonRecap']> | null = null;
+  let recapAt = 0;
+  async function recapBtn() {
+    if (!pastEl.querySelector('.lb-recap')) return;
+    if (!recapP || (Date.now() - recapAt > 15 * 60_000 && !(await recapP))) {
+      recapAt = Date.now();
+      recapP = backend.seasonRecap().catch(() => null);
+    }
+    const r = await recapP;
+    const b = pastEl.querySelector<HTMLButtonElement>('.lb-recap');
+    if (!r || !b) return;
+    b.hidden = false;
+    b.onclick = () => void import('./recap').then((m) => m.openRecap(r.data));
   }
 
   onUniqueTitles(() => el.isConnected && render());
@@ -209,7 +227,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       }
       const a = h('a', `lb-pd p${i + 1}${r.id === me ? ' is-me' : ''}`);
       a.href = `#/profil/${encodeURIComponent(r.id)}`;
-      a.innerHTML = `<span class="lb-pd-rank">${i + 1}</span>${ava(r)}<b>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span><i class="lb-pd-step" aria-hidden="true"></i>`;
+      a.innerHTML = `<span class="lb-pd-rank">${i + 1}</span>${ava(r)}<b${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span><i class="lb-pd-step" aria-hidden="true"></i>`;
       // bouton ami (lot A2) sous la place du podium, hors du lien
       // retours live 02 (bug 3) : TOUTES les places ont la même case sous la carte — le bouton « + Ami » ou, pour moi
       // (on ne s'ajoute pas soi-même) / hors connexion, un emplacement vide de même hauteur → podium toujours aligné
@@ -226,7 +244,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       line.href = `#/profil/${encodeURIComponent(r.id)}`;
       if (r.id === me) line.dataset.me = '1';
       const t = titleOf(r.cosmetics.title);
-      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span>${esc(r.name)}${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
+      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span><span class="lb-nm"${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</span>${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
       // bouton ami (lot A2) à côté de la ligne — pas dedans : un bouton dans un lien n'est ni valide ni accessible
       const fb = friendBtn(backend, r.id, r.name, 'row');
       if (!fb) listEl.append(line);

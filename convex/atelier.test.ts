@@ -82,6 +82,10 @@ describe('personnalisation du profil — catalogue du 14/11', () => {
     expect(kept.titleStyle).toBe('bulle');
     expect(kept.vitrine).toBe('galerie');
     expect(cleanCosmetics({ background: 'grain' }, rich).background).toBe('grain');
+    // (30/11) couleur du pseudo et cadrages : bornés, illisible ou par défaut = pas rangé
+    expect(cleanCosmetics({ nameColor: '#AABBCC', avatarPos: '12.5,80,9', bannerPos: '50,50,1' }, zero)).toMatchObject({ nameColor: '#aabbcc', avatarPos: '12.5,80,4' });
+    expect(cleanCosmetics({ nameColor: 'none', avatarPos: 'none', bannerPos: '50,50,1' }, zero)).not.toHaveProperty('bannerPos');
+    expect(cleanCosmetics({ nameColor: 'red;x', avatarPos: '1,2,3;color:red' }, zero)).not.toHaveProperty('avatarPos');
     const def = cleanCosmetics({ background: 'none', titleStyle: 'usine' }, zero);
     expect('background' in def).toBe(false);
     expect('titleStyle' in def).toBe(false);

@@ -1213,8 +1213,8 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 .pf-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); font: 500 11px var(--mono); }
 .pf-badge i { font-style: normal; font-size: 10px; letter-spacing: 0.04em; color: var(--ink-2); }
 .pf-tabs { display: flex; gap: 4px; padding: 3px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(0, 0, 0, 0.72); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-/* (30/11) « Récap saison 0 » (views/recap.ts) : sa propre ligne au-dessus des onglets */
-.pf-recap { display: block; width: 100%; margin: 0 0 10px; border-radius: var(--r-pill); }
+/* (30/11) « Récap saison 0 » (views/recap.ts) : sous le podium de la saison (Classement › Saison) */
+.lb-recap { display: block; width: 100%; margin: 10px 0 0; border-radius: var(--r-pill); }
 .pf-tabs button { padding: 8px 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink-2); font: 600 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transition: background var(--dur-rapide), color var(--dur-rapide); }
 .pf-tabs button.on { background: var(--rose); color: #000000; }
 .pf-tabs button:not(.on):hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
