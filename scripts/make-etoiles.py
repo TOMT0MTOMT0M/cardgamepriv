@@ -38,13 +38,97 @@ NEW_SUBS = {
     'voitures-asiatiques': ('Voitures asiatiques', 'VAS', 'voitures', 'Asian cars'),
     'jv-dofus': ('Dofus', 'DOF', 'jeux-video', 'Dofus'),
     'jv-wakfu': ('Wakfu', 'WAK', 'jeux-video', 'Wakfu'),
+    'parasite-film': ('Parasite (film)', 'PAF', 'films', 'Parasite (film)'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {
     'spt-fc-barcelona': 'spt-fc-barcelone', 'pop-majin-boo': 'pop-boo', 'pop-shen-long': 'pop-shenron',
     'jv-genshin-impact-aether-lumine': 'jv-genshin-impact-voyageur-aether', 'jv-genshin-impact-childe-tartaglia': 'jv-genshin-impact-tartaglia',
     'jv-genshin-impact-wanderer-genshin': 'jv-genshin-impact-nomade-wanderer',
+    # (v2.1.49) audit de cohérence
+    'spt-liverpool-f-c': 'spt-liverpool-football-club',
+    'spt-chelsea-football-club': 'spt-chelsea-f-c',
+    'spt-everton-football-club': 'spt-everton-f-c',
+    'spt-aston-villa-football-club': 'spt-aston-villa-f-c',
+    'spt-bayern-munich': 'spt-fc-bayern-munich',
+    'spt-afc-ajax': 'spt-ajax-amsterdam',
+    'spt-club-atletico-boca-juniors': 'spt-boca-juniors',
+    'spt-feyenoord-rotterdam': 'spt-feyenoord',
+    'spt-hamburger-sv': 'spt-hambourg-sv',
+    'spt-galatasaray-sk': 'spt-galatasaray-s-k',
+    'spt-fc-internazionale-milano': 'spt-inter-milan',
+    'spt-atletico-madrid': 'spt-club-atletico-de-madrid',
+    'spt-association-sportive-de-monaco-football-club': 'spt-as-monaco-fc',
+    'spt-football-club-des-girondins-de-bordeaux': 'spt-fc-girondins-de-bordeaux',
+    'spt-fc-nantes': 'spt-football-club-de-nantes',
+    'spt-aj-auxerre': 'spt-association-de-la-jeunesse-auxerroise',
+    'spt-fc-lorient': 'spt-football-club-de-lorient',
+    'spt-athletic-club-ajaccien': 'spt-ac-ajaccio',
+    'spt-amiens-sc': 'spt-amiens-sporting-club',
+    'spt-lb-chateauroux': 'spt-la-berrichonne-de-chateauroux',
+    'spt-football-club-de-metz': 'spt-fc-metz',
+    'spt-england-national-football-team': 'spt-equipe-de-angleterre',
+    'spt-germany-national-football-team': 'spt-equipe-de-allemagne',
+    'spt-italy-national-football-team': 'spt-equipe-de-italie',
+    'spt-equipe-d-argentine-de-football': 'spt-equipe-de-argentine',
+    'spt-equipe-de-france-de-football': 'spt-equipe-de-france',
+    'spt-equipe-de-cote-d-ivoire-de-football': 'spt-equipe-de-cote-d-ivoire',
+    'spt-alexander-ovechkin': 'spt-aleksandr-ovetchkine',
+    'spt-robert-orr': 'spt-bobby-orr',
+    'spt-robert-hull': 'spt-bobby-hull',
+    'spt-joe-sakic': 'spt-joseph-sakic',
+    'spt-stephen-yzerman': 'spt-steve-yzerman',
+    'spt-dani-pedrosa': 'spt-daniel-pedrosa',
+    'spt-alexander-vinokourov': 'spt-alexandre-vinokourov',
+    'spt-marvelous-marvin-hagler': 'spt-marvin-hagler',
+    'spt-miguel-angel-cotto': 'spt-miguel-cotto',
+    'spt-buster-douglas': 'spt-james-douglas',
+    'spt-emmanuel-steward': 'spt-emanuel-steward',
+    'spt-muriel-hurtis-houairi': 'spt-muriel-hurtis',
+    'spt-yuliya-yefimova': 'spt-yuliya-efimova',
+    'spt-louis-williams': 'spt-lou-williams',
+    'spt-endene-miyem': 'spt-nwal-endene-miyem',
+    'spt-timur-dibirov': 'spt-timour-dibirov',
+    'spt-camille-ayglon-saurina': 'spt-camille-ayglon',
+    'spt-bruno-rezende': 'spt-bruno-mossa-de-rezende',
+    'spt-philip-dalhausser': 'spt-phil-dalhausser',
+    'spt-uli-hoeness-athlete': 'spt-uli-hoeness',
+    'geo-desert-du-sahara': 'geo-sahara',
+    'geo-parc-national-de-yellowstone': 'geo-parc-de-yellowstone',
+    'geo-big-ben-palais-de-westminster': 'geo-big-ben',
+    'geo-ile-d-alcatraz': 'geo-alcatraz',
+    'geo-golden-gate-bridge': 'geo-golden-gate',
+    'geo-pompei-le-vesuve': 'geo-pompei',
+    'geo-angkor-vat': 'geo-angkor-wat',
+    'geo-hollywood-sign': 'geo-lettres-hollywood',
+    'geo-washington-d-c': 'geo-washington',
+    'geo-new-york-city': 'geo-new-york',
+    'geo-marrakesh': 'geo-marrakech',
+    'miam-spaghetti-alla-carbonara': 'miam-pates-carbonara',
+    'miam-nems-croustillants': 'miam-nems',
+    'miam-pho-vietnamien': 'miam-pho',
+    'miam-rouleau-de-printemps': 'miam-rouleaux-de-printemps',
+    'miam-la-vache-qui-rit': 'miam-vache-qui-rit',
+    'miam-haribo-dragibus': 'miam-dragibus',
+    'miam-haribo-fraise-tagada': 'miam-tagada',
+    'pop-le-mandalorien': 'pop-din-djarin',
+    'pop-invincible': 'pop-mark-grayson',
+    'pop-jaime-reyes': 'pop-blue-beetle',
+    'pop-oob': 'pop-oub',
+    'pop-kyabe': 'pop-cabba',
+    'pop-m-satan': 'pop-mister-satan',
+    'pop-jinzouningen-16-gou': 'pop-c-16',
+    'pop-daishinkan': 'pop-grand-pretre',
+    'pop-carue': 'pop-karoo',
+    'pop-the-skull-knight': 'pop-chevalier-squelette',
+    'pop-farnese-de-vandimion': 'pop-farnese',
+    'pop-tous-les-cris-les-sos': 'pop-tous-les-cris-les-s-o-s',
+    'pop-sos-d-un-terrien-en-detresse': 'pop-s-o-s-d-un-terrien-en-detresse',
+    'pop-a-w-a': 'pop-awa',
 }
+
+# (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
+SAME_STARS = {'spt-bayern-munich'}
 
 
 def fold(s):
@@ -121,7 +205,7 @@ def main():
             if len(c) > 1:
                 c = [x for x in c if B[x][2] == a['theme']] or c
         # transfert seulement vers une carte d'étoiles égales ou inférieures (jamais un cadeau d'étoiles)
-        if len(c) == 1 and B[c[0]][1] <= R.index(a['rarity']):
+        if len(c) == 1 and (k in SAME_STARS or B[c[0]][1] <= R.index(a['rarity'])):
             remap[k] = c[0]
         purge.append(k)
     # nouveaux sous-thèmes : à la place du sous-thème qui leur donne le plus de cartes, sinon dans l'ordre alphabétique

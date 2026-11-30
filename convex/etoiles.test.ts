@@ -9,7 +9,7 @@ import { internal } from './_generated/api';
 import schema from './schema';
 import { catalogEntry } from '../src/core/sets/themes';
 import { ETOILES_PURGE, ETOILES_REMAP } from '../src/core/sets/etoiles';
-import { PURGED_CARD_IDS } from './purgedCards';
+import { PURGED_CARD_IDS, REFUND_30_11 } from './purgedCards';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.testlib.ts', '!./**/*.d.ts']);
 const row = (userId: unknown, cardId: string, rarity: string, count: number, mint: number) =>
@@ -47,6 +47,27 @@ describe('base Etoiles', () => {
       const b = (await ctx.db.query('binders').collect())[0];
       expect(b.cards.map((c) => c.cardId)).toEqual(['spt-hulk-hogan']);
       expect(b.coverCardId).toBe('spt-hulk-hogan');
+    });
+  });
+
+  test('(v2.1.49) purgeCards rembourse au prix de la Forge, une seule fois', async () => {
+    for (const id of REFUND_30_11) {
+      expect(ETOILES_PURGE.includes(id), id).toBe(true);
+      expect(ETOILES_REMAP[id], id).toBeUndefined();
+      expect(catalogEntry(id), id).toBeUndefined();
+    }
+    const t = convexTest(schema, modules);
+    const u = await t.run(async (ctx) => {
+      const u = await ctx.db.insert('users', { discordId: 'a', username: 'a', displayName: 'a', packBalance: 0, lastDailyClaimAt: 0, totalPacksOpened: 0, lastSeenAt: 0, coins: 50 } as never);
+      await ctx.db.insert('inventory', row(u, 'spt-christine-lagarde', 'mythic', 2, 1));
+      await ctx.db.insert('inventory', row(u, 'pop-hulk-hogan', 'mythic', 1, 1)); // (transférable : jamais remboursée)
+      return u;
+    });
+    for (let i = 0; i < 2; i++) await t.mutation(internal.migrations.purgeCards, { force: true });
+    await t.run(async (ctx) => {
+      expect(((await ctx.db.get(u)) as { coins?: number }).coins).toBe(2050);
+      const tx = await ctx.db.query('coinTx').collect();
+      expect(tx.map((x) => [x.amount, x.labelKey])).toEqual([[2000, 'c.refund']]);
     });
   });
 

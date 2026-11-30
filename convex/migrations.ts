@@ -5,7 +5,10 @@ import type { Doc } from './_generated/dataModel';
 import type { MutationCtx } from './_generated/server';
 import { CATALOG_CARDS, catalogCard } from './cardsCatalog';
 import type { RarityId } from './cardsCatalog';
-import { PURGED_CARD_IDS } from './purgedCards';
+import { PURGED_CARD_IDS, REFUND_30_11 } from './purgedCards';
+import { addCoins } from './econLib';
+import { CARD_VALUE } from '../src/core/economy';
+import { fm } from '../src/core/msgs';
 import { ETOILES_REMAP } from '../src/core/sets/etoiles';
 import { isBigPull } from './feed';
 import { dropInv, invRev } from './invRev';
@@ -339,12 +342,19 @@ export const purgeCards = internalMutation({
     const wasClean = clean ?? (await sealedAll(ctx, (c) => !PURGED.has(c.cardId)));
     const page = await ctx.db.query('inventory').paginate({ cursor: cursor ?? null, numItems: BATCH });
     const users = new Set<Doc<'users'>['_id']>();
+    // (v2.1.49) remboursement au prix de la Forge, dans la même transaction que le retrait : jamais payé deux fois
+    const refund = new Map<Doc<'users'>['_id'], { coins: number; n: number }>();
     for (const row of page.page) {
       if (!PURGED.has(row.cardId)) continue;
       removed++;
+      if (REFUND_30_11.has(row.cardId)) {
+        const r = refund.get(row.userId) ?? { coins: 0, n: 0 };
+        refund.set(row.userId, { coins: r.coins + CARD_VALUE[row.rarity] * row.count, n: r.n + row.count });
+      }
       users.add(row.userId);
       await dropInv(ctx, row);
     }
+    for (const [uid, r] of refund) if (await ctx.db.get(uid)) await addCoins(ctx, uid, r.coins, 'refund', fm('c.refund', { n: r.n }));
     for (const uid of users) {
       const u = await ctx.db.get(uid);
       if (u?.showcase?.some(purged)) await ctx.db.patch(uid, { showcase: u.showcase.filter((c) => !purged(c)) });

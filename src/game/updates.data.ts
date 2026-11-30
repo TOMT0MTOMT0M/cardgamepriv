@@ -61,6 +61,16 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🗂️ Les cartes mieux rangées', tag: 'corrigé',
+        points: [
+          '🐾 Monde : oiseaux, poissons, insectes et reptiles quittent « Mammifères » ; villes et monuments quittent « Sites naturels » ; les plats étrangers, snacks, boissons et desserts quittent « Plats français ».',
+          '🎬 Pop Culture : les personnages de Magi rangés dans « Kingdom » rejoignent Magi, le film Parasite a son album, Lum retrouve Lamu, acteurs et musiciens sont remis à leur place.',
+          '⚽ Sport : les sélections quittent les clubs, le beach-volley et les compétitions rejoignent leur album.',
+          '♻️ 79 cartes en double sont fusionnées. À étoiles égales, tes exemplaires passent sur la carte gardée ; les versions moins étoilées sont remboursées en pièces au prix de la Forge.',
+          '👋 13 cartes de personnes qui ne sont pas des sportifs (Christine Lagarde, Haruki Murakami…) quittent le jeu, remboursées de la même façon.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🎮 309 nouvelles cartes Gaming', tag: 'nouveau',
         points: [
           '🆕 Six nouvelles familles : Brawl Stars, Clair Obscur, Cuphead, Dota 2, NieR et Doki Doki Literature Club.',
