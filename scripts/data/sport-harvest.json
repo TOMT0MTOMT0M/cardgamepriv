@@ -3583,9 +3583,9 @@
 },
 "spt-arda-guler": {
 "art": "c",
-"file": "arda-guler.jpg",
-"src": "lot2-foot",
-"t": 1796045769
+"file": "arda-guler-r2611301840.jpg",
+"src": "reillustre:spt-arda-guler.jpg",
+"t": 1796060409
 },
 "spt-ardian-gashi": {
 "art": "c",
@@ -11485,9 +11485,9 @@
 },
 "spt-david-trezeguet": {
 "art": "c",
-"file": "david-trezeguet.jpg",
-"src": "commons.wikimedia.org",
-"t": 1793663025
+"file": "david-trezeguet-r2611301840.jpg",
+"src": "reillustre:spt-david-trezeguet.jpg",
+"t": 1796060409
 },
 "spt-david-tua": {
 "art": "c",
@@ -15805,9 +15805,9 @@
 },
 "spt-federico-valverde": {
 "art": "c",
-"file": "federico-valverde.jpg",
-"src": "lot2-foot",
-"t": 1796045769
+"file": "federico-valverde-r2611301840.jpg",
+"src": "reillustre:spt-federico-valverde.jpg",
+"t": 1796060409
 },
 "spt-fedor-emelianenko": {
 "art": "c",
@@ -16711,9 +16711,9 @@
 },
 "spt-franco-mastantuono": {
 "art": "c",
-"file": "franco-mastantuono.jpg",
-"src": "lot2-foot",
-"t": 1796045770
+"file": "franco-mastantuono-r2611301840.jpg",
+"src": "reillustre:spt-franco-mastantuono.jpg",
+"t": 1796060409
 },
 "spt-franco-morbidelli": {
 "art": "c",
@@ -17285,6 +17285,12 @@
 "src": "upload.wikimedia.org",
 "t": 1793665841
 },
+"spt-gabriella-papadakis": {
+"art": "c",
+"file": "gabriella-papadakis-r2611301840.jpg",
+"src": "reillustre:spt-gabriella-papadakis.jpg",
+"t": 1796060409
+},
 "spt-gabrielle-douglas": {
 "art": "c",
 "file": "gabrielle-douglas.jpg",
@@ -17785,9 +17791,9 @@
 },
 "spt-george-weah": {
 "art": "c",
-"file": "george-weah.jpg",
-"src": "lot2-foot",
-"t": 1796045769
+"file": "george-weah-r2611301840.jpg",
+"src": "reillustre:spt-george-weah.jpg",
+"t": 1796060409
 },
 "spt-george-worth": {
 "art": "",
@@ -18859,9 +18865,9 @@
 },
 "spt-gumayusi": {
 "art": "c",
-"file": "gumayusi.jpg",
-"src": "upload.wikimedia.org",
-"t": 1793664234
+"file": "gumayusi-r2611301840.jpg",
+"src": "reillustre:spt-gumayusi.jpg",
+"t": 1796060409
 },
 "spt-gunnersaurus": {
 "art": "",
@@ -25672,6 +25678,12 @@
 "file": "katrine-lunde.jpg",
 "src": "thumb.wikimedia.org",
 "t": 1793665230
+},
+"spt-kauli-vaast": {
+"art": "c",
+"file": "kauli-vaast-r2611301840.jpg",
+"src": "reillustre:spt-kauli-vaast.jpg",
+"t": 1796060410
 },
 "spt-kauto-star": {
 "art": "c",
@@ -39277,9 +39289,9 @@
 },
 "spt-rene-higuita": {
 "art": "c",
-"file": "rene-higuita.jpg",
-"src": "lot2-foot",
-"t": 1796045769
+"file": "rene-higuita-r2611301840.jpg",
+"src": "reillustre:spt-rene-higuita.jpg",
+"t": 1796060410
 },
 "spt-rene-makondele": {
 "art": "c",
@@ -40453,9 +40465,9 @@
 },
 "spt-romario": {
 "art": "c",
-"file": "romario.jpg",
-"src": "lot2-foot",
-"t": 1796045769
+"file": "romario-r2611301840.jpg",
+"src": "reillustre:spt-romario.jpg",
+"t": 1796060410
 },
 "spt-romel-morales": {
 "art": "c",
@@ -40903,9 +40915,9 @@
 },
 "spt-ruud-gullit": {
 "art": "c",
-"file": "ruud-gullit.jpg",
-"src": "thumb.wikimedia.org",
-"t": 1793664373
+"file": "ruud-gullit-r2611301840.jpg",
+"src": "reillustre:spt-ruud-gullit.jpg",
+"t": 1796060410
 },
 "spt-ruud-krol": {
 "art": "c",
@@ -44579,6 +44591,12 @@
 "src": "thumb.wikimedia.org",
 "t": 1793664230
 },
+"spt-summer-mcintosh": {
+"art": "c",
+"file": "summer-mcintosh-r2611301840.jpg",
+"src": "reillustre:spt-summer-mcintosh.jpg",
+"t": 1796060410
+},
 "spt-summerslam": {
 "art": "i",
 "file": "summerslam.png",
@@ -46210,6 +46228,12 @@
 "file": "tolgay-arslan.jpg",
 "src": "upload.wikimedia.org",
 "t": 1793664411
+},
+"spt-tom-aspinall": {
+"art": "c",
+"file": "tom-aspinall-r2611301840.jpg",
+"src": "reillustre:spt-tom-aspinall.jpg",
+"t": 1796060410
 },
 "spt-tom-boon": {
 "art": "c",
