@@ -3,6 +3,19 @@ import type { UpdateMonth } from './updates.data';
 
 export const UPDATES_EN: UpdateMonth[] = [
   {
+    month: 'December 2026',
+    entries: [
+      {
+        date: '1 Dec', title: '⭐ The big star clean-up', tag: 'amélioré',
+        points: [
+          '⭐ Nearly 2,800 cards changed stars across the 4 themes: Verstappen, Kaido, Doc Emmett Brown and Coca-Cola go up, lesser-known cards go down. Your collection follows automatically.',
+          '🧹 Duplicates merged (London, Rubius, Kevin Owens…) and 4 meaningless food cards removed: refunded at Forge price.',
+          '✏️ Names fixed, including every “?” in the food albums.',
+        ],
+      },
+    ],
+  },
+  {
     month: 'November 2026',
     entries: [
       {

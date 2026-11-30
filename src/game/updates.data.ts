@@ -39,6 +39,19 @@ export const ANNOUNCE_ID = 'v3-0-2026-11-30';
 
 export const UPDATES: UpdateMonth[] = [
   {
+    month: 'Décembre 2026',
+    entries: [
+      {
+        date: '1er déc.', title: '⭐ Grand ménage des étoiles', tag: 'amélioré',
+        points: [
+          '⭐ Près de 2 800 cartes ont changé d’étoiles dans les 4 thèmes : Verstappen, Kaidou, Dr Emmett Brown ou Coca-Cola montent, des cartes peu connues descendent. Ta collection suit toute seule.',
+          '🧹 Doublons réunis (Londres, Rubius, Kevin Owens…) et 4 cartes de nourriture sans sens retirées : remboursées au prix de la Forge.',
+          '✏️ Noms corrigés, dont tous les « ? » de la nourriture.',
+        ],
+      },
+    ],
+  },
+  {
     month: 'Novembre 2026',
     entries: [
       {
