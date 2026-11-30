@@ -61,6 +61,12 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🐍 L’AK-47 | Fire Serpent passe en 3D', tag: 'amélioré',
+        points: [
+          '🐍 Comme le Dragon Lore et le Howl, la 6★ AK-47 | Fire Serpent sort de sa carte en 3D : le serpent sur l’arme, le bois de la crosse et du garde-main.',
+        ],
+      },
+      {
         date: '30 nov.', title: '🖼️ Les images signalées se réparent toutes seules', tag: 'amélioré',
         points: [
           '🔎 Touche 🖼 sous une carte dont l’image ne va pas : quelques minutes plus tard, elle est vérifiée et, si besoin, remplacée par une meilleure image, pour tout le monde.',

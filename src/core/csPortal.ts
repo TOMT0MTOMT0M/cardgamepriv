@@ -60,6 +60,8 @@ const POSE: Record<Cs3dModel, { side: [number, number, number]; a: number; s: nu
   talon: { side: [0, Math.PI / 2, 0], a: -0.55, s: 0.74, y: 0.02 },
   awp: { side: [0, Math.PI / 2, 0], a: 0.75, s: 0.9, y: 0 },
   m4a4: { side: [0, Math.PI / 2, 0], a: 0.75, s: 0.9, y: 0 },
+  // (30/11) AK-47 | Fire Serpent : arme longue comme la M4A4, même pose
+  ak47: { side: [0, Math.PI / 2, 0], a: 0.75, s: 0.9, y: 0 },
   // (11/11) gants : la paire (make-cs3d.mjs) — dos du gant droit vers l'œil, doigts vers le bas, en diagonale
   specialist: { side: [0, 0, 0], a: 0.55, s: 0.68, y: 0 },
   sporty: { side: [0, 0, 0], a: 0.55, s: 0.7, y: 0 },
