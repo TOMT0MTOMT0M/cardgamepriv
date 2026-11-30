@@ -942,7 +942,10 @@ export default defineSchema({
     bannedAt: v.optional(v.number()),
     /** (14/11, refonte de la personnalisation) ce que les listes montrent du profil : cadre, titre, écriture, couleur (chat, amis) */
     cos: v.optional(v.object({ frame: v.optional(v.string()), title: v.optional(v.string()), titleStyle: v.optional(v.string()), accent: v.optional(v.string()) })),
-  }).index('by_user', ['userId']),
+  })
+    .index('by_user', ['userId'])
+    // (revue 30/11) rappels push « missions / cadeau du jour » (convex/rappels.ts) : joueurs partis depuis 1 à 2 h
+    .index('by_lastSeenAt', ['lastSeenAt']),
   rankRows: defineTable({
     userId: v.id('users'),
     row: v.any(),

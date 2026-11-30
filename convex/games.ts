@@ -10,6 +10,7 @@ import { RARITY_TIER, type RarityId } from './cardsCatalog';
 import { packChoiceValidator, stakeValidator } from './schema';
 import { addCoins, addForgeCoins, bumpWeekly, checkStake, giveCards, mint, patchEcon, recordFlow, secureRandom, takeCards } from './econLib';
 import { bumpMissions } from './missions';
+import { heldAhead } from './packs';
 import { applyRegen, fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
 import { pityAfter, pityForces } from '../src/core/pity';
@@ -69,9 +70,13 @@ async function debitPacks(ctx: MutationCtx, userId: Id<'users'>, n: number) {
   if (regen.balance < n) {
     throw new ConvexError(fe('games.2', { p0: u.displayName, p1: regen.balance, p2: regen.balance > 1 ? 's' : '', p3: n, p4: regen.nextAt ? ` — le prochain arrive dans ${fmtCountdown(regen.nextAt - now)}` : '' })); // i18n-ok (complément français ; l'anglais s'en passe)
   }
-  // (V3, piste Convex 9, boosters) un booster scellé d'avance pour la boutique est réservé : il ne se mise pas
-  if (regen.balance - Math.max(0, u.packAhead ?? 0) < n) throw new ConvexError(fe('packs.6'));
-  await ctx.db.patch(userId, { packBalance: regen.balance - n, packRegenAt: regen.regenAt, lastSeenAt: now });
+  // (V3, piste Convex 9, boosters) un booster scellé d'avance pour la boutique est réservé : il ne se mise pas — (revue
+  // 30/11) compteur recompté sur les boosters d'avance réels avant de refuser (heldAhead, convex/packs.ts)
+  const was = Math.max(0, u.packAhead ?? 0);
+  let held = was;
+  if (regen.balance - held < n && held > 0) held = await heldAhead(ctx, userId);
+  if (regen.balance - held < n) throw new ConvexError(fe('packs.6'));
+  await ctx.db.patch(userId, { packBalance: regen.balance - n, packRegenAt: regen.regenAt, lastSeenAt: now, ...(held !== was ? { packAhead: held } : {}) });
   await syncPresence(ctx, userId);
 }
 

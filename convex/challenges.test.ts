@@ -183,4 +183,22 @@ describe('défis', () => {
     await t.mutation(api.packs.revealPack, { sessionToken: u.alice.token, packId: p._id });
     expect((await ch(t, id)).players[0].score).toBeGreaterThanOrEqual(5);
   });
+
+  test('(revue 30/11) booster scellé d’avance AVANT le départ : son contenu était connu, il ne compte pas', async () => {
+    const { t, u } = await setup(['alice', 'bob']);
+    const tok = { sessionToken: u.alice.token };
+    const p0 = await t.mutation(api.packs.preparePack, { ...tok, packKind: 'bebou' });
+    const known = (await t.mutation(api.packs.openPack, { ...tok, packId: p0._id })).next!;
+    expect(known.ahead).toBe(true);
+    await new Promise((r) => setTimeout(r, 2));
+    const id = await t.mutation(api.challenges.create, { sessionToken: u.alice.token, kind: 'stars', durationMs: HOUR, stake: 0, invitedIds: [u.bob.userId] });
+    await t.mutation(api.challenges.respond, { sessionToken: u.bob.token, challengeId: id, accept: true });
+    await new Promise((r) => setTimeout(r, 2));
+    const r1 = await t.mutation(api.packs.openPack, { ...tok, packId: known._id });
+    expect((await ch(t, id)).players[0].score).toBe(0);
+    // le suivant, scellé d'avance APRÈS le départ, compte
+    await new Promise((r) => setTimeout(r, 2));
+    await t.mutation(api.packs.openPack, { ...tok, packId: r1.next!._id });
+    expect((await ch(t, id)).players[0].score).toBeGreaterThanOrEqual(5);
+  });
 });

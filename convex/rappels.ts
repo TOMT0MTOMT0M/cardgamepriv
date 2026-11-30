@@ -1,4 +1,5 @@
 import { internalMutation } from './_generated/server';
+import type { Doc } from './_generated/dataModel';
 import { notify } from './push';
 import { fm, type Msg } from '../src/core/msgs';
 import { missionDay, parisHour } from '../src/core/parisTime';
@@ -61,7 +62,20 @@ export const remindTick = internalMutation({
     }
     if (slot.daily) {
       const from = slot.h === DAILY_FROM ? base - 13 * HOUR : base - 2 * HOUR;
-      const left = await ctx.db.query('users').withIndex('by_lastSeenAt', (q) => q.gte('lastSeenAt', from).lt('lastSeenAt', base - AWAY_MS)).take(500);
+      const to = base - AWAY_MS;
+      // (revue 30/11) dernière visite = carte de présence : le battement de cœur n'écrit `users.lastSeenAt` qu'à la 1re visite
+      // du jour (ou avec un booster…), qui peut dater de plusieurs heures chez un joueur encore dans le jeu. Sans présence
+      // (base d'avant sa migration) : le document joueur, comme avant.
+      let left: Doc<'users'>[] = [];
+      if (await ctx.db.query('presence').first()) {
+        const rows = await ctx.db.query('presence').withIndex('by_lastSeenAt', (q) => q.gte('lastSeenAt', from).lt('lastSeenAt', to)).take(500);
+        out.read += rows.length;
+        for (const p of rows) {
+          const u = p.bannedAt ? null : await ctx.db.get(p.userId);
+          // (un booster ouvert depuis le dernier passage de la présence : encore là)
+          if (u && u.lastSeenAt < to) left.push(u);
+        }
+      } else left = await ctx.db.query('users').withIndex('by_lastSeenAt', (q) => q.gte('lastSeenAt', from).lt('lastSeenAt', to)).take(500);
       out.read += left.length;
       const week = missionWeek(now);
       for (const u of left) {

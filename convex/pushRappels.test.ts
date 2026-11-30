@@ -164,6 +164,34 @@ describe('missions / cadeau du jour (9 h - 21 h)', () => {
     expect(s.filter((x) => x.to === 'encorela')).toHaveLength(1);
   });
 
+  test('(revue 30/11) dernière visite lue dans la présence : encore dans le jeu = rien ; vraiment parti = un rappel', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(at('2026-11-27T11:00:15Z')); // 12 h à Paris
+    process.env.VAPID_PUBLIC_KEY = 'test';
+    const t = convexTest(schema, modules);
+    const today = '2026-11-27';
+    const streak = { count: 4, day: today, rewardedAt: 0 };
+    const seen = (id: Id<'users'>, name: string, when: number) =>
+      t.run(async (ctx) => {
+        const row = await ctx.db.query('presence').withIndex('by_user', (q) => q.eq('userId', id)).first();
+        if (row) await ctx.db.patch(row._id, { lastSeenAt: when });
+        else await ctx.db.insert('presence', { userId: id, lastSeenAt: when, displayName: name, username: name, totalPacksOpened: 0 });
+      });
+    // dernier booster à 10 h 20, encore dans le jeu à 11 h 55 (le battement n'écrit que la présence)
+    const actif = await player(t, 'actif', { streak, lastSeenAt: at('2026-11-27T09:20:00Z'), econ: econ('2026-11-26') });
+    await seen(actif, 'actif', at('2026-11-27T10:55:00Z'));
+    // boosters à 9 h 10, parti à 11 h 50
+    const parti = await player(t, 'parti', { streak, lastSeenAt: at('2026-11-27T08:10:00Z'), econ: econ('2026-11-26') });
+    await seen(parti, 'parti', at('2026-11-27T10:50:00Z'));
+
+    expect((await tick(t)).daily).toBe(0);
+    // 13 h : « actif » joue toujours, « parti » est parti depuis plus d'une heure
+    await seen(actif, 'actif', at('2026-11-27T11:55:00Z'));
+    vi.setSystemTime(at('2026-11-27T12:00:15Z'));
+    expect((await tick(t)).daily).toBe(1);
+    expect((await sent(t)).map((x) => x.to)).toEqual(['parti']);
+  });
+
   test('rien entre 22 h et 9 h ; à 9 h, la nuit est rattrapée ; ménage des lignes de plus de 2 jours', async () => {
     vi.useFakeTimers();
     process.env.VAPID_PUBLIC_KEY = 'test';

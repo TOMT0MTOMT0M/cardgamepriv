@@ -131,6 +131,33 @@ describe('abonnement', () => {
     expect((await t.mutation(api.abo.submitCard, { sessionToken: alice.token, title: 'Autre', idea: '' })).error).toMatch(/déjà intégrée/);
   });
 
+  test('(revue 30/11) carte Bebou : le fichier d’un autre joueur n’est ni supprimé ni adopté', async () => {
+    const { t, tom, alice, bob } = await setup();
+    const png = () => t.run((ctx) => ctx.storage.store(new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' })));
+    const exists = (id: Id<'_storage'>) => t.run(async (ctx) => !!(await ctx.db.system.get(id)));
+    // photo de profil de bob
+    const photo = await png();
+    await t.run((ctx) => ctx.db.insert('profileMedia', { storageId: photo, userId: bob.id, kind: 'avatar', createdAt: Date.now() }));
+    // alice, pas abonnée, envoie son identifiant : refusée, la photo reste
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: alice.token, title: 'Alice', idea: '', storageId: photo })).error).toMatch(/Réservé aux abonnés/);
+    expect(await exists(photo)).toBe(true);
+    // abonnée : refusée aussi, rien d'adopté
+    await t.mutation(api.abo.adminActivate, { sessionToken: tom.token, userId: alice.id });
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: alice.token, title: 'Alice', idea: '', storageId: photo })).error).toMatch(/introuvable/);
+    expect(await exists(photo)).toBe(true);
+    // son propre envoi : adopté ; un autre abonné ne peut ni le prendre ni le faire supprimer
+    const mine = await png();
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: alice.token, title: 'Alice', idea: '', storageId: mine })).error).toBeUndefined();
+    await t.mutation(api.abo.adminActivate, { sessionToken: tom.token, userId: bob.id });
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: bob.token, title: 'B', idea: '', storageId: mine })).error).toMatch(/nom/);
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: bob.token, title: 'Bob', idea: '', storageId: mine })).error).toMatch(/introuvable/);
+    expect(await exists(mine)).toBe(true);
+    // un envoi neuf refusé est toujours supprimé
+    const fresh = await png();
+    expect((await t.mutation(api.abo.submitCard, { sessionToken: bob.token, title: 'B', idea: '', storageId: fresh })).error).toMatch(/nom/);
+    expect(await exists(fresh)).toBe(false);
+  });
+
   test('vote du mois : abonnés seulement, un choix modifiable, chiffres après avoir voté', async () => {
     const { t, tom, alice, bob } = await setup();
     await t.mutation(api.abo.adminActivate, { sessionToken: tom.token, userId: alice.id });

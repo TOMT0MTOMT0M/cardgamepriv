@@ -60,6 +60,21 @@ describe('piste 9 : un booster = une mutation', () => {
     expect((await user()).packAhead).toBe(0);
   });
 
+  test('(revue 30/11) compteur de réservés trop haut (ancien serveur remis en ligne) : recompté avant de refuser', async () => {
+    // packAhead = 3 mais aucun booster d'avance réel (ouverts par la V2 sans toucher au compteur)
+    const { t, user, tok } = await setup({ packBalance: 3, packAhead: 3 });
+    const p = await t.mutation(api.packs.preparePack, { ...tok, packKind: 'bebou' });
+    expect(p.status).toBe('sealed');
+    let u = await user();
+    expect(u.packBalance).toBe(2);
+    expect(u.packAhead).toBe(0);
+    // même chose au scellage d'avance du suivant (openPack)
+    await t.run((ctx) => ctx.db.patch(u._id, { packAhead: 2 }));
+    await t.mutation(api.packs.openPack, { ...tok, packId: p._id });
+    u = await user();
+    expect(u.packAhead).toBe(1); // le compteur faux (2) recompté à 0, puis +1 : le booster d'avance réel
+  });
+
   test('une autre sorte : son propre booster ; le booster d’avance reste pour sa sorte', async () => {
     const { t, user, tok } = await setup();
     const p1 = await t.mutation(api.packs.preparePack, { ...tok, packKind: 'bebou' });

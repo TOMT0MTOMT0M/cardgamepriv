@@ -98,24 +98,41 @@ export const ask = mutation({
   },
 });
 
+/**
+ * (revue 30/11) Le fichier envoyé pour la carte Bebou n'est supprimé ou adopté que s'il s'agit d'un envoi RÉCENT que
+ * personne n'utilise (photo / bannière de profil, carte d'un autre abonné) : sinon un joueur pourrait faire supprimer
+ * ou s'approprier le fichier d'un autre en recopiant son identifiant (cf. `profileMedia` dans convex/profiles.ts).
+ */
+const UPLOAD_FRESH_MS = 15 * 60_000;
+async function freshUpload(ctx: MutationCtx, storageId: Id<'_storage'>, userId: Id<'users'>, now: number) {
+  const meta = await ctx.db.system.get(storageId);
+  if (!meta || now - meta._creationTime > UPLOAD_FRESH_MS) return null;
+  if (await ctx.db.query('profileMedia').withIndex('by_storage', (q) => q.eq('storageId', storageId)).first()) return null;
+  // (une ligne par abonné ayant proposé une carte : petite table)
+  if ((await ctx.db.query('bebouCards').collect()).some((c) => c.media === storageId && c.userId !== userId)) return null;
+  return meta;
+}
+
 /** Ma carte « Bebou » : un nom, une idée, une image facultative (envoyée avant par profiles:generateMediaUploadUrl). */
 export const submitCard = mutation({
   args: { sessionToken: v.string(), title: v.string(), idea: v.string(), storageId: v.optional(v.id('_storage')), keepMedia: v.optional(v.boolean()) },
   handler: async (ctx, { sessionToken, title, idea, storageId, keepMedia }) => {
     const u = await requireUser(ctx, sessionToken);
     const now = Date.now();
-    const drop = async () => void (storageId && (await ctx.db.system.get(storageId)) && (await ctx.storage.delete(storageId)));
+    const row = await ctx.db.query('bebouCards').withIndex('by_user', (q) => q.eq('userId', u._id)).first();
+    // (même fichier que l'image actuelle de ma carte : gardé tel quel)
+    const same = !!storageId && storageId === row?.media;
+    const upload = storageId && !same ? await freshUpload(ctx, storageId, u._id, now) : null;
+    const drop = async () => void (upload && (await ctx.storage.delete(upload._id)));
     if (!subActive(u, now)) {
       await drop();
       return { error: fe('abo.1') };
     }
-    const row = await ctx.db.query('bebouCards').withIndex('by_user', (q) => q.eq('userId', u._id)).first();
     const bad = row?.status === 'done' ? fe('abo.3') : bebouCardProblem(title, idea);
-    let media = keepMedia ? row?.media : undefined;
+    let media = keepMedia || same ? row?.media : undefined;
     let mediaBad: string | null = null;
-    if (!bad && storageId) {
-      const meta = await ctx.db.system.get(storageId);
-      mediaBad = meta ? bebouMediaProblem(meta.size, meta.contentType) : fe('abo.4');
+    if (!bad && storageId && !same) {
+      mediaBad = upload ? bebouMediaProblem(upload.size, upload.contentType) : fe('abo.4');
       if (!mediaBad) media = storageId;
     }
     // refus : le fichier envoyé est supprimé, et la réponse dit pourquoi (une exception annulerait la suppression)

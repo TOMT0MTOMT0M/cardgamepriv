@@ -46,6 +46,13 @@ const sealedOf = (ctx: MutationCtx, userId: Id<'users'>) =>
 /** (V3, packs événement) réserve d'événement du joueur pour `ev`, recharge comprise (src/core/events.ts) */
 const evReserve = (user: Doc<'users'>, ev: Doc<'packEvents'>, now: number) =>
   eventRegen(user.ev, { id: ev._id, startAt: ev.startAt, endAt: ev.endAt }, now, eventCapOf(user, now));
+/**
+ * (revue 30/11) Boosters scellés d'avance RÉELS du joueur (normaux, ou de l'événement `eventId`). Les compteurs `packAhead` / `ev.ahead` sont recomptés
+ * ainsi avant de refuser un booster : un ancien serveur remis en ligne (retour arrière vers la V2) ouvre ces boosters
+ * sans toucher au compteur, qui resterait trop haut pour toujours (moins de boosters ouvrables que la réserve n'en a).
+ */
+export const heldAhead = async (ctx: MutationCtx, userId: Id<'users'>, eventId?: Id<'packEvents'>, sealed?: Doc<'packOpens'>[]) =>
+  (sealed ?? (await sealedOf(ctx, userId))).filter((p) => p.ahead && (eventId ? p.eventId === eventId : !p.eventId)).length;
 /** réserve normale, recharge comprise ; `free` = ce qui n'est pas déjà réservé par un booster scellé d'avance */
 function normalReserve(user: Doc<'users'>, now: number) {
   const r = applyRegen(user.packBalance, user.packRegenAt ?? user.lastSeenAt, now, user.regenBoostUntil, packCapOf(user, now));
@@ -151,19 +158,26 @@ async function prepareOne(ctx: MutationCtx, user: Doc<'users'>, packKind: 'theme
   // d'événement dépense SA réserve (1 / h, 3 max, 5 pour un abonné), plus la réserve normale
   const now = Date.now();
   let reserve: Partial<Doc<'users'>>;
+  // (revue 30/11) avant un refus, le compteur de boosters réservés est recompté sur les boosters d'avance réels (heldAhead)
+  const realHeld = (eventId?: Id<'packEvents'>) => heldAhead(ctx, user._id, eventId, lookup ? sealed : undefined);
   if (ev) {
     const r = evReserve(user, ev, now);
-    if (r.balance - r.ahead <= 0) throw new ConvexError(r.nextAt ? fe('packs.4', { p0: ev.name, p1: fmtLeft(r.nextAt - now) }) : fe('packs.5', { p0: ev.name }));
-    reserve = { ev: { id: ev._id, n: ahead ? r.balance : r.balance - 1, at: r.regenAt, ahead: r.ahead + (ahead ? 1 : 0) } };
+    let held = r.ahead;
+    if (r.balance - held <= 0 && held > 0) held = await realHeld(ev._id);
+    if (r.balance - held <= 0) throw new ConvexError(r.nextAt ? fe('packs.4', { p0: ev.name, p1: fmtLeft(r.nextAt - now) }) : fe('packs.5', { p0: ev.name }));
+    reserve = { ev: { id: ev._id, n: ahead ? r.balance : r.balance - 1, at: r.regenAt, ahead: held + (ahead ? 1 : 0) } };
   } else {
     const r = normalReserve(user, now);
+    const was = Math.max(0, user.packAhead ?? 0);
+    let held = was;
     if (r.free <= 0) {
       // tout ce qui reste est déjà scellé d'avance (une autre sorte) : c'est lui qui s'ouvre
       const other = sealed.find((p) => p.ahead && !p.eventId);
       if (other) return other;
-      throw new ConvexError(fe('packs.2', { p0: fmtCountdown((r.nextAt ?? now) - now) }));
+      if (held > 0) held = await realHeld();
+      if (r.balance - held <= 0) throw new ConvexError(fe('packs.2', { p0: fmtCountdown((r.nextAt ?? now) - now) }));
     }
-    reserve = ahead ? { packAhead: Math.max(0, user.packAhead ?? 0) + 1 } : { packBalance: r.balance - 1, packRegenAt: r.regenAt };
+    reserve = ahead ? { packAhead: held + 1 } : { packBalance: r.balance - 1, packRegenAt: r.regenAt, ...(held !== was ? { packAhead: held } : {}) };
   }
 
   await patchLive(ctx, user, {
@@ -424,9 +438,11 @@ async function revealOne(ctx: MutationCtx, user: Doc<'users'>, packId: Id<'packO
     packKey: pack.eventId ? 'event' : pack.packKind === 'theme' && pack.themeId ? pack.themeId : 'bebou',
     cards: pack.cards.map((c) => ({ cardId: c.cardId, rarity: c.rarity, isNew: c.isNew })),
   }, true);
-  // défis entre amis en cours (convex/challenges.ts) : seulement les boosters scellés après le départ du défi — (V3) un
-  // booster scellé d'avance compte à son ouverture (sinon le 1er booster après un défi accepté ne compterait pas)
-  await bumpChallenges(ctx, user._id, pack.ahead ? now : pack.createdAt, pack.cards.map((c) => ({ rarity: c.rarity, isNew: c.isNew })));
+  // défis entre amis en cours (convex/challenges.ts) : seulement les boosters scellés après le départ du défi — un
+  // booster scellé d'avance compte aussi à la date de son SCELLAGE : son contenu est déjà chez le joueur (`next` de
+  // openPack), il pourrait voir une 6★ arriver puis lancer un défi gagné d'avance (revue 30/11). Le 1er booster de chaque
+  // sorte ouvert après le départ, déjà scellé d'avance, ne compte donc pas.
+  await bumpChallenges(ctx, user._id, pack.createdAt, pack.cards.map((c) => ({ rarity: c.rarity, isNew: c.isNew })));
 
   // (26/11, coût) le booster tel qu'écrit, sans le relire
   return { pack: { ...pack, ...revealed }, credited: true, debited };
