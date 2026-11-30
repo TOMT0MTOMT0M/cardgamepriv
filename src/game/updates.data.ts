@@ -86,6 +86,16 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '30 nov.', title: '🎮 Les étoiles du Gaming revues', tag: 'amélioré',
+        points: [
+          '✨ 29 cartes passent 6★ : Pikachu, Giratina, Groudon, Kyogre, Reshiram, Latios, Koraidon, Miraidon, Samus, Léon S. Kennedy, Cyberpunk 2077, Arthas, Nathan Drake, Dante, Jin, Kazuya, Joker, Doom Slayer, John Marston, GTA: Vice City, Tommy Vercetti, Sans, Creeper, GLaDOS, Gordon Freeman, Phoenix Wright, Yasuo, Thresh et l’AK-47 | Fire Serpent.',
+          '⭐ 24 cartes montent à 5★ : Léviator, Alakazam, Pyroli, Sage, les Vandal Pilleur, Primordial, Oni et Ion, AK Vulcan, AWP Asiimov, Malenia, Silksong, Clair Obscur, Ken, Illidan, Dota 2, Celeste…',
+          '🪂 Fortnite : Midas, Peely et Jonesy en 5★, dix tenues cultes en 4★.',
+          '🔪 22 couteaux CS aux finitions ternes passent de 5★ à 4★ ; les classes de Wakfu perdent une étoile (celles de Dofus ne bougent pas).',
+          'Si tu as déjà ces cartes, elles suivent leur nouvelle rareté.',
+        ],
+      },
+      {
         date: '29 nov.', title: '♥ Filtre « Je veux », Baldur’s Gate 3 en 6★', tag: 'amélioré',
         points: [
           '♥ Collection → Albums : le bouton « ♥ Je veux » n’affiche que les albums et familles que tu as mis dans tes envies, tous thèmes confondus.',

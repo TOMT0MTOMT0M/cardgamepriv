@@ -11,6 +11,7 @@ export type PokemonType =
 export const POKEMON_MYTHIC_TYPE: Record<number, PokemonType> = {
   1: 'plante', // Bulbizarre
   6: 'feu', // Dracaufeu
+  25: 'electrik', // Pikachu
   59: 'feu', // Arcanin
   94: 'spectre', // Ectoplasma
   133: 'normal', // Évoli
@@ -23,16 +24,21 @@ export const POKEMON_MYTHIC_TYPE: Record<number, PokemonType> = {
   258: 'eau', // Gobou
   282: 'fee', // Gardevoir (psy / fée)
   380: 'dragon', // Latias
+  381: 'dragon', // Latios
+  382: 'eau', // Kyogre
+  383: 'sol', // Groudon
   384: 'dragon', // Rayquaza
   385: 'acier', // Jirachi (acier / psy)
   386: 'psy', // Deoxys
   448: 'combat', // Lucario (combat / acier)
+  487: 'spectre', // Giratina (spectre / dragon)
   489: 'eau', // Phione
   490: 'eau', // Manaphy
   491: 'tenebres', // Darkrai
   492: 'plante', // Shaymin
   493: 'normal', // Arceus
   494: 'feu', // Victini (psy / feu)
+  643: 'feu', // Reshiram (dragon / feu)
   644: 'electrik', // Zekrom (dragon / électrik)
   647: 'eau', // Keldeo (eau / combat)
   648: 'normal', // Meloetta (normal / psy)
@@ -50,5 +56,7 @@ export const POKEMON_MYTHIC_TYPE: Record<number, PokemonType> = {
   809: 'acier', // Melmetal
   888: 'fee', // Zacian
   893: 'tenebres', // Zarude (ténèbres / plante)
+  1007: 'combat', // Koraidon (combat / dragon)
+  1008: 'electrik', // Miraidon (électrik / dragon)
   1025: 'poison', // Pêchaminus (poison / spectre)
 };

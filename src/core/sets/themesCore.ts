@@ -549,6 +549,8 @@ export function installCatalog(big: typeof BigSets, opts: InstallOptions = {}): 
   const purge = new Set([...PURGE_08_11, ...PURGE_BRUEL, ...PURGE_15_11, ...PURGE_23_11]);
   const rerate = new Map(Object.entries({ ...RERATE_08_11, ...RERATE_11_11, ...RERATE_13_11, ...RERATE_15_11, ...RERATE_17_11, ...RERATE_20_11, ...RERATE_23_11 }));
   applyCuration(purge, rerate);
+  // (v2.1.46) les étoiles de la base valent aussi pour le NOYAU (Pokémon, Valorant, LoL, CS) : applyEtoiles ne voit que les gros sets
+  if (!opts.noEtoiles) applyCuration(new Set(), new Map(Object.entries(big.ETOILES_RERATE)));
   const bigs = bigSubthemes(big, { purge, rerate });
   for (const s of opts.noEtoiles ? bigs : applyEtoiles(bigs, big)) SUBTHEMES.push(s);
   for (const t of THEMES) {
