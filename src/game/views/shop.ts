@@ -1563,7 +1563,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
         mythicVeil.querySelector<HTMLElement>('.mv-hint')!.textContent = '';
       },
       onMythicShown(card, last) {
-        // 6★ du bloc Musique : son extrait de 30 s (retours 05/11)
+        // 6★ du bloc Musique : son extrait de 30 s (retours 05/11) — déjà lancé avec l'animation quand il y en a une
         void playMusicPreview(card.cardId, card.rarity, shell.sfx.volume, 'opening', mythicVeil);
         mythicVeil.classList.add('shown');
         mythicVeil.querySelector<HTMLElement>('.mv-hint')!.textContent = last ? (TOUCH ? tr('shop.contTouch') : tr('shop.contMouse')) : HINT.next;
@@ -1591,6 +1591,10 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
           info.hidden = true;
           info.classList.remove('in');
           mythicVeil.hidden = true;
+          // (01/12, Hugo) la musique de la 6★ part avec l'animation, avant qu'on voie la carte ; son titre, qui la
+          // trahirait, n'apparaît qu'avec elle (.mythic-veil:not(.shown) .mp-chip)
+          mythicVeil.classList.remove('shown');
+          void playMusicPreview(card.cardId, card.rarity, shell.sfx.volume, 'opening', mythicVeil);
           // (10/11) `target` : la doublure 2D de la scène finit à la taille et à la place exactes de la carte 3D
           const run = playMythicPrelude(shell, card.cardId, card.rarity, 'opening', {
             quick: !!batch?.all,

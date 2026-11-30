@@ -42,6 +42,16 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🎰 Roulette, 6★ et petits réglages', tag: 'amélioré',
+        points: [
+          '🎰 Roulette : la seule couleur à activer est celle de ta case, en payant le double. Le 36, seule case verte, n’en a pas.',
+          '✨ L’animation d’une 6★ ne se passe plus d’un double toucher, et sa musique démarre avec elle, avant la carte.',
+          '🎵 De nouvelles musiques pour les 6★ d’animés, de films, de séries et de dessins animés.',
+          '⚡ Gros tirages : le fil défile plus vite, sans saccades, et repart dès que tu refermes une carte.',
+          '🔎 Marché : les cartes à acheter sont un peu plus petites, donc nettes.',
+        ],
+      },
+      {
         date: '1er déc.', title: '⭐ Grand ménage des étoiles', tag: 'amélioré',
         points: [
           '⭐ Près de 2 800 cartes ont changé d’étoiles dans les 4 thèmes : Verstappen, Kaidou, Dr Emmett Brown ou Coca-Cola montent, des cartes peu connues descendent. Ta collection suit toute seule.',

@@ -2689,6 +2689,8 @@ body.wild-on .card-ghost, body.duel-on .card-ghost { visibility: hidden; }
 /* à l'ouverture : dans le voile de la 6★, tout en bas, sous « MYTHIQUE », les étoiles et le nom (zone réservée) */
 .mp-chip.mp-inline { position: absolute; top: auto; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); max-width: min(92vw, 420px); }
 .mp-chip.mp-inline.in { transform: translate(-50%, 0); }
+/* (01/12) la musique part avec l'animation : son titre n'apparaît qu'avec la carte */
+.mythic-veil:not(.shown) > .mp-chip.mp-inline { opacity: 0; pointer-events: none; }
 .mythic-veil.has-mp { padding-bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
 .mp-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-t b { font: 600 13px var(--title); }

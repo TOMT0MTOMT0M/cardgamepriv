@@ -27,6 +27,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 ### Jeu (V3)
 - [ ] Coder les 3 ouvertures choisies par Tom : **Pression, Cône, Fatigue** (`ouvertures-propositions.md` ; succès `world-150`, `full-15`, `streak-21`), puis note « ouvertures » FR + EN quand les 5 sont là
 - [ ] Cosmétiques à créer : titres niveau 5, cadre 30 000 cartes, fond 25 000 doublons, badge 365 jours
+- [ ] **Badge « Fondateur »** pour ceux qui se sont abonnés (Hugo, 01/12) ; à trancher : tous les abonnés, ou seulement les premiers (date limite)
+- [ ] Classement : nouvelles métriques proposées à Hugo le 01/12, à choisir
 
 ### Contenu (Hugo)
 - [x] v3.0.8 en ligne (30/11 23 h 28) : Télé (3 titres 6★, TPMP), 2 stickers Katowice 2014 6★ — Hugo regarde en jeu
@@ -39,7 +41,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
 - [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
-- [ ] 46 oublis à créer (`donnees/coherence/OUBLIS-48.xlsx`, Tristesse et Colère déjà en attente) : images à trouver ; taux à remesurer vers le 08/12
+- [ ] **Mardi 08/12 : remesurer les taux** une semaine après la v3.0.9 (`scripts/controle-joueurs.mjs`, `v3.0.9.md`)
+- [ ] 48 oublis à créer (`donnees/coherence/OUBLIS-48.xlsx`) + 7 images fausses : Hugo fait les images à la main avec `donnees/coherence/images-a-faire/OUTIL-IMAGES.html` (PC de Hugo, hors git), puis « importe les images à faire ». Agumon et WarGreymon existent déjà dans Gaming › Digimon (doublons ?)
 - [ ] Cohérence restante : intrus sans album, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md` ; esport, titres et albums de musique pas relus
 - [ ] Images fausses (Hugo, au fil des tirages) : onglet IMAGES de `donnees/coherence/COHERENCE-30-11.xlsx` (950) ; d'abord Peter Müller et Pogačar (6★), puis Donatello, Michelangelo, Max Mayfield, Boromir, Nick Wilde
 - [ ] ≈ 70 nouvelles 6★ Pop / Gaming sans musique (Hugo : plus tard)

@@ -6,6 +6,16 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🎰 Roulette, 6★ and small tweaks', tag: 'amélioré',
+        points: [
+          '🎰 Roulette: the only colour you can turn on is your square’s, by paying double. 36, the only green square, has none.',
+          '✨ A 6★ animation can no longer be skipped by a double tap, and its music starts with it, before the card.',
+          '🎵 New music for 6★ cards from anime, films, series and cartoons.',
+          '⚡ Big pulls: the feed scrolls faster, without stutter, and restarts as soon as you close a card.',
+          '🔎 Market: the cards for sale are slightly smaller, so they look sharp.',
+        ],
+      },
+      {
         date: '1 Dec', title: '⭐ The big star clean-up', tag: 'amélioré',
         points: [
           '⭐ Nearly 2,800 cards changed stars across the 4 themes: Verstappen, Kaido, Doc Emmett Brown and Coca-Cola go up, lesser-known cards go down. Your collection follows automatically.',

@@ -186,7 +186,7 @@ export const fr = {
   'gm.plusPotOnly': ' + {v} de pot annexe',
   'gm.facing': 'en face :',
   'gm.royaleRules': '{min} à {max} joueurs. Le créateur fixe la mise : de 1 à {packs} boosters, le même nombre pour tout le monde (chacun choisit sa sorte). Il lance dès {min} joueurs (départ automatique à {max}). Ouverture simultanée : le plus haut total d\'étoiles remporte toutes les cartes ; ex æquo en tête → les cartes sont partagées au hasard entre eux.',
-  'gm.rouletteRules': '<b>Numéro</b> : 1 seul par tirage (1 000 pièces, 3 cartes 5★ ou 1 carte 6★) ; le numéro exact rafle le pot. <b>Couleur</b> : en payant le double, pose rouge, noir ou vert sur ton numéro — si personne n’a le numéro sorti, sa couleur rafle le pot (la plus grosse mise d’abord). Sinon le pot est reporté. Tirages à {hours}.',
+  'gm.rouletteRules': '<b>Numéro</b> : 1 seul par tirage (1 000 pièces, 3 cartes 5★ ou 1 carte 6★) ; le numéro exact rafle le pot. <b>Couleur</b> : en payant le double, active la couleur de ta case (rouge ou noir) — si personne n’a le numéro sorti, sa couleur rafle le pot (la plus grosse mise d’abord). Sinon le pot est reporté. Tirages à {hours}.',
   'gm.and': ' et ',
   'gm.reserveShort': '{n} en réserve · −{d} au lancement',
   'gm.royalesWaiting': '{games} en attente ({list})',
@@ -219,7 +219,9 @@ export const fr = {
   'gm.freeSub': 'Abonné : un numéro offert chaque jour, sans couleur.',
   'gm.freeUsed': 'Mise gratuite déjà utilisée aujourd’hui.',
   'gm.freeTag': 'gratuite',
-  'gm.col.opt': 'Couleur (mise × 2)',
+  'gm.col.opt': 'Couleur de ta case',
+  'gm.col.on': '{color} · mise × 2',
+  'gm.col.noGreen': 'Le 36 est la seule case verte : pas de couleur à activer.',
   'gm.col.mine': '{color} sur ton numéro',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

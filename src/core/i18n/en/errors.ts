@@ -335,6 +335,7 @@ export const enErrors: { readonly [K in keyof typeof ERR_FR]: string } = {
   'games.54': 'The free daily bet is for subscribers.',
   'games.55': 'You’ve already used today’s free bet.',
   'games.56': 'Free bet: one number, no colour.',
+  'games.57': 'The colour is the one of your square: reload the page.',
   'games.51': 'You already bet on a colour for this spin.',
   'games.52': 'Colour bet: between {p0} and {p1} coins.',
   'abo.1': 'Subscribers only.',

@@ -285,8 +285,9 @@
 .mk-aside .ex-results { display: block; margin-bottom: 6px; }
 .mk-aside .ex-h { margin-top: 4px; }
 .ex-cat { display: grid; grid-auto-flow: column; grid-auto-columns: 92px; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
-/* une annonce : la carte entière, puis deux lignes */
-.mk-g-open { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px 16px; }
+/* une annonce : la carte entière, puis deux lignes — (01/12, Hugo) au plus 172 px : les cartes sont peintes pour 170 px
+   (cardImages.ts SCALE), à 210 px et plus elles étaient agrandies, donc floues */
+.mk-g-open { grid-template-columns: repeat(auto-fill, minmax(150px, 172px)); justify-content: space-between; gap: 20px 16px; }
 .mk-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .mk-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-ctl); }
 .mk-item .tile { width: 100%; }

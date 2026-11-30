@@ -65,6 +65,8 @@ export interface PreludeHandle {
 
 /** accélération de la version courte */
 const SHORT_SPEED = 2.2;
+/** ouverture : durée (ms) pendant laquelle la scène ne peut pas être passée (toutes finissent avant) */
+const LOCK_MS = 15_000;
 /** avance (s, temps réel) des sons d'une scène sur leur image : voir `at` */
 const AT_LEAD = 0.06;
 
@@ -85,7 +87,9 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
   const hint = document.createElement('div');
   hint.className = 'mp-hint';
   hint.textContent = t('myth.skip');
-  root.append(stage, clueBox, flash, hint);
+  const born = performance.now();
+  root.append(stage, clueBox, flash);
+  if (o.mode !== 'opening') root.append(hint); // (à l'ouverture, la scène ne se passe pas)
   if (o.mount) root.classList.add('in-mount');
   applyFontVars(root); // (le labo n'a pas les variables de polices du jeu)
   (o.mount ?? document.body).append(root);
@@ -192,9 +196,13 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
     cleanup();
   }
 
+  // (01/12, Hugo) à l'OUVERTURE la scène ne se passe plus : le 2e toucher d'un double toucher la sautait sans le vouloir.
+  // Secours : après LOCK_MS (une scène dure 2 à 6 s), un toucher la passe quand même — jamais d'écran bloqué.
+  const locked = () => o.mode === 'opening' && performance.now() - born < LOCK_MS;
   const skip = (e: Event) => {
     e.preventDefault();
     e.stopPropagation();
+    if (locked()) return;
     haptics.pulse(8);
     void leave(true);
   };
@@ -203,6 +211,7 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
     if (e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter') return;
     e.stopImmediatePropagation();
     e.preventDefault();
+    if (locked()) return;
     void leave(true);
   };
   window.addEventListener('keydown', onKey, true);
