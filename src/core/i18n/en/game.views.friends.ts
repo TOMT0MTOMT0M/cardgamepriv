@@ -27,8 +27,6 @@ export const en: PartOf<typeof fr> = {
   'am.ref.notFound': 'Link or username not found: check the spelling.',
   'am.ref.self': 'That’s your own link 🙂',
   'am.ref.tooLate': 'Too late to name a sponsor: only in the first {days} days and before your booster number {nth}.',
-  'am.kicker': 'FRIENDS',
-  'am.title': 'My friends',
   'am.ref.myLink': 'My invite link',
   'am.copy': 'Copy',
   'am.ref.invited': 'Did a friend invite you? Paste their link or username:',

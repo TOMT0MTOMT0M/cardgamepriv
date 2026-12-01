@@ -26,8 +26,6 @@ export const fr = {
   'am.ref.notFound': 'Lien ou pseudo introuvable : vérifie l’orthographe.',
   'am.ref.self': 'C’est ton propre lien 🙂',
   'am.ref.tooLate': 'Trop tard pour déclarer un parrain : seulement les {days} premiers jours et avant ton {nth}e booster.',
-  'am.kicker': 'AMIS',
-  'am.title': 'Mes amis',
   'am.ref.myLink': 'Mon lien d’invitation',
   'am.copy': 'Copier',
   'am.ref.invited': 'Un pote t’a invité ? Colle son lien ou son pseudo :',

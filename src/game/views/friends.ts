@@ -13,7 +13,7 @@ import { confirmTap, guarded } from './safety';
 import { REFERRAL, referralLink } from '../../core/referral';
 
 /**
- * AMIS (#/amis — retours live 02, point 8, lot A2) : demander quelqu'un en ami par son pseudo exact (ou depuis son
+ * AMIS (onglet Amis de mon profil, #/profil/amis — retours live 02, point 8, lot A2) : demander quelqu'un en ami par son pseudo exact (ou depuis son
  * profil / le classement), répondre aux demandes reçues, annuler les envoyées, retrouver ses amis (en ligne, vu il y
  * a…, dernière activité) et aller sur leur profil d'un toucher. Les échanges restent ouverts à TOUS les joueurs.
  *
@@ -44,7 +44,7 @@ export function ago(t: number, now = Date.now()): string {
 /**
  * Bouton « ami » réutilisable (profil d'un autre joueur, lignes du classement) : son libellé suit l'état du lien
  * (rien → « Ajouter en ami », envoyée → « Demande envoyée » (2e toucher = annuler), reçue → « Accepter », ami → « ✓ Ami »
- * qui mène à #/amis). Un seul écouteur de clic (délégué) et une seule mise à jour pour tous les boutons de la page.
+ * qui mène à #/profil/amis). Un seul écouteur de clic (délégué) et une seule mise à jour pour tous les boutons de la page.
  * Rien (chaîne vide) pour soi-même, hors connexion ou tant que les amis ne sont pas arrivés.
  */
 export function friendBtn(backend: GameBackend, userId: string, name: string, variant: FriendBtnVariant = 'profile'): string {
@@ -97,7 +97,7 @@ function installFriendBtns(backend: GameBackend) {
     const uid = b.dataset.uid!;
     const name = b.dataset.name ?? '';
     const st = friendState(backend.state.social, uid);
-    if (st.kind === 'friend') return void navigate('#/amis');
+    if (st.kind === 'friend') return void navigate('#/profil/amis');
     if (st.kind === 'out' && !confirmTap(b, tr('am.cancelQ'))) return;
     void guarded(`fr-u-${uid}`, null, async () => {
       try {
@@ -131,10 +131,10 @@ export const REF_FAIL = {
 } as const;
 
 export function createFriendsView(backend: GameBackend, shell: Shell): FriendsView {
-  const el = h('section', 'view amis'); // i18n-ok
+  const el = h('div', 'amis-in'); // i18n-ok
   el.innerHTML = `
     <div class="am-wrap">
-      <header class="am-head"><span class="kicker">${tr('am.kicker')}</span><h1>${tr('am.title')}</h1><p class="muted am-sum"></p></header>
+      <p class="muted am-sum"></p>
       <div class="am-login" hidden></div>
       <div class="am-grid">
         <aside class="am-side">
@@ -426,14 +426,14 @@ export function createFriendsView(backend: GameBackend, shell: Shell): FriendsVi
   });
 
   let tick = 0;
-  backend.onChange(() => el.isConnected && (render(), void loadReferral()));
-  onUniqueTitles(() => el.isConnected && render(true));
+  /** onglet affiché : rien n'est redessiné ni demandé au serveur quand on regarde un autre onglet du profil */
+  let active = false;
+  backend.onChange(() => active && (render(), void loadReferral()));
+  onUniqueTitles(() => active && render(true));
   return {
     el,
     enter() {
-      shell.show(null);
-      shell.setDimmed(true);
-      el.scrollTo({ top: 0 });
+      active = true;
       render(true);
       void loadReferral();
       // « en ligne » / « vu il y a… » : relus toutes les 30 s (les battements de cœur des amis n'émettent pas)
@@ -441,6 +441,7 @@ export function createFriendsView(backend: GameBackend, shell: Shell): FriendsVi
       tick = window.setInterval(() => document.hidden || render(), 30_000);
     },
     leave() {
+      active = false;
       clearInterval(tick);
     },
   };

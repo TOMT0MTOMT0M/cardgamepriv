@@ -93,7 +93,6 @@ export const en: Dict = {
   'title.shop': 'Bébou — shop',
   'title.collection': 'Bébou — collection',
   'title.echanges': 'Bébou — trades',
-  'title.amis': 'Bébou — friends',
   'title.profil': 'Bébou — profile',
   'title.jeux': 'Bébou — games',
   'title.classement': 'Bébou — leaderboard',
@@ -237,7 +236,6 @@ export const en: Dict = {
   // ───── src/game/navDots.ts ─────
   'dot.reserveFull': 'Booster reserve full: the recharge has stopped',
   'dot.games': 'Something new in Games (challenge, match, roulette)',
-  'dot.referral': 'Referrals: a friend you invited joined or earned you boosters',
   'dot.update': 'New update to read',
 
   // ───── src/game/maj.ts ─────
