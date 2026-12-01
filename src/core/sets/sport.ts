@@ -7449,7 +7449,7 @@ const RAW: Array<[number, number, string, string, keyof typeof R, string, '' | '
   [99, 8552, "spt-collin-morikawa", "Collin Morikawa", 'u', "collin-morikawa.jpg", "c", 2],
   [99, 8553, "spt-jon-rahm", "Jon Rahm", 'u', "jon-rahm.jpg", "c", 2],
   [100, 312, "spt-anatoli-karpov", "Anatoli Karpov", 'm', "anatoli-karpov.jpg", "c", 2],
-  [100, 313, "spt-bobby-fischer", "Bobby Fischer", 'm', "bobby-fischer.jpg", "c", 2],
+  [100, 313, "spt-bobby-fischer", "Bobby Fischer", 'm', "bobby-fischer-r2612011651.jpg", "c", 2],
   [100, 314, "spt-garry-kasparov", "Garry Kasparov", 'm', "garry-kasparov.jpg", "c", 2],
   [100, 315, "spt-magnus-carlsen", "Magnus Carlsen", 'm', "magnus-carlsen.jpg", "c", 2],
   [100, 1020, "spt-alexandre-alekhine", "Alexandre Alekhine", 'l', "alexandre-alekhine.jpg", "c", 2],

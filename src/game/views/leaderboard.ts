@@ -13,8 +13,7 @@ import '../progression.css';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 
 /**
- * CLASSEMENT entre nous — composant partagé par la page #/classement (onglet de la navigation) et l'onglet Classement
- * du profil. 5 catégories : Complétion (le classement roi), 6★ & secrets, Boosters, Échanges, Série.
+ * CLASSEMENT entre nous — composant de la page #/classement (onglet de la navigation). 5 catégories : Complétion (le classement roi), 6★ & secrets, Boosters, Échanges, Série.
  * Podium (2e – 1er – 3e) + liste complète ; ma ligne est surlignée SANS changer la taille ni l'alignement (correctif
  * retours live n°1 : la classe `me` héritait du style de l'en-tête — marge auto, flex — et décalait podium et ligne).
  */

@@ -73,7 +73,6 @@ export function installNavDots(backend: GameBackend, top: HTMLElement, me: HTMLE
     // visites : la page ouverte efface sa pastille
     if (u) {
       if (route === 'jeux') set(K('jeux', u.id), String(Date.now()));
-      if (route === 'amis') set(K('amis', u.id), String(Date.now()));
     }
     if (route === 'maj') set(K('maj', 'all'), latestUpdate());
 
@@ -82,9 +81,6 @@ export function installNavDots(backend: GameBackend, top: HTMLElement, me: HTMLE
 
     const games = !!u && (u.gamesNoticeAt ?? 0) > seenAt('jeux', u.id) && route !== 'jeux';
     show(dot(top.querySelector('nav a[data-r="jeux"]'), t('dot.games')), games);
-
-    const ref = !!u && (u.referralNoticeAt ?? 0) > seenAt('amis', u.id) && route !== 'amis';
-    show(dot(top.querySelector('nav a[data-r="amis"]'), t('dot.referral')), ref);
 
     const unread = !!u && latestUpdate() !== '' && get(K('maj', 'all')) !== latestUpdate() && route !== 'maj';
     show(dot(top.querySelector('.nav-extra a[data-r="maj"]'), t('dot.update')), unread);

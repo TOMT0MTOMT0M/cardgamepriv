@@ -2,9 +2,8 @@ import { errText } from '../../core/errors';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
 import { locale, t as tr } from '../../core/i18n';
-import { isOnline, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
-import { createLeaderboard } from './leaderboard';
-import { challengeHref, friendBtn } from './friends';
+import { type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
+import { challengeHref, createFriendsView, friendBtn } from './friends';
 import { soundOn, soundVolume, type Shell } from '../shell';
 import { haptics } from '../../core/haptics';
 import { Sfx } from '../../core/audio';
@@ -28,7 +27,7 @@ import { notifPanel } from '../notif';
 import { offlinePanel } from '../offline';
 import { visibleAchievements, visibleAchievementsDone } from '../../core/economy';
 import '../../core/i18n/fr/game.views.atelier'; // (« Accord … » sous les badges)
-import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
 import { moreButton, replayButton, reportAct } from './cardMore';
 import { dmKey } from '../../core/chat';
 import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
@@ -42,7 +41,7 @@ import { feedText } from '../msgView';
  *    les chiffres clés viennent après.
  *  - Onglets : TABLEAU (la VITRINE en premier — 12 cartes, 2 rangées de 6 —, puis les stats : succès X/Y, complétion,
  *    6★, série de connexion, complétion par thème, raretés) · COLLECTION (classeur épinglé) · ACTIVITÉ (gros drops,
- *    échanges, contrats) · CLASSEMENT (composant partagé avec la page #/classement).
+ *    échanges, contrats) · AMIS (./friends.ts : parrainage, ajout, demandes, liste ; `#/profil/amis`).
  *  - Cosmétiques (bannières, cadres, titres, badges) : tout se débloque en jouant (src/core/cosmetics.ts), rien ne s'achète.
  */
 export interface ProfileView {
@@ -90,7 +89,10 @@ const ago = (t: number) => {
   const d = Math.round(s / 86400);
   return d === 1 ? 'hier' : tr('time.agoD', { n: d });
 };
-type Tab = 'tableau' | 'collection' | 'amis' | 'activite' | 'classement' | 'reglages';
+type Tab = 'tableau' | 'collection' | 'amis' | 'activite' | 'reglages';
+
+/** onglet Amis de mon profil (l'ancienne adresse #/amis y mène, main.ts) */
+const FRIENDS_HREF = '#/profil/amis';
 
 export function createProfileView(backend: GameBackend, shell: Shell, getViewer: () => Promise<ViewerScene>, logout: () => void): ProfileView {
   const el = h('section', 'view profile');
@@ -101,7 +103,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       <div class="pf-banner"><button class="btn-ghost pf-banner-btn" hidden>${tr('pf.customizeBtn')}</button></div>
       <div class="pf-head"></div>
       <div class="pf-tabs" data-seg-key="pf-tabs" role="tablist">
-        <button role="tab" data-tab="tableau" class="on">${tr('pf.board')}</button><button role="tab" data-tab="collection">Collection</button><button role="tab" data-tab="amis" hidden>${tr('pf.tabFriends')}</button><button role="tab" data-tab="activite">${tr('pf.activity')}</button><button role="tab" data-tab="classement">${tr('pf.ranking')}</button><button role="tab" data-tab="reglages" hidden>${tr('pf.tabSettings')}</button> <!-- i18n-ok -->
+        <button role="tab" data-tab="tableau" class="on">${tr('pf.board')}</button><button role="tab" data-tab="collection">Collection</button><button role="tab" data-tab="amis" hidden>${tr('pf.tabFriends')} <b class="am-n"></b></button><button role="tab" data-tab="activite">${tr('pf.activity')}</button><button role="tab" data-tab="reglages" hidden>${tr('pf.tabSettings')}</button> <!-- i18n-ok -->
       </div>
       </div>
       <div class="pf-body">
@@ -130,8 +132,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
           <div class="grid pf-all"></div><button class="btn-ghost pf-all-more" hidden>${tr('pf.more')}</button></div>
       </div>
       <div class="pf-pane p-activite" hidden><div class="pf-activity"></div></div>
-      <div class="pf-pane p-classement" hidden></div>
-      <div class="pf-pane p-amis" hidden><div class="pf-sec pf-friends-sec"><div class="pf-sec-t"><h2>${tr('pf.tabFriends')}</h2><span class="pf-tools"><a class="btn-ghost pf-amis-go" href="#/amis">${tr('pf.addFriend')}</a></span></div><div class="pf-friends"></div><div class="muted pf-friends-none" hidden>${tr('pf.friendsNone')}</div></div></div>
+      <div class="pf-pane p-amis" hidden></div>
       <div class="pf-pane p-reglages" hidden><div class="pf-set"></div></div>
       </div>
     </div>
@@ -148,11 +149,19 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const tools = q('.pf-case-sec .pf-tools');
   const editBar = q('.pf-edit-bar');
   const picker = q('.pf-picker');
-  const friendsEl = q('.pf-friends');
   const setEl = q('.pf-set');
   const activityEl = q('.pf-activity');
-  const leaderboard = createLeaderboard(backend, shell);
-  q('.p-classement').append(leaderboard.el);
+  // (v3.0.15) toute la page Amis (parrainage, ajout, demandes, liste) vit dans cet onglet ; active seulement quand on le regarde
+  const friends = createFriendsView(backend, shell);
+  q('.p-amis').append(friends.el);
+  let friendsOn = false;
+  function syncFriends() {
+    const on = shown && tab === 'amis' && isMe();
+    if (on === friendsOn) return;
+    friendsOn = on;
+    if (on) friends.enter();
+    else friends.leave();
+  }
   const viewerUi = q('.viewer-ui');
   const vInfo = q('.v-info');
 
@@ -164,7 +173,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   let token = 0;
   let open = false;
   let tab: Tab = 'tableau';
-  let leaderLoaded = false;
   let activity: ActivityItem[] | null = null;
   let cosmOpen = false;
   /** (14/11) l'atelier « Personnaliser » (./atelier.ts), ouvert par-dessus la page */
@@ -189,7 +197,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       tab = b.dataset.tab as Tab;
       syncTabs();
       if (tab === 'activite' && !activity) void loadActivity();
-      if (tab === 'classement' && !leaderLoaded) ((leaderLoaded = true), void leaderboard.load());
+      // l'adresse suit l'onglet Amis : un lien vers #/profil/amis y ramène toujours
+      if (isMe()) history.replaceState(history.state, '', tab === 'amis' ? FRIENDS_HREF : '#/profil');
     }),
   );
   function syncTabs() {
@@ -198,7 +207,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    for (const t of ['tableau', 'collection', 'amis', 'activite', 'classement', 'reglages'] as Tab[]) q(`.p-${t}`).hidden = t !== tab;
+    for (const t of ['tableau', 'collection', 'amis', 'activite', 'reglages'] as Tab[]) q(`.p-${t}`).hidden = t !== tab;
+    syncFriends();
     if (tab === 'collection' && allStale) renderAllCards();
     requestAnimationFrame(markTabsOvf);
     // barre d'onglets défilante (360 px) : l'onglet choisi reste visible
@@ -286,7 +296,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // en-tête compact (retours live 02) : pseudo, puis titre + badges sur UNE ligne, puis devise · « depuis » sur une ligne
     head.innerHTML = `${avaRing(fr, ava, acc ? accordFx(acc.matter) : '')}</div>
       <div class="pf-id">
-        <div class="pf-eyebrow">${me ? tr('pf.myProfile') : tr('pf.profile')}</div>
         <h1${nameStyle(cos.nameColor)}>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
         ${title || badges.length ? `<div class="pf-tline">${title ? titleHtml(title.label, cos.titleStyle) : ''}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge" title="${esc(b.label)} · ${esc(b.how)}" aria-label="${esc(b.label)}">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>` : ''}
         ${acc ? `<div class="pf-accord" title="${esc(tr(`at.d.${acc.matter}` as MsgKey))}">${icon('link', 13)}<span>${tr('at.accordOn', { name: tr(`at.m.${acc.matter}` as MsgKey) })}</span></div>` : ''}
@@ -303,6 +312,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // (retours de Hugo) onglets réservés à mon profil : Amis, Paramètres (compte, langue, son, notifications…)
     const tabBtn = (t: string) => q<HTMLButtonElement>(`.pf-tabs button[data-tab="${t}"]`);
     tabBtn('amis').hidden = !me;
+    syncFriendCount();
     tabBtn('reglages').hidden = !me;
     if (!me && (tab === 'amis' || tab === 'reglages')) ((tab = 'tableau'), syncTabs());
     if (me) renderSettings();
@@ -838,13 +848,12 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     }
   }
 
-  /** onglet Amis : mes amis (la donnée n'existe que pour moi côté client : sur le profil d'un autre, l'onglet est caché) */
-  function renderFriends() {
-    const list = isMe() ? backend.state.social.friends : []; // amis acceptés seulement (`state.friends` = tous les joueurs)
-    q('.pf-friends-none').hidden = !!list.length;
-    friendsEl.innerHTML = list
-      .map((f) => `<a class="pf-friend" href="#/profil/${encodeURIComponent(f.userId)}"><span class="pf-fa">${f.avatarUrl ? `<img src="${esc(f.avatarUrl)}" alt="">` : esc(f.name.slice(0, 1))}</span><span class="pf-fn">${esc(f.name)}</span><span class="pf-fp">${plural(f.packsOpened, 'booster')}</span>${isOnline(f) ? '<i class="on"></i>' : ''}</a>`)
-      .join('');
+  /** demandes d'ami reçues, sur l'onglet Amis (la pastille de l'avatar mène au profil) */
+  function syncFriendCount() {
+    const so = backend.state.social;
+    const n = so.ready && so.incoming.length ? String(so.incoming.length) : '';
+    const b = q('.pf-tabs .am-n');
+    if (b.textContent !== n) b.textContent = n;
   }
 
   function renderAll() {
@@ -853,7 +862,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     renderCase();
     renderBinder();
     renderAllCards();
-    renderFriends();
     syncTabs();
     renderActivity();
   }
@@ -869,7 +877,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     stopEditing();
     atelier?.close();
     activity = null;
-    leaderLoaded = false;
     const me = backend.state.user;
     prof = isMe() && me ? { id: me.id, name: me.name, avatarUrl: me.avatarUrl, showcase: [], packsOpened: me.totalPacksOpened } : null;
     cards = [];
@@ -890,8 +897,6 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // « Équiper → » depuis les succès, passage d'office : le panneau de personnalisation s'ouvre tout de suite
     openCosmIfAsked();
     if (tab === 'activite') void loadActivity();
-    // (audit 12/11, A5-11) un re-rendu du profil (collection, amis, classeurs) ne recharge plus le classement déjà affiché
-    if (tab === 'classement' && !leaderLoaded) ((leaderLoaded = true), void leaderboard.load());
   }
 
   // ── une carte en grand ; un toucher à côté la referme (audit UX3-09, même règle que la boutique)
@@ -953,6 +958,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   onUniqueTitles(() => el.isConnected && renderHead());
   let sig = '';
   backend.onChange((st) => {
+    if (el.isConnected && isMe()) syncFriendCount();
     if (!el.isConnected || !isMe() || editor.active || open || cosmOpen) return;
     const s = `${st.collection.length}:${st.user?.totalPacksOpened}:${st.friends.length}:${st.binders.length}`;
     if (s === sig) return;
@@ -969,7 +975,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       shell.setDimmed(true);
       el.scrollTo({ top: 0 });
       const parts = (sub ?? '').split('/');
-      const id = parts[0] ? decodeURIComponent(parts[0]) : '';
+      const onFriends = parts[0] === 'amis';
+      const id = parts[0] && !onFriends ? decodeURIComponent(parts[0]) : '';
       // #/profil/classement : la page dédiée #/classement (même composant, sans l'en-tête du profil devant : UX3-17)
       if (id === 'classement') {
         location.replace('#/classement');
@@ -977,10 +984,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       }
       // (10/11) #/profil/<id>/collection : directement l'onglet Collection (bouton « Sa collection » des amis, du classement)
       if (parts[1] === 'collection') tab = 'collection';
+      if (onFriends) tab = 'amis';
+      else if (tab === 'amis') tab = 'tableau';
       void load(id);
     },
     leave() {
       shown = false;
+      syncFriends();
       if (open) {
         closeViewer();
         dropFlight(); // (on quitte la page : pas de retour vers une vitrine qui s'en va)

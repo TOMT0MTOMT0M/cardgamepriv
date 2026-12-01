@@ -14,7 +14,6 @@ export const fr = {
   'title.shop': 'Bébou — boutique',
   'title.collection': 'Bébou — collection',
   'title.echanges': 'Bébou — échanges',
-  'title.amis': 'Bébou — amis',
   'title.profil': 'Bébou — profil',
   'title.jeux': 'Bébou — jeux',
   'title.classement': 'Bébou — classement',
@@ -158,7 +157,6 @@ export const fr = {
   // ───── src/game/navDots.ts ─────
   'dot.reserveFull': 'Réserve de boosters pleine : la recharge est à l’arrêt',
   'dot.games': 'Du nouveau dans l’espace Jeux (défi, partie, roulette)',
-  'dot.referral': 'Parrainage : un filleul est arrivé ou t’a rapporté des boosters',
   'dot.update': 'Nouvelle mise à jour à lire',
 
   // ───── src/game/maj.ts ─────

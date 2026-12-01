@@ -42,6 +42,19 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '👥 Amis et parrainage dans ton profil', tag: 'amélioré',
+        points: [
+          '👥 La page Amis est maintenant l’onglet « Amis » de ton profil : lien de parrainage, ajout d’un ami, demandes reçues et liste, tout au même endroit. Les demandes reçues s’affichent sur l’onglet.',
+          '🧹 Profil : l’onglet « Classement » (déjà dans le menu) et la ligne « Mon profil » sont retirés.',
+        ],
+      },
+      {
+        date: '1er déc.', title: '🖼️ 9 cartes ré-illustrées', tag: 'amélioré',
+        points: [
+          '🖼️ Nouvelle image pour Kirikou, Lucy Heartfilia, Lynyrd Skynyrd, Snoop Dogg, Patrick Sébastien, Bobby Fischer, Lamborghini Gallardo, Heinz Ketchup et Capybara.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🌈 Plus de 6★ dans les boosters', tag: 'amélioré',
         points: [
           '🌈 Une 6★ dans 1 booster sur 45 environ, pity comprise (au lieu de 1 sur 61). La pity reste à 100 et ton compteur est gardé. Les autres étoiles ne changent presque pas.',

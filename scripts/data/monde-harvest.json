@@ -1666,9 +1666,9 @@
 },
 "auto-lamborghini-gallardo": {
 "art": "c",
-"file": "supercars-hypercars--lamborghini-gallardo.jpg",
-"src": "url",
-"t": 1793645424
+"file": "supercars-hypercars--lamborghini-gallardo-r2612011651.jpg",
+"src": "reillustre:auto-lamborghini-gallardo.webp",
+"t": 1796140281
 },
 "auto-lamborghini-huracan": {
 "art": "c",
@@ -15742,10 +15742,9 @@
 },
 "miam-heinz-ketchup": {
 "art": "c",
-"file": "snacks-marques-fast-food--heinz-ketchup.jpg",
-"s2": 1,
-"src": "wikidata:Q5700891:P18",
-"t": 1793645423
+"file": "snacks-marques-fast-food--heinz-ketchup-r2612011651.jpg",
+"src": "reillustre:miam-heinz-ketchup.jpg",
+"t": 1796140281
 },
 "miam-helene-darroze": {
 "art": "c",
@@ -21338,8 +21337,9 @@
 },
 "zoo-capybara": {
 "art": "c",
-"file": "011-capybara.png",
-"src": "v1"
+"file": "011-capybara-r2612011651.jpg",
+"src": "reillustre:zoo-capybara.jpg",
+"t": 1796140281
 },
 "zoo-caracal": {
 "art": "c",
