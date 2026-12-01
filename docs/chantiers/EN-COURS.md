@@ -64,6 +64,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Worktrees `.wt-*` finis à retirer (`git worktree remove`) sur le PC de Tom ; chez Hugo : fait, il ne reste que `.wt-master`
 
 ### Technique
+- [x] (01/12 1 h 49, Hugo + Claude, `da228c3` sur `v2`) Classements Albums / Roi des jeux / Fortune vides sauf pour Hugo : lignes recalculées en prod (1 → 38 sur 38, `profiles:refreshRanks` `all`) ; `mettre-en-ligne-prod.cmd` appelle `profiles:markLeader` après Pages — `v3.0.10.md`
+- [ ] Prochaine mise en ligne : sous `[classement]` de `deployer-prod.log`, lire `"saved"` ≥ 38 (ligne pas encore exécutée par le lanceur)
 - [ ] Coût Convex à remesurer après la V3 (`cout-convex.mjs`) : fonctions à suivre et valeurs attendues dans l'archive, `convex-quota.md`
 - [ ] Code des contrats à supprimer (`convex/contracts.ts` et ses appels)
 
@@ -72,6 +74,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
+- (01/12, classements) Un champ ajouté à `rankRowOf` n'existe pas chez les joueurs inactifs avant 24 h, même signature montée : le cron ne relit que les joueurs passés récemment. Tout de suite : bouton classement de l'admin, ou `npx convex run profiles:refreshRanks '{"all":true}'` à la racine (fait par le lanceur prod depuis `da228c3`).
 - (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
 - (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).
 - (01/12, v3.0.9) Depuis la V3, un patch prod part par `lanceurs\publier-patch.cmd` (`master..v2`), numéro puis PUBLIER donnés par `< fichier` (un fichier de trois lignes : 3.0.X, PUBLIER, vide) et `BEBOU_NOTE` exporté ; le skill `/patch` parle encore de v2.X.Y. `convex/_generated` modifié après = fins de ligne, `git checkout`.
