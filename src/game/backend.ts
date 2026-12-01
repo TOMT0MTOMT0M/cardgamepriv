@@ -454,6 +454,10 @@ export interface LeaderRow {
   streak: number;
   /** succès atteints */
   achievements?: number;
+  /** (01/12) albums à 100 %, batailles gagnées + pots de roulette, pièces gagnées depuis le début (absents : ligne d'avant) */
+  albums?: number;
+  wins?: number;
+  earned?: number;
 }
 
 /** Entrée du fil d'activité d'un joueur. */

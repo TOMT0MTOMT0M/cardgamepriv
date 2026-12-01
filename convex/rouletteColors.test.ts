@@ -39,9 +39,10 @@ describe('règles pures', () => {
     expect(betProblem([5], { coins: 1000, cards: [] }, none, 0, 'red')).toMatch(/2000 pièces/);
     expect(betProblem([5], { coins: 2000, cards: [] }, none, 0)).not.toBeNull();
     expect(betProblem([5], { coins: 2000, cards: [] }, none, 0, 'bleu')).toMatch(/Couleur inconnue/);
-    // (01/12) la couleur est celle de la case : ni une autre, ni le vert (le 36 est seul)
+    // (01/12) la couleur est celle de la case : jamais une autre, vert seulement sur le 36
     expect(betProblem([4], { coins: 2000, cards: [] }, none, 0, 'black')).toBeNull();
-    for (const [n, c] of [[5, 'black'], [5, 'green'], [4, 'red'], [36, 'green'], [36, 'red']] as const) expect(betProblem([n], { coins: 2000, cards: [] }, none, 0, c), `${n} ${c}`).toMatch(/couleur est celle de ta case/);
+    expect(betProblem([36], { coins: 2000, cards: [] }, none, 0, 'green')).toBeNull();
+    for (const [n, c] of [[5, 'black'], [5, 'green'], [4, 'red'], [36, 'black'], [36, 'red']] as const) expect(betProblem([n], { coins: 2000, cards: [] }, none, 0, c), `${n} ${c}`).toMatch(/couleur est celle de ta case/);
     expect(betProblem([36], { coins: 1000, cards: [] }, none, 0)).toBeNull();
   });
   test('gagnant : numéro exact d’abord, sinon la couleur sortie (la plus grosse mise, puis la première)', () => {

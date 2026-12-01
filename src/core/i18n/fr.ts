@@ -308,6 +308,8 @@ export const fr = {
   'plural.numéro': { one: '{n} numéro', other: '{n} numéros' },
   'plural.doublon': { one: '{n} doublon', other: '{n} doublons' },
   'plural.album': { one: '{n} album', other: '{n} albums' },
+  'plural.victoire': { one: '{n} victoire', other: '{n} victoires' },
+  'plural.pièce': { one: '{n} pièce', other: '{n} pièces' },
   'plural.jour': { one: '{n} jour', other: '{n} jours' },
   'plural.exemplaire': { one: '{n} exemplaire', other: '{n} exemplaires' },
   'plural.ami': { one: '{n} ami', other: '{n} amis' },

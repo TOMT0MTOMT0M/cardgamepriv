@@ -11,7 +11,7 @@ import { api } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
 import { CATALOG_CARDS } from './cardsCatalog';
-import { ACHIEVEMENTS, ECON_V2_AT, achievementStats, contractsRetired, emptyEcon, visibleAchievements, visibleLadders } from '../src/core/economy';
+import { ACHIEVEMENTS, ECON_V2_AT, achievementStats, claimableAchievements, contractsRetired, emptyEcon, visibleAchievements, visibleAchievementsDone, visibleLadders } from '../src/core/economy';
 import { BADGES, BACKGROUNDS, FRAMES, TITLES, TITLE_STYLES, cosmeticGone, statsFrom } from '../src/core/cosmetics';
 import { currentMissions, dailyMissions, missionDay, rerollMission } from '../src/core/missions';
 import { claimWeekly, currentWeekly, missionWeek, weeklyMissions } from '../src/core/weekly';
@@ -123,19 +123,18 @@ describe('retrait des contrats au 01/12 (v2.1.40)', () => {
     expect(r.reward).toBe(forced.list.find((m) => m.id === mid)!.reward);
   });
 
-  test('succès : avant, les 139 ; après, ceux des contrats pas gagnés disparaissent, les gagnés restent', () => {
+  test('succès : après, ceux des contrats ne paraissent plus, même gagnés ; un palier gagné reste encaissable (01/12)', () => {
     const st = (n: number) => achievementStats(statsFrom([], { packsOpened: 0, tradesDone: 0, contractsSigned: n, streak: 0 }), emptyEcon());
     const contractIds = ACHIEVEMENTS.filter((a) => a.stat === 'contractsSigned').map((a) => a.id);
     expect(contractIds).toHaveLength(7);
-    expect(visibleAchievements(st(0), BEFORE)).toHaveLength(ACHIEVEMENTS.length);
-    expect(visibleAchievements(st(0), AFTER)).toHaveLength(ACHIEVEMENTS.length - 7);
-    expect(visibleAchievements(st(7), AFTER).filter((a) => a.stat === 'contractsSigned').map((a) => a.id).sort()).toEqual(['contract-1', 'contract-3', 'contract-5']);
-    // l'échelle : absente sans palier, réduite aux paliers gagnés sinon (terminée), jamais chez les amis
-    const ladder = (n: number, now: number, friends = false) => visibleLadders(st(n), now, friends).find((l) => l.stat === 'contractsSigned');
-    expect(ladder(0, BEFORE)?.steps).toHaveLength(7);
-    expect(ladder(0, AFTER)).toBeUndefined();
-    expect(ladder(7, AFTER)?.steps.map((a) => a.target)).toEqual([1, 3, 5]);
-    expect(ladder(7, AFTER, true)).toBeUndefined();
+    expect(visibleAchievements(BEFORE)).toHaveLength(ACHIEVEMENTS.length);
+    expect(visibleAchievements(AFTER)).toHaveLength(ACHIEVEMENTS.length - 7);
+    // gagnés : ni montrés ni comptés, mais toujours encaissables
+    expect(visibleAchievementsDone(st(7), AFTER)).toBe(visibleAchievementsDone(st(0), AFTER));
+    expect(claimableAchievements(st(7), []).filter((a) => a.stat === 'contractsSigned').map((a) => a.id).sort()).toEqual(['contract-1', 'contract-3', 'contract-5']);
+    const ladder = (now: number) => visibleLadders(now).find((l) => l.stat === 'contractsSigned');
+    expect(ladder(BEFORE)?.steps).toHaveLength(7);
+    expect(ladder(AFTER)).toBeUndefined();
     // le niveau Bébou « 100 » reste atteignable sans aucun contrat
     const profileOnly = ACHIEVEMENTS.filter((a) => !['gamesPlayed', 'gamesWon', 'rouletteWins', 'coinsEarned', 'bebouLevel', 'contractsSigned'].includes(a.stat));
     expect(profileOnly.length).toBeGreaterThanOrEqual(100);

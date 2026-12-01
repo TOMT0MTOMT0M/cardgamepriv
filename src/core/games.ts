@@ -195,8 +195,8 @@ export function betProblem(numbers: number[], stake: Stake, taken: Set<number>, 
     if (taken.has(n)) return fe('games.39', { p0: n });
     seen.add(n);
   }
-  // (01/12, Hugo) la couleur est celle de la case choisie, jamais une autre
-  if (color && color !== betColorOf(numbers[0])) return fe('games.57');
+  // (01/12, Hugo) la couleur est celle de la case choisie, jamais une autre (vert : seulement sur le 36)
+  if (color && color !== rouletteColor(numbers[0])) return fe('games.57');
   if (stake.coins < 0 || !Number.isInteger(stake.coins)) return fe('games.48');
   if (stake.cards.some((c) => !ROULETTE_CARD_RARITIES.includes(c.rarity as RarityId))) return fe('games.40');
   if (!matchPrice(numbers.length, stake, mult)) {
@@ -220,14 +220,6 @@ export const ROULETTE_GREENS: readonly number[] = [36];
 export function rouletteColor(n: number): RouletteColor {
   if (ROULETTE_GREENS.includes(n)) return 'green';
   return n % 2 === 1 ? 'red' : 'black';
-}
-/**
- * (01/12, Hugo) la couleur qu'on peut activer sur un numéro : la sienne. null sur la case verte : elle est seule, le
- * numéro exact passe toujours avant — la couleur serait payée pour rien.
- */
-export function betColorOf(n: number): RouletteColor | null {
-  const c = rouletteColor(n);
-  return c === 'green' ? null : c;
 }
 /** une couleur sur ses numéros = la mise payée deux fois */
 export const COLOR_STAKE_MULT = 2;

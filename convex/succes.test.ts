@@ -34,7 +34,7 @@ describe('succès V3 : récompenses proportionnelles, paliers longs, ouvertures 
   });
 
   test('paliers longs : au sommet de leur échelle, niveau 4 ou 5, pas de cosmétique, ids existants intacts', () => {
-    const LONG = ['packs-7500', 'packs-10000', 'uniq-25000', 'uniq-30000', 'world-4500', 'gaming-7500', 'pop-15000', 'sport-6500', 'leg-750', 'myth-250', 'full-150', 'full-250', 'trade-250', 'burn-10000', 'burn-25000', 'streak-150', 'streak-365', 'season-podium-6', 'season-6', 'bebou-125', 'all-3000', 'games-500', 'games-1000', 'wins-250', 'roulette-10', 'coins-250k', 'coins-1m'];
+    const LONG = ['packs-7500', 'packs-10000', 'uniq-25000', 'uniq-30000', 'world-4500', 'gaming-7500', 'pop-15000', 'sport-6500', 'leg-750', 'myth-250', 'full-150', 'full-250', 'trade-250', 'burn-10000', 'burn-25000', 'streak-150', 'streak-365', 'season-podium-6', 'season-6', 'bebou-125', 'all-3000', 'games-500', 'games-1000', 'wins-250', 'roulette-10', 'coins-250k', 'coins-1m', 'leg-1250', 'leg-2000', 'myth-500', 'myth-1000'];
     for (const id of LONG) {
       const a = ACHIEVEMENTS.find((x) => x.id === id)!;
       expect(a, id).toBeDefined();

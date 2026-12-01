@@ -354,11 +354,6 @@
 "link": "https://www.deezer.com/track/976074582"
 },
 "cards:pop-francis-poulenc": null,
-"anime:bocchi-the-rock": null,
-"anime:carnet-de-l-apothicaire": null,
-"anime:clannad": null,
-"anime:danmachi": null,
-"anime:dororo": null,
 "anime:erased": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/b9/a9/bab9a9bd-b5d0-a859-9979-64e145329e44/mzaf_10623918216088308201.plus.aac.p.m4a",
 "track": "Re:Re: (2016 Version)",
@@ -389,8 +384,6 @@
 "artist": "OLDCODEX",
 "link": "https://music.apple.com/fr/album/rage-on/6818706182?i=6818706183&uo=4"
 },
-"anime:frieren": null,
-"anime:fruits-basket": null,
 "anime:fullmetal-alchemist": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/1b/de/521bde3d-8424-1394-6483-5399fe9bdcd5/mzaf_7017228999404591967.plus.aac.p.m4a",
 "track": "again",
@@ -415,7 +408,6 @@
 "artist": "Mili",
 "link": "https://music.apple.com/fr/album/rightfully-tv%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%B4%E3%83%96%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BCop%E3%83%86%E3%83%BC%E3%83%9E/1442179443?i=1442179516&uo=4"
 },
-"anime:golden-kamuy": null,
 "anime:goldorak": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d1/b9/a8/d1b9a8ae-7360-2b34-1178-0b68f80bfbfe/mzaf_10231566555333631597.plus.aac.p.m4a",
 "track": "Goldorak : La légende d'Actarus (Générique original d'ouverture du dessin animé - 1978)",
@@ -446,7 +438,6 @@
 "artist": "Shocking Lemon",
 "link": "https://music.apple.com/fr/album/under-star/1772867911?i=1772867912&uo=4"
 },
-"anime:hell-s-paradise": null,
 "anime:horimiya": {
 "deezer": 1212802752,
 "track": "Irokousui",
@@ -471,8 +462,6 @@
 "artist": "Masayuki Suzuki",
 "link": "https://www.deezer.com/track/976086872"
 },
-"anime:kaiji": null,
-"anime:kenshin-le-vagabond": null,
 "anime:kill-la-kill": {
 "deezer": 975935642,
 "track": "sirius",
@@ -497,7 +486,6 @@
 "artist": "Linked Horizon",
 "link": "https://www.deezer.com/track/472698952"
 },
-"anime:lady-oscar": null,
 "anime:lycoris-recoil": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/bf/96/a4bf9699-fab3-70c1-b8eb-db0cf6fc47c0/mzaf_4845941458663947038.plus.aac.p.m4a",
 "track": "ALIVE",
@@ -528,9 +516,7 @@
 "artist": "Takuma Terashima",
 "link": "https://music.apple.com/fr/album/nameless-story/1838422240?i=1838422404&uo=4"
 },
-"anime:monogatari": null,
 "anime:pop-monster": null,
-"anime:moriarty-the-patriot": null,
 "anime:my-hero-academia": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/5a/57/6a5a570e-6a98-f3b3-a30a-782e02f59c0c/mzaf_15658015507799278484.plus.aac.p.m4a",
 "track": "The Day",
@@ -639,14 +625,12 @@
 "artist": "Rude-α",
 "link": "https://music.apple.com/fr/album/paradise/1544238885?i=1544238894&uo=4"
 },
-"anime:slam-dunk": null,
 "anime:solo-leveling": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/7d/7e/c77d7e26-2150-abf1-ded3-01167033630f/mzaf_7806321940178359695.plus.aac.p.m4a",
 "track": "LEveL (feat. TOMORROW X TOGETHER)",
 "artist": "SawanoHiroyuki[nZk]",
 "link": "https://music.apple.com/fr/album/level-feat-tomorrow-x-together/1718526122?i=1718526128&uo=4"
 },
-"anime:soul-eater": null,
 "anime:sword-art-online": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/98/f8/7b98f82c-21e1-e719-88ed-a94812bf02c7/mzaf_4584398930797681924.plus.aac.p.m4a",
 "track": "crossing field",
@@ -659,7 +643,6 @@
 "artist": "LiSA",
 "link": "https://music.apple.com/fr/album/adamas/1537901555?i=1537901887&uo=4"
 },
-"anime:the-case-study-of-vanitas": null,
 "anime:angels-of-death": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/e5/9e/cae59ea6-31f2-8134-a931-9f1ac0f00baa/mzaf_5286216040021111702.plus.aac.p.m4a",
 "track": "Vital",
@@ -738,7 +721,6 @@
 "artist": "RADWIMPS",
 "link": "https://music.apple.com/fr/album/zenzenzense/1523038202?i=1523038457&uo=4"
 },
-"anime:yu-yu-hakusho": null,
 "anime:yuri-on-ice": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/46/9f/2d469ff4-2034-21c5-82ec-9f83849387f2/mzaf_8836693281161716445.plus.aac.p.m4a",
 "track": "History Maker",
@@ -2018,7 +2000,6 @@
 "link": "https://music.apple.com/fr/album/glorious-days/1057930042?i=1057930050&uo=4"
 },
 "anime:inazuma-eleven": null,
-"anime:space-dandy": null,
 "anime:yu-gi-oh-5d-s": null,
 "cartoon:albator": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/96/dd/3f/96dd3f84-3b4e-f734-3fc0-cc08f991370d/mzaf_16017390167678006426.plus.aac.p.m4a",
@@ -4869,5 +4850,655 @@
 "track": "Video Killed the Radio Star",
 "artist": "The Buggles",
 "link": "https://music.apple.com/fr/album/video-killed-the-radio-star/1443715275?i=1443715299&uo=4"
+},
+"anime:fate": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/3d/22/233d22af-2b53-2732-e88c-db95ce330988/mzaf_8454975281954723147.plus.aac.p.m4a",
+"track": "Brave Shine",
+"artist": "Aimer",
+"link": "https://music.apple.com/fr/album/brave-shine/1536129355?i=1536129357&uo=4"
+},
+"anime:great-pretender": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/21/6d/af216d50-530d-01bb-4261-aea3ae550f66/mzaf_5318054735455729138.plus.aac.p.m4a",
+"track": "The Great Pretender",
+"artist": "Freddie Mercury",
+"link": "https://music.apple.com/fr/album/the-great-pretender/6781080933?i=6781081252&uo=4"
+},
+"anime:initial-d": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/f8/38/71f8382f-2ee6-3ea0-a8a8-7bf999a87696/mzaf_2855937006691955921.plus.aac.p.m4a",
+"track": "DEJA VU(EXTENDED MIX)",
+"artist": "Dave Rodgers",
+"link": "https://music.apple.com/fr/album/deja-vu-extended-mix/1460792735?i=1460792736&uo=4"
+},
+"anime:inuyasha": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/74/f7/1774f740-7c18-c435-fd2b-1b3f6b22fe71/mzaf_2216198936120647613.plus.aac.p.m4a",
+"track": "CHANGE THE WORLD",
+"artist": "V6",
+"link": "https://music.apple.com/fr/album/change-the-world/1849085798?i=1849085807&uo=4"
+},
+"anime:kaiju-no-8": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/b0/ef/17b0ef44-1d0a-8ca4-7442-53a5fba773fb/mzaf_16206251573451214130.plus.aac.p.m4a",
+"track": "Abyss (from Kaiju No. 8)",
+"artist": "YUNGBLUD",
+"link": "https://music.apple.com/fr/album/abyss-from-kaiju-no-8/1735624275?i=1735624509&uo=4"
+},
+"anime:ken-le-survivant": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/3e/9d/f7/3e9df7df-7fee-5364-dd4d-e01f9ff75767/mzaf_15219283070346403294.plus.aac.p.m4a",
+"track": "Ai Wo Torimodose",
+"artist": "Crystal King",
+"link": "https://music.apple.com/fr/album/ai-wo-torimodose/1503179019?i=1503179030&uo=4"
+},
+"anime:kingdom-manga": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/b7/ad/cab7adaa-b63a-c346-670d-4fa01bff436c/mzaf_17437481883716211608.plus.aac.p.m4a",
+"track": "Pride",
+"artist": "Nothing's Carved In Stone",
+"link": "https://music.apple.com/fr/album/pride/1464124103?i=1464124104&uo=4"
+},
+"anime:les-chevaliers-du-zodiaque": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/57/46/df/5746dfe2-5497-4d24-edbb-69401b13dc1c/mzaf_3910016554513963767.plus.aac.p.m4a",
+"track": "Pegasus Fantasy",
+"artist": "Make-Up",
+"link": "https://music.apple.com/fr/album/pegasus-fantasy/660574985?i=660574987&uo=4"
+},
+"anime:madoka-magica": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/f1/a9/98f1a980-2aee-1616-482b-07beac62237a/mzaf_14557262681976174240.plus.aac.p.m4a",
+"track": "Connect",
+"artist": "ClariS",
+"link": "https://music.apple.com/fr/album/connect/1011123368?i=1011123384&uo=4"
+},
+"anime:shaman-king": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/32/b2/4d32b2e7-1875-70ee-bd3a-1d3a03609e66/mzaf_15911101634539304675.plus.aac.p.m4a",
+"track": "Over Soul",
+"artist": "Megumi Hayashibara",
+"link": "https://music.apple.com/fr/album/over-soul/1577139753?i=1577140272&uo=4"
+},
+"anime:to-be-hero-x": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/e2/86/32e286dc-48c1-2325-5bca-412c4db1abfb/mzaf_17910401048198854640.plus.aac.p.m4a",
+"track": "INERTIA (feat. Rei)",
+"artist": "SawanoHiroyuki[nZk]",
+"link": "https://music.apple.com/fr/album/inertia-feat-rei/1817182085?i=1817182086&uo=4"
+},
+"cartoon:futurama": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/54/97/8a549763-0d97-4ea7-34f3-8179c4e04039/mzaf_16437446392513198802.plus.aac.p.m4a",
+"track": "Futurama Main Theme (From \"Futurama\"/C. Tyng Extended Version)",
+"artist": "Christopher Tyng",
+"link": "https://music.apple.com/fr/album/futurama-main-theme-from-futurama-c-tyng-extended-version/1504583006?i=1504583146&uo=4"
+},
+"cartoon:garfield": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/24/8c/5c248c63-c5b8-e11a-f28d-040b45ec6dc9/mzaf_9404761513659634795.plus.aac.p.m4a",
+"track": "Here Comes Garfield (Reprise)",
+"artist": "Desiree Goyette",
+"link": "https://music.apple.com/fr/album/here-comes-garfield-reprise/1565619232?i=1565619930&uo=4"
+},
+"cartoon:inspecteur-gadget": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b4/0f/57/b40f570b-20c0-367b-e918-81103872c27c/mzaf_7486812057324526867.plus.aac.p.m4a",
+"track": "Inspecteur Gadget",
+"artist": "Jacques Cardona",
+"link": "https://music.apple.com/fr/album/inspecteur-gadget/1226535922?i=1226537142&uo=4"
+},
+"cartoon:miraculous": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/c5/fa/afc5fa48-405d-d958-2131-0e895a0f34c5/mzaf_15707060450659858489.plus.aac.p.m4a",
+"track": "Miraculous en duo avec Lenni-Kim",
+"artist": "Lou",
+"link": "https://music.apple.com/fr/album/miraculous-en-duo-avec-lenni-kim/1389011921?i=1389011938&uo=4"
+},
+"cartoon:peanuts": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/0f/27/d20f271c-0b0a-2f33-399a-517d7a00544c/mzaf_7482065445527904681.plus.aac.p.m4a",
+"track": "Linus And Lucy",
+"artist": "Vince Guaraldi Trio",
+"link": "https://music.apple.com/fr/album/linus-and-lucy/1650319526?i=1650319530&uo=4"
+},
+"screen:aladdin": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/f3/c3/88f3c38b-3efd-32b9-aa60-be389b8b7d25/mzaf_3357020540159782891.plus.aac.p.m4a",
+"track": "Prince Ali",
+"artist": "Robin Williams",
+"link": "https://music.apple.com/fr/album/prince-ali/714526030?i=714526110&uo=4"
+},
+"screen:alien": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/21/ac/c321ac53-2e1a-aeb1-8cc7-3972d3e1aa97/mzaf_444147411816118807.plus.aac.p.m4a",
+"track": "Main Title",
+"artist": "Jerry Goldsmith",
+"link": "https://music.apple.com/fr/album/main-title/1440854582?i=1440854590&uo=4"
+},
+"screen:amelie-poulain": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/54/5e/62545ee7-29dc-5b25-345a-976d2be8ad6e/mzaf_13593239243179866678.plus.aac.p.m4a",
+"track": "Comptine d'un autre été, l'après-midi",
+"artist": "Yann Tiersen",
+"link": "https://music.apple.com/fr/album/comptine-dun-autre-%C3%A9t%C3%A9-lapr%C3%A8s-midi/1575400412?i=1575400467&uo=4"
+},
+"screen:django-unchained": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ed/97/75/ed9775a7-08a9-906b-1bba-1f19d24e2ea8/mzaf_18098183611655386162.plus.aac.p.m4a",
+"track": "Django (From \"Django\")",
+"artist": "Luis Bacalov",
+"link": "https://music.apple.com/fr/album/django-from-django/1185515268?i=1185515366&uo=4"
+},
+"screen:dragons": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/f0/ef/80f0ef8e-8c55-20ce-df1e-dbbfb8aeba2e/mzaf_10980820564622501759.plus.aac.p.m4a",
+"track": "Test Drive",
+"artist": "John Powell",
+"link": "https://music.apple.com/fr/album/test-drive/1440755293?i=1440755450&uo=4"
+},
+"screen:edward-aux-mains-d-argent": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/8f/83/d78f83ca-8ed3-4bbd-531a-37f71ca5b997/mzaf_310250659656718187.plus.aac.p.m4a",
+"track": "Ice Dance",
+"artist": "Danny Elfman",
+"link": "https://music.apple.com/fr/album/ice-dance/1440789927?i=1440790067&uo=4"
+},
+"screen:forrest-gump": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/d1/04/02d1046c-630d-01a3-bfed-459ddc6e8a9d/mzaf_184548425631384015.plus.aac.p.m4a",
+"track": "I'm Forrest... Forrest Gump",
+"artist": "Alan Silvestri",
+"link": "https://music.apple.com/fr/album/im-forrest-forrest-gump/203797180?i=203797501&uo=4"
+},
+"screen:gladiator": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/1c/62/081c6242-de2e-80ef-d1d6-51c21620fbf1/mzaf_8911425336835289037.plus.aac.p.m4a",
+"track": "Now We Are Free",
+"artist": "Lisa Gerrard, Gavin Greenaway, The Lyndhurst Orchestra, Bruce Fowler, Yvonne S. Moriarty, Walt Fowler, Ladd McIntosh, Elizabeth Finch, Jack Smalley & Hans Zimmer",
+"link": "https://music.apple.com/fr/album/now-we-are-free/1440563157?i=1440563274&uo=4"
+},
+"screen:godzilla-kong": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/12/c5/db12c5be-f1dc-caed-9571-634eb76316e5/mzaf_105047540026518414.plus.aac.p.m4a",
+"track": "Godzilla!",
+"artist": "Alexandre Desplat",
+"link": "https://music.apple.com/fr/album/godzilla/1455160845?i=1455160846&uo=4"
+},
+"screen:inglourious-basterds": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b8/5c/93/b85c9333-a3a3-ac56-c496-bc354881ed68/mzaf_17650131065798330333.plus.aac.p.m4a",
+"track": "The Green Leaves of Summer",
+"artist": "Nick Perito",
+"link": "https://music.apple.com/fr/album/the-green-leaves-of-summer/615249576?i=615249584&uo=4"
+},
+"screen:interstellar": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/ee/23/3aee2300-f6f7-a006-e20f-28092e814cbe/mzaf_1624587954644600228.plus.aac.p.m4a",
+"track": "Cornfield Chase",
+"artist": "Hans Zimmer",
+"link": "https://music.apple.com/fr/album/cornfield-chase/1533983552?i=1533984393&uo=4"
+},
+"screen:intouchables": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/99/32/b69932e4-4bda-cf7b-14be-2d1152e3d3b1/mzaf_11459310746323490679.plus.aac.p.m4a",
+"track": "Una Mattina",
+"artist": "Ludovico Einaudi",
+"link": "https://music.apple.com/fr/album/una-mattina/1750814305?i=1750814322&uo=4"
+},
+"screen:kirikou": null,
+"screen:l-age-de-glace": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/30/88/a8/3088a8c3-a40d-45d9-33a3-e4d757408d8b/mzaf_847262438439137473.plus.aac.p.m4a",
+"track": "Send Me On My Way",
+"artist": "Rusted Root",
+"link": "https://music.apple.com/fr/album/send-me-on-my-way/38501658?i=38501459&uo=4"
+},
+"screen:l-etrange-noel-de-m-jack": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/32/35/103235a0-4c6a-4eb2-acb3-f87086143048/mzaf_13228789195537957728.plus.aac.p.m4a",
+"track": "This Is Halloween",
+"artist": "Danny Elfman",
+"link": "https://music.apple.com/fr/album/this-is-halloween/1440662430?i=1440662847&uo=4"
+},
+"screen:la-planete-des-singes": {
+"deezer": 80267062,
+"track": "Look Who's Stalking (From \"Dawn of the Planet of the Apes\" Soundtrack)",
+"artist": "Michael Giacchino",
+"link": "https://www.deezer.com/track/80267062"
+},
+"screen:le-livre-de-la-jungle": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/2e/d1/0e2ed169-99d5-c72c-b9fe-c09bba532140/mzaf_7962457477893293237.plus.aac.p.m4a",
+"track": "The Bare Necessities (Remastered)",
+"artist": "Phil Harris",
+"link": "https://music.apple.com/fr/album/the-bare-necessities-remastered/629197915?i=629198730&uo=4"
+},
+"screen:le-loup-de-wall-street": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/f1/5f/b8f15fba-1726-e564-1449-54789d81aae5/mzaf_9781203831784609212.plus.aac.p.m4a",
+"track": "Mrs. Robinson",
+"artist": "The Lemonheads",
+"link": "https://music.apple.com/fr/album/mrs-robinson/1716880697?i=1716880704&uo=4"
+},
+"screen:le-mask": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/07/c8/5a07c8dc-1b39-b7e6-d85a-c28acff9dcf8/mzaf_7760691004891116704.plus.aac.p.m4a",
+"track": "Cuban Pete (C & C Pop Radio Edit)",
+"artist": "Jim Carrey",
+"link": "https://music.apple.com/fr/album/cuban-pete-c-c-pop-radio-edit/206732009?i=206733742&uo=4"
+},
+"screen:le-monde-de-nemo": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/a1/db/2ca1db18-bd98-09b5-2f8f-5e069b5a88ae/mzaf_14702640195492141931.plus.aac.p.m4a",
+"track": "Nemo Egg (Main Title) [From \"Finding Nemo\"]",
+"artist": "Thomas Newman",
+"link": "https://music.apple.com/fr/album/nemo-egg-main-title-from-finding-nemo/714663294?i=714663480&uo=4"
+},
+"screen:le-truman-show": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/63/31/17633146-e5c8-4541-7b7a-afbb55e18d47/mzaf_7689052144171796505.plus.aac.p.m4a",
+"track": "Truman Sleeps",
+"artist": "Philip Glass",
+"link": "https://music.apple.com/fr/album/truman-sleeps/1715518800?i=1715518807&uo=4"
+},
+"screen:leon": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/a3/5b/2fa35bd0-65e4-3bf6-647e-8e00890cf9bc/mzaf_11112935418018835796.plus.aac.p.m4a",
+"track": "Shape of My Heart",
+"artist": "Sting",
+"link": "https://music.apple.com/fr/album/shape-of-my-heart/1415203729?i=1415203739&uo=4"
+},
+"screen:les-101-dalmatiens": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/fb/b3/acfbb3a6-6111-5e77-c981-45aaadb318dc/mzaf_14972727862532797039.plus.aac.p.m4a",
+"track": "Cruella de Vil (From \"101 Dalmatians\")",
+"artist": "Bill Lee",
+"link": "https://music.apple.com/fr/album/cruella-de-vil-from-101-dalmatians/1463094019?i=1463094638&uo=4"
+},
+"screen:les-choristes": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/f8/0a/cff80a26-f0d2-9019-62b3-bbbaf78a0c38/mzaf_13585662917777333120.plus.aac.p.m4a",
+"track": "Vois sur ton chemin",
+"artist": "Bruno Coulais & Les Petits Chanteurs de Saint-Marc",
+"link": "https://music.apple.com/fr/album/vois-sur-ton-chemin/1674898186?i=1674899300&uo=4"
+},
+"screen:les-visiteurs": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/09/31/6a09319a-40d3-bcc2-9a12-83ad73fc4147/mzaf_16407386781850457936.plus.aac.p.m4a",
+"track": "Enae Volare Mezzo",
+"artist": "ERA",
+"link": "https://music.apple.com/fr/album/enae-volare-mezzo/1678591861?i=1678591871&uo=4"
+},
+"screen:lilo-stitch": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e1/af/2c/e1af2cc4-a102-206d-4cea-2d668745dba2/mzaf_10271085710204515053.plus.aac.p.m4a",
+"track": "Hawaiian Roller Coaster Ride (Remix)",
+"artist": "Mark Keali'i Ho'omalu",
+"link": "https://music.apple.com/fr/album/hawaiian-roller-coaster-ride-remix/714570194?i=714570259&uo=4"
+},
+"screen:moi-moche-et-mechant": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/af/6e/e3af6ef9-7053-cb25-61eb-530ecf32e0e2/mzaf_1354682979879719653.plus.aac.p.m4a",
+"track": "Despicable Me",
+"artist": "Pharrell Williams",
+"link": "https://music.apple.com/fr/album/despicable-me/1244262390?i=1244264463&uo=4"
+},
+"screen:monstres-academy": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/3d/2a/0e3d2a6d-209a-fa82-bdfe-30be6ab7d75c/mzaf_11165084519125049189.plus.aac.p.m4a",
+"track": "Monsters, Inc.",
+"artist": "Randy Newman",
+"link": "https://music.apple.com/fr/album/monsters-inc/1444209034?i=1444209190&uo=4"
+},
+"screen:percy-jackson": null,
+"screen:peter-pan": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a3/ed/57/a3ed575b-05aa-a441-24a7-53558256e14b/mzaf_3370129534652789122.plus.aac.p.m4a",
+"track": "You Can Fly",
+"artist": "Bobby Driscoll",
+"link": "https://music.apple.com/fr/album/you-can-fly/634507367?i=634507650&uo=4"
+},
+"screen:pulp-fiction": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/6a/3e/686a3eaa-d9fa-f5bb-3ad0-41d5ff1242d3/mzaf_1754524748973980427.plus.aac.p.m4a",
+"track": "Misirlou",
+"artist": "Dick Dale",
+"link": "https://music.apple.com/fr/album/misirlou/564356973?i=564356975&uo=4"
+},
+"screen:scarface": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/e1/17/53e117d3-e3b5-8957-f550-007e056604ce/mzaf_2873134176850101744.plus.aac.p.m4a",
+"track": "Scarface (Push It to the Limit)",
+"artist": "Paul Engemann",
+"link": "https://music.apple.com/fr/album/scarface-push-it-to-the-limit/1440761314?i=1440761588&uo=4"
+},
+"screen:titanic": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/e9/69/f4e9695a-ab90-1946-abe0-77e8fa96ccfc/mzaf_10170763914731960323.plus.aac.p.m4a",
+"track": "My Heart Will Go On (Love Theme from \"Titanic\")",
+"artist": "Céline Dion",
+"link": "https://music.apple.com/fr/album/my-heart-will-go-on-love-theme-from-titanic/1481507885?i=1481507900&uo=4"
+},
+"screen:top-gun": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/c8/19/8dc81935-5620-0b29-3f4c-acc3f6479796/mzaf_14998514993249023640.plus.aac.p.m4a",
+"track": "Danger Zone",
+"artist": "Kenny Loggins",
+"link": "https://music.apple.com/fr/album/danger-zone/387193895?i=387193955&uo=4"
+},
+"screen:wall-e": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/82/16/cf821635-fa94-7f0c-a182-c246e53fcada/mzaf_9821078878571299602.plus.aac.p.m4a",
+"track": "Define Dancing",
+"artist": "Thomas Newman",
+"link": "https://music.apple.com/fr/album/define-dancing/1445606264?i=1445606413&uo=4"
+},
+"screen:blacklist": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f7/8b/b7/f78bb733-4c63-f01d-428d-43bbde855c77/mzaf_14586230888862289665.plus.aac.p.m4a",
+"track": "The Blacklist End Credits",
+"artist": "Dave Porter",
+"link": "https://music.apple.com/fr/album/the-blacklist-end-credits/1816018156?i=1816019904&uo=4"
+},
+"screen:dallas": null,
+"screen:helene-et-les-garcons": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0b/32/13/0b3213af-98c1-bd4f-8b55-eff164cc73aa/mzaf_17478601432729343777.plus.aac.p.m4a",
+"track": "Pour l'amour d'un garçon",
+"artist": "Hélène",
+"link": "https://music.apple.com/fr/album/pour-lamour-dun-gar%C3%A7on/1443320217?i=1443320810&uo=4"
+},
+"screen:how-i-met-your-mother": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/1c/c4/4b1cc426-276b-10b7-850a-1821acd609f0/mzaf_5309022754103130642.plus.aac.p.m4a",
+"track": "Hey Beautiful (From \"How I Met Your Mother\"/Theme)",
+"artist": "The Solids",
+"link": "https://music.apple.com/fr/album/hey-beautiful-from-how-i-met-your-mother-theme/1506688524?i=1506688697&uo=4"
+},
+"screen:la-petite-maison-dans-la-prairie": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/4d/1a/5f4d1ac8-de5c-dd9b-dcf8-3b579a5d06ad/mzaf_15595391266589596025.plus.aac.p.m4a",
+"track": "Little House on the Prairie",
+"artist": "David Rose Project Orchestra",
+"link": "https://music.apple.com/fr/album/little-house-on-the-prairie/395793667?i=395793674&uo=4"
+},
+"screen:mercredi": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/0e/d0/3f/0ed03f6a-86e0-a9ab-f135-131d47074477/mzaf_6334432033827927967.plus.aac.p.m4a",
+"track": "Wednesday Main Titles",
+"artist": "Danny Elfman",
+"link": "https://music.apple.com/fr/album/wednesday-main-titles/1653660160?i=1653660161&uo=4"
+},
+"screen:once-upon-a-time": null,
+"screen:peaky-blinders": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/10/3d/16103d51-5e7c-096e-ac57-c5a1da7ca4b5/mzaf_9048986251349609051.plus.aac.p.m4a",
+"track": "Red Right Hand (2011 Remaster)",
+"artist": "Nick Cave & The Bad Seeds",
+"link": "https://music.apple.com/fr/album/red-right-hand-2011-remaster/1435808110?i=1435808593&uo=4"
+},
+"screen:plus-belle-la-vie": null,
+"screen:sex-and-the-city": null,
+"screen:spartacus": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/a2/71/44a271c9-aced-8f58-bf62-f4ea2cb3ca50/mzaf_9885759720888939259.plus.aac.p.m4a",
+"track": "Spartacus End Titles",
+"artist": "Joseph LoDuca",
+"link": "https://music.apple.com/fr/album/spartacus-end-titles/1437823408?i=1437823651&uo=4"
+},
+"screen:star-trek": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/93/86/af/9386afb1-d47a-db57-b419-b4a674006288/mzaf_17877262640189255848.plus.aac.p.m4a",
+"track": "Theme from Star Trek - the Original (Star Trek)",
+"artist": "Alexander Courage",
+"link": "https://music.apple.com/fr/album/theme-from-star-trek-the-original-star-trek/280628375?i=280628377&uo=4"
+},
+"screen:the-boys": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/9f/21/74/9f2174b9-131f-c3d4-8619-1cc09bd7a750/mzaf_6400912664644298128.plus.aac.p.m4a",
+"track": "The Boys",
+"artist": "Christopher Lennertz",
+"link": "https://music.apple.com/fr/album/the-boys/1555992621?i=1555992848&uo=4"
+},
+"screen:the-handmaid-s-tale": null,
+"screen:the-office-us": null,
+"screen:the-punisher": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/2b/15/552b1585-85e0-c27b-3dc2-6b3df0441518/mzaf_9502152966832274158.plus.aac.p.m4a",
+"track": "The Punisher Main Title",
+"artist": "Tyler Bates",
+"link": "https://music.apple.com/fr/album/the-punisher-main-title/1442460434?i=1442460437&uo=4"
+},
+"screen:vikings": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/70/21/127021f5-6a90-1b87-32c0-32f7754de4d6/mzaf_17825607028693960391.plus.aac.p.m4a",
+"track": "If I Had a Heart",
+"artist": "Fever Ray",
+"link": "https://music.apple.com/fr/album/if-i-had-a-heart/671901496?i=671901505&uo=4"
+},
+"screen:x-files": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/0f/ec/b00fec22-2749-9398-20fa-a870aa98d2c9/mzaf_1245217720179294212.plus.aac.p.m4a",
+"track": "Materia Primoris: The X-Files Theme (Main Title)",
+"artist": "Mark Snow & Chris Carter",
+"link": "https://music.apple.com/fr/album/materia-primoris-the-x-files-theme-main-title/95845583?i=95844236&uo=4"
+},
+"anime:claymore": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/3b/b6/03/3bb60380-3077-23c6-e107-f7dd74cbb44c/mzaf_6894292267364069500.plus.aac.p.m4a",
+"track": "Rezondetoru",
+"artist": "NIGHTMARE",
+"link": "https://music.apple.com/fr/album/rezondetoru/385239990?i=385240065&uo=4"
+},
+"anime:gundam": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview127/v4/32/1d/49/321d49de-5129-b296-eeda-bb4fca34a33b/mzaf_7074149563102305493.plus.aac.p.m4a",
+"track": "翔べ!ガンダム",
+"artist": "池田鴻",
+"link": "https://music.apple.com/jp/album/%E7%BF%94%E3%81%B9-%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0/1244019600?i=1244019603&uo=4"
+},
+"anime:lupin-iii": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/18/28/681828bd-9584-4869-5ebd-9dcb0a2ddd6b/mzaf_15119491102773743717.plus.aac.p.m4a",
+"track": "THEME FROM LUPIN Ⅲ'80 (2005 Version)",
+"artist": "Yuji Ohno",
+"link": "https://music.apple.com/fr/album/theme-from-lupin-80-2005-version/527128739?i=527128741&uo=4"
+},
+"anime:made-in-abyss": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/26/c0/8e/26c08e4f-6fca-04b9-ec5b-17578551d682/mzaf_7144199761009996560.plus.aac.p.m4a",
+"track": "Deep in Abyss",
+"artist": "リコ(CV:富田美憂)、レグ(CV:伊瀬茉莉也)",
+"link": "https://music.apple.com/jp/album/deep-in-abyss/1266195307?i=1266195885&uo=4"
+},
+"anime:ranma-1-2": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/5a/88/ba5a8860-549d-c982-4066-47fe771d11d7/mzaf_10757591292054215704.plus.aac.p.m4a",
+"track": "じゃじゃ馬にさせないで",
+"artist": "らんま1/2",
+"link": "https://music.apple.com/jp/album/%E3%81%98%E3%82%83%E3%81%98%E3%82%83%E9%A6%AC%E3%81%AB%E3%81%95%E3%81%9B%E3%81%AA%E3%81%84%E3%81%A7/1470040366?i=1470040369&uo=4"
+},
+"anime:bocchi-the-rock": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/5e/21/955e2119-0127-4210-d947-5739f7d1c742/mzaf_5734893486571999400.plus.aac.p.m4a",
+"track": "青春コンプレックス",
+"artist": "kessoku band",
+"link": "https://music.apple.com/fr/album/%E9%9D%92%E6%98%A5%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9/1657318546?i=1657318551&uo=4"
+},
+"anime:carnet-de-l-apothicaire": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/2d/06/6b2d06e2-36ae-4534-c626-10c37d451617/mzaf_14645407142464550970.plus.aac.p.m4a",
+"track": "花になって - Be a flower",
+"artist": "Ryokuoushoku Shakai",
+"link": "https://music.apple.com/fr/album/%E8%8A%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6-be-a-flower/1711411576?i=1711411579&uo=4"
+},
+"anime:clannad": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/c5/1c/47c51c03-e84d-b77b-c8f3-d2c69291fc41/mzaf_5675658023119751240.plus.aac.p.m4a",
+"track": "メグメル (cuckool Mix 2007) [TV Animation Ver.]",
+"artist": "riya & VISUAL ARTS / Key",
+"link": "https://music.apple.com/fr/album/%E3%83%A1%E3%82%B0%E3%83%A1%E3%83%AB-cuckool-mix-2007-tv-animation-ver/827628707?i=827628718&uo=4"
+},
+"anime:danmachi": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/71/af/8171af03-8033-2aa1-defd-79ecb6cf7822/mzaf_14032070731543224401.plus.aac.p.m4a",
+"track": "Hey World",
+"artist": "井口裕香",
+"link": "https://music.apple.com/jp/album/hey-world/989675151?i=989675152&uo=4"
+},
+"anime:dororo": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/01/96/9a0196e5-162e-bdc0-4e6c-14429baf5cca/mzaf_12918579736967280639.plus.aac.p.m4a",
+"track": "火炎",
+"artist": "QUEEN BEE",
+"link": "https://music.apple.com/fr/album/%E7%81%AB%E7%82%8E/1538107064?i=1538107067&uo=4"
+},
+"anime:frieren": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/86/50/618650a6-af0f-600a-95ef-e1dcfbf00408/mzaf_8571805456869798591.plus.aac.p.m4a",
+"track": "勇者",
+"artist": "YOASOBI",
+"link": "https://music.apple.com/fr/album/%E5%8B%87%E8%80%85/1707001460?i=1707001466&uo=4"
+},
+"anime:fruits-basket": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/f4/9a/43f49a3b-ba8d-2e69-c487-af00dd80bc23/mzaf_16626778654036500465.plus.aac.p.m4a",
+"track": "Again",
+"artist": "Beverly",
+"link": "https://music.apple.com/fr/album/again/1456591672?i=1456591674&uo=4"
+},
+"anime:golden-kamuy": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/2d/ae/dc2daed8-20cb-21f5-7342-7e635c3a75a9/mzaf_3110227689979818337.plus.aac.p.m4a",
+"track": "Winding Road",
+"artist": "MAN WITH A MISSION",
+"link": "https://music.apple.com/fr/album/winding-road/1538282565?i=1538282569&uo=4"
+},
+"anime:hell-s-paradise": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/cc/cb/63cccb43-283a-3ec1-46cc-23943f70b4bf/mzaf_10447331168631135086.plus.aac.p.m4a",
+"track": "W●RK",
+"artist": "ꉈꀧ꒒꒒ꁄꍈꍈꀧ꒦ꉈ ꉣꅔꎡꅔꁕꁄ, Sheena Ringo & Daiki Tsuneta",
+"link": "https://music.apple.com/fr/album/w-rk/1742554338?i=1742554343&uo=4"
+},
+"anime:kaiji": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f7/e3/8e/f7e38e26-c63b-bc6d-8379-a0d20cf39dd2/mzaf_11649523864329856394.plus.aac.p.m4a",
+"track": "Mirai wa Bokura no Te no Naka",
+"artist": "カイジwith レッどぼんチリーず",
+"link": "https://music.apple.com/fr/album/mirai-wa-bokura-no-te-no-naka/1101584561?i=1101584584&uo=4"
+},
+"anime:kenshin-le-vagabond": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/82/8d/63828df8-4d15-9cd2-a0b1-8975116f759a/mzaf_2666463738097615056.plus.aac.p.m4a",
+"track": "そばかす",
+"artist": "JUDY AND MARY",
+"link": "https://music.apple.com/fr/album/%E3%81%9D%E3%81%B0%E3%81%8B%E3%81%99/1536279553?i=1536279554&uo=4"
+},
+"anime:lady-oscar": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/6b/63/49/6b634980-eed7-56ed-9a5c-db3d083b5b30/mzaf_2504291157374204972.plus.aac.p.m4a",
+"track": "薔薇は美しく散る",
+"artist": "鈴木宏子",
+"link": "https://music.apple.com/jp/album/%E8%96%94%E8%96%87%E3%81%AF%E7%BE%8E%E3%81%97%E3%81%8F%E6%95%A3%E3%82%8B/1442862700?i=1442862835&uo=4"
+},
+"anime:monogatari": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/e2/bf/fce2bf61-98a5-6818-13eb-d34539718192/mzaf_15847795743843901893.plus.aac.p.m4a",
+"track": "恋愛サーキュレーション",
+"artist": "物語シリーズ",
+"link": "https://music.apple.com/jp/album/%E6%81%8B%E6%84%9B%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3/1535798229?i=1535798233&uo=4"
+},
+"anime:moriarty-the-patriot": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/24/61/73/2461738c-7294-d433-219a-d0c90f6f143d/mzaf_4792545876849783438.plus.aac.p.m4a",
+"track": "DYING WISH",
+"artist": "畠中 祐",
+"link": "https://music.apple.com/jp/album/dying-wish/1535731806?i=1535731807&uo=4"
+},
+"anime:slam-dunk": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/49/56/e94956a4-137e-aaee-96d2-5069239a856d/mzaf_4433450509425142426.plus.aac.p.m4a",
+"track": "君が好きだと叫びたい",
+"artist": "BAAD",
+"link": "https://music.apple.com/fr/album/%E5%90%9B%E3%81%8C%E5%A5%BD%E3%81%8D%E3%81%A0%E3%81%A8%E5%8F%AB%E3%81%B3%E3%81%9F%E3%81%84/1693743420?i=1693743422&uo=4"
+},
+"anime:soul-eater": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/2a/59/c22a598d-de7f-d0b2-2e7d-4d81765b7ae3/mzaf_5067054359635845666.plus.aac.p.m4a",
+"track": "Resonance",
+"artist": "T.M.Revolution",
+"link": "https://music.apple.com/us/album/resonance/1536255650?i=1536255651&uo=4"
+},
+"anime:the-case-study-of-vanitas": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/e0/c9/bde0c9ca-349d-59d8-8a2e-6d9b79429b60/mzaf_6888678843905196609.plus.aac.p.m4a",
+"track": "空と虚",
+"artist": "sasanomaly",
+"link": "https://music.apple.com/fr/album/%E7%A9%BA%E3%81%A8%E8%99%9A/1574680682?i=1574680683&uo=4"
+},
+"anime:yu-yu-hakusho": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/9f/18/6f9f186a-1622-25d2-06f5-c3129d641695/mzaf_12439410174575308723.plus.aac.p.m4a",
+"track": "微笑みの爆弾",
+"artist": "馬渡松子",
+"link": "https://music.apple.com/fr/album/%E5%BE%AE%E7%AC%91%E3%81%BF%E3%81%AE%E7%88%86%E5%BC%BE/1457287221?i=1457287222&uo=4"
+},
+"anime:space-dandy": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/ab/19/63ab194c-3021-d615-af4a-4ac5828817b7/mzaf_15367248092688282363.plus.aac.p.m4a",
+"track": "ビバナミダ",
+"artist": "Yasuyuki Okamura",
+"link": "https://music.apple.com/fr/album/%E3%83%93%E3%83%90%E3%83%8A%E3%83%9F%E3%83%80/797434623?i=797434633&uo=4"
+},
+"cartoon:les-schtroumpfs": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/84/16/dd/8416ddf3-70fc-aafd-b043-20c52d189cdf/mzaf_10979209769161354873.plus.aac.p.m4a",
+"track": "La danse des Schtroumpfs",
+"artist": "Dorothée & Les Schtroumpfs",
+"link": "https://music.apple.com/fr/album/la-danse-des-schtroumpfs/1462640080?i=1462640095&uo=4"
+},
+"cartoon:looney-tunes": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/a0/b9/13a0b948-5349-3e74-bd5f-748fc4f6f407/mzaf_4576900553830005203.plus.aac.p.m4a",
+"track": "Merry Go Round Broke Down (Main Title)",
+"artist": "Andy Sturmer, Dan Kolten & Looney Tunes",
+"link": "https://music.apple.com/fr/album/merry-go-round-broke-down-main-title/1455697095?i=1455697105&uo=4"
+},
+"cartoon:rick-et-morty": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/bd/f5/98bdf567-f67e-324a-deae-452c07983691/mzaf_11617390157100661171.plus.aac.p.m4a",
+"track": "Rick and Morty Theme",
+"artist": "Rick and Morty & Ryan Elder",
+"link": "https://music.apple.com/fr/album/rick-and-morty-theme/1570547230?i=1570547237&uo=4"
+},
+"cartoon:tom-et-jerry": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/63/4a/18/634a18cd-8187-f619-9062-36562c5fb08d/mzaf_11625960654740570665.plus.aac.p.m4a",
+"track": "Blue Cat Blues",
+"artist": "Scott Bradley",
+"link": "https://music.apple.com/fr/album/blue-cat-blues/286239488?i=286239493&uo=4"
+},
+"screen:asterix-obelix-films": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/47/74/7e/47747e58-aebd-4b1a-0fda-09fdde18661b/mzaf_5577258446888837475.plus.aac.p.m4a",
+"track": "Astérix et Obélix: Mission Cléopâtre (Générique début)",
+"artist": "Philippe Chany",
+"link": "https://music.apple.com/fr/album/ast%C3%A9rix-et-ob%C3%A9lix-mission-cl%C3%A9op%C3%A2tre-g%C3%A9n%C3%A9rique-d%C3%A9but/1565337559?i=1565337569&uo=4"
+},
+"screen:kpop-demon-hunters": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/9d/a1/4a9da1c4-096f-8f45-4a3b-c883c45ca451/mzaf_3059921854949935161.plus.aac.p.m4a",
+"track": "Golden",
+"artist": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast",
+"link": "https://music.apple.com/fr/album/golden/1820264137?i=1820264150&uo=4"
+},
+"screen:la-petite-sirene": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/6e/38/e06e3839-a0ca-f838-4cd9-486ee5a3c4e6/mzaf_1675757042061668627.plus.aac.p.m4a",
+"track": "Part of Your World",
+"artist": "Jodi Benson",
+"link": "https://music.apple.com/fr/album/part-of-your-world/1440661291?i=1440661296&uo=4"
+},
+"screen:winnie-l-ourson": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/be/c3/b7bec306-0317-15bc-c357-493598f38f8a/mzaf_11084268065523627472.plus.aac.p.m4a",
+"track": "Winnie the Pooh (From \"Winnie the Pooh and the Honey Tree\")",
+"artist": "Disney Studio Chorus",
+"link": "https://music.apple.com/fr/album/winnie-the-pooh-from-winnie-the-pooh-and-the-honey-tree/1419766703?i=1419767897&uo=4"
+},
+"cards:mrv-chichen-itza": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1e/1a/e4/1e1ae445-808a-2b56-577e-30073eb1fc01/mzaf_17657525450822738503.plus.aac.p.m4a",
+"track": "Mexico",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/mexico/1466090827?i=1466090960&uo=4"
+},
+"cards:mrv-christ-redempteur-rio": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/99/92/c6/mzm.zreepzvy.aac.p.m4a",
+"track": "There was heard… (Short version) (Brazil): Brazil [Hino Nacional do Brasil (National Anthem of Brazil), \"There was heard…\"] (short)",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/there-was-heard-short-version-brazil-brazil-hino-nacional/394699158?i=394699187&uo=4"
+},
+"cards:mrv-colisee-de-rome": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ea/7d/d6/ea7dd631-469d-febf-88ed-256c02418bf1/mzaf_10686261013623749523.plus.aac.p.m4a",
+"track": "Italy: Il Canto degli Italiani (The Song of the Italians), \"Italian Brother, Italy has awakened…\"",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/italy-il-canto-degli-italiani-the-song-of/697104070?i=697105203&uo=4"
+},
+"cards:mrv-colosse-de-rhodes": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d4/96/92/d4969260-5094-c274-4106-a56997cb27bd/mzaf_1443536389766405860.plus.aac.p.m4a",
+"track": "Greece: Ymnos eis tin Eleftherian (Hymn to Freedom), \"I shall always recognise you…\"",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/greece-ymnos-eis-tin-eleftherian-hymn-to-freedom-i/697099297?i=697101626&uo=4"
+},
+"cards:mrv-statue-de-zeus-a-olympie": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d4/96/92/d4969260-5094-c274-4106-a56997cb27bd/mzaf_1443536389766405860.plus.aac.p.m4a",
+"track": "Greece: Ymnos eis tin Eleftherian (Hymn to Freedom), \"I shall always recognise you…\"",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/greece-ymnos-eis-tin-eleftherian-hymn-to-freedom-i/697099297?i=697101626&uo=4"
+},
+"cards:mrv-grande-muraille-de-chine": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/a3/b9/fb/a3b9fb35-e0cd-9a70-5fef-dd698b9b052d/mzaf_8144492832922193840.plus.aac.p.m4a",
+"track": "China National Anthem",
+"artist": "MR Factory",
+"link": "https://music.apple.com/fr/album/china-national-anthem/1596722203?i=1596722209&uo=4"
+},
+"cards:mrv-grande-pyramide-de-kheops": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/3b/28/1e/3b281e2b-4bc4-6fee-0a35-58eacfb52e04/mzaf_4590872504875837923.plus.aac.p.m4a",
+"track": "Egypt Anthem (Bilady, Bilady, Bilady)",
+"artist": "National Anthems Orchestra",
+"link": "https://music.apple.com/fr/album/egypt-anthem-bilady-bilady-bilady/1598532108?i=1598533044&uo=4"
+},
+"cards:mrv-phare-d-alexandrie": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/3b/28/1e/3b281e2b-4bc4-6fee-0a35-58eacfb52e04/mzaf_4590872504875837923.plus.aac.p.m4a",
+"track": "Egypt Anthem (Bilady, Bilady, Bilady)",
+"artist": "National Anthems Orchestra",
+"link": "https://music.apple.com/fr/album/egypt-anthem-bilady-bilady-bilady/1598532108?i=1598533044&uo=4"
+},
+"cards:mrv-jardins-suspendus-de-babylone": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/0e/20/e5/0e20e5e8-decc-879a-03e4-9c053f66a4c2/mzaf_6772270354652524830.plus.aac.p.m4a",
+"track": "Iraq: Mawtini (My Homeland), \"My homeland, my homeland, glory and beauty…\" [2004 onwards] [short version]",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/iraq-mawtini-my-homeland-my-homeland-my-homeland-glory/697104070?i=697104952&uo=4"
+},
+"cards:mrv-machu-picchu": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/85/61/c6856137-9ddb-4fc5-03dc-a647955f017a/mzaf_14496183428368895437.plus.aac.p.m4a",
+"track": "Peru Anthem (Himno Nacional del Perú)",
+"artist": "National Anthems Orchestra",
+"link": "https://music.apple.com/fr/album/peru-anthem-himno-nacional-del-per%C3%BA/1490854092?i=1490855727&uo=4"
+},
+"cards:mrv-mausolee-d-halicarnasse": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6c/c9/13/6cc913b7-0228-7700-463d-bf18c3c69458/mzaf_11869208227800645404.plus.aac.p.m4a",
+"track": "Turkey: İstiklâl Marşı (Independence March), \"Fear not and be not dismayed…\" [arr. P. Breiner]",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/turkey-i-stikl%C3%A2l-mar%C5%9F%C4%B1-independence-march-fear-not/697109870?i=697110832&uo=4"
+},
+"cards:mrv-temple-d-artemis-a-ephese": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6c/c9/13/6cc913b7-0228-7700-463d-bf18c3c69458/mzaf_11869208227800645404.plus.aac.p.m4a",
+"track": "Turkey: İstiklâl Marşı (Independence March), \"Fear not and be not dismayed…\" [arr. P. Breiner]",
+"artist": "Peter Breiner & Slovak Radio Symphony Orchestra",
+"link": "https://music.apple.com/fr/album/turkey-i-stikl%C3%A2l-mar%C5%9F%C4%B1-independence-march-fear-not/697109870?i=697110832&uo=4"
+},
+"cards:mrv-petra-khazneh": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/97/89/59/97895986-13d5-b2d5-a16c-bf91b4669ef9/mzaf_14112204773346666431.plus.aac.p.m4a",
+"track": "Jordan National Anthem",
+"artist": "MR Factory",
+"link": "https://music.apple.com/fr/album/jordan-national-anthem/1595773649?i=1595773917&uo=4"
+},
+"cards:mrv-taj-mahal": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/87/17/d4/8717d471-bc38-c7c8-292a-4ad84b75603d/mzaf_13103534132671892485.plus.aac.p.m4a",
+"track": "India National Anthem",
+"artist": "MR Factory",
+"link": "https://music.apple.com/fr/album/india-national-anthem/1595773649?i=1595773930&uo=4"
 }
 }

@@ -1,6 +1,20 @@
 {
  "_doc": "(retours Hugo 10/11) extraits choisis à la main : morceau + interprète. « cards » = cartes Musique 6★ que la récolte automatique iTunes n'a pas trouvées ; « anime » = opening de l'animé (par sous-thème) joué en fond quand une 6★ de cet animé tombe. Résolus par scripts/harvest-curated-previews.py (iTunes, sinon Deezer). « ambience » = musique d'une ambiance d'ouverture (eclipse : Berserk 5★/6★, game/eclipse.ts). « cartoon » (15/11) = générique du dessin animé (par sous-thème du bloc Dessins animés) joué en fond quand une 6★ de ce dessin animé tombe : version française quand elle est éditée, sinon l'originale ; « cartoon-en » = version anglaise jouée à la place dans le jeu en anglais, seulement quand elle diffère. 3e élément = le morceau exact (itunes:<id>, deezer:<id>, ou file:<chemin dans public/> pour un extrait fourni par Tom, servi par Pages), choisi à la main. (15/11, soir) 24 génériques récupérés par Gemini (donnees/generiques/a-integrer/LISEZMOI.txt : sources, VF/VO) : versions françaises diffusées, génériques instrumentaux officiels, Cha-La Head-Cha-La 1989, Olive et Tom (Corbel) — servis par Pages (public/audio/generiques/) ; la version anglaise d'avant passe dans « cartoon-en ». Reste en reprise fidèle : Molang, Tintin, Phinéas et Ferb (FR), Jayce (EN). Extraits fournis par Tom (pas en boutique) : Grizzy et les Lemmings, Kaeloo, Les Zinzins de l'espace — public/audio/generiques/. « screen » (17/11, demandes de Hugo) = générique de la série (bloc Séries TV) ou musique du film (Marvel MCU : Avengers d'Alan Silvestri), par sous-thème, joué en fond quand une 6★ tombe — interprète original seulement. Hellsing : « The World without Logos » (Yasushi Ishii). (20/11, demandes de Hugo) L Lawliet 6★ : « L no Theme » (Hideki Taniuchi, DEATH NOTE Original Soundtrack). « screen » couvre aussi les films 6★ et les familles Jeux vidéo 6★ (thème du film / du jeu, interprète original ; familles « divers » laissées sans musique). (24/11, lot 2 de Hugo) Musiques par carte hors Musique (clé « cards », id de carte) : Griezmann / Kanté (Vegedream), Championnat du monde de LoL (RISE), ShowMaker / Canyon / Nuguri (Take Over), musique d'entrée officielle de chaque catcheur 6★ (catch), Aizen (Treachery) ; « screen » « lol » = toutes les 6★ League of Legends (Classic Summoner's Rift Pt. 1, musicPreview.ts) ; Berserk : l'ambiance Éclipse joue « Inferno » (9mm Parabellum Bullet) au lieu de « Behelit ». (24/11, V3) Les albums de films Ghibli fusionnent en « ghibli » (base Etoiles) : Mon voisin Totoro (Joe Hisaishi).",
  "cards": {
+  "mrv-chichen-itza": ["Himno Nacional Mexicano", "Slovak Radio Symphony Orchestra", "itunes:1466090960"],
+  "mrv-christ-redempteur-rio": ["Hino Nacional Brasileiro", "Slovak Radio Symphony Orchestra", "itunes:394699187"],
+  "mrv-colisee-de-rome": ["Il Canto degli Italiani", "Slovak Radio Symphony Orchestra", "itunes:697105203"],
+  "mrv-colosse-de-rhodes": ["Hymne à la Liberté (Grèce)", "Slovak Radio Symphony Orchestra", "itunes:697101626"],
+  "mrv-statue-de-zeus-a-olympie": ["Hymne à la Liberté (Grèce)", "Slovak Radio Symphony Orchestra", "itunes:697101626"],
+  "mrv-grande-muraille-de-chine": ["Marche des Volontaires (Chine)", "MR Factory", "itunes:1596722209"],
+  "mrv-grande-pyramide-de-kheops": ["Bilady, Bilady, Bilady (Égypte)", "National Anthems Orchestra", "itunes:1598533044"],
+  "mrv-phare-d-alexandrie": ["Bilady, Bilady, Bilady (Égypte)", "National Anthems Orchestra", "itunes:1598533044"],
+  "mrv-jardins-suspendus-de-babylone": ["Mawtini (Irak)", "Slovak Radio Symphony Orchestra", "itunes:697104952"],
+  "mrv-machu-picchu": ["Himno Nacional del Perú", "National Anthems Orchestra", "itunes:1490855727"],
+  "mrv-mausolee-d-halicarnasse": ["İstiklâl Marşı (Turquie)", "Slovak Radio Symphony Orchestra", "itunes:697110832"],
+  "mrv-temple-d-artemis-a-ephese": ["İstiklâl Marşı (Turquie)", "Slovak Radio Symphony Orchestra", "itunes:697110832"],
+  "mrv-petra-khazneh": ["As-salam al-malaki al-urduni (Jordanie)", "MR Factory", "itunes:1595773917"],
+  "mrv-taj-mahal": ["Jana Gana Mana (Inde)", "MR Factory", "itunes:1595773930"],
   "pop-au-dd": [
    "Au DD",
    "PNL"
@@ -1834,6 +1848,22 @@
   ]
  },
  "anime": {
+  "claymore": ["Raison d'être", "NIGHTMARE", "itunes:385240065"],
+  "fate": ["Brave Shine", "Aimer"],
+  "great-pretender": ["The Great Pretender", "Freddie Mercury"],
+  "gundam": ["Tobe! Gundam", "Koh Ikeda", "itunes:1244019603"],
+  "initial-d": ["Deja Vu", "Dave Rodgers"],
+  "inuyasha": ["Change the World", "V6"],
+  "kaiju-no-8": ["Abyss", "YUNGBLUD"],
+  "ken-le-survivant": ["Ai wo Torimodose!!", "Crystal King"],
+  "kingdom-manga": ["Pride", "Nothing's Carved In Stone"],
+  "les-chevaliers-du-zodiaque": ["Pegasus Fantasy", "MAKE-UP"],
+  "lupin-iii": ["Lupin III Theme '80", "Yuji Ohno", "itunes:527128741"],
+  "made-in-abyss": ["Deep in Abyss", "Riko & Reg", "itunes:1266195885"],
+  "madoka-magica": ["Connect", "ClariS"],
+  "ranma-1-2": ["Jajauma ni Sasenaide", "Ranma 1/2", "itunes:1470040369"],
+  "shaman-king": ["Over Soul", "Megumi Hayashibara"],
+  "to-be-hero-x": ["INERTIA", "SawanoHiroyuki[nZk]"],
   "sakamoto-days": [
    "走れSAKAMOTO",
    "Vaundy"
@@ -1903,7 +1933,8 @@
   ],
   "bocchi-the-rock": [
    "Seishun Complex",
-   "Kessoku Band"
+   "Kessoku Band",
+   "itunes:1657318551"
   ],
   "bungo-stray-dogs": [
    "TRASH CANDY",
@@ -1915,7 +1946,8 @@
   ],
   "carnet-de-l-apothicaire": [
    "Hana ni Natte",
-   "Ryokuoushoku Shakai"
+   "Ryokuoushoku Shakai",
+   "itunes:1711411579"
   ],
   "chainsaw-man": [
    "KICK BACK",
@@ -1931,7 +1963,8 @@
   ],
   "clannad": [
    "Mag Mell",
-   "eufonius"
+   "eufonius",
+   "itunes:827628718"
   ],
   "classroom-of-the-elite": [
    "Caste Room",
@@ -1959,7 +1992,8 @@
   ],
   "danmachi": [
    "Hey World",
-   "Yuka Iguchi"
+   "Yuka Iguchi",
+   "itunes:989675152"
   ],
   "death-note": [
    "the WORLD",
@@ -1992,7 +2026,8 @@
   ],
   "dororo": [
    "Kaen",
-   "Queen Bee"
+   "Queen Bee",
+   "itunes:1538107067"
   ],
   "dr-stone": [
    "Good Morning World!",
@@ -2034,11 +2069,13 @@
   ],
   "frieren": [
    "Yuusha",
-   "YOASOBI"
+   "YOASOBI",
+   "itunes:1707001466"
   ],
   "fruits-basket": [
-   "For Fruits Basket",
-   "Ritsuko Okazaki"
+   "Again",
+   "Beverly",
+   "itunes:1456591674"
   ],
   "fullmetal-alchemist": [
    "again",
@@ -2057,8 +2094,9 @@
    "Mili"
   ],
   "golden-kamuy": [
-   "Winter Wind",
-   "MAN WITH A MISSION"
+   "Winding Road",
+   "MAN WITH A MISSION",
+   "itunes:1538282569"
   ],
   "goldorak": [
    "Goldorak",
@@ -2082,7 +2120,8 @@
   ],
   "hell-s-paradise": [
    "W●RK",
-   "Ringo Sheena"
+   "millennium parade & Ringo Sheena",
+   "itunes:1742554343"
   ],
   "hellsing": [
    "The World without Logos",
@@ -2115,12 +2154,14 @@
    "Masayuki Suzuki"
   ],
   "kaiji": [
-   "Mirai wa Ore no Te no Naka",
-   "Hakuryu"
+   "Mirai wa Bokura no Te no Naka",
+   "Kaiji with Red Bonchilies",
+   "itunes:1101584584"
   ],
   "kenshin-le-vagabond": [
    "Sobakasu",
-   "JUDY AND MARY"
+   "JUDY AND MARY",
+   "itunes:1536279554"
   ],
   "kill-la-kill": [
    "Sirius",
@@ -2140,7 +2181,8 @@
   ],
   "lady-oscar": [
    "Bara wa Utsukushiku Chiru",
-   "Hiroko Suzuki"
+   "Hiroko Suzuki",
+   "itunes:1442862835"
   ],
   "lycoris-recoil": [
    "ALIVE",
@@ -2169,7 +2211,8 @@
   ],
   "monogatari": [
    "Renai Circulation",
-   "Kana Hanazawa"
+   "Kana Hanazawa",
+   "itunes:1535798233"
   ],
   "pop-monster": [
    "Grain",
@@ -2177,7 +2220,8 @@
   ],
   "moriarty-the-patriot": [
    "DYING WISH",
-   ""
+   "Tasuku Hatanaka",
+   "itunes:1535731807"
   ],
   "mushoku-tensei": [
    "Tabibito no Uta",
@@ -2277,7 +2321,8 @@
   ],
   "slam-dunk": [
    "Kimi ga Suki da to Sakebitai",
-   "BAAD"
+   "BAAD",
+   "itunes:1693743422"
   ],
   "solo-leveling": [
    "LEveL",
@@ -2285,7 +2330,8 @@
   ],
   "soul-eater": [
    "Resonance",
-   "T.M.Revolution"
+   "T.M.Revolution",
+   "itunes:1536255651"
   ],
   "spy-x-family": [
    "Mixed Nuts",
@@ -2307,7 +2353,8 @@
   ],
   "the-case-study-of-vanitas": [
    "Sora to Utsuro",
-   "SawanoHiroyuki[nZk]"
+   "Sasanomaly",
+   "itunes:1574680683"
   ],
   "the-eminence-in-shadow": [
    "HIGHEST",
@@ -2369,7 +2416,8 @@
   ],
   "yu-yu-hakusho": [
    "Hohoemi no Bakudan",
-   "Matsuko Mawatari"
+   "Matsuko Mawatari",
+   "itunes:1457287222"
   ],
   "yuri-on-ice": [
    "History Maker",
@@ -2407,7 +2455,8 @@
   ],
   "space-dandy": [
    "Viva Namida",
-   "Okamura Yasuyuki"
+   "Yasuyuki Okamura",
+   "itunes:797434633"
   ],
   "world-trigger": [
    "Glorious Days",
@@ -2423,6 +2472,15 @@
   ]
  },
  "cartoon": {
+  "futurama": ["Futurama", "Christopher Tyng"],
+  "garfield": ["Garfield", "Desiree Goyette"],
+  "inspecteur-gadget": ["Inspecteur Gadget", "Jacques Cardona"],
+  "les-schtroumpfs": ["La danse des Schtroumpfs", "Dorothée & Les Schtroumpfs", "itunes:1462640095"],
+  "looney-tunes": ["Merry-Go-Round Broke Down", "Looney Tunes", "itunes:1455697105"],
+  "miraculous": ["Miraculous", "Lou"],
+  "peanuts": ["Linus and Lucy", "Vince Guaraldi Trio"],
+  "rick-et-morty": ["Rick and Morty Theme", "Ryan Elder", "itunes:1570547237"],
+  "tom-et-jerry": ["Blue Cat Blues", "Scott Bradley", "itunes:286239493"],
   "adventure-time": [
    "Adventure Time (générique français)",
    "Adventure Time (VF)",
@@ -2779,6 +2837,63 @@
   ]
  },
  "screen": {
+  "aladdin": ["Prince Ali", "Robin Williams"],
+  "alien": ["Main Title", "Jerry Goldsmith"],
+  "amelie-poulain": ["Comptine d'un autre été", "Yann Tiersen"],
+  "asterix-obelix-films": ["Astérix et Obélix : Mission Cléopâtre", "Philippe Chany", "itunes:1565337569"],
+  "django-unchained": ["Django", "Luis Bacalov"],
+  "dragons": ["Test Drive", "John Powell"],
+  "edward-aux-mains-d-argent": ["Ice Dance", "Danny Elfman"],
+  "forrest-gump": ["I'm Forrest... Forrest Gump", "Alan Silvestri"],
+  "gladiator": ["Now We Are Free", "Hans Zimmer"],
+  "godzilla-kong": ["Godzilla!", "Alexandre Desplat"],
+  "inglourious-basterds": ["The Green Leaves of Summer", "Nick Perito"],
+  "interstellar": ["Cornfield Chase", "Hans Zimmer"],
+  "intouchables": ["Una mattina", "Ludovico Einaudi"],
+  "kirikou": ["Kirikou", "Youssou N'Dour"],
+  "kpop-demon-hunters": ["Golden", "HUNTR/X", "itunes:1820264150"],
+  "l-age-de-glace": ["Send Me on My Way", "Rusted Root"],
+  "l-etrange-noel-de-m-jack": ["This Is Halloween", "Danny Elfman"],
+  "la-petite-sirene": ["Part of Your World", "Jodi Benson", "itunes:1440661296"],
+  "la-planete-des-singes": ["Dawn of the Planet of the Apes", "Michael Giacchino"],
+  "le-livre-de-la-jungle": ["The Bare Necessities", "Phil Harris"],
+  "le-loup-de-wall-street": ["Mrs. Robinson", "The Lemonheads"],
+  "le-mask": ["Cuban Pete", "Jim Carrey"],
+  "le-monde-de-nemo": ["Nemo Egg", "Thomas Newman"],
+  "le-truman-show": ["Truman Sleeps", "Philip Glass"],
+  "leon": ["Shape of My Heart", "Sting"],
+  "les-101-dalmatiens": ["Cruella De Vil", "Bill Lee"],
+  "les-choristes": ["Vois sur ton chemin", "Bruno Coulais"],
+  "les-visiteurs": ["Enae Volare Mezzo", "Era"],
+  "lilo-stitch": ["Hawaiian Roller Coaster Ride", "Mark Keali'i Ho'omalu"],
+  "moi-moche-et-mechant": ["Despicable Me", "Pharrell Williams"],
+  "monstres-academy": ["Monsters, Inc.", "Randy Newman"],
+  "percy-jackson": ["Percy Jackson", "Christophe Beck"],
+  "peter-pan": ["You Can Fly", "Bobby Driscoll"],
+  "pulp-fiction": ["Misirlou", "Dick Dale"],
+  "scarface": ["Push It to the Limit", "Paul Engemann"],
+  "titanic": ["My Heart Will Go On", "Céline Dion"],
+  "top-gun": ["Danger Zone", "Kenny Loggins"],
+  "wall-e": ["Define Dancing", "Thomas Newman"],
+  "winnie-l-ourson": ["Winnie the Pooh", "Disney Studio Chorus", "itunes:1419767897"],
+  "blacklist": ["The Blacklist", "Dave Porter"],
+  "dallas": ["Dallas (reprise du générique)", "The New York Stage Orchestra", "itunes:403644886"],
+  "helene-et-les-garcons": ["Pour l'amour d'un garçon", "Hélène"],
+  "how-i-met-your-mother": ["Hey Beautiful", "The Solids"],
+  "la-petite-maison-dans-la-prairie": ["Little House on the Prairie", "David Rose"],
+  "mercredi": ["Wednesday", "Danny Elfman"],
+  "once-upon-a-time": ["Once Upon a Time", "Mark Isham"],
+  "peaky-blinders": ["Red Right Hand", "Nick Cave & The Bad Seeds"],
+  "plus-belle-la-vie": ["Plus belle la vie", "Vincent Mercier"],
+  "sex-and-the-city": ["Sex and the City", "Douglas J. Cuomo"],
+  "spartacus": ["Spartacus", "Joseph LoDuca"],
+  "star-trek": ["Theme from Star Trek", "Alexander Courage"],
+  "the-boys": ["The Boys", "Christopher Lennertz"],
+  "the-handmaid-s-tale": ["The Handmaid's Tale", "Adam Taylor"],
+  "the-office-us": ["The Office", "Jay Ferguson"],
+  "the-punisher": ["The Punisher", "Tyler Bates"],
+  "vikings": ["If I Had a Heart", "Fever Ray"],
+  "x-files": ["The X-Files", "Mark Snow"],
   "jv-baldur-s-gate": [
    "Down by the River",
    "Borislav Slavov"

@@ -7,6 +7,8 @@
   --ev: #ffffff;
   display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 10px 5px;
   border-radius: var(--r-pill); border: 1px solid color-mix(in srgb, var(--ev) 70%, var(--gm-line-2));
+  /* (01/12, Hugo) la réserve d'événement se reconnaît à sa couleur : fond teinté, nombre à la couleur de l'événement */
+  background: color-mix(in srgb, var(--ev) 24%, #000);
   color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap;
   transition: border-color var(--dur-rapide) var(--ease-standard), transform var(--dur-rapide) var(--ease-standard);
 }
@@ -16,8 +18,8 @@
 .me .ev-pill:focus-visible { outline: 2px solid var(--ev); outline-offset: 2px; }
 .me .ev-pill .p-ico { flex: none; width: 14px; height: 17px; color: var(--ev); }
 .me .ev-pill .p-txt { display: flex; flex-direction: column; line-height: 1.05; }
-.me .ev-pill b { font-size: 15px; color: #fff; }
-.me .ev-pill .ev-t { font-size: 12px; letter-spacing: 0.04em; color: var(--ink-3); }
+.me .ev-pill b { font-size: 15px; color: color-mix(in srgb, var(--ev) 70%, #fff); }
+.me .ev-pill .ev-t { font-size: 12px; letter-spacing: 0.04em; color: var(--ink-2); }
 .me .ev-pill.empty b { color: var(--ink-3); }
 @media (max-width: 860px), (pointer: coarse) { .me .ev-pill { min-height: 40px; } }
 @media (max-width: 600px) { .me .ev-pill { gap: 5px; padding: 4px 8px 5px; } .me .ev-pill .ev-t { font-size: 10.5px; letter-spacing: 0; } }

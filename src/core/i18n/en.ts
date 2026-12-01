@@ -387,6 +387,8 @@ export const en: Dict = {
   'plural.numéro': { one: '{n} number', other: '{n} numbers' },
   'plural.doublon': { one: '{n} duplicate', other: '{n} duplicates' },
   'plural.album': { one: '{n} album', other: '{n} albums' },
+  'plural.victoire': { one: '{n} win', other: '{n} wins' },
+  'plural.pièce': { one: '{n} coin', other: '{n} coins' },
   'plural.jour': { one: '{n} day', other: '{n} days' },
   'plural.exemplaire': { one: '{n} copy', other: '{n} copies' },
   'plural.ami': { one: '{n} friend', other: '{n} friends' },

@@ -448,9 +448,9 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
     }
     const claimed = new Set(s.econ.achievements);
     const claimable = new Set(s.achievements.claimable);
-    // (v2.1.40) succès d'une mécanique retirée (contrats) pas gagnés : ni proposés, ni comptés
+    // (01/12, Hugo) succès d'une mécanique retirée (contrats), gagnés ou non : ni montrés, ni comptés
     const now = Date.now();
-    const seen = visibleAchievements(s.achievements.stats, now);
+    const seen = visibleAchievements(now);
     const done = seen.filter((a) => achievementDone(a, s.achievements.stats)).length;
     const pending = ACHIEVEMENTS.filter((a) => claimable.has(a.id));
     const total = pending.reduce((n, a) => n + achievementReward(a), 0);
@@ -467,11 +467,11 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
         grid.innerHTML = `<div class="muted">${t('sc.addFriends')}</div>`;
         return;
       }
-      grid.replaceChildren(...visibleLadders(s.achievements.stats, now, true).map((l) => friendsCard(l, friends!)));
+      grid.replaceChildren(...visibleLadders(now).map((l) => friendsCard(l, friends!)));
       return;
     }
     const st = s.achievements.stats;
-    const list = visibleLadders(st, now).filter((l) => {
+    const list = visibleLadders(now).filter((l) => {
       const ready = l.steps.some((a) => claimable.has(a.id));
       const all = l.steps.every((a) => claimed.has(a.id));
       const some = l.steps.some((a) => claimed.has(a.id));

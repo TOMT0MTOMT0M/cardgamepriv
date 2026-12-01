@@ -26,7 +26,7 @@ import { guarded } from './safety';
 import { createShowcaseEditor } from './showcaseEditor';
 import { notifPanel } from '../notif';
 import { offlinePanel } from '../offline';
-import { ACHIEVEMENTS, achievementDone, visibleAchievements } from '../../core/economy';
+import { visibleAchievements, visibleAchievementsDone } from '../../core/economy';
 import '../../core/i18n/fr/game.views.atelier'; // (« Accord … » sous les badges)
 import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast, imageReportButton } from '../ui';
 import { dmKey } from '../../core/chat';
@@ -606,7 +606,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // succès débloqués (les succès de l'espace Jeux) — remplace le « plus gros drop » (retours live n°1)
     // (perf : `eco.snapshot` est un calcul complet en démo — lu UNE fois, pas une fois par succès)
     const mySnap = () => (isMe() ? backend.eco.snapshot : null);
-    const ach = prof?.achievements ?? ((snap) => (snap ? { done: ACHIEVEMENTS.filter((a) => achievementDone(a, snap.achievements.stats)).length, total: visibleAchievements(snap.achievements.stats, Date.now()).length } : null))(mySnap());
+    const ach = prof?.achievements ?? ((snap) => (snap ? { done: visibleAchievementsDone(snap.achievements.stats, Date.now()), total: visibleAchievements(Date.now()).length } : null))(mySnap());
     // les 3 chiffres clés juste APRÈS la vitrine (retours live 02 : la vitrine d'abord)
     keysEl.innerHTML =
       `<div class="pf-key k-prog"><span class="pf-k-l">${tr('pf.completion')}</span><b class="pf-k-v">${fmtPct(pct)}</b><span class="pf-k-s">${tr('pf.cardsOf', { n: fmtN(st.uniques), total: fmtN(all) })}</span><i class="pf-k-bar"><i style="width:${barPct(st.uniques, all)}%"></i></i></div>` +
