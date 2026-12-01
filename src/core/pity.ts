@@ -3,8 +3,8 @@
  *
  * Règle du groupe (3 nov.) : **99 boosters consécutifs sans 6★ → le 100e contient un 6★ sûr**. Le compteur repart à
  * zéro dès qu'une Mythique (ou une Secrète, encore au-dessus) tombe, forcée ou non.
- * (v3.0.13, Hugo) 200 → 100, avec une base de 1 booster sur 100 (dropRates.ts) : ≈ 37 % des séries vont jusqu'à la pity et
- * la moyenne réelle reste ≈ 1 booster sur 63. Les taux affichés en tiennent compte (packRoll.ts, packTrueOdds).
+ * (v3.0.13, Hugo) 200 → 100, puis (v3.0.14) base remontée (dropRates.ts) : ≈ 15 % des séries vont jusqu'à la pity et
+ * la moyenne réelle est ≈ 1 booster sur 45. Les taux affichés en tiennent compte (packRoll.ts, packTrueOdds).
  * Le compteur est global au joueur (tous boosters confondus) : il avance au TIRAGE (preparePack), pas à la révélation.
  */
 export const PITY_LIMIT = 100;
