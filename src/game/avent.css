@@ -13,6 +13,11 @@ body[data-route='evenement'] .views { pointer-events: auto; }
 .evt-pack[hidden], .av-godbar[hidden], .av-dbg[hidden], .evt-none[hidden] { display: none; }
 @media (hover: hover) { .evt-pack:hover { border-color: var(--ev); background: color-mix(in srgb, var(--ev) 9%, #000); } }
 .evt-pack:active { transform: scale(0.98); }
+/* (v3.0.13) textes du bandeau : deux colonnes, jamais collés */
+.evt-pack .ev-txt, .evt-pack .ev-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.evt-pack .ev-txt { flex: 1; }
+.evt-pack .ev-left { flex: none; align-items: flex-end; white-space: nowrap; }
+.evt-pack .ev-k, .evt-pack .ev-left small { font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
 .evt-none { text-align: center; padding: 30px 0; font: 400 12.5px var(--mono); }
 
 /* ── le panneau du calendrier ── */

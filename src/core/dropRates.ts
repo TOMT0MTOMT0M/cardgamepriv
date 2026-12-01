@@ -11,12 +11,14 @@
  *
  * (01/12, Hugo et Tom) taux baissés, beaucoup de boosters ouverts par jour : 6★ 1 booster sur 40 → 63, 5★ ou mieux 1 sur 8 → 11,
  * 4★ ou mieux 41 % → 35 %. Le booster d'événement ne change pas.
+ * (v3.0.13, Hugo) base 6★ 1 sur 63 → 1 sur 100 et pity 200 → 100 (pity.ts) : ≈ 1 booster sur 63 en moyenne, pity comprise,
+ * avec bien moins de longues séries sèches. Poids des 4★ et 5★ inchangés.
  *
  * Objectifs de dopamine (calculés par `packOdds()`, cf. LAB_NOTES) :
  *  - chaque booster a son moment : au moins une rare (3★) garantie ;
  *  - une épique (4★) ou mieux dans ~1 booster sur 3 ;
  *  - une légendaire (5★) ou mieux dans ~1 booster sur 11 ;
- *  - une mythique (6★) dans ~1 booster sur 63 ;
+ *  - une mythique (6★) dans ~1 booster sur 100 (≈ 1 sur 63 avec la pity) ;
  *  - la carte SECRÈTE (Bébou) : tirage à part, 1 / nb total de cartes par bébou pack (packRules.ts).
  */
 export type StarRarityId = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
@@ -25,22 +27,22 @@ export const STAR_RARITIES: readonly StarRarityId[] = ['common', 'uncommon', 'ra
 
 /** Emplacements 1 à 4 (en %, total 100). */
 export const SLOT_WEIGHTS: Record<StarRarityId, number> = {
-  common: 59,
+  common: 59.05,
   uncommon: 27,
   rare: 10,
   epic: 3.05,
   legendary: 0.8,
-  mythic: 0.15,
+  mythic: 0.1,
 };
 
 /** Emplacement 5, garanti rare ou mieux (en %, total 100). */
 export const GUARANTEED_WEIGHTS: Record<StarRarityId, number> = {
   common: 0,
   uncommon: 0,
-  rare: 76,
+  rare: 76.4,
   epic: 18.2,
   legendary: 4.8,
-  mythic: 1,
+  mythic: 0.6,
 };
 
 /**

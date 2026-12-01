@@ -6,6 +6,15 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🎯 Pity at 100, simpler roulette', tag: 'amélioré',
+        points: [
+          '🎯 6★ pity: 100 boosters instead of 200. Your counter is kept.',
+          '⚖️ In return, a 6★ drops a little less often before the pity: on average, still about 1 booster out of 60.',
+          '🎰 Roulette: your square’s colour doubles the pot’s coins if your number comes up, nothing else. If nobody has the number, the pot carries over.',
+          '🔒 Safer sign-in, and the Event tab banner is fixed.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🃏 Cleaner full-size cards, clearer trades', tag: 'amélioré',
         points: [
           '🃏 A card opened full size now only shows its name, its stars and a few large buttons. Album, date, protection, binder, cover: everything is under “More”.',
