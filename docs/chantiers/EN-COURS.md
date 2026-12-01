@@ -76,6 +76,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Coût Convex à remesurer après la V3 (`cout-convex.mjs`) : fonctions à suivre et valeurs attendues dans l'archive, `convex-quota.md`
 - [ ] `scripts/images-validees.mjs --fait` à corriger sous Windows (guillemets du JSON mangés) : contournement dans `v3.0.15.md`
 - [ ] v3.0.15 / v3.0.16 à voir en jeu : les 9 cartes ré-illustrées en plein écran (Capybara, Patrick Sébastien, Ketchup : petites images), onglet Amis sur téléphone
+- [ ] v3.0.16 à écouter (Hugo) : The Weeknd, Cabrel, Niska, Bad Bunny, Bob Sinclar, Yannick Noah (« Saga Africa (Ambiance secousse) », seule version studio trouvée) ; James Joyce dans l'album Acteurs — `v3.0.16.md`
+- [ ] À trancher (Hugo) : « Laisse-moi danser » (Arno) est 6★, « Laissez-moi danser » (Dalida) 2★ : inverser ? James Joyce : rester dans Acteurs, sans musique ?
 - [ ] Code des contrats à supprimer (`convex/contracts.ts` et ses appels)
 
 ## Vérifs à relancer
@@ -84,6 +86,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 
 ## Pièges connus
 - (01/12, v3.0.15) Patch d'images par `publier-patch.cmd` : le site part de la racine, y copier les fichiers neufs de `.wt-master/public/art` (grandes + `thumbs/`) avant de publier. `images-validees.mjs` ne prend que les images validées dans l'admin, pas les simples propositions. (v3.0.16) Image plus large que 0,82 = gabarit Suisse, pas plein écran : la recadrer à 768:1072 avant `reillustrer.py`.
+- (01/12, v3.0.16) Changer la musique d'une 6★ : `previews-curated.json` (3e élément = morceau exact `itunes:` / `deezer:`), RETIRER sa clé de `previews-curated-resolved.json` ET de `music-starts.json` (sinon ancien extrait ou mauvais départ), `harvest-curated-previews.py`, `music-starts.py` (ffmpeg requis ; chez Hugo : celui de CapCut dans le PATH), `make-music-previews.py`. Avant de croire à une reprise, regarder l'image et l'artiste imprimé de la carte (Arno)
 - (01/12, classements) Un champ ajouté à `rankRowOf` n'existe pas chez les joueurs inactifs avant 24 h, même signature montée : le cron ne relit que les joueurs passés récemment. Tout de suite : bouton classement de l'admin, ou `npx convex run profiles:refreshRanks '{"all":true}'` à la racine (fait par le lanceur prod depuis `da228c3`).
 - (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
 - (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).
