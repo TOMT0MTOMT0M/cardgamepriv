@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🌈 More 6★ in boosters', tag: 'amélioré',
+        points: [
+          '🌈 A 6★ in about 1 booster in 45, pity included (was 1 in 61). Pity stays at 100 and your counter is kept. Other stars barely change.',
+          '⚔️ Warcraft: Jaina is now 4★, Anduin and Garrosh 3★, Gul’dan and C’Thun 2★. Your collection follows automatically.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🎯 Pity at 100, simpler roulette', tag: 'amélioré',
         points: [
           '🎯 6★ pity: 100 boosters instead of 200. Your counter is kept.',
