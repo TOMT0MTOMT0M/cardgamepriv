@@ -98,6 +98,29 @@ describe('couleur sur ses numéros', () => {
     expect(r.round!.carriedCoins).toBe(2000);
   });
 
+  test('(01/12) numéro exact avec sa couleur : pièces du pot doublées ; sans couleur ou par la couleur seule : non', async () => {
+    const play = async (n: number, color: 'red' | 'green' | undefined, drawn: number) => {
+      const { t, u } = await setup();
+      await t.mutation(internal.games.rouletteTick, {});
+      await t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [n], stake: { coins: color ? 2000 : 1000, cards: [] }, ...(color ? { color } : {}) });
+      await t.mutation(api.games.placeBet, { sessionToken: u.bob.token, numbers: [8], stake: { coins: 1000, cards: [] } });
+      const before = (await t.query(api.games.roulette, {}))!.round!.pot;
+      await t.mutation(internal.games.forceDraw, { number: drawn });
+      const r = (await t.query(api.games.roulette, {}))!;
+      const cards = await t.run(async (ctx) => (await ctx.db.query('inventory').collect()).filter((c) => c.userId === u.alice.userId).reduce((a, c) => a + c.count, 0));
+      return { coins: await coins(t, u.alice.userId), more: r.past[0].result!.potValue - before.value, carried: r.round!.carriedCoins, cards, potCards: before.cards.reduce((a, c) => a + c.count, 0) };
+    };
+    // pot de 3 000 : 2 000 (solde) + 6 000 ; les cartes une seule fois
+    const red = await play(5, 'red', 5);
+    expect(red).toMatchObject({ coins: 8000, more: 3000, carried: 0 });
+    expect(red.cards).toBe(red.potCards);
+    expect(await play(36, 'green', 36)).toMatchObject({ coins: 8000, more: 3000 });
+    // pot de 2 000 : 3 000 + 2 000
+    expect(await play(5, undefined, 5)).toMatchObject({ coins: 5000, more: 0 });
+    // gagné par la couleur seule : 2 000 + 3 000
+    expect(await play(5, 'red', 11)).toMatchObject({ coins: 5000, more: 0 });
+  });
+
   test('anciennes mises couleur (staging) : rendues au tirage', async () => {
     const { t, u } = await setup();
     await t.mutation(internal.games.rouletteTick, {});

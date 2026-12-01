@@ -240,6 +240,14 @@ export function rouletteWinner<B extends { numbers: number[]; color?: string }>(
   for (const b of bets) if (b.color === c && (!best || value(b) > value(best))) best = b;
   return best ? { bet: best, byColor: true } : null;
 }
+/**
+ * (01/12, Hugo) COULEUR ACTIVÉE + NUMÉRO EXACT : les PIÈCES du pot sont doublées (les cartes jamais). Rend les pièces en
+ * plus, créées par le jeu. Gagné seulement par la couleur : pas de doublement. Mise posée avant la v3.0.10 sur une autre
+ * couleur que celle de sa case : pas de doublement non plus.
+ */
+export function rouletteBonus(win: { bet: { color?: string }; byColor: boolean } | null, number: number, potCoins: number): number {
+  return win && !win.byColor && win.bet.color === rouletteColor(number) ? potCoins : 0;
+}
 msgRef('rcolor', (p) => (isRouletteColor(p.colorId) ? colorLabel(p.colorId) : undefined));
 
 // (audit perf V3 n°10) `parisHour` vit dans parisTime.ts (sans catalogue) ; réexporté ici, imports inchangés

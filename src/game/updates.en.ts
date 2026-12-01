@@ -11,7 +11,7 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🃏 46 requested cards: Kokushibo, Yoriichi, Doma, Hawks, Thor and Venom at 6★, plus Perry, EVE, Averell, Sylvester… 6 wrong pictures replaced (Pogačar, Boromir, Donatello…).',
           '🏆 Rankings: 100% albums, King of games (wins and roulette pots) and Fortune (coins earned).',
           '🎯 Achievements: 2 more tiers for 5★ (1,250 and 2,000) and 6★ (500 and 1,000), with coins and boosters. Contracts no longer appear there.',
-          '🎰 Roulette: the only colour you can turn on is your square’s, by paying double (green: only on 36).',
+          '🎰 Roulette: the only colour you can turn on is your square’s, by paying double (green: only on 36). If your number comes up with its colour, the pot’s coins are doubled.',
           '☀️ Cards opened full size are much brighter.',
           '✨ A 6★ animation can no longer be skipped by a double tap, and its music starts with it, before the card.',
           '🎵 New music for 6★ cards from anime, films, series and cartoons. The 14 Wonders play their country’s anthem.',
