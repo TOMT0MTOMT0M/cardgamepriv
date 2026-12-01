@@ -2,6 +2,7 @@ import { httpRouter } from 'convex/server';
 import { httpAction } from './_generated/server';
 import { internal } from './_generated/api';
 import { ficheGet, fichePost, journalGet, journalPost } from './imageAgentHttp';
+import { isAllowedReturnOrigin } from './returnOrigin';
 
 const http = httpRouter();
 
@@ -13,20 +14,6 @@ function withHash(returnTo: string, hash: string): string {
     return u.toString();
   } catch {
     return `${returnTo.replace(/\/$/, '')}/#${hash}`;
-  }
-}
-
-function isAllowedReturnOrigin(urlStr: string): boolean {
-  try {
-    const u = new URL(urlStr);
-    if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
-    if (/^192\.168\.\d+\.\d+$/.test(u.hostname) || /^10\.\d+\.\d+\.\d+$/.test(u.hostname)) return true;
-    if (u.hostname.endsWith('.pages.dev')) return true;
-    const configured = process.env.FRONTEND_URL;
-    if (configured && u.origin === new URL(configured).origin) return true;
-    return false;
-  } catch {
-    return false;
   }
 }
 
