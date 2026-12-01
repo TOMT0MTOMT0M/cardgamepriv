@@ -9,7 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
-| Hugo + Claude | `patch-v3.0.13` → `v2` | Audit : connexion, roulette (couleur = × 2 seulement), pity à 100 | PRÊT, attend le oui de Hugo pour la prod — `v3.0.13.md` |
+| Hugo + Claude | `patch-v3.0.13` → `v2` | Audit : connexion, roulette (couleur = × 2 seulement), pity à 100 | EN LIGNE le 01/12 vers 6 h 15 (`edba572`, master `91481e7`), à voir en jeu ; suites de l'audit dans `v3.0.13.md` |
 | Hugo + Claude | `patch-v3.0.12` → `v2` | Faux « pas encore » (échanges, marché) et fiche carte épurée | EN LIGNE le 01/12 2 h 18 (`6b649cc`, master `91f8176`), à voir en jeu — `v3.0.12.md` |
 | Hugo + Claude | `.wt-master` / branche → `v2` → `master` (`v3.0.10`, `v3.0.11`) | Retours de Hugo : 46 cartes, roulette, 6★, classements, succès, musiques | EN LIGNE le 01/12 1 h 28 et 1 h 36 (`f476467`), rendu à voir en jeu — `v3.0.10.md` |
 | Hugo + Claude | racine / `v2` → `master` (`v3.0.8`, `v3.0.9`) | Télé + stickers Katowice ; audit de cohérence et taux de drop | EN LIGNE le 01/12 0 h 35 (`f8ba755`) — `v3.0.8.md`, `v3.0.9.md`, `coherence-01-12.md` |
