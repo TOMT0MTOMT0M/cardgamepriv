@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 01/12/2026 (Hugo : **v3.0.16 EN LIGNE** à 17 h 36, dernier code `d754274`, master `24c5b7a` ; avant : v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 01/12/2026 (Hugo : **v3.0.17 EN LIGNE** vers 17 h 55, dernier code `b3c4e65`, master `019a11b` ; avant : v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.17-firefox` → `v2` | Cartes invisibles sur Firefox, image de Yoruichi | EN LIGNE le 01/12 vers 17 h 55 (`b3c4e65`, master `019a11b`), à voir en jeu — `v3.0.17.md` |
 | Hugo + Claude | `patch-v3.0.16-fullart` + musiques → `v2` | 8 cartes en plein écran, musiques des 6★ | EN LIGNE le 01/12 à 17 h 36 (`d754274`, master `24c5b7a`), à voir en jeu — `v3.0.16.md` |
 | Hugo + Claude | `patch-v3.0.15` → `v2` | Amis dans l'onglet du profil, 9 cartes ré-illustrées depuis l'admin | EN LIGNE le 01/12 à 17 h 01 (`cda1df4`, master `cb89ee2`), à voir en jeu — `v3.0.15.md` |
 | Hugo + Claude | `patch-v3.0.14` → `v2` | 6★ à 1 sur 45, étoiles Warcraft figées | EN LIGNE le 01/12 à 16 h 25 (`341a424`, master `e54f7b5`), à voir en jeu — `v3.0.14.md` |
