@@ -459,9 +459,9 @@ describe('missions en ligne', () => {
 });
 
 describe('retours du 3 nov. : pity, envies, série de connexion', () => {
-  test('pity 6★ : 199 boosters secs → le suivant contient une Mythique, puis le compteur repart à zéro', async () => {
+  test('pity 6★ : 99 boosters secs → le suivant contient une Mythique, puis le compteur repart à zéro', async () => {
     const { t, alice } = await setup();
-    await t.run(async (ctx) => ctx.db.patch(alice.userId, { pityCount: 199 }));
+    await t.run(async (ctx) => ctx.db.patch(alice.userId, { pityCount: 99 }));
     const pack = await t.mutation(api.packs.preparePack, { sessionToken: alice.token, packKind: 'bebou' });
     expect(pack.cards.some((c) => c.rarity === 'mythic' || c.rarity === 'secret')).toBe(true);
     expect((await t.query(api.users.me, { sessionToken: alice.token }))?.pityCount).toBe(0);

@@ -61,6 +61,7 @@ export const login = action({
     const ok = checkPassword(a.password, found?.pwHash ?? DUMMY) && !!found;
     if (!found) throw new ConvexError(fe('pwAuth.6'));
     const r = await ctx.runMutation(internal.accounts.pwAttempt, { userId: found.userId, ok });
+    if (r.locked) throw new ConvexError(fe('pwAuth.5'));
     if (!r.token) throw new ConvexError(fe('pwAuth.7'));
     return { token: r.token };
   },
