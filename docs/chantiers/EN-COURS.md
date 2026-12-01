@@ -73,6 +73,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [x] (v3.0.13) `deployer-prod.log`, `[classement]` : `"saved": 38`
 - [ ] Audit du 01/12 (`v3.0.13.md`), à commencer par les **numéros d'impression dupliqués** (657) ; puis limites anti-abus, textes sous 11 px, code mort, booster d'événement peu rentable
 - [ ] Coût Convex à remesurer après la V3 (`cout-convex.mjs`) : fonctions à suivre et valeurs attendues dans l'archive, `convex-quota.md`
+- [ ] `scripts/images-validees.mjs --fait` à corriger sous Windows (guillemets du JSON mangés) : contournement dans `v3.0.15.md`
+- [ ] v3.0.15 à voir en jeu : cadrage des 9 cartes ré-illustrées (5 images horizontales, Capybara et Lucy petites), onglet Amis sur téléphone
 - [ ] Code des contrats à supprimer (`convex/contracts.ts` et ses appels)
 
 ## Vérifs à relancer
@@ -80,6 +82,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
+- (01/12, v3.0.15) Patch d'images par `publier-patch.cmd` : le site part de la racine, y copier les fichiers neufs de `.wt-master/public/art` (grandes + `thumbs/`) avant de publier. `images-validees.mjs` ne prend que les images validées dans l'admin, pas les simples propositions.
 - (01/12, classements) Un champ ajouté à `rankRowOf` n'existe pas chez les joueurs inactifs avant 24 h, même signature montée : le cron ne relit que les joueurs passés récemment. Tout de suite : bouton classement de l'admin, ou `npx convex run profiles:refreshRanks '{"all":true}'` à la racine (fait par le lanceur prod depuis `da228c3`).
 - (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
 - (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).
