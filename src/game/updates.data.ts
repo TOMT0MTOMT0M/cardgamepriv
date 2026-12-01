@@ -45,6 +45,7 @@ export const UPDATES: UpdateMonth[] = [
         date: '1er déc.', title: '🦊 Cartes invisibles sur Firefox', tag: 'corrigé',
         points: [
           '🦊 Sur Firefox, la face de certaines cartes ne s’affichait pas : c’est corrigé.',
+          '🖼️ Nouvelle image pour Yoruichi Shihouin, en plein écran.',
         ],
       },
       {

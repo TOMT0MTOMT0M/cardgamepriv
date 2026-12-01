@@ -1502,7 +1502,7 @@ const RAW: Array<[number, number, string, string, keyof typeof R, string, '' | '
   [17, 2655, "pop-ulquiorra-cifer", "Ulquiorra Cifer", 'm', "ulquiorra-cifer-r2611151734.jpg", "c", 6],
   [17, 2656, "pop-uryuu-ishida", "Uryuu Ishida", 'l', "uryuu-ishida.jpg", "c", 6],
   [17, 2657, "pop-yasutora-sado", "Yasutora Sado", 'l', "yasutora-sado.jpg", "c", 6],
-  [17, 2658, "pop-yoruichi-shihouin", "Yoruichi Shihouin", 'l', "yoruichi-shihouin.jpg", "c", 6],
+  [17, 2658, "pop-yoruichi-shihouin", "Yoruichi Shihouin", 'l', "yoruichi-shihouin-r2612011751.jpg", "c", 6],
   [17, 2659, "pop-coyote-starrk", "Coyote Starrk", 'e', "coyote-starrk.jpg", "c", 6],
   [17, 2660, "pop-genryuusai-yamamoto", "Genryuusai Yamamoto", 'e', "genryuusai-yamamoto.jpg", "c", 6],
   [17, 2661, "pop-ikkaku-madarame", "Ikkaku Madarame", 'e', "ikkaku-madarame.jpg", "c", 6],

@@ -9,6 +9,7 @@ export const UPDATES_EN: UpdateMonth[] = [
         date: '1 Dec', title: '🦊 Invisible cards on Firefox', tag: 'corrigé',
         points: [
           '🦊 On Firefox, the front of some cards did not show: fixed.',
+          '🖼️ New full-card image for Yoruichi Shihouin.',
         ],
       },
       {
