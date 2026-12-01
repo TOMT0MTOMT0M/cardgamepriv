@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 3377 étoiles · 43 noms · 36 albums déplacés · 2430 cartes déplacées · 2078 nouvelles cartes · 228 retirées (50 transférées à leur double)
+ * 3379 étoiles · 43 noms · 36 albums déplacés · 2430 cartes déplacées · 2078 nouvelles cartes · 228 retirées (50 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -708,11 +708,13 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "jv-warcraft-aile-de-mort": "mythic",
   "jv-warcraft-alexstrasza": "epic",
   "jv-warcraft-alleria-coursevent": "rare",
+  "jv-warcraft-anduin-wrynn": "rare",
   "jv-warcraft-arthas-le-roi-liche": "mythic",
-  "jv-warcraft-garrosh": "epic",
-  "jv-warcraft-gul-dan": "epic",
+  "jv-warcraft-c-thun": "uncommon",
+  "jv-warcraft-garrosh": "rare",
+  "jv-warcraft-gul-dan": "uncommon",
   "jv-warcraft-illidan": "legendary",
-  "jv-warcraft-jaina": "legendary",
+  "jv-warcraft-jaina": "epic",
   "jv-warcraft-kael-thas": "rare",
   "jv-warcraft-kil-jaeden": "epic",
   "jv-warcraft-lames-de-guerre-d-azzinoth": "epic",

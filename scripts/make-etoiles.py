@@ -180,6 +180,13 @@ MANUAL_REMAP = {
 NO_REMAP = {'spt-yuliya-yefimova'}
 # (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
 SAME_STARS = {'spt-bayern-munich', 'pop-wankil-studio'}
+# (01/12, Hugo : « n'y touche plus ») étoiles Warcraft FIGÉES : aucun audit ni import ne les change sans sa demande explicite
+WARCRAFT_FIGEES = {
+    'aile-de-mort': 6, 'tyrande-murmevent': 4, 'sylvanas': 5, 'thrall': 5, 'anduin-wrynn': 3, 'alexstrasza': 4,
+    'kil-jaeden': 4, 'archimonde': 4, 'lames-de-guerre-d-azzinoth': 4, 'onyxia': 4, 'sargeras': 4, 'jaina': 4, 'c-thun': 2,
+    'alleria-coursevent': 3, 'ner-zhul': 3, 'vol-jin': 1, 'yogg-saron': 3, 'ysera': 3, 'garrosh': 3, 'gul-dan': 2,
+    'varian': 3, 'malygos': 2, 'marteau-du-destin': 3, 'xal-atath': 4,
+}
 
 
 def fold(s):
@@ -200,6 +207,8 @@ def main():
             continue
         assert r[4] not in B, f'id en double dans la base : {r[4]}'
         B[r[4]] = (str(r[0]).strip(), int(r[1]), THEME.get(r[2], r[2]), r[3])
+    for k, st in WARCRAFT_FIGEES.items():
+        assert B['jv-warcraft-' + k][1] == st, f'étoile Warcraft figée par Hugo : jv-warcraft-{k} doit rester {st}★'
     log = [r for r in wb['Mise à jour'].iter_rows(values_only=True) if r[0] and 'SUPPRESSION' in str(r[0]).upper()]
     imgs = json.load(open(IMAGES, encoding='utf-8')) if os.path.exists(IMAGES) else {}
     # contrôles : sous-thèmes connus, thème cohérent
