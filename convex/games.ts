@@ -24,6 +24,7 @@ import {
   royalePackCount,
   betProblem,
   colorLabel,
+  rouletteBonus,
   rouletteColor,
   rouletteWinner,
   drawNumber,
@@ -566,15 +567,18 @@ async function drawRound(ctx: MutationCtx, r: Doc<'rouletteRounds'>, now: number
   // (23/11) numéro exact d'abord, sinon pot de secours à la couleur (src/core/games.ts, rouletteWinner)
   const win = rouletteWinner(r.bets, number, (b) => b.coins + cardsValue(b.cards));
   const bet = win?.bet;
+  // (01/12) couleur activée et numéro exact : pièces du pot doublées
+  const bonus = rouletteBonus(win, number, pot.coins);
+  const won = pot.coins + bonus;
   if (bet) {
     await giveCards(ctx, bet.userId, pot.cards);
-    if (pot.coins) await addCoins(ctx, bet.userId, pot.coins, 'roulette', fm('c.roulettePot', { day: r.day, number }), { earned: true });
+    if (won) await addCoins(ctx, bet.userId, won, 'roulette', fm('c.roulettePot', { day: r.day, number }), { earned: true });
     await patchEcon(ctx, bet.userId, (e) => ({ ...e, rouletteWins: e.rouletteWins + 1 }));
     const col = rouletteColor(number);
     await notify(ctx, bet.userId, win?.byColor ? { kind: 'game', title: fm('n.rouletteColor', { colorId: col, rcolor: colorLabel(col) }), body: fm('n.rouletteColorBody', { number }), url: '#/jeux/roulette' } : { kind: 'game', title: fm('n.rouletteWon'), body: fm('n.rouletteWonBody', { number }), url: '#/jeux' });
     for (const b of r.bets) if (b.userId !== bet.userId) await recordFlow(ctx, b.userId, bet.userId, b.coins + cardsValue(b.cards), 'roulette');
     const w = await ctx.db.get(bet.userId);
-    if (w) await feedGame(ctx, w, fm('f.roulette', { number, name: w.displayName, coins: pot.coins, cards: pot.cards.reduce((a, c) => a + c.count, 0), value: pot.value }));
+    if (w) await feedGame(ctx, w, fm('f.roulette', { number, name: w.displayName, coins: won, cards: pot.cards.reduce((a, c) => a + c.count, 0), value: pot.value + bonus }));
   }
   // (23/11) anciennes mises couleur (staging du 20/11, pari contre la maison retiré) : rendues telles quelles
   for (const b of r.colorBets ?? []) if (b.paid === undefined) await addCoins(ctx, b.userId, b.coins, 'roulette', fm('c.rouletteColor', { colorId: b.color, rcolor: colorLabel(b.color) }));
@@ -588,7 +592,7 @@ async function drawRound(ctx: MutationCtx, r: Doc<'rouletteRounds'>, now: number
     status: 'drawn',
     drawnAt: now,
     ...(r.colorBets?.length ? { colorBets: r.colorBets.map((b) => ({ ...b, paid: b.paid ?? b.coins })) } : {}),
-    result: { number, potValue: pot.value, ...(bet ? { winnerId: bet.userId, winnerName: bet.name, ...(win?.byColor ? { byColor: true } : {}) } : {}) },
+    result: { number, potValue: pot.value + bonus, ...(bet ? { winnerId: bet.userId, winnerName: bet.name, ...(win?.byColor ? { byColor: true } : {}) } : {}) },
   });
   // le pot non tombé passe au tirage suivant (cartes et pièces), avec une nouvelle carte offerte
   await newRound(ctx, bet ? 0 : pot.coins, bet ? [] : pot.cards, now + 60_000);
