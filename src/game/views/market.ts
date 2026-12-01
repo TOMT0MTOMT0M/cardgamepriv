@@ -226,7 +226,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     t.removeAttribute('role');
     t.tabIndex = -1;
     const own = !mine && ownedIds.has(m.cardId);
-    const wish = !mine && wantedCard(m.cardId);
+    const wish = !mine && !own && wantedCard(m.cardId); // (v3.0.12) une envie déjà obtenue : « ✓ », plus « ♥ »
     if (isNew(m)) t.append(h('span', 'mk-new', tr('mk.new')));
     w.append(t);
     // « ♥ » je la veux · « ✓ » je l'ai déjà : un signe sur la ligne du vendeur, rien sur la carte
@@ -267,7 +267,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
         if (isMine(m) || (star && m.rarity !== star)) return false;
         if (kind !== 'all' && (kind === 'auction') !== isAuction(m)) return false;
         if (onlyMissing && ownedIds.has(m.cardId)) return false;
-        if (onlyWished && !wantedCard(m.cardId)) return false;
+        if (onlyWished && (!wantedCard(m.cardId) || ownedIds.has(m.cardId))) return false;
         if (cq.empty) return true;
         const e = catalogEntry(m.cardId);
         return !!e && cq.test(e);
@@ -286,6 +286,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   function openDeal(m: MarketItem) {
     chosen = null;
     const mine = isMine(m);
+    const have = mine ? 0 : backend.state.collection.reduce((a, c) => a + (c.cardId === m.cardId ? c.count : 0), 0);
     const box = q('.mk-deal');
     box.innerHTML = '';
     const t = cardTile(m.cardId, m.rarity);
@@ -295,6 +296,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
       'mk-dinfo',
       `<h3 class="mk-dname">${esc(nameOf(m.cardId))}</h3>
       <div class="mk-dsub">${starsHtml(m.rarity)} · n°${m.mintNumber}</div>
+      ${have ? `<div class="mk-have">✓ ${tr('mk.haveN', { n: fmtCoins(have) })}</div>` : ''}
       <div class="mk-dpr">${coin(m.price)}${gapHtml(m.rarity, m.price)}</div>
       <div class="mk-dwho">${mine ? tr('mk.byYou') : tr('mk.by', { name: `<a class="mk-who" href="#/profil/${encodeURIComponent(m.sellerId)}">${esc(m.sellerName)}</a>${utag(m.sellerId, { compact: true })}` })}</div>`,
     );

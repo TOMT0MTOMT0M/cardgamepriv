@@ -19,7 +19,6 @@ export const fr = {
   'pf.myFriends': 'Mes amis',
   'pf.addFriend': 'Ajouter un ami',
   'pf.close': 'Fermer',
-  'pf.spin': 'glisse pour la faire tourner',
   'pf.newTitle': { one: '{n} nouveau', other: '{n} nouveaux' },
   'pf.newWord': { one: 'nouveau', other: 'nouveaux' },
   'pf.myProfile': 'Mon profil',

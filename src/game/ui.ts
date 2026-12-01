@@ -11,7 +11,6 @@ import { DUR, EASING, SPRING } from '../core/motion';
 import { Spring } from '../core/ease';
 import { morphSwap, stopSwap } from '../core/morph';
 import type { GameBackend } from './backend';
-import { canReplayMythic, replayMythic } from './mythic';
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -716,9 +715,9 @@ export function fmtDelay(ms: number): string {
 
 // ───────────────────────────────────────────── « Image à revoir » (07/11)
 /**
- * Bouton de signalement d'une image buguée ou absente, dans TOUTES les visionneuses (collection, profil, échanges,
- * contrats, zoom de l'ouverture) : un tap = une suggestion « design » sur la carte, pour la file de Tom et Hugo.
- * Déjà signalée sur cet appareil (localStorage) → bouton « Image signalée ✓ », pas de doublon.
+ * Signalement d'une image buguée ou absente (feuille « Plus » des visionneuses, views/cardMore.ts) : un geste = une
+ * suggestion « design » sur la carte, pour la file de Tom et Hugo. Déjà signalée sur cet appareil (localStorage) : pas
+ * de doublon.
  */
 const IMG_REPORTED_KEY = 'bebou.imgReported';
 const imgReported = new Set<string>();
@@ -726,23 +725,6 @@ try {
   for (const id of JSON.parse(localStorage.getItem(IMG_REPORTED_KEY) ?? '[]') as string[]) imgReported.add(id);
 } catch {
   /* stockage indisponible */
-}
-export function imageReportButton(backend: GameBackend, cardId: string, page: string): HTMLElement {
-  const b = reportButton(backend, cardId, page);
-  // (08/11) 6★ avec une scène de famille : « Rejouer » juste à côté, dans toutes les visionneuses
-  if (!canReplayMythic(cardId)) return b;
-  const wrap = h('span', 'va-pair');
-  wrap.style.display = 'contents';
-  const r = h('button', 'va va-replay');
-  r.title = tr('card.replay');
-  r.innerHTML = `▶ <span>${tr('card.replayShort')}</span>`;
-  r.addEventListener('click', (ev) => {
-    ev.stopPropagation();
-    haptics.pulse(8);
-    replayMythic(cardId);
-  });
-  wrap.append(r, b);
-  return wrap;
 }
 /**
  * (30/11) image que le joueur voit : celle posée par le réparateur automatique (src/core/art/autoFix.ts) ou celle du
@@ -753,38 +735,24 @@ const shownFile = (cardId: string) => {
   const e = catalogEntry(cardId);
   return e ? (autoFixOf(cardId, e.file)?.f ?? e.file) : '';
 };
-const isReported = (cardId: string) => {
+export const imageReported = (cardId: string) => {
   const e = catalogEntry(cardId);
   const fixed = !!e && !!autoFixOf(cardId, e.file);
   return imgReported.has(`${cardId}|${shownFile(cardId)}`) || (!fixed && imgReported.has(cardId));
 };
-function reportButton(backend: GameBackend, cardId: string, page: string): HTMLElement {
-  const done = isReported(cardId);
-  const b = h('button', `va va-img${done ? ' on' : ''}`);
-  b.title = done ? tr('img.alreadyReported') : tr('img.reportTitle');
-  b.setAttribute('aria-pressed', String(done));
-  b.innerHTML = `🖼 <span>${done ? tr('img.reported') : tr('img.report')}</span>`;
-  b.addEventListener('click', async (ev) => {
-    ev.stopPropagation();
-    if (isReported(cardId)) return toast(tr('img.alreadyToast'), 'info');
-    haptics.pulse(8);
-    const shown = shownFile(cardId);
+export async function reportImage(backend: GameBackend, cardId: string, page: string): Promise<void> {
+  if (imageReported(cardId)) return toast(tr('img.alreadyToast'), 'info');
+  const shown = shownFile(cardId);
+  try {
+    await backend.submitSuggestion({ kind: 'design', cardId, text: tr('img.reportLabel', { name: catalogEntry(cardId)?.name ?? cardId }), page, shown }, null);
+    imgReported.add(`${cardId}|${shown}`);
     try {
-      await backend.submitSuggestion({ kind: 'design', cardId, text: tr('img.reportLabel', { name: catalogEntry(cardId)?.name ?? cardId }), page, shown }, null);
-      imgReported.add(`${cardId}|${shown}`);
-      try {
-        localStorage.setItem(IMG_REPORTED_KEY, JSON.stringify([...imgReported]));
-      } catch {
-        /* stockage indisponible */
-      }
-      toast(tr('img.reportedToast'), 'ok');
-      b.classList.add('on');
-      b.setAttribute('aria-pressed', 'true');
-      b.title = tr('img.alreadyReported');
-      b.querySelector('span')!.textContent = tr('img.reported');
-    } catch (err) {
-      toast(errMsg(err), 'err');
+      localStorage.setItem(IMG_REPORTED_KEY, JSON.stringify([...imgReported]));
+    } catch {
+      /* stockage indisponible */
     }
-  });
-  return b;
+    toast(tr('img.reportedToast'), 'ok');
+  } catch (err) {
+    toast(errMsg(err), 'err');
+  }
 }

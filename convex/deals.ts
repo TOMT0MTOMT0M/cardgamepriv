@@ -402,7 +402,10 @@ export const giveOptions = query({
     if (!me || !other || other.bannedAt || me._id === toUserId || get.rarity === 'secret') return { options: [], reads: reads() };
     const cands = rankGives((await proposableOf(ctx, me, get.rarity)).filter((c) => c.cardId !== get.cardId), new Set(other.wishlist ?? []), other.wishFams).slice(0, GIVE_PICK_MAX);
     const options: GiveOption[] = [];
-    for (const c of cands) options.push({ ...c, wished: wantsCard(other.wishlist, other.wishFams, c.cardId), lacking: !((await invRow(ctx, other._id, c))?.count) });
+    for (const c of cands) {
+      const lacking = !((await invRow(ctx, other._id, c))?.count);
+      options.push({ ...c, wished: lacking && wantsCard(other.wishlist, other.wishFams, c.cardId), lacking }); // (v3.0.12) une envie déjà obtenue n'en est plus une
+    }
     return { options: sortGives(options), reads: reads() };
   },
 });
