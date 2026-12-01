@@ -39,9 +39,10 @@ const nameOf = (id: string) => catalogEntry(id)?.name ?? id;
 /** État de mes exemplaires d'une carte, vu des échanges. */
 export function myTradeState(backend: GameBackend, cardId: string, r: RarityId) {
   const st = backend.state;
-  const row = st.collection.find((c) => c.cardId === cardId && c.rarity === r);
+  // (v3.0.12) par CARTE : une étoile changée (onglet resté ouvert, annonce d'avant) ne fait plus dire « pas encore »
+  const row = st.collection.find((c) => c.cardId === cardId && c.rarity === r) ?? st.collection.find((c) => c.cardId === cardId);
   const count = row?.count ?? 0;
-  const locked = lockedCards(st).get(cardKey({ cardId, rarity: r })) ?? 0;
+  const locked = lockedCards(st).get(cardKey({ cardId, rarity: row?.rarity ?? r })) ?? 0;
   const why = guardReason(cardId, r, { protected: st.tradeProtected, wishlist: st.wishlist });
   const n = row ? proposable(row, locked, { protected: st.tradeProtected, wishlist: st.wishlist }) : 0;
   const isProtected = st.tradeProtected.includes(cardId);
@@ -78,7 +79,8 @@ export function gestureButtons(backend: GameBackend, cardId: string, r: RarityId
       toast(errMsg(e), 'err');
     }
   });
-  out.push(w);
+  // (v3.0.12) « Je la veux » n'a pas de sens sur une carte que j'ai (une envie déjà posée se retire toujours)
+  if (wish || !me.count) out.push(w);
   if (me.count && !me.secret) {
     const p = h('button', `${cls} va-protect cp-protect${me.isProtected ? ' on' : ''}`, `<span class="cp-lock" aria-hidden="true"></span><span>${me.isProtected ? tr('cp.protected') : tr('cp.protect')}</span>`);
     p.title = me.isProtected ? tr('cp.unprotectTitle') : tr('cp.protectTitle');
@@ -96,33 +98,6 @@ export function gestureButtons(backend: GameBackend, cardId: string, r: RarityId
     out.push(p);
   }
   return out;
-}
-
-/** Résumé en une ligne (« 3 l'ont · dès 40 · 2 la veulent »), sous la carte de la visionneuse ; un toucher ouvre la fiche. */
-export function panelStrip(backend: GameBackend, cardId: string, r: RarityId): HTMLElement {
-  const el = h('button', 'cp-strip', '<span class="cp-s-load">' + tr('cp.players') + '</span>');
-  el.setAttribute('aria-label', tr('cp.playersTitle'));
-  el.addEventListener('click', () => showCardPanel(backend, cardId));
-  // (la visionneuse fait défiler les cartes : on attend 0,6 s sur la même carte avant de demander au serveur)
-  const t = window.setTimeout(() => {
-    if (!el.isConnected) return;
-    loadPanel(backend, cardId)
-      .then((p) => {
-        if (!el.isConnected) return;
-        const me = myTradeState(backend, cardId, r);
-        const parts: string[] = [];
-        const dups = p.owners.filter((o) => o.dup).length;
-        parts.push(p.owners.length ? `${tr('cp.owners', { n: p.owners.length })}${dups ? ` · <em class="cp-ok">${tr('cp.asDup', { n: dups })}</em>` : ''}` : tr('cp.nobody'));
-        if (p.sellers.length) parts.push(`${tr('cp.forSale')} <span class="cp-c">${COIN_ICON}<b>${fmtCoins(p.sellers[0].price)}</b></span>`);
-        // (13/11, retours Hugo) prix de référence : la moyenne des ventes
-        if (p.sold) parts.push(`${tr('cp.soldAvg')} <span class="cp-c">${COIN_ICON}<b>${fmtCoins(p.sold.avg)}</b></span>`);
-        if (p.wanters.length) parts.push(`<em class="cp-want">${tr('cp.wanters', { n: p.wanters.length })}</em>`);
-        el.innerHTML = `<span class="cp-s-txt">${parts.join('<i class="cp-sep"></i>')}</span>${me.line ? `<span class="cp-s-me">${esc(me.line)}</span>` : ''}<span class="cp-s-go" aria-hidden="true">›</span>`;
-      })
-      .catch(() => el.isConnected && (el.innerHTML = '<span class="cp-s-load">' + tr('cp.playersGo') + '</span>'));
-  }, 600);
-  el.addEventListener('pointerdown', () => clearTimeout(t), { once: true });
-  return el;
 }
 
 /**
@@ -202,9 +177,9 @@ export function chooseGet(backend: GameBackend, to: { userId: string; name: stri
         toast(tr('cp.chooseGetNone', { to: to.name }), 'info');
         compose();
       }
-      const mine = new Set(backend.state.collection.map((c) => `${c.cardId}|${c.rarity}`));
+      const mine = new Set(backend.state.collection.map((c) => c.cardId));
       const wish = new Set(backend.state.wishlist);
-      const rank = (c: DealCard) => (wish.has(c.cardId) ? 0 : mine.has(`${c.cardId}|${c.rarity}`) ? 2 : 1);
+      const rank = (c: DealCard) => (mine.has(c.cardId) ? 2 : wish.has(c.cardId) ? 0 : 1);
       return [...list].sort((a, b) => rank(a) - rank(b)).map((c) => ({ ...c, tag: [tr('cp.tagWish'), tr('cp.tagMiss'), tr('cp.tagOwn')][rank(c)] }));
     },
     onPick: async (c) => {

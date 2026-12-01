@@ -28,7 +28,8 @@ import { notifPanel } from '../notif';
 import { offlinePanel } from '../offline';
 import { visibleAchievements, visibleAchievementsDone } from '../../core/economy';
 import '../../core/i18n/fr/game.views.atelier'; // (« Accord … » sous les badges)
-import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast, imageReportButton } from '../ui';
+import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { moreButton, replayButton, reportAct } from './cardMore';
 import { dmKey } from '../../core/chat';
 import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
@@ -134,7 +135,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       <div class="pf-pane p-reglages" hidden><div class="pf-set"></div></div>
       </div>
     </div>
-    <div class="viewer-ui" hidden><button class="close" aria-label="${tr('pf.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div><div class="v-hint">${tr('pf.spin')}</div></div>`;
+    <div class="viewer-ui" hidden><button class="close" aria-label="${tr('pf.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div></div>`;
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const banner = q('.pf-banner');
   const head = q('.pf-head');
@@ -918,8 +919,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     viewerUi.hidden = false;
     vInfo.className = `v-info r-${r}`;
     vInfo.style.setProperty('--ra', rr.accentHex);
-    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? cardId)}</div><div class="ci-meta">${starsHtml(r)} <span class="ci-r" style="color:${rr.accentHex}">${rr.label}</span></div>${row ? `<div class="ci-sub">${plural(row.count, 'exemplaire')} · meilleur n°${fmtN(row.bestMintNumber)}</div>` : ''}`;
-    viewerUi.querySelector('.v-actions')!.replaceChildren(imageReportButton(backend, cardId, 'profil/carte'));
+    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? cardId)}</div><div class="ci-meta">${starsHtml(r)}${row && row.count > 1 ? `<span class="ci-n">×${fmtN(row.count)}</span>` : ''}</div>`;
+    viewerUi.querySelector('.v-actions')!.replaceChildren(
+      ...replayButton(cardId),
+      moreButton(cardId, r, () => ({
+        facts: row ? [[tr('card.copies'), fmtN(row.count)], [tr('card.print'), `n°${fmtN(row.bestMintNumber)}`]] : [],
+        acts: [reportAct(backend, cardId, 'profil/carte')],
+      })),
+    );
     shell.setDimmed(false);
     shell.show('viewer');
     // (lot 02) la carte de la tuile se soulève jusqu'à la visionneuse ; la carte 3D prend sa place à l'identique

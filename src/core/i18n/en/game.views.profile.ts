@@ -20,7 +20,6 @@ export const en: PartOf<typeof fr> = {
   'pf.myFriends': 'My friends',
   'pf.addFriend': 'Add a friend',
   'pf.close': 'Close',
-  'pf.spin': 'swipe to spin it',
   'pf.newTitle': { one: '{n} new', other: '{n} new' },
   'pf.newWord': { one: 'new', other: 'new' },
   'pf.myProfile': 'My profile',

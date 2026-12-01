@@ -42,6 +42,15 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🃏 Cartes en grand plus lisibles, échanges plus clairs', tag: 'amélioré',
+        points: [
+          '🃏 Une carte ouverte en grand ne montre plus que son nom, ses étoiles et quelques gros boutons. Album, date, protection, classeur, couverture : tout est dans « Plus ».',
+          '🔁 Échanges : chercher une carte ne montre plus celles que tu as déjà quand « qui me manquent » est coché.',
+          '✅ « Tu l’as déjà » s’affiche dans les échanges reçus et proposés, dans le composeur et sur la fiche d’une annonce du marché.',
+          '❤️ Une envie que tu as obtenue ne porte plus le ♥ au marché : elle porte le ✓.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🎰 Cartes réclamées, roulette, musiques et classements', tag: 'nouveau',
         points: [
           '🃏 46 cartes réclamées : Kokushibo, Yoriichi, Dôma, Hawks, Thor et Venom en 6★, mais aussi Perry, EVE, Averell, Grosminet… 6 mauvaises images remplacées (Pogačar, Boromir, Donatello…).',

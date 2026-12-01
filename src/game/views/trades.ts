@@ -6,7 +6,8 @@ import type { Shell } from '../shell';
 import type { ViewerScene } from '../scenes/viewer';
 import { ALL_THEMES, catalogEntry } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
-import { busyButton, cardTile, errMsg, esc, h, popLayer, pushLayer, starsHtml, thumbUrl, toast, imageReportButton } from '../ui';
+import { busyButton, cardTile, errMsg, esc, h, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { moreButton, replayButton, reportAct } from './cardMore';
 import { preloadThumbs } from '../preload';
 import { haptics } from '../../core/haptics';
 import { ABUSE, cardsValue, fmtCoins } from '../../core/economy';
@@ -173,7 +174,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         <button class="btn-ghost counter-cancel" hidden>${tr('tr.cancelCounter')}</button>
       </div>
     </div>
-    <div class="viewer-ui" hidden><button class="close" aria-label="${tr('common.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div><div class="v-hint">${tr('shop.spinHint')}</div></div>`;
+    <div class="viewer-ui" hidden><button class="close" aria-label="${tr('common.close')}">✕</button><div class="v-info"></div><div class="v-actions"></div></div>`;
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const pendingEl = q('.pending');
   const friendsEl = q('.friends');
@@ -440,13 +441,17 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     return m;
   };
   const name = (id: string) => catalogEntry(id)?.name ?? id;
+  /** (v3.0.12) mes exemplaires d'une carte, quelle que soit l'étoile écrite dans l'échange (elle a pu changer depuis) */
+  const haveOf = (id: string) => backend.state.collection.reduce((a, c) => a + (c.cardId === id ? c.count : 0), 0);
   /** exemplaires que je peux encore engager (moins ceux déjà dans un échange en attente) */
   const freeCount = (c: PlayerCard) => Math.max(0, c.count - (lockedCards(backend.state).get(cardKey(c)) ?? 0));
 
   function tileFor(c: PlayerCard, sd: Side) {
     const free = sd === 'give' ? freeCount(c) : c.count;
     const tile = cardTile(c.cardId, c.rarity, { mini: true, count: c.count });
-    const wishMine = backend.state.wishlist.includes(c.cardId);
+    const iHave = sd === 'get' && haveOf(c.cardId) > 0;
+    if (iHave) tile.insertAdjacentHTML('beforeend', `<span class="wb have">✓ ${tr('tr.haveIt')}</span>`);
+    const wishMine = !iHave && backend.state.wishlist.includes(c.cardId);
     const wishTheirs = theirWish.has(c.cardId);
     if (sd === 'get' && wishMine) tile.insertAdjacentHTML('beforeend', '<span class="wb mine" title="' + tr('tr.inYourWishes') + '">' + tr('tr.youWant') + '</span>');
     if (sd === 'give' && wishTheirs) tile.insertAdjacentHTML('beforeend', `<span class="wb theirs" title="${tr('tr.inTheirWishes')}">${tr('tr.theyWant', { name: friend?.name.split(' ')[0] ?? tr('tr.they') })}</span>`);
@@ -487,13 +492,14 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   el.addEventListener('scroll', () => growMore(), { passive: true });
 
   // ── échanges en cours + historique
-  function itemsHtml(items: TradeItem[], lasts: TradeItem[] = []) {
+  /** `flag` : cartes que je recevrais — celles que j'ai déjà le disent */
+  function itemsHtml(items: TradeItem[], lasts: TradeItem[] = [], flag = false) {
     return items.length
       ? items
           .map((it) => {
             const e = catalogEntry(it.cardId);
             const img = e && it.rarity !== 'secret' ? `<img alt="" loading="lazy" src="${thumbUrl(e)}">` : '';
-            return `<span class="it"${img ? ` data-zoom="${esc(`${it.cardId}|${it.rarity}`)}"` : ''} style="--rc:${rarity(it.rarity).hex}">${img}${it.count > 1 ? `${it.count}× ` : ''}${esc(name(it.cardId))} <i>${rarity(it.rarity).rank + 1}★</i>${lasts.includes(it) ? ' <b class="last">' + tr('tr.lastCopyItem') + '</b>' : ''}</span>`;
+            return `<span class="it"${img ? ` data-zoom="${esc(`${it.cardId}|${it.rarity}`)}"` : ''} style="--rc:${rarity(it.rarity).hex}">${img}${it.count > 1 ? `${it.count}× ` : ''}${esc(name(it.cardId))} <i>${rarity(it.rarity).rank + 1}★</i>${lasts.includes(it) ? ' <b class="last">' + tr('tr.lastCopyItem') + '</b>' : ''}${flag && haveOf(it.cardId) ? ` <b class="has">✓ ${tr('tr.haveIt')}</b>` : ''}</span>`;
           })
           .join('')
       : '<span class="it none">' + tr('tr.nothing') + '</span>';
@@ -560,8 +566,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
           : t.quick
           ? `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost t-pick">${tr('tr.pickOther')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`
           : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">Contre-proposer</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
-        r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, lasts)}</div>${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${gaugeHtml(t.requested, t.offered, f.cls === 'warn' ? 'warn' : f.cls === 'ok' ? 'ok' : '')}${f.txt ? `<div class="fair ${f.cls}">${esc(f.txt)}</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
-      } else r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tr('tr.toGive', { tag, when })}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested)}</div><div class="act"><span class="muted">${tr('tr.waiting')}</span>${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('pf.cancel')}</button></div>`;
+        r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div><div class="its">${itemsHtml(t.offered, [], true)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, lasts)}</div>${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${gaugeHtml(t.requested, t.offered, f.cls === 'warn' ? 'warn' : f.cls === 'ok' ? 'ok' : '')}${f.txt ? `<div class="fair ${f.cls}">${esc(f.txt)}</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
+      } else r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tr('tr.toGive', { tag, when })}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, [], true)}</div><div class="act"><span class="muted">${tr('tr.waiting')}</span>${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('pf.cancel')}</button></div>`;
       const act = async (fn: () => Promise<void>, ok: string, btn?: HTMLElement | null) => {
         if (r.dataset.busy || busyTrades.has(t.id)) return; // (anti double-toucher : les boutons sont aussi désactivés)
         r.dataset.busy = '1';
@@ -919,7 +925,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   function renderMatches() {
     const m = mine();
     const t = new Map(theirs.map((c) => [cardKey(c), c]));
-    const hisDups = theirs.filter((c) => c.count >= 2 && !m.has(cardKey(c)) && c.rarity !== 'secret');
+    const ids = new Set([...m.values()].map((c) => c.cardId));
+    const hisDups = theirs.filter((c) => c.count >= 2 && !ids.has(c.cardId) && c.rarity !== 'secret');
     const myDups = [...m.values()].filter((c) => freeCount(c) >= 2 && !t.has(cardKey(c)) && c.rarity !== 'secret');
     const pairs: Array<{ get: PlayerCard; give: PlayerCard }> = [];
     for (const r of [...STARS].reverse()) {
@@ -957,7 +964,6 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
 
   function renderPicks(sd: Side) {
     const m = mine();
-    const t = new Map(theirs.map((c) => [cardKey(c), c]));
     const f = flt[sd];
     // (v1.0.9) recherche partagée (core/cardSearch.ts) : plusieurs mots, univers, pack, artiste, n°, « 6★ » ; les plus
     // pertinentes d'abord pendant une recherche
@@ -972,17 +978,20 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       if (f.q && !cq.test(e)) return false;
       return true;
     };
-    // une recherche passe outre les deux filtres (on cherche UNE carte précise, UX4-11)
-    const dupsOn = f.dups && !f.q, missOn = f.onlyMissing && !f.q;
+    // une recherche passe outre « doublons » (on cherche UNE carte précise, UX4-11) — (v3.0.12) plus « qui me manquent » :
+    // chercher « pokemon » montrait, case cochée, des cartes déjà possédées. Rien de trouvé : « tout voir » est là.
+    const dupsOn = f.dups && !f.q, missOn = f.onlyMissing;
+    const ids = new Set([...m.values()].map((c) => c.cardId));
+    const theirIds = new Set(theirs.map((c) => c.cardId));
     const list =
       sd === 'get'
-        ? theirs.filter((c) => (!missOn || !m.has(cardKey(c))) && (!dupsOn || c.count >= 2) && match(c)).sort(sort)
-        : [...m.values()].filter((c) => (!missOn || !t.has(cardKey(c))) && (!dupsOn || c.count >= 2) && match(c)).sort((a, b) => Number(freeCount(b) > 0) - Number(freeCount(a) > 0) || sort(a, b));
+        ? theirs.filter((c) => (!missOn || !ids.has(c.cardId)) && (!dupsOn || c.count >= 2) && match(c)).sort(sort)
+        : [...m.values()].filter((c) => (!missOn || !theirIds.has(c.cardId)) && (!dupsOn || c.count >= 2) && match(c)).sort((a, b) => Number(freeCount(b) > 0) - Number(freeCount(a) > 0) || sort(a, b));
     const fname = friend?.name ?? tr('tr.yourFriend');
     // le titre dit TOUS les filtres actifs, avec « tout afficher » toujours là
     const titleOf = () => {
       const base = sd === 'get' ? `${dupsOn ? tr('tr.theirDupsC') : tr('tr.cardsOf', { name: fname })}${missOn ? tr('tr.youMiss') : ''}` : `${dupsOn ? tr('tr.yourDups') : tr('tr.yourCards')}${missOn ? tr('tr.theyMissS') : ''}`;
-      return `${esc(base)} <small>${tr('tr.tapHint', { what: sd === 'get' ? tr('tr.toAsk') : tr('tr.toGive2') })}</small>${f.q && (f.dups || f.onlyMissing) ? ' <small class="tr-ign">' + tr('tr.filtersIgnored') + '</small>' : ''}${!f.q && (f.dups || f.onlyMissing) ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
+      return `${esc(base)} <small>${tr('tr.tapHint', { what: sd === 'get' ? tr('tr.toAsk') : tr('tr.toGive2') })}</small>${dupsOn || missOn ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
     };
     const tEl = q(sd === 'get' ? '.t-get' : '.t-give');
     tEl.innerHTML = titleOf();
@@ -1287,10 +1296,10 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     viewerUi.hidden = false;
     vInfo.className = `v-info r-${c.rarity}`;
     vInfo.style.setProperty('--ra', rr.accentHex);
-    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? c.cardId)}</div><div class="ci-meta">${starsHtml(c.rarity)} <span class="ci-r" style="color:${rr.accentHex}">${rr.label}</span></div><div class="ci-sub">${sd === 'get' ? tr('tr.theyHave', { name: esc(friend?.name ?? ''), n: c.count }) : tr('tr.youHaveN', { n: c.count, busy: free < c.count ? tr('tr.engaged', { n: c.count - free }) : '' })}${sd === 'get' && backend.state.wishlist.includes(c.cardId) ? tr('tr.youWantDot') : ''}${sd === 'give' && theirWish.has(c.cardId) ? tr('tr.heWantsDot') : ''}</div>`;
+    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? c.cardId)}</div><div class="ci-meta">${starsHtml(c.rarity)}</div><div class="ci-sub">${sd === 'get' ? tr('tr.theyHave', { name: esc(friend?.name ?? ''), n: c.count }) : tr('tr.youHaveN', { n: c.count, busy: free < c.count ? tr('tr.engaged', { n: c.count - free }) : '' })}${sd === 'get' ? ` · ${haveOf(c.cardId) ? `✓ ${tr('tr.haveIt')}` : tr('tr.notYet')}` : ''}${sd === 'give' && theirWish.has(c.cardId) ? tr('tr.heWantsDot') : ''}</div>`;
     const inList = (sd === 'get' ? get : give).some((x) => cardKey(x) === cardKey(c));
     vActions.innerHTML = `<button class="va va-add${inList ? ' on' : ''}">${inList ? tr('tr.inOfferRemove') : sd === 'get' ? tr('tr.askThis') : tr('tr.giveThis')}</button>`;
-    vActions.append(imageReportButton(backend, c.cardId, 'echanges/carte'));
+    vActions.append(...replayButton(c.cardId), moreButton(c.cardId, c.rarity, () => ({ facts: [], acts: [reportAct(backend, c.cardId, 'echanges/carte')] })));
     vActions.querySelector('.va-add')!.addEventListener('click', () => {
       if (sd === 'give' && free <= 0) return toast(tr('tr.busy2'), 'info');
       add(sd, c, free);
@@ -1331,8 +1340,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     viewerUi.hidden = false;
     vInfo.className = `v-info r-${r}`;
     vInfo.style.setProperty('--ra', rr.accentHex);
-    const have = mine().get(cardKey({ cardId, rarity: r }))?.count ?? 0;
-    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? cardId)}</div><div class="ci-meta">${starsHtml(r)} <span class="ci-r" style="color:${rr.accentHex}">${rr.label}</span></div><div class="ci-sub">${have ? tr('tr.youHave', { n: have }) : tr('tr.notYet')}</div>`;
+    const have = haveOf(cardId);
+    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? cardId)}</div><div class="ci-meta">${starsHtml(r)}</div><div class="ci-sub">${have ? tr('tr.youHave', { n: have }) : tr('tr.notYet')}</div>`;
     vActions.innerHTML = '';
     const viewer = await getViewer();
     if (!open) return;

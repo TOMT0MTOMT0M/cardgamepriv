@@ -6,6 +6,15 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🃏 Cleaner full-size cards, clearer trades', tag: 'amélioré',
+        points: [
+          '🃏 A card opened full size now only shows its name, its stars and a few large buttons. Album, date, protection, binder, cover: everything is under “More”.',
+          '🔁 Trades: searching for a card no longer shows the ones you already have when “I’m missing” is ticked.',
+          '✅ “You have it” appears on received and proposed trades, in the trade composer and on a market listing.',
+          '❤️ A wish you already got no longer carries the ♥ on the market: it carries the ✓.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🎰 Requested cards, roulette, music and rankings', tag: 'nouveau',
         points: [
           '🃏 46 requested cards: Kokushibo, Yoriichi, Doma, Hawks, Thor and Venom at 6★, plus Perry, EVE, Averell, Sylvester… 6 wrong pictures replaced (Pogačar, Boromir, Donatello…).',

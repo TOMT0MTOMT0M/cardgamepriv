@@ -256,7 +256,6 @@ select, textarea { border-radius: var(--gm-r); }
 @media (max-width: 600px) { .album .al-pin { right: auto; left: 1px; } }
 .al-star.on { opacity: 1; background: #fff; color: #000; border-color: #fff; }
 @media (hover: hover) { .al-star:hover { opacity: 1; } }
-.view.collection .v-actions .va-album { order: 5; } /* même rangée que « Je la veux » : pas de rangée de plus sur la carte */
 .cards-sub.to-album { cursor: pointer; }
 .cards-alb .cards-sub.to-album span::after, .cards-sub.cards-cat-sub.to-album small::after { content: ' ›'; color: var(--ink-3); }
 @media (hover: hover) { .cards-sub.to-album:hover span, .cards-sub.cards-cat-sub.to-album:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; } }

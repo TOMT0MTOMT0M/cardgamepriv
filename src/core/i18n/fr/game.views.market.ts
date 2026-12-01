@@ -27,6 +27,7 @@ export const fr = {
   'mk.gapA': 'Écart au prix conseillé ({a})',
   'mk.new': 'nouveau',
   'mk.wishT': 'Dans tes envies',
+  'mk.haveN': 'Tu l’as déjà (×{n})',
   'mk.haveT': 'Tu l’as déjà',
   'mk.you': 'toi',
   'mk.by': 'par {name}',
