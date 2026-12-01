@@ -42,6 +42,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🌈 Plus de 6★ dans les boosters', tag: 'amélioré',
+        points: [
+          '🌈 Une 6★ dans 1 booster sur 45 environ, pity comprise (au lieu de 1 sur 61). La pity reste à 100 et ton compteur est gardé. Les autres étoiles ne changent presque pas.',
+          '⚔️ Warcraft : Jaina passe à 4★, Anduin et Garrosh à 3★, Gul’dan et C’Thun à 2★. Ta collection suit toute seule.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🎯 Pity à 100, roulette plus simple', tag: 'amélioré',
         points: [
           '🎯 Pity 6★ : 100 boosters au lieu de 200. Ton compteur est gardé.',
