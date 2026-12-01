@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `.wt-master` / branche → `v2` → `master` (`v3.0.10`, `v3.0.11`) | Retours de Hugo : 46 cartes, roulette, 6★, classements, succès, musiques | EN LIGNE le 01/12 1 h 28 et 1 h 36 (`f476467`), rendu à voir en jeu — `v3.0.10.md` |
 | Hugo + Claude | racine / `v2` → `master` (`v3.0.8`, `v3.0.9`) | Télé + stickers Katowice ; audit de cohérence et taux de drop | EN LIGNE le 01/12 0 h 35 (`f8ba755`) — `v3.0.8.md`, `v3.0.9.md`, `coherence-01-12.md` |
 | Hugo + Claude | racine / `v2` | contenu : oublis lots 5 à 7, cohérence, images, licences | voir « Reste à faire » — `oublis.md`, `coherence-themes.md`, `licences.md` |
 | Tom + Claude | racine / `v2` | 3 ouvertures à coder (Pression, Cône, Fatigue) | choisies, pas commencées — `ouvertures-propositions.md` |
@@ -71,6 +72,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
+- (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
+- (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).
 - (01/12, v3.0.9) Depuis la V3, un patch prod part par `lanceurs\publier-patch.cmd` (`master..v2`), numéro puis PUBLIER donnés par `< fichier` (un fichier de trois lignes : 3.0.X, PUBLIER, vide) et `BEBOU_NOTE` exporté ; le skill `/patch` parle encore de v2.X.Y. `convex/_generated` modifié après = fins de ligne, `git checkout`.
 - (01/12, étoiles) Une carte déjà remboursée dont la jumelle baisse repasse en transfert (`make-etoiles.py`) : la mettre dans `NO_REMAP`. Empreinte `coutBoosters.test.ts` à changer à chaque changement d'étoiles. `dump-catalogue` : refaire l'esbuild APRÈS `make-etoiles.py`, sinon il relit l'ancien catalogue.
 - (01/12, taux) La Presse a ses poids figés (`PRESSE_WEIGHTS`) ; textes qui citent le taux : `launch.oddsFoot` FR + EN.
