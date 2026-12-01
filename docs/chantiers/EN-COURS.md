@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 01/12/2026 (Hugo : **v3.0.15 EN LIGNE** à 17 h 01, dernier code `cda1df4`, master `cb89ee2` ; avant : v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 01/12/2026 (Hugo : **v3.0.16 EN LIGNE** à 17 h 36, dernier code `d754274`, master `24c5b7a` ; avant : v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.16-fullart` + musiques → `v2` | 8 cartes en plein écran, musiques des 6★ | EN LIGNE le 01/12 à 17 h 36 (`d754274`, master `24c5b7a`), à voir en jeu — `v3.0.16.md` |
 | Hugo + Claude | `patch-v3.0.15` → `v2` | Amis dans l'onglet du profil, 9 cartes ré-illustrées depuis l'admin | EN LIGNE le 01/12 à 17 h 01 (`cda1df4`, master `cb89ee2`), à voir en jeu — `v3.0.15.md` |
 | Hugo + Claude | `patch-v3.0.14` → `v2` | 6★ à 1 sur 45, étoiles Warcraft figées | EN LIGNE le 01/12 à 16 h 25 (`341a424`, master `e54f7b5`), à voir en jeu — `v3.0.14.md` |
 | Hugo + Claude | `patch-v3.0.13` → `v2` | Audit : connexion, roulette (couleur = × 2 seulement), pity à 100 | EN LIGNE le 01/12 à 6 h 20 (`edba572`, master `91481e7`), à voir en jeu ; suites de l'audit dans `v3.0.13.md` |
@@ -74,7 +75,9 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Audit du 01/12 (`v3.0.13.md`), à commencer par les **numéros d'impression dupliqués** (657) ; puis limites anti-abus, textes sous 11 px, code mort, booster d'événement peu rentable
 - [ ] Coût Convex à remesurer après la V3 (`cout-convex.mjs`) : fonctions à suivre et valeurs attendues dans l'archive, `convex-quota.md`
 - [ ] `scripts/images-validees.mjs --fait` à corriger sous Windows (guillemets du JSON mangés) : contournement dans `v3.0.15.md`
-- [ ] v3.0.15 à voir en jeu : cadrage des 9 cartes ré-illustrées (5 images horizontales, Capybara et Lucy petites), onglet Amis sur téléphone
+- [ ] v3.0.15 / v3.0.16 à voir en jeu : les 9 cartes ré-illustrées en plein écran (Capybara, Patrick Sébastien, Ketchup : petites images), onglet Amis sur téléphone
+- [ ] v3.0.16 à écouter (Hugo) : The Weeknd, Cabrel, Niska, Bad Bunny, Bob Sinclar, Yannick Noah (« Saga Africa (Ambiance secousse) », seule version studio trouvée) ; James Joyce dans l'album Acteurs — `v3.0.16.md`
+- [ ] À trancher (Hugo) : « Laisse-moi danser » (Arno) est 6★, « Laissez-moi danser » (Dalida) 2★ : inverser ? James Joyce : rester dans Acteurs, sans musique ?
 - [ ] Code des contrats à supprimer (`convex/contracts.ts` et ses appels)
 
 ## Vérifs à relancer
@@ -82,7 +85,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
-- (01/12, v3.0.15) Patch d'images par `publier-patch.cmd` : le site part de la racine, y copier les fichiers neufs de `.wt-master/public/art` (grandes + `thumbs/`) avant de publier. `images-validees.mjs` ne prend que les images validées dans l'admin, pas les simples propositions.
+- (01/12, v3.0.15) Patch d'images par `publier-patch.cmd` : le site part de la racine, y copier les fichiers neufs de `.wt-master/public/art` (grandes + `thumbs/`) avant de publier. `images-validees.mjs` ne prend que les images validées dans l'admin, pas les simples propositions. (v3.0.16) Image plus large que 0,82 = gabarit Suisse, pas plein écran : la recadrer à 768:1072 avant `reillustrer.py`.
+- (01/12, v3.0.16) Changer la musique d'une 6★ : `previews-curated.json` (3e élément = morceau exact `itunes:` / `deezer:`), RETIRER sa clé de `previews-curated-resolved.json` ET de `music-starts.json` (sinon ancien extrait ou mauvais départ), `harvest-curated-previews.py`, `music-starts.py` (ffmpeg requis ; chez Hugo : celui de CapCut dans le PATH), `make-music-previews.py`. Avant de croire à une reprise, regarder l'image et l'artiste imprimé de la carte (Arno)
 - (01/12, classements) Un champ ajouté à `rankRowOf` n'existe pas chez les joueurs inactifs avant 24 h, même signature montée : le cron ne relit que les joueurs passés récemment. Tout de suite : bouton classement de l'admin, ou `npx convex run profiles:refreshRanks '{"all":true}'` à la racine (fait par le lanceur prod depuis `da228c3`).
 - (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
 - (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).

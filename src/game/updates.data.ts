@@ -42,6 +42,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🦊 Cartes invisibles sur Firefox', tag: 'corrigé',
+        points: [
+          '🦊 Sur Firefox, la face de certaines cartes ne s’affichait pas : c’est corrigé.',
+          '🖼️ Nouvelle image pour Yoruichi Shihouin, en plein écran.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🎵 Le bon tube pour les artistes 6★', tag: 'amélioré',
         points: [
           '🎵 68 artistes 6★ jouent maintenant un plus gros titre : The Weeknd (Blinding Lights), Eminem (The Real Slim Shady), Michael Jackson (Billie Jean), Francis Cabrel (La corrida), Vianney (Je m’en vais)… Sinatra, Tupac, Johnny Cash, Niska et trois autres avaient une carte muette : ils ont leur musique.',

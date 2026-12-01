@@ -78,6 +78,28 @@ export function resolveDpr(mode: DprMode, quality: 'high' | 'mobile'): number {
   }
 }
 
+/**
+ * (01/12, retour joueur : face des cartes et sachets invisibles dans Firefox) Le compilateur WGSL de Firefox (naga) refuse un
+ * appel dont TOUS les arguments sont des littéraux non typés, `mix( 0.82, 0.38, 0.45 )` ou `smoothstep( 0.0, 0.02, 1.0 )` :
+ * « Abstract types may only appear in constant expressions », et le matériau entier n'est pas dessiné. Là seulement,
+ * three écrit ses flottants constants typés (`0.82f`) : même valeur f32, même rendu. Autres navigateurs : shader inchangé.
+ */
+function fixFirefoxConstants(renderer: WebGPURenderer) {
+  if (backendName(renderer) !== 'WebGPU' || !/Firefox\//.test(navigator.userAgent)) return;
+  type Builder = { generateConst(type: string, value?: unknown): string };
+  const backend = renderer.backend as unknown as { createNodeBuilder(...a: unknown[]): Builder };
+  const create = backend.createNodeBuilder.bind(backend);
+  backend.createNodeBuilder = (...a) => {
+    const b = create(...a);
+    const gen = b.generateConst.bind(b);
+    b.generateConst = (type, value = null) => {
+      const out = gen(type, value);
+      return type === 'float' && /^-?[\d.]+(e[+-]?\d+)?$/i.test(out) ? `${out}f` : out;
+    };
+    return b;
+  };
+}
+
 export async function createRenderer(backend: Backend, opts: { mobile?: boolean; timestamps?: boolean } = {}): Promise<WebGPURenderer> {
   const renderer = new WebGPURenderer({
     antialias: true,
@@ -90,6 +112,7 @@ export async function createRenderer(backend: Backend, opts: { mobile?: boolean;
     powerPreference: 'high-performance',
   });
   await renderer.init();
+  fixFirefoxConstants(renderer);
   DEFAULT_LIGHTING.set(renderer, renderer.lighting);
   applyRendererDefaults(renderer);
   return renderer;
