@@ -65,6 +65,8 @@ export const RESUB_13_11: Readonly<Record<string, string>> = {
   'pop-le-mandalorien': 'the-mandalorian',
   'pop-cobb-vanth': 'the-mandalorian',
   'pop-koska-reeves': 'the-mandalorian',
+  // (01/12, Hugo) écrivain, pas musicien : quitte Musique Monde pour Acteurs (comme Jean Cocteau)
+  'pop-james-joyce': 'acteurs',
 };
 
 /**

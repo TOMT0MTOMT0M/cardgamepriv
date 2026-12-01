@@ -1,6 +1,73 @@
 {
  "_doc": "(retours Hugo 10/11) extraits choisis à la main : morceau + interprète. « cards » = cartes Musique 6★ que la récolte automatique iTunes n'a pas trouvées ; « anime » = opening de l'animé (par sous-thème) joué en fond quand une 6★ de cet animé tombe. Résolus par scripts/harvest-curated-previews.py (iTunes, sinon Deezer). « ambience » = musique d'une ambiance d'ouverture (eclipse : Berserk 5★/6★, game/eclipse.ts). « cartoon » (15/11) = générique du dessin animé (par sous-thème du bloc Dessins animés) joué en fond quand une 6★ de ce dessin animé tombe : version française quand elle est éditée, sinon l'originale ; « cartoon-en » = version anglaise jouée à la place dans le jeu en anglais, seulement quand elle diffère. 3e élément = le morceau exact (itunes:<id>, deezer:<id>, ou file:<chemin dans public/> pour un extrait fourni par Tom, servi par Pages), choisi à la main. (15/11, soir) 24 génériques récupérés par Gemini (donnees/generiques/a-integrer/LISEZMOI.txt : sources, VF/VO) : versions françaises diffusées, génériques instrumentaux officiels, Cha-La Head-Cha-La 1989, Olive et Tom (Corbel) — servis par Pages (public/audio/generiques/) ; la version anglaise d'avant passe dans « cartoon-en ». Reste en reprise fidèle : Molang, Tintin, Phinéas et Ferb (FR), Jayce (EN). Extraits fournis par Tom (pas en boutique) : Grizzy et les Lemmings, Kaeloo, Les Zinzins de l'espace — public/audio/generiques/. « screen » (17/11, demandes de Hugo) = générique de la série (bloc Séries TV) ou musique du film (Marvel MCU : Avengers d'Alan Silvestri), par sous-thème, joué en fond quand une 6★ tombe — interprète original seulement. Hellsing : « The World without Logos » (Yasushi Ishii). (20/11, demandes de Hugo) L Lawliet 6★ : « L no Theme » (Hideki Taniuchi, DEATH NOTE Original Soundtrack). « screen » couvre aussi les films 6★ et les familles Jeux vidéo 6★ (thème du film / du jeu, interprète original ; familles « divers » laissées sans musique). (24/11, lot 2 de Hugo) Musiques par carte hors Musique (clé « cards », id de carte) : Griezmann / Kanté (Vegedream), Championnat du monde de LoL (RISE), ShowMaker / Canyon / Nuguri (Take Over), musique d'entrée officielle de chaque catcheur 6★ (catch), Aizen (Treachery) ; « screen » « lol » = toutes les 6★ League of Legends (Classic Summoner's Rift Pt. 1, musicPreview.ts) ; Berserk : l'ambiance Éclipse joue « Inferno » (9mm Parabellum Bullet) au lieu de « Behelit ». (24/11, V3) Les albums de films Ghibli fusionnent en « ghibli » (base Etoiles) : Mon voisin Totoro (Joe Hisaishi).",
  "cards": {
+  "pop-miley-cyrus": ["Flowers", "Miley Cyrus", "itunes:1674691586"],
+  "pop-paul-mccartney": ["Live and Let Die", "Paul McCartney & Wings", "itunes:1440952880"],
+  "pop-lil-wayne": ["Lollipop", "Lil Wayne & Static Major", "itunes:1440738657"],
+  "pop-luis-fonsi": ["Despacito", "Luis Fonsi & Daddy Yankee", "itunes:1447401620"],
+  "pop-carly-rae-jepsen": ["Call Me Maybe", "Carly Rae Jepsen", "itunes:1443468457"],
+  "pop-the-weeknd": ["Blinding Lights", "The Weeknd", "itunes:1615102595"],
+  "pop-lynyrd-skynyrd": ["Sweet Home Alabama", "Lynyrd Skynyrd", "itunes:1484424470"],
+  "pop-r-e-m": ["Losing My Religion", "R.E.M.", "itunes:1440945283"],
+  "pop-snoop-dogg": ["Drop It Like It's Hot", "Snoop Dogg", "itunes:1443396469"],
+  "pop-dr-dre": ["Still D.R.E.", "Dr. Dre & Snoop Dogg", "itunes:1444156738"],
+  "pop-eminem": ["The Real Slim Shady", "Eminem", "itunes:1440906589"],
+  "pop-green-day": ["Basket Case", "Green Day", "itunes:1160082180"],
+  "pop-justin-bieber": ["Baby", "Justin Bieber & Ludacris", "itunes:1440490612"],
+  "pop-justin-timberlake": ["SexyBack", "Justin Timberlake", "itunes:400946435"],
+  "pop-kanye-west": ["Stronger", "Kanye West", "itunes:1442846328"],
+  "pop-kendrick-lamar": ["HUMBLE.", "Kendrick Lamar", "itunes:1440882165"],
+  "pop-maroon-5": ["Moves Like Jagger", "Maroon 5", "itunes:1440855997"],
+  "pop-nas": ["N.Y. State of Mind", "Nas", "itunes:856131732"],
+  "pop-david-bowie": ["\"Heroes\"", "David Bowie", "itunes:1347894092"],
+  "pop-stevie-wonder": ["Superstition", "Stevie Wonder", "itunes:1440808985"],
+  "pop-ella-fitzgerald": ["Dream a Little Dream of Me", "Ella Fitzgerald & Louis Armstrong", "itunes:1427138826"],
+  "pop-the-beach-boys": ["Good Vibrations", "The Beach Boys", "itunes:1442865074"],
+  "pop-bts": ["Dynamite", "BTS", "itunes:1596532400"],
+  "pop-jonas-brothers": ["Sucker", "Jonas Brothers", "itunes:1461478389"],
+  "pop-korn": ["Freak on a Leash", "Korn", "itunes:1831584743"],
+  "pop-paramore-musique-monde": ["Misery Business", "Paramore", "itunes:604804763"],
+  "pop-sia": ["Chandelier", "Sia", "itunes:930070274"],
+  "pop-bad-bunny": ["DtMF", "Bad Bunny", "itunes:1787023936"],
+  "pop-xxxtentacion": ["SAD!", "XXXTENTACION", "deezer:472992602"],
+  "pop-bon-jovi": ["Livin' on a Prayer", "Bon Jovi", "itunes:1422955211"],
+  "pop-michael-jackson": ["Billie Jean", "Michael Jackson", "itunes:269573364"],
+  "pop-placebo": ["Every You Every Me", "Placebo", "itunes:961067403"],
+  "pop-vianney": ["Je m'en vais", "Vianney", "itunes:1448498375"],
+  "pop-sch": ["Champs-Élysées", "SCH", "deezer:112736694"],
+  "pop-lacrim": ["A.W.A", "Lacrim", "deezer:84310989"],
+  "pop-kaaris": ["Zoo", "Kaaris", "itunes:1843687295"],
+  "pop-lomepal": ["Trop beau", "Lomepal", "deezer:583177742"],
+  "pop-akhenaton": ["Bad Boys de Marseille", "Akhenaton & Fonky Family", "itunes:697333115"],
+  "pop-tayc": ["Le temps", "Tayc", "itunes:1560635916"],
+  "pop-julien-dore": ["Le lac", "Julien Doré", "itunes:1148143285"],
+  "pop-joe-dassin": ["Les Champs-Élysées", "Joe Dassin", "itunes:311331447"],
+  "pop-charles-aznavour": ["La bohème", "Charles Aznavour", "itunes:1440860455"],
+  "pop-edith-piaf": ["Non, je ne regrette rien", "Édith Piaf", "itunes:898079215"],
+  "pop-serge-gainsbourg": ["Je t'aime moi non plus", "Serge Gainsbourg & Jane Birkin", "itunes:1443220646"],
+  "pop-yannick-noah": ["Saga Africa", "Yannick Noah", "itunes:253686451"],
+  "pop-jeanne-mas": ["En rouge et noir", "Jeanne Mas", "itunes:710450474"],
+  "pop-johnny-hallyday": ["Allumer le feu", "Johnny Hallyday", "itunes:1443797372"],
+  "pop-dalida": ["Laissez-moi danser", "Dalida", "itunes:1442429600"],
+  "pop-celine-dion": ["My Heart Will Go On", "Céline Dion", "itunes:1481507900"],
+  "pop-drake": ["God's Plan", "Drake", "itunes:1406109863"],
+  "pop-madonna": ["Like a Prayer", "Madonna", "itunes:83445997"],
+  "pop-bob-dylan": ["Like a Rolling Stone", "Bob Dylan", "itunes:201281527"],
+  "pop-christina-aguilera": ["Genie in a Bottle", "Christina Aguilera", "itunes:1308542773"],
+  "pop-bring-me-the-horizon": ["Can You Feel My Heart", "Bring Me The Horizon", "itunes:1485070702"],
+  "pop-niska": ["Réseaux", "Niska", "deezer:408868832"],
+  "pop-frank-sinatra": ["My Way", "Frank Sinatra", "itunes:1440858717"],
+  "pop-john-legend": ["All of Me", "John Legend", "itunes:1441844542"],
+  "pop-johnny-cash": ["Hurt", "Johnny Cash", "itunes:1440811252"],
+  "pop-ludacris": ["Money Maker", "Ludacris", "itunes:1444005911"],
+  "pop-slash": ["Anastasia", "Slash", "itunes:519679216"],
+  "pop-tupac-shakur": ["California Love", "2Pac & Dr. Dre", "itunes:1440662041"],
+  "pop-still-d-r-e": ["Still D.R.E.", "Dr. Dre & Snoop Dogg", "itunes:1444156738"],
+  "pop-snow-hey-oh": ["Snow (Hey Oh)", "Red Hot Chili Peppers", "itunes:207928116"],
+  "pop-waka-waka-this-time-for-africa": ["Waka Waka (This Time for Africa)", "Shakira", "itunes:371784883"],
+  "pop-sweet-dreams-are-made-of-this": ["Sweet Dreams (Are Made of This)", "Eurythmics", "itunes:207057617"],
+  "pop-can-you-feel-my-heart": ["Can You Feel My Heart", "Bring Me The Horizon", "itunes:1485070702"],
+  "pop-je-serai-ta-meilleure-amie": ["Je serai (ta meilleure amie)", "Lorie", "itunes:1714729299"],
   "mrv-chichen-itza": ["Himno Nacional Mexicano", "Slovak Radio Symphony Orchestra", "itunes:1466090960"],
   "mrv-christ-redempteur-rio": ["Hino Nacional Brasileiro", "Slovak Radio Symphony Orchestra", "itunes:394699187"],
   "mrv-colisee-de-rome": ["Il Canto degli Italiani", "Slovak Radio Symphony Orchestra", "itunes:697105203"],
@@ -447,10 +514,7 @@
    "Me Gustas Tu",
    "Manu Chao"
   ],
-  "pop-francis-cabrel": [
-   "Je t'aimais, je t'aime, je t'aimerai",
-   "Francis Cabrel"
-  ],
+  "pop-francis-cabrel": ["La corrida", "Francis Cabrel", "itunes:270148968"],
   "pop-iam": [
    "Petit frère",
    "IAM"
@@ -471,22 +535,13 @@
    "Basique",
    "Orelsan"
   ],
-  "pop-bigflo-oli": [
-   "Picasso",
-   "Bigflo & Oli"
-  ],
-  "pop-daniel-balavoine": [
-   "Le chanteur",
-   "Daniel Balavoine"
-  ],
+  "pop-bigflo-oli": ["Dommage", "Bigflo & Oli", "itunes:1440905131"],
+  "pop-daniel-balavoine": ["L'Aziza", "Daniel Balavoine", "itunes:1541239070"],
   "pop-gregory-lemarchal": [
    "Écris l'histoire",
    "Grégory Lemarchal"
   ],
-  "pop-sexion-d-assaut": [
-   "Wati by Night",
-   "Sexion d'Assaut"
-  ],
+  "pop-sexion-d-assaut": ["Désolé", "Sexion d'Assaut", "itunes:730363599"],
   "pop-supreme-ntm": [
    "Laisse pas traîner ton fils",
    "Suprême NTM"
@@ -511,18 +566,12 @@
    "September",
    "Earth, Wind & Fire"
   ],
-  "pop-enrique-iglesias": [
-   "Hero",
-   "Enrique Iglesias"
-  ],
+  "pop-enrique-iglesias": ["Bailando", "Enrique Iglesias", "itunes:1442289719"],
   "pop-fall-out-boy": [
    "Centuries",
    "Fall Out Boy"
   ],
-  "pop-flo-rida": [
-   "Right Round",
-   "Flo Rida"
-  ],
+  "pop-flo-rida": ["Low", "Flo Rida & T-Pain", "itunes:272171635"],
   "pop-freddie-mercury": [
    "Living On My Own",
    "Freddie Mercury"
@@ -648,10 +697,7 @@
    "Je danse le Mia",
    "IAM"
   ],
-  "pop-je-te-donne": [
-   "Je te donne",
-   "Michael Jones"
-  ],
+  "pop-je-te-donne": ["Je te donne", "Jean-Jacques Goldman & Michael Jones", "itunes:1475919246"],
   "pop-joe-le-taxi": [
    "Joe le taxi",
    "Vanessa Paradis"
@@ -748,10 +794,7 @@
    "Thriller",
    "Michael Jackson"
   ],
-  "pop-titanium": [
-   "Titanium",
-   "Sia"
-  ],
+  "pop-titanium": ["Titanium", "David Guetta & Sia", "itunes:726390516"],
   "pop-tous-les-cris-les-sos": [
    "Tous les cris les SOS",
    "Daniel Balavoine"
@@ -784,10 +827,7 @@
    "Boulevard of Broken Dreams",
    "Green Day"
   ],
-  "pop-crazy-in-love": [
-   "Crazy in Love",
-   "Beyoncé"
-  ],
+  "pop-crazy-in-love": ["Crazy in Love", "Beyoncé & Jay-Z", "itunes:201274644"],
   "pop-gangsta-s-paradise": [
    "Gangsta's Paradise",
    "Coolio"
@@ -1284,10 +1324,7 @@
    "Djadja",
    "Aya Nakamura"
   ],
-  "pop-bob-sinclar": [
-   "World, Hold On",
-   "Bob Sinclar"
-  ],
+  "pop-bob-sinclar": ["Love Generation", "Bob Sinclar & Gary Pine", "itunes:1727362040"],
   "pop-calogero": [
    "Face à la mer",
    "Calogero"
@@ -1308,10 +1345,7 @@
    "Freeze Raël",
    "Freeze Corleone"
   ],
-  "pop-gims": [
-   "J'me tire",
-   "GIMS"
-  ],
+  "pop-gims": ["Est-ce que tu m'aimes ?", "GIMS", "itunes:1041473124"],
   "pop-grand-corps-malade": [
    "Mesdames",
    "Grand Corps Malade"
@@ -1328,10 +1362,7 @@
    "Rien qu'une fois",
    "Keen'V"
   ],
-  "pop-khaled": [
-   "C'est la vie",
-   "Khaled"
-  ],
+  "pop-khaled": ["Aïcha", "Khaled", "itunes:584733350"],
   "pop-les-enfoires": [
    "La chanson des Restos",
    "Les Enfoirés"
@@ -1541,19 +1572,12 @@
    "P!nk",
    "itunes:458933328"
   ],
-  "pop-pink-floyd": [
-   "Wish You Were Here",
-   "Pink Floyd"
-  ],
+  "pop-pink-floyd": ["Another Brick in the Wall, Pt. 2", "Pink Floyd", "itunes:1065975638"],
   "pop-post-malone": [
    "Circles",
    "Post Malone"
   ],
-  "pop-prince-musique-monde": [
-   "Kiss",
-   "Prince & The Revolution",
-   "itunes:260336471"
-  ],
+  "pop-prince-musique-monde": ["Purple Rain", "Prince & The Revolution", "itunes:1229320478"],
   "pop-radiohead": [
    "Creep",
    "Radiohead"
@@ -1566,10 +1590,7 @@
    "Diamonds",
    "Rihanna"
   ],
-  "pop-robbie-williams": [
-   "Feel",
-   "Robbie Williams"
-  ],
+  "pop-robbie-williams": ["Angels", "Robbie Williams", "itunes:727506102"],
   "pop-sabrina-carpenter": [
    "Espresso",
    "Sabrina Carpenter"
@@ -1578,10 +1599,7 @@
    "Wind of Change",
    "Scorpions"
   ],
-  "pop-selena-gomez": [
-   "Love You Like a Love Song",
-   "Selena Gomez & The Scene"
-  ],
+  "pop-selena-gomez": ["Lose You to Love Me", "Selena Gomez", "itunes:1506661712"],
   "pop-skrillex": [
    "Bangarang",
    "Skrillex"
@@ -1606,10 +1624,7 @@
    "Boys Don't Cry",
    "The Cure"
   ],
-  "pop-the-police": [
-   "Roxanne",
-   "The Police"
-  ],
+  "pop-the-police": ["Every Breath You Take", "The Police", "itunes:1440674160"],
   "pop-the-rolling-stones": [
    "Paint It, Black",
    "The Rolling Stones"

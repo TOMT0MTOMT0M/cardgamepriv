@@ -1207,12 +1207,6 @@
 "artist": "Manu Chao",
 "link": "https://music.apple.com/fr/album/me-gustas-t%C3%BA/1699430973?i=1699431226&uo=4"
 },
-"cards:pop-francis-cabrel": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/3f/31/c63f313a-ed3b-0063-5dec-20d042e2778c/mzaf_10633853029629282410.plus.aac.p.m4a",
-"track": "Je t'aimais, je t'aime, je t'aimerai (Remastered)",
-"artist": "Francis Cabrel",
-"link": "https://music.apple.com/fr/album/je-taimais-je-taime-je-taimerai-remastered/1317437389?i=1317438128&uo=4"
-},
 "cards:pop-iam": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/62/a4/7362a4cd-44e6-28df-b0a3-14a5fb13e66e/mzaf_8501566393145463481.plus.aac.p.m4a",
 "track": "Petit frère",
@@ -1237,29 +1231,11 @@
 "artist": "Orelsan",
 "link": "https://music.apple.com/fr/album/basique/1788305428?i=1788305433&uo=4"
 },
-"cards:pop-bigflo-oli": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/10/8a/12108a24-b0ae-b6da-ae4e-927b4e3f44f9/mzaf_11245770425323466884.plus.aac.p.m4a",
-"track": "Picasso",
-"artist": "Bigflo & Oli & Ginton",
-"link": "https://music.apple.com/fr/album/picasso/6796340221?i=6796340450&uo=4"
-},
-"cards:pop-daniel-balavoine": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/78/8a/d2788a76-bc09-1d4b-1385-94d6c73e32fc/mzaf_9510350670301662102.plus.aac.p.m4a",
-"track": "Le chanteur",
-"artist": "Daniel Balavoine",
-"link": "https://music.apple.com/fr/album/le-chanteur/1541238857?i=1541238866&uo=4"
-},
 "cards:pop-gregory-lemarchal": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/7c/2a/97/7c2a971f-81a6-1654-832d-a7bc7d0b289e/mzaf_7888419059371034925.plus.aac.p.m4a",
 "track": "Écris l'histoire",
 "artist": "Grégory Lemarchal",
 "link": "https://music.apple.com/fr/album/%C3%A9cris-lhistoire/1442961033?i=1442961821&uo=4"
-},
-"cards:pop-sexion-d-assaut": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/40/c5/f040c5e1-c347-81ba-23e0-2f15ea787962/mzaf_13136387674616201893.plus.aac.p.m4a",
-"track": "Wati by night",
-"artist": "Sexion d'Assaut",
-"link": "https://music.apple.com/fr/album/wati-by-night/730363577?i=730363598&uo=4"
 },
 "cards:pop-supreme-ntm": {
 "deezer": 870853,
@@ -1297,23 +1273,11 @@
 "artist": "Earth, Wind & Fire",
 "link": "https://music.apple.com/fr/album/september/1456445670?i=1456446747&uo=4"
 },
-"cards:pop-enrique-iglesias": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/18/22/261822bd-786e-4961-e78e-f29a649cc503/mzaf_16846367506934167954.plus.aac.p.m4a",
-"track": "Hero",
-"artist": "Enrique Iglesias",
-"link": "https://music.apple.com/fr/album/hero/1440769274?i=1440769284&uo=4"
-},
 "cards:pop-fall-out-boy": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/23/d3/9923d3ac-5cac-79d1-4a77-ec8fb7499b2b/mzaf_9922251089879156208.plus.aac.p.m4a",
 "track": "Centuries",
 "artist": "Fall Out Boy",
 "link": "https://music.apple.com/fr/album/centuries/1440826504?i=1440826614&uo=4"
-},
-"cards:pop-flo-rida": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/d0/36/d3d036f1-8032-e52c-ea02-fde0b6776a21/mzaf_10182029645053679282.plus.aac.p.m4a",
-"track": "Right Round (feat. Ke$ha)",
-"artist": "Flo Rida",
-"link": "https://music.apple.com/fr/album/right-round-feat-ke%24ha/308845629?i=308845873&uo=4"
 },
 "cards:pop-freddie-mercury": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/ab/bf/14abbf99-450c-48e7-918e-57aa8c0d6448/mzaf_5972936729861109595.plus.aac.p.m4a",
@@ -1495,12 +1459,6 @@
 "artist": "IAM",
 "link": "https://music.apple.com/fr/album/je-danse-le-mia/945574613?i=945574656&uo=4"
 },
-"cards:pop-je-te-donne": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/a1/c3/31a1c3d1-b843-7ff9-6932-7bcdc62100d5/mzaf_5420094860331508910.plus.aac.p.m4a",
-"track": "Je te donne (feat. Jean-Jacques Goldman) [Acoustique]",
-"artist": "Michael Jones",
-"link": "https://music.apple.com/fr/album/je-te-donne-feat-jean-jacques-goldman-acoustique/735175334?i=735175824&uo=4"
-},
 "cards:pop-joe-le-taxi": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/d6/bc/61d6bc80-8515-f797-ffaa-345f326b61ae/mzaf_3283961918268616595.plus.aac.p.m4a",
 "track": "Joe Le Taxi",
@@ -1627,12 +1585,6 @@
 "artist": "Michael Jackson",
 "link": "https://music.apple.com/fr/album/thriller/269572838?i=269573303&uo=4"
 },
-"cards:pop-titanium": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/0a/1c/ec0a1cf5-a5ec-8418-be2a-355a83289010/mzaf_14021763978136967293.plus.aac.p.m4a",
-"track": "Titanium (Megan's V3rsion)",
-"artist": "Sia",
-"link": "https://music.apple.com/fr/album/titanium-megans-v3rsion/1663915316?i=1663915328&uo=4"
-},
 "cards:pop-tous-les-cris-les-sos": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/c5/29/c2c529bf-159d-cca2-fec8-e032287bfc7d/mzaf_3184569725268147649.plus.aac.p.m4a",
 "track": "Tous les cris les S.O.S.",
@@ -1698,12 +1650,6 @@
 "track": "Someone Like You",
 "artist": "Adele",
 "link": "https://music.apple.com/fr/album/someone-like-you/403037872?i=403037927&uo=4"
-},
-"cards:pop-crazy-in-love": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/ed/40/79ed402c-7856-c5b5-2859-dc794c355f79/mzaf_15658266706217015171.plus.aac.p.m4a",
-"track": "Crazy In Love (Without Rap)",
-"artist": "Beyoncé",
-"link": "https://music.apple.com/fr/album/crazy-in-love-without-rap/266308055?i=266308110&uo=4"
 },
 "cards:pop-gangsta-s-paradise": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/8f/60/918f605a-f8a9-e976-f43a-1bb5f0a8199d/mzaf_11718273018999451377.plus.aac.p.m4a",
@@ -3867,12 +3813,6 @@
 "artist": "Aya Nakamura",
 "link": "https://music.apple.com/fr/album/djadja/1439806285?i=1439806289&uo=4"
 },
-"cards:pop-bob-sinclar": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/e9/31/12e9313d-9aac-a816-8c19-843882453148/mzaf_1521074932263361934.plus.aac.p.m4a",
-"track": "World, Hold On (Children of the Sky) [feat. Steve Edwards] [Radio Edit]",
-"artist": "Bob Sinclar",
-"link": "https://music.apple.com/fr/album/world-hold-on-children-of-the-sky-feat-steve/1735757168?i=1735757174&uo=4"
-},
 "cards:pop-calogero": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/1d/c1/661dc1d3-81fa-c7cf-0473-4e24ac532490/mzaf_2117084837209703620.plus.aac.p.m4a",
 "track": "Face à la mer (feat. Passi)",
@@ -3903,12 +3843,6 @@
 "artist": "Freeze Corleone",
 "link": "https://www.deezer.com/track/1056401412"
 },
-"cards:pop-gims": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/31/42/5331421b-bbe1-f655-18a4-a29d218224ff/mzaf_9129735888514369316.plus.aac.p.m4a",
-"track": "J'me tire",
-"artist": "GIMS",
-"link": "https://music.apple.com/fr/album/jme-tire/749310581?i=749310621&uo=4"
-},
 "cards:pop-grand-corps-malade": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/77/d4/7f77d4ea-dacc-afa0-d747-bc214e9e600b/mzaf_595697538964761283.plus.aac.p.m4a",
 "track": "Mesdames",
@@ -3932,12 +3866,6 @@
 "track": "Rien qu'une fois",
 "artist": "Keen'V",
 "link": "https://music.apple.com/fr/album/rien-quune-fois/1036745126?i=1036745343&uo=4"
-},
-"cards:pop-khaled": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/5a/4f/8a5a4fcb-ed0a-d3d8-b33f-9a09f8f5d47c/mzaf_10482717018152963668.plus.aac.p.m4a",
-"track": "C’est la vie",
-"artist": "Khaled",
-"link": "https://music.apple.com/fr/album/cest-la-vie/1443473309?i=1443473542&uo=4"
 },
 "cards:pop-les-enfoires": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/5c/ef/265cefed-0939-2b99-bc4a-fe57cc61eb1f/mzaf_7457693949984054644.plus.aac.p.m4a",
@@ -4215,12 +4143,6 @@
 "artist": "Olivia Rodrigo",
 "link": "https://music.apple.com/fr/album/drivers-license/1582277315?i=1582277648&uo=4"
 },
-"cards:pop-pink-floyd": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ca/73/b0/ca73b075-9f43-5ba2-4a9c-494d2e2b1d6e/mzaf_16835053037302358726.plus.aac.p.m4a",
-"track": "Wish You Were Here",
-"artist": "Pink Floyd",
-"link": "https://music.apple.com/fr/album/wish-you-were-here/1065973975?i=1065973980&uo=4"
-},
 "cards:pop-post-malone": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/ed/85/e5ed85cc-3cc0-4b6a-84b9-a11340e28989/mzaf_9565620202920523797.plus.aac.p.m4a",
 "track": "Circles",
@@ -4245,12 +4167,6 @@
 "artist": "Rihanna",
 "link": "https://music.apple.com/fr/album/diamonds/1417177082?i=1417177301&uo=4"
 },
-"cards:pop-robbie-williams": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/f2/6b/d8f26be8-f12c-c765-f464-42dbec71d695/mzaf_7779082716498707465.plus.aac.p.m4a",
-"track": "Feel",
-"artist": "Robbie Williams",
-"link": "https://music.apple.com/fr/album/feel/724679934?i=724680050&uo=4"
-},
 "cards:pop-sabrina-carpenter": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/14/5f/48145fa9-a5b6-32a0-45e8-05af48e52b9c/mzaf_6315924685303002328.plus.aac.p.m4a",
 "track": "Espresso",
@@ -4262,12 +4178,6 @@
 "track": "Wind of Change",
 "artist": "Scorpions",
 "link": "https://music.apple.com/fr/album/wind-of-change/474459643?i=474459877&uo=4"
-},
-"cards:pop-selena-gomez": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/33/00/70330072-d347-97a2-876b-5de512d4bf9e/mzaf_13093744803993095346.plus.aac.p.m4a",
-"track": "Love You Like a Love Song",
-"artist": "Selena Gomez & The Scene",
-"link": "https://music.apple.com/fr/album/love-you-like-a-love-song/1442986012?i=1442986015&uo=4"
 },
 "cards:pop-skrillex": {
 "deezer": 15781392,
@@ -4304,12 +4214,6 @@
 "track": "Boys Don't Cry",
 "artist": "The Cure",
 "link": "https://music.apple.com/fr/album/boys-dont-cry/1440932660?i=1440932663&uo=4"
-},
-"cards:pop-the-police": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/ef/d6/64efd6bd-6d64-1eb8-c369-c8c364a91286/mzaf_15898822718298618699.plus.aac.p.m4a",
-"track": "Roxanne",
-"artist": "The Police",
-"link": "https://music.apple.com/fr/album/roxanne/1440882817?i=1440883524&uo=4"
 },
 "cards:pop-the-rolling-stones": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/a9/36/82a936f6-cc74-9df6-bf75-19c1483b8e5b/mzaf_1315194188082064730.plus.aac.p.m4a",
@@ -4400,12 +4304,6 @@
 "track": "So What",
 "artist": "P!nk",
 "link": "https://music.apple.com/fr/album/so-what/458933327?i=458933328&uo=4"
-},
-"cards:pop-prince-musique-monde": {
-"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/48/98/da48985c-a43a-df20-e795-3a9c8dd193bb/mzaf_13129356430453756419.plus.aac.p.m4a",
-"track": "Kiss",
-"artist": "Prince & The Revolution",
-"link": "https://music.apple.com/fr/album/kiss/260336005?i=260336471&uo=4"
 },
 "cards:pop-antonio-vivaldi": {
 "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/58/60/14/58601494-4010-208d-3154-417ad5fb8232/mzaf_2653429706059395879.plus.aac.p.m4a",
@@ -5500,5 +5398,509 @@
 "track": "India National Anthem",
 "artist": "MR Factory",
 "link": "https://music.apple.com/fr/album/india-national-anthem/1595773649?i=1595773930&uo=4"
+},
+"cards:pop-francis-cabrel": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/d9/0f/e4d90fdb-7fde-93e6-601e-4985e66fa45c/mzaf_14192869597631188670.plus.aac.p.m4a",
+"track": "La corrida",
+"artist": "Francis Cabrel",
+"link": "https://music.apple.com/fr/album/la-corrida/270148936?i=270148968&uo=4"
+},
+"cards:pop-bigflo-oli": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/e3/ff/bee3ff7c-7215-ac92-4841-54e34e34dce9/mzaf_2426797672003624763.plus.aac.p.m4a",
+"track": "Dommage",
+"artist": "Bigflo & Oli",
+"link": "https://music.apple.com/fr/album/dommage/1440905054?i=1440905131&uo=4"
+},
+"cards:pop-daniel-balavoine": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/fc/2c/40fc2c1f-a828-92f1-b0f0-ae90c9fbcac1/mzaf_13414759177177176290.plus.aac.p.m4a",
+"track": "L'Aziza",
+"artist": "Daniel Balavoine",
+"link": "https://music.apple.com/fr/album/laziza/1541238850?i=1541239070&uo=4"
+},
+"cards:pop-sexion-d-assaut": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c1/9e/fb/c19efb5d-0e26-6cdc-d01a-5344367aca4b/mzaf_10148813920896659125.plus.aac.p.m4a",
+"track": "Désolé",
+"artist": "Sexion d'Assaut",
+"link": "https://music.apple.com/fr/album/d%C3%A9sol%C3%A9/730363577?i=730363599&uo=4"
+},
+"cards:pop-enrique-iglesias": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/f2/69/bcf269e6-fc62-305f-1f5d-7493b2d3e091/mzaf_4649664390110183559.plus.aac.p.m4a",
+"track": "Bailando (feat. Descemer Bueno & Gente de Zona) [Spanish Version]",
+"artist": "Enrique Iglesias",
+"link": "https://music.apple.com/fr/album/bailando-feat-descemer-bueno-gente-de-zona-spanish-version/1442289209?i=1442289719&uo=4"
+},
+"cards:pop-flo-rida": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/53/06/4c530616-d7e2-b108-e5cb-0ba2f6a1a141/mzaf_17877470589452967902.plus.aac.p.m4a",
+"track": "Low (feat. T-Pain)",
+"artist": "Flo Rida",
+"link": "https://music.apple.com/fr/album/low-feat-t-pain/272171597?i=272171635&uo=4"
+},
+"cards:pop-je-te-donne": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/f3/c3/3ef3c359-a50f-5600-34b2-df2959b01d12/mzaf_13412313747768111389.plus.aac.p.m4a",
+"track": "Je te donne",
+"artist": "Jean-Jacques Goldman & Michael Jones",
+"link": "https://music.apple.com/fr/album/je-te-donne/1475919240?i=1475919246&uo=4"
+},
+"cards:pop-titanium": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/c2/c7/27c2c78c-318e-cd6c-deb4-ebcdfec2de24/mzaf_6964948339914536280.plus.aac.p.m4a",
+"track": "Titanium (feat. Sia)",
+"artist": "David Guetta",
+"link": "https://music.apple.com/fr/album/titanium-feat-sia/726390068?i=726390516&uo=4"
+},
+"cards:pop-crazy-in-love": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/7f/b3/7a7fb397-c707-f7a6-93be-1db3cd1c7fcb/mzaf_10719026518601275807.plus.aac.p.m4a",
+"track": "Crazy in Love (feat. JAŸ-Z)",
+"artist": "Beyoncé",
+"link": "https://music.apple.com/us/album/crazy-in-love-feat-ja%C3%BF-z/201274359?i=201274644&uo=4"
+},
+"cards:pop-bob-sinclar": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/04/92/72049206-7c38-bd65-3b4b-1ec59c7dfc9a/mzaf_17855912914029721820.plus.aac.p.m4a",
+"track": "Love Generation (feat. Gary Pine) [Radio Edit]",
+"artist": "Bob Sinclar",
+"link": "https://music.apple.com/fr/album/love-generation-feat-gary-pine-radio-edit/1727361745?i=1727362040&uo=4"
+},
+"cards:pop-gims": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/4b/40/bd4b40ea-937e-3760-1135-633f82f45740/mzaf_5199992673608112731.plus.aac.p.m4a",
+"track": "Est-ce que tu m'aimes ? (Pilule Bleue)",
+"artist": "GIMS",
+"link": "https://music.apple.com/fr/album/est-ce-que-tu-maimes-pilule-bleue/1041473120?i=1041473124&uo=4"
+},
+"cards:pop-khaled": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/80/0a/34800ae0-9b4f-947d-6aa2-403a289edd66/mzaf_1040580676289059058.plus.aac.p.m4a",
+"track": "Aicha",
+"artist": "Khaled",
+"link": "https://music.apple.com/fr/album/aicha/584733041?i=584733350&uo=4"
+},
+"cards:pop-pink-floyd": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/21/41/8a214193-f9e0-fbeb-aad5-6ca8b8420dbb/mzaf_2628810625325580575.plus.aac.p.m4a",
+"track": "Another Brick In the Wall, Pt. 2",
+"artist": "Pink Floyd",
+"link": "https://music.apple.com/fr/album/another-brick-in-the-wall-pt-2/1065975633?i=1065975638&uo=4"
+},
+"cards:pop-prince-musique-monde": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/70/9b/4a709b41-3c29-626a-ca69-44aa907f4705/mzaf_14388295257133509788.plus.aac.p.m4a",
+"track": "Purple Rain",
+"artist": "Prince & The Revolution",
+"link": "https://music.apple.com/fr/album/purple-rain/1229320468?i=1229320478&uo=4"
+},
+"cards:pop-robbie-williams": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/41/bf/9041bf4d-21d7-be0b-f48d-1da261cdc9b7/mzaf_13449384614633248572.plus.aac.p.m4a",
+"track": "Angels",
+"artist": "Robbie Williams",
+"link": "https://music.apple.com/fr/album/angels/727505795?i=727506102&uo=4"
+},
+"cards:pop-selena-gomez": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/91/0a/a2910a04-46b7-fda1-4cd7-b602dfa48399/mzaf_11930876727703398032.plus.aac.p.m4a",
+"track": "Lose You To Love Me",
+"artist": "Selena Gomez",
+"link": "https://music.apple.com/fr/album/lose-you-to-love-me/1506661706?i=1506661712&uo=4"
+},
+"cards:pop-miley-cyrus": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/9e/f7/689ef7fe-14fe-a846-c87f-7d3b2d6344b1/mzaf_4167137058064023087.plus.aac.p.m4a",
+"track": "Flowers",
+"artist": "Miley Cyrus",
+"link": "https://music.apple.com/fr/album/flowers/1674691585?i=1674691586&uo=4"
+},
+"cards:pop-paul-mccartney": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/40/92/96409276-0a94-ee4d-6091-db3eefa3aaf0/mzaf_1483835701149689678.plus.aac.p.m4a",
+"track": "Live and Let Die",
+"artist": "Paul McCartney & Wings",
+"link": "https://music.apple.com/fr/album/live-and-let-die/1440951787?i=1440952880&uo=4"
+},
+"cards:pop-lil-wayne": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/c2/f1/c0c2f146-9884-0621-580c-a731dd9eea30/mzaf_4094925966192690879.plus.aac.p.m4a",
+"track": "Lollipop (feat. Static Major)",
+"artist": "Lil Wayne",
+"link": "https://music.apple.com/fr/album/lollipop-feat-static-major/1440738372?i=1440738657&uo=4"
+},
+"cards:pop-luis-fonsi": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/cb/ec/0dcbec41-5e9e-bd09-7cdd-fdff44acdf78/mzaf_17345185466754008149.plus.aac.p.m4a",
+"track": "Despacito",
+"artist": "Luis Fonsi & Daddy Yankee",
+"link": "https://music.apple.com/fr/album/despacito/1447401519?i=1447401620&uo=4"
+},
+"cards:pop-carly-rae-jepsen": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/c2/f9/00c2f906-9e7c-c725-7996-aa19c8211439/mzaf_1353067703725149553.plus.aac.p.m4a",
+"track": "Call Me Maybe",
+"artist": "Carly Rae Jepsen",
+"link": "https://music.apple.com/fr/album/call-me-maybe/1443468161?i=1443468457&uo=4"
+},
+"cards:pop-the-weeknd": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/0b/52/cd0b527e-09d9-ba4b-c6bd-e99b45b28cd3/mzaf_931611774489763133.plus.aac.p.m4a",
+"track": "Blinding Lights",
+"artist": "The Weeknd",
+"link": "https://music.apple.com/fr/album/blinding-lights/1615102584?i=1615102595&uo=4"
+},
+"cards:pop-lynyrd-skynyrd": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/cc/f4/d9ccf45e-462c-7e85-351e-70187d4cc280/mzaf_319857925551916975.plus.aac.p.m4a",
+"track": "Sweet Home Alabama",
+"artist": "Lynyrd Skynyrd",
+"link": "https://music.apple.com/fr/album/sweet-home-alabama/1484424302?i=1484424470&uo=4"
+},
+"cards:pop-r-e-m": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/14/45/4f1445c7-c1e3-ef07-878c-f016839cef6b/mzaf_15501181977794875858.plus.aac.p.m4a",
+"track": "Losing My Religion",
+"artist": "R.E.M.",
+"link": "https://music.apple.com/fr/album/losing-my-religion/1440945025?i=1440945283&uo=4"
+},
+"cards:pop-snoop-dogg": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/7a/e2/757ae248-f875-3c7b-9e41-67a7b26eb237/mzaf_16681351010065535979.plus.aac.p.m4a",
+"track": "Drop It Like It's Hot (feat. Pharrell Williams)",
+"artist": "Snoop Dogg",
+"link": "https://music.apple.com/fr/album/drop-it-like-its-hot-feat-pharrell-williams/1443395920?i=1443396469&uo=4"
+},
+"cards:pop-dr-dre": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/b8/01/00b801d0-ca58-5b96-a07c-4933b6784ca6/mzaf_17927713563224179032.plus.aac.p.m4a",
+"track": "Still D.R.E. (feat. Snoop Dogg)",
+"artist": "Dr. Dre",
+"link": "https://music.apple.com/fr/album/still-d-r-e-feat-snoop-dogg/1444156266?i=1444156738&uo=4"
+},
+"cards:pop-eminem": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/46/4b/24464b23-3549-34d6-d6a0-8ccd366ec46d/mzaf_7734851299967221725.plus.aac.p.m4a",
+"track": "The Real Slim Shady",
+"artist": "Eminem",
+"link": "https://music.apple.com/fr/album/the-real-slim-shady/1440906504?i=1440906589&uo=4"
+},
+"cards:pop-green-day": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/2b/fe/d32bfe59-ce6f-2130-7445-589be60c4b17/mzaf_14529423277593289725.plus.aac.p.m4a",
+"track": "Basket Case",
+"artist": "Green Day",
+"link": "https://music.apple.com/fr/album/basket-case/1160081985?i=1160082180&uo=4"
+},
+"cards:pop-justin-bieber": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/b1/84/0eb1844d-5880-0b4d-8c31-6b1dd55db46e/mzaf_11855083446961204897.plus.aac.p.m4a",
+"track": "Baby (feat. Ludacris)",
+"artist": "Justin Bieber",
+"link": "https://music.apple.com/fr/album/baby-feat-ludacris/1440490460?i=1440490612&uo=4"
+},
+"cards:pop-justin-timberlake": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/f4/7b/1af47ba3-a363-5716-4dd9-6aea4fe35e3f/mzaf_13609262275263691829.plus.aac.p.m4a",
+"track": "SexyBack (feat. Timbaland)",
+"artist": "Justin Timberlake",
+"link": "https://music.apple.com/fr/album/sexyback-feat-timbaland/400946401?i=400946435&uo=4"
+},
+"cards:pop-kanye-west": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/cc/69/9ecc6918-a8dc-354f-909f-ccc20a0a7a33/mzaf_7863921970418240507.plus.aac.p.m4a",
+"track": "Stronger",
+"artist": "Kanye West",
+"link": "https://music.apple.com/fr/album/stronger/1442845779?i=1442846328&uo=4"
+},
+"cards:pop-kendrick-lamar": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/2e/37/1f2e37be-bdd0-d770-6ea4-091011a6aade/mzaf_2360827885900940865.plus.aac.p.m4a",
+"track": "HUMBLE.",
+"artist": "Kendrick Lamar",
+"link": "https://music.apple.com/fr/album/humble/1440881722?i=1440882165&uo=4"
+},
+"cards:pop-maroon-5": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/c4/2f/18c42f87-27ee-b6ae-c7a8-f38843495329/mzaf_18090131545377638234.plus.aac.p.m4a",
+"track": "Moves Like Jagger (feat. Christina Aguilera)",
+"artist": "Maroon 5",
+"link": "https://music.apple.com/fr/album/moves-like-jagger-feat-christina-aguilera/1440855974?i=1440855997&uo=4"
+},
+"cards:pop-nas": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/74/b2/5974b206-28f9-0444-76f1-833bc416d4fb/mzaf_869709703522937445.plus.aac.p.m4a",
+"track": "N.Y. State of Mind",
+"artist": "Nas",
+"link": "https://music.apple.com/fr/album/n-y-state-of-mind/856131729?i=856131732&uo=4"
+},
+"cards:pop-david-bowie": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f3/12/1ff3122a-eb3e-373d-d524-cfe00de9b19a/mzaf_8446634475827049231.plus.aac.p.m4a",
+"track": "\"Heroes\" (2017 Remaster)",
+"artist": "David Bowie",
+"link": "https://music.apple.com/fr/album/heroes-2017-remaster/1347894082?i=1347894092&uo=4"
+},
+"cards:pop-stevie-wonder": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/4b/88/594b880c-4744-0510-775c-73d8b06567e8/mzaf_14855748840810986812.plus.aac.p.m4a",
+"track": "Superstition",
+"artist": "Stevie Wonder",
+"link": "https://music.apple.com/fr/album/superstition/1440808973?i=1440808985&uo=4"
+},
+"cards:pop-ella-fitzgerald": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/04/62/8e046244-50f8-a768-5569-bcb23bed8611/mzaf_9512070990594639020.plus.aac.p.m4a",
+"track": "Dream A Little Dream Of Me",
+"artist": "Ella Fitzgerald & Louis Armstrong",
+"link": "https://music.apple.com/fr/album/dream-a-little-dream-of-me/1427138251?i=1427138826&uo=4"
+},
+"cards:pop-the-beach-boys": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/a1/b2/4fa1b2fe-7f99-8a4c-72a9-0804c77f2b58/mzaf_7135940363914090298.plus.aac.p.m4a",
+"track": "Good Vibrations",
+"artist": "The Beach Boys",
+"link": "https://music.apple.com/fr/album/good-vibrations/1442864862?i=1442865074&uo=4"
+},
+"cards:pop-bts": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/a0/a6/a3a0a6b5-4715-b872-1aff-21e42634d9cd/mzaf_7224423421767640589.plus.aac.p.m4a",
+"track": "Dynamite",
+"artist": "BTS",
+"link": "https://music.apple.com/fr/album/dynamite/1596532185?i=1596532400&uo=4"
+},
+"cards:pop-jonas-brothers": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/f3/1d/c5f31d6d-124a-039c-1f14-3f4b3a129cfe/mzaf_8671061768074379206.plus.aac.p.m4a",
+"track": "Sucker",
+"artist": "Jonas Brothers",
+"link": "https://music.apple.com/fr/album/sucker/1461478261?i=1461478389&uo=4"
+},
+"cards:pop-korn": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/20/ff/c820ff8c-0564-8fb6-6e92-70f795a69aad/mzaf_16129259738892587094.plus.aac.p.m4a",
+"track": "Freak On a Leash",
+"artist": "Korn",
+"link": "https://music.apple.com/fr/album/freak-on-a-leash/1831584251?i=1831584743&uo=4"
+},
+"cards:pop-paramore-musique-monde": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/45/e1/3645e1cb-e076-4c5a-606f-5099f3ac686c/mzaf_1349667424240188322.plus.aac.p.m4a",
+"track": "Misery Business",
+"artist": "Paramore",
+"link": "https://music.apple.com/fr/album/misery-business/604804755?i=604804763&uo=4"
+},
+"cards:pop-sia": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/1e/e6/941ee6d4-f96e-1e66-e35c-44867a95da4b/mzaf_10752318948667553924.plus.aac.p.m4a",
+"track": "Chandelier",
+"artist": "Sia",
+"link": "https://music.apple.com/fr/album/chandelier/930070229?i=930070274&uo=4"
+},
+"cards:pop-bad-bunny": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/ea/9c/d9ea9c1c-4b31-c448-0882-f9bae822e1fd/mzaf_3206041669449949150.plus.aac.p.m4a",
+"track": "DtMF",
+"artist": "Bad Bunny",
+"link": "https://music.apple.com/fr/album/dtmf/1787022393?i=1787023936&uo=4"
+},
+"cards:pop-xxxtentacion": {
+"deezer": 472992602,
+"track": "SAD!",
+"artist": "XXXTentacion",
+"link": "https://www.deezer.com/track/472992602"
+},
+"cards:pop-bon-jovi": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/15/30/75153020-b7c4-7958-8907-4aa1b965dc24/mzaf_2377504467597068152.plus.aac.p.m4a",
+"track": "Livin' On a Prayer",
+"artist": "Bon Jovi",
+"link": "https://music.apple.com/fr/album/livin-on-a-prayer/1422954626?i=1422955211&uo=4"
+},
+"cards:pop-michael-jackson": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/bc/8a/dcbc8a3e-4ce1-c00d-cc02-eda2212053c7/mzaf_8347559338388601510.plus.aac.p.m4a",
+"track": "Billie Jean",
+"artist": "Michael Jackson",
+"link": "https://music.apple.com/fr/album/billie-jean/269572838?i=269573364&uo=4"
+},
+"cards:pop-placebo": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/47/bc/0847bc45-507a-9f43-16bd-9d0fff100d1c/mzaf_16043826354165160157.plus.aac.p.m4a",
+"track": "Every You Every Me",
+"artist": "Placebo",
+"link": "https://music.apple.com/fr/album/every-you-every-me/961067195?i=961067403&uo=4"
+},
+"cards:pop-vianney": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/25/97/9b259708-67f5-a92b-9b4a-868bfa73ab15/mzaf_16487037921675278378.plus.aac.p.m4a",
+"track": "Je m'en vais",
+"artist": "Vianney",
+"link": "https://music.apple.com/fr/album/je-men-vais/1448498365?i=1448498375&uo=4"
+},
+"cards:pop-sch": {
+"deezer": 112736694,
+"track": "Champs-Élysées",
+"artist": "SCH",
+"link": "https://www.deezer.com/track/112736694"
+},
+"cards:pop-lacrim": {
+"deezer": 84310989,
+"track": "A.W.A",
+"artist": "Lacrim",
+"link": "https://www.deezer.com/track/84310989"
+},
+"cards:pop-kaaris": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/9b/11/2a9b11b5-f979-f1be-53f1-183530f43faa/mzaf_16773822526137196055.plus.aac.p.m4a",
+"track": "Zoo",
+"artist": "Kaaris",
+"link": "https://music.apple.com/fr/album/zoo/1843687292?i=1843687295&uo=4"
+},
+"cards:pop-lomepal": {
+"deezer": 583177742,
+"track": "Trop beau",
+"artist": "Lomepal",
+"link": "https://www.deezer.com/track/583177742"
+},
+"cards:pop-akhenaton": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/f2/23/5df22329-c16a-8cd4-a89e-b08c63da205a/mzaf_17240995701849223165.plus.aac.p.m4a",
+"track": "Bad Boys de Marseille",
+"artist": "Akhenaton & Fonky Family",
+"link": "https://music.apple.com/fr/album/bad-boys-de-marseille/697330972?i=697333115&uo=4"
+},
+"cards:pop-tayc": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/77/3a/be773af8-3c55-0b94-38db-25375730f21d/mzaf_10511476243837823117.plus.aac.p.m4a",
+"track": "Le temps",
+"artist": "Tayc",
+"link": "https://music.apple.com/fr/album/le-temps/1560635760?i=1560635916&uo=4"
+},
+"cards:pop-julien-dore": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/ae/7f/0fae7f67-d693-c569-989d-80b1d880138f/mzaf_13654626221676567486.plus.aac.p.m4a",
+"track": "Le lac",
+"artist": "Julien Doré",
+"link": "https://music.apple.com/fr/album/le-lac/1148143276?i=1148143285&uo=4"
+},
+"cards:pop-joe-dassin": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e4/32/00e4326a-a3d6-4c85-b7be-8a123f04f6cb/mzaf_10395904914225014080.plus.aac.p.m4a",
+"track": "Les Champs-Élysées",
+"artist": "Joe Dassin",
+"link": "https://music.apple.com/fr/album/les-champs-%C3%A9lys%C3%A9es/311331439?i=311331447&uo=4"
+},
+"cards:pop-charles-aznavour": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/28/fe/a528fee5-a1d9-5548-2952-f1db1a6a78e6/mzaf_5789416891080022070.plus.aac.p.m4a",
+"track": "La bohème",
+"artist": "Charles Aznavour",
+"link": "https://music.apple.com/fr/album/la-boh%C3%A8me/1440860343?i=1440860455&uo=4"
+},
+"cards:pop-edith-piaf": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/4e/cb/194ecb24-f6fc-8374-18a3-848c8f1ee1de/mzaf_12497545742921257000.plus.aac.p.m4a",
+"track": "Non, je ne regrette rien",
+"artist": "Édith Piaf",
+"link": "https://music.apple.com/fr/album/non-je-ne-regrette-rien/898079170?i=898079215&uo=4"
+},
+"cards:pop-serge-gainsbourg": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/4e/52/1b4e5293-6098-7c9b-c6e1-4d2e1f804df2/mzaf_1343527234843145491.plus.aac.p.m4a",
+"track": "Je t'aime moi non plus",
+"artist": "Serge Gainsbourg & Jane Birkin",
+"link": "https://music.apple.com/fr/album/je-taime-moi-non-plus/1443220479?i=1443220646&uo=4"
+},
+"cards:pop-yannick-noah": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a2/fb/99/a2fb995e-17cb-f124-db52-9b1e32c1f60b/mzaf_4346380200125500074.plus.aac.p.m4a",
+"track": "Saga Africa (Ambiance secousse)",
+"artist": "Yannick Noah",
+"link": "https://music.apple.com/fr/album/saga-africa-ambiance-secousse/253685676?i=253686451&uo=4"
+},
+"cards:pop-jeanne-mas": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/14/36/3514365b-b852-0c03-76be-e6a389996568/mzaf_18201211496077818426.plus.aac.p.m4a",
+"track": "En rouge et noir",
+"artist": "Jeanne Mas",
+"link": "https://music.apple.com/fr/album/en-rouge-et-noir/710450466?i=710450474&uo=4"
+},
+"cards:pop-johnny-hallyday": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/e1/88/2be18866-e39e-bd12-a6c6-13c6aa98087a/mzaf_2713717880842748412.plus.aac.p.m4a",
+"track": "Allumer le feu",
+"artist": "Johnny Hallyday",
+"link": "https://music.apple.com/fr/album/allumer-le-feu/1443796886?i=1443797372&uo=4"
+},
+"cards:pop-dalida": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/6b/41/fb6b4162-da15-b69e-ec29-a25a4ca9dd42/mzaf_7441178095088687631.plus.aac.p.m4a",
+"track": "Laissez-moi danser",
+"artist": "Dalida",
+"link": "https://music.apple.com/fr/album/laissez-moi-danser/1442427533?i=1442429600&uo=4"
+},
+"cards:pop-celine-dion": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/e9/69/f4e9695a-ab90-1946-abe0-77e8fa96ccfc/mzaf_10170763914731960323.plus.aac.p.m4a",
+"track": "My Heart Will Go On (Love Theme from \"Titanic\")",
+"artist": "Céline Dion",
+"link": "https://music.apple.com/fr/album/my-heart-will-go-on-love-theme-from-titanic/1481507885?i=1481507900&uo=4"
+},
+"cards:pop-drake": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/4a/be/c64abe74-adb4-cff5-005d-0fab3d72a806/mzaf_10276154697254415719.plus.aac.p.m4a",
+"track": "God's Plan",
+"artist": "Drake",
+"link": "https://music.apple.com/fr/album/gods-plan/1406109769?i=1406109863&uo=4"
+},
+"cards:pop-madonna": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/23/82/0b238289-52e2-2107-5531-181836267ed2/mzaf_6726729811402686020.plus.aac.p.m4a",
+"track": "Like a Prayer",
+"artist": "Madonna",
+"link": "https://music.apple.com/fr/album/like-a-prayer/83448003?i=83445997&uo=4"
+},
+"cards:pop-bob-dylan": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/68/b1/a568b1af-ff36-c4c4-f8b4-f1ffe5484c3a/mzaf_7213634674974695928.plus.aac.p.m4a",
+"track": "Like a Rolling Stone",
+"artist": "Bob Dylan",
+"link": "https://music.apple.com/fr/album/like-a-rolling-stone/201281514?i=201281527&uo=4"
+},
+"cards:pop-christina-aguilera": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/63/7c/e9637c84-3cbe-ad95-a5be-b6962ed54e08/mzaf_11300153256112368673.plus.aac.p.m4a",
+"track": "Genie in a Bottle",
+"artist": "Christina Aguilera",
+"link": "https://music.apple.com/fr/album/genie-in-a-bottle/1308542675?i=1308542773&uo=4"
+},
+"cards:pop-bring-me-the-horizon": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/38/1d/1e381d53-2327-07f8-fe18-e1b103c91c06/mzaf_6212849159226458632.plus.aac.p.m4a",
+"track": "Can You Feel My Heart",
+"artist": "Bring Me The Horizon",
+"link": "https://music.apple.com/us/album/can-you-feel-my-heart/1485070495?i=1485070702&uo=4"
+},
+"cards:pop-niska": {
+"deezer": 408868832,
+"track": "Réseaux",
+"artist": "Niska",
+"link": "https://www.deezer.com/track/408868832"
+},
+"cards:pop-frank-sinatra": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/d9/f6/cbd9f62d-6703-54f8-d95f-fdc1d7efe0b5/mzaf_9714336434027105951.plus.aac.p.m4a",
+"track": "My Way",
+"artist": "Frank Sinatra",
+"link": "https://music.apple.com/fr/album/my-way/1440858119?i=1440858717&uo=4"
+},
+"cards:pop-john-legend": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/94/6c/ff946ca7-e49a-fdf8-ea5b-11e6f56a0417/mzaf_17369156110722174773.plus.aac.p.m4a",
+"track": "All of Me",
+"artist": "John Legend",
+"link": "https://music.apple.com/fr/album/all-of-me/1441844369?i=1441844542&uo=4"
+},
+"cards:pop-johnny-cash": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/60/f9/0560f982-4780-b042-d152-3d7d458ed070/mzaf_703203013366933038.plus.aac.p.m4a",
+"track": "Hurt",
+"artist": "Johnny Cash",
+"link": "https://music.apple.com/fr/album/hurt/1440811207?i=1440811252&uo=4"
+},
+"cards:pop-ludacris": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/ac/63/53ac636a-1988-c972-7061-6be8772d65f9/mzaf_10867827265310185918.plus.aac.p.m4a",
+"track": "Money Maker (feat. Pharrell Williams)",
+"artist": "Ludacris",
+"link": "https://music.apple.com/us/album/money-maker-feat-pharrell-williams/1444005860?i=1444005911&uo=4"
+},
+"cards:pop-slash": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/af/87/bdaf8712-6fff-bdc3-0888-30483dba2b5c/mzaf_17861506799444737799.plus.aac.p.m4a",
+"track": "Anastasia",
+"artist": "Slash",
+"link": "https://music.apple.com/fr/album/anastasia/519679185?i=519679216&uo=4"
+},
+"cards:pop-tupac-shakur": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/70/83/62708320-c29a-05c1-444e-f54a4dc11b78/mzaf_180909787822676774.plus.aac.p.m4a",
+"track": "California Love (feat. Roger Troutman & Dr. Dre)",
+"artist": "2Pac",
+"link": "https://music.apple.com/fr/album/california-love-feat-roger-troutman-dr-dre/1440661662?i=1440662041&uo=4"
+},
+"cards:pop-still-d-r-e": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/b8/01/00b801d0-ca58-5b96-a07c-4933b6784ca6/mzaf_17927713563224179032.plus.aac.p.m4a",
+"track": "Still D.R.E. (feat. Snoop Dogg)",
+"artist": "Dr. Dre",
+"link": "https://music.apple.com/fr/album/still-d-r-e-feat-snoop-dogg/1444156266?i=1444156738&uo=4"
+},
+"cards:pop-snow-hey-oh": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/6a/19/f86a1929-8879-3e67-1d68-c4ad4f51a92f/mzaf_12319267610582322660.plus.aac.p.m4a",
+"track": "Snow (Hey Oh)",
+"artist": "Red Hot Chili Peppers",
+"link": "https://music.apple.com/fr/album/snow-hey-oh/207928114?i=207928116&uo=4"
+},
+"cards:pop-waka-waka-this-time-for-africa": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/88/e5/9888e55d-4daf-0e96-480b-a38259013586/mzaf_9048311608369053538.plus.aac.p.m4a",
+"track": "Waka Waka (This Time for Africa) [The Official 2010 FIFA World Cup (TM) Song] [feat. Freshlyground] [Single]",
+"artist": "Shakira",
+"link": "https://music.apple.com/fr/album/waka-waka-this-time-for-africa-the-official-2010-fifa/371784865?i=371784883&uo=4"
+},
+"cards:pop-sweet-dreams-are-made-of-this": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/eb/89/65eb89f3-63b5-51d1-84e9-362ddb0259e1/mzaf_13469396206931835946.plus.aac.p.m4a",
+"track": "Sweet Dreams (Are Made of This)",
+"artist": "Eurythmics",
+"link": "https://music.apple.com/fr/album/sweet-dreams-are-made-of-this/207056852?i=207057617&uo=4"
+},
+"cards:pop-can-you-feel-my-heart": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/38/1d/1e381d53-2327-07f8-fe18-e1b103c91c06/mzaf_6212849159226458632.plus.aac.p.m4a",
+"track": "Can You Feel My Heart",
+"artist": "Bring Me The Horizon",
+"link": "https://music.apple.com/us/album/can-you-feel-my-heart/1485070495?i=1485070702&uo=4"
+},
+"cards:pop-je-serai-ta-meilleure-amie": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/35/79/a9/3579a9da-ba99-5d1c-0892-9c677ba6846f/mzaf_3165380317024958813.plus.aac.p.m4a",
+"track": "Je serai (ta meilleure amie)",
+"artist": "Lorie",
+"link": "https://music.apple.com/fr/album/je-serai-ta-meilleure-amie/1714729296?i=1714729299&uo=4"
+},
+"cards:pop-the-police": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/e4/66/fee46681-9bbc-358a-ba0f-51d39feabf8b/mzaf_16980938720718099101.plus.aac.p.m4a",
+"track": "Every Breath You Take (Remastered 2003)",
+"artist": "The Police",
+"link": "https://music.apple.com/fr/album/every-breath-you-take-remastered-2003/1440673959?i=1440674160&uo=4"
 }
 }
