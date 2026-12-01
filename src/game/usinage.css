@@ -37,8 +37,8 @@ html, body { font-variant-numeric: tabular-nums; }
 
 /* pages : aplat noir + trame de points au pas de 22 px qui s'efface vers le bas (plan de travail), comme .games::before.
    Un pseudo-élément de 760 px sous le contenu, qui défile avec lui : rien à repeindre sur toute la hauteur de la page. */
-.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos, .amis { background: #000; isolation: isolate; }
-.collection::before, .trades::before, .profile::before, .ranking::before, .succes::before, .suggestions::before, .infos::before, .amis::before {
+.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos { background: #000; isolation: isolate; }
+.collection::before, .trades::before, .profile::before, .ranking::before, .succes::before, .suggestions::before, .infos::before {
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; pointer-events: none;
   background: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.3px) 0 0 / 22px 22px;
   -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent);
@@ -59,21 +59,21 @@ html, body { font-variant-numeric: tabular-nums; }
 }
 
 /* ───────────── typographie : étiquettes techniques, titres de page */
-.kicker, .pf-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: var(--gm-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-3); }
-.kicker::before, .pf-eyebrow::before { content: ''; width: 6px; height: 6px; flex: none; border: 1px solid currentColor; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font: var(--gm-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-3); }
+.kicker::before { content: ''; width: 6px; height: 6px; flex: none; border: 1px solid currentColor; }
 
 /* en-tête de page : étiquette, grand titre Bold Frame, filet + règle graduée (comme « Espace Jeux ») */
-.rk-head, .sc-head, .am-head, .sg-head, .if-head { position: relative; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--gm-line); }
-.rk-head::after, .sc-head::after, .am-head::after, .sg-head::after, .if-head::after, .tr-sec-h::after {
+.rk-head, .sc-head, .sg-head, .if-head { position: relative; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--gm-line); }
+.rk-head::after, .sc-head::after, .sg-head::after, .if-head::after, .tr-sec-h::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 6px; pointer-events: none;
   background: repeating-linear-gradient(90deg, var(--gm-line-2) 0 1px, transparent 1px 22px);
   -webkit-mask: linear-gradient(90deg, #000 60%, transparent); mask: linear-gradient(90deg, #000 60%, transparent);
 }
-.rk-head h1, .sc-head h1, .am-head h1, .sg-head h1, .if-head h1 { margin: 12px 0 10px; font: 600 clamp(36px, 5.6vw, 66px)/0.9 var(--title); font-style: normal; letter-spacing: -0.015em; text-wrap: balance; }
-.rk-head .muted, .sc-head .muted, .am-head .muted, .sg-head .muted, .if-head .muted { max-width: 66ch; font: 400 12.5px/1.6 var(--mono); }
+.rk-head h1, .sc-head h1, .sg-head h1, .if-head h1 { margin: 12px 0 10px; font: 600 clamp(36px, 5.6vw, 66px)/0.9 var(--title); font-style: normal; letter-spacing: -0.015em; text-wrap: balance; }
+.rk-head .muted, .sc-head .muted, .sg-head .muted, .if-head .muted { max-width: 66ch; font: 400 12.5px/1.6 var(--mono); }
 @media (max-width: 860px) {
-  .rk-head, .sc-head, .am-head, .sg-head, .if-head { padding-bottom: 14px; margin-bottom: 18px; }
-  .rk-head h1, .sc-head h1, .am-head h1, .sg-head h1, .if-head h1 { font-size: clamp(32px, 9vw, 44px); }
+  .rk-head, .sc-head, .sg-head, .if-head { padding-bottom: 14px; margin-bottom: 18px; }
+  .rk-head h1, .sc-head h1, .sg-head h1, .if-head h1 { font-size: clamp(32px, 9vw, 44px); }
 }
 
 /* ───────────── en-tête du site */
@@ -148,7 +148,7 @@ select, textarea { border-radius: var(--gm-r); }
 
 /* ───────────── textes : Inter pour ce qui se lit, Bold Frame pour ce qui se nomme (titres, chiffres)
    (posé sur les pages et les panneaux, pas sur <body> : la boutique 3D, l'ouverture et les scènes gardent leur police) */
-.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos, .amis,
+.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos,
 .missions-pop, .status-pop, .me-menu, .ob-modal, .gm-modal, .pack-sheet, .ow, .sv, .lg { font-family: var(--mono); font-size: 13.5px; line-height: 1.5; }
 
 /* ───────────── ÉCHANGES */
@@ -307,9 +307,9 @@ body[data-route='collection'] { --accent: #4c7cc2; }
 body[data-route='echanges'], body[data-route='marche'] { --accent: #6f9a74; }
 body[data-route='jeux'] { --accent: #b5344f; }
 body[data-route='classement'], body[data-route='succes'] { --accent: #d9982a; }
-body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
-.kicker::before, .pf-eyebrow::before { border-radius: 50%; border-color: var(--accent); background: var(--accent); }
-.rk-head::after, .sc-head::after, .am-head::after, .sg-head::after, .if-head::after, .tr-sec-h::after {
+body[data-route='profil'] { --accent: #e8927c; }
+.kicker::before { border-radius: 50%; border-color: var(--accent); background: var(--accent); }
+.rk-head::after, .sc-head::after, .sg-head::after, .if-head::after, .tr-sec-h::after {
   background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, transparent) 0 1px, transparent 1px 22px);
 }
 .nav-pill { box-shadow: inset 0 -2px 0 var(--accent); }
@@ -484,8 +484,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 .pf-case-sec { --pf-over: 470px; gap: 12px; }
 .pf-case-sec .pf-sec-t { align-items: center; row-gap: 8px; }
 .pf-keys { gap: 14px; margin-top: 0; }
-.pf-friends-sec { padding-top: 8px; }
-.pf-friends-sec .pf-friends { margin-top: 4px; }
 .pf-account { padding-top: 8px; border-top: 1px solid var(--gm-line); }
 @media (max-width: 640px) {
   .pf-wrap { gap: 14px; }
@@ -524,7 +522,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 .profile .pf-head:has(.pf-see-coll) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'ava id' '. act'; }
 .profile .pf-head:has(.pf-see-coll) > .pf-actions { justify-content: flex-start; max-width: none; }
 .profile .pf-ava-wrap .pf-ava { width: 104px; height: 104px; }
-.profile .pf-id .pf-eyebrow { margin: 0; }
 .profile .pf-id h1 { margin: 0; font: 600 34px/1 var(--title); letter-spacing: -0.01em; }
 .profile .pf-id .pf-utags { margin: 0; }
 .profile .pf-tline { min-height: 24px; gap: 6px; }
@@ -599,7 +596,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
 }
 @media (max-width: 600px) {
   /* profil d'un autre joueur : 4 actions depuis « Message » → une rangée sous le pseudo, plus sur la bannière ; « Profil » caché comme prévu au téléphone */
-  .pf-eyebrow { display: none; }
   .pf-head:has(.pf-see-coll) { flex-wrap: wrap; row-gap: 12px; }
   .pf-actions:has(.pf-see-coll) { position: static; order: 3; flex: 1 1 100%; flex-wrap: wrap; gap: 6px; padding: 0; }
   .pf-actions:has(.pf-see-coll) > * { flex: 1 1 auto; min-width: 0; min-height: 38px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; }
@@ -631,9 +627,6 @@ body[data-route='amis'], body[data-route='profil'] { --accent: #e8927c; }
   .profile .pf-head { padding-inline: 0; }
   .profile .pf-tabs button { padding: 8px 12px; letter-spacing: 0.08em; }
 }
-/* onglet Amis : la rangée d'amis passe à la ligne (plus en défilement), comme les autres grilles */
-.pf-friends-sec .pf-friends { flex-wrap: wrap; overflow: visible; margin: 4px 0 0; padding: 0; }
-.pf-friends-none { padding: 4px 0; }
 /* onglet Paramètres : des blocs à filets, un réglage par ligne */
 .pf-set { display: flex; flex-direction: column; gap: 20px; }
 .pf-set-sec { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--gm-line); }

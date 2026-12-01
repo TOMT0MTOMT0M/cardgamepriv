@@ -712,7 +712,6 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 .pf-ava { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #262626, #141414); box-shadow: 0 0 0 2px var(--rose), 0 0 30px -6px rgba(255, 255, 255, 0.6); font: 600 34px var(--title); color: var(--rose-l); }
 .pf-ava img { width: 100%; height: 100%; object-fit: cover; }
 .pf-id { flex: 1; min-width: 200px; }
-.pf-eyebrow { font: 500 12px var(--mono); letter-spacing: 0.12em; color: var(--rose); text-transform: uppercase; }
 .pf-id h1 { margin: 2px 0 4px; font: 500 36px/1.05 var(--title); font-style: italic; }
 .pf-bio { font: italic 400 15px/1.4 var(--title); color: var(--ink-2); min-height: 1.4em; }
 .pf-bio i { color: var(--ink-3); }
@@ -754,14 +753,6 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 .pf-picker { padding: 14px; border-radius: var(--r-box); border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
 .pf-pick-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 400 12px var(--mono); color: var(--ink-2); }
 .pf-pick-grid { max-height: 420px; overflow-y: auto; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); display: grid; gap: 8px; padding: 2px; }
-.pf-friends { display: flex; flex-wrap: wrap; gap: 8px; }
-.pf-friend { position: relative; display: flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); color: inherit; text-decoration: none; transition: border-color var(--dur-rapide), transform var(--dur-rapide); }
-.pf-friend:hover { border-color: rgba(255, 255, 255, 0.25); transform: translateY(-1px); }
-.pf-fa { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #1f1f1f; font: 600 13px var(--title); color: var(--rose-l); }
-.pf-fa img { width: 100%; height: 100%; object-fit: cover; }
-.pf-fn { font: 500 14px var(--title); }
-.pf-fp { font: 400 12px var(--mono); color: var(--ink-3); }
-.pf-friend i.on { position: absolute; left: 28px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 2px var(--bg); }
 @media (max-width: 760px) {
   .pf-case { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px 14px 22px; }
   .pf-id h1 { font-size: 28px; }
@@ -1882,19 +1873,15 @@ button.pg-info:hover { color: var(--ink); }
 }
 
 /* ==== RETOURS LIVE 02 — lot A2 ==== */
-/* page AMIS (#/amis) : ordinateur = liste d'amis à gauche, « Ajouter » + demandes dans une colonne collante à droite ;
+/* onglet AMIS du profil : ordinateur = liste d'amis à gauche, « Ajouter » + demandes dans une colonne collante à droite ;
    téléphone = une colonne, ce qui attend une action d'abord */
-body[data-route='amis'] .views { pointer-events: auto; }
-body[data-route='amis'].card-open .views { pointer-events: none; }
-.amis { overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + env(safe-area-inset-top) + 18px) 20px calc(40px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.85)); }
-.am-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-.am-head h1 { margin: 4px 0 6px; font: 500 34px/1.05 var(--title); font-style: italic; }
-.am-head .muted { margin: 0; }
+.am-wrap { max-width: 1080px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 18px; }
 .am-login { padding: 22px; border-radius: var(--r-box); border: 1px solid var(--line); background: var(--panel); display: grid; justify-items: start; gap: 12px; }
 .am-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 18px; align-items: start; }
 .am-grid > .am-main { grid-column: 1; grid-row: 1; }
 .am-grid > .am-side { grid-column: 2; grid-row: 1; }
-.am-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(var(--top) + env(safe-area-inset-top) + 14px); }
+.am-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.am-sum { margin: 0; }
 .am-card { padding: 16px; border-radius: var(--r-box); border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .am-card h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 12px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
 .am-n:not(:empty) { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-box); background: rgba(255, 255, 255, 0.1); color: var(--ink); font: 600 12px/20px var(--mono); letter-spacing: 0; text-align: center; }
@@ -1913,6 +1900,10 @@ body[data-route='amis'].card-open .views { pointer-events: none; }
 .am-sugg .am-acts .fr-btn { min-height: 36px; }
 .am-list { display: flex; flex-direction: column; gap: 6px; }
 .am-friends { gap: 8px; }
+/* colonne étroite (onglet du profil) : les boutons passent sous le nom plutôt que de le couper */
+.am-friend { flex-wrap: wrap; row-gap: 4px; }
+.am-friend .am-who { flex: 1 1 260px; }
+.am-friend .am-acts { margin-left: auto; }
 .am-empty { padding: 6px 2px; line-height: 1.6; }
 .am-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: var(--r-box); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); min-width: 0; transition: border-color var(--dur-rapide); }
 .am-row:hover { border-color: rgba(255, 255, 255, 0.2); }
@@ -1942,7 +1933,7 @@ body[data-route='amis'].card-open .views { pointer-events: none; }
 @media (max-width: 900px) {
   .am-grid { grid-template-columns: minmax(0, 1fr); }
   .am-grid > .am-main, .am-grid > .am-side { grid-column: auto; grid-row: auto; }
-  .am-side { position: static; display: contents; }
+  .am-side { display: contents; }
   .am-add { order: 1; }
   .am-in { order: 2; }
   .am-main { order: 3; }
@@ -1950,25 +1941,22 @@ body[data-route='amis'].card-open .views { pointer-events: none; }
   .am-in:not(.has) { order: 5; }
 }
 @media (max-width: 600px) {
-  .amis { padding-left: 14px; padding-right: 14px; }
-  .am-head h1 { font-size: 28px; }
   .am-card { padding: 14px 12px; border-radius: var(--r-box); }
   .am-add .am-input { font-size: 16px; } /* (iOS : pas de zoom à la saisie) */
   /* le nom et l'activité sur toute la largeur, les boutons dessous (à droite) */
   .am-friend { flex-wrap: wrap; row-gap: 4px; }
   .am-friend .am-who { flex-basis: 100%; }
   .am-friend .am-acts { margin-left: auto; }
-  .am-friend .am-acts .btn-ghost { padding: 0 12px; }
+  .am-friend .am-acts { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  .am-friend .am-acts .btn-ghost { padding: 0 8px; font-size: 11px; letter-spacing: 0.04em; }
   .am-req .am-who { flex-basis: 100%; }
   .am-req .am-acts { margin-left: auto; }
 }
 @media (min-width: 1200px) {
-  .am-head h1 { font-size: 40px; }
 }
 /* icône « Amis » de l'en-tête (à côté de l'avatar) + pastille des demandes reçues */
 .me .icon.fr-link { position: relative; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ink-2); text-decoration: none; transition: background-color var(--dur-rapide), transform var(--dur-rapide), color var(--dur-rapide); }
 .me .icon.fr-link:hover, .me .icon.fr-link.ready { color: var(--rose-l); }
-body[data-route='amis'] .me .icon.fr-link { color: var(--ink); box-shadow: 0 0 0 2px var(--rose); }
 .fr-n { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-ctl); background: var(--rose); color: #000000; font: 700 12px/16px var(--mono); text-align: center; box-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
 @media (max-width: 860px), (pointer: coarse) {
   .me .icon.fr-link { width: 40px; height: 40px; }
@@ -2045,7 +2033,6 @@ body[data-route='amis'] .me .icon.fr-link { color: var(--ink); box-shadow: 0 0 0
   .pf-ava-wrap .pf-ava { width: 64px; height: 64px; border-width: 3px; font-size: 26px; }
   .pf-ava-wrap.frame-mythic::before { top: -3px; width: 70px; height: 70px; margin-left: -35px; }
   .pf-id { flex: 1; gap: 2px; padding-bottom: 0; }
-  .pf-eyebrow { display: none; }
   .pf-id h1 { font-size: 23px; line-height: 1.1; }
   .pf-tline { flex-wrap: nowrap; overflow: hidden; gap: 4px; }
   .pf-tline .pf-title { flex: none; padding: 2px 8px; font-size: 12px; letter-spacing: 0.1em; }
@@ -2703,17 +2690,17 @@ html, body { letter-spacing: 0.01em; }
 /* (11/11) plus d'Atsuka Montreal nulle part (décision de Tom) : gros titres en Bold Frame grasse (Bold Frame Two) */
 .logo { font: 800 20px/1 var(--title); letter-spacing: 0.1em; }
 .logo span { font-weight: 600; letter-spacing: 0.34em; }
-.rk-head h1, .sc-head h1, .am-head h1, .sg-head h1 { font: 800 31px/1.08 var(--title); font-style: normal; letter-spacing: 0.015em; text-wrap: balance; }
+.rk-head h1, .sc-head h1, .sg-head h1 { font: 800 31px/1.08 var(--title); font-style: normal; letter-spacing: 0.015em; text-wrap: balance; }
 .pf-id h1 { font-family: var(--title); font-weight: 800; font-style: normal; letter-spacing: 0.02em; }
 .tr-sec-h, .trades > .ob .ob-intro h3 { font: 800 25px/1.1 var(--title); font-style: normal; letter-spacing: 0.015em; }
 .gm-verdict b { font: 800 22px/1.15 var(--title); letter-spacing: 0.02em; }
 .mv-name { font-family: var(--title) !important; font-style: normal !important; font-weight: 800 !important; letter-spacing: 0.03em !important; }
 /* Bold Frame : libellés en capitales (graisse One) bien espacés, titres secondaires en Two */
-.kicker, .pf-eyebrow { font-weight: 600; letter-spacing: 0.34em; }
+.kicker { font-weight: 600; letter-spacing: 0.34em; }
 h2, h3 { font-weight: 700; }
 .topbar nav a { font-weight: 600; letter-spacing: 0.14em; }
 @media (max-width: 640px) {
-  .rk-head h1, .sc-head h1, .am-head h1, .sg-head h1 { font-size: 24px; }
+  .rk-head h1, .sc-head h1, .sg-head h1 { font-size: 24px; }
   .pf-id h1 { font-size: 22px; }
   .tr-sec-h, .trades > .ob .ob-intro h3 { font-size: 20px; }
   .logo { font-size: 18px; }
@@ -2733,7 +2720,6 @@ a.btn-ghost, a.btn-primary { text-decoration: none; display: inline-flex; align-
 a.btn-ghost, a.btn-ghost:visited { color: var(--ink); }
 /* (07/11) lien déjà visité : le texte restait « inherit » (blanc) sur le bouton blanc → invisible (Proposer un échange) */
 a.btn-primary, a.btn-primary:visited { color: #000000; }
-.pf-amis-go { min-height: 40px; padding: 0 18px; }
 .al-fam-u { font-style: normal; color: var(--ink-3); display: none; }
 @media (max-width: 600px) {
   .album.fam .al-fam-n { display: none; }
@@ -2908,7 +2894,7 @@ a.btn-primary, a.btn-primary:visited { color: #000000; }
 .hud-skip .skip-all.armed { color: #fff; border-color: var(--err); }
 
 /* pages : aplat noir (plus de voile dégradé) */
-.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos, .amis { background: rgba(0, 0, 0, 0.94); }
+.collection, .trades, .profile, .ranking, .succes, .suggestions, .infos { background: rgba(0, 0, 0, 0.94); }
 @media (max-width: 720px) { .tabs, .subs { background: #000; } .tr-side { background: #000; } }
 .collection .seg.ovf, .lb-boards.ovf, .pf-tabs.ovf { -webkit-mask-image: none; mask-image: none; }
 
@@ -3498,10 +3484,6 @@ a.pf-key.k-ach:hover { border-color: var(--c); transform: translateY(-1px); }
 
 
 /* onglet Amis : une rangée légère */
-.pf-friends-sec .pf-sec-t { align-items: center; }
-.pf-friends-sec .pf-sec-t h2 { font-size: 20px; }
-.pf-friends-sec .pf-amis-go { min-height: 34px; padding: 0 14px; font-size: 12px; }
-.pf-friends-sec .pf-tools { margin-left: auto; }
 .pf-case-sec .pf-auto:not(:empty)::before { content: '· '; }
 
 /* — VITRINE : édition — */
@@ -3514,7 +3496,7 @@ a.pf-key.k-ach:hover { border-color: var(--c); transform: translateY(-1px); }
 /* collée sous l'en-tête du site : `top` se compte depuis le bord du CONTENU de la page qui défile (après son padding,
    qui contient déjà la hauteur de l'en-tête) → on remonte du reste du padding pour ne rien laisser voir au-dessus */
 .pf-case-sec.editing .pf-tray { position: sticky; top: -18px; z-index: 6; margin: 0 -10px; padding: 18px 10px 12px; background: #000; border-bottom: 1px solid var(--line); box-shadow: 0 18px 24px -18px #000; }
-.profile.pf-editing .pf-keys, .profile.pf-editing .pf-friends-sec, .profile.pf-editing .pf-account, .profile.pf-editing .pf-tabs, .profile.pf-editing .pf-cosm { display: none !important; }
+.profile.pf-editing .pf-keys, .profile.pf-editing .p-amis, .profile.pf-editing .pf-account, .profile.pf-editing .pf-tabs, .profile.pf-editing .pf-cosm { display: none !important; }
 .pf-case-sec.editing .pf-case { --slot: min(104px, calc((100vw - 120px) / 6)); grid-template-columns: repeat(6, minmax(0, var(--slot))); gap: 10px; padding: 10px 14px 16px; }
 .pf-case.editing .pf-slot, .pf-case-sec.editing .pf-slot { animation: none; }
 .pf-slot { position: relative; }
@@ -3567,9 +3549,6 @@ body.pf-dragging, body.pf-dragging * { cursor: grabbing !important; -webkit-user
   .pf-key { padding: 10px 10px 11px; border-radius: var(--r-box); }
   .pf-k-l { letter-spacing: 0.04em; }
   .pf-k-v { font-size: 24px; }
-  .pf-friends { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px 2px; }
-  .pf-friends::-webkit-scrollbar { display: none; }
-  .pf-friend { flex: none; }
   /* édition : vitrine 6 × 2 compacte (collée en haut), collection 4 par rangée */
   .pf-case-sec.editing .pf-tray { top: -8px; margin: 0 -12px; padding: 8px 12px 10px; gap: 6px; }
   .pf-case-sec.editing .pf-case { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 6px 6px 10px; }

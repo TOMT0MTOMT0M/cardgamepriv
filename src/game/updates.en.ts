@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '👥 Friends and referrals in your profile', tag: 'amélioré',
+        points: [
+          '👥 The Friends page is now the “Friends” tab of your profile: referral link, adding a friend, incoming requests and your list, all in one place. Incoming requests show on the tab.',
+          '🧹 Profile: the “Leaderboard” tab (already in the menu) and the “My profile” line are gone.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🌈 More 6★ in boosters', tag: 'amélioré',
         points: [
           '🌈 A 6★ in about 1 booster in 45, pity included (was 1 in 61). Pity stays at 100 and your counter is kept. Other stars barely change.',

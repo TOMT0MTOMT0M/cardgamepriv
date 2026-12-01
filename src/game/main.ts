@@ -667,12 +667,10 @@ function syncMissionBadge() {
 }
 backend.onChange(syncMissionBadge);
 /**
- * AMIS : onglet de la navigation (récap retours live 02, §10 : « nouvel onglet AMIS » — liste d'amis + parrainage),
- * pastille du nombre de demandes reçues ; petit message quand une
- * demande arrive ou qu'un joueur accepte la mienne (sauf si on est déjà sur la page Amis).
+ * AMIS : onglet Amis du profil (liste d'amis + parrainage), pastille du nombre de demandes reçues ; petit message quand une
+ * demande arrive ou qu'un joueur accepte la mienne (sauf si on est déjà sur l'onglet Amis).
  */
 function syncFriendLink() {
-  // (retours live 02, §10) AMIS est désormais un ONGLET de la navigation (amis + parrainage) : la pastille y est
   // (30/11) l'onglet Amis vit dans le profil : la pastille des demandes reçues passe sur l'avatar
   const a = meEl.querySelector<HTMLElement>('.user');
   const so = backend.state.social;
@@ -699,7 +697,7 @@ backend.onChange((st) => {
   syncFriendLink();
   const prev = friendSeen;
   friendSeen = { inc: new Set(so.incoming.map((r) => r.id)), out: new Map(so.outgoing.map((r) => [r.userId, r.name])), friends: new Set(so.friends.map((f) => f.userId)) };
-  if (!prev || currentRoute === 'amis') return;
+  if (!prev || location.hash === '#/profil/amis') return;
   const fresh = so.incoming.find((r) => !prev.inc.has(r.id));
   if (fresh) toast(tr('hdr.friendAsks', { name: fresh.name }), 'info');
   for (const [userId, name] of prev.out) if (friendSeen.friends.has(userId) && !prev.friends.has(userId)) toast(tr('hdr.friendAccepted', { name }), 'ok');
@@ -974,7 +972,7 @@ function updateTitle() {
   if (document.title !== title) document.title = title;
 }
 /** Titre de l'onglet du navigateur selon la page (fr.ts / en.ts : `title.*`). */
-const TITLE_PAGES = new Set(['evenement', 'abonnement', 'collection', 'echanges', 'amis', 'profil', 'jeux', 'classement', 'succes', 'suggestions', 'maj', 'tuto']);
+const TITLE_PAGES = new Set(['evenement', 'abonnement', 'collection', 'echanges', 'profil', 'jeux', 'classement', 'succes', 'suggestions', 'maj', 'tuto']);
 const pageTitle = (r: string) => tr((TITLE_PAGES.has(r) ? `title.${r}` : 'title.shop') as MsgKey);
 
 /** Page du jeu : son élément et ses entrées / sorties (route()). */
@@ -1074,7 +1072,6 @@ function slideGl(shift: number, entering: boolean) {
 const PAGE_MODULES = {
   collection: () => import('./views/collection'),
   echanges: () => import('./views/trades'),
-  amis: () => import('./views/friends'),
   profil: () => import('./views/profile'),
   jeux: () => import('./views/games'),
   classement: () => import('./views/ranking'),
@@ -1167,7 +1164,6 @@ async function boot() {
   const makePage: { [K in PageKey]: (m: Awaited<ReturnType<(typeof PAGE_MODULES)[K]>>) => View } = {
     collection: (m) => m.createCollectionView(backend, shell, getViewer),
     echanges: (m) => m.createTradesView(backend, shell, getViewer),
-    amis: (m) => m.createFriendsView(backend, shell),
     profil: (m) =>
       m.createProfileView(backend, shell, getViewer, () => {
         void backend.logout().then(() => (location.hash = '#/'));
@@ -1257,8 +1253,9 @@ async function boot() {
     routed = true;
     // anciennes adresses de l'espace Jeux (retours live 02, lot P) : la forge est dans la collection, les succès et les
     // primes de complétion dans la page Succès
+    // (v3.0.15) la page Amis est l'onglet Amis du profil (notifications et anciens liens : #/amis)
     // (v2.1.40) contrats retirés le 01/12 0 h (Paris), page supprimée en V3 : leurs deux adresses mènent à la Forge
-    const moved = r === 'jeux' ? ({ forge: '#/collection/forge', primes: '#/succes/primes', succes: '#/succes' } as Record<string, string>)[sub ?? ''] : r === 'contrats' || (r === 'collection' && sub === 'contrats') ? '#/collection/forge' : undefined;
+    const moved = r === 'jeux' ? ({ forge: '#/collection/forge', primes: '#/succes/primes', succes: '#/succes' } as Record<string, string>)[sub ?? ''] : r === 'amis' ? '#/profil/amis' : r === 'contrats' || (r === 'collection' && sub === 'contrats') ? '#/collection/forge' : undefined;
     if (moved) return void location.replace(moved);
     const key = r in views || isPage(r) ? r : '';
     if (shop.busy() && key !== '') {
@@ -1299,7 +1296,7 @@ async function boot() {
       }
     }
     // (V2 fluidité, lot 5) la liste du club n'est suivie en temps réel que sur les pages qui l'affichent
-    backend.watchMembers?.(key === 'jeux' || key === 'echanges' || key === 'amis' || key === 'profil' || key === 'classement');
+    backend.watchMembers?.(key === 'jeux' || key === 'echanges' || key === 'profil' || key === 'classement');
     document.body.dataset.route = key || 'shop';
     currentRoute = key;
     updateTitle();
