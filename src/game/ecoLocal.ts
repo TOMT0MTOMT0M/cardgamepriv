@@ -284,10 +284,9 @@ export function createLocalEco(host: LocalEcoHost) {
     const r = round();
     potOf(r);
     const number = forced ?? drawNumber(Math.random);
-    // (23/11) numéro exact d'abord, sinon pot de secours à la couleur
-    const win = rouletteWinner(r.bets, number, (b) => b.coins + cardsValue(b.cards));
-    const bet = win?.bet;
-    const bonus = rouletteBonus(win, number, r.pot.coins); // (01/12) pièces doublées
+    // (v3.0.13) le numéro exact, et lui seul
+    const bet = rouletteWinner(r.bets, number);
+    const bonus = rouletteBonus(bet, number, r.pot.coins); // (01/12) pièces doublées
     if (bet) {
       giveAll(bet.userId, r.pot.cards);
       if (bet.userId === ME) {
@@ -296,7 +295,7 @@ export function createLocalEco(host: LocalEcoHost) {
       }
       host.feed(fm('f.roulette', { number, name: bet.name, coins: r.pot.coins + bonus, cards: r.pot.cards.reduce((a, c) => a + c.count, 0), value: r.pot.value + bonus }));
     }
-    d().past.unshift({ id: r.id, day: r.day, result: { number, potValue: r.pot.value + bonus, ...(bet ? { winnerId: bet.userId, winnerName: bet.name, ...(win?.byColor ? { byColor: true } : {}) } : {}) }, drawnAt: Date.now(), bets: r.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers, ...(b.color ? { color: b.color } : {}) })) });
+    d().past.unshift({ id: r.id, day: r.day, result: { number, potValue: r.pot.value + bonus, ...(bet ? { winnerId: bet.userId, winnerName: bet.name } : {}) }, drawnAt: Date.now(), bets: r.bets.map((b) => ({ userId: b.userId, name: b.name, numbers: b.numbers, ...(b.color ? { color: b.color } : {}) })) });
     d().past.length = Math.min(d().past.length, 10);
     newRound(bet ? 0 : r.pot.coins, bet ? [] : r.pot.cards);
   }

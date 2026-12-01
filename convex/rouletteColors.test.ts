@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 /**
- * Roulette : couleurs (20/11) et couleur sur ses numéros à double prix, pot de secours (23/11 — convex/games.ts,
+ * Roulette : couleurs (20/11) et couleur sur ses numéros à double prix (23/11, sans pot de secours depuis la v3.0.13 — convex/games.ts,
  * règles : src/core/games.ts).
  */
 import { convexTest } from 'convex-test';
@@ -45,24 +45,20 @@ describe('règles pures', () => {
     for (const [n, c] of [[5, 'black'], [5, 'green'], [4, 'red'], [36, 'black'], [36, 'red']] as const) expect(betProblem([n], { coins: 2000, cards: [] }, none, 0, c), `${n} ${c}`).toMatch(/couleur est celle de ta case/);
     expect(betProblem([36], { coins: 1000, cards: [] }, none, 0)).toBeNull();
   });
-  test('gagnant : numéro exact d’abord, sinon la couleur sortie (la plus grosse mise, puis la première)', () => {
-    const v = (b: { coins: number }) => b.coins;
+  test('(v3.0.13) gagnant : le numéro exact, et lui seul ; la couleur ne fait jamais gagner seule', () => {
     const bets = [
-      { name: 'a', numbers: [2], coins: 600, color: 'red' },
-      { name: 'b', numbers: [4], coins: 1200, color: 'red' },
-      { name: 'c', numbers: [7], coins: 600, color: 'red' },
-      { name: 'd', numbers: [9], coins: 300 },
+      { name: 'a', numbers: [7], coins: 2000, color: 'red' },
+      { name: 'b', numbers: [4], coins: 2000, color: 'black' },
+      { name: 'c', numbers: [9], coins: 1000 },
     ];
-    expect(rouletteWinner(bets, 9, v)).toEqual({ bet: bets[3], byColor: false });
-    expect(rouletteWinner(bets, 11, v)).toEqual({ bet: bets[1], byColor: true });
-    expect(rouletteWinner(bets.filter((b) => b.name !== 'b'), 11, v)?.bet.name).toBe('a');
-    expect(rouletteWinner(bets, 12, v)).toBeNull();
-    expect(rouletteWinner(bets, 36, v)).toBeNull();
+    expect(rouletteWinner(bets, 9)).toBe(bets[2]);
+    expect(rouletteWinner(bets, 7)).toBe(bets[0]);
+    for (const n of [11, 12, 36]) expect(rouletteWinner(bets, n), String(n)).toBeNull();
   });
 });
 
 describe('couleur sur ses numéros', () => {
-  test('pot de secours : personne n’a le numéro, la couleur rafle le pot', async () => {
+  test('(v3.0.13) personne n’a le numéro : le pot est reporté, même si la couleur sort', async () => {
     const { t, u } = await setup();
     await t.mutation(internal.games.rouletteTick, {});
     await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [4], stake: { coins: 1000, cards: [] }, color: 'black' })).rejects.toThrow(/2000 pièces/);
@@ -72,13 +68,13 @@ describe('couleur sur ses numéros', () => {
     let r = (await t.query(api.games.roulette, {}))!;
     expect(r.round!.pot.coins).toBe(3000);
     expect(r.round!.bets.map((b) => b.color ?? null)).toEqual(['black', null]);
-    // le 12 (noir) sort : personne ne l'a, Alice avait le noir → le pot est à elle
+    // le 12 (noir) sort : personne ne l'a, le noir d'Alice ne gagne rien
     await t.mutation(internal.games.forceDraw, { number: 12 });
-    expect(await coins(t, u.alice.userId)).toBe(5000);
+    expect(await coins(t, u.alice.userId)).toBe(2000);
     expect(await coins(t, u.bob.userId)).toBe(3000);
     r = (await t.query(api.games.roulette, {}))!;
-    expect(r.past[0].result).toMatchObject({ number: 12, winnerName: 'alice', byColor: true });
-    expect(r.round!.carriedCoins).toBe(0);
+    expect(r.past[0].result?.winnerName).toBeUndefined();
+    expect(r.round!.carriedCoins).toBe(3000);
   });
 
   test('le numéro exact passe avant la couleur ; mauvaise couleur : le pot est reporté', async () => {
@@ -117,8 +113,8 @@ describe('couleur sur ses numéros', () => {
     expect(await play(36, 'green', 36)).toMatchObject({ coins: 8000, more: 3000 });
     // pot de 2 000 : 3 000 + 2 000
     expect(await play(5, undefined, 5)).toMatchObject({ coins: 5000, more: 0 });
-    // gagné par la couleur seule : 2 000 + 3 000
-    expect(await play(5, 'red', 11)).toMatchObject({ coins: 5000, more: 0 });
+    // la couleur seule ne gagne rien : pot de 3 000 reporté
+    expect(await play(5, 'red', 11)).toMatchObject({ coins: 2000, more: 0, carried: 3000 });
   });
 
   test('anciennes mises couleur (staging) : rendues au tirage', async () => {

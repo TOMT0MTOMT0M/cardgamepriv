@@ -42,6 +42,15 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🎯 Pity à 100, roulette plus simple', tag: 'amélioré',
+        points: [
+          '🎯 Pity 6★ : 100 boosters au lieu de 200. Ton compteur est gardé.',
+          '⚖️ En échange, une 6★ tombe un peu moins souvent avant la pity : en moyenne, toujours environ 1 booster sur 60.',
+          '🎰 Roulette : la couleur de ta case double les pièces du pot si ton numéro sort, rien d’autre. Si personne n’a le numéro, le pot est reporté.',
+          '🔒 Connexion mieux protégée, et bandeau de l’onglet Événement réparé.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🃏 Cartes en grand plus lisibles, échanges plus clairs', tag: 'amélioré',
         points: [
           '🃏 Une carte ouverte en grand ne montre plus que son nom, ses étoiles et quelques gros boutons. Album, date, protection, classeur, couverture : tout est dans « Plus ».',

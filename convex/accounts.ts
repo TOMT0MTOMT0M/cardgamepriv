@@ -51,6 +51,8 @@ export const pwAttempt = internalMutation({
     if (!u) throw new ConvexError(fe('accounts.5'));
     if (u.bannedAt) throw new ConvexError(fe('accounts.3'));
     const now = Date.now();
+    // (v3.0.13) verrou revérifié ici : l'action l'a lu avant l'essai, des essais simultanés passaient tous à côté
+    if ((u.pwLockUntil ?? 0) > now) return { token: null, locked: true };
     if (!ok) {
       const fails = (u.pwFails ?? 0) + 1;
       await ctx.db.patch(userId, fails >= MAX_FAILS ? { pwFails: 0, pwLockUntil: now + LOCK_MS } : { pwFails: fails });
