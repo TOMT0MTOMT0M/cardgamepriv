@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🦊 Invisible cards on Firefox', tag: 'corrigé',
+        points: [
+          '🦊 On Firefox, the front of some cards did not show: fixed.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🎵 The right hit for 6★ artists', tag: 'amélioré',
         points: [
           '🎵 68 6★ artists now play a bigger hit: The Weeknd (Blinding Lights), Eminem (The Real Slim Shady), Michael Jackson (Billie Jean), Francis Cabrel (La corrida), Vianney (Je m’en vais)… Sinatra, Tupac, Johnny Cash, Niska and three others had a silent card: they now have their music.',
