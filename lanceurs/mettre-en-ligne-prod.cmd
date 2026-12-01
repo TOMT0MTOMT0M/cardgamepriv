@@ -62,6 +62,10 @@ call node scripts/r2-sync.mjs --dist >> "%LOG%" 2>&1 || goto :err
 echo [5/5] Cloudflare Pages...
 echo [5/5] wrangler pages deploy >> "%LOG%"
 call npx --yes wrangler pages deploy dist --project-name=cardgamepriv --branch=master --commit-dirty=true >> "%LOG%" 2>&1 || goto :err
+rem (01/12) classement : toutes les lignes recalculees (sinon un nouveau champ n'existe que pour les joueurs actifs pendant
+rem 24 h) ; un echec n'arrete pas la mise en ligne, le cron rattrape
+echo [classement] >> "%LOG%"
+call npx convex run profiles:markLeader >> "%LOG%" 2>&1
 rem (26/11) previent l'autre (Tom ou Hugo) en MP par le bot Discord ; un echec n'arrete pas la mise en ligne
 call node scripts/prevenir-equipe.mjs >> "%LOG%" 2>&1
 echo === OK === >> "%LOG%"
