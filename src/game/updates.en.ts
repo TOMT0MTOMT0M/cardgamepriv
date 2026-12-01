@@ -6,6 +6,14 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '1 Dec', title: '🎵 The right hit for 6★ artists', tag: 'amélioré',
+        points: [
+          '🎵 68 6★ artists now play a bigger hit: The Weeknd (Blinding Lights), Eminem (The Real Slim Shady), Michael Jackson (Billie Jean), Francis Cabrel (La corrida), Vianney (Je m’en vais)… Sinatra, Tupac, Johnny Cash, Niska and three others had a silent card: they now have their music.',
+          '🎵 6★ singles: the original version replaces the covers (Still D.R.E., Snow, Waka Waka, Sweet Dreams, Can You Feel My Heart, Titanium, Crazy in Love, Je te donne); “Je serai (ta meilleure amie)” has its preview.',
+          '📚 James Joyce, a writer, moves from World Music to Actors.',
+        ],
+      },
+      {
         date: '1 Dec', title: '👥 Friends and referrals in your profile', tag: 'amélioré',
         points: [
           '👥 The Friends page is now the “Friends” tab of your profile: referral link, adding a friend, incoming requests and your list, all in one place. Incoming requests show on the tab.',

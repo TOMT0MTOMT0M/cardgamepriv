@@ -42,6 +42,14 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '1er déc.', title: '🎵 Le bon tube pour les artistes 6★', tag: 'amélioré',
+        points: [
+          '🎵 68 artistes 6★ jouent maintenant un plus gros titre : The Weeknd (Blinding Lights), Eminem (The Real Slim Shady), Michael Jackson (Billie Jean), Francis Cabrel (La corrida), Vianney (Je m’en vais)… Sinatra, Tupac, Johnny Cash, Niska et trois autres avaient une carte muette : ils ont leur musique.',
+          '🎵 Singles 6★ : la version originale remplace les reprises (Still D.R.E., Snow, Waka Waka, Sweet Dreams, Can You Feel My Heart, Titanium, Crazy in Love, Je te donne) ; « Je serai (ta meilleure amie) » a son extrait.',
+          '📚 James Joyce, écrivain, quitte Musique Monde pour Acteurs.',
+        ],
+      },
+      {
         date: '1er déc.', title: '👥 Amis et parrainage dans ton profil', tag: 'amélioré',
         points: [
           '👥 La page Amis est maintenant l’onglet « Amis » de ton profil : lien de parrainage, ajout d’un ami, demandes reçues et liste, tout au même endroit. Les demandes reçues s’affichent sur l’onglet.',
