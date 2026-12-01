@@ -6,8 +6,9 @@ import type { Shell } from '../shell';
 import type { ViewerScene } from '../scenes/viewer';
 import { ALL_THEMES, BEBOU_PACK, SUBTHEMES, catalogEntry, numberingSize, subthemeById, subthemeViews, themeById, type CatalogEntry, type SubTheme, type SubthemeView, type ThemeInfo } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
-import { SEEN_KEY, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, imageReportButton, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
-import { gestureButtons, panelStrip, showCardPanel } from './cardPanel';
+import { SEEN_KEY, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { myTradeState, showCardPanel } from './cardPanel';
+import { moreButton, replayButton, reportAct, type MoreAct } from './cardMore';
 import { cardQuery, type CardQuery } from '../../core/cardSearch';
 import { preloadOwned, preloadThumbs } from '../preload';
 import { haptics } from '../../core/haptics';
@@ -262,7 +263,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     <button class="to-top" aria-label="${tr('coll.backTop')}" title="${tr('coll.backTop')}" hidden>↑</button>
     <div class="viewer-ui" hidden><button class="close" aria-label="${tr('common.close')}">✕</button>
       <button class="nav prev" aria-label="${tr('coll.prev')}">‹</button><button class="nav next" aria-label="${tr('coll.next')}">›</button>
-      <div class="v-info"></div><div class="v-actions"></div><div class="v-pos"></div><div class="v-hint">${tr('shop.spinHint')}</div>
+      <div class="v-info"></div><div class="v-actions"></div><div class="v-pos"></div>
       <div class="binder-pick" hidden></div></div>`;
   const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const tabs = q('.tabs');
@@ -2222,41 +2223,69 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   });
   bindersView.addEventListener('click', (ev) => clickTile(ev, 'binder'));
 
+  /**
+   * (v3.0.12, retour de Hugo) sous la carte : « Chez les joueurs » et « Plus » (« Rejouer » en plus pour une 6★ à scène).
+   * Album, exemplaires, date, protéger, classeur, couverture et signalement sont dans « Plus » (views/cardMore.ts).
+   */
   function renderActions(b: { id: string; r: RarityId }) {
+    const players = h('button', 'va', tr('cp.playersH'));
+    players.addEventListener('click', () => showCardPanel(backend, b.id));
+    vActions.replaceChildren(...replayButton(b.id), players, moreButton(b.id, b.r, () => moreSheet(b)));
+  }
+  function moreSheet(b: { id: string; r: RarityId }) {
     const e = catalogEntry(b.id);
     const have = owned().get(b.id);
     const st = e ? subthemeById(e.subthemeId) : null;
+    const album = st && !e?.themeId.startsWith('bebous') ? st : null;
+    const me = myTradeState(backend, b.id, b.r);
     const isCover = !!st && backend.state.covers[st.id] === b.id;
     const inBinders = backend.state.binders.filter((x) => x.cards.some((c) => c.cardId === b.id && c.rarity === b.r)).length;
-    // (refonte des échanges 11/11, views/cardPanel.ts) : « chez les joueurs » en une ligne sous la carte, et DEUX gestes
-    // d'échange seulement — Je la veux · Protéger (les doublons sont proposés par défaut). Plus de « Échanger »,
-    // « Chercher un propriétaire » ni « Proposer sur le tableau » : la fiche (›) porte Demander / Acheter / Proposer.
-    vActions.innerHTML = `
-      <button class="va va-binder${inBinders ? ' on' : ''}" title="${tr('coll.toBinder')}" aria-label="${tr('coll.toBinderX', { x: inBinders ? tr('coll.alreadyIn', { n: inBinders }) : '' })}">▤ <span>${inBinders ? `Classeur ×${inBinders}` : '+ Classeur'}</span></button>
-      ${st && !e?.themeId.startsWith('bebous') ? `<button class="va va-cover${isCover ? ' on' : ''}" title="${isCover ? tr('coll.coverStop') : tr('coll.albumCoverMake', { name: esc(st.label) })}" aria-label="${isCover ? tr('coll.albumCoverOff', { name: esc(st.label) }) : tr('coll.albumCoverMake', { name: esc(st.label) })}" aria-pressed="${isCover}">📌 <span>${isCover ? 'Couverture ✓' : tr('coll.cover')}</span></button>` : ''}
-      ${st && st.cards.length && !e?.themeId.startsWith('bebous') && !(mode === 'grid' && subId === st.id) ? `<button class="va va-album" title="${tr('coll.openAlbum', { name: esc(st.label) })}">▦ <span>${tr('coll.seeAlbum')}</span></button>` : ''}
-      ${have?.firstPulledAt ? `<span class="va-date">${tr('coll.gotOn', { date: fmtDate(have.firstPulledAt) })}</span>` : ''}`;
-    // (07/11) signalement d'image en un geste (ui.ts imageReportButton) — avant la date d'obtention
-    const vaDate = vActions.querySelector('.va-date');
-    if (vaDate) vaDate.before(imageReportButton(backend, b.id, 'collection/carte'));
-    else vActions.append(imageReportButton(backend, b.id, 'collection/carte'));
-    vActions.prepend(panelStrip(backend, b.id, b.r), ...gestureButtons(backend, b.id, b.r, 'va', () => renderActions(b)));
-    vActions.querySelector('.va-binder')!.addEventListener('click', () => showBinderPick(b));
-    vActions.querySelector('.va-album')?.addEventListener('click', () => {
-      if (!st) return;
-      closeViewer();
-      openAlbum(st.id);
-    });
-    vActions.querySelector('.va-cover')?.addEventListener('click', async () => {
-      if (!st) return;
+    const guard = async (p: Promise<unknown>, ok?: string) => {
       try {
-        await backend.setSubthemeCover(st.id, isCover ? undefined : b.id);
-        toast(isCover ? tr('coll.albumCoverAuto', { name: st.label }) : tr('coll.albumCoverIs', { card: e?.name ?? '', name: st.label }), 'ok');
-        renderActions(b);
+        await p;
+        if (ok) toast(ok, 'ok');
       } catch (err) {
         toast(errMsg(err), 'err');
       }
-    });
+    };
+    const facts: Array<[string, string]> = [];
+    if (st) facts.push([tr('card.album'), `${st.label} · ${e!.num}/${numberingSize(st)}`]);
+    if (have) {
+      facts.push([tr('card.copies'), fmtN(have.count)], [tr('card.print'), `n°${fmtN(have.bestMintNumber)}`]);
+      if (have.firstPulledAt) facts.push([tr('card.gotOn'), fmtDate(have.firstPulledAt)]);
+    }
+    const acts: MoreAct[] = [];
+    if (me.count && !me.secret)
+      acts.push({
+        label: me.isProtected ? tr('cp.protected') : tr('cp.protect'),
+        on: me.isProtected,
+        run: () => guard(backend.setTradeProtect(b.id, !me.isProtected), me.isProtected ? tr('cp.unprotectedToast') : tr('cp.protectedToast')),
+      });
+    // (une envie posée avant d'avoir la carte se retire ici ; on n'en pose plus sur une carte possédée)
+    if (backend.state.wishlist.includes(b.id)) acts.push({ label: tr('cp.unwish'), run: () => guard(backend.toggleWish(b.id)) });
+    acts.push({ label: tr('card.binder'), value: inBinders ? `×${inBinders}` : undefined, leave: true, run: () => showBinderPick(b) });
+    if (album) {
+      acts.push({
+        label: isCover ? tr('coll.coverStop') : tr('card.cover'),
+        on: isCover,
+        run: () =>
+          guard(
+            backend.setSubthemeCover(album.id, isCover ? undefined : b.id),
+            isCover ? tr('coll.albumCoverAuto', { name: album.label }) : tr('coll.albumCoverIs', { card: e?.name ?? '', name: album.label }),
+          ),
+      });
+      if (album.cards.length && !(mode === 'grid' && subId === album.id))
+        acts.push({
+          label: tr('coll.seeAlbum'),
+          leave: true,
+          run: () => {
+            closeViewer();
+            openAlbum(album.id);
+          },
+        });
+    }
+    acts.push(reportAct(backend, b.id, 'collection/carte'));
+    return { facts, acts };
   }
   function showBinderPick(b: { id: string; r: RarityId }) {
     const list = backend.state.binders;
@@ -2309,7 +2338,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     openedAt = performance.now();
     const e = catalogEntry(b.id);
     const have = owned().get(b.id);
-    const st = e ? subthemeById(e.subthemeId) : null;
     const first = !open && !dir;
     if (!open) {
       document.body.classList.add('card-open');
@@ -2323,14 +2351,10 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     vInfo.className = `v-info r-${b.r}${dir ? ' swap' : ''}`;
     vInfo.style.setProperty('--ra', rarity(b.r).accentHex);
     const by = e?.artist;
-    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? b.id)}</div>${by ? `<div class="ci-by">${esc(by)}</div>` : ''}<div class="ci-meta">${starsHtml(b.r)} <span class="ci-r" style="color:${rarity(b.r).accentHex}">${rarity(b.r).label}</span></div>
-      <div class="ci-sub">${st ? `${esc(st.label)} ${String(e!.num).padStart(3, '0')}/${numberingSize(st)} · ` : ''}${have ? tr('coll.copies', { copies: plural(have.count, 'exemplaire'), best: have.count > 1 ? tr('coll.best') : '', n: fmtN(have.bestMintNumber) }) : ''}</div>`;
+    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? b.id)}</div>${by ? `<div class="ci-by">${esc(by)}</div>` : ''}<div class="ci-meta">${starsHtml(b.r)}${have && have.count > 1 ? `<span class="ci-n">×${fmtN(have.count)}</span>` : ''}</div>`;
     renderActions(b);
     prevBtn.disabled = i <= 0;
     nextBtn.disabled = i >= browse.length - 1;
-    hintEl.textContent = matchMedia('(hover: hover)').matches
-      ? tr('coll.viewerMouse', { x: browse.length > 1 ? tr('coll.flip') : '' })
-      : browse.length > 1 ? tr('coll.viewerTouchRiffle') : tr('coll.viewerTouch');
     navPos.textContent = browse.length > 1 ? `${fmtN(i + 1)} / ${fmtN(browse.length)}` : '';
     const viewer = await getViewer();
     viewerRef = viewer;
@@ -2387,7 +2411,6 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const prevBtn = viewerUi.querySelector<HTMLButtonElement>('.nav.prev')!;
   const nextBtn = viewerUi.querySelector<HTMLButtonElement>('.nav.next')!;
   const navPos = viewerUi.querySelector<HTMLElement>('.v-pos')!;
-  const hintEl = viewerUi.querySelector<HTMLElement>('.v-hint')!;
   prevBtn.addEventListener('click', () => step(-1));
   nextBtn.addEventListener('click', () => step(1));
   /*

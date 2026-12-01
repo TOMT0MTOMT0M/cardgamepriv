@@ -21,7 +21,8 @@ import { markWildSeen } from '../wildEncounter';
 import { markDuelSeen } from '../duelEncounter';
 import type { WildExperiment } from '../../experiments/041-pokemon-wild/index';
 import { rarity } from '../../core/rarity';
-import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, toast, imageReportButton } from '../ui';
+import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, toast } from '../ui';
+import { moreButton, replayButton, reportAct } from './cardMore';
 import { createPackSheet, shopPacks, type SheetPack } from './packSheet';
 import { EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
 import '../evenements.css';
@@ -299,7 +300,7 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     <div class="summary" hidden></div>
     <div class="secret-continue" hidden><button class="btn-primary" data-t="common.continue">${tr('common.continue')}</button></div>
     <div class="secret-continue wild-continue" hidden><button class="btn-primary" data-t="common.continue">${tr('common.continue')}</button></div>
-    <div class="viewer-ui shop-viewer" hidden><button class="close" aria-label="${tr('common.close')}" data-t-aria="common.close">✕</button><div class="v-info"></div><div class="v-actions"></div><div class="v-hint" data-t="shop.spinHint">${tr('shop.spinHint')}</div></div>`;
+    <div class="viewer-ui shop-viewer" hidden><button class="close" aria-label="${tr('common.close')}" data-t-aria="common.close">✕</button><div class="v-info"></div><div class="v-actions"></div></div>`;
   const rowEl = el.querySelector<HTMLElement>('.packs-row')!;
   const hintEl = el.querySelector<HTMLElement>('.shop-hint')!;
   const banner = el.querySelector<HTMLElement>('.home-banner')!;
@@ -2117,11 +2118,18 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     }
     vi.className = `v-info r-${card.rarity}`;
     vi.style.setProperty('--ra', rr.accentHex);
-    vi.innerHTML = `${card.isNew ? '<div class="ci-new">' + tr('shop.newCaps') + '</div>' : ''}<div class="ci-name">${esc(card.cardName)}</div>${e?.artist ? `<div class="ci-by">${esc(e.artist)}</div>` : ''}<div class="ci-meta">${starsHtml(card.rarity)} <span class="ci-r" style="color:${rr.accentHex}">${rr.label}</span>${done}</div><div class="ci-sub">${tr('shop.cardSub2', { pre: st && e && !rr.secret ? `${esc(st.label)} ${String(e.num).padStart(3, '0')}/${numberingSize(st)} · ` : '', n: fmtN(card.mintNumber) })}</div>`;
-    const acts: HTMLElement[] = [imageReportButton(backend, card.cardId, 'ouverture/zoom')];
+    vi.innerHTML = `${card.isNew ? '<div class="ci-new">' + tr('shop.newCaps') + '</div>' : ''}<div class="ci-name">${esc(card.cardName)}</div>${e?.artist ? `<div class="ci-by">${esc(e.artist)}</div>` : ''}<div class="ci-meta">${starsHtml(card.rarity)}${done}</div>`;
+    const acts: HTMLElement[] = [
+      ...replayButton(card.cardId),
+      moreButton(card.cardId, card.rarity, () => {
+        const facts: Array<[string, string]> = st && e && !rr.secret ? [[tr('card.album'), `${st.label} · ${e.num}/${numberingSize(st)}`]] : [];
+        facts.push([tr('card.print'), `n°${fmtN(card.mintNumber)}`]);
+        return { facts, acts: [reportAct(backend, card.cardId, 'ouverture/zoom')] };
+      }),
+    ];
     // (v2.0.6) « Collection » : l'album exact de la carte, pour voir ce qu'il manque
     if (st && e && !rr.secret && st.themeId !== 'bebous') {
-      const b = h('button', 'va va-coll', `▦ <span>${tr('shop.toAlbum')}</span>`);
+      const b = h('button', 'va va-coll', `<span>${tr('shop.toAlbum')}</span>`);
       b.title = tr('shop.toAlbumT', { name: st.label });
       b.addEventListener('click', (ev) => {
         ev.stopPropagation();

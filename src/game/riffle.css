@@ -22,7 +22,7 @@
 .rf-layer { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity var(--dur-rapide) var(--ease-standard); pointer-events: none; }
 .rf-layer.on { opacity: 1; }
 .rf-layer[hidden] { display: none; }
-.viewer-ui.riffling .v-info, .viewer-ui.riffling .v-actions, .viewer-ui.riffling .v-hint { opacity: 0; transition: opacity var(--dur-rapide); }
+.viewer-ui.riffling .v-info, .viewer-ui.riffling .v-actions { opacity: 0; transition: opacity var(--dur-rapide); }
 
 .rf-pile { position: absolute; perspective: 900px; transform-style: preserve-3d; }
 .rf-pile i { display: block; font-style: normal; }

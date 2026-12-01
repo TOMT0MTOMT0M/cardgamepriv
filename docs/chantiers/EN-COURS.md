@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 01/12/2026 (Hugo : **v3.0.10 EN LIGNE** à 1 h 28, code `1d8e303`, master `f490607` ; roulette : pièces doublées prêtes, pas publiées ; avant : v3.0.8 et v3.0.9, dernier code `f8ba755`, master `6f2732f` ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 01/12/2026 (Hugo : **v3.0.10 et v3.0.11 EN LIGNE** à 1 h 28 et 1 h 36, dernier code `f476467`, master `39e9e83` ; avant : v3.0.8 et v3.0.9, dernier code `f8ba755`, master `6f2732f` ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,8 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.12` → `v2` | Faux « pas encore » (échanges, marché) et fiche carte épurée | PRÊT, pas publié — `v3.0.12.md` |
+| Hugo + Claude | `.wt-master` / branche → `v2` → `master` (`v3.0.10`, `v3.0.11`) | Retours de Hugo : 46 cartes, roulette, 6★, classements, succès, musiques | EN LIGNE le 01/12 1 h 28 et 1 h 36 (`f476467`), rendu à voir en jeu — `v3.0.10.md` |
 | Hugo + Claude | racine / `v2` → `master` (`v3.0.8`, `v3.0.9`) | Télé + stickers Katowice ; audit de cohérence et taux de drop | EN LIGNE le 01/12 0 h 35 (`f8ba755`) — `v3.0.8.md`, `v3.0.9.md`, `coherence-01-12.md` |
 | Hugo + Claude | racine / `v2` | contenu : oublis lots 5 à 7, cohérence, images, licences | voir « Reste à faire » — `oublis.md`, `coherence-themes.md`, `licences.md` |
 | Tom + Claude | racine / `v2` | 3 ouvertures à coder (Pression, Cône, Fatigue) | choisies, pas commencées — `ouvertures-propositions.md` |
@@ -42,7 +44,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
 - [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
 - [ ] **Mardi 08/12 : remesurer les taux** une semaine après la v3.0.9 (`scripts/controle-joueurs.mjs`, `v3.0.9.md`)
-- [ ] Roulette : couleur activée + numéro exact = pièces du pot doublées, sans plafond (Hugo, 01/12 ; `rouletteBonus`) : sur `v2`, à publier ; prévenir Tom (pièces créées par le jeu)
+- [x] (v3.0.11, en ligne) Roulette : couleur activée + numéro exact = pièces du pot doublées, sans plafond (Hugo, 01/12 ; `rouletteBonus`) ; pièces créées par le jeu, Tom prévenu par le MP du bot
+- [ ] À voir en jeu (Hugo) : lumière des cartes 3D à +75 % (`ART_GAIN`, cardMaterial.ts, réglée sans mesure), 6★ non passable + musique, gros tirages, hymnes des Merveilles, 52 images
 - [x] (v3.0.10, en ligne) 46 oublis créés et 6 images fausses remplacées (dossier « 16 images » de Hugo, `scripts/oublis/images-16-*.py`) ; Agumon et WarGreymon pas créés (existent dans Gaming). `pop-colere` et `pop-tristesse` à retirer de la liste `futures-cartes-a-chercher` (créées en `…-vice-versa`)
 - [ ] Nick Wilde : image fausse, à fournir ; images petites : Merlin (360 px, 5★), Gabi Braun, Peter Müller, Marky, Dee Dee, Shazam
 - [ ] 6★ encore sans musique (titres introuvables) : Elfen Lied, Sailor Moon, Monster, Kirikou, Percy Jackson, Les Tuche, ALF, Arabesque, Bref, Caméra café, Castle, Esprits criminels, Hannibal, Once Upon a Time, Plus belle la vie, Sex and the City, Handmaid's Tale, The Office, Un gars une fille, et les séries non cherchées
@@ -62,6 +65,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Worktrees `.wt-*` finis à retirer (`git worktree remove`) sur le PC de Tom ; chez Hugo : fait, il ne reste que `.wt-master`
 
 ### Technique
+- [x] (01/12 1 h 49, Hugo + Claude, `da228c3` sur `v2`) Classements Albums / Roi des jeux / Fortune vides sauf pour Hugo : lignes recalculées en prod (1 → 38 sur 38, `profiles:refreshRanks` `all`) ; `mettre-en-ligne-prod.cmd` appelle `profiles:markLeader` après Pages — `v3.0.10.md`
+- [ ] Prochaine mise en ligne : sous `[classement]` de `deployer-prod.log`, lire `"saved"` ≥ 38 (ligne pas encore exécutée par le lanceur)
 - [ ] Coût Convex à remesurer après la V3 (`cout-convex.mjs`) : fonctions à suivre et valeurs attendues dans l'archive, `convex-quota.md`
 - [ ] Code des contrats à supprimer (`convex/contracts.ts` et ses appels)
 
@@ -70,6 +75,9 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
+- (01/12, classements) Un champ ajouté à `rankRowOf` n'existe pas chez les joueurs inactifs avant 24 h, même signature montée : le cron ne relit que les joueurs passés récemment. Tout de suite : bouton classement de l'admin, ou `npx convex run profiles:refreshRanks '{"all":true}'` à la racine (fait par le lanceur prod depuis `da228c3`).
+- (01/12, v3.0.10) `publier-patch.cmd` veut `.wt-master` sur `master` et propre : travailler dans `.wt-master` sur une branche tirée de `origin/v2`, pousser par `git push origin HEAD:v2`, `git switch master`, `git -C .. pull --ff-only`, puis publier ; ne rien modifier ni pousser pendant. Entrée du lanceur : tube bash qui envoie le numéro, attend « Downloaded snapshot export » dans `publier-patch.log`, puis PUBLIER.
+- (01/12, musiques) `previews-curated.json` : une famille peut déjà y être sans extrait trouvé (`null` dans `previews-curated-resolved.json`) ; l'ajouter en double ne fait rien (la dernière clé gagne) → modifier l'ancienne avec le morceau exact `itunes:<id>` (titres d'animés : chercher en japonais, boutique JP) et retirer sa ligne résolue avant `harvest-curated-previews.py`. Relire ce qui est trouvé (remix, reprises, mauvais morceau).
 - (01/12, v3.0.9) Depuis la V3, un patch prod part par `lanceurs\publier-patch.cmd` (`master..v2`), numéro puis PUBLIER donnés par `< fichier` (un fichier de trois lignes : 3.0.X, PUBLIER, vide) et `BEBOU_NOTE` exporté ; le skill `/patch` parle encore de v2.X.Y. `convex/_generated` modifié après = fins de ligne, `git checkout`.
 - (01/12, étoiles) Une carte déjà remboursée dont la jumelle baisse repasse en transfert (`make-etoiles.py`) : la mettre dans `NO_REMAP`. Empreinte `coutBoosters.test.ts` à changer à chaque changement d'étoiles. `dump-catalogue` : refaire l'esbuild APRÈS `make-etoiles.py`, sinon il relit l'ancien catalogue.
 - (01/12, taux) La Presse a ses poids figés (`PRESSE_WEIGHTS`) ; textes qui citent le taux : `launch.oddsFoot` FR + EN.
