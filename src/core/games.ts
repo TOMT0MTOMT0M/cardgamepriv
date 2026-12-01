@@ -195,6 +195,8 @@ export function betProblem(numbers: number[], stake: Stake, taken: Set<number>, 
     if (taken.has(n)) return fe('games.39', { p0: n });
     seen.add(n);
   }
+  // (01/12, Hugo) la couleur est celle de la case choisie, jamais une autre (vert : seulement sur le 36)
+  if (color && color !== rouletteColor(numbers[0])) return fe('games.57');
   if (stake.coins < 0 || !Number.isInteger(stake.coins)) return fe('games.48');
   if (stake.cards.some((c) => !ROULETTE_CARD_RARITIES.includes(c.rarity as RarityId))) return fe('games.40');
   if (!matchPrice(numbers.length, stake, mult)) {

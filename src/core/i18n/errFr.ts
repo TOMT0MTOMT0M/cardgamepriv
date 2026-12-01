@@ -336,6 +336,7 @@ export const ERR_FR = {
   'games.54': 'La mise gratuite du jour est réservée aux abonnés.',
   'games.55': 'Tu as déjà utilisé ta mise gratuite aujourd’hui.',
   'games.56': 'La mise gratuite : un numéro, sans couleur.',
+  'games.57': 'La couleur est celle de ta case : recharge la page.',
   'games.51': 'Tu as déjà misé sur une couleur pour ce tirage.',
   'games.52': 'Mise sur une couleur : entre {p0} et {p1} pièces.',
   'abo.1': 'Réservé aux abonnés.',

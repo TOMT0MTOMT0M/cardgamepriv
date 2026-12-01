@@ -671,22 +671,9 @@ export default function createDuelSummon(opts: DuelSummonOptions): Experiment & 
     // (retour de Tom) l'invocation ne se termine JAMAIS toute seule : le joueur part quand il veut (toucher, Passer, Échap)
   }
 
-  /** Premier toucher : saute directement à la créature matérialisée. Second : fin. */
+  /** (01/12, Hugo) un toucher ne saute plus l'invocation (double toucher involontaire) : il n'agit qu'une fois la créature là. */
   function onTap() {
-    if (!started || ended) return;
-    if (!revealed && tl) {
-      // la matérialisation se termine tout de suite (la musique continue)
-      tl.seek(tl.duration(), true);
-      Object.assign(S, { rear: 1, wing: 0.6, mouth: 0.1, life: 1 });
-      Object.assign(S, { tilt: 1, drop: 1, cam: 1, low: 1, flip: 0, lift: 0, hover: 0, field: 1, wave: 1, rise: 1, tex: 1, glow: 1, beam: 0.12, glitch: 0, motes: 1, trans: 1, push: 1 });
-      revealed = true;
-      glbClips.summon?.();
-      glbClips.summon = undefined;
-      ctx.sfx.chime(5, 0.14);
-      showTitle();
-      hintEl.classList.add('on');
-      return;
-    }
+    if (!started || ended || !revealed) return;
     end();
   }
 

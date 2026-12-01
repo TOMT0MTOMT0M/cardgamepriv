@@ -20,7 +20,7 @@ import { onUniqueTitles, utag } from '../uniqueTitle';
  */
 /** case vide sous une place du podium (même hauteur que le bouton « + Ami ») */
 const SLOT = '<span class="lb-pd-slot" aria-hidden="true"></span>';
-type Board = 'pct' | 'season' | 'mythic' | 'packs' | 'trades' | 'streak';
+type Board = 'pct' | 'season' | 'mythic' | 'packs' | 'trades' | 'streak' | 'albums' | 'games' | 'fortune';
 /** (11/11) saison en cours : cartes différentes gagnées depuis le début du mois, par joueur (rempli au chargement) */
 const seasonGain = new Map<string, number>();
 /** `gap(a, b)` : ce qui sépare `b` de `a` (13/11, retours Hugo : carte « ta place » au-dessus du podium) */
@@ -31,6 +31,10 @@ const BOARDS = (): Array<{ id: Board; label: string; unit: (r: LeaderRow) => str
   { id: 'packs', label: 'Boosters', value: (r) => r.packsOpened, unit: (r) => plural(r.packsOpened, 'booster'), gap: (a, b) => plural(Math.max(1, a.packsOpened - b.packsOpened), 'booster') }, // i18n-ok
   { id: 'trades', label: tr('lb.trades'), value: (r) => r.tradesDone, unit: (r) => plural(r.tradesDone, 'échange', 'échanges'), gap: (a, b) => plural(Math.max(1, a.tradesDone - b.tradesDone), 'échange', 'échanges') }, // i18n-ok
   { id: 'streak', label: tr('lb.streak'), value: (r) => r.streak, unit: (r) => plural(r.streak, 'jour'), gap: (a, b) => plural(Math.max(1, a.streak - b.streak), 'jour') },
+  // (01/12, Hugo) `?? 0` : ligne calculée avant la mise à jour
+  { id: 'albums', label: tr('lb.albums'), value: (r) => r.albums ?? 0, unit: (r) => plural(r.albums ?? 0, 'album'), gap: (a, b) => plural(Math.max(1, (a.albums ?? 0) - (b.albums ?? 0)), 'album') },
+  { id: 'games', label: tr('lb.games'), value: (r) => r.wins ?? 0, unit: (r) => plural(r.wins ?? 0, 'victoire'), gap: (a, b) => plural(Math.max(1, (a.wins ?? 0) - (b.wins ?? 0)), 'victoire') },
+  { id: 'fortune', label: tr('lb.fortune'), value: (r) => r.earned ?? 0, unit: (r) => plural(r.earned ?? 0, 'pièce'), gap: (a, b) => plural(Math.max(1, (a.earned ?? 0) - (b.earned ?? 0)), 'pièce') }, // i18n-ok
 ];
 /** 1er, 2e… */
 const ord = (n: number) => `${n}<sup>${n === 1 ? 'er' : 'e'}</sup>`;

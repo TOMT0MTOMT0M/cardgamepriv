@@ -1039,6 +1039,8 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       const j = JSON.parse(localStorage.getItem(LAST_BET_KEY) ?? 'null') as Partial<LastBet> | null;
       if (!j || !Array.isArray(j.nums) || !j.nums.length || !j.nums.every((x) => Number.isInteger(x) && x >= 1 && x <= ROULETTE_NUMBERS) || !(typeof j.coins === 'number' && j.coins > 0)) return null;
       const color = (ROULETTE_COLORS as readonly string[]).includes(j.color ?? '') ? (j.color as RouletteColor) : null;
+      // (01/12) ancienne mise sur une autre couleur que celle de la case : elle n'existe plus
+      if (color && color !== rouletteColor(j.nums[0])) return null;
       return { nums: j.nums, color, coins: j.coins };
     } catch {
       return null;
@@ -1123,6 +1125,9 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       const freeLeft = subOn && sb?.freeDay !== missionDay(Date.now());
       if (!freeLeft) useFree = false;
       if (useFree) betColor = null;
+      // (01/12, Hugo) une seule couleur à activer, celle de la case ; changer de case demande de l'activer à nouveau
+      const myColor = n ? rouletteColor([...sel][0]) : null;
+      if (betColor !== myColor) betColor = null;
       const opts = n && !useFree ? ROULETTE_PRICES[n] : [];
       if (pay >= opts.length) pay = 0;
       const mult = betColor ? COLOR_STAKE_MULT : 1;
@@ -1142,7 +1147,7 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
         <div class="gm-stepl${n ? (ok ? ' done' : ' cur') : ''}"><i>02</i><span>${tr('gm.payment', { x: p ? ` · <b>${p.kind === 'coins' ? tr('gm.coinsN', { n: fmtCoins(p.coins) }) : esc(priceLabel(p))}</b>` : '' })}</span></div>
         ${n ? freeRow : ''}
         ${n && !useFree ? `<div class="seg gm-pay" role="radiogroup" aria-label="${tr('gm.payWith')}">${opts.map((o0, i) => { const o = scalePrice(o0, mult); return `<button role="radio" data-i="${i}" aria-checked="${i === pay}" class="${i === pay ? 'on' : ''}">${o.kind === 'coins' ? `${COIN_ICON}${fmtCoins(o.coins)}` : esc(priceLabel(o))}</button>`; }).join('')}</div>
-        <div class="gm-ed-row gm-colpick"><span>${tr('gm.col.opt')}</span><div class="seg" role="radiogroup" aria-label="${tr('gm.col.opt')}"><button role="radio" data-c="" aria-checked="${!betColor}" class="${!betColor ? 'on' : ''}">${tr('gm.col.none')}</button>${ROULETTE_COLORS.map((c) => `<button role="radio" data-c="${c}" aria-checked="${betColor === c}" class="c-${c}${betColor === c ? ' on' : ''}"><i class="gm-cdot c-${c}"></i>${colorName(c)}</button>`).join('')}</div></div>
+        ${myColor ? `<div class="gm-ed-row gm-colpick"><span>${tr('gm.col.opt')}</span><div class="seg" role="radiogroup" aria-label="${tr('gm.col.opt')}"><button role="radio" data-c="" aria-checked="${!betColor}" class="${!betColor ? 'on' : ''}">${tr('gm.col.none')}</button><button role="radio" data-c="${myColor}" aria-checked="${!!betColor}" class="c-${myColor}${betColor ? ' on' : ''}"><i class="gm-cdot c-${myColor}"></i>${tr('gm.col.on', { color: colorName(myColor) })}</button></div></div>` : ''}
         ${betColor ? `<div class="muted gm-colhint">${tr('gm.col.hint', { color: colorLabel(betColor) })}</div>` : ''}` : ''}
         ${p?.kind === 'cards' ? `<div class="gm-ed-row"><span>${esc(priceLabel(p))}</span><button class="btn-ghost sm gm-pick">${picked ? `${picked}/${p.count} choisie${picked > 1 ? 's' : ''} · changer` : tr('gm.pickCards')}</button></div>${picked && picked !== p.count ? `<div class="gm-warn">${tr('gm.exactCards', { n: p.count, stars: starsTxt(p.rarity), picked: starsTxt(p.rarity) })}</div>` : ''}` : ''}
         ${p?.kind === 'coins' ? `<div class="gm-ed-v">${tr('gm.balAfter', { a: coinsHtml(bal), b: coinsHtml(Math.max(0, bal - p.coins)) })}</div>${p.coins > bal ? `<div class="gm-warn">${tr('gm.missing', { n: fmtCoins(p.coins - bal) })}</div>` : ''}` : ''}

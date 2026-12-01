@@ -1,5 +1,5 @@
 /**
- * Noms anglais des cartes (popculture.ts, 388 cartes) — GÉNÉRÉ par scripts/make-catalogue-en.py (ne pas éditer à la main). Chargé par le jeu SEULEMENT en
+ * Noms anglais des cartes (popculture.ts, 398 cartes) — GÉNÉRÉ par scripts/make-catalogue-en.py (ne pas éditer à la main). Chargé par le jeu SEULEMENT en
  * anglais (src/core/sets/catalog.en.ts). Id de carte → nom anglais, seulement quand il diffère du nom actuel.
  */
 export const EN: Record<string, string> = {
@@ -17,6 +17,7 @@ export const EN: Record<string, string> = {
   "pop-amonbofis": "Artifis",
   "pop-anastasie-tremaine": "Anastasia Tremaine",
   "pop-anxiete-vice-versa": "Anxiety",
+  "pop-aphrodite-des-poissons": "Pisces Aphrodite",
   "pop-archimede": "Archimedes",
   "pop-ares-xena": "Ares (Xena)",
   "pop-arthur-moustique": "Wart",
@@ -82,6 +83,7 @@ export const EN: Record<string, string> = {
   "pop-cleopatre": "Cleopatra",
   "pop-coco-lapin": "Rabbit",
   "pop-coin-coin": "Quack Quack",
+  "pop-colere-vice-versa": "Anger",
   "pop-collector": "The Collector",
   "pop-commissaire-juve": "Inspector Juve",
   "pop-commissaire-maigret": "Inspector Maigret",
@@ -99,8 +101,10 @@ export const EN: Record<string, string> = {
   "pop-defred": "Offred",
   "pop-dingo": "Goofy",
   "pop-docteur-ferreiro": "Doctor Ferreiro",
+  "pop-docteur-octopus": "Doctor Octopus",
   "pop-docteur-strange": "Doctor Strange",
   "pop-dolores-ombrage": "Dolores Umbridge",
+  "pop-doma": "Doma",
   "pop-double-face": "Two-Face",
   "pop-dr-cawley": "Dr. Cawley",
   "pop-dr-emmett-brown": "Dr. Emmett Brown",
@@ -150,6 +154,7 @@ export const EN: Record<string, string> = {
   "pop-greg-tout-le-monde-deteste-chris": "Greg (Everybody Hates Chris)",
   "pop-grenat": "Garnet",
   "pop-grima-langue-de-serpent": "Gríma Wormtongue",
+  "pop-grosminet-looney-tunes": "Sylvester",
   "pop-guenievre": "Guinevere",
   "pop-gueulfor": "Gobber",
   "pop-guts-armure-du-berserker": "Guts (Berserker Armor)",
@@ -185,6 +190,7 @@ export const EN: Record<string, string> = {
   "pop-l-homme-en-noir": "The Man in Black",
   "pop-l-homme-mystere": "The Riddler",
   "pop-la-bete": "The Beast",
+  "pop-la-chose-marvel": "The Thing",
   "pop-la-dame-du-lac": "The Lady of the Lake",
   "pop-la-fee-clochette": "Tinker Bell",
   "pop-la-guepe": "The Wasp",
@@ -302,6 +308,7 @@ export const EN: Record<string, string> = {
   "pop-pere-damien-karras": "Father Damien Karras",
   "pop-peridot": "Peridot",
   "pop-perle": "Pearl",
+  "pop-perry-l-ornithorynque-phineas-et-ferb": "Perry the Platypus",
   "pop-petit-gourou": "Roo",
   "pop-petit-jean": "Little John",
   "pop-philippe-d-orleans": "Philippe of Orléans",
@@ -335,10 +342,12 @@ export const EN: Record<string, string> = {
   "pop-renesmee": "Renesmee",
   "pop-riri": "Huey",
   "pop-robin-des-bois": "Robin Hood",
+  "pop-roi-louie-le-livre-de-la-jungle": "King Louie",
   "pop-roi-triton": "King Triton",
   "pop-ronan-l-accusateur": "Ronan the Accuser",
   "pop-rose-tomas": "Rose Thomas",
   "pop-ruben": "Rubble",
+  "pop-sailor-saturne": "Sailor Saturn",
   "pop-sam-gamegie": "Samwise Gamgee",
   "pop-sam-le-pirate": "Yosemite Sam",
   "pop-sam-le-pompier": "Fireman Sam",
@@ -373,6 +382,7 @@ export const EN: Record<string, string> = {
   "pop-titi": "Tweety",
   "pop-tortue-geniale": "Master Roshi",
   "pop-toto-di-vita": "Salvatore \"Toto\" Di Vita",
+  "pop-tristesse-vice-versa": "Sadness",
   "pop-twisty-le-clown": "Twisty the Clown",
   "pop-ulysse": "Ulysses",
   "pop-vaiana": "Moana",

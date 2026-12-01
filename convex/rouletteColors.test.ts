@@ -39,6 +39,11 @@ describe('règles pures', () => {
     expect(betProblem([5], { coins: 1000, cards: [] }, none, 0, 'red')).toMatch(/2000 pièces/);
     expect(betProblem([5], { coins: 2000, cards: [] }, none, 0)).not.toBeNull();
     expect(betProblem([5], { coins: 2000, cards: [] }, none, 0, 'bleu')).toMatch(/Couleur inconnue/);
+    // (01/12) la couleur est celle de la case : jamais une autre, vert seulement sur le 36
+    expect(betProblem([4], { coins: 2000, cards: [] }, none, 0, 'black')).toBeNull();
+    expect(betProblem([36], { coins: 2000, cards: [] }, none, 0, 'green')).toBeNull();
+    for (const [n, c] of [[5, 'black'], [5, 'green'], [4, 'red'], [36, 'black'], [36, 'red']] as const) expect(betProblem([n], { coins: 2000, cards: [] }, none, 0, c), `${n} ${c}`).toMatch(/couleur est celle de ta case/);
+    expect(betProblem([36], { coins: 1000, cards: [] }, none, 0)).toBeNull();
   });
   test('gagnant : numéro exact d’abord, sinon la couleur sortie (la plus grosse mise, puis la première)', () => {
     const v = (b: { coins: number }) => b.coins;
@@ -60,8 +65,8 @@ describe('couleur sur ses numéros', () => {
   test('pot de secours : personne n’a le numéro, la couleur rafle le pot', async () => {
     const { t, u } = await setup();
     await t.mutation(internal.games.rouletteTick, {});
-    await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: { coins: 1000, cards: [] }, color: 'black' })).rejects.toThrow(/2000 pièces/);
-    await t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: { coins: 2000, cards: [] }, color: 'black' });
+    await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [4], stake: { coins: 1000, cards: [] }, color: 'black' })).rejects.toThrow(/2000 pièces/);
+    await t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [4], stake: { coins: 2000, cards: [] }, color: 'black' });
     await t.mutation(api.games.placeBet, { sessionToken: u.bob.token, numbers: [7], stake: { coins: 1000, cards: [] } });
     expect(await coins(t, u.alice.userId)).toBe(2000);
     let r = (await t.query(api.games.roulette, {}))!;

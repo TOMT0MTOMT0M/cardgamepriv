@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 30/11/2026 23 h 10 (Hugo : **tri complet du « Reste à faire »**, 36 points un par un, 23 gardés ; ancienne liste dans `archive/reste-a-faire-30-11.md`)._
+_Mis à jour : 01/12/2026, /cr (Hugo : **v3.0.8 et v3.0.9 EN LIGNE**, dernier code `f8ba755`, master `6f2732f` ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,7 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
-| Hugo + Claude | racine / `v2` | Télé + stickers Katowice (patch après v3.0.7) | v3.0.8 EN LIGNE 23 h 28 — `v3.0.8.md` |
+| Hugo + Claude | racine / `v2` → `master` (`v3.0.8`, `v3.0.9`) | Télé + stickers Katowice ; audit de cohérence et taux de drop | EN LIGNE le 01/12 0 h 35 (`f8ba755`) — `v3.0.8.md`, `v3.0.9.md`, `coherence-01-12.md` |
 | Hugo + Claude | racine / `v2` | contenu : oublis lots 5 à 7, cohérence, images, licences | voir « Reste à faire » — `oublis.md`, `coherence-themes.md`, `licences.md` |
 | Tom + Claude | racine / `v2` | 3 ouvertures à coder (Pression, Cône, Fatigue) | choisies, pas commencées — `ouvertures-propositions.md` |
 | Tom + Claude | en ligne (`v3.0.3`, `v3.0.4`) | récap et saison 0 | saison 1 ouverte à 0 h, contrôlée — `recap-saison-0.md` |
@@ -27,6 +27,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 ### Jeu (V3)
 - [ ] Coder les 3 ouvertures choisies par Tom : **Pression, Cône, Fatigue** (`ouvertures-propositions.md` ; succès `world-150`, `full-15`, `streak-21`), puis note « ouvertures » FR + EN quand les 5 sont là
 - [ ] Cosmétiques à créer : titres niveau 5, cadre 30 000 cartes, fond 25 000 doublons, badge 365 jours
+- [ ] **Badge « Fondateur »** pour tous les abonnés de la saison 1 (Hugo, 01/12)
+- [ ] Cosmétiques des 4 nouveaux paliers 5★ / 6★ (Hugo : « plus tard » ; pièces + boosters pour l'instant)
 
 ### Contenu (Hugo)
 - [x] v3.0.8 en ligne (30/11 23 h 28) : Télé (3 titres 6★, TPMP), 2 stickers Katowice 2014 6★ — Hugo regarde en jeu
@@ -38,8 +40,13 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Jeux vidéo : familles dont le jeu et les personnages sont séparés (Elden Ring, Cyberpunk, BioShock, Hades, Apex…), cartes mal rangées (KOTOR, GoldenEye, Angry Birds 2)
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
-- [ ] **Audit de cohérence** : étoiles, noms, doublons appliqués sur `v2`, à publier (`/patch`) ; reste 45 oublis à créer, images au fil des tirages — `coherence-01-12.md`
-- [ ] Cohérence restante : intrus sans album, noms en « ? », étoiles absurdes, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md`, `oublis.md`
+- [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
+- [ ] **Mardi 08/12 : remesurer les taux** une semaine après la v3.0.9 (`scripts/controle-joueurs.mjs`, `v3.0.9.md`)
+- [x] (01/12, branche `retours-01-12`) 46 oublis créés et 6 images fausses remplacées (dossier « 16 images » de Hugo, `scripts/oublis/images-16-*.py`) ; Agumon et WarGreymon pas créés (existent dans Gaming). `pop-colere` et `pop-tristesse` à retirer de la liste `futures-cartes-a-chercher` (créées en `…-vice-versa`)
+- [ ] Nick Wilde : image fausse, à fournir ; images petites : Merlin (360 px, 5★), Gabi Braun, Peter Müller, Marky, Dee Dee, Shazam
+- [ ] 6★ encore sans musique (titres introuvables) : Elfen Lied, Sailor Moon, Monster, Kirikou, Percy Jackson, Les Tuche, ALF, Arabesque, Bref, Caméra café, Castle, Esprits criminels, Hannibal, Once Upon a Time, Plus belle la vie, Sex and the City, Handmaid's Tale, The Office, Un gars une fille, et les séries non cherchées
+- [ ] Cohérence restante : intrus sans album, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md` ; esport, titres et albums de musique pas relus
+- [ ] Images fausses (Hugo, au fil des tirages) : onglet IMAGES de `donnees/coherence/COHERENCE-30-11.xlsx` (950) ; les 6 premières faites le 01/12
 - [ ] Licences à étoffer / scraper par l'Excel Gemini (`licences.md`)
   - Mangas / animés : Blue Lock, Demon Slayer, Détective Conan, Eyeshield 21, Haikyu, My Hero Academia, Seven Deadly Sins, Sailor Moon, Solo Leveling, Sword Art Online, Tokyo Ghoul
   - Jeux vidéo : Final Fantasy (plus de personnages, plusieurs épisodes) ; Pop culture : films DC, Harry Potter, Transformers ; Sport : échecs, tennis de table, rallye
@@ -62,6 +69,10 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - Ouvertures (dès que `scripts/bake-tear/`, `src/core/tearBake*.ts` ou `bakeInterp.ts` change) : `node .cache/bake-ref/nonreg.mjs` (Déchirure recuite identique à l'octet ; le script vit dans `.cache/`, voir `ouvertures.md` s'il a disparu) · après `npm run bake:retrousse` : `npx esbuild scripts/bake-tear/check.mts --bundle --platform=node --format=esm --outfile=.cache/bake-check.mjs && node .cache/bake-check.mjs` (2 seuils d'étirement en échec connus) · `npm run check:i18n` · `npm run test:sound` (livre `ouvertures`) · voir une ouverture en démo : outils `.claude-tmp/outils-ouvertures/LISEZMOI.md` (`icecap.mjs`, `starcap.mjs`, `exitcap.mjs`, `fps.mjs`)
 
 ## Pièges connus
+- (01/12, v3.0.9) Depuis la V3, un patch prod part par `lanceurs\publier-patch.cmd` (`master..v2`), numéro puis PUBLIER donnés par `< fichier` (un fichier de trois lignes : 3.0.X, PUBLIER, vide) et `BEBOU_NOTE` exporté ; le skill `/patch` parle encore de v2.X.Y. `convex/_generated` modifié après = fins de ligne, `git checkout`.
+- (01/12, étoiles) Une carte déjà remboursée dont la jumelle baisse repasse en transfert (`make-etoiles.py`) : la mettre dans `NO_REMAP`. Empreinte `coutBoosters.test.ts` à changer à chaque changement d'étoiles. `dump-catalogue` : refaire l'esbuild APRÈS `make-etoiles.py`, sinon il relit l'ancien catalogue.
+- (01/12, taux) La Presse a ses poids figés (`PRESSE_WEIGHTS`) ; textes qui citent le taux : `launch.oddsFoot` FR + EN.
+- (01/12, audit) Deux cartes peuvent porter le même nom (Raven : 3) : comparer par id, jamais par nom. Notoriété : fichier quotidien `dumps.wikimedia.org` (l'API Wikipédia répond 429), rejouable avec `.claude-tmp/vues.py` et `ecart.py`.
 - (30/11, v3.0.2 / v3.0.3) **Deux `publier-patch.cmd` en même temps** (deux sessions sur le PC de Tom) : le 2e échoue sur « fichier utilisé par un autre processus » (`deployer-prod.log`) ; le 1er fusionne la `v2` du MOMENT de la fusion → Git compte des commits arrivés pendant sa mise en ligne, que son serveur et son site n'ont pas. Avant de publier : `deployer-prod.log` pas modifié depuis 2 min ; après : vérifier en ligne (`npx convex run <module>:<fonction>`, fichiers `/assets/…`). Réponses tapées d'avance à `publier-patch.cmd` : `convex export` mange l'entrée → envoyer PUBLIER seulement après « Downloaded snapshot export » dans `logs/publier-patch.log`.
 - (30/11) `packOpens` gardés 2 jours seulement : pas d'historique des boosters ; dater l'activité par `inventory.firstPulledAt` / `lastPulledAt`.
 - (30/11, v2.1.64) `reillustrer.py` : sur ce PC, `npx` introuvable depuis Python (le lancer avec `shutil.which`) ; les cartes purgées puis revenues par la base Etoiles (Terracid, CaseOh) ne sont pas ré-illustrées par l’outil, sans message : vérifier que chaque carte demandée a bien changé.

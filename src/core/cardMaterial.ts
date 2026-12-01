@@ -90,7 +90,7 @@ export interface LayerOptions {
 /** biais de niveau de détail des calques couleur (audit 06/11) — voir cardLayers */
 export const MIP_BIAS = float(-0.5);
 /** (30/11) gain de l'illustration sur la carte 3D, pour retrouver la luminosité de la vignette 2D (voir cardLayers) */
-export const ART_GAIN = 1.15;
+export const ART_GAIN = 1.75; // (01/12, Hugo : « 15 % ça ne suffit pas du tout », puis 45 % : « plus clair »)
 
 /**
  * Preset « DOUBLE FACE » (07/11, carte KCDQ Teto) : de face, la première illustration ; en penchant la carte vers la

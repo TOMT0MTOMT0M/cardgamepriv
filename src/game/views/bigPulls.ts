@@ -37,7 +37,9 @@ export interface BigPullsWidget {
 
 const DAY = 86_400_000;
 /** vitesse du défilement automatique (px / s) */
-const SPEED = 14;
+const SPEED = 22; // (01/12, Hugo) 14 avant
+/** fil touché ou fait défiler à la main : il repart après ce délai (2,5 s avant) */
+const HOLD_MS = 900;
 /**
  * Colonne verticale en éventail : téléphone en portrait (style.css, « retours 03/11 soir ») et, depuis les retours live 02,
  * ORDINATEUR aussi (colonne de gauche, tirages plus grands : style.css, bloc lot G). Téléphone en paysage : fil masqué.
@@ -194,6 +196,7 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
     fanOn = vertical && fanMq.matches;
     el.classList.toggle('bp-fan', fanOn);
     fanMid = [];
+    fanFar = [];
     fanLast = NaN;
     for (const k of kids) {
       if (!fanOn) k.style.transform = k.style.opacity = '';
@@ -206,24 +209,33 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
   const fanMq = matchMedia(FAN_MQ);
   let fanOn = false;
   let fanMid: number[] = [];
+  let fanFar: boolean[] = [];
   let fanLast = NaN;
   /**
    * (perf 07/11) `top` : position de défilement déjà connue (lue juste après l'avoir écrite, ou dans l'événement
    * `scroll`) — plus aucune lecture de `scrollTop` au début d'une image, qui forçait une mise en page synchrone après
    * les écritures des autres rappels d'animation (vitrine téléphone : la plus grosse dépense restante au repos).
    */
-  function fan(top = list.scrollTop) {
+  function fan(top = list.scrollTop, part = 0) {
     if (!fanOn) return;
+    // (01/12, Hugo : « moins saccadé ») `part` : la fraction de pixel que le défilement arrondit (le fil avançait d'un
+    // pixel entier à la fois, 14 fois par seconde), rattrapée par la transformation de chaque tirage
+    top += part;
     if (top === fanLast) return;
     fanLast = top;
     const half = Math.max(1, list.clientHeight / 2);
     const kids = list.children as HTMLCollectionOf<HTMLElement>;
     for (let i = 0; i < kids.length && i < fanMid.length; i++) {
-      const d = Math.max(-1.6, Math.min(1.6, (fanMid[i] - top - half) / half));
+      const raw = (fanMid[i] - top - half) / half;
+      // loin hors de la fenêtre et déjà posé : rien à réécrire
+      const far = Math.abs(raw) > 1.6;
+      if (far && fanFar[i]) continue;
+      fanFar[i] = far;
+      const d = Math.max(-1.6, Math.min(1.6, raw));
       const a = Math.min(1, Math.abs(d));
       const k = Math.max(0, 1 - a * 1.25);
       const pop = k * k * (3 - 2 * k);
-      kids[i].style.transform = `translate3d(${(pop * FAN_POP * 100).toFixed(1)}%,0,0) rotate(${(d * FAN_TILT).toFixed(2)}deg) scale(${(1 - a * FAN_SHRINK).toFixed(3)})`;
+      kids[i].style.transform = `translate3d(${(pop * FAN_POP * 100).toFixed(1)}%,${(-part).toFixed(2)}px,0) rotate(${(d * FAN_TILT).toFixed(2)}deg) scale(${(1 - a * FAN_SHRINK).toFixed(3)})`;
       kids[i].style.opacity = (1 - a * 0.45).toFixed(2);
     }
   }
@@ -250,11 +262,11 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
   }).observe(list);
   // à la main (molette, doigt) : le défilement automatique laisse la main quelques secondes
   const hold = () => {
-    holdUntil = performance.now() + 2500;
+    holdUntil = performance.now() + HOLD_MS;
     selfScroll = false; // (le prochain `scroll` est celui du doigt ou de la molette)
     list.style.scrollSnapType = '';
     clearTimeout(snapT);
-    snapT = window.setTimeout(() => clones && (list.style.scrollSnapType = 'none'), 2600);
+    snapT = window.setTimeout(() => clones && (list.style.scrollSnapType = 'none'), HOLD_MS);
   };
   let snapT = 0;
   list.addEventListener('wheel', (e) => {
@@ -353,11 +365,21 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
     pos += SPEED * dt;
     if (pos >= period) pos -= period;
     else if (pos < 0) pos += period;
+    if (fanOn) {
+      // éventail : le défilement n'avance que par pixels entiers (rien à refaire entre deux), le reste en transformation
+      const whole = Math.floor(pos);
+      if (whole !== written) {
+        setScroll(whole);
+        selfScroll = true;
+        written = whole;
+      }
+      fan(whole, pos - whole);
+      return;
+    }
     setScroll(pos);
     // (lue tout de suite après l'écriture : la mise en page vient d'être faite pour l'écriture, la lecture ne coûte rien)
     written = getScroll();
     selfScroll = true;
-    fan(written);
   }
   document.addEventListener('visibilitychange', wake);
   // au bout de la copie à la main : on reboucle aussi
@@ -393,8 +415,16 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
       el.hidden = !on;
       // de retour sur la vitrine : la mise en page a pu changer (rotation, redimensionnement)
       if (on && was) {
-        sig = '';
-        requestAnimationFrame(render);
+        holdUntil = 0;
+        // (01/12, Hugo) carte refermée : le fil reprend tout de suite là où il était (il se reconstruisait et repartait
+        // du début) ; refait seulement s'il n'a pas pu boucler — une taille changée passe par le ResizeObserver
+        if (clones) {
+          setScroll((written = Math.floor(pos)));
+          selfScroll = true;
+        } else {
+          sig = '';
+          requestAnimationFrame(render);
+        }
       }
       if (on) requestAnimationFrame(wake);
     },

@@ -512,6 +512,11 @@ export const ACHIEVEMENTS: Achievement[] = [
   A('roulette-10', 'Roi de la roulette', 'Remporte 10 fois le pot de la roulette', 5, 'rouletteWins', 10),
   A('coins-250k', 'Salle des coffres', 'Gagne 250 000 pièces au total', 4, 'coinsEarned', 250000),
   A('coins-1m', 'Millionnaire', 'Gagne 1 000 000 pièces au total', 5, 'coinsEarned', 1000000),
+  // (01/12, Hugo : échelles 5★ et 6★ déjà finies) 2 paliers de plus chacune, pièces + boosters
+  A('leg-1250', 'Mine d’or', 'Possède 1 250 cartes 5★', 5, 'legendaries', 1250),
+  A('leg-2000', 'Eldorado', 'Possède 2 000 cartes 5★', 5, 'legendaries', 2000),
+  A('myth-500', 'Galaxie', 'Possède 500 cartes 6★', 5, 'mythics', 500),
+  A('myth-1000', 'Big bang', 'Possède 1 000 cartes 6★', 5, 'mythics', 1000),
 ];
 // i18n-data:fin
 
@@ -577,21 +582,16 @@ const RETIRED_STATS = new Set<keyof AchievementStats>(['contractsSigned']);
 const statRetired = (stat: keyof AchievementStats, now: number) => RETIRED_STATS.has(stat) && contractsRetired(now);
 /** (v2.1.40) succès d'une mécanique retirée ? (gagné ou non) */
 export const achievementRetired = (a: Pick<Achievement, 'stat'>, now: number) => statRetired(a.stat, now);
-/** (v2.1.40) succès d'une mécanique retirée PAS gagné : plus jamais proposé ni compté (un succès gagné reste) */
-export const achievementGone = (a: Achievement, s: AchievementStats, now: number) => statRetired(a.stat, now) && !achievementDone(a, s);
-/** (v2.1.40) les succès qu'un joueur voit : tous, moins ceux d'une mécanique retirée qu'il n'a pas gagnés */
-export const visibleAchievements = (s: AchievementStats, now: number) => ACHIEVEMENTS.filter((a) => !achievementGone(a, s, now));
 /**
- * (v2.1.40) les échelles qu'un joueur voit : celle d'une mécanique retirée ne garde que ses paliers gagnés (terminée),
- * et disparaît s'il n'en a aucun. `friends` : comparaison entre amis, jamais pour une mécanique retirée.
+ * Les succès que les joueurs voient : tous, moins ceux d'une mécanique retirée. (01/12, Hugo) même gagnés : les contrats
+ * ne paraissent plus nulle part. Ce qu'ils ont donné reste (cosmétiques, niveau Bébou), et un palier pas encore encaissé
+ * l'est toujours avec « Tout encaisser » (`claimableAchievements`).
  */
-export function visibleLadders(s: AchievementStats, now: number, friends = false): AchievementLadder[] {
-  return ACHIEVEMENT_LADDERS.flatMap((l) => {
-    if (!statRetired(l.stat, now)) return [l];
-    const steps = friends ? [] : l.steps.filter((a) => achievementDone(a, s));
-    return steps.length ? [{ stat: l.stat, label: l.label, steps }] : [];
-  });
-}
+export const visibleAchievements = (now: number) => ACHIEVEMENTS.filter((a) => !statRetired(a.stat, now));
+/** combien de ces succès sont atteints */
+export const visibleAchievementsDone = (s: AchievementStats, now: number) => visibleAchievements(now).filter((a) => achievementDone(a, s)).length;
+/** les échelles que les joueurs voient (même règle) */
+export const visibleLadders = (now: number) => ACHIEVEMENT_LADDERS.filter((l) => !statRetired(l.stat, now));
 
 /** Succès atteints pas encore réclamés. */
 export const claimableAchievements = (s: AchievementStats, claimed: string[]) => ACHIEVEMENTS.filter((a) => achievementDone(a, s) && !claimed.includes(a.id));

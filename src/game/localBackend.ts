@@ -40,7 +40,7 @@ function demoMedia(): { avatarMedia?: string; bannerMedia?: string } {
     return {};
   }
 }
-import { ACHIEVEMENTS, EVENT_PACK_PRICE, achievementDone, achievementStats, cardsValue, emptyEcon, visibleAchievements, type EconState } from '../core/economy';
+import { EVENT_PACK_PRICE, achievementStats, cardsValue, emptyEcon, visibleAchievements, visibleAchievementsDone, type EconState } from '../core/economy';
 import { ADVENT_YEAR } from '../core/avent';
 import { packCapOf } from '../core/abo';
 import { THEMES as GAME_THEMES } from '../core/sets/themes';
@@ -308,12 +308,9 @@ export function createLocalBackend(): GameBackend {
     save.activity.length = Math.min(save.activity.length, 60);
   };
   const myStats = () => statsFrom(Object.values(save.inv), { packsOpened: save.opened, tradesDone: save.trades_done ?? 0, contractsSigned: save.contracts_done ?? 0, streak: save.streak?.count ?? 0, burned: (save.eco?.econ ?? emptyEcon()).burned, advent: save.eco?.advent?.[String(ADVENT_YEAR)] ?? [] });
-  const doneCount = (st: PlayerStats, e: EconState) => {
-    const a = achievementStats(st, e);
-    return ACHIEVEMENTS.reduce((n, x) => n + (achievementDone(x, a) ? 1 : 0), 0);
-  };
-  /** (v2.1.40) total des succès, sans ceux des contrats pas gagnés (contrats retirés le 01/12) */
-  const shownCount = (st: PlayerStats, e: EconState) => visibleAchievements(achievementStats(st, e), Date.now()).length;
+  const doneCount = (st: PlayerStats, e: EconState) => visibleAchievementsDone(achievementStats(st, e), Date.now());
+  /** total des succès, sans ceux des contrats (retirés le 01/12) */
+  const shownCount = () => visibleAchievements(Date.now()).length;
   const myEcon = (): EconState => save.eco?.econ ?? emptyEcon();
   /**
    * AMIS du mode démo (lot A2) : Léa et Malo « en ligne », Inès vue il y a 3 h ; leur dernière activité = leur dernier
@@ -1142,7 +1139,7 @@ export function createLocalBackend(): GameBackend {
       if (userId === 'me') {
         const st = myStats();
         const top = bestCard(Object.values(save.inv));
-        return { id: 'me', name: tr('chat.me'), ...demoMedia(), bio: save.bio, showcase: save.showcase ?? [], packsOpened: save.opened, pinnedBinder: (save.binders ?? []).find((b) => b.pinned) ?? null, pinnedBinders: (save.binders ?? []).filter((b) => b.pinned).slice(0, BINDER_PINS_MAX), cosmetics: cleanCosmetics(save.cosmetics ?? {}, st), stats: st, streakDay: streakDay(save.streak), bestDrop: top ? { cardId: top.cardId, rarity: top.rarity, mintNumber: top.bestMintNumber } : null, themes: themesOf(save.inv), achievements: { done: doneCount(st, myEcon()), total: shownCount(st, myEcon()) } };
+        return { id: 'me', name: tr('chat.me'), ...demoMedia(), bio: save.bio, showcase: save.showcase ?? [], packsOpened: save.opened, pinnedBinder: (save.binders ?? []).find((b) => b.pinned) ?? null, pinnedBinders: (save.binders ?? []).filter((b) => b.pinned).slice(0, BINDER_PINS_MAX), cosmetics: cleanCosmetics(save.cosmetics ?? {}, st), stats: st, streakDay: streakDay(save.streak), bestDrop: top ? { cardId: top.cardId, rarity: top.rarity, mintNumber: top.bestMintNumber } : null, themes: themesOf(save.inv), achievements: { done: doneCount(st, myEcon()), total: shownCount() } };
       }
       const i = save.bots.findIndex((b) => b.id === userId);
       if (i < 0) return null;
@@ -1150,7 +1147,7 @@ export function createLocalBackend(): GameBackend {
       const st = botStats(b, i);
       const top = bestCard(Object.values(b.inv));
       const cos: CosmeticChoice[] = [{ banner: 'night', frame: 'bronze', title: 'opener', badges: ['first', 'trade'] }, { banner: 'forest', frame: 'none', title: 'rookie', badges: ['first'] }, { banner: 'plum', frame: 'none', badges: [] }];
-      return { id: userId, name: b.name, bio: [tr('lb.bio1'), tr('lb.bio2'), ''][i] || undefined, showcase: [], packsOpened: 30 + i * 12, cosmetics: cleanCosmetics(cos[i] ?? {}, st), stats: st, streakDay: ((st.streak - 1) % 7) + 1, bestDrop: top ? { cardId: top.cardId, rarity: top.rarity, mintNumber: top.bestMintNumber } : null, themes: themesOf(b.inv), achievements: { done: doneCount(st, emptyEcon()), total: shownCount(st, emptyEcon()) } };
+      return { id: userId, name: b.name, bio: [tr('lb.bio1'), tr('lb.bio2'), ''][i] || undefined, showcase: [], packsOpened: 30 + i * 12, cosmetics: cleanCosmetics(cos[i] ?? {}, st), stats: st, streakDay: ((st.streak - 1) % 7) + 1, bestDrop: top ? { cardId: top.cardId, rarity: top.rarity, mintNumber: top.bestMintNumber } : null, themes: themesOf(b.inv), achievements: { done: doneCount(st, emptyEcon()), total: shownCount() } };
     },
     async setShowcase(cards) {
       if (cards.length > 12) throw new Error('12 cartes au maximum dans la vitrine.');
@@ -1202,7 +1199,7 @@ export function createLocalBackend(): GameBackend {
       return url;
     },
     async leaderboard() {
-      const row = (id: string, name: string, st: ReturnType<typeof myStats>, cosmetics: CosmeticChoice) => ({ id, name, cosmetics: cleanCosmetics(cosmetics, st), uniques: st.uniques, total: st.total, pct: st.total ? (st.uniques / st.total) * 100 : 0, mythics: st.mythics, secrets: st.secrets, packsOpened: st.packsOpened, tradesDone: st.tradesDone, streak: st.streak, achievements: doneCount(st, id === 'me' ? myEcon() : emptyEcon()) });
+      const row = (id: string, name: string, st: ReturnType<typeof myStats>, cosmetics: CosmeticChoice) => ({ id, name, cosmetics: cleanCosmetics(cosmetics, st), uniques: st.uniques, total: st.total, pct: st.total ? (st.uniques / st.total) * 100 : 0, mythics: st.mythics, secrets: st.secrets, packsOpened: st.packsOpened, tradesDone: st.tradesDone, streak: st.streak, achievements: doneCount(st, id === 'me' ? myEcon() : emptyEcon()), albums: st.fullSubthemes, wins: id === 'me' ? myEcon().gamesWon + myEcon().rouletteWins : 0, earned: id === 'me' ? myEcon().earned : 0 });
       return [row('me', tr('chat.me'), myStats(), save.cosmetics ?? {}), ...save.bots.map((b, i) => row(b.id, b.name, botStats(b, i), {}))];
     },
     // (11/11) démo : la saison du mois en cours, départ à zéro pour tout le monde (pas de cron, pas d'historique)

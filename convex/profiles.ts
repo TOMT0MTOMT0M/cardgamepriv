@@ -11,7 +11,7 @@ import { DEFAULT_OPENING, OPENINGS, bestCard, cleanCosmetics, profileMediaProble
 import { adventOpened } from '../src/core/avent';
 import { streakDay, touchStreak } from '../src/core/streak';
 import { PUBLIC_CARD_COUNT, SUBTHEMES, THEMES } from '../src/core/sets/themes';
-import { ACHIEVEMENTS, achievementDone, achievementStats, visibleAchievements } from '../src/core/economy';
+import { achievementStats, visibleAchievements, visibleAchievementsDone } from '../src/core/economy';
 import { econOf } from './econLib';
 import { seenAtOf, syncPresence } from './presence';
 import { SEEN_EVERY_MS } from '../src/core/online';
@@ -52,7 +52,7 @@ async function lastInvOf(ctx: QueryCtx, userId: Doc<'users'>['_id']) {
 function rankSigFrom(u: Doc<'users'>, inv: Doc<'inventory'> | null, gone: Doc<'invGone'> | null): string {
   const e = econOf(u);
   return JSON.stringify([
-    1, PUBLIC_CARD_COUNT, SUBTHEMES.length,
+    2, PUBLIC_CARD_COUNT, SUBTHEMES.length, // (2 : 01/12, lignes avec albums, victoires, fortune)
     inv?._id ?? '', inv?.rev ?? 0, inv?.count ?? 0, inv?.lastPulledAt ?? 0, gone?._id ?? '',
     u.displayName, u.avatarUrl ?? '', u.cosmetics ?? null,
     u.totalPacksOpened, u.totalTrades ?? 0, u.totalContracts ?? 0, liveStreak(u), u.wasTop ? 1 : 0, u.seasonPodiums ?? 0, u.seasonWins ?? 0,
@@ -180,8 +180,8 @@ export const profile = query({
       /** complétion par thème */
       themes,
       /** succès atteints (les 36 de l'espace Jeux, stats du profil + compteurs de l'économie) */
-      // (v2.1.40) total sans les succès « contrat » pas gagnés (contrats retirés le 01/12)
-      achievements: { done: achievementsDone(stats, u), total: visibleAchievements(achievementStats(stats, econOf(u)), Date.now()).length },
+      // (01/12) sans les succès « contrat » (contrats retirés)
+      achievements: { done: achievementsDone(stats, u), total: visibleAchievements(Date.now()).length },
       ...(withCollection && !parts ? { collection: collection.map((c) => ({ cardId: c.cardId, rarity: c.rarity, count: c.count, bestMintNumber: c.bestMintNumber })) } : {}),
       ...(withCollection && parts ? { collectionParts: inParts(collection.map((c) => ({ cardId: c.cardId, rarity: c.rarity, count: c.count, bestMintNumber: c.bestMintNumber }))).parts } : {}),
     };
@@ -190,8 +190,7 @@ export const profile = query({
 
 /** Nombre de succès atteints (réclamés ou non). */
 function achievementsDone(stats: PlayerStats, u: Doc<'users'>): number {
-  const st = achievementStats(stats, econOf(u));
-  return ACHIEVEMENTS.reduce((a, x) => a + (achievementDone(x, st) ? 1 : 0), 0);
+  return visibleAchievementsDone(achievementStats(stats, econOf(u)), Date.now());
 }
 
 /** Fil d'activité d'un joueur (gros drops, échanges conclus, contrats signés), visible des potes. */
@@ -219,6 +218,10 @@ async function rankRowOf(ctx: QueryCtx, u: Doc<'users'>, known?: PlayerStats) {
     tradesDone: stats.tradesDone,
     streak: stats.streak,
     achievements: achievementsDone(stats, u),
+    // (01/12) classements Albums, Roi des jeux, Fortune
+    albums: stats.fullSubthemes,
+    wins: econOf(u).gamesWon + econOf(u).rouletteWins,
+    earned: econOf(u).earned,
   };
 }
 type RankRow = Awaited<ReturnType<typeof rankRowOf>>;
