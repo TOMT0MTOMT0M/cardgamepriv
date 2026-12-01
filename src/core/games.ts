@@ -210,9 +210,8 @@ export function betProblem(numbers: number[], stake: Stake, taken: Set<number>, 
 /*
  * Chaque numéro a une couleur, visible sur la roue et sur le tapis : impair = rouge (18), pair = noir (17), et UNE seule
  * case verte, le 36 (entre le 35 rouge et le 1 rouge : deux voisins n'ont jamais la même couleur).
- * (23/11, retours Tom) plus de mise couleur à part : on mise comme d'habitude sur 1 à 3 numéros (cartes ou pièces), et on
- * peut EN PLUS poser une couleur sur ses numéros en payant le double. Pot de secours : si personne n'a le numéro exact,
- * le pot va à qui a misé la couleur sortie (plusieurs : la plus grosse mise, puis la plus ancienne) ; sinon il est reporté.
+ * (v3.0.13, Hugo) on mise sur un numéro ; on peut EN PLUS activer la couleur de sa case en payant le double : si ce numéro
+ * sort, les pièces du pot sont doublées. Rien d'autre : numéro pas misé = pot reporté (le pot de secours du 23/11 est retiré).
  */
 export type RouletteColor = 'red' | 'black' | 'green';
 export const ROULETTE_COLORS: readonly RouletteColor[] = ['red', 'black', 'green'];
@@ -229,25 +228,15 @@ export const isRouletteColor = (c: unknown): c is RouletteColor => ROULETTE_COLO
 export const colorLabel = (c: RouletteColor) => tData(`rou.${c}`, { red: 'rouge', black: 'noir', green: 'vert' }[c]); // i18n-ok
 
 /**
- * Qui rafle le pot quand `number` sort : le numéro exact d'abord ; sinon (pot de secours) la mise qui portait la couleur
- * sortie — la plus grosse en valeur (`value`), à égalité la première posée. null : personne, le pot est reporté.
+ * Qui rafle le pot quand `number` sort : le numéro exact, et lui seul. null : personne, le pot est reporté.
+ * (v3.0.13, Hugo) plus de « pot de secours » : la couleur est liée au numéro, elle ne fait jamais gagner seule.
  */
-export function rouletteWinner<B extends { numbers: number[]; color?: string }>(bets: readonly B[], number: number, value: (b: B) => number): { bet: B; byColor: boolean } | null {
-  const exact = bets.find((b) => b.numbers.includes(number));
-  if (exact) return { bet: exact, byColor: false };
-  const c = rouletteColor(number);
-  let best: B | null = null;
-  for (const b of bets) if (b.color === c && (!best || value(b) > value(best))) best = b;
-  return best ? { bet: best, byColor: true } : null;
-}
+export const rouletteWinner = <B extends { numbers: number[] }>(bets: readonly B[], number: number): B | null => bets.find((b) => b.numbers.includes(number)) ?? null;
 /**
  * (01/12, Hugo) COULEUR ACTIVÉE + NUMÉRO EXACT : les PIÈCES du pot sont doublées (les cartes jamais). Rend les pièces en
- * plus, créées par le jeu. Gagné seulement par la couleur : pas de doublement. Mise posée avant la v3.0.10 sur une autre
- * couleur que celle de sa case : pas de doublement non plus.
+ * plus, créées par le jeu. Mise posée avant la v3.0.10 sur une autre couleur que celle de sa case : pas de doublement.
  */
-export function rouletteBonus(win: { bet: { color?: string }; byColor: boolean } | null, number: number, potCoins: number): number {
-  return win && !win.byColor && win.bet.color === rouletteColor(number) ? potCoins : 0;
-}
+export const rouletteBonus = (bet: { color?: string } | null, number: number, potCoins: number): number => (bet && bet.color === rouletteColor(number) ? potCoins : 0);
 msgRef('rcolor', (p) => (isRouletteColor(p.colorId) ? colorLabel(p.colorId) : undefined));
 
 // (audit perf V3 n°10) `parisHour` vit dans parisTime.ts (sans catalogue) ; réexporté ici, imports inchangés
