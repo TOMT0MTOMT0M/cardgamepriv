@@ -6,11 +6,16 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
-        date: '1 Dec', title: '🎰 Roulette, 6★ and small tweaks', tag: 'amélioré',
+        date: '1 Dec', title: '🎰 Requested cards, roulette, music and rankings', tag: 'nouveau',
         points: [
-          '🎰 Roulette: the only colour you can turn on is your square’s, by paying double. 36, the only green square, has none.',
+          '🃏 46 requested cards: Kokushibo, Yoriichi, Doma, Hawks, Thor and Venom at 6★, plus Perry, EVE, Averell, Sylvester… 6 wrong pictures replaced (Pogačar, Boromir, Donatello…).',
+          '🏆 Rankings: 100% albums, King of games (wins and roulette pots) and Fortune (coins earned).',
+          '🎯 Achievements: 2 more tiers for 5★ (1,250 and 2,000) and 6★ (500 and 1,000), with coins and boosters. Contracts no longer appear there.',
+          '🎰 Roulette: the only colour you can turn on is your square’s, by paying double (green: only on 36).',
+          '☀️ Cards opened full size are much brighter.',
           '✨ A 6★ animation can no longer be skipped by a double tap, and its music starts with it, before the card.',
-          '🎵 New music for 6★ cards from anime, films, series and cartoons.',
+          '🎵 New music for 6★ cards from anime, films, series and cartoons. The 14 Wonders play their country’s anthem.',
+          '🎟️ The event booster reserve takes the colour of the event.',
           '⚡ Big pulls: the feed scrolls faster, without stutter, and restarts as soon as you close a card.',
           '🔎 Market: the cards for sale are slightly smaller, so they look sharp.',
         ],

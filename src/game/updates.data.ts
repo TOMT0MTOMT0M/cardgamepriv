@@ -42,11 +42,16 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '1er déc.', title: '🎰 Roulette, 6★ et petits réglages', tag: 'amélioré',
+        date: '1er déc.', title: '🎰 Cartes réclamées, roulette, musiques et classements', tag: 'nouveau',
         points: [
-          '🎰 Roulette : la seule couleur à activer est celle de ta case, en payant le double. Le 36, seule case verte, n’en a pas.',
+          '🃏 46 cartes réclamées : Kokushibo, Yoriichi, Dôma, Hawks, Thor et Venom en 6★, mais aussi Perry, EVE, Averell, Grosminet… 6 mauvaises images remplacées (Pogačar, Boromir, Donatello…).',
+          '🏆 Classement : albums à 100 %, Roi des jeux (victoires et pots de roulette) et Fortune (pièces gagnées).',
+          '🎯 Succès : 2 paliers de plus en 5★ (1 250 et 2 000) et en 6★ (500 et 1 000), pièces et boosters à la clé. Les contrats n’y paraissent plus.',
+          '🎰 Roulette : la seule couleur à activer est celle de ta case, en payant le double (vert : seulement sur le 36).',
+          '☀️ Les cartes ouvertes en grand sont nettement plus claires.',
           '✨ L’animation d’une 6★ ne se passe plus d’un double toucher, et sa musique démarre avec elle, avant la carte.',
-          '🎵 De nouvelles musiques pour les 6★ d’animés, de films, de séries et de dessins animés.',
+          '🎵 De nouvelles musiques pour les 6★ d’animés, de films, de séries et de dessins animés. Les 14 Merveilles jouent l’hymne de leur pays.',
+          '🎟️ La réserve du booster d’événement prend la couleur de l’événement.',
           '⚡ Gros tirages : le fil défile plus vite, sans saccades, et repart dès que tu refermes une carte.',
           '🔎 Marché : les cartes à acheter sont un peu plus petites, donc nettes.',
         ],

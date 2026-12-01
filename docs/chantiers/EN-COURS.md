@@ -27,8 +27,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 ### Jeu (V3)
 - [ ] Coder les 3 ouvertures choisies par Tom : **Pression, Cône, Fatigue** (`ouvertures-propositions.md` ; succès `world-150`, `full-15`, `streak-21`), puis note « ouvertures » FR + EN quand les 5 sont là
 - [ ] Cosmétiques à créer : titres niveau 5, cadre 30 000 cartes, fond 25 000 doublons, badge 365 jours
-- [ ] **Badge « Fondateur »** pour ceux qui se sont abonnés (Hugo, 01/12) ; à trancher : tous les abonnés, ou seulement les premiers (date limite)
-- [ ] Classement : nouvelles métriques proposées à Hugo le 01/12, à choisir
+- [ ] **Badge « Fondateur »** pour tous les abonnés de la saison 1 (Hugo, 01/12)
+- [ ] Cosmétiques des 4 nouveaux paliers 5★ / 6★ (Hugo : « plus tard » ; pièces + boosters pour l'instant)
 
 ### Contenu (Hugo)
 - [x] v3.0.8 en ligne (30/11 23 h 28) : Télé (3 titres 6★, TPMP), 2 stickers Katowice 2014 6★ — Hugo regarde en jeu
@@ -42,10 +42,11 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
 - [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
 - [ ] **Mardi 08/12 : remesurer les taux** une semaine après la v3.0.9 (`scripts/controle-joueurs.mjs`, `v3.0.9.md`)
-- [ ] 48 oublis à créer (`donnees/coherence/OUBLIS-48.xlsx`) + 7 images fausses : Hugo fait les images à la main avec `donnees/coherence/images-a-faire/OUTIL-IMAGES.html` (PC de Hugo, hors git), puis « importe les images à faire ». Agumon et WarGreymon existent déjà dans Gaming › Digimon (doublons ?)
+- [x] (01/12, branche `retours-01-12`) 46 oublis créés et 6 images fausses remplacées (dossier « 16 images » de Hugo, `scripts/oublis/images-16-*.py`) ; Agumon et WarGreymon pas créés (existent dans Gaming). `pop-colere` et `pop-tristesse` à retirer de la liste `futures-cartes-a-chercher` (créées en `…-vice-versa`)
+- [ ] Nick Wilde : image fausse, à fournir ; images petites : Merlin (360 px, 5★), Gabi Braun, Peter Müller, Marky, Dee Dee, Shazam
+- [ ] 6★ encore sans musique (titres introuvables) : Elfen Lied, Sailor Moon, Monster, Kirikou, Percy Jackson, Les Tuche, ALF, Arabesque, Bref, Caméra café, Castle, Esprits criminels, Hannibal, Once Upon a Time, Plus belle la vie, Sex and the City, Handmaid's Tale, The Office, Un gars une fille, et les séries non cherchées
 - [ ] Cohérence restante : intrus sans album, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md` ; esport, titres et albums de musique pas relus
-- [ ] Images fausses (Hugo, au fil des tirages) : onglet IMAGES de `donnees/coherence/COHERENCE-30-11.xlsx` (950) ; d'abord Peter Müller et Pogačar (6★), puis Donatello, Michelangelo, Max Mayfield, Boromir, Nick Wilde
-- [ ] ≈ 70 nouvelles 6★ Pop / Gaming sans musique (Hugo : plus tard)
+- [ ] Images fausses (Hugo, au fil des tirages) : onglet IMAGES de `donnees/coherence/COHERENCE-30-11.xlsx` (950) ; les 6 premières faites le 01/12
 - [ ] Licences à étoffer / scraper par l'Excel Gemini (`licences.md`)
   - Mangas / animés : Blue Lock, Demon Slayer, Détective Conan, Eyeshield 21, Haikyu, My Hero Academia, Seven Deadly Sins, Sailor Moon, Solo Leveling, Sword Art Online, Tokyo Ghoul
   - Jeux vidéo : Final Fantasy (plus de personnages, plusieurs épisodes) ; Pop culture : films DC, Harry Potter, Transformers ; Sport : échecs, tennis de table, rallye

@@ -9823,5 +9823,235 @@
 "file": "tele-tiji.jpg",
 "art": "c",
 "src": "tele"
+},
+"pop-aphrodite-des-poissons": {
+"file": "aphrodite-des-poissons.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-atsumu-miya": {
+"file": "atsumu-miya.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-averell-dalton-lucky-luke": {
+"file": "averell-dalton-lucky-luke.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-caesar-zeppeli": {
+"file": "caesar-zeppeli.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-colere-vice-versa": {
+"file": "colere-vice-versa.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-daki": {
+"file": "daki.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-dee-dee-oggy-et-les-cafards": {
+"file": "dee-dee-oggy-et-les-cafards.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-docteur-octopus": {
+"file": "docteur-octopus.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-doma": {
+"file": "doma.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-eri-my-hero-academia": {
+"file": "eri-my-hero-academia.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-eve-wall-e": {
+"file": "eve-wall-e.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-falco-grice": {
+"file": "falco-grice.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-gabi-braun": {
+"file": "gabi-braun.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-grosminet-looney-tunes": {
+"file": "grosminet-looney-tunes.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-gyutaro": {
+"file": "gyutaro.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-hawks": {
+"file": "hawks.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-jack-oggy-et-les-cafards": {
+"file": "jack-oggy-et-les-cafards.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-kars": {
+"file": "kars.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-kenny-ackerman": {
+"file": "kenny-ackerman.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-king-one-piece": {
+"file": "king-one-piece.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-kokushibo": {
+"file": "kokushibo.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-kronk-kuzco": {
+"file": "kronk-kuzco.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-la-chose-marvel": {
+"file": "la-chose-marvel.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-marky-oggy-et-les-cafards": {
+"file": "marky-oggy-et-les-cafards.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-merlin-merlin-bbc": {
+"file": "merlin-merlin-bbc.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-mirio-togata": {
+"file": "mirio-togata.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-osamu-miya": {
+"file": "osamu-miya.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-overhaul": {
+"file": "overhaul.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-peak-finger": {
+"file": "peak-finger.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-perry-l-ornithorynque-phineas-et-ferb": {
+"file": "perry-l-ornithorynque-phineas-et-ferb.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-porco-galliard": {
+"file": "porco-galliard.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-queen-one-piece": {
+"file": "queen-one-piece.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-robert-e-o-speedwagon": {
+"file": "robert-e-o-speedwagon.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-roi-louie-le-livre-de-la-jungle": {
+"file": "roi-louie-le-livre-de-la-jungle.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-sailor-neptune": {
+"file": "sailor-neptune.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-sailor-saturne": {
+"file": "sailor-saturne.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-sailor-uranus": {
+"file": "sailor-uranus.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-shazam-dc-films": {
+"file": "shazam-dc-films.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-shinsuke-kita": {
+"file": "shinsuke-kita.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-taz-looney-tunes": {
+"file": "taz-looney-tunes.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-thor-marvel": {
+"file": "thor-marvel.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-tristesse-vice-versa": {
+"file": "tristesse-vice-versa.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-venom-marvel": {
+"file": "venom-marvel.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-yoriichi-tsugikuni": {
+"file": "yoriichi-tsugikuni.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-yzma-kuzco": {
+"file": "yzma-kuzco.jpg",
+"art": "c",
+"src": "images-16-hugo"
+},
+"pop-emilien": {
+"file": "emilien.jpg",
+"art": "c",
+"src": "images-16-hugo"
 }
 }
