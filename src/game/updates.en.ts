@@ -16,6 +16,7 @@ export const UPDATES_EN: UpdateMonth[] = [
         date: '1 Dec', title: '🖼️ 9 cards with new art', tag: 'amélioré',
         points: [
           '🖼️ New image for Kirikou, Lucy Heartfilia, Lynyrd Skynyrd, Snoop Dogg, Patrick Sébastien, Bobby Fischer, Lamborghini Gallardo, Heinz Ketchup and Capybara.',
+          '🖼️ All of them now fill the whole card.',
         ],
       },
       {

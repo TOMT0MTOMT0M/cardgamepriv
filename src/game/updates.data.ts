@@ -52,6 +52,7 @@ export const UPDATES: UpdateMonth[] = [
         date: '1er déc.', title: '🖼️ 9 cartes ré-illustrées', tag: 'amélioré',
         points: [
           '🖼️ Nouvelle image pour Kirikou, Lucy Heartfilia, Lynyrd Skynyrd, Snoop Dogg, Patrick Sébastien, Bobby Fischer, Lamborghini Gallardo, Heinz Ketchup et Capybara.',
+          '🖼️ Toutes sont maintenant en plein écran.',
         ],
       },
       {

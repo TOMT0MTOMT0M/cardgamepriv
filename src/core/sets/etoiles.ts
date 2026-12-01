@@ -7895,7 +7895,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["tele-animateurs", "pop-tele-laurent-ruquier", "Laurent Ruquier", 6, "tele-laurent-ruquier.jpg", "c"],
   ["tele-animateurs", "pop-tele-michel-drucker", "Michel Drucker", 6, "tele-michel-drucker.jpg", "c"],
   ["tele-animateurs", "pop-tele-nagui", "Nagui", 6, "tele-nagui.jpg", "c"],
-  ["tele-animateurs", "pop-tele-patrick-sebastien", "Patrick Sébastien", 6, "tele-patrick-sebastien-r2612011651.jpg", "c"],
+  ["tele-animateurs", "pop-tele-patrick-sebastien", "Patrick Sébastien", 6, "tele-patrick-sebastien-r2612011721.jpg", "c"],
   ["tele-animateurs", "pop-tele-stephane-bern", "Stéphane Bern", 6, "tele-stephane-bern.jpg", "c"],
   ["tele-animateurs", "pop-tele-vincent-lagaf", "Vincent Lagaf'", 6, "tele-vincent-lagaf.jpg", "c"],
   ["tele-animateurs", "pop-tele-yann-barthes", "Yann Barthès", 6, "tele-yann-barthes.jpg", "c"],
