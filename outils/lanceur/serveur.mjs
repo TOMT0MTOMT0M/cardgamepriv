@@ -387,14 +387,45 @@ const vues = {
   bot: { fn: 'lanceurAdmin:bot', ttl: 60000 },
   drops: { fn: 'lanceurAdmin:drops', ttl: 180000 },
   memoire: { fn: 'lanceurAdmin:memoire', ttl: 300000 },
+  // (02/12, Hugo) images posées à la main sur une carte du réparateur : lignes ouvertes de cardFixes, par carte
+  manuels: { fn: 'cardFixes', run: lireManuels, ttl: 60000 },
 };
 for (const vue of Object.values(vues)) Object.assign(vue, { data: null, erreur: null, at: 0, enCours: null });
+
+// (02/12) « Réparer à la main » depuis une fiche du réparateur : même chemin que les 6★ tirés (cardFixes → validée →
+// prochain patch, reillustrer.py donne un nouveau fichier, qui passe devant le remplacement du bot). Lu par
+// `convex data cardFixes` (CLI de l'équipe, table de quelques dizaines de lignes) : aucune fonction Convex à déployer.
+// L'adresse d'aperçu d'une photo n'est connue qu'à l'envoi (`proposer`) : gardée ici, sinon le lien d'origine.
+const fichierApercus = join(tmp, 'lanceur-apercus.json');
+const apercusServeur = lireJson(fichierApercus) || {};
+function retenirApercu(carte, url) {
+  if (!url) return;
+  apercusServeur[carte] = url;
+  try { mkdirSync(tmp, { recursive: true }); writeFileSync(fichierApercus, JSON.stringify(apercusServeur)); } catch {}
+}
+function lireManuels() {
+  return new Promise((ok, ko) => {
+    if (!existsSync(convexBin)) return ko(new Error('node_modules absent à la racine : npm install'));
+    execFile(process.execPath, [convexBin, 'data', 'cardFixes', '--limit', '2000', '--format', 'jsonArray'], { cwd: racine, encoding: 'utf8', timeout: 90000, windowsHide: true, maxBuffer: 32 << 20 }, (err, sortie, serr) => {
+      if (err) return ko(new Error((String(serr || err.message).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).pop() || 'erreur Convex').slice(0, 300)));
+      let lignes;
+      try { lignes = JSON.parse(String(sortie).slice(Math.max(0, String(sortie).indexOf('[')))); } catch { return ko(new Error('cardFixes illisible')); }
+      const parCarte = {};
+      for (const f of lignes) {
+        if (f.status !== 'afaire' || (!f.imageStorageId && !f.imageUrl)) continue;
+        if (parCarte[f.cardId] && parCarte[f.cardId].at >= f.updatedAt) continue;
+        parCarte[f.cardId] = { id: f._id, image: apercusServeur[f.cardId] || f.imageUrl || '', validatedAt: f.validatedAt || 0, validatedBy: f.validatedBy || '', by: f.byName, at: f.updatedAt };
+      }
+      ok(parCarte);
+    });
+  });
+}
 function rafraichirVue(nom, force = false) {
   const vue = vues[nom];
   if (!vue) return Promise.resolve();
   if (vue.enCours) return vue.enCours;
   if (!force && Date.now() - vue.at < vue.ttl) return Promise.resolve();
-  vue.enCours = convexRun(vue.fn)
+  vue.enCours = (vue.run ? vue.run() : convexRun(vue.fn))
     .then((d) => { vue.data = d; vue.erreur = null; }, (e) => { vue.erreur = e.message; noter(`admin : ${vue.fn} ERREUR ${e.message}`); })
     .finally(() => { vue.at = Date.now(); vue.enCours = null; });
   return vue.enCours;
@@ -405,7 +436,7 @@ function etatAdmin(voir = [], force = []) {
   for (const nom of voir) rafraichirVue(nom, force.includes(nom)); // sans attendre : la page relit 1 à 4 s plus tard
   return {
     lanceurs: lanceursAdmin(), images, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
-    direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'),
+    direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'),
   };
 }
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier']);
@@ -417,7 +448,8 @@ async function envoyerPhoto(carte, type, octets) {
   if (!r.ok) throw new Error(`stockage Convex : envoi refusé (${r.status})`);
   const { storageId } = await r.json();
   const out = await convexRun('lanceurAdmin:proposer', { cardId: carte, storageId, by: moi() });
-  rafraichirVue('drops', true);
+  retenirApercu(carte, out.url);
+  rafraichirVue('drops', true); rafraichirVue('manuels', true);
   return out;
 }
 const DOSSIERS = { racine, '.wt-master': master };
@@ -476,14 +508,15 @@ async function action(id, arg) {
       const a = arg || {};
       if (typeof a.cardId !== 'string' || !a.cardId || !/^https?:\/\/\S+$/i.test(String(a.url || '').trim())) return 'Colle un lien d’image (http…)';
       const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
-      rafraichirVue('drops', true);
+      retenirApercu(a.cardId, r.url);
+      rafraichirVue('drops', true); rafraichirVue('manuels', true);
       return { msg: `${r.name} : image reçue, regarde l’aperçu puis valide.`, url: r.url };
     }
     case 'image-valider': {
       const a = arg || {};
       if (!idConvex(a.id)) return 'Ligne inconnue';
       const msg = await convexRun('lanceurAdmin:valider', { id: a.id, ok: a.ok !== false, by: moi() });
-      rafraichirVue('drops', true); images.at = 0; lireImages();
+      rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
       return { msg };
     }
     case 'admin-preparer':

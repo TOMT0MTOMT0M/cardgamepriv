@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '2 Dec', title: '🖼️ 14 new images', tag: 'amélioré',
+        points: [
+          '🖼️ New images for Lord Farquaad, Andrew Neiman, Riza Hawkeye, Cooper, Dark Horse, Xilonen, Lust, Tengen Uzui, Christina Aguilera, Carlito, Oliver Kahn, Christophe Lemaitre, Country: Italy and Clément Faugier chestnut cream.',
+        ],
+      },
+      {
         date: '1 Dec', title: '🦊 Invisible cards on Firefox', tag: 'corrigé',
         points: [
           '🦊 On Firefox, the front of some cards did not show: fixed.',

@@ -63,7 +63,8 @@ echo.
 echo [3/4] sauvegarde de la base des joueurs...
 for /f "usebackq delims=" %%d in (`powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd-HHmm"`) do set STAMP=%%d
 set SAVE=sauvegardes\avant-patch-%TAG%-%STAMP%.zip
-call npx convex export --include-file-storage --path "%SAVE%" >> "%LOG%" 2>&1 || goto :err
+rem (02/12) < nul : sinon npx lit l'entree et avale la reponse PUBLIER quand le lanceur est pilote par Claude
+call npx convex export --include-file-storage --path "%SAVE%" < nul >> "%LOG%" 2>&1 || goto :err
 echo      -^> %SAVE%
 echo.
 set /p OK=Tape PUBLIER puis Entree pour mettre %TAG% en ligne chez les joueurs (autre chose = annuler) : 

@@ -42,6 +42,12 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '2 déc.', title: '🖼️ 14 nouvelles images', tag: 'amélioré',
+        points: [
+          '🖼️ Nouvelles images pour Lord Farquaad, Andrew Neiman, Riza Hawkeye, Cooper, Dark Horse, Xilonen, Lust, Tengen Uzui, Christina Aguilera, Carlito, Oliver Kahn, Christophe Lemaitre, Pays : Italie et la Crème de marrons Clément Faugier.',
+        ],
+      },
+      {
         date: '1er déc.', title: '🦊 Cartes invisibles sur Firefox', tag: 'corrigé',
         points: [
           '🦊 Sur Firefox, la face de certaines cartes ne s’affichait pas : c’est corrigé.',
