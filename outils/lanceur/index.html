@@ -711,6 +711,9 @@ function ficheBot(j, mode) {
   else if (mode === 'decider') gestes.push(geste('relancer', '↻ Relancer avec ma consigne', 'gros', j));
   else if (mode === 'faites') gestes.push(geste('valider', '👍 Bonne image', 'oui', j), geste('annuler', '↩ Remettre l’ancienne', 'non', j), geste('reessayer', '↻ Remettre et réessayer', '', j));
   else if (j.status !== 'attente' && j.status !== 'encours') gestes.push(geste('relancer', '↻ Relancer', '', j));
+  // (02/12, Hugo) le bot n'y arrive pas, ou son image ne plaît pas : image choisie à la main (lien ou photo) → prochain patch
+  if (gestes.length) gestes.push(`<button class="bouton" data-main="${esc(j.id)}">✍ Réparer à la main</button>`);
+  const main = admin?.manuels?.data?.[j.cardId];
   const avisBot = prop ? j.fix.rationale : j.fix?.rationale || j.note;
   return `<div class="fiche${mode === 'decider' ? ' urgent' : ''}">
     <div class="duo"><figure>${carteHtml(j.art, j.stars)}<figcaption>Avant</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(apres, j.stars)}<figcaption>${prop ? 'Proposée' : apres ? 'Après' : 'Pas de nouvelle'}</figcaption></figure></div>
@@ -719,6 +722,7 @@ function ficheBot(j, mode) {
     ${avisBot ? `<p><b>${prop ? 'Pourquoi il te demande' : 'Son avis'} :</b> ${esc(court(avisBot, 280))}</p>` : ''}
     ${j.fix?.source && apres ? `<p class="meta">Source : ${lienExt(j.fix.sourcePage || j.fix.source)}</p>` : ''}
     ${j.fix?.feedback ? `<p class="meta">Ta remarque : « ${esc(court(j.fix.feedback, 160))} »</p>` : ''}
+    ${main ? `<p class="meta"><span class="etiq ${main.validatedAt ? 'vert' : 'ambre'}">✍ ${main.validatedAt ? 'Image à la main validée : prochain patch' : 'Image à la main proposée : à valider'}</span></p>` : ''}
     ${gestes.length ? `<div class="gestes"><input class="champ" placeholder="Consigne ou remarque pour le bot (facultatif)" maxlength="600">${gestes.join('')}</div>` : ''}
     ${j.steps?.length ? `<details class="plus"><summary>Ce qu’il a fait (${j.steps.length} étapes)</summary>${etapesHtml(j.steps)}</details>` : ''}
   </div>`;
@@ -769,6 +773,7 @@ function rendreBot() {
   poserSaufSaisie('bot-faites', faites.map((j) => ficheBot(j, 'faites')).join(''));
   poserSaufSaisie('bot-histo', histo.map((j) => ficheBot(j, 'histo')).join('') || '<div class="vide">Rien encore.</div>');
   poser('bot-file', file.map((j) => `<div>${carteHtml(j.art, j.stars)}<small>${esc(j.name)}</small></div>`).join(''));
+  if (String(ouverte || '').startsWith('job:')) rendreTiroir();
   $('c-bot').textContent = decider.length ? String(decider.length) : '';
   const m = admin.memoire;
   if (m.data) poser('bot-memoire', m.data.map((l) => `<div class="ligne"><div><b>${esc(l.text)}</b><small>poids ${l.weight} · ${l.wins} ✓ ${l.fails} ✗ · ${esc(l.scope)} · ${esc(l.origin)}</small></div><button class="bouton non" data-lecon="${esc(l.id)}" title="Retirer de la mémoire">✕</button></div>`).join('') || '<div class="vide">Aucune leçon.</div>');
@@ -805,19 +810,30 @@ function rendreDrops() {
   }).join('')}</div></div>`).join('') || '<div class="vide">Aucun tirage avec ce filtre.</div>');
   rendreTiroir();
 }
+/** carte du tiroir : un 6★ tiré (id du tirage) ou, depuis le réparateur, une carte signalée (« job:<id> », 02/12) */
+function cible() {
+  if (!ouverte || !admin) return null;
+  if (!ouverte.startsWith('job:')) { const d = (admin.drops.data?.drops || []).find((x) => x.id === ouverte); return d && { ...d, src: 'drops' }; }
+  const j = (admin.bot.data?.jobs || []).find((x) => x.id === ouverte.slice(4));
+  if (!j) return null;
+  const duBot = j.fix && ['active', 'confirmee', 'validee'].includes(j.fix.state) ? j.fix.after : '';
+  return { job: true, src: 'manuels', cardId: j.cardId, name: j.name, family: j.family, stars: j.stars, art: duBot || j.art, duBot: !!duBot, reporters: j.reporters, at: j.at, fix: admin.manuels?.data?.[j.cardId] || null };
+}
 function rendreTiroir() {
   const t = $('tiroir');
-  const d = ouverte && (admin?.drops.data?.drops || []).find((x) => x.id === ouverte);
+  const d = cible();
   t.classList.toggle('vue', !!d);
   if (!d) return;
   const image = apercus[d.cardId]?.url || d.fix?.image || '';
   const valide = d.fix?.validatedAt && !apercus[d.cardId];
   poserSaufSaisie('tiroir', `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
-      <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span><span>tirée par <b>${esc(d.player)}</b> ${ilya(d.at)}</span><span>n° ${d.mint}</span>${d.isNew ? '<span class="etiq gris">1re sortie</span>' : ''}</div></div>
+      <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span>${d.job
+        ? `<span>signalée par ${d.reporters} joueur${d.reporters > 1 ? 's' : ''}</span><span>réparateur ${ilya(d.at)}</span>`
+        : `<span>tirée par <b>${esc(d.player)}</b> ${ilya(d.at)}</span><span>n° ${d.mint}</span>${d.isNew ? '<span class="etiq gris">1re sortie</span>' : ''}`}</div></div>
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
-    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>Image actuelle</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? (valide ? 'Validée' : 'Proposée : à valider') : 'Nouvelle image'}</figcaption></figure></div>
+    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? (valide ? 'Validée' : 'Proposée : à valider') : 'Nouvelle image'}</figcaption></figure></div>
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
     ${d.fix && !apercus[d.cardId] ? (valide
       ? `<div class="valide"><span>✅ Validée par ${esc(d.fix.validatedBy || '?')} : elle part au prochain patch.</span><button class="bouton" data-valider="${esc(d.fix.id)}" data-ok="0">Retirer la validation</button></div>`
@@ -826,10 +842,10 @@ function rendreTiroir() {
     <div class="titre" style="margin:6px 0 0">Changer l'image</div>
     <form class="gestes" id="f-lien"><input class="champ" id="lien-img" placeholder="Colle le lien d’une image (clic droit → Copier l’adresse de l’image)"><button class="bouton gros">Envoyer le lien</button></form>
     <div class="depot" id="depot">Glisse une photo ici<button class="bouton" data-choisir="1">ou choisis un fichier</button><input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden></div>
-    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant le prochain patch.</p>`);
+    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant le prochain patch${d.duBot ? ' : d’ici là, l’image du bot reste (« Remettre l’ancienne » sur sa fiche pour la retirer tout de suite) ; après le patch, la tienne passe devant' : ''}.</p>`);
 }
 async function envoyerPhoto(fichier) {
-  const d = (admin?.drops.data?.drops || []).find((x) => x.id === ouverte);
+  const d = cible();
   if (!d || !fichier) return;
   if (fichier.size > 12 << 20) return avis('Image trop lourde', '12 Mo max.', 'ambre');
   avis('Envoi de la photo…', d.name);
@@ -841,16 +857,16 @@ async function envoyerPhoto(fichier) {
   } catch { avis('Envoi impossible', 'Lanceur injoignable.', 'ambre'); }
 }
 function recue(d, j) {
-  apercus[d.cardId] = { url: j.url, at: Date.now() };
+  apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
   avis('Image reçue', j.msg || '', 'vert');
   vus.tiroir = ''; rendreTiroir();
-  forcer.add('drops');
+  forcer.add(d.src);
   setTimeout(lireAdmin, 200);
 }
 
 async function lireAdmin() {
   const vue = pageAdminVue();
-  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot'] : sousPage === 'drops' ? ['drops'] : [];
+  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : [];
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
@@ -871,7 +887,7 @@ async function lireAdmin() {
   }
   // une donnée encore en lecture côté serveur : relire bientôt
   if (voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
-  for (const [carte, a] of Object.entries(apercus)) if (admin.drops.at > a.at && !admin.drops.enCours) delete apercus[carte];
+  for (const [carte, a] of Object.entries(apercus)) { const v = admin[a.src] || admin.drops; if (v && v.at > a.at && !v.enCours) delete apercus[carte]; }
   // essai / lien direct : ?tirage=<id> ouvre le tiroir de ce tirage (une fois, ou ?tirage=1 pour le plus récent)
   const t = PARAMS.get('tirage');
   if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
@@ -915,6 +931,7 @@ document.addEventListener('click', async (ev) => {
     return admin && rendreDrops();
   }
   if (b.dataset.drop) { ouverte = b.dataset.drop; vus.tiroir = ''; rendreTiroir(); return; }
+  if (b.dataset.main) { ouverte = 'job:' + b.dataset.main; vus.tiroir = ''; forcer.add('manuels'); rendreTiroir(); lireAdmin(); return; }
   if (b.dataset.fermer === 'tiroir') { ouverte = null; rendreTiroir(); return; }
   if (b.dataset.choisir) { $('fichier')?.click(); return; }
   if (b.dataset.bot) {
@@ -937,7 +954,7 @@ document.addEventListener('click', async (ev) => {
     b.disabled = true;
     const r = await agirR('image-valider', { id: b.dataset.valider, ok: b.dataset.ok === '1' });
     b.disabled = false;
-    if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('drops'); setTimeout(lireAdmin, 300); }
+    if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('drops'); forcer.add('manuels'); setTimeout(lireAdmin, 300); }
     return;
   }
   if (b.dataset.copier) { try { await navigator.clipboard.writeText(admin?.liens?.[b.dataset.copier] || ''); avis('Lien copié', 'À ouvrir sur le téléphone.'); } catch { avis('Copie impossible', '', 'ambre'); } return; }
@@ -993,7 +1010,7 @@ if (!FIGE) setInterval(() => lire(), 4000);
 document.addEventListener('submit', async (ev) => {
   if (ev.target.id !== 'f-lien') return;
   ev.preventDefault();
-  const d = (admin?.drops.data?.drops || []).find((x) => x.id === ouverte);
+  const d = cible();
   const champ = $('lien-img');
   if (!d || !champ.value.trim()) return;
   const bouton = ev.target.querySelector('button');
