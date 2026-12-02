@@ -55,6 +55,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [x] (v3.0.11, en ligne) Roulette : couleur activée + numéro exact = pièces du pot doublées, sans plafond (Hugo, 01/12 ; `rouletteBonus`) ; pièces créées par le jeu, Tom prévenu par le MP du bot
 - [ ] À voir en jeu (Hugo) : lumière des cartes 3D à +75 % (`ART_GAIN`, cardMaterial.ts, réglée sans mesure), 6★ non passable + musique, gros tirages, hymnes des Merveilles, 52 images
 - [x] (v3.0.10, en ligne) 46 oublis créés et 6 images fausses remplacées (dossier « 16 images » de Hugo, `scripts/oublis/images-16-*.py`) ; Agumon et WarGreymon pas créés (existent dans Gaming). `pop-colere` et `pop-tristesse` à retirer de la liste `futures-cartes-a-chercher` (créées en `…-vice-versa`)
+- [ ] (v3.0.18) Source des étoiles : `pop-james-joyce` encore en Musique Monde (`ETOILES_RESUB`), retiré à la main de `etoiles.ts` ; corriger la base sinon la prochaine régénération le redéplace — `v3.0.18.md`
+- [ ] (v3.0.18) À voir en jeu (Hugo) : cadrage des 14 cartes, surtout Italie et Xilonen
 - [ ] Nick Wilde : image fausse, à fournir ; images petites : Merlin (360 px, 5★), Gabi Braun, Peter Müller, Marky, Dee Dee, Shazam
 - [ ] 6★ encore sans musique (titres introuvables) : Elfen Lied, Sailor Moon, Monster, Kirikou, Percy Jackson, Les Tuche, ALF, Arabesque, Bref, Caméra café, Castle, Esprits criminels, Hannibal, Once Upon a Time, Plus belle la vie, Sex and the City, Handmaid's Tale, The Office, Un gars une fille, et les séries non cherchées
 - [ ] Cohérence restante : intrus sans album, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md` ; esport, titres et albums de musique pas relus
