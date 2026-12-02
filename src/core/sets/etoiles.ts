@@ -6044,7 +6044,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["jv-genshin-impact", "jv-genshin-impact-tartaglia", "Tartaglia", 5, "genshin-impact-tartaglia-r2611300308.jpg", "c"],
   ["jv-genshin-impact", "jv-genshin-impact-varka", "Varka", 5, "genshin-impact-varka.png", "i"],
   ["jv-genshin-impact", "jv-genshin-impact-wriothesley", "Wriothesley", 5, "genshin-impact-wriothesley.png", "i"],
-  ["jv-genshin-impact", "jv-genshin-impact-xilonen", "Xilonen", 5, "genshin-impact-xilonen.png", "i"],
+  ["jv-genshin-impact", "jv-genshin-impact-xilonen", "Xilonen", 5, "genshin-impact-xilonen-r2612021627.jpg", "c"],
   ["jv-genshin-impact", "jv-genshin-impact-yelan", "Yelan", 5, "genshin-impact-yelan.png", "i"],
   ["jv-genshin-impact", "jv-genshin-impact-yoimiya", "Yoimiya", 5, "genshin-impact-yoimiya.png", "i"],
   ["jv-genshin-impact", "jv-genshin-impact-zibai", "Zibai", 5, "genshin-impact-zibai.png", "i"],

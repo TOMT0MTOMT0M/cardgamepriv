@@ -56,9 +56,9 @@
 },
 "ard-creme-de-marrons-clement-faugier": {
 "art": "c",
-"file": "004-creme-de-marrons-clement-faugier-r2611231743.jpg",
+"file": "004-creme-de-marrons-clement-faugier-r2612021627.jpg",
 "src": "reillustre:ard-creme-de-marrons-clement-faugier.jpg",
-"t": 1795455831
+"t": 1796225251
 },
 "ard-criques-ardechoises": {
 "art": "c",
@@ -10648,8 +10648,9 @@
 },
 "geo-pays-italie": {
 "art": "c",
-"file": "145-pays-italie.png",
-"src": "v1"
+"file": "145-pays-italie-r2612021627.jpg",
+"src": "reillustre:geo-pays-italie.png",
+"t": 1796225251
 },
 "geo-pays-jamaique": {
 "art": "c",
