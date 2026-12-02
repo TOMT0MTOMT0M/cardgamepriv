@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | racine / `v2` (lanceur, pas de patch) | « ✍ Réparer à la main » sur les fiches du réparateur d'images | poussé le 02/12 (`fd2d070`), rendu à voir par Hugo — `images-auto.md` |
 | Hugo + Claude | `patch-v3.0.17-firefox` → `v2` | Cartes invisibles sur Firefox, image de Yoruichi | EN LIGNE le 01/12 vers 17 h 55 (`b3c4e65`, master `019a11b`), à voir en jeu — `v3.0.17.md` |
 | Hugo + Claude | `patch-v3.0.16-fullart` + musiques → `v2` | 8 cartes en plein écran, musiques des 6★ | EN LIGNE le 01/12 à 17 h 36 (`d754274`, master `24c5b7a`), à voir en jeu — `v3.0.16.md` |
 | Hugo + Claude | `patch-v3.0.15` → `v2` | Amis dans l'onglet du profil, 9 cartes ré-illustrées depuis l'admin | EN LIGNE le 01/12 à 17 h 01 (`cda1df4`, master `cb89ee2`), à voir en jeu — `v3.0.15.md` |

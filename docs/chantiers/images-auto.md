@@ -20,6 +20,12 @@ Demande de Tom : « l'outil de report des mauvaises images → un agent sur mes 
 - Au jeu : Lac Tanganyika et Malia Tate montrent la nouvelle image (après rechargement).
 - **Renouveler la clé API** (passée en clair dans la session), la remettre dans `.env.local`, puis `node .wt-master/scripts/images-auto-cles.mjs prod` (et sans `prod` pour le staging) depuis la racine.
 
+## 02/12 (Hugo + Claude) — « Réparer à la main » dans le lanceur (`fd2d070`, `v2`, aucun patch)
+- **Fait** : bouton « ✍ Réparer à la main » sur les fiches du réparateur (À décider, Remplacées, Historique) → même tiroir que les 6★ tirés (lien ou photo, aperçu, Valider) → `cardFixes` → prochain patch (`images-validees.mjs` + `reillustrer.py` : nouveau fichier, qui passe devant le remplacement du bot). Étiquette « image à la main proposée / validée » sur la fiche. Pas de Convex touché : `outils/lanceur/serveur.mjs` lit `cardFixes` par `convex data` (vue `manuels`, 60 s) et garde l'adresse d'aperçu des envois dans `.claude-tmp/lanceur-apercus.json` (sinon lien d'origine).
+- **Vérifié** : `node --check` serveur, syntaxe du script de la page, serveur d'essai `--sans-fenetre` : vue `manuels` lue (`{}`, aucune ligne ouverte), 25 fiches du bot. Pas de navigateur : rendu non vu.
+- **À vérifier (Hugo)** : lanceur → Admin → Réparateur → « Réparer à la main » ouvre le tiroir ; envoyer un lien, valider, l'étiquette apparaît. Si « rouvre le lanceur » : le faire une fois.
+- Piège : l'image du bot reste en ligne jusqu'au patch (« Remettre l'ancienne » pour la retirer tout de suite).
+
 ## Reste
 - [x] (30/11, tri avec Hugo) Lien V3 : `lanceurs\mettre-en-ligne-v2.cmd` quand le dossier racine est propre.
 - [ ] Captures Discord des tirages (`dropShots.ts`, `packs.ts`) : lire aussi les images corrigées.
