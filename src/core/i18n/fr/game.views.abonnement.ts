@@ -18,7 +18,7 @@ export const fr = {
   'ab.p3': 'Vote du mois',
   'ab.p3d': 'tu choisis les prochaines collections',
   'ab.p4': 'Roulette offerte',
-  'ab.p4d': 'un numéro gratuit chaque jour',
+  'ab.p4d': 'un numéro et sa couleur gratuits chaque jour',
   'ab.p5': '+{n} boosters événement',
   'ab.p5d': '{a} → {b} en réserve pendant un événement',
   'ab.where': 'Où vont tes {n} €',

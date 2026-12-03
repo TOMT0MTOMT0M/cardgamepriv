@@ -24,7 +24,7 @@ import {
   claimableAchievements,
   claimableCompletions,
   completionSets,
-  PACK_PRICE,
+  SHOP_PACK_PRICE,
   packBuyProblem,
   packBuysLeft,
   type StakeItem,
@@ -102,7 +102,7 @@ export async function ecoView(ctx: QueryCtx, u: Doc<'users'>, now: number, legac
     // (retours 06/11) modération des suggestions : nombre de nouvelles (pastille du menu)
     isModerator: canModerate(u),
     suggestionsNew: canModerate(u) ? (await ctx.db.query('suggestions').withIndex('by_status', (q) => q.eq('status', 'nouvelle')).take(99)).length : 0,
-    packShop: { price: PACK_PRICE, left: packBuysLeft(econ, missionDay(now)) },
+    packShop: { price: SHOP_PACK_PRICE, left: packBuysLeft(econ, missionDay(now)) },
   };
 }
 
@@ -125,7 +125,7 @@ export const buyPacks = mutation({
     const problem = packBuyProblem(count, coinsOf(u), econ, today);
     if (problem) throw new ConvexError(problem);
     const bought = (econ.shopDay === today ? econ.shopBought ?? 0 : 0) + count;
-    await addCoins(ctx, u._id, -count * PACK_PRICE, 'shop', fm('c.shop', { n: count }), { econ: { shopDay: today, shopBought: bought } });
+    await addCoins(ctx, u._id, -count * SHOP_PACK_PRICE, 'shop', fm('c.shop', { n: count }), { econ: { shopDay: today, shopBought: bought } });
     const fresh = (await ctx.db.get(u._id))!;
     const regen = regenOf(fresh, now);
     await ctx.db.patch(u._id, { packBalance: regen.balance + count, packRegenAt: regen.regenAt });

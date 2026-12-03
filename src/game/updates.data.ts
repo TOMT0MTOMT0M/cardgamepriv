@@ -42,8 +42,10 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '3 déc.', title: '🏆 Classement redessiné', tag: 'amélioré',
+        date: '3 déc.', title: '🏆 Classement redessiné, roulette des abonnés', tag: 'amélioré',
         points: [
+          '🎡 Abonnés : la mise gratuite du jour offre le numéro ET sa couleur. Ton numéro sort ? Les pièces du pot sont doublées.',
+          '🪙 Boosters à la boutique : 300 pièces (au lieu de 250), boosters d’événement 3 000 (au lieu de 2 500). Succès, calendrier et Forge ne changent pas.',
           '🏆 Le classement prend le style du reste du jeu : podium plus net, tableau des joueurs lisible, fini les dégradés or et les barres de couleur.',
         ],
       },

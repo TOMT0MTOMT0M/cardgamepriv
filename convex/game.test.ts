@@ -152,7 +152,7 @@ describe('boosters', () => {
     const me = await t.query(api.users.me, { sessionToken: alice.token });
     expect(me?.packBalance).toBe(before + 5);
     const eco = await t.query(api.economy.state, { sessionToken: alice.token });
-    expect(eco?.coins).toBe(5000 - 5 * 250);
+    expect(eco?.coins).toBe(5000 - 5 * 300); // (v3.0.21) boutique à 300
     // (v2.0.1) plus de plafond quotidien : 10 de plus passent, seule la quantité par achat est bornée
     await t.mutation(api.economy.buyPacks, { sessionToken: alice.token, count: 10 });
     await expect(t.mutation(api.economy.buyPacks, { sessionToken: alice.token, count: 11 })).rejects.toThrow(/Quantité invalide/);

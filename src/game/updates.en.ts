@@ -6,8 +6,10 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
-        date: '3 Dec', title: '🏆 Leaderboard redesigned', tag: 'amélioré',
+        date: '3 Dec', title: '🏆 Leaderboard redesigned, subscriber roulette', tag: 'amélioré',
         points: [
+          '🎡 Subscribers: the daily free bet gives the number AND its colour. Your number comes up? The pot’s coins are doubled.',
+          '🪙 Shop boosters: 300 coins (was 250), event boosters 3,000 (was 2,500). Achievements, calendar and the Forge are unchanged.',
           '🏆 The leaderboard now matches the rest of the game: a cleaner podium, an easy-to-read player table, no more gold gradients or colored bars.',
         ],
       },

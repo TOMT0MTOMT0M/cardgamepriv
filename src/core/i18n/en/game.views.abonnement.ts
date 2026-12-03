@@ -19,7 +19,7 @@ export const en: PartOf<typeof fr> = {
   'ab.p3': 'Monthly vote',
   'ab.p3d': 'you pick the next collections',
   'ab.p4': 'Free roulette',
-  'ab.p4d': 'one free number every day',
+  'ab.p4d': 'one free number and its colour every day',
   'ab.p5': '+{n} event boosters',
   'ab.p5d': '{a} → {b} in reserve during an event',
   'ab.where': 'Where your €{n} go',

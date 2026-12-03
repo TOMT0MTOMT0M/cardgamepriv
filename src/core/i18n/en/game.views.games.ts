@@ -218,7 +218,7 @@ export const en: PartOf<typeof fr> = {
   'gm.col.hintGreen': '36 comes up? The pot’s coins are doubled.',
   'gm.col.none': 'None',
   'gm.free': 'Free daily bet',
-  'gm.freeSub': 'Subscriber: one free number every day, no colour.',
+  'gm.freeSub': 'Subscriber: one number and its colour free every day. Your number comes up? The pot’s coins are doubled.',
   'gm.freeUsed': 'Free bet already used today.',
   'gm.freeTag': 'free',
   'gm.col.opt': 'Colour of your square',

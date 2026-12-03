@@ -24,14 +24,16 @@ async function setup() {
 }
 
 describe('mise gratuite du jour', () => {
-  test('abonné : un numéro offert, une fois par jour, sans couleur ; il peut gagner le pot ; les autres paient', async () => {
+  test('abonné : un numéro et sa couleur offerts, une fois par jour ; il peut gagner le pot (doublé) ; les autres paient', async () => {
     const { t, u } = await setup();
     await t.mutation(internal.games.rouletteTick, {});
     await expect(t.mutation(api.games.placeBet, { sessionToken: u.bob.token, numbers: [3], stake: none, free: true })).rejects.toThrow(/⟦(games\.54)[⟧{]/);
-    await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: none, free: true, color: 'red' })).rejects.toThrow(/⟦(games\.56)[⟧{]/);
+    // (v3.0.21) une couleur qui n'est pas celle de la case : refusée ; sinon la couleur de la case est posée d'office
+    await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: none, free: true, color: 'black' })).rejects.toThrow(/⟦(games\.57)[⟧{]/);
+    await expect(t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: { coins: 10, cards: [] }, free: true })).rejects.toThrow(/⟦(games\.56)[⟧{]/);
     await t.mutation(api.games.placeBet, { sessionToken: u.alice.token, numbers: [5], stake: none, free: true });
     let r = (await t.query(api.games.roulette, {}))!;
-    expect(r.round!.bets[0]).toMatchObject({ numbers: [5], coins: 0, free: true });
+    expect(r.round!.bets[0]).toMatchObject({ numbers: [5], coins: 0, free: true, color: 'red' });
     await t.mutation(internal.games.forceDraw, { number: 5 });
     r = (await t.query(api.games.roulette, {}))!;
     expect(r.past[0].result).toMatchObject({ number: 5, winnerName: 'alice' });
