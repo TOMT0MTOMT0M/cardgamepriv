@@ -15,11 +15,13 @@
  * avec bien moins de longues séries sèches. Poids des 4★ et 5★ inchangés.
  * (v3.0.14, Hugo) 2 753 × 6★ au catalogue : 1 sur 61 demandait ≈ 116 000 boosters pour en avoir la moitié. Vrai taux 1 sur 45
  * (pity 100 et God pack compris ; base ≈ 1 sur 56 par les poids) : ≈ 86 000. Poids des 4★ et 5★ toujours inchangés.
+ * (v3.0.19, Hugo) 5★ trop proches des 6★ (une 5★ donnée seulement 2 × plus courante qu'une 6★ donnée) : poids 5★ des
+ * emplacements normaux 0,8 → 1,2, pris aux 1★. 5★ ou mieux 1 booster sur 10,5 → ≈ 1 sur 9 ; 6★ inchangées.
  *
  * Objectifs de dopamine (calculés par `packOdds()`, cf. LAB_NOTES) :
  *  - chaque booster a son moment : au moins une rare (3★) garantie ;
  *  - une épique (4★) ou mieux dans ~1 booster sur 3 ;
- *  - une légendaire (5★) ou mieux dans ~1 booster sur 11 ;
+ *  - une légendaire (5★) ou mieux dans ~1 booster sur 9 ;
  *  - une mythique (6★) dans ~1 booster sur 56 (≈ 1 sur 45 avec la pity) ;
  *  - la carte SECRÈTE (Bébou) : tirage à part, 1 / nb total de cartes par bébou pack (packRules.ts).
  */
@@ -29,11 +31,11 @@ export const STAR_RARITIES: readonly StarRarityId[] = ['common', 'uncommon', 'ra
 
 /** Emplacements 1 à 4 (en %, total 100). */
 export const SLOT_WEIGHTS: Record<StarRarityId, number> = {
-  common: 58.95,
+  common: 58.55,
   uncommon: 27,
   rare: 10,
   epic: 3.05,
-  legendary: 0.8,
+  legendary: 1.2,
   mythic: 0.2,
 };
 

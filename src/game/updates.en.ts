@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '3 Dec', title: '🌟 More 5★ in boosters', tag: 'amélioré',
+        points: [
+          '🌟 A 5★ or better in about 1 booster in 9 (was 1 in 11). 6★, pity and God pack are unchanged.',
+        ],
+      },
+      {
         date: '2 Dec', title: '🖼️ 14 new images', tag: 'amélioré',
         points: [
           '🖼️ New images for Lord Farquaad, Andrew Neiman, Riza Hawkeye, Cooper, Dark Horse, Xilonen, Lust, Tengen Uzui, Christina Aguilera, Carlito, Oliver Kahn, Christophe Lemaitre, Country: Italy and Clément Faugier chestnut cream.',
