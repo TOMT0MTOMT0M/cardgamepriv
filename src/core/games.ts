@@ -175,7 +175,9 @@ export function matchPrice(n: number, stake: Stake, mult = 1): RoulettePrice | n
 export function freeBetProblem(numbers: number[], stake: Stake, taken: Set<number>, already: number, color: unknown, sub: boolean, freeDay: string | undefined, today: string): string | null {
   if (!sub) return fe('games.54');
   if (freeDay === today) return fe('games.55');
-  if (color !== undefined && color !== null) return fe('games.56');
+  // (03/12, v3.0.21, Hugo) la couleur de la case est offerte AVEC le numéro (posée d'office, cf. freeBetColor) : une
+  // couleur envoyée doit être celle de la case
+  if (color !== undefined && color !== null && (!isRouletteColor(color) || !numbers.length || color !== rouletteColor(numbers[0]))) return fe('games.57');
   if (stake.coins || stake.cards.length) return fe('games.56');
   const p = betProblem(numbers, { coins: ROULETTE_PRICES[1][0].kind === 'coins' ? ROULETTE_PRICES[1][0].coins : 0, cards: [] }, taken, already);
   return p;
@@ -220,6 +222,8 @@ export function rouletteColor(n: number): RouletteColor {
   if (ROULETTE_GREENS.includes(n)) return 'green';
   return n % 2 === 1 ? 'red' : 'black';
 }
+/** (03/12, v3.0.21, Hugo) mise gratuite du jour : le numéro ET la couleur de sa case, offerts ensemble */
+export const freeBetColor = (numbers: readonly number[]): RouletteColor | undefined => (numbers.length ? rouletteColor(numbers[0]) : undefined);
 /** une couleur sur ses numéros = la mise payée deux fois */
 export const COLOR_STAKE_MULT = 2;
 /** nombre de cases d'une couleur */

@@ -6,8 +6,9 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
-        date: '3 Dec', title: '🏆 Leaderboard redesigned', tag: 'amélioré',
+        date: '3 Dec', title: '🏆 Leaderboard redesigned, subscriber roulette', tag: 'amélioré',
         points: [
+          '🎡 Subscribers: the daily free bet gives the number AND its colour. Your number comes up? The pot’s coins are doubled.',
           '🏆 The leaderboard now matches the rest of the game: a cleaner podium, an easy-to-read player table, no more gold gradients or colored bars.',
         ],
       },

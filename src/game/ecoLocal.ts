@@ -31,6 +31,7 @@ import {
   ROYALE_MIN,
   betProblem,
   freeBetProblem,
+  freeBetColor,
   rouletteBonus,
   rouletteWinner,
   drawNumber,
@@ -538,6 +539,8 @@ export function createLocalEco(host: LocalEcoHost) {
         const p = free ? freeBetProblem(numbers, stake, taken, mine ? 1 : 0, color, fb.sub, fb.day, today) : betProblem(numbers, stake, taken, mine ? 1 : 0, color);
         if (p) throw new Error(p);
         if (free) extras.useFreeBet(today);
+        // (v3.0.21) mise gratuite : numéro + couleur de sa case offerts ensemble
+        if (free) color = freeBetColor(numbers);
         checkStake(stake);
         const cards = takeStake(stake);
         r.bets.push({ userId: ME, name: tr('chat.me'), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards, ...(free ? { free: true } : {}), ...(color ? { color } : {}) });

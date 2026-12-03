@@ -42,8 +42,9 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '3 déc.', title: '🏆 Classement redessiné', tag: 'amélioré',
+        date: '3 déc.', title: '🏆 Classement redessiné, roulette des abonnés', tag: 'amélioré',
         points: [
+          '🎡 Abonnés : la mise gratuite du jour offre le numéro ET sa couleur. Ton numéro sort ? Les pièces du pot sont doublées.',
           '🏆 Le classement prend le style du reste du jeu : podium plus net, tableau des joueurs lisible, fini les dégradés or et les barres de couleur.',
         ],
       },

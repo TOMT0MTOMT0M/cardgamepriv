@@ -40,6 +40,7 @@ import {
   type PackChoice,
   type Stake,
   freeBetProblem,
+  freeBetColor,
   parisHour,
 } from '../src/core/games';
 import { syncPresence } from './presence';
@@ -487,6 +488,8 @@ export const placeBet = mutation({
     const today = missionDay(now);
     const problem = free ? freeBetProblem(numbers, stake, taken, mine ? 1 : 0, color, subActive(u, now), u.rouletteFreeDay, today) : betProblem(numbers, stake, taken, mine ? 1 : 0, color);
     if (problem) throw new ConvexError(problem);
+    // (03/12, v3.0.21, Hugo) mise gratuite : la couleur de la case est offerte avec le numéro (même pour un vieil onglet)
+    if (free) color = freeBetColor(numbers);
     if (free) await ctx.db.patch(u._id, { rouletteFreeDay: today });
     if (stake.coins) await addCoins(ctx, u._id, -stake.coins, 'roulette', color ? fm('c.rouletteColor', { colorId: color, rcolor: colorLabel(color) }) : fm('c.roulette', { n: numbers.length }));
     const cards = await takeCards(ctx, u._id, stake.cards);
