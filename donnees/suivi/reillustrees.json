@@ -239,6 +239,11 @@
   "image": "jv-dofus-sacrieur.jpg",
   "t": 1796004536
  },
+ "jv-doki-doki-literature-club-monika": {
+  "file": "doki-doki-literature-club--monika-r2612032032.jpg",
+  "image": "jv-doki-doki-literature-club-monika.webp",
+  "t": 1796326340
+ },
  "jv-final-fantasy-cloud": {
   "file": "final-fantasy--cloud-r2611252256.jpg",
   "image": "022.webp",
@@ -258,6 +263,11 @@
   "file": "final-fantasy--sephiroth-r2611121554.jpg",
   "image": "jv-final-fantasy-sephiroth.jpg",
   "t": 1794498872
+ },
+ "jv-five-nights-at-freddy-s-bonnie-fnaf": {
+  "file": "five-nights-at-freddy-s--bonnie-fnaf-r2612032032.jpg",
+  "image": "jv-five-nights-at-freddy-s-bonnie-fnaf.webp",
+  "t": 1796326340
  },
  "jv-fortnite-renegade-raider": {
   "file": "fortnite--renegade-raider-r2611300308.jpg",
@@ -423,6 +433,11 @@
   "file": "street-fighter--m-bison-r2611301840.jpg",
   "image": "jv-street-fighter-m-bison.jpg",
   "t": 1796060409
+ },
+ "jv-street-fighter-ryu": {
+  "file": "street-fighter--ryu-r2612032032.jpg",
+  "image": "jv-street-fighter-ryu.webp",
+  "t": 1796326340
  },
  "jv-summoners-war-jubelle": {
   "file": "summoners-war-jubelle-r2611272029.jpg",
@@ -758,6 +773,11 @@
   "file": "aicha-r2611252256.jpg",
   "image": "002.webp",
   "t": 1795643814
+ },
+ "pop-akame": {
+  "file": "akame-r2612032032.jpg",
+  "image": "pop-akame.png",
+  "t": 1796326340
  },
  "pop-akane-kurokawa": {
   "file": "akane-kurokawa-r2611171353.jpg",
@@ -1229,6 +1249,11 @@
   "image": "chris brown.jpg",
   "t": 1794356896
  },
+ "pop-chris-evans": {
+  "file": "chris-evans-r2612032032.jpg",
+  "image": "pop-chris-evans.jpg",
+  "t": 1796326340
+ },
  "pop-christina-aguilera": {
   "file": "christina-aguilera-r2612021627.jpg",
   "image": "pop-christina-aguilera.jpg",
@@ -1539,6 +1564,11 @@
   "image": "034.jpg",
   "t": 1795643815
  },
+ "pop-elliot-alderson": {
+  "file": "elliot-alderson-r2612032032.jpg",
+  "image": "pop-elliot-alderson.jpg",
+  "t": 1796326340
+ },
  "pop-elrubius": {
   "file": "elrubius-r2611301840.jpg",
   "image": "pop-elrubius.jpg",
@@ -1728,6 +1758,11 @@
   "file": "gangsta-s-paradise-r2611151732.jpg",
   "image": "pop-gangsta-s-paradise.jpg",
   "t": 1794763938
+ },
+ "pop-george-taylor": {
+  "file": "george-taylor-r2612032032.jpg",
+  "image": "pop-george-taylor.webp",
+  "t": 1796326341
  },
  "pop-ghostface": {
   "file": "ghostface-r2611171353.jpg",
@@ -2139,6 +2174,11 @@
   "image": "059.jpg",
   "t": 1795643816
  },
+ "pop-joseph-joestar": {
+  "file": "joseph-joestar-r2612032032.jpg",
+  "image": "pop-joseph-joestar.jpg",
+  "t": 1796326340
+ },
  "pop-joueur-du-grenier": {
   "file": "joueur-du-grenier-r2611121558.jpg",
   "image": "pop-joueur-du-grenier.jpg",
@@ -2218,6 +2258,11 @@
   "file": "kick-back-r2611141725.jpg",
   "image": "pop-kick-back.jpg",
   "t": 1794677137
+ },
+ "pop-killua-zoldyck": {
+  "file": "killua-zoldyck-r2612032032.jpg",
+  "image": "pop-killua-zoldyck.jpg",
+  "t": 1796326340
  },
  "pop-kirikou": {
   "file": "kirikou-r2612011721.jpg",
@@ -2533,6 +2578,11 @@
   "file": "mc-solaar-r2611121558.jpg",
   "image": "pop-mc-solaar.jpg",
   "t": 1794499119
+ },
+ "pop-megatron": {
+  "file": "megatron-r2612032032.jpg",
+  "image": "pop-megatron.jpg",
+  "t": 1796326340
  },
  "pop-megumi-fushiguro": {
   "file": "megumi-fushiguro-r2611300308.jpg",
@@ -3209,10 +3259,20 @@
   "image": "pop-shintarou-midorima.jpg",
   "t": 1794763940
  },
+ "pop-shiro": {
+  "file": "shiro-r2612032032.jpg",
+  "image": "pop-shiro.jpg",
+  "t": 1796326340
+ },
  "pop-shouei-barou": {
   "file": "shouei-barou-r2611151732.jpg",
   "image": "pop-shouei-barou.jpg",
   "t": 1794763940
+ },
+ "pop-shouyou-hinata": {
+  "file": "shouyou-hinata-r2612032032.jpg",
+  "image": "pop-shouyou-hinata.jpg",
+  "t": 1796326341
  },
  "pop-shuuya-gouenji": {
   "file": "shuuya-gouenji-r2611151732.jpg",
@@ -3374,15 +3434,30 @@
   "image": "pop-tele-cauchemar-en-cuisine.jpg",
   "t": 1796077016
  },
+ "pop-tele-jean-pierre-pernaut": {
+  "file": "tele-jean-pierre-pernaut-r2612032032.jpg",
+  "image": "pop-tele-jean-pierre-pernaut.jpg",
+  "t": 1796326341
+ },
  "pop-tele-la-france-a-un-incroyable-talent": {
   "file": "tele-la-france-a-un-incroyable-talent-r2611302316.jpg",
   "image": "pop-tele-la-france-a-un-incroyable-talent.jpg",
   "t": 1796077016
  },
+ "pop-tele-nagui": {
+  "file": "tele-nagui-r2612032032.jpg",
+  "image": "pop-tele-nagui.webp",
+  "t": 1796326341
+ },
  "pop-tele-patrick-sebastien": {
   "file": "tele-patrick-sebastien-r2612011721.jpg",
   "image": "pop-tele-patrick-sebastien.jpg",
   "t": 1796142088
+ },
+ "pop-tele-questions-pour-un-champion": {
+  "file": "tele-questions-pour-un-champion-r2612032032.jpg",
+  "image": "pop-tele-questions-pour-un-champion.jpg",
+  "t": 1796326341
  },
  "pop-tele-touche-pas-a-mon-poste": {
   "file": "tele-touche-pas-a-mon-poste-r2611302316.jpg",
@@ -3493,6 +3568,11 @@
   "file": "titanium-r2611121558.jpg",
   "image": "pop-titanium.jpg",
   "t": 1794499120
+ },
+ "pop-tom-holland": {
+  "file": "tom-holland-r2612032032.jpg",
+  "image": "pop-tom-holland.jpg",
+  "t": 1796326341
  },
  "pop-tortue-geniale": {
   "file": "tortue-geniale-r2611300308.jpg",

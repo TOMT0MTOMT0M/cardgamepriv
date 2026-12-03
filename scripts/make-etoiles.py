@@ -22,6 +22,9 @@ IMAGES = os.path.join(ROOT, 'scripts', 'data', 'etoiles-images.json')
 OUT = os.path.join(ROOT, 'src', 'core', 'sets', 'etoiles.ts')
 R = ['', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret']
 THEME = {'voitures': 'monde'}
+# (03/12, v3.0.21) curation par-dessus la base : cartes que la base range ailleurs mais qui RESTENT dans leur album actuel.
+# James Joyce : passé en Acteurs à la main (v3.0.16), la base le remettait en Musique Monde à chaque régénération (v3.0.18).
+KEEP_SUB = {'pop-james-joyce'}
 # nouveaux sous-thèmes : libellé, code, groupe, libellé anglais
 NEW_SUBS = {
     'ghibli': ('Studio Ghibli', 'GHI', 'films', 'Studio Ghibli'),
@@ -226,7 +229,7 @@ def main():
                 rerate[k] = R[st]
             if n != a['name']:
                 rename[k] = n
-            if sb != a['sub']:
+            if sb != a['sub'] and k not in KEEP_SUB:
                 resub[k] = sb
         else:
             im = imgs.get(k) or {}
