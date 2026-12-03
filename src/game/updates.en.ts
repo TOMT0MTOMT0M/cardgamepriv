@@ -9,6 +9,7 @@ export const UPDATES_EN: UpdateMonth[] = [
         date: '3 Dec', title: '🏆 Leaderboard redesigned, subscriber roulette', tag: 'amélioré',
         points: [
           '🎡 Subscribers: the daily free bet gives the number AND its colour. Your number comes up? The pot’s coins are doubled.',
+          '🖼️ 17 new images: Ryu, Monika, Bonnie (FNAF), Fade, Akame, Shouyou Hinata, Killua Zoldyck, Joseph Joestar, Shiro, Megatron, Elliot Alderson, Chris Evans, Tom Holland, George Taylor, Nagui, Jean-Pierre Pernaut and Questions pour un champion.',
           '🪙 Shop boosters: 300 coins (was 250), event boosters 3,000 (was 2,500). Achievements, calendar and the Forge are unchanged.',
           '🏆 The leaderboard now matches the rest of the game: a cleaner podium, an easy-to-read player table, no more gold gradients or colored bars.',
         ],
