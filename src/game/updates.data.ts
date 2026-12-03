@@ -42,6 +42,12 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '3 déc.', title: '🏆 Classement redessiné', tag: 'amélioré',
+        points: [
+          '🏆 Le classement prend le style du reste du jeu : podium plus net, tableau des joueurs lisible, fini les dégradés or et les barres de couleur.',
+        ],
+      },
+      {
         date: '3 déc.', title: '🌟 Plus de 5★, God pack plus rare', tag: 'amélioré',
         points: [
           '🌟 Une 5★ ou mieux dans 1 booster sur 9 environ (au lieu de 1 sur 11). Les 6★ et la pity ne changent pas.',
