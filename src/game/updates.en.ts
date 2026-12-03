@@ -6,6 +6,15 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '3 Dec', title: '🏆 Leaderboard redesigned, subscriber roulette', tag: 'amélioré',
+        points: [
+          '🎡 Subscribers: the daily free bet gives the number AND its colour. Your number comes up? The pot’s coins are doubled.',
+          '🖼️ 17 new images: Ryu, Monika, Bonnie (FNAF), Fade, Akame, Shouyou Hinata, Killua Zoldyck, Joseph Joestar, Shiro, Megatron, Elliot Alderson, Chris Evans, Tom Holland, George Taylor, Nagui, Jean-Pierre Pernaut and Questions pour un champion.',
+          '🪙 Shop boosters: 300 coins (was 250), event boosters 3,000 (was 2,500). Achievements, calendar and the Forge are unchanged.',
+          '🏆 The leaderboard now matches the rest of the game: a cleaner podium, an easy-to-read player table, no more gold gradients or colored bars.',
+        ],
+      },
+      {
         date: '3 Dec', title: '🌟 More 5★, rarer God pack', tag: 'amélioré',
         points: [
           '🌟 A 5★ or better in about 1 booster in 9 (was 1 in 11). 6★ and pity are unchanged.',

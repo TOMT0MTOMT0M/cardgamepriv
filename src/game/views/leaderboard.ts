@@ -157,7 +157,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
           const top = p.results.filter((r) => r.rank <= 3);
           const pod = [...top, ...[1, 2, 3].slice(top.length).map(() => undefined)];
           return `<section class="lb-ps"><header><b>${tr('lb.seasonOf', { s: esc(seasonOf(p.key)) })}</b><span>${esc(seasonLabel(p.key).split(' ')[1] ?? '')}</span></header><ol class="lb-ps-pod${pod.length > 3 ? ' tie' : ''}">${pod
-            .map((r, i) => (r ? `<li class="p${r.rank}"><span class="lb-ps-r">${r.rank}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">${i + 1}</span><span>—</span></li>`))
+            .map((r, i) => (r ? `<li class="p${r.rank}"><span class="lb-ps-r">0${r.rank}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">0${i + 1}</span><span>—</span></li>`))
             .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}${me && p.key === SEASON0_KEY ? `<button type="button" class="btn-ghost lb-recap" hidden>${esc(tr('rc.open'))}</button>` : ''}</section>`;
         })
         .join('');
@@ -223,14 +223,15 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       const r = sorted[i];
       if (!r) {
         const cell = h('div', 'lb-pd-cell');
-        cell.append(h('div', `lb-pd p${i + 1} empty`, `<span class="lb-pd-rank">${i + 1}</span><span class="lb-ava"><span>—</span></span><b>—</b><span class="lb-you none">&nbsp;</span><span class="lb-pd-v">&nbsp;</span>`));
+        cell.append(h('div', `lb-pd p${i + 1} empty`, `<span class="lb-pd-rank">0${i + 1}</span><span class="lb-ava"><span>—</span></span><b>—</b><span class="lb-you none">&nbsp;</span><span class="lb-pd-v">&nbsp;</span>`));
         cell.insertAdjacentHTML('beforeend', SLOT);
         row.append(cell);
         continue;
       }
       const a = h('a', `lb-pd p${i + 1}${r.id === me ? ' is-me' : ''}`);
       a.href = `#/profil/${encodeURIComponent(r.id)}`;
-      a.innerHTML = `<span class="lb-pd-rank">${i + 1}</span>${ava(r)}<b${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span><i class="lb-pd-step" aria-hidden="true"></i>`;
+      // (v3.0.21) rang en étiquette « 01 » (direction usinage) ; plus de marche colorée sous la place
+      a.innerHTML = `<span class="lb-pd-rank">0${i + 1}</span>${ava(r)}<b${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span>`;
       // bouton ami (lot A2) sous la place du podium, hors du lien
       // retours live 02 (bug 3) : TOUTES les places ont la même case sous la carte — le bouton « + Ami » ou, pour moi
       // (on ne s'ajoute pas soi-même) / hors connexion, un emplacement vide de même hauteur → podium toujours aligné

@@ -42,6 +42,15 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '3 déc.', title: '🏆 Classement redessiné, roulette des abonnés', tag: 'amélioré',
+        points: [
+          '🎡 Abonnés : la mise gratuite du jour offre le numéro ET sa couleur. Ton numéro sort ? Les pièces du pot sont doublées.',
+          '🖼️ 17 nouvelles images : Ryu, Monika, Bonnie (FNAF), Fade, Akame, Shouyou Hinata, Killua Zoldyck, Joseph Joestar, Shiro, Megatron, Elliot Alderson, Chris Evans, Tom Holland, George Taylor, Nagui, Jean-Pierre Pernaut et Questions pour un champion.',
+          '🪙 Boosters à la boutique : 300 pièces (au lieu de 250), boosters d’événement 3 000 (au lieu de 2 500). Succès, calendrier et Forge ne changent pas.',
+          '🏆 Le classement prend le style du reste du jeu : podium plus net, tableau des joueurs lisible, fini les dégradés or et les barres de couleur.',
+        ],
+      },
+      {
         date: '3 déc.', title: '🌟 Plus de 5★, God pack plus rare', tag: 'amélioré',
         points: [
           '🌟 Une 5★ ou mieux dans 1 booster sur 9 environ (au lieu de 1 sur 11). Les 6★ et la pity ne changent pas.',

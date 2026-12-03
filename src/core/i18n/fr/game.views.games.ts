@@ -217,7 +217,7 @@ export const fr = {
   'gm.col.hintGreen': 'Le 36 sort ? Les pièces du pot sont doublées.',
   'gm.col.none': 'Sans',
   'gm.free': 'Mise gratuite du jour',
-  'gm.freeSub': 'Abonné : un numéro offert chaque jour, sans couleur.',
+  'gm.freeSub': 'Abonné : un numéro et sa couleur offerts chaque jour. Ton numéro sort ? Les pièces du pot sont doublées.',
   'gm.freeUsed': 'Mise gratuite déjà utilisée aujourd’hui.',
   'gm.freeTag': 'gratuite',
   'gm.col.opt': 'Couleur de ta case',

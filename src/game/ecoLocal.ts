@@ -17,7 +17,7 @@ import {
   claimableCompletions,
   emptyEcon,
   forgePay,
-  PACK_PRICE,
+  SHOP_PACK_PRICE,
   packBuyProblem,
   packBuysLeft,
   rollPackCoins,
@@ -31,6 +31,7 @@ import {
   ROYALE_MIN,
   betProblem,
   freeBetProblem,
+  freeBetColor,
   rouletteBonus,
   rouletteWinner,
   drawNumber,
@@ -128,7 +129,7 @@ export function createLocalEco(host: LocalEcoHost) {
       isAdmin: true,
       advent: { opened: extras.opened(), godPacks: extras.godPacks() },
       sub: extras.sub(),
-      packShop: { price: PACK_PRICE, left: packBuysLeft(s.econ, missionDay(now)) },
+      packShop: { price: SHOP_PACK_PRICE, left: packBuysLeft(s.econ, missionDay(now)) },
     };
   }
 
@@ -381,7 +382,7 @@ export function createLocalEco(host: LocalEcoHost) {
         const p = packBuyProblem(count, d().coins, d().econ, today);
         if (p) throw new Error(p);
         const bought = (d().econ.shopDay === today ? d().econ.shopBought ?? 0 : 0) + count;
-        coins(-count * PACK_PRICE, 'shop', `Achat de ${count} booster${count > 1 ? 's' : ''}`);
+        coins(-count * SHOP_PACK_PRICE, 'shop', `Achat de ${count} booster${count > 1 ? 's' : ''}`);
         d().econ.shopDay = today;
         d().econ.shopBought = bought;
         host.grantPacks(count);
@@ -538,6 +539,8 @@ export function createLocalEco(host: LocalEcoHost) {
         const p = free ? freeBetProblem(numbers, stake, taken, mine ? 1 : 0, color, fb.sub, fb.day, today) : betProblem(numbers, stake, taken, mine ? 1 : 0, color);
         if (p) throw new Error(p);
         if (free) extras.useFreeBet(today);
+        // (v3.0.21) mise gratuite : numéro + couleur de sa case offerts ensemble
+        if (free) color = freeBetColor(numbers);
         checkStake(stake);
         const cards = takeStake(stake);
         r.bets.push({ userId: ME, name: tr('chat.me'), numbers: [...numbers].sort((x, y) => x - y), coins: stake.coins, cards, ...(free ? { free: true } : {}), ...(color ? { color } : {}) });

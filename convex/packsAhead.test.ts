@@ -182,7 +182,7 @@ describe('packs événement : réserve propre', () => {
 
   test('achat : 10 × le prix d’un booster, dans la réserve de l’événement (même au-delà du plafond)', async () => {
     const { t, user, tok, evId } = await withEvent({ coins: EVENT_PACK_PRICE + 100 });
-    expect(EVENT_PACK_PRICE).toBe(2500);
+    expect(EVENT_PACK_PRICE).toBe(3000); // (v3.0.21) 10 × la boutique à 300
     const r = await t.mutation(api.packs.buyEventPack, { ...tok, eventId: evId });
     expect(r.packs).toBe(2);
     const u = await user();

@@ -141,25 +141,58 @@
   .lb-ss-end { margin-left: 0; width: 100%; }
 }
 
-/* (13/11, retours Hugo « classement un peu fade, + visuel ») médailles en couleur (la couleur dit la place), marches
-   du podium à la hauteur du rang, barres de valeur sous chaque ligne (part du premier), et « ta place » en tête */
+/* (03/12, patch v3.0.21, Hugo : « classement vraiment moche, pas adapté à la DA ») CLASSEMENT EN DIRECTION « USINAGE »,
+   comme l'espace Jeux et les Succès : noir, filets blancs au pixel, étiquettes mono espacées, chiffres tabulaires, blanc
+   plein = le premier / moi. Fin des dégradés or-argent-bronze, des marches colorées et des barres arc-en-ciel (13/11,
+   v2.0.6) : la seule couleur restante dit la PLACE (petite étiquette 01 / 02 / 03 du podium et des saisons passées). */
 .lb-wrap { --m1: #e8c35a; --m2: #c9ced6; --m3: #c58a52; }
-.lb-wrap .lb-pd-row { align-items: end; }
-.lb-wrap .lb-pd { position: relative; overflow: hidden; padding-bottom: 0; }
-.lb-wrap .lb-pd.p1 { --mc: var(--m1); }
+
+/* ── podium : trois pièces de même gabarit (2e – 1er – 3e), le 1er relevé et filet blanc */
+.lb-wrap .lb-pd-row { grid-template-columns: repeat(3, minmax(0, 200px)); align-items: stretch; gap: 10px; padding: 14px 0 4px; }
+.lb-wrap .lb-pd-cell > .lb-pd { flex: 1; }
+.lb-wrap .lb-pd { position: relative; justify-content: flex-start; gap: 8px; padding: 40px 12px 0; background: var(--gm-fill); border: 1px solid var(--gm-line-2); border-radius: var(--r-box); box-shadow: none; transform: none; }
+.lb-wrap .lb-pd.p1 { --mc: var(--m1); border-color: #fff; transform: translateY(-10px); }
 .lb-wrap .lb-pd.p2 { --mc: var(--m2); }
 .lb-wrap .lb-pd.p3 { --mc: var(--m3); }
-.lb-wrap .lb-pd:not(.empty) { border-color: color-mix(in srgb, var(--mc) 70%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--mc) 16%, transparent), rgba(255, 255, 255, 0.02) 70%); }
-.lb-wrap .lb-pd:not(.empty) .lb-pd-rank { color: var(--mc); }
-.lb-wrap .lb-pd:not(.empty) .lb-ava { box-shadow: 0 0 0 2px var(--mc); }
-.lb-pd-step { display: block; align-self: stretch; margin: 8px -10px 0; height: 18px; background: color-mix(in srgb, var(--mc, #fff) 34%, transparent); border-top: 1px solid var(--mc, #fff); }
-.lb-pd.p1 .lb-pd-step { height: 46px; }
-.lb-pd.p2 .lb-pd-step { height: 30px; }
-.lb-wrap .lb-row { position: relative; overflow: hidden; isolation: isolate; }
-.lb-bar { position: absolute; inset: 0 auto 0 0; z-index: -1; width: var(--w); background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08)); border-right: 1px solid rgba(255, 255, 255, 0.22); transform-origin: 0 50%; animation: lb-bar-in var(--dur-dramatique) var(--ease-entree) both; }
-.lb-row.is-me .lb-bar { background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.16)); border-right-color: #fff; }
+.lb-wrap .lb-pd.empty { opacity: 0.35; border-style: dashed; }
+.lb-wrap .lb-pd.is-me { background: rgba(255, 255, 255, 0.05); }
+@media (hover: hover) { .lb-wrap a.lb-pd:hover { border-color: #fff; } }
+/* rang : étiquette « 01 » en haut à gauche, carré plein devant (comme « 01 — 1V1 » des Jeux) */
+.lb-wrap .lb-pd .lb-pd-rank { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 7px; font: 600 11px/1 var(--mono); letter-spacing: 0.24em; color: var(--mc, var(--ink-3)); }
+.lb-wrap .lb-pd .lb-pd-rank::before { content: ''; width: 6px; height: 6px; background: currentColor; }
+.lb-wrap .lb-pd.p1 .lb-pd-rank, .lb-wrap .lb-pd.p2 .lb-pd-rank, .lb-wrap .lb-pd.p3 .lb-pd-rank { font-size: 11px; color: var(--mc); }
+.lb-wrap .lb-pd.empty .lb-pd-rank { color: var(--ink-3); }
+.lb-wrap .lb-pd .lb-ava { width: 56px; height: 56px; box-shadow: 0 0 0 1px var(--gm-line-2); }
+.lb-wrap .lb-pd.p1 .lb-ava { width: 68px; height: 68px; }
+.lb-wrap .lb-pd .lb-ava.frame-none, .lb-wrap .lb-pd.p1 .lb-ava.frame-none { box-shadow: 0 0 0 1px var(--gm-line-2); }
+.lb-wrap .lb-pd b { font: 600 15px/1.2 var(--title); font-style: normal; }
+.lb-wrap .lb-pd.p1 b { font-size: 17px; }
+/* valeur : sous un filet pleine largeur, en pied de pièce */
+.lb-wrap .lb-pd-v { align-self: stretch; margin-top: auto; padding: 10px 0 12px; border-top: 1px solid var(--gm-line); font: 500 12px/1.3 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.lb-wrap .lb-pd.p1 .lb-pd-v { border-top-color: var(--gm-line-2); }
+
+/* « toi » : blanc plein (et plus la pastille rose) */
+.lb-wrap .lb-you { padding: 2px 7px; border-radius: var(--r-pill); background: #fff; color: #000; font: 600 9.5px/1.2 var(--mono); letter-spacing: 0.2em; }
+
+/* ── liste : un seul tableau encadré, lignes séparées par des filets ; part du premier = filet de 2 px en pied de ligne */
+.lb-wrap .lb-list { gap: 0; border: 1px solid var(--gm-line); border-radius: var(--r-box); overflow: hidden; }
+.lb-wrap .lb-list:empty { display: none; }
+.lb-wrap .lb-list > * + * { border-top: 1px solid var(--gm-line); }
+.lb-wrap .lb-list > .lb-note { padding: 10px 14px; margin: 0; }
+.lb-wrap .lb-line { gap: 0; padding-right: 10px; }
+.lb-wrap .lb-row { position: relative; overflow: hidden; isolation: isolate; grid-template-columns: 34px 40px minmax(0, 1fr) auto; padding: 10px 14px; border: 0; border-radius: 0; background: none; transform: none; }
+@media (hover: hover) { .lb-wrap .lb-row:hover { transform: none; background: rgba(255, 255, 255, 0.03); } }
+.lb-wrap .lb-row.is-me { background: rgba(255, 255, 255, 0.07); box-shadow: none; }
+.lb-wrap .lb-rank { font: 500 12px var(--mono); letter-spacing: 0.08em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.lb-wrap .lb-row.is-me .lb-rank { color: #fff; }
+.lb-wrap .lb-row .lb-ava { box-shadow: 0 0 0 1px var(--gm-line-2); }
+.lb-wrap .lb-v { font: 500 12px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.lb-bar { position: absolute; inset: auto auto 0 0; z-index: -1; width: var(--w); height: 2px; background: var(--gm-line-2); border: 0; transform-origin: 0 50%; animation: lb-bar-in var(--dur-emphatique) var(--ease-entree) both; }
+.lb-row.is-me .lb-bar { background: #fff; }
 @keyframes lb-bar-in { from { transform: scaleX(0); } }
-.lb-mine { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 4px 0 14px; padding: 12px 16px; border: 1px solid #fff; border-radius: var(--r-box); background: rgba(255, 255, 255, 0.04); }
+
+/* ── « ta place » : même pièce que le reste, étiquette mono pour la valeur */
+.lb-mine { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 4px 0 6px; padding: 12px 16px; border: 1px solid #fff; border-radius: var(--r-box); background: var(--gm-fill); }
 .lb-mine[hidden] { display: none; }
 .lb-mine-r { font: 600 34px/1 var(--title); }
 .lb-mine-r sup { font-size: 14px; }
@@ -167,15 +200,29 @@
 .lb-mine-t b { font: 600 15px var(--title); }
 .lb-mine-t small { font: 500 12px var(--mono); color: var(--ink-2); }
 .lb-mine-t small b { font: inherit; color: var(--ink); }
-.lb-mine-v { font: 500 12px var(--mono); color: var(--ink-2); white-space: nowrap; }
+.lb-mine-v { padding: 5px 10px; border: 1px solid var(--gm-line-2); border-radius: var(--r-pill); font: 500 11px var(--mono); letter-spacing: 0.06em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ── onglet Saison : récompenses et saisons passées sans médailles de couleur (le 1er en blanc, l'étiquette dit la place) */
+.lb-ss-rw li.g1 span { color: var(--m1); }
+.lb-ps-pod li { background: var(--gm-fill); border-color: var(--gm-line); }
+.lb-ps-pod li.p1 { border-color: #fff; }
+.lb-ps-pod li.p2, .lb-ps-pod li.p3 { border-color: var(--gm-line-2); }
+.lb-ps-r { letter-spacing: 0.2em; }
+.lb-ps-pod li.p1 .lb-ps-r { color: var(--m1); }
+.lb-ps-pod li.p2 .lb-ps-r { color: var(--m2); }
+.lb-ps-pod li.p3 .lb-ps-r { color: var(--m3); }
+
 @media (max-width: 860px) {
   .lb-mine { grid-template-columns: auto minmax(0, 1fr); }
-  .lb-mine-v { grid-column: 2; }
-  .lb-pd-step { margin-inline: -4px; }
+  .lb-mine-v { grid-column: 2; justify-self: start; }
+  .lb-wrap .lb-pd-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .lb-wrap .lb-pd { padding: 34px 6px 0; gap: 6px; }
+  .lb-wrap .lb-pd .lb-pd-rank { top: 11px; left: 10px; gap: 5px; letter-spacing: 0.18em; }
+  .lb-wrap .lb-pd .lb-ava { width: 44px; height: 44px; }
+  .lb-wrap .lb-pd.p1 .lb-ava { width: 54px; height: 54px; }
+  .lb-wrap .lb-pd b, .lb-wrap .lb-pd.p1 b { font-size: 13px; }
+  .lb-wrap .lb-pd-v { padding: 8px 0 10px; font-size: 11px; }
+  .lb-wrap .lb-row { grid-template-columns: 26px 36px minmax(0, 1fr) auto; gap: 8px; padding: 9px 10px; }
+  .lb-wrap .lb-line { padding-right: 6px; }
 }
 @media not all { .lb-bar { animation: none; } }
-
-/* (v2.0.6, demande de Tom) CLASSEMENT : les barres prennent de la couleur — un dégradé qui se réchauffe avec le score
-   (bleu → violet → corail), la mienne en or. `--w` = part du score du premier. */
-.lb-bar { background: linear-gradient(90deg, rgba(79, 140, 255, 0.1), rgba(154, 134, 255, 0.22) 55%, rgba(255, 107, 87, 0.34)); background-size: calc(100% * 100 / max(1, var(--wn, 100))) 100%; border-right: 2px solid rgba(255, 140, 120, 0.9); }
-.lb-row.is-me .lb-bar { background: linear-gradient(90deg, rgba(240, 192, 74, 0.1), rgba(240, 192, 74, 0.38)); border-right-color: #f0c04a; }
