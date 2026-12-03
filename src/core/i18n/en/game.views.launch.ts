@@ -17,7 +17,7 @@ export const en: PartOf<typeof fr> = {
   'launch.tvR2': 'Its own reserve',
   'launch.tvR2d': 'up to 3 (5 for subscribers): your normal boosters are untouched.',
   'launch.tvR3': 'One more whenever you want',
-  'launch.tvR3d': '2,500 coins per booster.',
+  'launch.tvR3d': '3,000 coins per booster.',
   'launch.odds': 'Drop rates per card',
   'launch.oddsN': 'Normal booster',
   'launch.oddsE': 'TV Pack',

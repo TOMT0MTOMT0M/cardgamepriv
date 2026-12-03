@@ -17,7 +17,7 @@ import {
   claimableCompletions,
   emptyEcon,
   forgePay,
-  PACK_PRICE,
+  SHOP_PACK_PRICE,
   packBuyProblem,
   packBuysLeft,
   rollPackCoins,
@@ -129,7 +129,7 @@ export function createLocalEco(host: LocalEcoHost) {
       isAdmin: true,
       advent: { opened: extras.opened(), godPacks: extras.godPacks() },
       sub: extras.sub(),
-      packShop: { price: PACK_PRICE, left: packBuysLeft(s.econ, missionDay(now)) },
+      packShop: { price: SHOP_PACK_PRICE, left: packBuysLeft(s.econ, missionDay(now)) },
     };
   }
 
@@ -382,7 +382,7 @@ export function createLocalEco(host: LocalEcoHost) {
         const p = packBuyProblem(count, d().coins, d().econ, today);
         if (p) throw new Error(p);
         const bought = (d().econ.shopDay === today ? d().econ.shopBought ?? 0 : 0) + count;
-        coins(-count * PACK_PRICE, 'shop', `Achat de ${count} booster${count > 1 ? 's' : ''}`);
+        coins(-count * SHOP_PACK_PRICE, 'shop', `Achat de ${count} booster${count > 1 ? 's' : ''}`);
         d().econ.shopDay = today;
         d().econ.shopBought = bought;
         host.grantPacks(count);

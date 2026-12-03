@@ -17,7 +17,7 @@ export const fr = {
   'launch.tvR2': 'Sa propre réserve',
   'launch.tvR2d': '3 au plus (5 pour les abonnés) : tes boosters normaux ne bougent pas.',
   'launch.tvR3': 'Un de plus quand tu veux',
-  'launch.tvR3d': '2 500 pièces le booster.',
+  'launch.tvR3d': '3 000 pièces le booster.',
   'launch.odds': 'Taux de drop par carte',
   'launch.oddsN': 'Booster normal',
   'launch.oddsE': 'Pack Télé',

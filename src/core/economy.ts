@@ -25,8 +25,14 @@ import { msgRef, str } from './msgRefs';
  * l'ouverture + ≈ 162 de Forge, donc 250 > ce qu'il rend (pas de boucle « acheter → forger → racheter »).
  */
 export const PACK_PRICE = 250;
-/** (V3, packs événement) un booster d'événement acheté coûte 10 boosters (2 500 pièces) — src/core/events.ts */
-export const EVENT_PACK_PRICE = 10 * PACK_PRICE;
+/**
+ * (03/12, v3.0.21, Hugo : « trop de pièces, monter les prix des packs légèrement ») PRIX DE LA BOUTIQUE, séparé de
+ * l'étalon : 300 pièces le booster. Succès, calendrier et Forge restent calés sur `PACK_PRICE` (250) — monter l'étalon
+ * aurait monté leurs récompenses d'autant (docs/chantiers/economie-03-12.md).
+ */
+export const SHOP_PACK_PRICE = 300;
+/** (V3, packs événement) un booster d'événement acheté coûte 10 boosters de la boutique (3 000 pièces) — src/core/events.ts */
+export const EVENT_PACK_PRICE = 10 * SHOP_PACK_PRICE;
 
 /** (v2.1.39) la nouvelle économie démarre le 01/12/2026 à 0 h, heure de Paris (UTC+1 en hiver) */
 export const ECON_V2_AT = Date.UTC(2026, 10, 30, 23, 0, 0);
@@ -116,7 +122,7 @@ export function rollPackCoins(kind: 'bebou' | 'theme' | 'special', rand: () => n
 // ───────────────────────────────────────────── achat de boosters (retours 05/11)
 
 /**
- * Booster acheté avec des pièces (prix : `PACK_PRICE`, l'étalon, en haut du fichier) : il rejoint la réserve
+ * Booster acheté avec des pièces (prix : `SHOP_PACK_PRICE`, en haut du fichier) : il rejoint la réserve
  * (n'importe quelle sorte, au choix à l'ouverture).
  * (13/11, retours Hugo ; v2.0.1) plus de plafond quotidien : achats illimités, au même prix (jamais moins cher). Seule
  * limite : 10 boosters par achat (les boutons +1 / +5).
@@ -127,7 +133,7 @@ export const PACK_BUY_MAX = 10;
 export const packBuysLeft = (_e: EconState, _today: string) => PACK_BUY_MAX;
 export function packBuyProblem(count: number, coins: number, _e: EconState, _today: string): string | null {
   if (!Number.isInteger(count) || count < 1 || count > PACK_BUY_MAX) return fe('economy.5');
-  if (coins < count * PACK_PRICE) return fe('economy.8', { p0: count * PACK_PRICE - coins });
+  if (coins < count * SHOP_PACK_PRICE) return fe('economy.8', { p0: count * SHOP_PACK_PRICE - coins });
   return null;
 }
 
