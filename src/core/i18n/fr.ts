@@ -206,7 +206,7 @@ export const fr = {
   'notif.testSent': { one: 'Test envoyé à {n} appareil (quelques secondes).', other: 'Test envoyé à {n} appareils (quelques secondes).' },
 
   // ───── src/game/godPack.ts ─────
-  'god.odds': '1 booster sur 1 000',
+  'god.odds': '1 booster sur 2 000',
   'god.sub': 'que des 4★ et plus · au moins une 5★ et une 6★',
 
   // ───── src/game/notif.ts (HTML) ─────

@@ -243,7 +243,8 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (V3, piste 10) empreinte changée : seuls `users.statusText` (plus de « Contemple son tirage ») et la carte de
   // présence (écrite au plus toutes les 10 min : compteur et « vu à » en retard) diffèrent — comparé ligne à ligne
   // (v3.0.14) taux des 6★ et 5 étoiles Warcraft changés : le contenu des boosters tirés par le test change
+  // (v3.0.20) god pack 1 sur 1 000 → 1 sur 2 000 : idem
   // (01/12) audit de cohérence : 2 790 étoiles changées, même raison
   // (30/11) étoiles Warcraft et Sakamoto changées : le contenu des boosters tirés par le test change
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"4b7866e4eb0e3e11"`);
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"d93c7d6b951ff1e5"`);
 });
