@@ -50,7 +50,7 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Oublis lot 5 : acteurs, réalisateurs, humoristes, YouTube (`oublis.md` : méthode et pièges)
 - [ ] Oublis lots 6 et 7 : animés, films, dessins animés, séries, Monde ; héros restés hors du lot 3 (`oublis.md`)
 - [x] v3.0.9 en ligne (01/12 0 h 35) : audit de cohérence + taux baissés (6★ 1 sur 63) — `v3.0.9.md`, `coherence-01-12.md`
-- [ ] **Mardi 08/12 : remesurer les taux** (`scripts/controle-joueurs.mjs`), seulement les boosters d'après la v3.0.13 (01/12 6 h 20 : base 1 sur 100, pity 100, attendu 1 sur 61) ; Hugo veut plus d'une 6★ par jour pour un joueur actif (≈ 1,3 à 80 boosters) ; sinon base 1 sur 63 (≈ 1,7) — `v3.0.13.md`
+- [ ] **Mardi 08/12 : remesurer les taux** (`scripts/controle-joueurs.mjs`), 6★ seulement sur les boosters d'après la v3.0.14 (01/12 16 h 25, attendu 1 sur 45 pity comprise), 5★ d'après la v3.0.19 (03/12, attendu 5★ ou mieux 1 sur 9) ; Hugo veut plus d'une 6★ par jour pour un joueur actif (≈ 1,3 à 80 boosters) ; sinon base 1 sur 63 (≈ 1,7) — `v3.0.13.md`
 - [ ] **v3.0.13 à voir (Hugo)** : se déconnecter puis se reconnecter par Discord ; compteur « X/100 » ; tirage de 10 h (pot reporté si personne n'a le numéro) ; bandeau Événement ; prévenir les 3 joueurs qui avaient misé avec une couleur (36, 21, 1)
 - [x] (v3.0.11, en ligne) Roulette : couleur activée + numéro exact = pièces du pot doublées, sans plafond (Hugo, 01/12 ; `rouletteBonus`) ; pièces créées par le jeu, Tom prévenu par le MP du bot
 - [ ] À voir en jeu (Hugo) : lumière des cartes 3D à +75 % (`ART_GAIN`, cardMaterial.ts, réglée sans mesure), 6★ non passable + musique, gros tirages, hymnes des Merveilles, 52 images
