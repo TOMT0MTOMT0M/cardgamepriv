@@ -42,9 +42,10 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '3 déc.', title: '🌟 Plus de 5★ dans les boosters', tag: 'amélioré',
+        date: '3 déc.', title: '🌟 Plus de 5★, God pack plus rare', tag: 'amélioré',
         points: [
-          '🌟 Une 5★ ou mieux dans 1 booster sur 9 environ (au lieu de 1 sur 11). Les 6★, la pity et le God pack ne changent pas.',
+          '🌟 Une 5★ ou mieux dans 1 booster sur 9 environ (au lieu de 1 sur 11). Les 6★ et la pity ne changent pas.',
+          '✦ Le God pack redevient un vrai événement : 1 booster sur 2 000 (au lieu de 1 sur 1 000). Son contenu ne change pas.',
         ],
       },
       {

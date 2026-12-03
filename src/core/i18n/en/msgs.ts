@@ -5,7 +5,7 @@ export const enMsgs: Record<keyof typeof MSG_FR, MsgTpl> = {
   'f.joined': '{name} joined the club with {n} starter boosters!',
   'f.trade': '{name} and {other} made a trade!',
   'f.listing': '{name} and {other} made a trade on the offer board!',
-  'f.god': '✦ {name} opened a GOD PACK! (1 booster in 1,000)',
+  'f.god': '✦ {name} opened a GOD PACK! (1 booster in 2,000)',
   'f.secret': '✷ {name} pulled a SECRET CARD: {card}! (1 chance in {odds})',
   'f.pull': '{name} got {card} [{rarity} #{mint}]!',
   'f.pullBattle': '{name} pulled {card} [{rarity} #{mint}] in a Pack Battle!',

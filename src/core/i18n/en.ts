@@ -285,7 +285,7 @@ export const en: Dict = {
   'notif.testSent': { one: 'Test sent to {n} device (a few seconds).', other: 'Test sent to {n} devices (a few seconds).' },
 
   // ───── src/game/godPack.ts ─────
-  'god.odds': '1 booster in 1,000',
+  'god.odds': '1 booster in 2,000',
   'god.sub': 'only 4★ and up · at least one 5★ and one 6★',
 
   // ───── src/game/notif.ts (HTML) ─────
