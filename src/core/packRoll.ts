@@ -35,10 +35,12 @@ export interface PackRequest {
 }
 
 /**
- * GOD PACK (08/11) : 1 booster sur 1 000, n'importe lequel. Toutes ses cartes sont des 4★ ou mieux, avec au moins
+ * GOD PACK (08/11) : 1 booster sur 2 000, n'importe lequel. Toutes ses cartes sont des 4★ ou mieux, avec au moins
  * une 5★ ET une 6★, et des chances de 5★ / 6★ bien plus fortes que d'habitude. Une Bébou / secrète tirée garde sa place.
+ * (v3.0.20, Hugo) 1 sur 1 000 → 1 sur 2 000 : ≈ 2 700 boosters par jour depuis la V3, soit ≈ 3 god packs par jour sur le
+ * serveur ; il redevient rare (≈ 1,3 par jour). Effet sur le taux 6★ négligeable (≈ 0,1 point).
  */
-export const GOD_PACK_CHANCE = 1 / 1000;
+export const GOD_PACK_CHANCE = 1 / 2000;
 export const GOD_WEIGHTS: Record<StarRarityId, number> = { common: 0, uncommon: 0, rare: 0, epic: 55, legendary: 30, mythic: 15 };
 
 const poolCache = new Map<string, Map<StarRarityId, CatalogEntry[]>>();

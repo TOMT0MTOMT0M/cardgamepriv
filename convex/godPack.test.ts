@@ -23,13 +23,13 @@ describe('god pack', () => {
       }
     }
   });
-  test('fréquence ≈ 1 sur 1 000, et un booster normal n’est jamais marqué god', () => {
+  test('fréquence ≈ 1 sur 2 000, et un booster normal n’est jamais marqué god', () => {
     const rand = seeded(42);
     let n = 0;
-    const N = 200_000;
+    const N = 400_000;
     for (let i = 0; i < N; i++) if (rollPackEx({ kind: 'bebou' }, rand).god) n++;
-    expect(GOD_PACK_CHANCE).toBe(1 / 1000);
-    expect(n / N).toBeGreaterThan(0.0007);
-    expect(n / N).toBeLessThan(0.0013);
+    expect(GOD_PACK_CHANCE).toBe(1 / 2000);
+    expect(n / N).toBeGreaterThan(0.00035);
+    expect(n / N).toBeLessThan(0.00065);
   });
 });
