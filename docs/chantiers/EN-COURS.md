@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 01/12/2026 (Hugo : **v3.0.17 EN LIGNE** vers 17 h 55, dernier code `b3c4e65`, master `019a11b` ; avant : v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 02/12/2026 (Hugo : **v3.0.18 EN LIGNE** à 16 h 50, master `ced0dc1` ; avant : v3.0.17 le 01/12 vers 17 h 55, v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -10,6 +10,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
 | Hugo + Claude | racine / `v2` (lanceur, pas de patch) | « ✍ Réparer à la main » sur les fiches du réparateur d'images | poussé le 02/12 (`fd2d070`), rendu à voir par Hugo — `images-auto.md` |
+| Hugo + Claude | `patch-v3.0.18` → `v2` | 14 cartes ré-illustrées depuis l'admin (6★ tirés) | EN LIGNE le 02/12 à 16 h 50 (`174ad89`, master `ced0dc1`), lignes admin « corrigées », à voir en jeu ; James Joyce à corriger dans la source des étoiles — `v3.0.18.md` |
 | Hugo + Claude | `patch-v3.0.17-firefox` → `v2` | Cartes invisibles sur Firefox, image de Yoruichi | EN LIGNE le 01/12 vers 17 h 55 (`b3c4e65`, master `019a11b`), à voir en jeu — `v3.0.17.md` |
 | Hugo + Claude | `patch-v3.0.16-fullart` + musiques → `v2` | 8 cartes en plein écran, musiques des 6★ | EN LIGNE le 01/12 à 17 h 36 (`d754274`, master `24c5b7a`), à voir en jeu — `v3.0.16.md` |
 | Hugo + Claude | `patch-v3.0.15` → `v2` | Amis dans l'onglet du profil, 9 cartes ré-illustrées depuis l'admin | EN LIGNE le 01/12 à 17 h 01 (`cda1df4`, master `cb89ee2`), à voir en jeu — `v3.0.15.md` |
@@ -54,6 +55,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [x] (v3.0.11, en ligne) Roulette : couleur activée + numéro exact = pièces du pot doublées, sans plafond (Hugo, 01/12 ; `rouletteBonus`) ; pièces créées par le jeu, Tom prévenu par le MP du bot
 - [ ] À voir en jeu (Hugo) : lumière des cartes 3D à +75 % (`ART_GAIN`, cardMaterial.ts, réglée sans mesure), 6★ non passable + musique, gros tirages, hymnes des Merveilles, 52 images
 - [x] (v3.0.10, en ligne) 46 oublis créés et 6 images fausses remplacées (dossier « 16 images » de Hugo, `scripts/oublis/images-16-*.py`) ; Agumon et WarGreymon pas créés (existent dans Gaming). `pop-colere` et `pop-tristesse` à retirer de la liste `futures-cartes-a-chercher` (créées en `…-vice-versa`)
+- [ ] (v3.0.18) Source des étoiles : `pop-james-joyce` encore en Musique Monde (`ETOILES_RESUB`), retiré à la main de `etoiles.ts` ; corriger la base sinon la prochaine régénération le redéplace — `v3.0.18.md`
+- [ ] (v3.0.18) À voir en jeu (Hugo) : cadrage des 14 cartes, surtout Italie et Xilonen
 - [ ] Nick Wilde : image fausse, à fournir ; images petites : Merlin (360 px, 5★), Gabi Braun, Peter Müller, Marky, Dee Dee, Shazam
 - [ ] 6★ encore sans musique (titres introuvables) : Elfen Lied, Sailor Moon, Monster, Kirikou, Percy Jackson, Les Tuche, ALF, Arabesque, Bref, Caméra café, Castle, Esprits criminels, Hannibal, Once Upon a Time, Plus belle la vie, Sex and the City, Handmaid's Tale, The Office, Un gars une fille, et les séries non cherchées
 - [ ] Cohérence restante : intrus sans album, règles à trancher (cétacés, francophones non français, Ford Europe) — `coherence-themes.md` ; esport, titres et albums de musique pas relus
