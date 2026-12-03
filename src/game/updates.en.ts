@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '3 Dec', title: '🏆 Leaderboard redesigned', tag: 'amélioré',
+        points: [
+          '🏆 The leaderboard now matches the rest of the game: a cleaner podium, an easy-to-read player table, no more gold gradients or colored bars.',
+        ],
+      },
+      {
         date: '3 Dec', title: '🌟 More 5★, rarer God pack', tag: 'amélioré',
         points: [
           '🌟 A 5★ or better in about 1 booster in 9 (was 1 in 11). 6★ and pity are unchanged.',
