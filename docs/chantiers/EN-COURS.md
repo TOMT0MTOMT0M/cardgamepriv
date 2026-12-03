@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.21` → `v2` | Classement redessiné (usinage), roulette des abonnés numéro + couleur, boutique à 300 (événement 3 000), 17 images de l'admin en plein écran | EN LIGNE le 03/12 à 20 h 50 (master `268d286`), MP envoyés ; rendu à voir en jeu (classement, cadrage des 17) — `v3.0.21.md`, `economie-03-12.md` |
 | Hugo + Claude | `patch-v3.0.19`, `patch-v3.0.20` → `v2` | Taux : 5★ poids 0,8 → 1,2 (1 booster sur 9), God pack 1/1000 → 1/2000 (≈ 3 → 1,3 par jour sur le serveur) | EN LIGNE le 03/12 à 19 h 11 et 19 h 28 (`05eeba9`, `be29f8b`, master `b14e430`), MP envoyés ; fiche booster et fiche God pack à voir — `v3.0.19.md`, `v3.0.20.md` |
 | Hugo + Claude | racine / `v2` (lanceur, pas de patch) | « ✍ Réparer à la main » sur les fiches du réparateur d'images | poussé le 02/12 (`fd2d070`), rendu à voir par Hugo — `images-auto.md` |
 | Hugo + Claude | `patch-v3.0.18` → `v2` | 14 cartes ré-illustrées depuis l'admin (6★ tirés) | EN LIGNE le 02/12 à 16 h 50 (`174ad89`, master `ced0dc1`), lignes admin « corrigées », à voir en jeu ; James Joyce à corriger dans la source des étoiles — `v3.0.18.md` |
