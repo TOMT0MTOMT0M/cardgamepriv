@@ -117,5 +117,7 @@ export const fr = {
   'pf.before': 'Avant',
   'pf.all': 'Toutes',
   'pf.tradeable': 'Échangeables',
+  'pf.refT': 'Invite un ami',
+  'pf.refS': '{n} boosters pour toi quand il a ouvert ses {k} premiers',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

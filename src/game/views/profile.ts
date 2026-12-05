@@ -32,6 +32,7 @@ import { moreButton, replayButton, reportAct } from './cardMore';
 import { dmKey } from '../../core/chat';
 import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
+import { REFERRAL } from '../../core/referral';
 
 /**
  * PROFIL (refonte complète, retours du 3 nov.) — le mien (avatar de l'en-tête) ou celui d'un ami.
@@ -631,6 +632,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       (ach
         ? `<${isMe() ? 'a href="#/succes"' : 'div'} class="pf-key k-ach"><span class="pf-k-l">${tr('pf.achievements')}</span><b class="pf-k-v">${ach.done}<small>/${ach.total}</small></b><span class="pf-k-s">${isMe() ? tr('pf.seeAch') : tr('pf.unlockedW')}</span><i class="pf-k-bar"><i style="width:${barPct(ach.done, ach.total)}%"></i></i></${isMe() ? 'a' : 'div'}>`
         : '');
+    // (05/12, Hugo) parrainage plus visible : sur MON profil, sous les chiffres clés, un lien vers l'onglet Amis
+    const refEl = keysEl.parentElement?.querySelector<HTMLElement>(':scope > .pf-ref');
+    if (isMe() && backend.state.user && !refEl) {
+      const a = h('a', 'pf-ref', `🎁 <b>${tr('pf.refT')}</b><span>${tr('pf.refS', { n: REFERRAL.packs, k: REFERRAL.packsToPay })}</span><i aria-hidden="true">›</i>`);
+      a.setAttribute('href', '#/profil/amis');
+      keysEl.after(a);
+    } else if (!isMe()) refEl?.remove();
   }
 
 

@@ -118,4 +118,6 @@ export const en: PartOf<typeof fr> = {
   'pf.before': 'Before',
   'pf.all': 'All',
   'pf.tradeable': 'Tradeable',
+  'pf.refT': 'Invite a friend',
+  'pf.refS': '{n} boosters for you once they open their first {k}',
 };

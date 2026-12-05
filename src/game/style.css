@@ -1759,6 +1759,11 @@ button.pg-info:hover { color: var(--ink); }
 /* UX3-16 : profil — 3 chiffres clés avant la vitrine, vitrine à 6 cases sur téléphone, compte en bas de page */
 .pf-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .pf-keys:empty { display: none; }
+/* (05/12) parrainage sous les chiffres clés de mon profil */
+.pf-ref { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 14px; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); color: var(--ink); text-decoration: none; transition: border-color var(--dur-rapide); }
+.pf-ref span { flex: 1; font: 500 12px var(--mono); color: var(--ink-3); }
+.pf-ref:hover { border-color: #e0a24a; }
+.pf-ref i { font-style: normal; color: var(--ink-3); }
 .pf-case-more[hidden], .pf-account[hidden] { display: none; }
 .pf-case-more { align-self: center; }
 .pf-account-b { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
