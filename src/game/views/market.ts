@@ -57,7 +57,7 @@ export function setMarketPlugin(p: MarketPlugin | null) {
   for (const f of pluginViews) f();
 }
 
-type Sort = 'new' | 'cheap' | 'dear';
+type Sort = 'top' | 'new' | 'cheap' | 'dear';
 type SellSort = 'copies' | 'rarity' | 'name';
 type Kind = 'all' | 'fixed' | 'auction';
 const STARS: RarityId[] = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
@@ -94,7 +94,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     </div>
     ${mode === 'buy'
       ? `<div class="mk-more" hidden>
-      <select class="mk-sort" aria-label="${tr('mk.sort')}"><option value="new">${tr('mk.newest')}</option><option value="cheap">${tr('mk.priceAsc')}</option><option value="dear">${tr('mk.priceDesc')}</option></select>
+      <select class="mk-sort" aria-label="${tr('mk.sort')}"><option value="top">${tr('mk.sRarity')}</option><option value="new">${tr('mk.newest')}</option><option value="cheap">${tr('mk.priceAsc')}</option><option value="dear">${tr('mk.priceDesc')}</option></select>
       <button class="chip mk-mf" data-mf="missing" aria-pressed="false">${tr('mk.fMissing')}</button><button class="chip mk-mf" data-mf="wish" aria-pressed="false">${tr('mk.fWish')}</button>
       <div class="seg mk-kind" role="radiogroup" aria-label="${tr('mk.kindA')}" hidden><button role="radio" data-k="all" class="on" aria-checked="true">${tr('mk.all')}</button><button role="radio" data-k="fixed" aria-checked="false">${tr('mk.kFixed')}</button><button role="radio" data-k="auction" aria-checked="false">${tr('mk.kAuction')}</button></div>
     </div>`
@@ -141,7 +141,8 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   let unwatch: (() => void) | null = null;
   let unwatchExtra: (() => void) | null = null;
   let star: RarityId | null = null;
-  let sort: Sort = 'new';
+  // (05/12, Hugo) les grosses cartes en haut du marché, plus les plus récentes
+  let sort: Sort = 'top';
   let sellSort: SellSort = 'copies';
   let kind: Kind = 'all';
   let chosen: { cardId: string; rarity: RarityId } | null = null;
@@ -228,6 +229,11 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     const own = !mine && ownedIds.has(m.cardId);
     const wish = !mine && !own && wantedCard(m.cardId); // (v3.0.12) une envie déjà obtenue : « ✓ », plus « ♥ »
     if (isNew(m)) t.append(h('span', 'mk-new', tr('mk.new')));
+    // (05/12, Hugo : « le petit ✓ gris ne suffit pas ») déjà possédée : pastille sur la carte, carte atténuée
+    if (own) {
+      w.classList.add('owned');
+      t.append(h('span', 'mk-own', `✓ ${tr('mk.ownTag')}`));
+    }
     w.append(t);
     // « ♥ » je la veux · « ✓ » je l'ai déjà : un signe sur la ligne du vendeur, rien sur la carte
     const flag = wish ? `<span class="mk-flag wish" title="${tr('mk.wishT')}">♥</span>` : own ? `<span class="mk-flag" title="${tr('mk.haveT')}">✓</span>` : '';
@@ -243,7 +249,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   }
 
   /** filtres actifs hors recherche (point sur « Filtres ») */
-  const filtered = () => onlyMissing || onlyWished || sort !== 'new' || kind !== 'all';
+  const filtered = () => onlyMissing || onlyWished || sort !== 'top' || kind !== 'all';
 
   function render() {
     if (!el.isConnected) return;
@@ -272,7 +278,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
         const e = catalogEntry(m.cardId);
         return !!e && cq.test(e);
       })
-      .sort((a, b) => (sort === 'cheap' ? a.price - b.price : sort === 'dear' ? b.price - a.price : b.createdAt - a.createdAt));
+      .sort((a, b) => (sort === 'cheap' ? a.price - b.price : sort === 'dear' ? b.price - a.price : sort === 'top' ? rarity(b.rarity).rank - rarity(a.rarity).rank || b.price - a.price || b.createdAt - a.createdAt : b.createdAt - a.createdAt));
     shownN = list.length;
     syncGrid(grid, list.map(itemFor));
     q('.mk-count').textContent = list.length ? tr('mk.count', { n: list.length }) : '';

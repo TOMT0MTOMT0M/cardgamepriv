@@ -576,6 +576,8 @@ export const fr = {
   'fg.sellRest': { one: 'Le reste ({nf} carte) est forgé : +{coins} pièces.', other: 'Le reste ({nf} cartes) est forgé : +{coins} pièces.' },
   'fg.sellStays': 'Une carte pas vendue reste en vente : tu peux la retirer quand tu veux.',
   'fg.sellGo': 'Mettre en vente',
+  'fg.tradeGo': 'Proposer en échange',
+  'fg.traded': { one: '{n} carte proposée en échange ({h} h)', other: '{n} cartes proposées en échange ({h} h)' },
   'fg.sellAll': 'Tout forger quand même{x}',
   'fg.sellBack': 'Annuler',
   'fg.sold': { one: '{n} carte en vente au marché ({coins} pièces)', other: '{n} cartes en vente au marché ({coins} pièces en tout)' },

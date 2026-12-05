@@ -30,6 +30,7 @@ export const en: PartOf<typeof fr> = {
   'mk.wishT': 'In your wishes',
   'mk.haveN': 'You already have it (×{n})',
   'mk.haveT': 'You already have it',
+  'mk.ownTag': 'Owned',
   'mk.you': 'you',
   'mk.by': 'by {name}',
   'mk.byYou': 'your sale',

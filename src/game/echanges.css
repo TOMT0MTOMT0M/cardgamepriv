@@ -306,6 +306,10 @@
 .mk-end { display: inline-flex; align-items: center; gap: 6px; }
 .mk-flag { color: var(--ink-3); font: 600 12px var(--mono); }
 .mk-flag.wish { color: #fff; }
+/* (05/12, Hugo) carte déjà possédée : pastille verte en haut à droite, carte un peu éteinte (survol : pleine) */
+.mk-own { position: absolute; top: 6px; right: 6px; z-index: 2; padding: 2px 7px; border-radius: var(--r-pill); background: #6f9a74; color: #fff; font: 600 10px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 1px 4px #0008; }
+.mk-item.owned > .tile { filter: saturate(0.55) brightness(0.78); transition: filter var(--dur-rapide); }
+.mk-item.owned:hover > .tile, .mk-item.owned:focus-visible > .tile { filter: none; }
 .mk-new { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 7px; border-radius: var(--r-pill); background: #fff; color: #000; font: 600 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 /* Vendre : mes ventes en rangée, puis ma collection */
 .mk-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 118px; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }

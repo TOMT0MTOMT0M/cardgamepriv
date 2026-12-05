@@ -44,8 +44,8 @@ afterEach(() => {
 });
 
 describe('Forge → vente', () => {
-  test('prix conseillé = 1,5× la valeur de Forge, arrondi ; plan : les plus chères d’abord, places libres seulement', () => {
-    expect((['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'] as RarityId[]).map(marketAdvised)).toEqual([8, 23, 60, 150, 450, 1500]);
+  test('prix conseillé = 2× la valeur de Forge (05/12, avant 1,5×), arrondi ; plan : les plus chères d’abord, places libres seulement', () => {
+    expect((['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'] as RarityId[]).map(marketAdvised)).toEqual([10, 30, 80, 200, 600, 2000]);
     const items = [
       { cardId: 'a', rarity: 'common' as RarityId, count: 3 },
       { cardId: 'b', rarity: 'legendary' as RarityId, count: 1 },
@@ -57,7 +57,7 @@ describe('Forge → vente', () => {
     expect(p.sell).toEqual([{ cardId: 'b', rarity: 'legendary', count: 1 }, { cardId: 'c', rarity: 'rare', count: 1 }, { cardId: 'a', rarity: 'common', count: 1 }]);
     expect(p.rest).toEqual([{ cardId: 'a', rarity: 'common', count: 2 }, { cardId: 'c', rarity: 'rare', count: 1 }]);
     expect(p.players).toBe(3);
-    expect(p.coins).toBe(450 + 60 + 8);
+    expect(p.coins).toBe(600 + 80 + 10);
     expect(quickSellPlan(items, new Map(), 10).sell).toEqual([]);
   });
 
@@ -95,7 +95,7 @@ describe('Forge → vente', () => {
     const r = await t.mutation(api.market.quickSell, { sessionToken: u.alice.token, items: [{ cardId: A, rarity: 'common', count: 2 }, { cardId: B, rarity: 'rare', count: 1 }] });
     expect(r).toEqual({ listed: 3, notified: 2 });
     const open = (await t.query(api.market.board, {})).open;
-    expect(open.map((m) => `${m.cardId === A ? 'A' : 'B'}:${m.price}`).sort()).toEqual(['A:8', 'A:8', 'B:60']);
+    expect(open.map((m) => `${m.cardId === A ? 'A' : 'B'}:${m.price}`).sort()).toEqual(['A:10', 'A:10', 'B:80']);
     const mine = await t.query(api.inventory.myCollection, { sessionToken: u.alice.token });
     expect(mine.find((c) => c.cardId === A)?.count).toBe(1);
     expect(mine.find((c) => c.cardId === B)?.count).toBe(1);
@@ -106,7 +106,7 @@ describe('Forge → vente', () => {
     const toBob = s.find((x) => x.subs[0].endpoint.endsWith('bob'))!;
     expect(toCarol.payload).toMatchObject({ kind: 'trade', title: 'alice vend 2 cartes que tu veux', url: '#/echanges/chercher' });
     expect(toBob.payload.title).toBe('alice vend une carte que tu veux');
-    expect(toBob.payload.body).toMatch(/\(8 pièces\)/);
+    expect(toBob.payload.body).toMatch(/\(10 pièces\)/);
 
     // 30 ventes ouvertes au plus : tout ou rien
     for (const id of FILL) await give(t, u.alice.userId, id, 'common', 2);

@@ -653,6 +653,8 @@ export const en: Dict = {
   'fg.sellRest': { one: 'The rest ({nf} card) is forged: +{coins} coins.', other: 'The rest ({nf} cards) is forged: +{coins} coins.' },
   'fg.sellStays': 'A card that does not sell stays on sale: you can take it back whenever you like.',
   'fg.sellGo': 'Put up for sale',
+  'fg.tradeGo': 'Offer for trade',
+  'fg.traded': { one: '{n} card offered for trade ({h} h)', other: '{n} cards offered for trade ({h} h)' },
   'fg.sellAll': 'Forge everything anyway{x}',
   'fg.sellBack': 'Cancel',
   'fg.sold': { one: '{n} card on sale at the market ({coins} coins)', other: '{n} cards on sale at the market ({coins} coins in total)' },

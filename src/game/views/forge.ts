@@ -1,6 +1,6 @@
 import { t as tr } from '../../core/i18n';
 import type { GameBackend, GameState } from '../backend';
-import { cardKey, lockedCards } from '../backend';
+import { BOARD_HOURS, cardKey, lockedCards } from '../backend';
 import type { Shell } from '../shell';
 import { BURN_MAX_ITEMS, CARD_VALUE, FORGE_FULL, FORGE_TIERS, burnable, cardsValue, econV2, fmtCoins, forgeDone, forgeYield, type StakeItem } from '../../core/economy';
 import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, quickSellPlan } from '../../core/market';
@@ -12,6 +12,10 @@ import { confirmTap, guarded, isPending, protectIcons, protection } from './safe
 import { coinsHtml } from './wallet';
 import '../games.css';
 import '../casino.css'; // (V2) direction « usinage » : mêmes panneaux que l'espace Jeux
+
+/** (05/12) « Forge → échange » : une annonce d'échange, la plus longue durée du marché, 12 cartes au plus (convex/listings.ts) */
+const TRADE_HOURS = BOARD_HOURS[BOARD_HOURS.length - 1];
+const TRADE_ITEMS_MAX = 12;
 
 /**
  * LA FORGE (doublons → pièces) — retours live 02 : sortie de l'espace Jeux (ce n'est pas un jeu), elle vit dans la
@@ -147,14 +151,20 @@ export function createForge(backend: GameBackend, shell: Shell) {
     }
   }
   /** vend `sell` (s'il y en a) puis brûle `burn` ; la sélection est vidée AVANT l'envoi (jamais rien deux fois) */
-  async function send(btn: HTMLElement, burn: StakeItem[], sell?: Offer['plan']) {
+  async function send(btn: HTMLElement, burn: StakeItem[], sell?: Offer['plan'], trade = false) {
     const before = new Map([...sel].map(([k, v]) => [k, { ...v }]));
     sel.clear();
     undo = null;
     offer = null;
     let sold = '';
     try {
-      if (sell?.sell.length) {
+      // (05/12, Hugo) « Proposer en échange » : les cartes voulues partent en UNE annonce d'échange (48 h, 12 cartes au
+      // plus, comme au marché) au lieu d'être vendues ; elles restent dans la collection tant que personne n'échange
+      if (trade && sell?.sell.length) {
+        const give = sell.sell.slice(0, TRADE_ITEMS_MAX).map(({ cardId, rarity: r, count }) => ({ cardId, rarity: r, count }));
+        await busyButton(btn, backend.createListing(give, [], undefined, TRADE_HOURS));
+        sold = tr('fg.traded', { n: give.reduce((a, s) => a + s.count, 0), h: TRADE_HOURS });
+      } else if (sell?.sell.length) {
         const { listed } = await busyButton(btn, backend.marketQuickSell(sell.sell));
         sold = tr('fg.sold', { n: listed, coins: fmtCoins(sell.coins) });
       }
@@ -187,7 +197,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
     box.innerHTML = `<div class="fg-sell-q"><b>${tr('fg.sellQ', { n: k, who: tr('fg.sellWho', { n: p.players }), coins: fmtCoins(p.coins) })}</b></div>
       <div class="fg-sell-row"></div>
       <div class="muted fg-sell-note">${notes.join(' ')}</div>
-      <div class="fg-sell-acts"><button class="btn-primary fg-sell-go">${tr('fg.sellGo')}</button><button class="btn-ghost fg-sell-all">${tr('fg.sellAll', { x: ` · +${fmtCoins(paidAll)}` })}</button><button class="linkish fg-sell-back">${tr('fg.sellBack')}</button></div>`;
+      <div class="fg-sell-acts"><button class="btn-primary fg-sell-go">${tr('fg.sellGo')}</button><button class="btn-ghost fg-trade-go">${tr('fg.tradeGo')}</button><button class="btn-ghost fg-sell-all">${tr('fg.sellAll', { x: ` · +${fmtCoins(paidAll)}` })}</button><button class="linkish fg-sell-back">${tr('fg.sellBack')}</button></div>`;
     const row = box.querySelector<HTMLElement>('.fg-sell-row')!;
     for (const s of p.sell) row.append(cardTile(s.cardId, s.rarity, { mini: true, label: `${s.count > 1 ? `${s.count}× ` : ''}${fmtCoins(marketAdvised(s.rarity))}` }));
   }
@@ -479,11 +489,12 @@ export function createForge(backend: GameBackend, shell: Shell) {
       return update();
     }
     // (v2.1.41) la proposition « Forge → vente » : [Mettre en vente] (le reste est forgé) / [Tout forger quand même] / Annuler
-    const sellBtn = target.closest<HTMLButtonElement>('.fg-sell-go, .fg-sell-all');
+    const sellBtn = target.closest<HTMLButtonElement>('.fg-sell-go, .fg-sell-all, .fg-trade-go');
     if (sellBtn && offer) {
       const o = offer;
       const go = sellBtn.classList.contains('fg-sell-go');
-      return void guarded('forge', sellBtn, () => (go ? send(sellBtn, o.plan.rest, o.plan) : send(sellBtn, o.items)), { keepOnSuccess: true });
+      const trade = sellBtn.classList.contains('fg-trade-go');
+      return void guarded('forge', sellBtn, () => (go || trade ? send(sellBtn, o.plan.rest, o.plan, trade) : send(sellBtn, o.items)), { keepOnSuccess: true });
     }
     if (target.closest('.fg-sell-back')) {
       if (isPending('forge')) return;

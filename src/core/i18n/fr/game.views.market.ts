@@ -29,6 +29,7 @@ export const fr = {
   'mk.wishT': 'Dans tes envies',
   'mk.haveN': 'Tu l’as déjà (×{n})',
   'mk.haveT': 'Tu l’as déjà',
+  'mk.ownTag': 'Déjà à toi',
   'mk.you': 'toi',
   'mk.by': 'par {name}',
   'mk.byYou': 'ta vente',
