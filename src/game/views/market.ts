@@ -578,6 +578,14 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   return {
     el,
     enter() {
+      // (05/12, Hugo) « Encore N · au marché » d'un album : la recherche arrive déjà remplie
+      if (mode === 'buy') {
+        const pre = sessionStorage.getItem('bebou.mkQuery');
+        if (pre !== null) {
+          sessionStorage.removeItem('bebou.mkQuery');
+          qIn.value = pre;
+        }
+      }
       if (mode === 'buy' && !unwatch) since = wishSales.visit();
       unwatch ??= backend.watchMarket((b) => {
         board = b;

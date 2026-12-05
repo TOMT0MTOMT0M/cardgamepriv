@@ -223,7 +223,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     <div class="coll-head">
       <div class="coll-switch"><div class="seg coll-views" role="tablist" aria-label="${tr('coll.viewAria')}"><button role="tab" data-v="cards">${tr('coll.cards')}</button><button role="tab" data-v="albums">${tr('coll.albums')}</button><button role="tab" data-v="binders">${tr('coll.binders')}</button><button role="tab" data-v="forge">${tr('coll.forge')}</button></div></div>
       <div class="tabs"></div>
-      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button></div>
+      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button><a class="crumb-left" href="#/echanges/acheter" hidden></a></div>
       <div class="progress"></div>
     </div>
     <div class="albums" hidden>
@@ -2181,6 +2181,15 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       wb.setAttribute('aria-pressed', String(on));
       wb.innerHTML = `♥ <span>${on ? tr(grp ? 'coll.famWanted' : 'coll.albumWanted') : tr(grp ? 'coll.famWant' : 'coll.albumWant')}</span>`;
       wb.title = tr('coll.famWantT', { n: WISH_FAMS_MAX });
+    }
+    // (05/12, Hugo) « encore N pour finir l'album · au marché » : la recherche du marché arrive remplie avec l'album
+    const leftEl = q<HTMLAnchorElement>('.crumb-left');
+    const st0 = inGrid && subId && !theme.secret && !albumQuery ? subthemeById(subId) : undefined;
+    const missing = st0 ? st0.cards.filter((c) => c.rarity !== 'secret' && !mine.has(c.id)).length : 0;
+    leftEl.hidden = !st0 || !missing;
+    if (st0 && missing) {
+      leftEl.innerHTML = `${tr('coll.leftN', { n: missing })} <b>${tr('coll.toMarket')} ›</b>`;
+      leftEl.onclick = () => sessionStorage.setItem('bebou.mkQuery', st0.label);
     }
     for (const row of [tabs]) {
       const on = row.querySelector<HTMLElement>('.on');

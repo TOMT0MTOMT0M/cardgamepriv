@@ -107,6 +107,8 @@ export const en: PartOf<typeof fr> = {
   'coll.cover': 'Cover',
   'coll.dups': 'Duplicates',
   'coll.sellMode': 'Sell',
+  'coll.leftN': { one: '{n} more card to finish the album', other: '{n} more cards to finish the album' },
+  'coll.toMarket': 'To the market',
   'coll.sellModeT': 'Tap your duplicates to list them all at the advised price',
   'coll.sellPick': 'Tap the duplicates to sell (one tap = one copy)',
   'coll.sellSum': { one: '{n} card · {coins} at the advised price', other: '{n} cards · {coins} at the advised price' },
