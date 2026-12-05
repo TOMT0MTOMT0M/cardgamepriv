@@ -251,6 +251,8 @@ export const en: Dict = {
   'notif.k.dailyD': 'finished missions or gift not collected yet (once a day at most)',
   'nav.trades.label': 'Market',
   'notif.k.tradeD': 'offer, counter-offer, reply',
+  'notif.k.market': 'Market',
+  'notif.k.marketD': 'auctions, sales, a card on your wishlist for sale',
   'notif.k.friendD': 'request received, request accepted',
   'notif.k.referralD': 'your invitee opened their boosters',
   'notif.k.games': 'Games',

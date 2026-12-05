@@ -172,6 +172,8 @@ export const fr = {
   'notif.k.dailyD': 'missions terminées ou cadeau pas encore pris (1 par jour au plus)',
   'nav.trades.label': 'Marché',
   'notif.k.tradeD': 'proposition, contre-proposition, réponse',
+  'notif.k.market': 'Marché',
+  'notif.k.marketD': 'enchères, ventes, une carte de tes envies en vente',
   'notif.k.friendD': 'demande reçue, demande acceptée',
   'notif.k.referralD': 'ton filleul a ouvert ses boosters',
   'notif.k.games': 'Jeux',

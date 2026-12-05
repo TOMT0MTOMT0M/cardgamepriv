@@ -218,7 +218,7 @@ export async function alertWishers(ctx: MutationCtx, me: { _id: Id<'users'>; dis
     const one = opts.auction ? 'n.wishAuctionOne' : 'n.wishSaleOne';
     const many = opts.auction ? 'n.wishAuctionMany' : 'n.wishSaleMany';
     const body = l.length === 1 ? fm(one, { card: nameOf(c.cardId), cardId: c.cardId, coins: c.price }) : fm(many, { card: nameOf(c.cardId), cardId: c.cardId, coins: c.price, n: l.length - 1 });
-    await notify(ctx, id, { kind: 'trade', title: fm('n.wishSale', { name: me.displayName, n: l.length }), body, url: '#/echanges/chercher', tag: `wish-sale-${me._id}` });
+    await notify(ctx, id, { kind: 'market', title: fm('n.wishSale', { name: me.displayName, n: l.length }), body, url: '#/echanges/chercher', tag: `wish-sale-${me._id}` });
     n++;
   }
   return n;

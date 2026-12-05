@@ -151,7 +151,7 @@ export const bid = mutation({
     await addCoins(ctx, me._id, -amount, 'auction-bid', fm('c.auctionBid', card));
     if (a.bidderId && a.bid) {
       await addCoins(ctx, a.bidderId, a.bid, 'auction-refund', fm('c.auctionRefund', card));
-      await notify(ctx, a.bidderId, { kind: 'trade', title: fm('n.auctionOutbid', card), body: fm('n.auctionOutbidB', { name: me.displayName, coins: amount }), url: URL, tag: `auction-${a._id}` });
+      await notify(ctx, a.bidderId, { kind: 'market', title: fm('n.auctionOutbid', card), body: fm('n.auctionOutbidB', { name: me.displayName, coins: amount }), url: URL, tag: `auction-${a._id}` });
     }
     // (28/11) anti-dernière-minute : une offre dans les 5 dernières minutes repousse la fin à « maintenant + 5 min » ; la
     // tâche horaire ne repasse qu'à l'heure suivante → clôture programmée à la nouvelle fin (une par prolongation)
@@ -175,12 +175,12 @@ async function closeOne(ctx: MutationCtx, a: Doc<'auctions'>, now: number): Prom
     // anti-abus : les deux sens du flux de valeur (comme un achat au marché)
     await recordFlow(ctx, cur.sellerId, cur.bidderId, CARD_VALUE[cur.rarity] ?? 0, 'auction');
     await recordFlow(ctx, cur.bidderId, cur.sellerId, cur.bid, 'auction');
-    await notify(ctx, cur.bidderId, { kind: 'trade', title: fm('n.auctionWon', card), body: fm('n.auctionWonB', { coins: cur.bid }), url: URL, tag });
-    await notify(ctx, cur.sellerId, { kind: 'trade', title: fm('n.auctionSold', card), body: fm('n.auctionSoldB', { name: cur.bidderName ?? '?', coins: cur.bid }), url: URL, tag });
+    await notify(ctx, cur.bidderId, { kind: 'market', title: fm('n.auctionWon', card), body: fm('n.auctionWonB', { coins: cur.bid }), url: URL, tag });
+    await notify(ctx, cur.sellerId, { kind: 'market', title: fm('n.auctionSold', card), body: fm('n.auctionSoldB', { name: cur.bidderName ?? '?', coins: cur.bid }), url: URL, tag });
   } else {
     await ctx.db.patch(cur._id, { status: 'unsold', resolvedAt: now });
     await giveCards(ctx, cur.sellerId, [{ cardId: cur.cardId, rarity: cur.rarity, mintNumber: cur.mintNumber }]);
-    await notify(ctx, cur.sellerId, { kind: 'trade', title: fm('n.auctionUnsold', card), body: fm('n.auctionUnsoldB'), url: URL, tag });
+    await notify(ctx, cur.sellerId, { kind: 'market', title: fm('n.auctionUnsold', card), body: fm('n.auctionUnsoldB'), url: URL, tag });
   }
   return true;
 }
