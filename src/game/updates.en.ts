@@ -10,6 +10,7 @@ export const UPDATES_EN: UpdateMonth[] = [
         points: [
           '♥ New trade: a “♥ my wishes” box on the “I ask” side (only the cards and albums you want) and “♥ their wishes” on the “I give” side. Even without the box, wishes come first in the list.',
           '🔨 Forge, with “Keep what players want”: tapping a 🤝 card offers to sell it at the market, trade it with a player who wants it, or forge it anyway.',
+          '📦 Opening (×1, ×5, ×10): the last card stays big until you tap the screen, then the recap.',
           '🐛 Switching players during a trade no longer shows the previous player’s cards (and perfect matches) while loading.',
         ],
       },

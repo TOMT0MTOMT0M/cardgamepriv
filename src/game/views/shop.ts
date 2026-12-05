@@ -1575,6 +1575,11 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
         hintTxt.textContent = HINT.last;
         setCount(`${series}${off + p.cards.length} / ${all}`);
       },
+      onLastHold() {
+        // (v3.0.23, Hugo) la dernière carte reste en grand : un toucher pour passer au récap
+        hint.hidden = false;
+        hintTxt.textContent = TOUCH ? tr('shop.contTouch') : tr('shop.contMouse');
+      },
       onPokemon(card) {
         void runWild(card);
       },

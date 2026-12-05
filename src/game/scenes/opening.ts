@@ -209,6 +209,8 @@ export interface OpeningEvents {
   onNext?(): void;
   /** prochaine carte = la dernière (les autres s'écartent) */
   onLast?(): void;
+  /** (v3.0.23) la dernière carte est montrée et attend un toucher avant le récap */
+  onLastHold?(): void;
   /**
    * (retours Hugo 10/11) « Direct 4★ » : les cartes sous le seuil viennent d'être rangées d'un coup, sans défilement ;
    * `to` = index (ordre de révélation) de la carte qui attend maintenant, face cachée.
@@ -362,7 +364,8 @@ export interface OpeningScene extends Experiment {
 
 /** `mythicHold` : la 6★ est révélée plein écran, la scène attend un toucher avant l'éventail */
 /** `scene` : une scène dédiée (rencontre Pokémon) a la main — l'ouverture ignore tout toucher jusqu'à resumeAfterScene() */
-type Phase = 'display' | 'sealed' | 'opened' | 'busy' | 'shown' | 'mythicHold' | 'done' | 'scene';
+/** `lastHold` : (v3.0.23, Hugo) la DERNIÈRE carte de l'ouverture (×1, ×5, ×10) reste en grand jusqu'à un toucher, puis le récap */
+type Phase = 'display' | 'sealed' | 'opened' | 'busy' | 'shown' | 'mythicHold' | 'lastHold' | 'done' | 'scene';
 
 /** Réglage « réduire les animations » du téléphone / de l'ordinateur : pas de flash négatif, secousses atténuées. */
 const CALM = typeof matchMedia === 'function' && matchMedia('not all').matches;
@@ -2730,8 +2733,17 @@ export function createOpeningScene(): OpeningScene {
         events.onMythicShown?.(s.data, last);
         return;
       }
-      phase = last ? 'busy' : 'shown';
       shownAt = performance.now();
+      // (v3.0.23, Hugo) dernière carte de TOUTE l'ouverture : elle reste en grand jusqu'à un toucher (« Tout révéler » :
+      // repart seule après MYTHIC_ADMIRE_MS) ; un toucher gardé pendant sa révélation ne la saute pas
+      if (last && seriesLast) {
+        phase = 'lastHold';
+        queued = false;
+        autoHoldUntil = shownAt + MYTHIC_ADMIRE_MS;
+        events.onLastHold?.();
+        return;
+      }
+      phase = last ? 'busy' : 'shown';
       if (auto.reveal && T >= 4) autoHoldUntil = shownAt + LEGEND_ADMIRE_MS;
       if (last) finish(fast ? 0.35 : T >= 3 ? 1.1 : 0.7);
       else flushQueued();
@@ -2950,6 +2962,13 @@ export function createOpeningScene(): OpeningScene {
       // la 6★ plein écran a été admirée : place à l'éventail
       phase = 'busy';
       finish(0.25);
+      return;
+    }
+    if (phase === 'lastHold') {
+      // (un toucher trop tôt, reste d'un toucher rapide sur la carte d'avant, est ignoré)
+      if (performance.now() - shownAt < REVEAL_DWELL_MS) return;
+      phase = 'busy';
+      finish(0.15);
       return;
     }
     if (phase === 'sealed') {
@@ -4209,7 +4228,7 @@ export function createOpeningScene(): OpeningScene {
           if (phase !== 'done') {
             // retour tactile AU toucher (synchrone : sur iPhone c'est le seul moment où le navigateur peut vibrer ;
             // l'impulsion d'impact arrivera ensuite sur Android, et rejouera une 6★ gardée en attente sur iPhone)
-            if (phase === 'opened' || phase === 'shown' || phase === 'mythicHold') haptics.pulse(12);
+            if (phase === 'opened' || phase === 'shown' || phase === 'mythicHold' || phase === 'lastHold') haptics.pulse(12);
             return advance();
           }
           ray.setFromCamera(new Vector2(x, y), stage.camera);
@@ -4397,7 +4416,7 @@ export function createOpeningScene(): OpeningScene {
         if (phase === 'opened' && !autoWait && auto.jump && !auto.reveal && fastCard(cur)) jumpAhead();
         else if (phase === 'opened' && !autoWait && (auto.reveal ? admired : auto.minRank > 0)) revealCurrent();
         else if (phase === 'shown' && (!auto.reveal || performance.now() - shownAt >= REVEAL_DWELL_MS) && ((fastCard(cur) && (!auto.reveal || admired)) || (auto.reveal && !!slots[cur] && (slots[cur].rr.rank < 4 || admired)))) nextCard();
-        else if (phase === 'mythicHold' && auto.reveal && admired) advance();
+        else if ((phase === 'mythicHold' || phase === 'lastHold') && auto.reveal && admired) advance();
       }
       shake.update(dt);
       shake2.update(dt);
@@ -4573,7 +4592,7 @@ export function createOpeningScene(): OpeningScene {
       packLift += ((packHover || (phase === 'display' && sceneT < hintLiftUntil) ? 1 : 0) - packLift) * (1 - Math.exp(-dt * (packHover ? 10 : 7)));
       if (packHover) liftByHint = false;
       // curseur : maintenir sur le booster scellé, toucher pour révéler, main sur une carte de l'éventail
-      const cur = phase === 'sealed' ? (holding ? 'grabbing' : 'grab') : phase === 'opened' || phase === 'shown' ? 'pointer' : (phase === 'done' && hovered >= 0) || packHover ? 'pointer' : (display && reel?.cursor) || '';
+      const cur = phase === 'sealed' ? (holding ? 'grabbing' : 'grab') : phase === 'opened' || phase === 'shown' || phase === 'lastHold' ? 'pointer' : (phase === 'done' && hovered >= 0) || packHover ? 'pointer' : (display && reel?.cursor) || '';
       if (!ctx.overlay.hidden && ctx.canvas.style.cursor !== cur) ctx.canvas.style.cursor = cur;
       // la pile qui attend un toucher respire un peu et suit le pointeur (elle invite à jouer) ; la carte montrée et
       // l'éventail s'inclinent davantage
