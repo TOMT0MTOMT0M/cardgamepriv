@@ -1764,6 +1764,11 @@ button.pg-info:hover { color: var(--ink); }
 .pf-ref span { flex: 1; font: 500 12px var(--mono); color: var(--ink-3); }
 .pf-ref:hover { border-color: #e0a24a; }
 .pf-ref i { font-style: normal; color: var(--ink-3); }
+/* (05/12) envies d'un autre joueur : celles dont j'ai un doublon en vert, « Proposer » */
+.pf-wl { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-wi { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--gm-line); border-left: 2px solid var(--rc); border-radius: var(--r-ctl); font-size: 12px; }
+.pf-wi.can { border-color: #6f9a74; background: color-mix(in srgb, #6f9a74 10%, transparent); }
+.pf-wi .pf-wi-go { color: #6f9a74; font-weight: 600; }
 .pf-case-more[hidden], .pf-account[hidden] { display: none; }
 .pf-case-more { align-self: center; }
 .pf-account-b { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

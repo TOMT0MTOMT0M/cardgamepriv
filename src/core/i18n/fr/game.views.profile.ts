@@ -118,6 +118,9 @@ export const fr = {
   'pf.all': 'Toutes',
   'pf.tradeable': 'Échangeables',
   'pf.refT': 'Invite un ami',
+  'pf.theirWishes': 'Ses envies',
+  'pf.wishCan': { one: 'tu en as {n} en double', other: 'tu en as {n} en double' },
+  'pf.wishOffer': 'Proposer',
   'pf.refS': '{n} boosters pour toi quand il a ouvert ses {k} premiers',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);
