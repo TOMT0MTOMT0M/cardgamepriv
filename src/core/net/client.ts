@@ -1393,7 +1393,7 @@ class GameNetClient {
   public async toggleWish(cardId: string) {
     return await this.client!.mutation(api.users.toggleWish, { sessionToken: this.requireToken(), cardId });
   }
-  /** Récompense de la série de connexion (jour 7). */
+  /** Récompense de la série de connexion (pièces des jours 1 à 6, boosters du jour 7). */
   public async claimStreak() {
     return await this.client!.mutation(api.users.claimStreak, { sessionToken: this.requireToken() });
   }

@@ -442,7 +442,8 @@ export function createOnlineBackend(): GameBackend {
       listeners.forEach((fn) => fn(state));
     },
     async claimStreak() {
-      return (await net.claimStreak()).reward;
+      const r = await net.claimStreak();
+      return { packs: r.reward, coins: (r as { coins?: number }).coins ?? 0 };
     },
     async setSubthemeCover(subthemeId, cardId) {
       state.covers = await net.setSubthemeCover(subthemeId, cardId);

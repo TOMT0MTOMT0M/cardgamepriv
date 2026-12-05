@@ -965,6 +965,10 @@ body.offline .offline-pill { opacity: 1; transform: translate(-50%, 0); }
 .st-d.now { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 .st-d.gift::after { content: '🎁'; position: absolute; top: -7px; right: -5px; font-size: 12px; }
 .st-d.gift.on { border-color: var(--gold); background: rgba(255, 255, 255, 0.14); color: var(--gold); }
+/* (05/12) cadeau du jour écrit sous le numéro : pièces (1 à 6), boosters (7) */
+.st-d { grid-template-rows: auto auto; align-content: center; gap: 1px; }
+.st-d .st-g { font: 500 9px/1 var(--mono); letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+.st-d.on .st-g { color: inherit; opacity: 0.85; }
 
 /* téléphone */
 @media (max-width: 860px) {

@@ -115,7 +115,8 @@ export default defineSchema({
     /** (refonte des échanges 11/11, convex/deals.ts) cartes PROTÉGÉES : leurs doublons ne sont jamais proposés (absent = aucune) */
     tradeProtected: v.optional(v.array(v.string())),
     /** série de connexion (src/core/streak.ts) */
-    streak: v.optional(v.object({ count: v.number(), day: v.string(), rewardedAt: v.number() })),
+    // (05/12) `coinDay` : pièces du jour réclamées ; `owed` : boosters d'un cycle fini gardés après une série cassée
+    streak: v.optional(v.object({ count: v.number(), day: v.string(), rewardedAt: v.number(), coinDay: v.optional(v.string()), owed: v.optional(v.number()) })),
     /** pochettes de sous-thème choisies à la main (vue Albums) : sous-thème → carte épinglée */
     covers: v.optional(v.record(v.string(), v.string())),
     /** cosmétiques du profil (src/core/cosmetics.ts) : bannière, cadre d'avatar, titre, badges — tout se débloque en jouant */

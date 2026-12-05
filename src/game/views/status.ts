@@ -1,7 +1,7 @@
 import { t as tr } from '../../core/i18n';
 import type { GameBackend } from '../backend';
 import type { Shell } from '../shell';
-import { STREAK_CYCLE, STREAK_REWARD, streakClaimable, streakDay, touchStreak } from '../../core/streak';
+import { STREAK_CYCLE, STREAK_DAILY, STREAK_REWARD, streakClaimable, streakCoinsDue, streakDay, streakPacksDue, touchStreak } from '../../core/streak';
 import { PITY_LIMIT, pityLeft } from '../../core/pity';
 import { CLOSE_X, busyButton, errMsg, fmtN, h, keepFocus, loginPrompt, panelHidden, panelShown, plural, toast } from '../ui';
 import { fmtCoins } from '../../core/economy';
@@ -78,12 +78,17 @@ export function createStatus(backend: GameBackend, shell: Shell) {
     const eco = backend.eco.snapshot;
     const day = streakDay(s);
     const claimable = streakClaimable(s);
-    const dots = Array.from({ length: STREAK_CYCLE }, (_, i) => `<span class="st-d${i < day ? ' on' : ''}${i === day - 1 ? ' now' : ''}${i === STREAK_CYCLE - 1 ? ' gift' : ''}"><i>${i + 1}</i></span>`).join('');
+    // (05/12) un cadeau chaque jour : pièces les jours 1 à 6, boosters le jour 7 (écrit sous chaque pastille)
+    const coinsDue = streakCoinsDue(s);
+    const packsDue = streakPacksDue(s);
+    const gift = (i: number) => (i < STREAK_CYCLE - 1 ? fmtN(STREAK_DAILY[i]) : `${STREAK_REWARD}📦`);
+    const dots = Array.from({ length: STREAK_CYCLE }, (_, i) => `<span class="st-d${i < day ? ' on' : ''}${i === day - 1 ? ' now' : ''}${i === STREAK_CYCLE - 1 ? ' gift' : ''}"><i>${i + 1}</i><small class="st-g">${gift(i)}</small></span>`).join('');
+    const dueTxt = [coinsDue ? `+${fmtCoins(coinsDue)} ${tr('st.coinsW')}` : '', packsDue ? `+${plural(packsDue, 'booster')}` : ''].filter(Boolean).join(' · ');
     pop.innerHTML = `<div class="msn-head"><b>${tr('hdr.streak')}</b><span>${tr('st.inARow', { days: plural(s.count, 'jour') })}</span>${CLOSE_X()}</div>
-      <div class="w-sec"><div class="w-h"><b>${tr('st.streak7')}</b><span>${tr('st.weekly', { n: STREAK_REWARD })}</span></div>
+      <div class="w-sec"><div class="w-h"><b>${tr('st.streak7')}</b><span>${tr('st.daily', { n: STREAK_REWARD })}</span></div>
       <div class="st-days">${dots}</div>
-      <div class="st-txt">${claimable ? `<b>${tr('st.day7')}</b> ${tr('st.waiting')}` : day === STREAK_CYCLE ? tr('st.claimedCont') : `${tr('st.day')} <b>${day}</b> ${tr('st.outOf', { n: STREAK_CYCLE })}`}</div>
-      ${claimable ? `<div class="msn-bonus ready"><span>+${STREAK_REWARD} boosters</span><button class="btn-primary st-claim">${tr('msn.claim')}</button></div>` : ''}</div>
+      <div class="st-txt">${claimable ? `<b>${tr('st.dayN', { day })}</b> ${tr('st.waiting')}` : `${tr('st.claimedToday')} · ${tr('st.day')} <b>${day}</b> ${tr('st.outOf', { n: STREAK_CYCLE })}`}</div>
+      ${claimable ? `<div class="msn-bonus ready"><span>${dueTxt}</span><button class="btn-primary st-claim">${tr('msn.claim')}</button></div>` : ''}</div>
       ${eco ? calendarHtml(eco) : ''}
       <div class="msn-foot">${tr('st.reset')}</div>`;
     pop.querySelector<HTMLButtonElement>('.w-cal')?.addEventListener('click', async (e) => {
@@ -97,9 +102,9 @@ export function createStatus(backend: GameBackend, shell: Shell) {
     });
     pop.querySelector<HTMLButtonElement>('.st-claim')?.addEventListener('click', async (e) => {
       try {
-        const n = await busyButton(e.currentTarget as HTMLElement, backend.claimStreak());
+        const r = await busyButton(e.currentTarget as HTMLElement, backend.claimStreak());
         shell.sfx.chime(4, 0.1);
-        toast(tr('st.streakToast', { packs: plural(n, 'booster') }), 'ok');
+        toast(tr('st.streakToast2', { what: [r.coins ? `+${fmtCoins(r.coins)} ${tr('st.coinsW')}` : '', r.packs ? `+${plural(r.packs, 'booster')}` : ''].filter(Boolean).join(' · ') }), 'ok');
         renderStreak();
       } catch (err) {
         toast(errMsg(err), 'err');

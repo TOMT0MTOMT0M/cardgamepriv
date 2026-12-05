@@ -14,7 +14,7 @@ import { POKEMON_151, pokemonCardId } from '../core/sets/pokemon151';
 import { rarity as rarityOf, type RarityId } from '../core/rarity';
 import { applyMissionEvent, claimMission, claimMissionBonus, currentMissions, nextMissionReset, rerollMission, type MissionEvent, type MissionsState } from '../core/missions';
 import { pityAfter, pityForces } from '../core/pity';
-import { STREAK_REWARD, claimStreak as claimStreakState, streakDay, touchStreak, type StreakState } from '../core/streak';
+import { claimStreak as claimStreakState, streakDay, touchStreak, type StreakState } from '../core/streak';
 import { OPENINGS, PROFILE_MEDIA_DEMO_MAX, bestCard, cleanCosmetics, profileMediaProblem, statsFrom, type CosmeticChoice, type OpeningId, type PlayerStats } from '../core/cosmetics';
 import { SEASON0_KEY, seasonKey } from '../core/seasons';
 import { invSummary, topThemeOf, type SeasonRecap } from '../core/seasonRecap';
@@ -1284,12 +1284,13 @@ export function createLocalBackend(): GameBackend {
       sync();
     },
     async claimStreak() {
-      const r = claimStreakState(save.streak);
+      const r = claimStreakState(touchStreak(save.streak, Date.now()) ?? save.streak);
       if (typeof r === 'string') throw new Error(r);
-      save.streak = r;
-      grant(STREAK_REWARD);
+      save.streak = r.state;
+      if (r.packs) grant(r.packs);
+      if (r.coins) eco.hooks.onStreak(r.coins, streakDay(r.state));
       sync();
-      return STREAK_REWARD;
+      return { packs: r.packs, coins: r.coins };
     },
     async setSubthemeCover(subthemeId, cardId) {
       const covers = { ...(save.covers ?? {}) };

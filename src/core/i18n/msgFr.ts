@@ -67,6 +67,7 @@ export const MSG_FR = {
   'c.defiWon': 'Défi gagné — {goal}',
   'c.shop': { one: 'Achat de {n} booster', other: 'Achat de {n} boosters' },
   'c.calendar': 'Calendrier — jour {day}',
+  'c.streak': 'Série de connexion — jour {day}',
   'c.refund': { one: '{n} carte retirée du jeu, remboursée', other: '{n} cartes retirées du jeu, remboursées' },
   'c.weekly': 'Mission de la semaine',
   'c.mission': 'Mission du jour',

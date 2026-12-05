@@ -605,8 +605,8 @@ export interface GameBackend {
   toggleWish(cardId: string): Promise<void>;
   /** (v2.1) Envies : marque / retire une famille entière (state.wishFams suit). */
   toggleWishFam(key: string): Promise<void>;
-  /** Récompense de la série de connexion (jour 7) : boosters gagnés. */
-  claimStreak(): Promise<number>;
+  /** Récompense de la série de connexion : (05/12) pièces des jours 1 à 6, boosters du jour 7. */
+  claimStreak(): Promise<{ packs: number; coins: number }>;
   /** Pochette d'un sous-thème (vue Albums) : une carte possédée, ou rien = automatique. */
   setSubthemeCover(subthemeId: string, cardId?: string): Promise<void>;
   // classeurs perso
