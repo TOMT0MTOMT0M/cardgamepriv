@@ -104,7 +104,7 @@ describe('Forge → vente', () => {
     expect(s).toHaveLength(2); // une seule par joueur, même pour plusieurs cartes
     const toCarol = s.find((x) => x.subs[0].endpoint.endsWith('carol'))!;
     const toBob = s.find((x) => x.subs[0].endpoint.endsWith('bob'))!;
-    expect(toCarol.payload).toMatchObject({ kind: 'trade', title: 'alice vend 2 cartes que tu veux', url: '#/echanges/chercher' });
+    expect(toCarol.payload).toMatchObject({ kind: 'market', title: 'alice vend 2 cartes que tu veux', url: '#/echanges/chercher' });
     expect(toBob.payload.title).toBe('alice vend une carte que tu veux');
     expect(toBob.payload.body).toMatch(/\(10 pièces\)/);
 
