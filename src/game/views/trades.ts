@@ -23,6 +23,9 @@ import { DUR, EASING } from '../../core/motion';
 import { createTradeBalance, type BalSide } from './tradeBalance';
 import { wishSales } from '../wishSales';
 import '../echanges.css';
+import { dmKey } from '../../core/chat';
+/** (05/12, Hugo) messages rapides sous un échange en cours (message privé à l'autre joueur) */
+const QUICK_MSGS = () => [tr('tr.qm1'), tr('tr.qm2'), tr('tr.qm3'), tr('tr.qm4')];
 
 /**
  * (REFONTE 11/11 — « fouillis, compliqué, fastidieux » → une seule page, trois zones ; échanges serveur : convex/deals.ts)
@@ -568,6 +571,25 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
           : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">${tr('tr.editResend')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
         r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div><div class="its">${itemsHtml(t.offered, [], true)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, lasts)}</div>${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${gaugeHtml(t.requested, t.offered, f.cls === 'warn' ? 'warn' : f.cls === 'ok' ? 'ok' : '')}${f.txt ? `<div class="fair ${f.cls}">${esc(f.txt)}</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
       } else r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tr('tr.toGive', { tag, when })}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, [], true)}</div><div class="act"><span class="muted">${tr('tr.waiting')}</span>${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('pf.cancel')}</button></div>`;
+      // (05/12, Hugo) messages rapides : partent en message privé à l'autre joueur, sans quitter l'échange
+      if (backend.chat && backend.state.user && !sealing.get(t.id)?.stamped) {
+        const other = dir === 'in' ? { id: t.fromId, name: t.fromName } : { id: t.toId, name: t.toName };
+        const qm = h('div', 'tq-msgs', QUICK_MSGS().map((m, i) => `<button class="chip tq-m" data-i="${i}">${esc(m)}</button>`).join(''));
+        qm.addEventListener('click', async (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.tq-m');
+          if (!b || b.disabled) return;
+          b.disabled = true;
+          try {
+            await backend.chat!.send(dmKey(backend.state.user!.id, other.id), { text: QUICK_MSGS()[Number(b.dataset.i)], clientId: `tq-${t.id}-${Date.now().toString(36)}` });
+            b.classList.add('sent');
+            toast(tr('tr.qmSent', { name: other.name }), 'ok');
+          } catch (err) {
+            b.disabled = false;
+            toast(errMsg(err), 'err');
+          }
+        });
+        r.append(qm);
+      }
       const act = async (fn: () => Promise<void>, ok: string, btn?: HTMLElement | null) => {
         if (r.dataset.busy || busyTrades.has(t.id)) return; // (anti double-toucher : les boutons sont aussi désactivés)
         r.dataset.busy = '1';

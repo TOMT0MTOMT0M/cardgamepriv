@@ -376,3 +376,7 @@
 .mk-cart .mk-cart-n { flex: 1; font: 500 13px var(--mono); }
 .mk-item.picked { outline: 2px solid #e0a24a; outline-offset: 2px; }
 .mk-multi-on .mk-item:not(.picked):not(.mine) { opacity: 0.8; }
+/* (05/12) messages rapides sous un échange en cours */
+.tq-msgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tq-msgs .tq-m { font-size: 11px; }
+.tq-msgs .tq-m.sent { border-color: #6f9a74; color: #6f9a74; }
