@@ -89,7 +89,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
       <input class="search mk-q" type="search" placeholder="${tr('mk.searchPh')}" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="${tr('mk.searchA')}">
       ${rarityPills()}
       ${mode === 'buy'
-        ? `<button class="chip mk-mf mk-mf-q" data-mf="missing" aria-pressed="false">${tr('mk.fMissing')}</button><button class="mk-fbtn" aria-expanded="false" aria-controls="mk-more">${tr('mk.filters')}<i class="mk-fdot" hidden></i></button>`
+        ? `<button class="chip mk-multi" aria-pressed="false">🛒 ${tr('mk.multi')}</button><button class="chip mk-mf mk-mf-q" data-mf="missing" aria-pressed="false">${tr('mk.fMissing')}</button><button class="mk-fbtn" aria-expanded="false" aria-controls="mk-more">${tr('mk.filters')}<i class="mk-fdot" hidden></i></button>`
         : `<label class="mk-sortl">${tr('mk.sort')} <select class="mk-ssort" aria-label="${tr('mk.sort')}"><option value="copies">${tr('mk.sCopies')}</option><option value="rarity">${tr('mk.sRarity')}</option><option value="name">${tr('mk.sName')}</option></select></label>`}
     </div>
     ${mode === 'buy'
@@ -102,6 +102,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     <div class="mk-aside"></div>
     <div class="mk-count"></div>
     <div class="mk-grid ${mode === 'buy' ? 'mk-g-open' : 'mk-g-pick'}"></div>
+    ${mode === 'buy' ? '<div class="mk-cart" hidden><span class="mk-cart-n"></span><button class="btn-primary mk-cart-go"></button><button class="linkish mk-cart-x"></button></div>' : ''}
     <button class="btn-ghost mk-morecards" hidden>${tr('mk.showMore')}</button>
     <div class="mk-empty muted" hidden></div>
     <div class="mk-sheet" hidden role="dialog">
@@ -224,6 +225,65 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     }
   }
 
+  // ── (05/12, Hugo) ACHAT GROUPÉ : « Acheter plusieurs », un toucher par annonce, puis « Tout acheter » (deux touchers).
+  // Les achats partent un par un au prix affiché (le serveur refuse une annonce dont le prix a changé) ; arrêt au premier refus.
+  let multi = false;
+  const cart = new Map<string, MarketItem>();
+  function syncCart() {
+    const box = el.querySelector<HTMLElement>('.mk-cart');
+    const btn = el.querySelector<HTMLElement>('.mk-multi');
+    if (!box || !btn) return;
+    btn.classList.toggle('on', multi);
+    btn.setAttribute('aria-pressed', String(multi));
+    el.classList.toggle('mk-multi-on', multi);
+    box.hidden = !multi;
+    const total = [...cart.values()].reduce((a, m) => a + m.price, 0);
+    box.querySelector('.mk-cart-n')!.textContent = cart.size ? tr('mk.cartSum', { n: cart.size, coins: fmtCoins(total) }) : tr('mk.cartPick');
+    const go = box.querySelector<HTMLButtonElement>('.mk-cart-go')!;
+    go.textContent = tr('mk.cartGo');
+    go.disabled = !cart.size;
+    box.querySelector('.mk-cart-x')!.textContent = tr('mk.cartX');
+  }
+  function setMulti(on: boolean) {
+    multi = on;
+    cart.clear();
+    el.querySelectorAll('.mk-item.picked').forEach((x) => x.classList.remove('picked'));
+    syncCart();
+  }
+  function togglePick(m: MarketItem, w: HTMLElement) {
+    if (isMine(m) || isAuction(m)) return openDeal(m);
+    if (cart.has(m.id)) cart.delete(m.id);
+    else cart.set(m.id, m);
+    w.classList.toggle('picked', cart.has(m.id));
+    haptics.pulse(6);
+    syncCart();
+  }
+  async function buyCart(b: HTMLButtonElement) {
+    const items = [...cart.values()];
+    const total = items.reduce((a, m) => a + m.price, 0);
+    const coins = backend.eco.snapshot?.coins ?? 0;
+    if (coins < total) return toast(tr('mk.short', { n: fmtCoins(total - coins) }), 'err');
+    if (!confirmTap(b, tr('mk.cartSure', { n: items.length, coins: fmtCoins(total) }))) return;
+    let got = 0;
+    b.disabled = true;
+    try {
+      for (const m of items) {
+        await backend.marketBuy(m.id, m.price);
+        got++;
+        cart.delete(m.id);
+      }
+      haptics.pulse([10, 40, 18]);
+      o.chime();
+      toast(tr('mk.cartDone', { n: got }), 'ok');
+      setMulti(false);
+    } catch (e) {
+      toast(`${got ? tr('mk.cartPartial', { n: got }) + ' ' : ''}${errMsg(e)}`, 'err');
+      syncCart();
+    } finally {
+      b.disabled = false;
+    }
+  }
+
   /** une annonce : la carte entière, puis prix · écart / vendeur · coin (enchère) */
   function item(m: MarketItem, corner: string): HTMLElement {
     const mine = isMine(m);
@@ -251,7 +311,8 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
         `<span class="mk-l1">${coin(m.price)}${gapHtml(m.rarity, m.price)}</span><span class="mk-l2"><span class="mk-seller">${mine ? tr('mk.you') : esc(m.sellerName)}</span>${flag || corner ? `<span class="mk-end">${flag}${corner ? esc(corner) : ''}</span>` : ''}</span>`,
       ),
     );
-    w.addEventListener('click', () => openDeal(m));
+    if (cart.has(m.id)) w.classList.add('picked');
+    w.addEventListener('click', () => (multi ? togglePick(m, w) : openDeal(m)));
     return w;
   }
 
@@ -405,6 +466,9 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     b.classList.toggle('on', !more.hidden);
   });
   el.querySelector('.mk-sort')?.addEventListener('change', (e) => ((sort = (e.target as HTMLSelectElement).value as Sort), render()));
+  el.querySelector('.mk-multi')?.addEventListener('click', () => setMulti(!multi));
+  el.querySelector('.mk-cart-x')?.addEventListener('click', () => setMulti(false));
+  el.querySelector<HTMLButtonElement>('.mk-cart-go')?.addEventListener('click', (e) => void buyCart(e.currentTarget as HTMLButtonElement));
   const mfQ = el.querySelector<HTMLButtonElement>('.mk-mf-q');
   if (mfQ && onlyMissing) {
     mfQ.classList.add('on');
