@@ -42,6 +42,25 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '5 déc.', title: '🤝 Échanges plus simples, connexion récompensée chaque jour', tag: 'amélioré',
+        points: [
+          '🎁 Série de connexion : un cadeau chaque jour (50 à 200 pièces du 1er au 6e jour), puis 10 boosters au 7e. Les boosters du 7e jour restent à toi tant que tu ne les as pas réclamés.',
+          '📦 Ouvrir ×10 deux fois de suite ouvre bien 10 boosters la deuxième fois (il en restait un en réserve).',
+          '🔨 Forge : les cartes que d’autres joueurs veulent peuvent partir en échange (« Proposer en échange ») et plus seulement en vente. Nouvelle option « Garder ce que les joueurs veulent » : les sélections rapides les laissent de côté, et le choix reste activé.',
+          '🪙 Prix conseillés du marché relevés (1★ 10, 2★ 30, 3★ 80, 4★ 200, 5★ 600, 6★ 2 000).',
+          '🛒 Marché : les cartes avec le plus d’étoiles en haut par défaut, et une pastille verte « Déjà à toi » sur les cartes que tu as.',
+          '🏷️ Collection : « Vendre » met plusieurs doublons en vente d’un coup au prix conseillé. Un appui long (ou clic droit) sur une carte la protège.',
+          '📈 Fiche d’une carte : ses 5 dernières ventes au marché (prix, étoiles, date).',
+          '🤝 « Pour toi » : les échanges parfaits (chacun veut la carte de l’autre) passent en tête. Sur un échange reçu, « Modifier et renvoyer », même avec un joueur qui n’est pas ton ami.',
+          '👀 Profil d’un joueur : filtre « Échangeables » sur sa collection (ses doublons qui te manquent).',
+          '⏳ Annonce d’échange : à moins de 6 h de la fin, un rappel et « Prolonger de 48 h ».',
+          '📗 Album : « Encore N cartes pour finir l’album », avec un lien vers le marché. Un album fini, c’est une petite fête et une ligne dans le fil.',
+          '🏆 Classement plus coloré, avec des flèches ▲▼ depuis hier. Les étoiles prennent la couleur de leur rareté partout.',
+          '⚡ Un profil déjà vu s’affiche tout de suite.',
+          '🖼️ 7 nouvelles images : Ecaflip, Marshall Law, Kokomi, Golden Buzzer, Étoile mystérieuse, Télécommande et Jason Grandry.',
+        ],
+      },
+      {
         date: '3 déc.', title: '🏆 Classement redessiné, roulette des abonnés', tag: 'amélioré',
         points: [
           '🎡 Abonnés : la mise gratuite du jour offre le numéro ET sa couleur. Ton numéro sort ? Les pièces du pot sont doublées.',
