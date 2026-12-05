@@ -298,6 +298,7 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
           try {
             await busyButton(b, backend.marketBuy(m.id, m.price));
             invalidatePanel(cardId);
+            haptics.pulse([10, 40, 18]);
             toast(tr('cp.got', { name: e.name }), 'ok');
             close();
           } catch (err) {

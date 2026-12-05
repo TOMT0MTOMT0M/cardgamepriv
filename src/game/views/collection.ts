@@ -2299,6 +2299,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     if (!items.length) return;
     try {
       const { listed } = await busyButton(b, backend.marketQuickSell(items));
+      haptics.pulse([8, 30, 12]);
       toast(tr('coll.sold', { n: listed }), 'ok');
       setSellMode(false);
     } catch (err) {

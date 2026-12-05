@@ -15,6 +15,7 @@ import '../casino.css'; // (V2) direction « usinage » : mêmes panneaux que l'
 
 /** (05/12) « Forge → échange » : une annonce d'échange, la plus longue durée du marché, 12 cartes au plus (convex/listings.ts) */
 const TRADE_HOURS = BOARD_HOURS[BOARD_HOURS.length - 1];
+import { haptics } from '../../core/haptics';
 const TRADE_ITEMS_MAX = 12;
 
 /**
@@ -203,6 +204,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
         ui?.grid.classList.add('flash');
         sfx();
       }
+      haptics.pulse([8, 30, 12]);
       toast([sold, r ? tr('fg.burned', { n: r.count, dups: plural(r.count, 'doublon'), coins: fmtCoins(r.coins) }) : ''].filter(Boolean).join(' · '), 'ok');
       setTimeout(() => el.isConnected && !el.closest('[hidden]') && render(), 400);
     } catch (err) {

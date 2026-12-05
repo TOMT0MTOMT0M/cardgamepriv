@@ -541,6 +541,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     const price = Math.round(Number(pin.value));
     try {
       await busyButton(q('.mk-go'), backend.marketSell(chosen.cardId, chosen.rarity, price));
+      haptics.pulse(10);
       toast(tr('mk.listed', { name: nameOf(chosen.cardId), price: fmtCoins(price) }), 'ok');
       closeSheet();
     } catch (e) {

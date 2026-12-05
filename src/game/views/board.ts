@@ -7,6 +7,7 @@ import { cardsValue, fmtCoins } from '../../core/economy';
 import { cardTile, errMsg, esc, fold, h, popLayer, pushLayer, thumbUrl, toast } from '../ui';
 import { confirmTap, guarded } from './safety';
 import { leave } from '../../core/morph';
+import { haptics } from '../../core/haptics';
 /** (05/12) moins de tant avant la fin : « Prolonger » (convex/listings.ts EXTEND_BEFORE_H) */
 const EXTEND_BEFORE_MS = 6 * 3600_000;
 
@@ -473,6 +474,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
         try {
           await backend.createListing(items, wanted, m.box.querySelector<HTMLInputElement>('.ob-note-in')!.value.trim() || undefined, hours);
           deps.chime();
+          haptics.pulse(10);
           toast(tr('bd.posted', { h: hours }), 'ok');
           m.close();
           setTab('mine');
@@ -577,6 +579,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
           try {
             await backend.acceptOffer(o.id);
             deps.chime();
+            haptics.pulse([10, 40, 18]);
             toast(tr('bd.doneWith', { name: o.fromName }), 'ok');
           } catch (err) {
             toast(errMsg(err), 'err');
@@ -679,6 +682,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
           try {
             await backend.respondCounter(mo.id, true);
             deps.chime();
+            haptics.pulse([10, 40, 18]);
             toast(tr('bd.doneWith', { name: l.userName }), 'ok');
           } catch (err) {
             toast(errMsg(err), 'err');
@@ -778,6 +782,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
       void guarded(`board-make-${l.id}`, send, async () => {
         try {
           await backend.makeOffer(l.id, give, note.value.trim() || undefined);
+          haptics.pulse(10);
           toast(tr('bd.sentTo', { name: l.userName }), 'ok');
           composing = false;
           refreshSheet();

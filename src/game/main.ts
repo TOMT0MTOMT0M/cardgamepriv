@@ -246,6 +246,18 @@ top.innerHTML = `
 // Suggestions passent dans un petit groupe à part (ordinateur) et dans le menu du profil (téléphone).
 // lien d'évitement (visible seulement au clavier) : saute l'en-tête
 top.querySelector('.skip')!.addEventListener('click', () => viewHost.focus());
+// (05/12, Hugo) toucher l'onglet de la page où l'on est déjà = retour en haut (la page, et ce qui défile dedans)
+top.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLElement>('nav a, .nav-extra a');
+  if (!a || a.getAttribute('aria-current') !== 'page') return;
+  const v = viewHost.firstElementChild as HTMLElement | null;
+  if (!v) return;
+  const scrolled = [v, ...v.querySelectorAll<HTMLElement>('*')].filter((n) => n.scrollTop > 0 && n.scrollHeight > n.clientHeight).slice(0, 4);
+  if (!scrolled.length && scrollY <= 0) return;
+  e.preventDefault();
+  for (const n of scrolled) n.scrollTo({ top: 0, behavior: 'smooth' });
+  if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 const meEl = top.querySelector<HTMLElement>('.me')!;
 const tradeBadge = top.querySelector<HTMLElement>('.badge')!;
 // cartes obtenues depuis la dernière visite de la collection : pastille dorée sur l'onglet
