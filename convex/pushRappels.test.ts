@@ -68,8 +68,9 @@ describe('heure de Paris', () => {
 describe('réglages', () => {
   test('nouveaux types actifs pour qui avait réglé ses notifications en V2 ; la liste V3 fait foi', () => {
     expect(prefsOf({})).toEqual(expect.arrayContaining(['streak', 'daily', 'trade']));
-    expect(prefsOf({ notifPrefs: ['trade'] })).toEqual(['trade', 'streak', 'daily']);
-    expect(prefsOf({ notifPrefs: ['trade', PREFS_V3] })).toEqual(['trade']);
+    // (05/12) `market` suit `trade` tant que les réglages n'ont pas été enregistrés depuis la séparation
+    expect(prefsOf({ notifPrefs: ['trade'] })).toEqual(['trade', 'streak', 'daily', 'market']);
+    expect(prefsOf({ notifPrefs: ['trade', PREFS_V3] })).toEqual(['trade', 'market']);
     // (revue 30/11) tout décoché en V2 : rien, pas même les nouveaux types
     expect(prefsOf({ notifPrefs: [] })).toEqual([]);
   });
@@ -79,10 +80,13 @@ describe('réglages', () => {
     const id = await player(t, 'ana');
     await t.mutation(api.push.setPrefs, { sessionToken: 'tok-ana', prefs: ['trade', 'daily'], full: true });
     expect((await t.run((ctx) => ctx.db.get(id)))!.notifPrefs).toEqual(['trade', 'daily', PREFS_V3]);
+    expect((await t.query(api.push.status, { sessionToken: 'tok-ana' })).prefs).toEqual(['trade', 'daily', 'market']);
+    // (05/12) réglages qui montrent « Marché » à part (`mk`) : la liste fait foi
+    await t.mutation(api.push.setPrefs, { sessionToken: 'tok-ana', prefs: ['trade', 'daily'], full: true, mk: true });
     expect((await t.query(api.push.status, { sessionToken: 'tok-ana' })).prefs).toEqual(['trade', 'daily']);
     // ancien client (sans `full`) : pas de marque, les nouveaux types restent actifs
     await t.mutation(api.push.setPrefs, { sessionToken: 'tok-ana', prefs: ['trade'] });
-    expect((await t.query(api.push.status, { sessionToken: 'tok-ana' })).prefs).toEqual(['trade', 'streak', 'daily']);
+    expect((await t.query(api.push.status, { sessionToken: 'tok-ana' })).prefs).toEqual(['trade', 'streak', 'daily', 'market']);
   });
 });
 

@@ -19,14 +19,18 @@ export const MARKET_MAX_OPEN_PLUS = 50;
 export const marketCapOf = (u: { subUntil?: number; isAdmin?: boolean } | null | undefined, now = Date.now()) =>
   subActive(u, now) || u?.isAdmin ? MARKET_MAX_OPEN_PLUS : MARKET_MAX_OPEN;
 export const MARKET_PRICE_MULT = 10;
-/** (v2.1.41, validé par Tom le 27/11) prix conseillé = 1,5× la valeur de Forge, arrondi à l'unité */
-export const MARKET_ADVISED_MULT = 1.5;
+/**
+ * (v2.1.41, validé par Tom le 27/11) prix conseillé = 1,5× la valeur de Forge ; (05/12, Hugo, v3.0.22) 2× « plus en
+ * accord avec l'économie » : boosters à 300 en boutique, presque tout part au prix conseillé, les 6★ fixées à la main
+ * se vendaient déjà ≈ 1 800 (médiane du 05/12)
+ */
+export const MARKET_ADVISED_MULT = 2;
 /** « qui veut ces cartes ? » (Forge → vente) : au plus tant de cartes différentes par question (= une fournée de la Forge) */
 export const WANTED_CARDS_MAX = 200;
 
 /** valeur de la carte (= Forge à rendement plein) : référence des étiquettes « au prix » / « +N % » et du plafond */
 export const marketSuggested = (r: RarityId | string) => CARD_VALUE[r as RarityId] ?? 0;
-/** (v2.1.41) prix conseillé à la mise en vente : 1★ 8 · 2★ 23 · 3★ 60 · 4★ 150 · 5★ 450 · 6★ 1 500 */
+/** prix conseillé à la mise en vente : 1★ 10 · 2★ 30 · 3★ 80 · 4★ 200 · 5★ 600 · 6★ 2 000 (avant le 05/12 : ×1,5) */
 export const marketAdvised = (r: RarityId | string) => Math.round(marketSuggested(r) * MARKET_ADVISED_MULT);
 /**
  * (V3, marché « façon Kyara ») écart d'un prix au PRIX DE RÉFÉRENCE = le prix conseillé (pas de prix médian côté

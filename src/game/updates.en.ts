@@ -6,6 +6,30 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '5 Dec', title: '🤝 Easier trades, market and albums, a reward for every login', tag: 'amélioré',
+        points: [
+          '🎁 Login streak: a gift every day (50 to 200 coins from day 1 to day 6), then 10 boosters on day 7. Day-7 boosters stay yours until you claim them.',
+          '📦 Opening ×10 twice in a row now opens 10 boosters the second time too (one used to stay in reserve).',
+          '🔨 Forge: cards other players want can now go up for trade (“Offer for trade”), not just for sale. New “Keep what players want” option: quick picks leave them out, and the setting stays on.',
+          '🪙 Higher advised market prices (1★ 10, 2★ 30, 3★ 80, 4★ 200, 5★ 600, 6★ 2,000).',
+          '🛒 Market: cards with the most stars come first by default, and a green “Owned” tag marks cards you already have. One-tap “My missing” filter, “Buy several” then “Buy all”, and you can change your sale’s price without taking it down.',
+          '🏷️ Collection: “Sell” lists several duplicates at once at the advised price (from an album too). Long press (or right-click) a card to protect it. “New” filter for cards since your last visit. The binder flags cards that are no longer yours.',
+          '📈 Card sheet: its last 5 market sales (price, stars, date).',
+          '🤝 “For you”: perfect matches (each wants the other’s card) come first. On a received trade, “Edit and send back”, even with a player who isn’t your friend. Declined trade: “Offer something else”. Quick messages under a trade (“OK for 2 against 1?”, “Got anything else?”), sent privately.',
+          '👀 A player’s profile: “Tradeable” filter on their collection (their duplicates you’re missing) and their wishlist, with “Offer”. Online friends at the top of the list, and “Invite a friend” on your profile.',
+          '⏳ Trade listing: under 6 h left, a reminder and “Extend by 48 h”.',
+          '📗 Album: “N more cards to finish the album”, with a link to the market, “Who has them as duplicates?” and “📌 I’m looking for this album” (shown on your profile). “Almost done” sort. Finishing an album gets a small celebration and a line in the feed.',
+          '🏆 A more colorful leaderboard, with ▲▼ arrows since yesterday, a “By theme” board (Gaming, Pop, Sport, World) and “Find them at the market” under your missing cards. Stars take their rarity’s color everywhere.',
+          '📅 A season recap at the end of every season (not just season 0).',
+          '📦 ×10 recap: new cards first, then duplicates.',
+          '🔔 Notifications: “Market” (auctions, sales, wishlist cards for sale) is set separately from “Trades”.',
+          '📶 Settings: “Data saver”, nothing is downloaded ahead of time (handy on mobile data).',
+          '☝️ Tapping the tab you’re on scrolls back to the top. Small vibrations on successful actions (Android).',
+          '⚡ A profile you’ve already seen shows up instantly.',
+          '🖼️ 7 new images: Ecaflip, Marshall Law, Kokomi, Golden Buzzer, Étoile mystérieuse, Télécommande and Jason Grandry.',
+        ],
+      },
+      {
         date: '3 Dec', title: '🏆 Leaderboard redesigned, subscriber roulette', tag: 'amélioré',
         points: [
           '🎡 Subscribers: the daily free bet gives the number AND its colour. Your number comes up? The pot’s coins are doubled.',

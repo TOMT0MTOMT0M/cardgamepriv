@@ -442,7 +442,8 @@ export function createOnlineBackend(): GameBackend {
       listeners.forEach((fn) => fn(state));
     },
     async claimStreak() {
-      return (await net.claimStreak()).reward;
+      const r = await net.claimStreak();
+      return { packs: r.reward, coins: (r as { coins?: number }).coins ?? 0 };
     },
     async setSubthemeCover(subthemeId, cardId) {
       state.covers = await net.setSubthemeCover(subthemeId, cardId);
@@ -552,6 +553,21 @@ export function createOnlineBackend(): GameBackend {
     },
     async cancelListing(id) {
       await net.call(api.listings.cancel, { listingId: id as Id<'listings'> });
+    },
+    async extendListing(id) {
+      await net.call(api.listings.extend, { listingId: id as Id<'listings'> });
+    },
+    async albumDups(cardIds) {
+      return await net.ask(api.deals.albumDups, { cardIds });
+    },
+    async setSeek(subId) {
+      await net.call(api.profiles.setSeek, { subId });
+    },
+    async marketReprice(id, price) {
+      await net.call(api.market.reprice, { id: id as Id<'market'>, price });
+    },
+    async albumDone(subId) {
+      await net.call(api.profiles.albumDone, { subId });
     },
     async makeOffer(listingId, offered, note) {
       await net.call(api.listings.offer, { listingId: listingId as Id<'listings'>, offered, note });

@@ -108,7 +108,8 @@ export const advance = internalMutation({
     // clôture avancée : la suivante s'ouvre au changement de mois (branche `!open`), sur les lignes de ce moment-là
     if (monthOver) await ctx.db.insert('seasons', { key: cur, status: 'open', startAt: now, bases: rows.map(baseOf) });
     // (30/11) saison 0 figée : le récap de chaque joueur (« Wrapped », convex/seasonRecap.ts) se calcule dans la foulée
-    if (open.key === SEASON0_KEY) await ctx.scheduler.runAfter(0, internal.seasonRecap.build, { key: open.key });
+    // (05/12, Hugo) puis à CHAQUE clôture de saison : récap de la saison qui vient de finir
+    await ctx.scheduler.runAfter(0, internal.seasonRecap.build, { key: open.key });
     return { action: 'closed' as const, key: open.key, next: monthOver ? cur : null, rewarded: results.length };
   },
 });

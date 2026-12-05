@@ -2,7 +2,7 @@ import { errText } from '../../core/errors';
 import { onUniqueTitles, utag } from '../uniqueTitle';
 import '../../core/i18n/fr/game.views.profile'; // (textes de ce module, version anglaise)
 import { locale, t as tr } from '../../core/i18n';
-import { type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
+import { cardKey, lockedCards, type ActivityItem, type GameBackend, type PlayerCard, type Profile } from '../backend';
 import { challengeHref, createFriendsView, friendBtn } from './friends';
 import { soundOn, soundVolume, type Shell } from '../shell';
 import { haptics } from '../../core/haptics';
@@ -11,7 +11,7 @@ import { padOn, setPadOn, setSilentOn, silentOn } from '../../core/soundPrefs';
 import { lang, setLang } from '../lang';
 import type { ViewerScene } from '../scenes/viewer';
 import { dropFlight, liftCard, returnCard } from '../sharedFlight';
-import { catalogEntry, PUBLIC_CARD_COUNT } from '../../core/sets/themes';
+import { catalogEntry, PUBLIC_CARD_COUNT, subthemeById } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import { nameStyle, posStyle } from '../cosmeticArt';
 import { ACCENTS, BACKGROUNDS, BADGES, BANNERS, FRAMES, PROFILE_FX, TITLE_STYLES, VITRINES, accentColor, profileFxOf, accordOf, backgroundOf, bannerColor, vitrineOf, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX, PROFILE_MEDIA_TYPES, TITLES, badgeOf, bannerOf, frameOf, profileMediaProblem, statsFrom, titleOf, unlockedIds, type Cosmetic, type PlayerStats, type ProfileMediaKind } from '../../core/cosmetics';
@@ -27,11 +27,13 @@ import { notifPanel } from '../notif';
 import { offlinePanel } from '../offline';
 import { visibleAchievements, visibleAchievementsDone } from '../../core/economy';
 import '../../core/i18n/fr/game.views.atelier'; // (« Accord … » sous les badges)
-import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { busyButton, cardTile, errMsg, esc, fmtN, fmtPct, h, navigate, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
 import { moreButton, replayButton, reportAct } from './cardMore';
 import { dmKey } from '../../core/chat';
 import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
+import { REFERRAL } from '../../core/referral';
+import { saveDataPref, setSaveDataPref } from '../../core/saveData';
 
 /**
  * PROFIL (refonte complète, retours du 3 nov.) — le mien (avatar de l'en-tête) ou celui d'un ami.
@@ -125,6 +127,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
         <div class="pf-keys"></div>
       </div>
       <div class="pf-pane p-collection" hidden>
+        <div class="pf-sec pf-wish" hidden></div>
         <div class="pf-binders"></div>
         <div class="pf-nobinder muted" hidden></div>
         <div class="pf-sec pf-all-sec"><div class="pf-sec-t"><h2>${tr('pf.wholeColl')}</h2><span class="pf-count pf-all-n"></span></div>
@@ -166,11 +169,19 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const vInfo = q('.v-info');
 
   let who = '';
+  /** (05/12) envies des autres joueurs, lues une fois par visite (renderWishes) */
+  const wishCache = new Map<string, string[]>();
   /** la page est à l'écran (entre `enter` et `leave`) */
   let shown = false;
   let prof: Profile | null = null;
   let cards: PlayerCard[] = [];
   let token = 0;
+  /**
+   * (05/12, Hugo : « 1 à 2 s de latence en arrivant sur le profil ») dernier profil reçu par joueur, en mémoire : un
+   * profil déjà vu s'affiche tout de suite, la lecture fraîche suit et ne redessine que si quelque chose a changé.
+   * Aucun appel de plus au serveur (le même qu'avant, mais plus attendu).
+   */
+  const seen = new Map<string, { prof: Profile | null; cards: PlayerCard[]; sig: string }>();
   let open = false;
   let tab: Tab = 'tableau';
   let activity: ActivityItem[] | null = null;
@@ -210,6 +221,7 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     for (const t of ['tableau', 'collection', 'amis', 'activite', 'reglages'] as Tab[]) q(`.p-${t}`).hidden = t !== tab;
     syncFriends();
     if (tab === 'collection' && allStale) renderAllCards();
+    if (tab === 'collection') void renderWishes();
     requestAnimationFrame(markTabsOvf);
     // barre d'onglets défilante (360 px) : l'onglet choisi reste visible
     const on = el.querySelector<HTMLElement>('.pf-tabs button.on');
@@ -293,10 +305,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // (20/11) titre(s) unique(s) du joueur (« world first », uniqueTitle.ts) : juste sous le pseudo
     const uTags = utag(prof?.id ?? (me ? backend.state.user?.id : undefined));
     const badges = (cos.badges ?? []).map((id) => badgeOf(id)).filter((b): b is Cosmetic => !!b);
+    // (05/12) « Je cherche » : du serveur ; sur mon profil, repli sur le choix gardé sur cet appareil
+    const seekId = prof?.seekSub ?? (me ? (() => { try { return localStorage.getItem('bebou.seek') || undefined; } catch { return undefined; } })() : undefined);
     // en-tête compact (retours live 02) : pseudo, puis titre + badges sur UNE ligne, puis devise · « depuis » sur une ligne
     head.innerHTML = `${avaRing(fr, ava, acc ? accordFx(acc.matter) : '')}</div>
       <div class="pf-id">
         <h1${nameStyle(cos.nameColor)}>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
+        ${seekId && subthemeById(seekId) ? `<div class="pf-seek">📌 ${tr('pf.seeks', { album: esc(subthemeById(seekId)!.label) })}</div>` : ''}
         ${title || badges.length ? `<div class="pf-tline">${title ? titleHtml(title.label, cos.titleStyle) : ''}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge" title="${esc(b.label)} · ${esc(b.how)}" aria-label="${esc(b.label)}">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>` : ''}
         ${acc ? `<div class="pf-accord" title="${esc(tr(`at.d.${acc.matter}` as MsgKey))}">${icon('link', 13)}<span>${tr('at.accordOn', { name: tr(`at.m.${acc.matter}` as MsgKey) })}</span></div>` : ''}
         <div class="pf-meta"><span class="pf-bio">${prof?.bio ? `« ${esc(prof.bio)} »` : me ? '<i>' + tr('pf.noInfo') + '</i>' : ''}</span>${prof?.joinedAt ? `<span class="pf-since" title="${tr('pf.since', { date: fmtDate(prof.joinedAt) })}">depuis ${fmtMonth(prof.joinedAt)}</span>` : ''}</div>
@@ -578,7 +593,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     }
     // notifications, hors connexion : les fiches d'origine
     sec(tr('pf.set.notifs')).append(notifPanel(backend));
-    sec(tr('pf.set.offline')).append(offlinePanel(backend));
+    const off = sec(tr('pf.set.offline'));
+    // (05/12, Hugo) économie de données : rien ne se précharge d'avance (src/core/saveData.ts)
+    const sv = sw(off, tr('pf.saveData'), saveDataPref(), tr('pf.saveDataT'), tr('pf.saveDataD'));
+    sv.b.addEventListener('click', () => {
+      setSaveDataPref(!saveDataPref());
+      sv.set(saveDataPref());
+    });
+    off.append(offlinePanel(backend));
     // compte : déconnexion (ou remise à zéro de la démo), avec confirmation
     const ac = sec(tr('pf.account'));
     const demo = backend.state.mode === 'demo';
@@ -625,6 +647,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       (ach
         ? `<${isMe() ? 'a href="#/succes"' : 'div'} class="pf-key k-ach"><span class="pf-k-l">${tr('pf.achievements')}</span><b class="pf-k-v">${ach.done}<small>/${ach.total}</small></b><span class="pf-k-s">${isMe() ? tr('pf.seeAch') : tr('pf.unlockedW')}</span><i class="pf-k-bar"><i style="width:${barPct(ach.done, ach.total)}%"></i></i></${isMe() ? 'a' : 'div'}>`
         : '');
+    // (05/12, Hugo) parrainage plus visible : sur MON profil, sous les chiffres clés, un lien vers l'onglet Amis
+    const refEl = keysEl.parentElement?.querySelector<HTMLElement>(':scope > .pf-ref');
+    if (isMe() && backend.state.user && !refEl) {
+      const a = h('a', 'pf-ref', `🎁 <b>${tr('pf.refT')}</b><span>${tr('pf.refS', { n: REFERRAL.packs, k: REFERRAL.packsToPay })}</span><i aria-hidden="true">›</i>`);
+      a.setAttribute('href', '#/profil/amis');
+      keysEl.after(a);
+    } else if (!isMe()) refEl?.remove();
   }
 
 
@@ -738,21 +767,66 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const ALL_STEP = 60;
   let allShown = ALL_STEP;
   let allR = '';
+  /** (05/12, Hugo) profil d'un autre joueur : seulement ses doublons qui me manquent (« Échangeables ») */
+  let onlyTradeable = false;
   const allQ = q<HTMLInputElement>('.pf-all-q');
   const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // (audit 12/11, S14 / M-07) la grille « Toute la collection » (tri complet + 60 tuiles) n'est construite que si son
   // onglet est affiché ; sinon elle est marquée à refaire et se construit à l'ouverture de l'onglet
   let allStale = false;
+  /**
+   * (05/12, Hugo) profil d'un autre joueur, onglet Collection (pas à l'arrivée) : SES ENVIES, celles dont j'ai un doublon
+   * libre d'abord, avec « Proposer » (le composeur s'ouvre avec lui et ma carte déjà dans « Je donne »).
+   * Une lecture ponctuelle par joueur et par visite de la page.
+   */
+  async function renderWishes() {
+    const box = q('.pf-wish');
+    const uid = who;
+    if (isMe() || !uid || !backend.state.user) return void (box.hidden = true);
+    let ids = wishCache.get(uid);
+    if (!ids) {
+      try {
+        ids = await backend.friendWishlist(uid);
+      } catch {
+        ids = [];
+      }
+      wishCache.set(uid, ids);
+    }
+    if (uid !== who) return;
+    const locked = lockedCards(backend.state);
+    const prot = new Set(backend.state.tradeProtected);
+    const mineFree = (id: string) => {
+      const c = backend.state.collection.find((x) => x.cardId === id && x.count > 1);
+      return c && !prot.has(id) ? { c, free: c.count - 1 - (locked.get(cardKey(c)) ?? 0) } : null;
+    };
+    const rows = ids.map((id) => ({ id, e: catalogEntry(id), m: mineFree(id) })).filter((x) => x.e && x.e.rarity !== 'secret');
+    rows.sort((a, b) => Number((b.m?.free ?? 0) > 0) - Number((a.m?.free ?? 0) > 0));
+    box.hidden = !rows.length;
+    if (!rows.length) return;
+    const can = rows.filter((x) => (x.m?.free ?? 0) > 0).length;
+    box.innerHTML = `<div class="pf-sec-t"><h2>♥ ${tr('pf.theirWishes')}</h2><span class="pf-count">${can ? tr('pf.wishCan', { n: can }) : fmtN(rows.length)}</span></div><div class="pf-wl">${rows
+      .slice(0, 30)
+      .map((x) => `<span class="pf-wi${(x.m?.free ?? 0) > 0 ? ' can' : ''}" style="--rc:${rarity(x.e!.rarity).hex}"><b>${esc(x.e!.name)}</b> ${starsHtml(x.e!.rarity)}${(x.m?.free ?? 0) > 0 ? `<button class="linkish pf-wi-go" data-c="${esc(`${x.m!.c.cardId}:${x.m!.c.rarity}`)}">${tr('pf.wishOffer')}</button>` : ''}</span>`)
+      .join('')}</div>`;
+    box.querySelectorAll<HTMLButtonElement>('.pf-wi-go').forEach((b) =>
+      b.addEventListener('click', () => {
+        sessionStorage.setItem('bebou.tradeWith', who);
+        sessionStorage.setItem('bebou.tradeGive', b.dataset.c!);
+        navigate('#/echanges/composer');
+      }),
+    );
+  }
   function renderAllCards() {
     if (tab !== 'collection') return void (allStale = true);
     allStale = false;
     const owned = ownedOf();
     const rEl = q('.pf-all-r');
     const ranks = [...new Set(owned.map((c) => c.rarity))].sort((a, b) => rarity(b).rank - rarity(a).rank);
-    rEl.innerHTML = `<button class="chip${allR ? '' : ' on'}" data-r="">${tr('pf.all')}</button>${ranks.map((r) => `<button class="chip${allR === r ? ' on' : ''}" data-r="${r}" style="--rc:${rarity(r).hex}">${starsHtml(r)}</button>`).join('')}`;
+    rEl.innerHTML = `${isMe() ? '' : `<button class="chip pf-trd${onlyTradeable ? ' on' : ''}" data-trd="1" style="--rc:#6f9a74" aria-pressed="${onlyTradeable}">🤝 ${tr('pf.tradeable')}</button>`}<button class="chip${allR ? '' : ' on'}" data-r="">${tr('pf.all')}</button>${ranks.map((r) => `<button class="chip${allR === r ? ' on' : ''}" data-r="${r}" style="--rc:${rarity(r).hex}">${starsHtml(r)}</button>`).join('')}`;
     const needle = fold(allQ.value.trim());
+    const mineIds = onlyTradeable && !isMe() ? new Set(backend.state.collection.map((c) => c.cardId)) : null;
     const list = owned
-      .filter((c) => (!allR || c.rarity === allR) && (!needle || fold(catalogEntry(c.cardId)?.name ?? '').includes(needle)))
+      .filter((c) => (!mineIds || (c.count > 1 && !mineIds.has(c.cardId))) && (!allR || c.rarity === allR) && (!needle || fold(catalogEntry(c.cardId)?.name ?? '').includes(needle)))
       .sort((a, b) => rarity(b.rarity).rank - rarity(a.rarity).rank || (catalogEntry(a.cardId)?.name ?? '').localeCompare(catalogEntry(b.cardId)?.name ?? '', locale()));
     q('.pf-all-n').textContent = `${fmtN(list.length)} carte${list.length > 1 ? 's' : ''}`;
     const g = q('.pf-all');
@@ -766,6 +840,11 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     q('.pf-all-more').hidden = list.length <= allShown;
   }
   q('.pf-all-r').addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-trd]')) {
+      onlyTradeable = !onlyTradeable;
+      allShown = ALL_STEP;
+      return renderAllCards();
+    }
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-r]');
     if (!b) return;
     allR = b.dataset.r ?? '';
@@ -878,9 +957,18 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     atelier?.close();
     activity = null;
     const me = backend.state.user;
-    prof = isMe() && me ? { id: me.id, name: me.name, avatarUrl: me.avatarUrl, showcase: [], packsOpened: me.totalPacksOpened } : null;
-    cards = [];
-    el.classList.add('loading');
+    const key = isMe() ? 'me' : id;
+    const had = seen.get(key);
+    if (had) {
+      // (05/12) déjà vu : affiché sans attendre le réseau
+      prof = had.prof;
+      cards = isMe() ? backend.state.collection : had.cards;
+      el.classList.remove('loading');
+    } else {
+      prof = isMe() && me ? { id: me.id, name: me.name, avatarUrl: me.avatarUrl, showcase: [], packsOpened: me.totalPacksOpened } : null;
+      cards = [];
+      el.classList.add('loading');
+    }
     renderAll();
     try {
       // (audit 12/11, A4-02) profil d'un ami : une seule lecture de sa collection côté serveur (avant : deux)
@@ -888,6 +976,15 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       if (my !== token) return;
       if (p) prof = p;
       cards = c;
+      // signature : le profil + la taille de la collection (un ami dont rien n'a bougé : aucun nouveau rendu)
+      const s = `${JSON.stringify(p)}|${c.length}|${c.reduce((a, x) => a + x.count, 0)}`;
+      const same = !!had && s === had.sig;
+      seen.set(key, { prof, cards: isMe() ? [] : c, sig: s });
+      if (same) {
+        openCosmIfAsked();
+        if (tab === 'activite') void loadActivity();
+        return;
+      }
     } catch (e) {
       if (my === token) toast(errMsg(e), 'err');
     }

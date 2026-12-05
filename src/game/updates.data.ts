@@ -42,6 +42,30 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '5 déc.', title: '🤝 Échanges, marché et albums plus simples, connexion récompensée chaque jour', tag: 'amélioré',
+        points: [
+          '🎁 Série de connexion : un cadeau chaque jour (50 à 200 pièces du 1er au 6e jour), puis 10 boosters au 7e. Les boosters du 7e jour restent à toi tant que tu ne les as pas réclamés.',
+          '📦 Ouvrir ×10 deux fois de suite ouvre bien 10 boosters la deuxième fois (il en restait un en réserve).',
+          '🔨 Forge : les cartes que d’autres joueurs veulent peuvent partir en échange (« Proposer en échange ») et plus seulement en vente. Nouvelle option « Garder ce que les joueurs veulent » : les sélections rapides les laissent de côté, et le choix reste activé.',
+          '🪙 Prix conseillés du marché relevés (1★ 10, 2★ 30, 3★ 80, 4★ 200, 5★ 600, 6★ 2 000).',
+          '🛒 Marché : les cartes avec le plus d’étoiles en haut par défaut, et une pastille verte « Déjà à toi » sur les cartes que tu as. Filtre « Mes manquantes » en un toucher, « Acheter plusieurs » puis « Tout acheter », et tu peux changer le prix de ta vente sans la retirer.',
+          '🏷️ Collection : « Vendre » met plusieurs doublons en vente d’un coup au prix conseillé (aussi depuis un album). Un appui long (ou clic droit) sur une carte la protège. Filtre « Nouvelles » pour les cartes arrivées depuis ta dernière visite. Le classeur signale les cartes qui ne sont plus à toi.',
+          '📈 Fiche d’une carte : ses 5 dernières ventes au marché (prix, étoiles, date).',
+          '🤝 « Pour toi » : les échanges parfaits (chacun veut la carte de l’autre) passent en tête. Sur un échange reçu, « Modifier et renvoyer », même avec un joueur qui n’est pas ton ami. Échange refusé : « Proposer autre chose ». Messages rapides sous un échange (« Ok pour 2 contre 1 ? », « Tu as autre chose ? »), envoyés en privé.',
+          '👀 Profil d’un joueur : filtre « Échangeables » sur sa collection (ses doublons qui te manquent) et ses envies, avec « Proposer ». Amis en ligne en haut de la liste, et « Invite un ami » sur ton profil.',
+          '⏳ Annonce d’échange : à moins de 6 h de la fin, un rappel et « Prolonger de 48 h ».',
+          '📗 Album : « Encore N cartes pour finir l’album », avec un lien vers le marché, « Qui les a en double ? » et « 📌 Je cherche cet album » (affiché sur ton profil). Tri « Presque finis ». Un album fini, c’est une petite fête et une ligne dans le fil.',
+          '🏆 Classement plus coloré, avec des flèches ▲▼ depuis hier, un classement « Par thème » (Gaming, Pop, Sport, Monde) et « Les trouver au marché » sous tes cartes manquantes. Les étoiles prennent la couleur de leur rareté partout.',
+          '📅 Un récap de saison à chaque fin de saison (plus seulement la saison 0).',
+          '📦 Récap ×10 : les nouvelles cartes d’abord, puis les doublons.',
+          '🔔 Notifications : « Marché » (enchères, ventes, envies en vente) se règle à part des « Échanges ».',
+          '📶 Paramètres : « Économie de données », rien ne se télécharge d’avance (utile en 4G).',
+          '☝️ Toucher l’onglet où tu es remonte en haut. Petites vibrations sur les actions réussies (Android).',
+          '⚡ Un profil déjà vu s’affiche tout de suite.',
+          '🖼️ 7 nouvelles images : Ecaflip, Marshall Law, Kokomi, Golden Buzzer, Étoile mystérieuse, Télécommande et Jason Grandry.',
+        ],
+      },
+      {
         date: '3 déc.', title: '🏆 Classement redessiné, roulette des abonnés', tag: 'amélioré',
         points: [
           '🎡 Abonnés : la mise gratuite du jour offre le numéro ET sa couleur. Ton numéro sort ? Les pièces du pot sont doublées.',

@@ -18,6 +18,7 @@ import type { Doc } from './_generated/dataModel';
 import { artPath, catalogEntry, cardFamily, hasArt } from '../src/core/sets/themes';
 import { proposalImage } from './adminDash';
 import { starsOf } from './imageAgentLib';
+import { missionDay } from '../src/core/parisTime';
 
 const SITE = () => (process.env.PUBLIC_SITE_URL ?? 'https://cardgamepriv.pages.dev').trim().replace(/\/+$/, '');
 const DAY = 86_400_000;
@@ -106,7 +107,7 @@ export const memoire = internalQuery({
 /** gestes de la fiche du MP, depuis le lanceur : l'index R2 est republié tout de suite quand il le faut */
 export const botAction = internalAction({
   args: {
-    action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier'), v.literal('oublier')),
+    action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier'), v.literal('oublier'), v.literal('cestbon')),
     fixId: v.optional(v.string()),
     jobId: v.optional(v.string()),
     lessonId: v.optional(v.string()),
@@ -133,6 +134,8 @@ export const drops = internalQuery({
       .withIndex('by_creation_time', (q) => q.gt('_creationTime', Date.now() - DROP_DAYS * DAY))
       .order('desc')
       .take(400);
+    // (05/12, Hugo) cartes au design validé : plus jamais dans la liste, même tirées à nouveau
+    const okIds = new Set((await ctx.db.query('designOk').take(3000)).map((d) => d.cardId));
     const open = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).take(300);
     const fixes = new Map<string, { id: string; image: string; validatedAt: number; validatedBy: string; by: string }>();
     for (const f of open) {
@@ -141,7 +144,8 @@ export const drops = internalQuery({
       fixes.set(f.cardId, { id: f._id as string, image, validatedAt: f.validatedAt ?? 0, validatedBy: f.validatedBy ?? '', by: f.byName });
     }
     const out = [];
-    for (const d of rows)
+    for (const d of rows) {
+      if (okIds.has(d.cardId)) continue;
       out.push({
         id: d._id as string,
         at: d.createdAt,
@@ -154,7 +158,21 @@ export const drops = internalQuery({
         shot: d.storageId ? ((await ctx.storage.getUrl(d.storageId)) ?? '') : '',
         fix: fixes.get(d.cardId) ?? null,
       });
+    }
     return { now: Date.now(), drops: out };
+  },
+});
+
+/** (05/12, Hugo) « Design validé » : la carte sort pour de bon de la liste des 6★ tirés (`ok: false` l'y remet) */
+export const designOk = internalMutation({
+  args: { cardId: v.string(), ok: v.boolean(), by: v.string() },
+  handler: async (ctx, { cardId, ok, by }) => {
+    const e = catalogEntry(cardId);
+    if (!e) throw new ConvexError('Carte inconnue.');
+    const row = await ctx.db.query('designOk').withIndex('by_card', (q) => q.eq('cardId', cardId)).first();
+    if (ok && !row) await ctx.db.insert('designOk', { cardId, by: by.slice(0, 40), at: Date.now() });
+    if (!ok && row) await ctx.db.delete(row._id);
+    return ok ? `${e.name} : design validé, elle ne revient plus dans la liste.` : `${e.name} : remise dans la liste.`;
   },
 });
 
@@ -194,5 +212,61 @@ export const valider = internalMutation({
     const name = catalogEntry(f.cardId)?.name ?? f.cardId;
     await ctx.db.patch(f._id, ok ? { validatedAt: Date.now(), validatedBy: by.slice(0, 40), updatedAt: Date.now() } : { validatedAt: undefined, validatedBy: undefined, updatedAt: Date.now() });
     return ok ? `${name} : image validée, elle part au prochain patch.` : `${name} : validation retirée.`;
+  },
+});
+
+/**
+ * (05/12, Hugo) LANCEUR › Admin › Économie : pièces créées et détruites par jour (7 jours, heure de Paris) et par
+ * motif, pièces en circulation, ventes du marché (nombre, prix moyen par étoiles). Lu seulement quand la sous-page est
+ * ouverte (toutes les 10 min au plus) : ≈ quelques milliers de petites lignes `coinTx`, une cinquantaine de joueurs.
+ */
+const ECO_DAYS = 7;
+const ECO_CAP = 25_000;
+export const economie = internalQuery({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now();
+    const since = now - ECO_DAYS * DAY;
+    const txs = await ctx.db
+      .query('coinTx')
+      .withIndex('by_creation_time', (q) => q.gt('_creationTime', since))
+      .take(ECO_CAP);
+    const jours = new Map<string, { jour: string; cree: number; detruit: number; motifs: Record<string, number> }>();
+    const motifs: Record<string, number> = {};
+    for (const t of txs) {
+      const j = missionDay(t.createdAt);
+      let d = jours.get(j);
+      if (!d) jours.set(j, (d = { jour: j, cree: 0, detruit: 0, motifs: {} }));
+      if (t.amount > 0) d.cree += t.amount;
+      else d.detruit -= t.amount;
+      d.motifs[t.reason] = (d.motifs[t.reason] ?? 0) + t.amount;
+      motifs[t.reason] = (motifs[t.reason] ?? 0) + t.amount;
+    }
+    const users = await ctx.db.query('users').collect();
+    const soldes = users.filter((u) => !u.bannedAt).map((u) => u.coins ?? 0).sort((a, b) => b - a);
+    const circulation = soldes.reduce((a, b) => a + b, 0);
+    // ventes conclues : annonces créées depuis 3 semaines au plus (une annonce dure moins), vendues dans la fenêtre
+    const annonces = await ctx.db
+      .query('market')
+      .withIndex('by_creation_time', (q) => q.gt('_creationTime', since - 14 * DAY))
+      .take(5000);
+    const ventes: Record<string, { n: number; total: number }> = {};
+    for (const m of annonces) {
+      if (m.status !== 'sold' || (m.resolvedAt ?? 0) < since) continue;
+      const v = (ventes[m.rarity] ??= { n: 0, total: 0 });
+      v.n++;
+      v.total += m.price;
+    }
+    return {
+      now,
+      tronque: txs.length >= ECO_CAP,
+      jours: [...jours.values()].sort((a, b) => (a.jour < b.jour ? 1 : -1)),
+      motifs,
+      circulation,
+      joueurs: soldes.length,
+      mediane: soldes.length ? soldes[Math.floor(soldes.length / 2)] : 0,
+      top5: soldes.slice(0, 5).reduce((a, b) => a + b, 0),
+      ventes: Object.entries(ventes).map(([rarity, v]) => ({ rarity, n: v.n, moyenne: Math.round(v.total / v.n) })),
+    };
   },
 });

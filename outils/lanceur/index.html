@@ -256,6 +256,26 @@
   .filtres { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .filtres .champ { width: 260px; }
   .djour + .djour { margin-top: 22px; }
+  .eco-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .eco-chiffres b { display: block; font-size: 22px; }
+  .eco-chiffres small, .eco-motifs small { color: var(--encre-2); }
+  .eco-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .eco-t th, .eco-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+  .eco-b { display: inline-block; height: 6px; vertical-align: middle; margin-left: 6px; border-radius: 3px; max-width: 160px; }
+  .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .af-liste { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .af-l { text-align: left; white-space: normal; font-size: 13px; }
+  .rev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .rev-c { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--plan-2); }
+  .rev-c img, .rev-vide { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: calc(var(--r) - 2px); background: #0003; }
+  .rev-vide { display: grid; place-items: center; font-size: 11px; color: var(--encre-3); }
+  .rev-c b { font-size: 12px; word-break: break-all; }
+  .rev-c small { color: var(--encre-3); font-size: 11px; }
+  .rev-c.ok { border-color: color-mix(in srgb, var(--vert) 50%, var(--trait)); }
+  .rev-c.refaire { border-color: color-mix(in srgb, var(--ambre) 60%, var(--trait)); }
+  .rev-b { display: flex; gap: 6px; }
+  .rev-b .bouton { padding: 4px 8px; }
+  .rev-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 12px; }
   .djour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
   .djour h2::first-letter { text-transform: uppercase; }
   .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -366,6 +386,8 @@
     <div class="sous">
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
+      <button data-sous="revoir" aria-pressed="false">🖼 À revoir <span class="cpt" id="c-revoir"></span></button>
+      <button data-sous="eco" aria-pressed="false">📈 Économie</button>
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
 
@@ -409,6 +431,23 @@
         </div>
       </div>
       <div id="drops-liste"><div class="vide">Lecture de la base des joueurs…</div></div>
+    </div>
+
+    <div class="apage" id="a-revoir">
+      <div class="bloc">
+        <div class="filtres">
+          <button class="bouton actif" data-frev="avoir">À voir</button>
+          <button class="bouton" data-frev="refaire">À refaire</button>
+          <button class="bouton" data-frev="ok">Bonnes</button>
+          <span class="sourd" id="rev-total" style="margin-left:auto"></span>
+        </div>
+      </div>
+      <div class="bloc" id="rev-refaire-bloc" hidden><div class="titre">À refaire <small>ids à donner à Claude (ou au réparateur)</small></div><div class="rev-ids" id="rev-ids"></div><button class="bouton" id="rev-copier">Copier la liste</button></div>
+      <div class="rev-grille" id="rev-liste"><div class="vide">Lecture du journal…</div></div>
+    </div>
+
+    <div class="apage" id="a-eco">
+      <div class="bloc"><div class="titre">Pièces sur 7 jours <small>créées (gains) et détruites (dépenses) par jour, heure de Paris — relu toutes les 10 min au plus</small></div><div id="eco-corps"><div class="vide">Lecture de la base des joueurs…</div></div></div>
     </div>
 
     <div class="apage" id="a-outils">
@@ -713,6 +752,8 @@ function ficheBot(j, mode) {
   else if (j.status !== 'attente' && j.status !== 'encours') gestes.push(geste('relancer', '↻ Relancer', '', j));
   // (02/12, Hugo) le bot n'y arrive pas, ou son image ne plaît pas : image choisie à la main (lien ou photo) → prochain patch
   if (gestes.length) gestes.push(`<button class="bouton" data-main="${esc(j.id)}">✍ Réparer à la main</button>`);
+  // (05/12, Hugo) la carte va bien (telle quelle, ou déjà réparée à la main) : la fiche est rangée, rien ne change en jeu
+  if (mode === 'decider') gestes.unshift(geste('cestbon', '👍 C’est bon', 'oui', j));
   const main = admin?.manuels?.data?.[j.cardId];
   const avisBot = prop ? j.fix.rationale : j.fix?.rationale || j.note;
   return `<div class="fiche${mode === 'decider' ? ' urgent' : ''}">
@@ -790,6 +831,57 @@ function jourDe(t) {
   const ecart = Math.round((j(auj) - j(d)) / 86400000);
   return ecart === 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : jourLong(t);
 }
+// (05/12, Hugo) À revoir : images ré-illustrées depuis 7 jours (journal local), 👍 ou ↩ à refaire
+let revoir = null, filtreRev = 'avoir';
+async function lireRevoir() {
+  try { const r = await fetch('/api/revoir', { headers: { 'x-jeton': K } }); if (r.ok) revoir = await r.json(); } catch {}
+  rendreRevoir();
+}
+function rendreRevoir() {
+  if (!revoir) return;
+  const tout = revoir.liste;
+  const avoir = tout.filter((x) => !x.statut), refaire = tout.filter((x) => x.statut === 'refaire');
+  $('c-revoir').textContent = avoir.length ? String(avoir.length) : '';
+  const liste = filtreRev === 'avoir' ? avoir : tout.filter((x) => x.statut === filtreRev);
+  $('rev-total').textContent = `${avoir.length} à voir · ${refaire.length} à refaire · ${tout.length} images sur ${revoir.jours} jours`;
+  $('rev-refaire-bloc').hidden = !refaire.length;
+  poser('rev-ids', refaire.map((x) => `<code>${esc(x.id)}</code>`).join(' '));
+  poser('rev-liste', liste.length ? liste.slice(0, 300).map((x) => `<div class="rev-c${x.statut ? ' ' + x.statut : ''}" data-rev="${esc(x.id)}">${x.img ? `<img loading="lazy" alt="" src="/api/img?p=${encodeURIComponent(x.img)}&k=${encodeURIComponent(K)}">` : '<span class="rev-vide">image absente du PC</span>'}<b>${esc(court(x.id, 38))}</b><small>${ilya(x.t, true)}${x.par ? ` · ${esc(x.par)}` : ''}</small><span class="rev-b"><button class="bouton" data-revs="ok" title="Bonne">👍</button><button class="bouton" data-revs="refaire" title="À refaire">↩</button>${x.statut ? '<button class="bouton" data-revs="" title="Remettre à voir">✕</button>' : ''}</span></div>`).join('') : '<div class="vide">Rien ici.</div>');
+}
+async function noterRevue(id, statut) {
+  const x = revoir?.liste.find((y) => y.id === id);
+  if (x) { x.statut = statut; rendreRevoir(); }
+  try {
+    const r = await fetch('/api/revoir', { method: 'POST', headers: { 'x-jeton': K, 'content-type': 'application/json' }, body: JSON.stringify({ id, statut }) });
+    if (!r.ok) { avis('Non enregistré', (await r.json()).erreur || '', 'ambre'); lireRevoir(); }
+  } catch { avis('Non enregistré', 'Lanceur injoignable.', 'ambre'); }
+}
+
+// (05/12, Hugo) tableau de l'économie : pièces créées / détruites par jour, motifs, circulation, prix moyens du marché
+const nb = (x) => Math.round(x).toLocaleString('fr-FR');
+const ETOILES = { common: '1★', uncommon: '2★', rare: '3★', epic: '4★', legendary: '5★', mythic: '6★', secret: 'Bébou' };
+function rendreEco() {
+  const v = admin.eco;
+  if (!v) return;
+  const d = v.data;
+  if (!d) return poser('eco-corps', `<div class="vide">${v.erreur ? `<span class="echec">Lecture impossible</span> — ${esc(v.erreur)}${/economie/.test(v.erreur) ? ' (la fonction arrive avec le patch v3.0.22)' : ''}` : 'Lecture de la base des joueurs…'}</div>`);
+  const max = Math.max(1, ...d.jours.map((j) => Math.max(j.cree, j.detruit)));
+  const barre = (x, c) => `<span class="eco-b" style="width:${(x / max) * 100}%;background:var(--${c})"></span>`;
+  const motifs = Object.entries(d.motifs).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const cree = d.jours.reduce((a, j) => a + j.cree, 0), detruit = d.jours.reduce((a, j) => a + j.detruit, 0);
+  poser('eco-corps', `<div class="eco-chiffres">
+      <div><b>${nb(d.circulation)}</b><small>pièces en circulation · ${d.joueurs} joueurs</small></div>
+      <div><b>${nb(d.mediane)}</b><small>solde médian</small></div>
+      <div><b>${d.circulation ? Math.round((d.top5 / d.circulation) * 100) : 0} %</b><small>détenu par les 5 plus riches</small></div>
+      <div><b style="color:${cree >= detruit ? 'var(--ambre)' : 'var(--vert)'}">${cree >= detruit ? '+' : '−'}${nb(Math.abs(cree - detruit))}</b><small>solde net sur 7 jours (créées − détruites)</small></div>
+    </div>
+    <table class="eco-t"><thead><tr><th>Jour</th><th>Créées</th><th>Détruites</th><th>Net</th></tr></thead><tbody>${d.jours.map((j) => `<tr><td>${esc(j.jour)}</td><td>${nb(j.cree)} ${barre(j.cree, 'vert')}</td><td>${nb(j.detruit)} ${barre(j.detruit, 'rouge')}</td><td>${j.cree - j.detruit >= 0 ? '+' : '−'}${nb(Math.abs(j.cree - j.detruit))}</td></tr>`).join('')}</tbody></table>
+    ${d.tronque ? '<p class="sourd">Fenêtre tronquée (trop de lignes) : les jours les plus anciens sont incomplets.</p>' : ''}
+    <div class="titre" style="margin-top:18px">Par motif <small>sur 7 jours ; positif = créé, négatif = détruit</small></div>
+    <div class="eco-motifs">${motifs.map(([m, x]) => `<span><b>${esc(m)}</b> ${x >= 0 ? '+' : '−'}${nb(Math.abs(x))}</span>`).join('') || '<span class="sourd">Rien sur 7 jours.</span>'}</div>
+    <div class="titre" style="margin-top:18px">Marché <small>ventes conclues sur 7 jours, prix moyen</small></div>
+    <div class="eco-motifs">${d.ventes.length ? d.ventes.sort((a, b) => Object.keys(ETOILES).indexOf(a.rarity) - Object.keys(ETOILES).indexOf(b.rarity)).map((x) => `<span><b>${ETOILES[x.rarity] || esc(x.rarity)}</b> ${x.n} vente${x.n > 1 ? 's' : ''} · ${nb(x.moyenne)} pièces</span>`).join('') : '<span class="sourd">Aucune vente sur 7 jours.</span>'}</div>`);
+}
 function rendreDrops() {
   const v = admin.drops;
   const tous = v.data?.drops || [];
@@ -819,6 +911,23 @@ function cible() {
   const duBot = j.fix && ['active', 'confirmee', 'validee'].includes(j.fix.state) ? j.fix.after : '';
   return { job: true, src: 'manuels', cardId: j.cardId, name: j.name, family: j.family, stars: j.stars, art: duBot || j.art, duBot: !!duBot, reporters: j.reporters, at: j.at, fix: admin.manuels?.data?.[j.cardId] || null };
 }
+/**
+ * (05/12, Hugo) FICHE UNIFIÉE : tout ce qu'on sait de la carte du tiroir, d'où qu'on l'ouvre — passages du réparateur
+ * (avec les signalements des joueurs), tirages 6★, image posée à la main, revue dans « À revoir ». Un toucher ouvre la
+ * fiche correspondante. Données déjà lues (le tiroir ouvert fait lire réparateur et tirages, cf. lireAdmin).
+ */
+function ailleursHtml(d) {
+  const jobs = (admin?.bot?.data?.jobs || []).filter((j) => j.cardId === d.cardId && !(d.job && ouverte === 'job:' + j.id));
+  const tirs = (admin?.drops?.data?.drops || []).filter((x) => x.cardId === d.cardId && x.id !== ouverte);
+  const rev = revoir?.liste.find((x) => x.id === d.cardId);
+  const lignes = [
+    ...jobs.map((j) => { const [t, c] = etiquette(j); return `<button class="bouton af-l" data-main="${esc(j.id)}">🤖 Réparateur · <span class="etiq ${c}">${esc(t)}</span> · ${j.reporters} signalement${j.reporters > 1 ? 's' : ''} · ${ilya(j.at, true)}</button>`; }),
+    ...tirs.map((x) => `<button class="bouton af-l" data-drop="${esc(x.id)}">⭐ Tirée par ${esc(x.player)} · n° ${x.mint} · ${ilya(x.at, true)}</button>`),
+    ...(rev ? [`<span class="af-l sourd">🖼 Ré-illustrée ${ilya(rev.t, true)} · ${rev.statut === 'ok' ? '👍 bonne' : rev.statut === 'refaire' ? '↩ à refaire' : 'pas encore revue'}</span>`] : []),
+    ...(!d.job && admin?.manuels?.data?.[d.cardId] ? ['<span class="af-l sourd">✋ Une image posée à la main attend</span>'] : []),
+  ];
+  return lignes.length ? `<details class="plus af" open><summary>Cette carte ailleurs (${lignes.length})</summary><div class="af-liste">${lignes.join('')}</div></details>` : '';
+}
 function rendreTiroir() {
   const t = $('tiroir');
   const d = cible();
@@ -826,6 +935,10 @@ function rendreTiroir() {
   if (!d) return;
   const image = apercus[d.cardId]?.url || d.fix?.image || '';
   const valide = d.fix?.validatedAt && !apercus[d.cardId];
+  // (05/12, Hugo : « je reste bloqué sur l'Ecaflip ») une autre carte : le tiroir est redessiné même si le champ du
+  // lien a gardé le curseur ou un texte (avant : poserSaufSaisie le laissait sur la carte précédente)
+  const cle = `${d.src}:${d.id || d.cardId}`;
+  if (t.dataset.carte !== cle) { t.dataset.carte = cle; vus.tiroir = ''; t.querySelectorAll('input').forEach((i) => { i.value = ''; i.blur(); }); }
   poserSaufSaisie('tiroir', `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
       <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span>${d.job
@@ -834,11 +947,13 @@ function rendreTiroir() {
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
     <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? (valide ? 'Validée' : 'Proposée : à valider') : 'Nouvelle image'}</figcaption></figure></div>
+    ${ailleursHtml(d)}
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
     ${d.fix && !apercus[d.cardId] ? (valide
       ? `<div class="valide"><span>✅ Validée par ${esc(d.fix.validatedBy || '?')} : elle part au prochain patch.</span><button class="bouton" data-valider="${esc(d.fix.id)}" data-ok="0">Retirer la validation</button></div>`
       : `<button class="bouton oui gros" data-valider="${esc(d.fix.id)}" data-ok="1">✅ Valider : elle part au prochain patch</button>`) : ''}
     ${apercus[d.cardId] ? '<div class="vide">Image reçue : relecture de la base pour la valider…</div>' : ''}
+    ${!d.job ? `<button class="bouton oui" data-design="${esc(d.cardId)}" title="Le dessin est bon : la carte ne revient plus dans les 6★ tirés, même tirée à nouveau">✓ Design validé : ne plus la montrer</button>` : ''}
     <div class="titre" style="margin:6px 0 0">Changer l'image</div>
     <form class="gestes" id="f-lien"><input class="champ" id="lien-img" placeholder="Colle le lien d’une image (clic droit → Copier l’adresse de l’image)"><button class="bouton gros">Envoyer le lien</button></form>
     <div class="depot" id="depot">Glisse une photo ici<button class="bouton" data-choisir="1">ou choisis un fichier</button><input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden></div>
@@ -866,10 +981,12 @@ function recue(d, j) {
 
 async function lireAdmin() {
   const vue = pageAdminVue();
-  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : [];
+  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : sousPage === 'eco' ? ['eco'] : [];
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
+  // (05/12) fiche unifiée : tiroir ouvert → réparateur et tirages lus aussi (leurs délais de cache habituels)
+  if (vue && ouverte) for (const n of ['bot', 'drops']) if (!voir.includes(n)) voir.push(n);
   let vieux = false;
   try {
     const r = await fetch(`/api/admin?voir=${voir.join(',')}&force=${force.join(',')}`, { headers: { 'x-jeton': K } });
@@ -893,6 +1010,7 @@ async function lireAdmin() {
   if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
   rendreBot();
   rendreDrops();
+  rendreEco();
   const im = admin.images;
   $('adm-url').textContent = admin.liens.admin;
   const n = im.liste ? im.liste.length : 0;
@@ -923,7 +1041,19 @@ document.addEventListener('click', async (ev) => {
     document.querySelectorAll('[data-sous]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll('.apage').forEach((p) => p.classList.toggle('vue', p.id === 'a-' + sousPage));
     try { localStorage.setItem('sousAdmin', sousPage); } catch {}
+    if (sousPage === 'revoir') lireRevoir();
     return lireAdmin();
+  }
+  if (b.dataset.frev) {
+    filtreRev = b.dataset.frev;
+    document.querySelectorAll('[data-frev]').forEach((x) => x.classList.toggle('actif', x === b));
+    return rendreRevoir();
+  }
+  if (b.dataset.revs !== undefined && b.closest('[data-rev]')) return noterRevue(b.closest('[data-rev]').dataset.rev, b.dataset.revs);
+  if (b.id === 'rev-copier') {
+    const ids = (revoir?.liste || []).filter((x) => x.statut === 'refaire').map((x) => x.id).join('\n');
+    try { await navigator.clipboard.writeText(ids); avis('Copié', `${ids.split('\n').filter(Boolean).length} ids`, 'vert'); } catch { avis('Copie impossible', '', 'ambre'); }
+    return;
   }
   if (b.dataset.fdrops) {
     filtreDrops = b.dataset.fdrops;
@@ -948,6 +1078,14 @@ document.addEventListener('click', async (ev) => {
     if (!confirm('Retirer cette leçon de la mémoire du bot ?')) return;
     const r = await agirR('bot', { action: 'oublier', lessonId: b.dataset.lecon });
     if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('memoire'); setTimeout(lireAdmin, 300); }
+    return;
+  }
+  // (05/12, Hugo) design validé : la carte sort pour de bon de la liste des 6★ tirés
+  if (b.dataset.design) {
+    b.disabled = true;
+    const r = await agirR('design-ok', { cardId: b.dataset.design, ok: true });
+    b.disabled = false;
+    if (r) { avis(r.msg || 'Fait', '', 'vert'); ouverte = null; rendreTiroir(); forcer.add('drops'); setTimeout(lireAdmin, 300); }
     return;
   }
   if (b.dataset.valider) {
@@ -1018,7 +1156,7 @@ document.addEventListener('submit', async (ev) => {
   avis('Téléchargement de l’image…', d.name);
   const r = await agirR('image-lien', { cardId: d.cardId, url: champ.value.trim() });
   bouton.disabled = false;
-  if (r) { champ.value = ''; recue(d, r); }
+  if (r) { champ.value = ''; champ.blur(); recue(d, r); }
 });
 document.addEventListener('change', (ev) => { if (ev.target.id === 'fichier') envoyerPhoto(ev.target.files?.[0]); });
 for (const type of ['dragover', 'dragenter']) document.addEventListener(type, (ev) => { const z = ev.target.closest?.('#depot'); if (z) { ev.preventDefault(); z.classList.add('survol'); } });

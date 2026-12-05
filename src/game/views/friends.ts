@@ -335,7 +335,8 @@ export function createFriendsView(backend: GameBackend, shell: Shell): FriendsVi
       inSec.hidden = outSec.hidden = true;
       return;
     }
-    fill(mainSec, s.friends.map((f) => friendRow(f, now)), tr('am.none'));
+    // (05/12, Hugo) en ligne d'abord, puis du plus récemment vu au plus ancien
+    fill(mainSec, [...s.friends].sort((a, b) => Number(isOnline(b, now)) - Number(isOnline(a, now)) || b.lastSeenAt - a.lastSeenAt).map((f) => friendRow(f, now)), tr('am.none'));
     fill(inSec, s.incoming.map((r) => reqRow(r, 'in')), tr('am.noReq'));
     fill(outSec, s.outgoing.map((r) => reqRow(r, 'out')), '');
     inSec.classList.toggle('has', s.incoming.length > 0);

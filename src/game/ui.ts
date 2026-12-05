@@ -43,7 +43,8 @@ export function starsHtml(r: RarityId): string {
   const rr = rarity(r);
   if (rr.secret) return `<span class="stars secret">${tr('rarity.secretStamp')}</span>`;
   const n = rr.rank + 1;
-  return `<span class="stars">${'★'.repeat(n)}<i>${'★'.repeat(6 - n)}</i></span>`;
+  // (05/12, Hugo) pastilles de rareté colorées partout : la couleur de l'étoile (information), arc-en-ciel pour 6★
+  return `<span class="stars r-${r}" style="--rc:${rr.hex}">${'★'.repeat(n)}<i>${'★'.repeat(6 - n)}</i></span>`;
 }
 
 /** 2020 → « 2 020 » (espace insécable : l'espace fine n'existe pas dans la police des titres). */

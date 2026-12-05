@@ -1332,7 +1332,7 @@ class GameNetClient {
   }
   public async pushSetPrefs(prefs: string[]) {
     // (V3) `full` : ces réglages montrent tous les types, la liste fait foi pour les nouveaux (convex/push.ts, PREFS_V3)
-    await this.client!.mutation(api.push.setPrefs, { sessionToken: this.requireToken(), prefs: prefs as never, full: true });
+    await this.client!.mutation(api.push.setPrefs, { sessionToken: this.requireToken(), prefs: prefs as never, full: true, mk: true });
   }
   public async pushTest() {
     return await this.client!.mutation(api.push.sendTest, { sessionToken: this.requireToken() });
@@ -1393,7 +1393,7 @@ class GameNetClient {
   public async toggleWish(cardId: string) {
     return await this.client!.mutation(api.users.toggleWish, { sessionToken: this.requireToken(), cardId });
   }
-  /** Récompense de la série de connexion (jour 7). */
+  /** Récompense de la série de connexion (pièces des jours 1 à 6, boosters du jour 7). */
   public async claimStreak() {
     return await this.client!.mutation(api.users.claimStreak, { sessionToken: this.requireToken() });
   }

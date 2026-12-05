@@ -588,6 +588,11 @@ export function createLocalEco(host: LocalEcoHost) {
       emit();
       return c;
     },
+    /** (05/12) pièces de la série de connexion (jours 1 à 6) */
+    onStreak(amount: number, day: number) {
+      coins(amount, 'streak', fm('c.streak', { day }), true);
+      emit();
+    },
   };
   return { backend, hooks };
 }

@@ -3,6 +3,9 @@ import { addFr } from '../../i18n';
 
 export const fr = {
   'ut.tip': 'Titre unique · premier à compléter {set}',
+  // (05/12) src/game/albumParty.ts : album fini
+  'ap.kicker': 'Album terminé',
+  'ap.sub': 'Toutes les cartes sont à toi · annoncé dans le fil',
   'ut.kicker': 'Titre unique',
   'ut.wonFirst': 'Premier du club',
   'ut.wonSet': '{set} · {n}/{n}',

@@ -106,6 +106,9 @@ export const fr = {
   'pf.set.volume': 'Volume',
   'pf.set.notifs': 'Notifications',
   'pf.set.offline': 'Hors connexion',
+  'pf.saveData': 'Économie de données',
+  'pf.saveDataD': ' · rien en avance',
+  'pf.saveDataT': 'Rien ne se télécharge d’avance (pages, illustrations, musiques) : chaque image se charge quand elle s’affiche. Utile en 4G.',
   'pf.customizeNew': 'Personnaliser{x}',
   'pf.info': 'Informations',
   'pf.replace': 'Remplacer',
@@ -116,5 +119,12 @@ export const fr = {
   'pf.sumColor': 'Couleur {name}',
   'pf.before': 'Avant',
   'pf.all': 'Toutes',
+  'pf.tradeable': 'Échangeables',
+  'pf.refT': 'Invite un ami',
+  'pf.seeks': 'Cherche : <b>{album}</b>',
+  'pf.theirWishes': 'Ses envies',
+  'pf.wishCan': { one: 'tu en as {n} en double', other: 'tu en as {n} en double' },
+  'pf.wishOffer': 'Proposer',
+  'pf.refS': '{n} boosters pour toi quand il a ouvert ses {k} premiers',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

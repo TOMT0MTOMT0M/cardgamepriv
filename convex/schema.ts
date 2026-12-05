@@ -94,6 +94,8 @@ export default defineSchema({
     notifFullKey: v.optional(v.string()),
     /** petite devise affichée sur le profil */
     bio: v.optional(v.string()),
+    /** (05/12, Hugo) « Je cherche » : UN album (sous-thème) affiché sur le profil */
+    seekSub: v.optional(v.string()),
     /** pity 6★ : boosters d'affilée sans Mythique (src/core/pity.ts) — absent = 0 */
     pityCount: v.optional(v.number()),
     /**
@@ -115,7 +117,8 @@ export default defineSchema({
     /** (refonte des échanges 11/11, convex/deals.ts) cartes PROTÉGÉES : leurs doublons ne sont jamais proposés (absent = aucune) */
     tradeProtected: v.optional(v.array(v.string())),
     /** série de connexion (src/core/streak.ts) */
-    streak: v.optional(v.object({ count: v.number(), day: v.string(), rewardedAt: v.number() })),
+    // (05/12) `coinDay` : pièces du jour réclamées ; `owed` : boosters d'un cycle fini gardés après une série cassée
+    streak: v.optional(v.object({ count: v.number(), day: v.string(), rewardedAt: v.number(), coinDay: v.optional(v.string()), owed: v.optional(v.number()) })),
     /** pochettes de sous-thème choisies à la main (vue Albums) : sous-thème → carte épinglée */
     covers: v.optional(v.record(v.string(), v.string())),
     /** cosmétiques du profil (src/core/cosmetics.ts) : bannière, cadre d'avatar, titre, badges — tout se débloque en jouant */
@@ -463,6 +466,9 @@ export default defineSchema({
   /**
    * Real-time global activity feed (Rare+ pulls, Mythics, trades, new friends).
    */
+  /** (05/12, Hugo) albums finis : une ligne par joueur et album, pour n'annoncer la fin d'un album qu'une fois dans le fil */
+  albumsDone: defineTable({ userId: v.id('users'), subId: v.string(), at: v.number() }).index('by_user_sub', ['userId', 'subId']),
+
   activityFeed: defineTable({
     userId: v.id('users'),
     displayName: v.string(),
@@ -1107,6 +1113,16 @@ export default defineSchema({
   })
     .index('by_status', ['status', 'updatedAt'])
     .index('by_card', ['cardId']),
+
+  /**
+   * (05/12, Hugo) « Design validé » dans le lanceur (Admin › 6★ tirés) : le dessin de la carte est bon, elle ne revient
+   * plus dans la liste des tirages à retoucher, même tirée à nouveau. Une ligne par carte (quelques centaines au plus).
+   */
+  designOk: defineTable({
+    cardId: v.string(),
+    by: v.string(),
+    at: v.number(),
+  }).index('by_card', ['cardId']),
 
   /** (V2, 10/11) notes internes de l'équipe sur un joueur (dashboard admin) — jamais visibles du joueur. */
   playerNotes: defineTable({

@@ -2,6 +2,7 @@ import { ensureCardImages } from '../core/art';
 import { cardById } from '../core/cardData';
 import { catalogEntry, type CatalogEntry } from '../core/sets/themes';
 import { thumbUrl } from './ui';
+import { saveData } from '../core/saveData';
 
 /**
  * Préchargement des images.
@@ -58,10 +59,6 @@ const RANK: Record<string, number> = { common: 0, uncommon: 1, rare: 2, epic: 3,
 /** au plus une page de la vue Cartes (collection.ts : 60 par page) */
 const OWNED_CAP = 60;
 /** économie de données activée, ou réseau 2G : on ne précharge rien d'avance (le chargement paresseux suffit) */
-function saveData(): boolean {
-  const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !!c?.saveData || /2g/.test(c?.effectiveType ?? '');
-}
 
 /**
  * Miniatures des cartes possédées, en priorité — mais seulement ce qui sera affiché bientôt (audit PERF2-04) : la

@@ -36,7 +36,7 @@ import { clearGod, playGodIntro } from '../godPack';
 import { spreadSeries } from '../series';
 import { ADVENT_DAYS, adventDay, adventReward, adventWaiting } from '../../core/avent';
 import { missionsReady } from '../../core/missions';
-import { STREAK_REWARD, streakClaimable, touchStreak } from '../../core/streak';
+import { streakPacksDue, touchStreak } from '../../core/streak';
 
 /** Indications adaptées à l'appareil : « Touche » au doigt, « Clique » à la souris. */
 const TOUCH = isTouch();
@@ -1959,7 +1959,8 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     if (doors.length) out.push({ id: 'advent', text: tr('shop.wayAdvent', { n: doors.length }), act: () => (back(), go('evenement')) });
     const ready = missionsReady(backend.state.missions);
     if (ready) out.push({ id: 'msn', text: tr('shop.wayMissions', { n: ready }), act: header('.msn-btn') });
-    if (streakClaimable(touchStreak(u.streak, Date.now()) ?? u.streak)) out.push({ id: 'streak', text: tr('shop.wayStreak', { n: STREAK_REWARD }), act: header('.st-btn') });
+    const due = streakPacksDue(touchStreak(u.streak, Date.now()) ?? u.streak);
+    if (due) out.push({ id: 'streak', text: tr('shop.wayStreak', { n: due }), act: header('.st-btn') });
     if (eco && !eco.calendar.claimed && eco.calendar.reward.packs > 0) out.push({ id: 'cal', text: tr('shop.wayCal', { n: eco.calendar.reward.packs }), act: header('.st-btn') });
     if (eco && eco.packShop.left > 0 && eco.coins >= eco.packShop.price) out.push({ id: 'buy', text: tr('shop.wayBuy', { n: fmtN(eco.packShop.price) }), act: () => (back(), sheet.open(selected)) });
     const todo = backend.state.missions?.list.filter((m) => !m.claimed && m.progress < m.target).length ?? 0;
@@ -2038,7 +2039,11 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     });
     if (grid) {
       const cards = summary.querySelector<HTMLElement>('.sum-cards')!;
-      for (const [k, c] of sorted.entries()) {
+      // (05/12, Hugo) les NOUVELLES d'abord, puis les doublons (chaque groupe des plus étoilées aux moins), avec un intertitre
+      const grouped = [...sorted.filter((c) => c.isNew), ...sorted.filter((c) => !c.isNew)];
+      const split = fresh > 0 && dups > 0;
+      for (const [k, c] of grouped.entries()) {
+        if (split && (k === 0 || k === fresh)) cards.append(h('h4', 'sum-sec', k === 0 ? tr('shop.secNew', { n: fresh }) : tr('shop.secDup', { n: dups })));
         const tile = cardTile(c.cardId, c.rarity, { mini: true, label: c.isNew ? tr('shop.newCaps') : undefined });
         tile.style.setProperty('--i', String(k)); // arrivée en cascade
         tile.addEventListener('click', () => void viewCard(c));

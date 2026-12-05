@@ -19,6 +19,8 @@ export const KIND_LABELS = (): Array<[string, string, string]> => [
   ['streak', t('notif.k.streak'), t('notif.k.streakD')],
   ['daily', t('notif.k.daily'), t('notif.k.dailyD')],
   ['trade', t('nav.trades.label'), t('notif.k.tradeD')],
+  // (05/12, Hugo) ventes et enchères à part des échanges
+  ['market', t('notif.k.market'), t('notif.k.marketD')],
   ['friend', t('nav.friends.aria'), t('notif.k.friendD')],
   ['referral', t('notif.k.referral'), t('notif.k.referralD')],
   ['game', t('notif.k.games'), t('notif.k.gamesD')],

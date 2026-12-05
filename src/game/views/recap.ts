@@ -5,6 +5,7 @@ import { RECAP } from '../../core/motion';
 import type { RecapCard, SeasonRecap } from '../../core/seasonRecap';
 import { cardTile, esc, fmtN, h, popLayer, pushLayer } from '../ui';
 import { preloadArt } from '../preload';
+import { SEASON0_KEY, seasonLabel, seasonNo } from '../../core/seasons';
 
 /**
  * (30/11, demande de Tom) RÉCAP DE LA SAISON 0 — façon « Wrapped » : des diapos plein écran qui défilent seules
@@ -29,7 +30,7 @@ function slides(d: SeasonRecap): Slide[] {
   const out: Slide[] = [];
   out.push({
     cls: 'rc-intro',
-    html: `<p class="rc-k">${tr('rc.kicker')}</p><h2 class="rc-big">${tr('rc.season0')}</h2><p class="rc-l">${tr('rc.hello', { name: esc(d.name) })}</p><p class="rc-s">${tr('rc.dates')}</p>`,
+    html: `<p class="rc-k">${tr('rc.kicker')}</p><h2 class="rc-big">${tr('rc.season0', { n: seasonNo(d.key) })}</h2><p class="rc-l">${tr('rc.hello', { name: esc(d.name) })}</p><p class="rc-s">${d.key === SEASON0_KEY ? tr('rc.dates') : esc(seasonLabel(d.key))}</p>`,
   });
   out.push({
     cls: 'rc-packs',
@@ -51,7 +52,7 @@ function slides(d: SeasonRecap): Slide[] {
   out.push({
     cls: 'rc-six',
     html: `<p class="rc-k">${tr('rc.sixK')}</p>${n(d.sixes)}<p class="rc-l">${tr('rc.sixL', { n: d.sixes })}</p>${
-      d.sixes ? `<div class="rc-grid"></div>${d.sixes > d.sixCards.length ? `<p class="rc-s">${tr('rc.more', { n: d.sixes - d.sixCards.length })}</p>` : ''}` : `<p class="rc-s">${tr('rc.sixNone')}</p>`
+      d.sixes ? `<div class="rc-grid"></div>${d.sixes > d.sixCards.length ? `<p class="rc-s">${tr('rc.more', { n: d.sixes - d.sixCards.length })}</p>` : ''}` : `<p class="rc-s">${tr('rc.sixNone', { n: seasonNo(d.key) + 1 })}</p>`
     }${d.fives || d.secrets ? `<p class="rc-s">${[d.fives ? tr('rc.fives', { n: d.fives }) : '', d.secrets ? tr('rc.secrets', { n: d.secrets }) : ''].filter(Boolean).join(' · ')}</p>` : ''}`,
     cards: d.sixes ? { el: '.rc-grid', list: d.sixCards } : undefined,
   });
@@ -65,22 +66,22 @@ function slides(d: SeasonRecap): Slide[] {
   out.push({
     cls: 'rc-rank',
     html: d.rank
-      ? `<p class="rc-k">${tr('rc.rankK')}</p><b class="rc-num rc-ord">${ordinal(d.rank)}</b><p class="rc-l">${tr('rc.rankL', { n: d.ranked })}</p><p class="rc-s">${tr('rc.gained', { n: d.gained })}</p>${
+      ? `<p class="rc-k">${tr('rc.rankK', { n: seasonNo(d.key) })}</p><b class="rc-num rc-ord">${ordinal(d.rank)}</b><p class="rc-l">${tr('rc.rankL', { n: d.ranked })}</p><p class="rc-s">${tr('rc.gained', { n: d.gained })}</p>${
           d.god ? `<p class="rc-s rc-gift">${tr('rc.god')}</p>` : d.reward ? `<p class="rc-s rc-gift">${tr('rc.reward', { n: d.reward })}</p>` : ''
         }`
-      : `<p class="rc-k">${tr('rc.rankK')}</p><p class="rc-l">${tr('rc.unranked')}</p>`,
+      : `<p class="rc-k">${tr('rc.rankK', { n: seasonNo(d.key) })}</p><p class="rc-l">${tr('rc.unranked')}</p>`,
   });
   const cell = (k: string, v: string) => `<div class="rc-cell"><b>${v}</b><span>${k}</span></div>`;
   out.push({
     cls: 'rc-sum',
-    html: `<p class="rc-k">${tr('rc.sumK')}</p><h2 class="rc-name">${esc(d.name)}</h2><div class="rc-cells">${[
+    html: `<p class="rc-k">${tr('rc.sumK', { n: seasonNo(d.key) })}</p><h2 class="rc-name">${esc(d.name)}</h2><div class="rc-cells">${[
       cell(tr('rc.cRank'), d.rank ? ordinal(d.rank) : '—'),
       cell(tr('rc.cPacks'), fmtN(d.packs)),
       cell(tr('rc.cDays'), fmtN(d.days)),
       cell(tr('rc.cSix'), fmtN(d.sixes)),
       cell(tr('rc.cCards'), fmtN(d.uniques)),
       cell(tr('rc.cTrades'), fmtN(d.trades)),
-    ].join('')}</div><p class="rc-s">${tr('rc.next')}</p><div class="rc-btns"><button class="btn-ghost rc-again">${tr('rc.again')}</button><button class="btn-primary rc-done">${tr('rc.close')}</button></div>`,
+    ].join('')}</div><p class="rc-s">${tr('rc.next', { n: seasonNo(d.key) + 1 })}</p><div class="rc-btns"><button class="btn-ghost rc-again">${tr('rc.again')}</button><button class="btn-primary rc-done">${tr('rc.close')}</button></div>`,
   });
   return out;
 }
@@ -95,7 +96,7 @@ export function openRecap(d: SeasonRecap, onClose?: () => void): void {
   const el = h('div', 'rc');
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', tr('rc.title'));
+  el.setAttribute('aria-label', tr('rc.title', { n: seasonNo(d.key) }));
   el.style.setProperty('--rc-diapo', `${RECAP.diapo}ms`);
   el.innerHTML = `<div class="rc-bars">${list.map(() => '<i><i></i></i>').join('')}</div><button class="rc-x" aria-label="${tr('rc.close')}">✕</button><div class="rc-stage"></div>`;
   const stage = el.querySelector<HTMLElement>('.rc-stage')!;

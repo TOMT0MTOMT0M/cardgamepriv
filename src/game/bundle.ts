@@ -1,5 +1,6 @@
 import { BUILD_ID } from '../core/canal';
 import { siteUrl } from '../core/siteRoot';
+import { saveData } from '../core/saveData';
 
 /**
  * LE JEU INSTALLÉ SUR L'APPAREIL (V2 fluidité, lot 1) — comme le téléchargement de premier lancement d'un jeu mobile.
@@ -99,7 +100,7 @@ async function run(busy: () => boolean) {
 
   // économie de données / 2G : le socle seulement ; stockage presque plein : pas les médias lourds
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; type?: string } }).connection;
-  let maxTier = conn?.saveData || /2g/.test(conn?.effectiveType ?? '') ? 0 : 2;
+  let maxTier = saveData() ? 0 : 2;
   // (audit perf 28/11, n°5) données mobiles : pas les 31 Mo de musiques et d'effets (palier 2) d'office. Les musiques se
   // chargent à l'écoute (le service worker les range à ce moment) ; le palier 2 est complété à un lancement en Wi-Fi
   // (`todo` ne retient que ce qui manque), ou d'un geste par « Tout télécharger » (downloadBundle ignore ce plafond).
