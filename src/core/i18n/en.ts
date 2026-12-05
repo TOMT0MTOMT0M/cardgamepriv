@@ -659,6 +659,8 @@ export const en: Dict = {
   'fg.sellStays': 'A card that does not sell stays on sale: you can take it back whenever you like.',
   'fg.sellGo': 'Put up for sale',
   'fg.tradeGo': 'Offer for trade',
+  'fg.keepWanted': 'Keep what players want',
+  'fg.keepWantedT': 'Quick picks leave out duplicates another player has on their wishlist (🤝). This setting stays on.',
   'fg.traded': { one: '{n} card offered for trade ({h} h)', other: '{n} cards offered for trade ({h} h)' },
   'fg.sellAll': 'Forge everything anyway{x}',
   'fg.sellBack': 'Cancel',

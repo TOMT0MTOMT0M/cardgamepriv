@@ -582,6 +582,8 @@ export const fr = {
   'fg.sellStays': 'Une carte pas vendue reste en vente : tu peux la retirer quand tu veux.',
   'fg.sellGo': 'Mettre en vente',
   'fg.tradeGo': 'Proposer en échange',
+  'fg.keepWanted': 'Garder ce que les joueurs veulent',
+  'fg.keepWantedT': 'Les sélections rapides laissent de côté les doublons qu’un autre joueur a dans ses envies (🤝). Le choix reste activé.',
   'fg.traded': { one: '{n} carte proposée en échange ({h} h)', other: '{n} cartes proposées en échange ({h} h)' },
   'fg.sellAll': 'Tout forger quand même{x}',
   'fg.sellBack': 'Annuler',
