@@ -118,6 +118,8 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   let cQuery = '';
   /** (v2.0.7) vue Cartes : seulement mes doublons */
   let cDups = false;
+  /** (05/12, Hugo) vue Cartes : seulement les nouvelles depuis la dernière visite */
+  let cNew = false;
   /** album (sous-thème) ouvert */
   let subId: string | null = null;
   /**
@@ -252,6 +254,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       <div class="seg cb-theme" aria-label="${tr('coll.theme')}"></div>
       <div class="starf cb-stars"></div>
       <button class="chip cb-dups" aria-pressed="false" title="${tr('coll.dupsT')}">${tr('coll.dups')}</button>
+      <button class="chip cb-new" aria-pressed="false" hidden></button>
       <button class="chip cb-sell" aria-pressed="false" title="${tr('coll.sellModeT')}">🏷 ${tr('coll.sellMode')}</button>
       <div class="seg cb-sort" aria-label="${tr('coll.sort')}"><button data-s="rarity">${tr('coll.rarity')}</button><button data-s="date">Date</button><button data-s="alpha">A → Z</button><button data-s="album">${tr('coll.byAlbum')}</button></div>
       ${densSeg()}
@@ -759,6 +762,16 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     }
     el.querySelectorAll<HTMLButtonElement>('.cb-sort button').forEach((b) => b.addEventListener('click', () => ((cSort = b.dataset.s as CardSort), (page = 0), render())));
     q('.cb-dups').addEventListener('click', () => ((cDups = !cDups), (page = 0), render()));
+    q('.cb-new').addEventListener('click', () => {
+      cNew = !cNew;
+      // ressortir du filtre = les cartes sont vues
+      if (!cNew) {
+        saveSeen();
+        fresh.clear();
+      }
+      page = 0;
+      render();
+    });
     const inp = q<HTMLInputElement>('.cb-search');
     let t = 0;
     inp.addEventListener('input', () => {
@@ -1702,6 +1715,12 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     el.querySelectorAll<HTMLButtonElement>('.cb-sort button').forEach((b) => setOn(b, b.dataset.s === cSort));
     q('.cb-dups').classList.toggle('on', cDups);
     q('.cb-dups').setAttribute('aria-pressed', String(cDups));
+    if (!fresh.size) cNew = false;
+    const nb = q<HTMLButtonElement>('.cb-new');
+    nb.hidden = !fresh.size;
+    nb.textContent = tr('coll.newN', { n: fmtN(fresh.size) });
+    nb.classList.toggle('on', cNew);
+    nb.setAttribute('aria-pressed', String(cNew));
     let list: CatalogEntry[] = [];
     for (const id of mine.keys()) {
       const e = catalogEntry(id);
@@ -1710,6 +1729,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       if (cStar && e.rarity !== cStar) continue;
       if (cQuery && !cardHit(e)) continue;
       if (cDups && (mine.get(id)?.count ?? 0) < 2) continue;
+      if (cNew && !fresh.has(id)) continue;
       list.push(e);
     }
     const date = (e: CatalogEntry) => mine.get(e.id)?.firstPulledAt ?? 0;
@@ -1718,7 +1738,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     else if (cSort === 'date') list.sort((a, b) => date(b) - date(a) || RANK[b.rarity] - RANK[a.rarity]);
     else if (cSort === 'alpha') list.sort((a, b) => a.name.localeCompare(b.name, locale()));
     else list.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || a.num - b.num);
-    const key = `cards|${cTheme}|${cStar}|${cSort}|${cQuery}|${cDups}|${page}|${dens}`;
+    const key = `cards|${cTheme}|${cStar}|${cSort}|${cQuery}|${cDups}|${cNew}|${fresh.size}|${page}|${dens}`;
     // (V3, lot 06) contenu changé : FLIP des tuiles gardées (flipPlay) au lieu du fondu rejoué par mise en page forcée
     const changed = key !== lastKey && !!lastKey;
     lastKey = key;
