@@ -744,6 +744,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const ALL_STEP = 60;
   let allShown = ALL_STEP;
   let allR = '';
+  /** (05/12, Hugo) profil d'un autre joueur : seulement ses doublons qui me manquent (« Échangeables ») */
+  let onlyTradeable = false;
   const allQ = q<HTMLInputElement>('.pf-all-q');
   const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // (audit 12/11, S14 / M-07) la grille « Toute la collection » (tri complet + 60 tuiles) n'est construite que si son
@@ -755,10 +757,11 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     const owned = ownedOf();
     const rEl = q('.pf-all-r');
     const ranks = [...new Set(owned.map((c) => c.rarity))].sort((a, b) => rarity(b).rank - rarity(a).rank);
-    rEl.innerHTML = `<button class="chip${allR ? '' : ' on'}" data-r="">${tr('pf.all')}</button>${ranks.map((r) => `<button class="chip${allR === r ? ' on' : ''}" data-r="${r}" style="--rc:${rarity(r).hex}">${starsHtml(r)}</button>`).join('')}`;
+    rEl.innerHTML = `${isMe() ? '' : `<button class="chip pf-trd${onlyTradeable ? ' on' : ''}" data-trd="1" style="--rc:#6f9a74" aria-pressed="${onlyTradeable}">🤝 ${tr('pf.tradeable')}</button>`}<button class="chip${allR ? '' : ' on'}" data-r="">${tr('pf.all')}</button>${ranks.map((r) => `<button class="chip${allR === r ? ' on' : ''}" data-r="${r}" style="--rc:${rarity(r).hex}">${starsHtml(r)}</button>`).join('')}`;
     const needle = fold(allQ.value.trim());
+    const mineIds = onlyTradeable && !isMe() ? new Set(backend.state.collection.map((c) => c.cardId)) : null;
     const list = owned
-      .filter((c) => (!allR || c.rarity === allR) && (!needle || fold(catalogEntry(c.cardId)?.name ?? '').includes(needle)))
+      .filter((c) => (!mineIds || (c.count > 1 && !mineIds.has(c.cardId))) && (!allR || c.rarity === allR) && (!needle || fold(catalogEntry(c.cardId)?.name ?? '').includes(needle)))
       .sort((a, b) => rarity(b.rarity).rank - rarity(a.rarity).rank || (catalogEntry(a.cardId)?.name ?? '').localeCompare(catalogEntry(b.cardId)?.name ?? '', locale()));
     q('.pf-all-n').textContent = `${fmtN(list.length)} carte${list.length > 1 ? 's' : ''}`;
     const g = q('.pf-all');
@@ -772,6 +775,11 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     q('.pf-all-more').hidden = list.length <= allShown;
   }
   q('.pf-all-r').addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-trd]')) {
+      onlyTradeable = !onlyTradeable;
+      allShown = ALL_STEP;
+      return renderAllCards();
+    }
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-r]');
     if (!b) return;
     allR = b.dataset.r ?? '';

@@ -116,5 +116,6 @@ export const fr = {
   'pf.sumColor': 'Couleur {name}',
   'pf.before': 'Avant',
   'pf.all': 'Toutes',
+  'pf.tradeable': 'Échangeables',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);
