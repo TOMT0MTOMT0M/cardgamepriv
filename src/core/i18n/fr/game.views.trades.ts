@@ -111,6 +111,8 @@ export const fr = {
   'tr.noLonger': '{name} n’a plus {card}.',
   'tr.friendNotFound': 'Ami introuvable.',
   'tr.editResend': 'Modifier et renvoyer',
+  'tr.retry': 'Proposer autre chose',
+  'tr.retryHelp': 'Ta proposition est reprise : change les cartes, puis envoie.',
   'tr.counterHelp': 'Contre-proposition : ✕ dans le volet pour retirer, + sur une carte des grilles pour ajouter, puis renvoie-la.',
   'tr.counterTo': 'Contre-proposition à {name}',
   'tr.resend': 'Renvoyer la contre-proposition',

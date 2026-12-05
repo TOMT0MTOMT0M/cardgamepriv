@@ -768,7 +768,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         r.className = `trade hist ${t.status}`;
         r.innerHTML = `<div class="who"><span class="hx-k">${tr('tr.h.trade')}</span> <b>${esc(out ? t.toName : t.fromName)}</b> · <span class="st">${LABEL[t.status]}</span> ${when(row.at)}</div>
         <div class="hist-row"><span class="hl">${out ? tr('tr.youGave') : tr('tr.theyGave')}</span><div class="its">${itemsHtml(t.offered)}</div></div>
-        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>`;
+        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>${out && t.status === 'declined' && Date.now() - row.at < 7 * 86400_000 ? `<div class="act"><button class="btn-ghost t-retry">${tr('tr.retry')}</button></div>` : ''}`;
+        // (05/12, Hugo) refusé : « Proposer autre chose » rouvre la proposition déjà remplie, à modifier avant d'envoyer
+        r.querySelector('.t-retry')?.addEventListener('click', () => void retryTrade(t));
       } else {
         const m = row.m;
         const sale = row.kind === 'sale';
@@ -882,6 +884,21 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   }
 
   /** Contre-proposer : on reprend l'échange reçu dans le composeur (inversé : je donne ce qu'il demandait, je demande ce qu'il offrait). */
+  async function retryTrade(t: TradeView) {
+    const f = backend.state.friends.find((x) => x.id === t.toId) ?? { id: t.toId, name: t.toName, online: false, packsOpened: 0 };
+    await pick(f);
+    give = t.offered.map((it) => ({ ...it }));
+    get = t.requested.map((it) => ({ ...it }));
+    for (const it of give) {
+      const c = backend.state.collection.find((x) => cardKey(x) === cardKey(it));
+      maxOf.set(`give:${cardKey(it)}`, c ? freeCount(c) : it.count);
+    }
+    for (const it of get) maxOf.set(`get:${cardKey(it)}`, theirs.find((x) => cardKey(x) === cardKey(it))?.count ?? it.count);
+    give = give.filter((it) => (maxOf.get(`give:${cardKey(it)}`) ?? 0) > 0);
+    renderTray();
+    if (!phone()) setTrayOpen(true);
+    toast(tr('tr.retryHelp'), 'info');
+  }
   async function startCounter(t: TradeView) {
     // (05/12, Hugo) « Modifier et renvoyer » aussi pour un joueur qui n'est pas (ou plus) ami : on est peu nombreux
     const f = backend.state.friends.find((x) => x.id === t.fromId) ?? { id: t.fromId, name: t.fromName, online: false, packsOpened: 0 };
