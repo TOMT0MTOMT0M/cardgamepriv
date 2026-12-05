@@ -713,6 +713,8 @@ function ficheBot(j, mode) {
   else if (j.status !== 'attente' && j.status !== 'encours') gestes.push(geste('relancer', '↻ Relancer', '', j));
   // (02/12, Hugo) le bot n'y arrive pas, ou son image ne plaît pas : image choisie à la main (lien ou photo) → prochain patch
   if (gestes.length) gestes.push(`<button class="bouton" data-main="${esc(j.id)}">✍ Réparer à la main</button>`);
+  // (05/12, Hugo) la carte va bien (telle quelle, ou déjà réparée à la main) : la fiche est rangée, rien ne change en jeu
+  if (mode === 'decider') gestes.unshift(geste('cestbon', '👍 C’est bon', 'oui', j));
   const main = admin?.manuels?.data?.[j.cardId];
   const avisBot = prop ? j.fix.rationale : j.fix?.rationale || j.note;
   return `<div class="fiche${mode === 'decider' ? ' urgent' : ''}">
@@ -826,6 +828,10 @@ function rendreTiroir() {
   if (!d) return;
   const image = apercus[d.cardId]?.url || d.fix?.image || '';
   const valide = d.fix?.validatedAt && !apercus[d.cardId];
+  // (05/12, Hugo : « je reste bloqué sur l'Ecaflip ») une autre carte : le tiroir est redessiné même si le champ du
+  // lien a gardé le curseur ou un texte (avant : poserSaufSaisie le laissait sur la carte précédente)
+  const cle = `${d.src}:${d.id || d.cardId}`;
+  if (t.dataset.carte !== cle) { t.dataset.carte = cle; vus.tiroir = ''; t.querySelectorAll('input').forEach((i) => { i.value = ''; i.blur(); }); }
   poserSaufSaisie('tiroir', `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
       <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span>${d.job
@@ -839,6 +845,7 @@ function rendreTiroir() {
       ? `<div class="valide"><span>✅ Validée par ${esc(d.fix.validatedBy || '?')} : elle part au prochain patch.</span><button class="bouton" data-valider="${esc(d.fix.id)}" data-ok="0">Retirer la validation</button></div>`
       : `<button class="bouton oui gros" data-valider="${esc(d.fix.id)}" data-ok="1">✅ Valider : elle part au prochain patch</button>`) : ''}
     ${apercus[d.cardId] ? '<div class="vide">Image reçue : relecture de la base pour la valider…</div>' : ''}
+    ${!d.job ? `<button class="bouton oui" data-design="${esc(d.cardId)}" title="Le dessin est bon : la carte ne revient plus dans les 6★ tirés, même tirée à nouveau">✓ Design validé : ne plus la montrer</button>` : ''}
     <div class="titre" style="margin:6px 0 0">Changer l'image</div>
     <form class="gestes" id="f-lien"><input class="champ" id="lien-img" placeholder="Colle le lien d’une image (clic droit → Copier l’adresse de l’image)"><button class="bouton gros">Envoyer le lien</button></form>
     <div class="depot" id="depot">Glisse une photo ici<button class="bouton" data-choisir="1">ou choisis un fichier</button><input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden></div>
@@ -950,6 +957,14 @@ document.addEventListener('click', async (ev) => {
     if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('memoire'); setTimeout(lireAdmin, 300); }
     return;
   }
+  // (05/12, Hugo) design validé : la carte sort pour de bon de la liste des 6★ tirés
+  if (b.dataset.design) {
+    b.disabled = true;
+    const r = await agirR('design-ok', { cardId: b.dataset.design, ok: true });
+    b.disabled = false;
+    if (r) { avis(r.msg || 'Fait', '', 'vert'); ouverte = null; rendreTiroir(); forcer.add('drops'); setTimeout(lireAdmin, 300); }
+    return;
+  }
   if (b.dataset.valider) {
     b.disabled = true;
     const r = await agirR('image-valider', { id: b.dataset.valider, ok: b.dataset.ok === '1' });
@@ -1018,7 +1033,7 @@ document.addEventListener('submit', async (ev) => {
   avis('Téléchargement de l’image…', d.name);
   const r = await agirR('image-lien', { cardId: d.cardId, url: champ.value.trim() });
   bouton.disabled = false;
-  if (r) { champ.value = ''; recue(d, r); }
+  if (r) { champ.value = ''; champ.blur(); recue(d, r); }
 });
 document.addEventListener('change', (ev) => { if (ev.target.id === 'fichier') envoyerPhoto(ev.target.files?.[0]); });
 for (const type of ['dragover', 'dragenter']) document.addEventListener(type, (ev) => { const z = ev.target.closest?.('#depot'); if (z) { ev.preventDefault(); z.classList.add('survol'); } });

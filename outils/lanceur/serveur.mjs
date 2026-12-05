@@ -439,7 +439,7 @@ function etatAdmin(voir = [], force = []) {
     direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'),
   };
 }
-const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier']);
+const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
 const idConvex = (x) => (typeof x === 'string' && /^[a-z0-9]{10,40}$/.test(x) ? x : undefined);
 /** photo choisie dans le lanceur → stockage Convex → proposition (même chemin que /admin/) */
 async function envoyerPhoto(carte, type, octets) {
@@ -517,6 +517,14 @@ async function action(id, arg) {
       if (!idConvex(a.id)) return 'Ligne inconnue';
       const msg = await convexRun('lanceurAdmin:valider', { id: a.id, ok: a.ok !== false, by: moi() });
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
+      return { msg };
+    }
+    // (05/12, Hugo) 6★ tirés : design validé, la carte ne revient plus dans la liste (convex/lanceurAdmin.ts, v3.0.22)
+    case 'design-ok': {
+      const a = arg || {};
+      if (typeof a.cardId !== 'string' || !/^[\w-]{2,120}$/.test(a.cardId)) return 'Carte inconnue';
+      const msg = await convexRun('lanceurAdmin:designOk', { cardId: a.cardId, ok: a.ok !== false, by: moi() });
+      rafraichirVue('drops', true);
       return { msg };
     }
     case 'admin-preparer':
