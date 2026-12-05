@@ -5,6 +5,7 @@ import { catalogEntry, hasArt, isWonderId } from '../core/sets/themes';
 import type { GameBackend, PlayerCard } from './backend';
 import { artUrl, errMsg, fmtDec, fmtN, h, thumbUrl, toast } from './ui';
 import { bundleStatus, downloadBundle } from './bundle';
+import { saveData } from '../core/saveData';
 
 /**
  * GROS CACHE, suite (V2, docs/IDEES-V2.md §1 ter) — ce que `bundle.ts` (le jeu installé) ne range pas : les
@@ -29,10 +30,7 @@ const THUMB_KB = 15;
 const FULL_KB = 180;
 
 const usable = () => !import.meta.env.DEV && 'caches' in window && 'serviceWorker' in navigator;
-const slowNet = () => {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !!c?.saveData || /2g/.test(c?.effectiveType ?? '');
-};
+const slowNet = () => saveData();
 const idle = () => new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 3000 }) : setTimeout(r, 300)));
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const abs = (u: string) => new URL(u, location.href).href;

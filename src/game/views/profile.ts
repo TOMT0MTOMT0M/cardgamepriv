@@ -33,6 +33,7 @@ import { dmKey } from '../../core/chat';
 import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
 import { REFERRAL } from '../../core/referral';
+import { saveDataPref, setSaveDataPref } from '../../core/saveData';
 
 /**
  * PROFIL (refonte complète, retours du 3 nov.) — le mien (avatar de l'en-tête) ou celui d'un ami.
@@ -592,7 +593,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     }
     // notifications, hors connexion : les fiches d'origine
     sec(tr('pf.set.notifs')).append(notifPanel(backend));
-    sec(tr('pf.set.offline')).append(offlinePanel(backend));
+    const off = sec(tr('pf.set.offline'));
+    // (05/12, Hugo) économie de données : rien ne se précharge d'avance (src/core/saveData.ts)
+    const sv = sw(off, tr('pf.saveData'), saveDataPref(), tr('pf.saveDataT'), tr('pf.saveDataD'));
+    sv.b.addEventListener('click', () => {
+      setSaveDataPref(!saveDataPref());
+      sv.set(saveDataPref());
+    });
+    off.append(offlinePanel(backend));
     // compte : déconnexion (ou remise à zéro de la démo), avec confirmation
     const ac = sec(tr('pf.account'));
     const demo = backend.state.mode === 'demo';

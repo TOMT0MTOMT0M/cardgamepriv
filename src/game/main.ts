@@ -129,6 +129,7 @@ openingP.catch(() => undefined); // (l'échec est traité par boot())
 void shellP.then(enableMythicReplay, () => undefined); // (08/11) « Rejouer » des 6★ dans les visionneuses
 import { promptPush, syncPush } from './notif';
 import { setBubbleSound, watchBubbles } from './bubble';
+import { saveData } from '../core/saveData';
 // (V2) toutes les pastilles grandissent et éclatent en bulle de savon (bubble.ts) — rien à changer dans les pages
 watchBubbles();
 await langP;
@@ -1111,8 +1112,7 @@ document.addEventListener(
 );
 
 function prefetchPages() {
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (conn?.saveData || /2g/.test(conn?.effectiveType ?? '')) return;
+  if (saveData()) return;
   const queue = Object.values(PAGE_MODULES);
   const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 300));
   const next = () => {
