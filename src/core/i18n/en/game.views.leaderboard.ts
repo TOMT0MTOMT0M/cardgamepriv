@@ -31,6 +31,7 @@ export const en: PartOf<typeof fr> = {
   'lb.youLead': 'You’re in the lead',
   'lb.youAre': 'You’re {r} of {n}',
   'lb.toPass': 'You need <b>{gap}</b> to pass {name}',
+  'lb.toMarket': 'Find them at the market',
   'lb.behind': '{name} is {gap} behind you',
   'lb.king': 'The main ranking: overall collection completion. First place gets the “Number one” title.',
   'lb.upT': { one: 'Up {n} place since yesterday', other: 'Up {n} places since yesterday' },

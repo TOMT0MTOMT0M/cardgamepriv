@@ -248,7 +248,16 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       mineEl.className = `lb-mine ${tierOf(mi + 1)}`;
       mineEl.innerHTML = `<span class="lb-mine-r">${ord(mi + 1)}</span><span class="lb-mine-t"><b>${mi === 0 ? tr('lb.youLead') : tr('lb.youAre', { r: ord(mi + 1), n: sorted.length })}</b><small>${
         ahead ? tr('lb.toPass', { gap: b.gap(ahead, r), name: esc(ahead.name) }) : behind ? tr('lb.behind', { name: esc(behind.name), gap: b.gap(r, behind) }) : ''
-      }</small></span><span class="lb-mine-v">${b.unit(r)}</span>`;
+      }</small>${ahead && b.id === 'pct' ? `<a class="lb-mine-go" href="#/echanges/acheter">${tr('lb.toMarket')} ›</a>` : ''}</span><span class="lb-mine-v">${b.unit(r)}</span>`;
+      // (05/12, Hugo) « passer devant » : le marché s'ouvre sur « Mes manquantes »
+      mineEl.querySelector('.lb-mine-go')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        try {
+          localStorage.setItem('bebou.mkMissing', '1');
+        } catch {
+          /* navigation privée */
+        }
+      });
     }
     if (!sorted.length) return void (podiumEl.innerHTML = '<div class="muted">' + tr('lb.nobody') + '</div>');
     const topV = Math.max(1e-9, b.value(sorted[0]));
