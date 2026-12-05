@@ -557,6 +557,9 @@ export function createOnlineBackend(): GameBackend {
     async extendListing(id) {
       await net.call(api.listings.extend, { listingId: id as Id<'listings'> });
     },
+    async albumDups(cardIds) {
+      return await net.ask(api.deals.albumDups, { cardIds });
+    },
     async albumDone(subId) {
       await net.call(api.profiles.albumDone, { subId });
     },

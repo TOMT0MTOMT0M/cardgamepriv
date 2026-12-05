@@ -357,3 +357,13 @@
   .mk-dtile { width: min(56vw, 230px); justify-self: center; }
   .mk-dname { margin-right: 0; font-size: 20px; }
 }
+
+/* (05/12) album : qui a en double les cartes qui me manquent */
+.ad-list { display: grid; gap: 8px; padding: 4px 16px 16px; overflow-y: auto; }
+.ad-row { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; padding: 8px; border: 1px solid var(--gm-line); border-left: 2px solid var(--rc); border-radius: var(--r-ctl); }
+.ad-row img { width: 44px; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 4px; }
+.ad-c b { font-size: 13px; }
+.ad-ow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ad-ask .dot { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--ink-3); }
+.ad-ask .dot.on { background: #5fd08a; }
+.ad-ask.done { opacity: 0.5; }

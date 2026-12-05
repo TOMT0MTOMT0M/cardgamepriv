@@ -196,6 +196,39 @@ export const cardPanel = query({
   },
 });
 
+// ─────────────────────────────── (05/12, Hugo) album : qui a en DOUBLE les cartes qui me manquent ?
+/** cartes d'album regardées au plus par appel (le jeu envoie les manquantes de l'album ouvert) */
+export const ALBUM_DUPS_MAX = 60;
+/** joueurs montrés au plus par carte (en ligne d'abord, puis les plus fournis) */
+const ALBUM_DUPS_OWNERS = 3;
+export const albumDups = query({
+  args: { sessionToken: v.optional(v.string()), cardIds: v.array(v.string()) },
+  handler: async (raw, { sessionToken, cardIds }) => {
+    const { ctx, reads } = counting(raw);
+    const me = await getUserByToken(ctx, sessionToken);
+    if (!me) return { cards: [], reads: reads() };
+    const now = Date.now();
+    const people = await peopleOf(ctx, await wishesReady(ctx), now);
+    const cards: Array<{ cardId: string; rarity: RarityId; owners: Array<{ userId: string; name: string; online: boolean; count: number }> }> = [];
+    for (const cardId of [...new Set(cardIds)].slice(0, ALBUM_DUPS_MAX)) {
+      const c = catalogCard(cardId);
+      if (!c || c.baseRarity === 'secret') continue;
+      const rows = await ctx.db.query('inventory').withIndex('by_card_rarity', (q) => q.eq('cardId', cardId)).collect();
+      const owners: Array<{ userId: string; name: string; online: boolean; count: number; rarity: RarityId }> = [];
+      for (const r of rows) {
+        if (r.userId === me._id) continue;
+        const p = await people.get(r.userId);
+        if (!p || proposable(r, 0, guardOf(p.u)) <= 0) continue;
+        owners.push({ userId: p.u._id, name: p.u.displayName, online: p.online, count: r.count, rarity: r.rarity });
+      }
+      if (!owners.length) continue;
+      owners.sort((a, b) => Number(b.online) - Number(a.online) || b.count - a.count);
+      cards.push({ cardId, rarity: owners[0].rarity, owners: owners.slice(0, ALBUM_DUPS_OWNERS).map(({ rarity: _r, ...o }) => o) });
+    }
+    return { cards, reads: reads() };
+  },
+});
+
 // ─────────────────────────────── « Pour toi » : le recoupement
 /** doublons envoyés par le client : au plus tant de lignes (les plus fournies d'abord) */
 const GIVE_MAX = 600;

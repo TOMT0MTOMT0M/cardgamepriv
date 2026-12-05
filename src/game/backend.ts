@@ -665,6 +665,8 @@ export interface GameBackend {
   extendListing?(id: string): Promise<void>;
   /** (05/12) je viens de finir cet album : le serveur revérifie et l'annonce dans le fil (une fois) */
   albumDone?(subId: string): Promise<void>;
+  /** (05/12) album ouvert : qui a en double les cartes qui me manquent (60 au plus) */
+  albumDups?(cardIds: string[]): Promise<{ cards: Array<{ cardId: string; rarity: RarityId; owners: Array<{ userId: string; name: string; online: boolean; count: number }> }> }>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
   makeOffer(listingId: string, offered: TradeItem[], note?: string): Promise<void>;
   withdrawOffer(id: string): Promise<void>;
