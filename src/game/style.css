@@ -3664,7 +3664,8 @@ body.viewer-zoomed .viewer-ui .v-actions .va { pointer-events: none; }
 
 .cards-bar .cb-dups.on, .ob-pdup.on { background: #fff; color: #000; border-color: #fff; }
 /* (05/12) vente groupée : barre en bas, cartes choisies cerclées, ×N vendus */
-.cards-bar .cb-sell.on { background: #e0a24a; color: #000; border-color: #e0a24a; }
+.cards-bar .cb-sell.on, .crumb-sell.on { background: #e0a24a; color: #000; border-color: #e0a24a; }
+.crumb-sell { margin-left: 8px; }
 /* (05/12) fil d'Ariane d'un album : « encore N · au marché » */
 .crumb-left { margin-left: auto; padding: 4px 10px; border: 1px solid var(--gm-line-2); border-radius: var(--r-pill); font: 500 11px var(--mono); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .crumb-left b { color: #e0a24a; font-weight: 600; }

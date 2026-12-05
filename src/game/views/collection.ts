@@ -223,7 +223,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     <div class="coll-head">
       <div class="coll-switch"><div class="seg coll-views" role="tablist" aria-label="${tr('coll.viewAria')}"><button role="tab" data-v="cards">${tr('coll.cards')}</button><button role="tab" data-v="albums">${tr('coll.albums')}</button><button role="tab" data-v="binders">${tr('coll.binders')}</button><button role="tab" data-v="forge">${tr('coll.forge')}</button></div></div>
       <div class="tabs"></div>
-      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button><a class="crumb-left" href="#/echanges/acheter" hidden></a></div>
+      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button><a class="crumb-left" href="#/echanges/acheter" hidden></a><button class="chip crumb-sell" hidden>🏷 ${tr('coll.sellMode')}</button></div>
       <div class="progress"></div>
     </div>
     <div class="albums" hidden>
@@ -2139,7 +2139,9 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     albums.hidden = !inAlbums;
     filtersEl.hidden = !inGrid;
     cardsBar.hidden = !inCards;
-    if (!inCards && sellMode) setSellMode(false);
+    if (!inCards && !inGrid && sellMode) setSellMode(false);
+    // (05/12) « Vendre » aussi dans un album ouvert (même grille, mêmes touchers)
+    q('.crumb-sell').hidden = !inGrid || !!theme.secret || !backend.state.user;
     grid.hidden = !(inGrid || inCards);
     pager.hidden = !(inGrid || inCards);
     empty.hidden = true;
@@ -2237,8 +2239,10 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const n = [...sellSel.values()].reduce((a, v) => a + v.count, 0);
     const total = [...sellSel.values()].reduce((a, v) => a + v.count * marketAdvised(v.rarity), 0);
     sellBar.hidden = !sellMode;
-    q('.cb-sell').classList.toggle('on', sellMode);
-    q('.cb-sell').setAttribute('aria-pressed', String(sellMode));
+    for (const sb of [q('.cb-sell'), q('.crumb-sell')]) {
+      sb.classList.toggle('on', sellMode);
+      sb.setAttribute('aria-pressed', String(sellMode));
+    }
     sellBar.querySelector('.cb-sell-n')!.textContent = n ? tr('coll.sellSum', { n, coins: fmtCoins(total) }) : tr('coll.sellPick');
     const go = sellBar.querySelector<HTMLButtonElement>('.cb-sell-go')!;
     go.textContent = tr('coll.sellGo');
@@ -2252,6 +2256,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     syncSellBar();
   }
   q('.cb-sell').addEventListener('click', () => setSellMode(!sellMode));
+  q('.crumb-sell').addEventListener('click', () => setSellMode(!sellMode));
   sellBar.querySelector('.cb-sell-x')!.addEventListener('click', () => setSellMode(false));
   sellBar.querySelector('.cb-sell-go')!.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement;
