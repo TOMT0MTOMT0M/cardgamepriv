@@ -234,6 +234,11 @@
   "image": "jv-dofus-dofus-turquoise.jpg",
   "t": 1796004536
  },
+ "jv-dofus-ecaflip": {
+  "file": "dofus-ecaflip-r2612051302.png",
+  "image": "jv-dofus-ecaflip.webp",
+  "t": 1796472134
+ },
  "jv-dofus-sacrieur": {
   "file": "dofus-sacrieur-r2611300308.jpg",
   "image": "jv-dofus-sacrieur.jpg",
@@ -303,6 +308,11 @@
   "file": "genshin-impact--neuvillette-r2611252256.jpg",
   "image": "087.jpg",
   "t": 1795643814
+ },
+ "jv-genshin-impact-sangonomiya-kokomi": {
+  "file": "genshin-impact-sangonomiya-kokomi-r2612051302.jpg",
+  "image": "jv-genshin-impact-sangonomiya-kokomi.jpg",
+  "t": 1796472134
  },
  "jv-genshin-impact-shogun-raiden": {
   "file": "genshin-impact-shogun-raiden-r2611300308.jpg",
@@ -483,6 +493,11 @@
   "file": "tekken--kazuya-mishima-r2611300259.jpg",
   "image": "jv-tekken-kazuya-mishima.jpg",
   "t": 1796003972
+ },
+ "jv-tekken-marshall-law": {
+  "file": "tekken--marshall-law-r2612051302.jpg",
+  "image": "jv-tekken-marshall-law.webp",
+  "t": 1796472134
  },
  "jv-the-witcher-geralt-de-riv": {
   "file": "the-witcher--geralt-de-riv-r2611242027.jpg",
@@ -3434,6 +3449,16 @@
   "image": "pop-tele-cauchemar-en-cuisine.jpg",
   "t": 1796077016
  },
+ "pop-tele-etoile-mysterieuse": {
+  "file": "tele-etoile-mysterieuse-r2612051302.jpg",
+  "image": "pop-tele-etoile-mysterieuse.jpg",
+  "t": 1796472134
+ },
+ "pop-tele-golden-buzzer": {
+  "file": "tele-golden-buzzer-r2612051302.jpg",
+  "image": "pop-tele-golden-buzzer.webp",
+  "t": 1796472134
+ },
  "pop-tele-jean-pierre-pernaut": {
   "file": "tele-jean-pierre-pernaut-r2612032043.jpg",
   "image": "pop-tele-jean-pierre-pernaut.jpg",
@@ -3458,6 +3483,11 @@
   "file": "tele-questions-pour-un-champion-r2612032043.jpg",
   "image": "pop-tele-questions-pour-un-champion.jpg",
   "t": 1796326985
+ },
+ "pop-tele-telecommande": {
+  "file": "tele-telecommande-r2612051302.jpg",
+  "image": "pop-tele-telecommande.webp",
+  "t": 1796472134
  },
  "pop-tele-touche-pas-a-mon-poste": {
   "file": "tele-touche-pas-a-mon-poste-r2611302316.jpg",
@@ -4168,6 +4198,11 @@
   "file": "jame-r2611151732.jpg",
   "image": "spt-jame.jpg",
   "t": 1794763941
+ },
+ "spt-jason-grandry": {
+  "file": "jason-grandry-r2612051302.jpg",
+  "image": "spt-jason-grandry.jpg",
+  "t": 1796472134
  },
  "spt-john-cena": {
   "file": "john-cena-r2611300308.jpg",
