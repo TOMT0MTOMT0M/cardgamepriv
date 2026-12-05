@@ -10,6 +10,8 @@ import { catalogEntry } from '../../core/sets/themes';
 import { busyButton, cardTile, errMsg, esc, fmtN, h, plural, toast } from '../ui';
 import { confirmTap, guarded, isPending, protectIcons, protection } from './safety';
 import { coinsHtml } from './wallet';
+import { openMore } from './cardMore';
+import { showCardPanel } from './cardPanel';
 import '../games.css';
 import '../casino.css'; // (V2) direction « usinage » : mêmes panneaux que l'espace Jeux
 
@@ -94,7 +96,8 @@ export function createForge(backend: GameBackend, shell: Shell) {
    * cartes voulues sont relues au plus toutes les 2 min (`marketWanted`, par lots de WANTED_CARDS_MAX).
    */
   let keepWanted = (() => { try { return localStorage.getItem('bebou.fgKeepWanted') === '1'; } catch { return false; } })();
-  let wantedSet = new Set<string>();
+  /** carte voulue → nombre de joueurs qui la cherchent */
+  let wantedSet = new Map<string, number>();
   let wantedAt = 0;
   let wantedBusy = false;
   async function refreshWanted(ids: string[]) {
@@ -102,11 +105,11 @@ export function createForge(backend: GameBackend, shell: Shell) {
     wantedBusy = true;
     try {
       const uniq = [...new Set(ids)];
-      const next = new Set<string>();
+      const next = new Map<string, number>();
       for (let i = 0; i < uniq.length; i += WANTED_CARDS_MAX) {
         const part = uniq.slice(i, i + WANTED_CARDS_MAX).map((cardId) => ({ cardId, rarity: dups.find((d) => d.cardId === cardId)!.rarity }));
         const w = await backend.marketWanted(part);
-        for (const c of w.cards) if (c.ids.length) next.add(c.cardId);
+        for (const c of w.cards) if (c.ids.length) next.set(c.cardId, c.ids.length);
       }
       wantedSet = next;
       wantedAt = Date.now();
@@ -118,6 +121,44 @@ export function createForge(backend: GameBackend, shell: Shell) {
     if (el.isConnected) render();
   }
   const keptByWish = (d: { cardId: string }) => keepWanted && wantedSet.has(d.cardId);
+  /** (v3.0.23) feuille d'un doublon voulu : vendre 1 exemplaire au prix conseillé · proposer en échange · forger quand même */
+  function wantedSheet(d: ForgeDup) {
+    const n = wantedSet.get(d.cardId) ?? 0;
+    openMore(d.cardId, d.rarity, () => ({
+      facts: [
+        [tr('fg.wSeekers'), tr('fg.wSeekersN', { n })],
+        [tr('fg.wSpare'), fmtN(d.spare)],
+      ],
+      acts: [
+        {
+          label: tr('fg.wSell'),
+          value: fmtCoins(marketAdvised(d.rarity)),
+          leave: true,
+          run: async () => {
+            try {
+              const { listed } = await backend.marketQuickSell([{ cardId: d.cardId, rarity: d.rarity, count: 1 }]);
+              toast(tr('fg.sold', { n: listed, coins: fmtCoins(marketAdvised(d.rarity) * listed) }), 'ok');
+            } catch (err) {
+              toast(errMsg(err), 'err');
+            }
+            if (el.isConnected) render();
+          },
+        },
+        { label: tr('fg.wTrade'), leave: true, run: () => showCardPanel(backend, d.cardId) },
+        {
+          label: tr('fg.wForge'),
+          leave: true,
+          run: () => {
+            if (isPending('forge') || !tiles.has(cardKey(d))) return;
+            if (!sel.has(cardKey(d)) && sel.size >= BURN_MAX_ITEMS) return toast(tr('fg.maxItems', { n: BURN_MAX_ITEMS }), 'info');
+            sel.set(cardKey(d), { cardId: d.cardId, rarity: d.rarity, count: 1 });
+            undo = null;
+            update(cardKey(d));
+          },
+        },
+      ],
+    }));
+  }
   /** dernière sélection rapide (« Tous les 4★ ») : on peut l'annuler d'un toucher */
   let undo: Map<string, StakeItem> | null = null;
   const sfx = () => {
@@ -481,6 +522,9 @@ export function createForge(backend: GameBackend, shell: Shell) {
       const d = x.d;
       const k = cardKey(d);
       const cur = sel.get(k)?.count ?? 0;
+      // (v3.0.23, Hugo) doublon gardé parce que d'autres le cherchent (🤝) : le toucher propose de le vendre ou de
+      // l'échanger ; « Forger quand même » le choisit comme avant. Déjà choisi : le toucher continue d'ajuster.
+      if (!cur && keptByWish(d)) return wantedSheet(d);
       if (!cur && sel.size >= BURN_MAX_ITEMS) return toast(tr('fg.maxItems', { n: BURN_MAX_ITEMS }), 'info');
       if (cur >= d.spare) sel.delete(k);
       else sel.set(k, { cardId: d.cardId, rarity: d.rarity, count: cur + 1 });

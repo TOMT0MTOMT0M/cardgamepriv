@@ -54,7 +54,8 @@ export function moreButton(cardId: string, r: RarityId, sheet: () => MoreSheet):
   return b;
 }
 
-function openMore(cardId: string, r: RarityId, sheet: () => MoreSheet) {
+/** (v3.0.23) aussi ouverte par la Forge sur un doublon que d'autres joueurs cherchent (🤝 : vendre ou échanger) */
+export function openMore(cardId: string, r: RarityId, sheet: () => MoreSheet) {
   const e = catalogEntry(cardId);
   const rr = rarity(r);
   const veil = h('div', 'ow-veil');
