@@ -111,6 +111,9 @@
 .fy-deal { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); background: rgba(255, 255, 255, 0.02); transition: opacity var(--dur-standard) var(--ease-standard), border-color var(--dur-rapide) var(--ease-standard); }
 .fy-deal.skel { min-height: 210px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent); background-size: 200% 100%; animation: ow-skel 1.2s linear infinite; }
 .fy-deal.sent { opacity: 0.55; }
+/* (05/12) échange parfait : chacun veut la carte de l'autre */
+.fy-deal.perfect { border-color: color-mix(in srgb, #6f9a74 70%, transparent); background: color-mix(in srgb, #6f9a74 8%, transparent); }
+.fy-perfect { margin-left: auto; padding: 2px 8px; border-radius: var(--r-pill); background: #6f9a74; color: #fff; font: 600 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .fy-who { display: flex; align-items: center; gap: 8px; min-width: 0; font: 500 12px var(--mono); color: var(--ink-3); }
 .fy-who b { font: 600 15px var(--title); color: var(--ink); }
 .fy-who .dot, .fy-rw .dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.2); }

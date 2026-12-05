@@ -12,6 +12,7 @@ export const en: PartOf<typeof fr> = {
   'fy.inWishes': 'in your wishes',
   'fy.youGive': 'You give',
   'fy.theyWantIt': 'they’re after it',
+  'fy.perfect': 'Perfect match',
   'fy.theyLack': 'they’re missing it',
   'fy.giveOther': 'Give another card',
   'fy.asked': 'Asked',
