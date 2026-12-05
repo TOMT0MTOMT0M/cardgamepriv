@@ -171,6 +171,12 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   let prof: Profile | null = null;
   let cards: PlayerCard[] = [];
   let token = 0;
+  /**
+   * (05/12, Hugo : « 1 à 2 s de latence en arrivant sur le profil ») dernier profil reçu par joueur, en mémoire : un
+   * profil déjà vu s'affiche tout de suite, la lecture fraîche suit et ne redessine que si quelque chose a changé.
+   * Aucun appel de plus au serveur (le même qu'avant, mais plus attendu).
+   */
+  const seen = new Map<string, { prof: Profile | null; cards: PlayerCard[]; sig: string }>();
   let open = false;
   let tab: Tab = 'tableau';
   let activity: ActivityItem[] | null = null;
@@ -878,9 +884,18 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     atelier?.close();
     activity = null;
     const me = backend.state.user;
-    prof = isMe() && me ? { id: me.id, name: me.name, avatarUrl: me.avatarUrl, showcase: [], packsOpened: me.totalPacksOpened } : null;
-    cards = [];
-    el.classList.add('loading');
+    const key = isMe() ? 'me' : id;
+    const had = seen.get(key);
+    if (had) {
+      // (05/12) déjà vu : affiché sans attendre le réseau
+      prof = had.prof;
+      cards = isMe() ? backend.state.collection : had.cards;
+      el.classList.remove('loading');
+    } else {
+      prof = isMe() && me ? { id: me.id, name: me.name, avatarUrl: me.avatarUrl, showcase: [], packsOpened: me.totalPacksOpened } : null;
+      cards = [];
+      el.classList.add('loading');
+    }
     renderAll();
     try {
       // (audit 12/11, A4-02) profil d'un ami : une seule lecture de sa collection côté serveur (avant : deux)
@@ -888,6 +903,15 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
       if (my !== token) return;
       if (p) prof = p;
       cards = c;
+      // signature : le profil + la taille de la collection (un ami dont rien n'a bougé : aucun nouveau rendu)
+      const s = `${JSON.stringify(p)}|${c.length}|${c.reduce((a, x) => a + x.count, 0)}`;
+      const same = !!had && s === had.sig;
+      seen.set(key, { prof, cards: isMe() ? [] : c, sig: s });
+      if (same) {
+        openCosmIfAsked();
+        if (tab === 'activite') void loadActivity();
+        return;
+      }
     } catch (e) {
       if (my === token) toast(errMsg(e), 'err');
     }
