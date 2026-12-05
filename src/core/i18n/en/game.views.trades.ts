@@ -111,6 +111,7 @@ export const en: PartOf<typeof fr> = {
   'tr.inProposal': '{card} is in your offer. Pick what you give in return.',
   'tr.noLonger': '{name} no longer has {card}.',
   'tr.friendNotFound': 'Friend not found.',
+  'tr.editResend': 'Edit and send back',
   'tr.counterHelp': 'Counter-offer: ✕ in the panel to remove, + on a card in the grids to add, then send it back.',
   'tr.counterTo': 'Counter-offer to {name}',
   'tr.resend': 'Send the counter-offer back',

@@ -110,6 +110,7 @@ export const fr = {
   'tr.inProposal': '{card} est dans ta proposition. Choisis ce que tu donnes en échange.',
   'tr.noLonger': '{name} n’a plus {card}.',
   'tr.friendNotFound': 'Ami introuvable.',
+  'tr.editResend': 'Modifier et renvoyer',
   'tr.counterHelp': 'Contre-proposition : ✕ dans le volet pour retirer, + sur une carte des grilles pour ajouter, puis renvoie-la.',
   'tr.counterTo': 'Contre-proposition à {name}',
   'tr.resend': 'Renvoyer la contre-proposition',
