@@ -89,13 +89,13 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
       <input class="search mk-q" type="search" placeholder="${tr('mk.searchPh')}" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="${tr('mk.searchA')}">
       ${rarityPills()}
       ${mode === 'buy'
-        ? `<button class="mk-fbtn" aria-expanded="false" aria-controls="mk-more">${tr('mk.filters')}<i class="mk-fdot" hidden></i></button>`
+        ? `<button class="chip mk-mf mk-mf-q" data-mf="missing" aria-pressed="false">${tr('mk.fMissing')}</button><button class="mk-fbtn" aria-expanded="false" aria-controls="mk-more">${tr('mk.filters')}<i class="mk-fdot" hidden></i></button>`
         : `<label class="mk-sortl">${tr('mk.sort')} <select class="mk-ssort" aria-label="${tr('mk.sort')}"><option value="copies">${tr('mk.sCopies')}</option><option value="rarity">${tr('mk.sRarity')}</option><option value="name">${tr('mk.sName')}</option></select></label>`}
     </div>
     ${mode === 'buy'
       ? `<div class="mk-more" hidden>
       <select class="mk-sort" aria-label="${tr('mk.sort')}"><option value="top">${tr('mk.sRarity')}</option><option value="new">${tr('mk.newest')}</option><option value="cheap">${tr('mk.priceAsc')}</option><option value="dear">${tr('mk.priceDesc')}</option></select>
-      <button class="chip mk-mf" data-mf="missing" aria-pressed="false">${tr('mk.fMissing')}</button><button class="chip mk-mf" data-mf="wish" aria-pressed="false">${tr('mk.fWish')}</button>
+      <button class="chip mk-mf" data-mf="wish" aria-pressed="false">${tr('mk.fWish')}</button>
       <div class="seg mk-kind" role="radiogroup" aria-label="${tr('mk.kindA')}" hidden><button role="radio" data-k="all" class="on" aria-checked="true">${tr('mk.all')}</button><button role="radio" data-k="fixed" aria-checked="false">${tr('mk.kFixed')}</button><button role="radio" data-k="auction" aria-checked="false">${tr('mk.kAuction')}</button></div>
     </div>`
       : ''}
@@ -151,7 +151,14 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   let shownN = 0;
   // « je l'ai / envie » : tout vient de l'état déjà en mémoire (collection, envies), aucun appel serveur
   let ownedIds = new Set<string>();
-  let onlyMissing = false;
+  // (05/12, Hugo) « Mes manquantes » sorti dans la barre (avant : caché sous « Filtres »), choix gardé
+  let onlyMissing = (() => {
+    try {
+      return mode === 'buy' && localStorage.getItem('bebou.mkMissing') === '1';
+    } catch {
+      return false;
+    }
+  })();
   let onlyWished = false;
   const wantedCard = (cardId: string) => wantsCard(backend.state.wishlist, backend.state.wishFams, cardId);
   const all = () => (extra.length ? [...board.open, ...extra] : board.open);
@@ -249,7 +256,7 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
   }
 
   /** filtres actifs hors recherche (point sur « Filtres ») */
-  const filtered = () => onlyMissing || onlyWished || sort !== 'top' || kind !== 'all';
+  const filtered = () => onlyWished || sort !== 'top' || kind !== 'all';
 
   function render() {
     if (!el.isConnected) return;
@@ -380,10 +387,21 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     b.classList.toggle('on', !more.hidden);
   });
   el.querySelector('.mk-sort')?.addEventListener('change', (e) => ((sort = (e.target as HTMLSelectElement).value as Sort), render()));
+  const mfQ = el.querySelector<HTMLButtonElement>('.mk-mf-q');
+  if (mfQ && onlyMissing) {
+    mfQ.classList.add('on');
+    mfQ.setAttribute('aria-pressed', 'true');
+  }
   el.querySelectorAll<HTMLButtonElement>('.mk-mf').forEach((b) =>
     b.addEventListener('click', () => {
-      if (b.dataset.mf === 'missing') onlyMissing = !onlyMissing;
-      else onlyWished = !onlyWished;
+      if (b.dataset.mf === 'missing') {
+        onlyMissing = !onlyMissing;
+        try {
+          localStorage.setItem('bebou.mkMissing', onlyMissing ? '1' : '0');
+        } catch {
+          /* navigation privée */
+        }
+      } else onlyWished = !onlyWished;
       const on = b.dataset.mf === 'missing' ? onlyMissing : onlyWished;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
