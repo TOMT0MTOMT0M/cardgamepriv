@@ -1937,6 +1937,21 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const head = h('div', 'bd-head bd-one');
     head.innerHTML = `<div><span class="kicker">${tr('coll.kBinder')}${b.pinned ? tr('coll.pinnedCaps') : ''}</span><h2 class="bd-title">${esc(b.name)}<button class="bd-rename" title="${tr('coll.rename')}" aria-label="${tr('coll.rename')}">✎</button></h2><p class="muted">${tr('coll.binderCount', { n: fmtN(b.cards.length), max: BINDER_CARDS_MAX, cover: b.coverCardId ? tr('coll.coverIs', { name: esc(catalogEntry(b.coverCardId)?.name ?? '') }) : tr('coll.autoCover') })}</p></div>
       <div class="bd-actions"><button class="btn-ghost bd-pinb" aria-pressed="${b.pinned}">${b.pinned ? tr('coll.unpin') : tr('coll.pin')}</button><button class="btn-ghost bd-edit">${binderEdit ? tr('coll.done') : tr('coll.reorder')}</button><button class="btn-ghost danger bd-del">${tr('coll.delete')}</button></div>`;
+    // (05/12, Hugo) cartes du classeur qui ne sont plus à moi (vendues, forgées, échangées) : les retirer d'un toucher
+    const gone = b.cards.filter((c) => (backend.state.collection.find((x) => x.cardId === c.cardId && x.rarity === c.rarity)?.count ?? 0) < 1);
+    if (gone.length) {
+      const warn = h('p', 'bd-gone', `${tr('coll.binderGone', { n: gone.length })} <button class="linkish bd-gone-x">${tr('coll.binderGoneX')}</button>`);
+      warn.querySelector('.bd-gone-x')!.addEventListener('click', async (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        try {
+          await busyButton(btn, backend.setBinderCards(b.id, b.cards.filter((c) => !gone.includes(c))));
+          toast(tr('coll.binderGoneDone', { n: gone.length }), 'ok');
+        } catch (err) {
+          toast(errMsg(err), 'err');
+        }
+      });
+      head.firstElementChild!.append(warn);
+    }
     head.querySelector('.bd-rename')!.addEventListener('click', async () => {
       const name = await askName(head.querySelector<HTMLElement>('.bd-title')!, b.name, tr('coll.newName'));
       if (!name || name === b.name) return;
