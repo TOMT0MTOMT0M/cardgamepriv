@@ -119,6 +119,7 @@ export const en: PartOf<typeof fr> = {
   'pf.all': 'All',
   'pf.tradeable': 'Tradeable',
   'pf.refT': 'Invite a friend',
+  'pf.seeks': 'Looking for: <b>{album}</b>',
   'pf.theirWishes': 'Their wishlist',
   'pf.wishCan': { one: 'you have {n} as a duplicate', other: 'you have {n} as duplicates' },
   'pf.wishOffer': 'Offer',

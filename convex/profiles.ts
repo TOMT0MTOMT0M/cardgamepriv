@@ -167,6 +167,7 @@ export const profile = query({
       avatarMedia: (u.avatarMedia && (await ctx.storage.getUrl(u.avatarMedia))) || undefined,
       bannerMedia: (u.bannerMedia && (await ctx.storage.getUrl(u.bannerMedia))) || undefined,
       bio: u.bio,
+      ...(u.seekSub ? { seekSub: u.seekSub } : {}),
       showcase: u.showcase ?? [],
       packsOpened: u.totalPacksOpened,
       joinedAt: u._creationTime,
@@ -591,5 +592,18 @@ export const albumDone = mutation({
     await ctx.db.insert('albumsDone', { userId: me._id, subId, at: now });
     await ctx.db.insert('activityFeed', { userId: me._id, displayName: me.displayName, avatarUrl: me.avatarUrl, kind: 'contract', ...feedMsg(fm('f.album', { name: me.displayName, album: st.label })), createdAt: now });
     return { posted: true };
+  },
+});
+
+/** (05/12, Hugo) « Je cherche cet album » : un seul album à la fois sur le profil ; `subId` absent = retirer. */
+export const setSeek = mutation({
+  args: { sessionToken: v.string(), subId: v.optional(v.string()) },
+  handler: async (ctx, { sessionToken, subId }) => {
+    const me = await requireUser(ctx, sessionToken);
+    const st = subId ? subthemeById(subId) : undefined;
+    if (subId && (!st || !CATALOG_CARDS.some((c) => c.subthemeId === subId && c.baseRarity !== 'secret'))) throw new ConvexError(fe('profiles.9'));
+    const next = st ? subId : undefined;
+    if (me.seekSub !== next) await ctx.db.patch(me._id, { seekSub: next });
+    return { seekSub: next ?? null };
   },
 });

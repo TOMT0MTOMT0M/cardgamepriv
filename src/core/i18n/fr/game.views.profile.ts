@@ -118,6 +118,7 @@ export const fr = {
   'pf.all': 'Toutes',
   'pf.tradeable': 'Échangeables',
   'pf.refT': 'Invite un ami',
+  'pf.seeks': 'Cherche : <b>{album}</b>',
   'pf.theirWishes': 'Ses envies',
   'pf.wishCan': { one: 'tu en as {n} en double', other: 'tu en as {n} en double' },
   'pf.wishOffer': 'Proposer',

@@ -225,7 +225,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     <div class="coll-head">
       <div class="coll-switch"><div class="seg coll-views" role="tablist" aria-label="${tr('coll.viewAria')}"><button role="tab" data-v="cards">${tr('coll.cards')}</button><button role="tab" data-v="albums">${tr('coll.albums')}</button><button role="tab" data-v="binders">${tr('coll.binders')}</button><button role="tab" data-v="forge">${tr('coll.forge')}</button></div></div>
       <div class="tabs"></div>
-      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button><a class="crumb-left" href="#/echanges/acheter" hidden></a><button class="chip crumb-dups" hidden>🔍 ${tr('coll.dupsWho')}</button><button class="chip crumb-sell" hidden>🏷 ${tr('coll.sellMode')}</button></div>
+      <div class="crumb" hidden><button class="crumb-back">‹ Albums</button><span class="crumb-sep" aria-hidden="true" hidden>›</span><button class="crumb-mid" hidden></button><span class="crumb-sep crumb-sep2" aria-hidden="true" hidden>›</span><span class="crumb-name"></span><button class="va crumb-wish" hidden></button><a class="crumb-left" href="#/echanges/acheter" hidden></a><button class="chip crumb-seek" hidden></button><button class="chip crumb-dups" hidden>🔍 ${tr('coll.dupsWho')}</button><button class="chip crumb-sell" hidden>🏷 ${tr('coll.sellMode')}</button></div>
       <div class="progress"></div>
     </div>
     <div class="albums" hidden>
@@ -2230,6 +2230,32 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const missing = st0 ? st0.cards.filter((c) => c.rarity !== 'secret' && !mine.has(c.id)).length : 0;
     leftEl.hidden = !st0 || !missing;
     // (05/12, Hugo) « Qui les a en double ? » : les joueurs qui ont un doublon des cartes qui me manquent ici
+    // (05/12, Hugo) « 📌 Je cherche cet album » : affiché sur mon profil, un seul album à la fois
+    const seekBtn = q<HTMLButtonElement>('.crumb-seek');
+    seekBtn.hidden = !st0 || !backend.setSeek || !backend.state.user;
+    if (st0) {
+      const cur = (() => {
+        try {
+          return localStorage.getItem('bebou.seek');
+        } catch {
+          return null;
+        }
+      })();
+      const on = cur === st0.id;
+      seekBtn.classList.toggle('on', on);
+      seekBtn.setAttribute('aria-pressed', String(on));
+      seekBtn.textContent = `📌 ${on ? tr('coll.seekOn') : tr('coll.seek')}`;
+      seekBtn.onclick = async () => {
+        try {
+          await busyButton(seekBtn, backend.setSeek!(on ? undefined : st0.id));
+          localStorage.setItem('bebou.seek', on ? '' : st0.id);
+          toast(on ? tr('coll.seekOff') : tr('coll.seekSet', { album: st0.label }), 'ok');
+          render();
+        } catch (err) {
+          toast(errMsg(err), 'err');
+        }
+      };
+    }
     const dupsBtn = q<HTMLButtonElement>('.crumb-dups');
     dupsBtn.hidden = !st0 || !missing || !backend.albumDups || !backend.state.user;
     if (st0 && missing) dupsBtn.onclick = () => void import('./albumDups').then((m) => m.openAlbumDups(backend, st0.label, st0.cards.filter((c) => c.rarity !== 'secret' && !mine.has(c.id)).map((c) => c.id)));

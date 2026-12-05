@@ -185,6 +185,7 @@ export const enErrors: { readonly [K in keyof typeof ERR_FR]: string } = {
   'profiles.6': 'Not unlocked yet. {p0}',
   'profiles.7': 'File not found: send it again.',
   'profiles.8': 'This file isn’t yours.',
+  'profiles.9': 'Unknown album.',
   'presse.1': 'A coin is already under the press: strike or cash it.',
   'push.1': 'Notifications not enabled on the server yet.',
   'push.2': 'No subscribed device.',

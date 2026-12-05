@@ -11,7 +11,7 @@ import { padOn, setPadOn, setSilentOn, silentOn } from '../../core/soundPrefs';
 import { lang, setLang } from '../lang';
 import type { ViewerScene } from '../scenes/viewer';
 import { dropFlight, liftCard, returnCard } from '../sharedFlight';
-import { catalogEntry, PUBLIC_CARD_COUNT } from '../../core/sets/themes';
+import { catalogEntry, PUBLIC_CARD_COUNT, subthemeById } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import { nameStyle, posStyle } from '../cosmeticArt';
 import { ACCENTS, BACKGROUNDS, BADGES, BANNERS, FRAMES, PROFILE_FX, TITLE_STYLES, VITRINES, accentColor, profileFxOf, accordOf, backgroundOf, bannerColor, vitrineOf, PROFILE_MEDIA_DEMO_MAX, PROFILE_MEDIA_MAX, PROFILE_MEDIA_TYPES, TITLES, badgeOf, bannerOf, frameOf, profileMediaProblem, statsFrom, titleOf, unlockedIds, type Cosmetic, type PlayerStats, type ProfileMediaKind } from '../../core/cosmetics';
@@ -304,10 +304,13 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // (20/11) titre(s) unique(s) du joueur (« world first », uniqueTitle.ts) : juste sous le pseudo
     const uTags = utag(prof?.id ?? (me ? backend.state.user?.id : undefined));
     const badges = (cos.badges ?? []).map((id) => badgeOf(id)).filter((b): b is Cosmetic => !!b);
+    // (05/12) « Je cherche » : du serveur ; sur mon profil, repli sur le choix gardé sur cet appareil
+    const seekId = prof?.seekSub ?? (me ? (() => { try { return localStorage.getItem('bebou.seek') || undefined; } catch { return undefined; } })() : undefined);
     // en-tête compact (retours live 02) : pseudo, puis titre + badges sur UNE ligne, puis devise · « depuis » sur une ligne
     head.innerHTML = `${avaRing(fr, ava, acc ? accordFx(acc.matter) : '')}</div>
       <div class="pf-id">
         <h1${nameStyle(cos.nameColor)}>${esc(name)}</h1>${uTags ? `<div class="pf-utags">${uTags}</div>` : ''}
+        ${seekId && subthemeById(seekId) ? `<div class="pf-seek">📌 ${tr('pf.seeks', { album: esc(subthemeById(seekId)!.label) })}</div>` : ''}
         ${title || badges.length ? `<div class="pf-tline">${title ? titleHtml(title.label, cos.titleStyle) : ''}${badges.length ? `<span class="pf-badges">${badges.map((b) => `<span class="pf-badge" title="${esc(b.label)} · ${esc(b.how)}" aria-label="${esc(b.label)}">${badgeIcon(b.id)} <i>${esc(b.label)}</i></span>`).join('')}</span>` : ''}</div>` : ''}
         ${acc ? `<div class="pf-accord" title="${esc(tr(`at.d.${acc.matter}` as MsgKey))}">${icon('link', 13)}<span>${tr('at.accordOn', { name: tr(`at.m.${acc.matter}` as MsgKey) })}</span></div>` : ''}
         <div class="pf-meta"><span class="pf-bio">${prof?.bio ? `« ${esc(prof.bio)} »` : me ? '<i>' + tr('pf.noInfo') + '</i>' : ''}</span>${prof?.joinedAt ? `<span class="pf-since" title="${tr('pf.since', { date: fmtDate(prof.joinedAt) })}">depuis ${fmtMonth(prof.joinedAt)}</span>` : ''}</div>

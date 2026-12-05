@@ -419,6 +419,8 @@ export interface Profile {
   avatarMedia?: string;
   bannerMedia?: string;
   bio?: string;
+  /** (05/12) l'album qu'il cherche (« Je cherche ») */
+  seekSub?: string;
   /** cartes choisies pour la vitrine (vide = les meilleures, automatiquement) */
   showcase: Array<{ cardId: string; rarity: RarityId }>;
   packsOpened: number;
@@ -665,6 +667,8 @@ export interface GameBackend {
   extendListing?(id: string): Promise<void>;
   /** (05/12) je viens de finir cet album : le serveur revérifie et l'annonce dans le fil (une fois) */
   albumDone?(subId: string): Promise<void>;
+  /** (05/12) « Je cherche cet album » sur mon profil (absent = retirer) */
+  setSeek?(subId?: string): Promise<void>;
   /** (05/12) album ouvert : qui a en double les cartes qui me manquent (60 au plus) */
   albumDups?(cardIds: string[]): Promise<{ cards: Array<{ cardId: string; rarity: RarityId; owners: Array<{ userId: string; name: string; online: boolean; count: number }> }> }>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */

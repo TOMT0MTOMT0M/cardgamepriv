@@ -94,6 +94,8 @@ export default defineSchema({
     notifFullKey: v.optional(v.string()),
     /** petite devise affichée sur le profil */
     bio: v.optional(v.string()),
+    /** (05/12, Hugo) « Je cherche » : UN album (sous-thème) affiché sur le profil */
+    seekSub: v.optional(v.string()),
     /** pity 6★ : boosters d'affilée sans Mythique (src/core/pity.ts) — absent = 0 */
     pityCount: v.optional(v.number()),
     /**

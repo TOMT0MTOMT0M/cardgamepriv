@@ -186,6 +186,7 @@ export const ERR_FR = {
   'profiles.6': 'Pas encore débloquée. {p0}',
   'profiles.7': 'Fichier introuvable : renvoie-le.',
   'profiles.8': 'Ce fichier ne t’appartient pas.',
+  'profiles.9': 'Album inconnu.',
   'presse.1': 'Une pièce est déjà sous la presse : frappe ou encaisse-la.',
   'push.1': 'Notifications pas encore activées côté serveur.',
   'push.2': 'Aucun appareil abonné.',
