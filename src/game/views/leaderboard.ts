@@ -37,6 +37,8 @@ const BOARDS = (): Array<{ id: Board; label: string; unit: (r: LeaderRow) => str
 ];
 /** 1er, 2e… */
 const ord = (n: number) => `${n}<sup>${n === 1 ? 'er' : 'e'}</sup>`;
+/** (05/12, Hugo) couleur de la place (progression.css, `--lc`) : podium 1-3, top 10, top 20, le reste */
+const tierOf = (rank: number) => (rank <= 3 ? `t-${rank}` : rank <= 10 ? 't-top' : rank <= 20 ? 't-mid' : 't-low');
 
 export interface Leaderboard {
   el: HTMLElement;
@@ -210,6 +212,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       const ahead = sorted[mi - 1];
       const behind = sorted[mi + 1];
       mineEl.hidden = false;
+      mineEl.className = `lb-mine ${tierOf(mi + 1)}`;
       mineEl.innerHTML = `<span class="lb-mine-r">${ord(mi + 1)}</span><span class="lb-mine-t"><b>${mi === 0 ? tr('lb.youLead') : tr('lb.youAre', { r: ord(mi + 1), n: sorted.length })}</b><small>${
         ahead ? tr('lb.toPass', { gap: b.gap(ahead, r), name: esc(ahead.name) }) : behind ? tr('lb.behind', { name: esc(behind.name), gap: b.gap(r, behind) }) : ''
       }</small></span><span class="lb-mine-v">${b.unit(r)}</span>`;
@@ -244,8 +247,9 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
     // la liste reprend APRÈS le podium (les 3 premiers n'y sont plus répétés : audit UX3-17)
     for (const [i, r] of sorted.entries()) {
       if (i < 3) continue;
-      const line = h('a', `lb-row${r.id === me ? ' is-me' : ''}${i < 3 ? ` top${i + 1}` : ''}`);
+      const line = h('a', `lb-row ${tierOf(i + 1)}${r.id === me ? ' is-me' : ''}`);
       line.href = `#/profil/${encodeURIComponent(r.id)}`;
+      line.style.setProperty('--w', `${pctOf(r)}%`); // (05/12) voile coloré de la ligne, à la part du premier
       if (r.id === me) line.dataset.me = '1';
       const t = titleOf(r.cosmetics.title);
       line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span><span class="lb-nm"${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</span>${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;

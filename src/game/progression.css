@@ -226,3 +226,37 @@
   .lb-wrap .lb-line { padding-right: 6px; }
 }
 @media not all { .lb-bar { animation: none; } }
+
+/* (05/12, Hugo : « plus de couleur dans le classement, inspire-toi des succès ») mêmes codes que les tuiles de succès :
+   une couleur par PLACE (`--lc`, information) qui porte le halo, le rang, la barre et la valeur.
+   Or / argent / bronze pour le podium, vert pour le top 10, bleu pour le top 20, gris ensuite. */
+.lb-wrap .t-top { --lc: #5fd08a; }
+.lb-wrap .t-mid { --lc: #5b9dff; }
+.lb-wrap .t-low { --lc: #9aa0a8; }
+.lb-wrap .lb-pd.p1, .lb-mine.t-1 { --lc: var(--m1); }
+.lb-wrap .lb-pd.p2, .lb-mine.t-2 { --lc: var(--m2); }
+.lb-wrap .lb-pd.p3, .lb-mine.t-3 { --lc: var(--m3); }
+/* podium : halo en haut à droite (comme `.sc-pill::before`), filet et valeur teintés */
+.lb-wrap .lb-pd:not(.empty) { overflow: hidden; isolation: isolate; border-color: color-mix(in srgb, var(--lc) 55%, var(--gm-line-2)); }
+.lb-wrap .lb-pd.p1 { border-color: var(--lc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lc) 35%, transparent), 0 10px 40px -18px var(--lc); }
+.lb-wrap .lb-pd:not(.empty)::before { content: ''; position: absolute; z-index: -1; right: -35%; top: -45%; width: 110%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lc) 30%, transparent), transparent 68%); }
+.lb-wrap .lb-pd:not(.empty) .lb-ava { box-shadow: 0 0 0 2px color-mix(in srgb, var(--lc) 70%, transparent); }
+.lb-wrap .lb-pd:not(.empty) .lb-pd-v { color: var(--lc); border-top-color: color-mix(in srgb, var(--lc) 35%, var(--gm-line)); font-weight: 600; }
+/* liste : rang et valeur dans la couleur de la place, barre épaisse en couleur, voile coloré proportionnel à la valeur */
+.lb-wrap .lb-row .lb-rank { color: var(--lc); font-weight: 600; }
+.lb-wrap .lb-row .lb-v { color: color-mix(in srgb, var(--lc) 70%, #fff); }
+.lb-wrap .lb-row .lb-bar { height: 3px; background: var(--lc); }
+.lb-wrap .lb-row::before { content: ''; position: absolute; inset: 0 auto 0 0; z-index: -2; width: var(--w); pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lc) 14%, transparent), color-mix(in srgb, var(--lc) 4%, transparent)); }
+.lb-wrap .lb-row .lb-ava { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--lc) 60%, transparent); }
+.lb-wrap .lb-row.is-me { background: color-mix(in srgb, var(--lc) 12%, transparent); }
+.lb-wrap .lb-row.is-me .lb-rank { color: #fff; }
+/* « ta place » : halo et chiffre dans la couleur de la place */
+.lb-mine[class*='t-'] { position: relative; overflow: hidden; isolation: isolate; border-color: var(--lc); }
+.lb-mine[class*='t-']::before { content: ''; position: absolute; z-index: -1; right: -10%; top: -160%; width: 50%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lc) 28%, transparent), transparent 68%); }
+.lb-mine[class*='t-'] .lb-mine-r { color: var(--lc); }
+.lb-mine[class*='t-'] .lb-mine-v { border-color: color-mix(in srgb, var(--lc) 60%, transparent); color: var(--lc); }
+/* catégorie choisie : pastille blanche pleine (repère net au-dessus des couleurs) */
+.lb-wrap .lb-boards button.on { background: #fff; color: #000; }
