@@ -106,6 +106,7 @@ export const fr = {
   'coll.cover': 'Couverture',
   'coll.dups': 'Doublons',
   'coll.sellMode': 'Vendre',
+  'coll.nearDone': 'Presque finis',
   'coll.leftN': { one: 'Encore {n} carte pour finir l’album', other: 'Encore {n} cartes pour finir l’album' },
   'coll.toMarket': 'Au marché',
   'coll.sellModeT': 'Touche tes doublons pour les mettre en vente au prix conseillé, tous ensemble',

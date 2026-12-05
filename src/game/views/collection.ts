@@ -49,7 +49,7 @@ export interface CollectionView {
 type Filter = 'all' | 'owned' | 'missing' | 'dups' | 'fresh';
 type Sort = 'num' | 'stars' | 'recent';
 /** « En cours » (défaut, audit UX3-04) : les albums commencés d'abord, puis complets, puis à 0 % */
-type AlbumSort = 'progress' | 'completion' | 'group' | 'alpha';
+type AlbumSort = 'progress' | 'near' | 'completion' | 'group' | 'alpha';
 type Mode = 'cards' | 'albums' | 'grid' | 'binders' | 'binder' | 'forge';
 /** vue Cartes : tri (retours live n°1) */
 type CardSort = 'rarity' | 'date' | 'alpha' | 'album';
@@ -156,7 +156,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     if (p.filter && p.filter !== 'fresh') filter = p.filter;
     if (p.star && STAR_ORDER.includes(p.star)) star = p.star;
     if (p.sort) sort = p.sort;
-    if (p.albumSort2 && ['progress', 'completion', 'group', 'alpha'].includes(p.albumSort2)) albumSort = p.albumSort2;
+    if (p.albumSort2 && ['progress', 'near', 'completion', 'group', 'alpha'].includes(p.albumSort2)) albumSort = p.albumSort2;
   } catch {
     /* ignore */
   }
@@ -229,7 +229,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     <div class="albums" hidden>
       <div class="al-bar">
         <input class="search al-search" type="search" placeholder="${tr('coll.searchAlbum')}" autocomplete="off" spellcheck="false" aria-label="${tr('coll.searchAlbumA')}">
-        <div class="seg al-sort" aria-label="${tr('coll.albumSort')}"><button data-s="progress">${tr('coll.inProgress')}</button><button data-s="completion">${tr('coll.completion')}</button><button data-s="group">${tr('coll.byGroup')}</button><button data-s="alpha">A → Z</button></div>
+        <div class="seg al-sort" aria-label="${tr('coll.albumSort')}"><button data-s="progress">${tr('coll.inProgress')}</button><button data-s="near">${tr('coll.nearDone')}</button><button data-s="completion">${tr('coll.completion')}</button><button data-s="group">${tr('coll.byGroup')}</button><button data-s="alpha">A → Z</button></div>
         <button class="chip al-wanted" type="button" aria-pressed="false"></button>
         <span class="al-count"></span>
       </div>
@@ -1311,6 +1311,8 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     a.title = tr('coll.viewOf', { label: v.label, live, unit, have: fmtN(have), total: fmtN(total) });
     return a;
   }
+  /** (05/12) clé du tri « Presque finis » : cartes manquantes ; album fini ou pas commencé → tout à la fin */
+  const nearKey = (x: { have: number; total: number }) => (!x.total || x.have === 0 ? 1e9 : x.have >= x.total ? 1e8 : x.total - x.have);
   function renderAlbums(mine: Map<string, PlayerCard>) {
     el.querySelectorAll<HTMLButtonElement>('.al-sort button').forEach((b) => setOn(b, b.dataset.s === albumSort));
     const sig = collectionSig(backend.state);
@@ -1353,6 +1355,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       };
       const sorted = albumSort === 'alpha' || albumSort === 'group' ? [...views].sort((a, b) => a.label.localeCompare(b.label, locale()))
         : albumSort === 'completion' ? [...views].sort((a, b) => stv(b).pct - stv(a).pct || stv(b).have - stv(a).have)
+        : albumSort === 'near' ? [...views].sort((a, b) => nearKey(stv(a)) - nearKey(stv(b)) || stv(b).pct - stv(a).pct)
         : [...views].sort((a, b) => stage(a) - stage(b) || stv(b).have - stv(a).have || 0);
       q('.al-count').textContent = plural(views.length, 'famille');
       albumIo?.disconnect();
@@ -1377,7 +1380,9 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       const x = st(s);
       return !x.total ? 3 : x.have === 0 ? 2 : x.have === x.total ? 1 : 0;
     };
-    if (albumSort === 'progress') subs = [...subs].sort((a, b) => stage(a) - stage(b) || (stage(a) === 0 ? st(b).have - st(a).have || st(b).pct - st(a).pct : stage(a) === 1 ? st(b).total - st(a).total : 0) || a.label.localeCompare(b.label, locale()));
+    // (05/12, Hugo) « Presque finis » : ceux à qui il manque le moins de cartes d'abord ; finis et vides à la fin
+    if (albumSort === 'near') subs = [...subs].sort((a, b) => nearKey(st(a)) - nearKey(st(b)) || st(b).pct - st(a).pct || a.label.localeCompare(b.label, locale()));
+    else if (albumSort === 'progress') subs = [...subs].sort((a, b) => stage(a) - stage(b) || (stage(a) === 0 ? st(b).have - st(a).have || st(b).pct - st(a).pct : stage(a) === 1 ? st(b).total - st(a).total : 0) || a.label.localeCompare(b.label, locale()));
     else if (albumSort === 'completion') subs = [...subs].sort((a, b) => st(b).pct - st(a).pct || st(b).have - st(a).have || a.label.localeCompare(b.label, locale()));
     else if (albumSort === 'alpha') subs = [...subs].sort((a, b) => a.label.localeCompare(b.label, locale()));
     else subs = [...subs].sort((a, b) => grpLabel(a).localeCompare(grpLabel(b), locale()) || a.label.localeCompare(b.label, locale()));
