@@ -7,7 +7,9 @@ import { mutation, query } from './_generated/server';
 import type { Doc } from './_generated/dataModel';
 import { getUserByToken, requireUser } from './auth';
 import { PACK_CAP, PACK_REGEN_MS } from '../src/core/packRegen';
-import { STREAK_REWARD, claimStreak as claimStreakState, streakClaimable, touchStreak } from '../src/core/streak';
+import { claimStreak as claimStreakState, streakClaimable, streakDay, touchStreak } from '../src/core/streak';
+import { addCoins } from './econLib';
+import { fm } from '../src/core/msgs';
 import { catalogEntry } from '../src/core/sets/themes';
 import { presenceOf, syncPresence, cosOf } from './presence';
 import { setWish } from './wishes';
@@ -154,7 +156,10 @@ export const toggleWishFam = mutation({
   },
 });
 
-/** Récompense de la série de connexion (jour 7 de chaque cycle) : boosters ajoutés à la réserve. */
+/**
+ * Récompense de la série de connexion (src/core/streak.ts) : (05/12) pièces des jours 1 à 6, boosters du jour 7 (gardés
+ * tant qu'ils ne sont pas réclamés). `reward` = boosters (lu tel quel par les vieux onglets), `coins` = pièces.
+ */
 export const claimStreak = mutation({
   args: { sessionToken: v.string() },
   handler: async (ctx, { sessionToken }) => {
@@ -163,9 +168,12 @@ export const claimStreak = mutation({
     const streak = touchStreak(user.streak, now) ?? user.streak;
     const r = claimStreakState(streak);
     if (typeof r === 'string') throw new ConvexError(r);
-    const regen = regenOf(user, now);
-    await ctx.db.patch(user._id, { streak: r, packBalance: regen.balance + STREAK_REWARD, packRegenAt: regen.regenAt });
-    return { reward: STREAK_REWARD };
+    if (r.packs) {
+      const regen = regenOf(user, now);
+      await ctx.db.patch(user._id, { streak: r.state, packBalance: regen.balance + r.packs, packRegenAt: regen.regenAt });
+    } else await ctx.db.patch(user._id, { streak: r.state });
+    if (r.coins) await addCoins(ctx, user._id, r.coins, 'streak', fm('c.streak', { day: streakDay(r.state) }), { earned: true });
+    return { reward: r.packs, coins: r.coins };
   },
 });
 

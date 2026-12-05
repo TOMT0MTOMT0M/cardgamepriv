@@ -557,7 +557,7 @@ export const ficheData = internalQuery({
  * la carte. `publish` = l'index R2 est à republier.
  */
 export const ficheAct = internalMutation({
-  args: { action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier')), fixId: v.optional(v.string()), jobId: v.optional(v.string()), text: v.string() },
+  args: { action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier'), v.literal('cestbon')), fixId: v.optional(v.string()), jobId: v.optional(v.string()), text: v.string() },
   handler: async (ctx, a) => {
     const now = Date.now();
     const text = a.text.trim().slice(0, 600);
@@ -594,6 +594,15 @@ export const ficheAct = internalMutation({
       const e = catalogEntry(fix.cardId);
       if (text.length >= 12 && e) await applyOps(ctx, [{ op: 'add', id: '', text, scope: `theme:${e.themeId}` }], 'consigne', [`theme:${e.themeId}`]);
       return { ok: true, publish: false, msg: 'Validée : l’agent s’en souviendra.' };
+    }
+    // (05/12, Hugo) « C'est bon » : la carte va bien telle quelle (ou est déjà réparée à la main) — la fiche est rangée
+    // (« Image gardée »), une proposition du bot en attente est refusée, les signalements ouverts sont traités. Rien ne
+    // change chez les joueurs : aucune image en ligne n'est touchée.
+    if (a.action === 'cestbon' && job && job.status !== 'attente') {
+      if (fix?.state === 'proposee') await ctx.db.patch(fix._id, { state: 'annulee', feedback: text || 'image déjà bonne (équipe)', updatedAt: now });
+      await ctx.db.patch(job._id, { status: 'gardee', note: `c’est bon (équipe)${text ? ` : ${text}` : ''}`, updatedAt: now });
+      for (const r of await openReports(ctx, job.cardId)) await ctx.db.patch(r._id, { status: 'traitee', adminNote: 'image jugée bonne par l’équipe (réparateur)', updatedAt: now });
+      return { ok: true, publish: false, msg: 'C’est noté : fiche rangée, image gardée.' };
     }
     if (a.action === 'relancer' && job && job.status !== 'attente') {
       await ctx.db.patch(job._id, { status: 'attente', nextAt: now, retries: 0, runs: Math.min(job.runs, MAX_RUNS_CARD - 1), fixes: Math.min(job.fixes, MAX_FIXES_CARD - 1), hint: text || undefined, updatedAt: now });

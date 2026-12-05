@@ -129,6 +129,7 @@ openingP.catch(() => undefined); // (l'échec est traité par boot())
 void shellP.then(enableMythicReplay, () => undefined); // (08/11) « Rejouer » des 6★ dans les visionneuses
 import { promptPush, syncPush } from './notif';
 import { setBubbleSound, watchBubbles } from './bubble';
+import { saveData } from '../core/saveData';
 // (V2) toutes les pastilles grandissent et éclatent en bulle de savon (bubble.ts) — rien à changer dans les pages
 watchBubbles();
 await langP;
@@ -140,6 +141,8 @@ const backend: GameBackend = await backendP.catch((e: unknown) => {
 if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && syncPushOnce()));
 // (V3, C bis) pastille « une carte que tu veux est en vente » sur « Marché » (src/game/wishSales.ts)
 if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && wishSales.start(backend)));
+// (05/12, Hugo) petite fête quand un album vient d'être fini (+ une ligne dans le fil, côté serveur)
+void import('./albumParty').then((m) => m.watchAlbums(backend, () => void shellP.then((s) => s.sfx.chime(4, 0.1))));
 let pushSynced = false;
 function syncPushOnce() {
   if (pushSynced) return;
@@ -244,6 +247,18 @@ top.innerHTML = `
 // Suggestions passent dans un petit groupe à part (ordinateur) et dans le menu du profil (téléphone).
 // lien d'évitement (visible seulement au clavier) : saute l'en-tête
 top.querySelector('.skip')!.addEventListener('click', () => viewHost.focus());
+// (05/12, Hugo) toucher l'onglet de la page où l'on est déjà = retour en haut (la page, et ce qui défile dedans)
+top.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLElement>('nav a, .nav-extra a');
+  if (!a || a.getAttribute('aria-current') !== 'page') return;
+  const v = viewHost.firstElementChild as HTMLElement | null;
+  if (!v) return;
+  const scrolled = [v, ...v.querySelectorAll<HTMLElement>('*')].filter((n) => n.scrollTop > 0 && n.scrollHeight > n.clientHeight).slice(0, 4);
+  if (!scrolled.length && scrollY <= 0) return;
+  e.preventDefault();
+  for (const n of scrolled) n.scrollTo({ top: 0, behavior: 'smooth' });
+  if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 const meEl = top.querySelector<HTMLElement>('.me')!;
 const tradeBadge = top.querySelector<HTMLElement>('.badge')!;
 // cartes obtenues depuis la dernière visite de la collection : pastille dorée sur l'onglet
@@ -1097,8 +1112,7 @@ document.addEventListener(
 );
 
 function prefetchPages() {
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (conn?.saveData || /2g/.test(conn?.effectiveType ?? '')) return;
+  if (saveData()) return;
   const queue = Object.values(PAGE_MODULES);
   const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 300));
   const next = () => {

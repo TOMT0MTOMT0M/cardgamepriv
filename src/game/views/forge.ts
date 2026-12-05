@@ -1,6 +1,6 @@
 import { t as tr } from '../../core/i18n';
 import type { GameBackend, GameState } from '../backend';
-import { cardKey, lockedCards } from '../backend';
+import { BOARD_HOURS, cardKey, lockedCards } from '../backend';
 import type { Shell } from '../shell';
 import { BURN_MAX_ITEMS, CARD_VALUE, FORGE_FULL, FORGE_TIERS, burnable, cardsValue, econV2, fmtCoins, forgeDone, forgeYield, type StakeItem } from '../../core/economy';
 import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, quickSellPlan } from '../../core/market';
@@ -12,6 +12,11 @@ import { confirmTap, guarded, isPending, protectIcons, protection } from './safe
 import { coinsHtml } from './wallet';
 import '../games.css';
 import '../casino.css'; // (V2) direction « usinage » : mêmes panneaux que l'espace Jeux
+
+/** (05/12) « Forge → échange » : une annonce d'échange, la plus longue durée du marché, 12 cartes au plus (convex/listings.ts) */
+const TRADE_HOURS = BOARD_HOURS[BOARD_HOURS.length - 1];
+import { haptics } from '../../core/haptics';
+const TRADE_ITEMS_MAX = 12;
 
 /**
  * LA FORGE (doublons → pièces) — retours live 02 : sortie de l'espace Jeux (ce n'est pas un jeu), elle vit dans la
@@ -83,6 +88,36 @@ const LOW_MAX_STARS = 4;
 export function createForge(backend: GameBackend, shell: Shell) {
   const el = h('div', 'forge-view');
   const sel = new Map<string, StakeItem>();
+  /**
+   * (05/12, Hugo) « Garder ce que les joueurs veulent » : les sélections rapides laissent de côté les doublons qu'un
+   * autre joueur (n'importe lequel) a dans ses envies. Le choix est GARDÉ (localStorage) d'une visite à l'autre. Les
+   * cartes voulues sont relues au plus toutes les 2 min (`marketWanted`, par lots de WANTED_CARDS_MAX).
+   */
+  let keepWanted = (() => { try { return localStorage.getItem('bebou.fgKeepWanted') === '1'; } catch { return false; } })();
+  let wantedSet = new Set<string>();
+  let wantedAt = 0;
+  let wantedBusy = false;
+  async function refreshWanted(ids: string[]) {
+    if (!keepWanted || wantedBusy || Date.now() - wantedAt < 120_000) return;
+    wantedBusy = true;
+    try {
+      const uniq = [...new Set(ids)];
+      const next = new Set<string>();
+      for (let i = 0; i < uniq.length; i += WANTED_CARDS_MAX) {
+        const part = uniq.slice(i, i + WANTED_CARDS_MAX).map((cardId) => ({ cardId, rarity: dups.find((d) => d.cardId === cardId)!.rarity }));
+        const w = await backend.marketWanted(part);
+        for (const c of w.cards) if (c.ids.length) next.add(c.cardId);
+      }
+      wantedSet = next;
+      wantedAt = Date.now();
+    } catch {
+      /* démo / serveur sans réponse : rien de gardé */
+    } finally {
+      wantedBusy = false;
+    }
+    if (el.isConnected) render();
+  }
+  const keptByWish = (d: { cardId: string }) => keepWanted && wantedSet.has(d.cardId);
   /** dernière sélection rapide (« Tous les 4★ ») : on peut l'annuler d'un toucher */
   let undo: Map<string, StakeItem> | null = null;
   const sfx = () => {
@@ -147,14 +182,20 @@ export function createForge(backend: GameBackend, shell: Shell) {
     }
   }
   /** vend `sell` (s'il y en a) puis brûle `burn` ; la sélection est vidée AVANT l'envoi (jamais rien deux fois) */
-  async function send(btn: HTMLElement, burn: StakeItem[], sell?: Offer['plan']) {
+  async function send(btn: HTMLElement, burn: StakeItem[], sell?: Offer['plan'], trade = false) {
     const before = new Map([...sel].map(([k, v]) => [k, { ...v }]));
     sel.clear();
     undo = null;
     offer = null;
     let sold = '';
     try {
-      if (sell?.sell.length) {
+      // (05/12, Hugo) « Proposer en échange » : les cartes voulues partent en UNE annonce d'échange (48 h, 12 cartes au
+      // plus, comme au marché) au lieu d'être vendues ; elles restent dans la collection tant que personne n'échange
+      if (trade && sell?.sell.length) {
+        const give = sell.sell.slice(0, TRADE_ITEMS_MAX).map(({ cardId, rarity: r, count }) => ({ cardId, rarity: r, count }));
+        await busyButton(btn, backend.createListing(give, [], undefined, TRADE_HOURS));
+        sold = tr('fg.traded', { n: give.reduce((a, s) => a + s.count, 0), h: TRADE_HOURS });
+      } else if (sell?.sell.length) {
         const { listed } = await busyButton(btn, backend.marketQuickSell(sell.sell));
         sold = tr('fg.sold', { n: listed, coins: fmtCoins(sell.coins) });
       }
@@ -163,6 +204,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
         ui?.grid.classList.add('flash');
         sfx();
       }
+      haptics.pulse([8, 30, 12]);
       toast([sold, r ? tr('fg.burned', { n: r.count, dups: plural(r.count, 'doublon'), coins: fmtCoins(r.coins) }) : ''].filter(Boolean).join(' · '), 'ok');
       setTimeout(() => el.isConnected && !el.closest('[hidden]') && render(), 400);
     } catch (err) {
@@ -187,7 +229,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
     box.innerHTML = `<div class="fg-sell-q"><b>${tr('fg.sellQ', { n: k, who: tr('fg.sellWho', { n: p.players }), coins: fmtCoins(p.coins) })}</b></div>
       <div class="fg-sell-row"></div>
       <div class="muted fg-sell-note">${notes.join(' ')}</div>
-      <div class="fg-sell-acts"><button class="btn-primary fg-sell-go">${tr('fg.sellGo')}</button><button class="btn-ghost fg-sell-all">${tr('fg.sellAll', { x: ` · +${fmtCoins(paidAll)}` })}</button><button class="linkish fg-sell-back">${tr('fg.sellBack')}</button></div>`;
+      <div class="fg-sell-acts"><button class="btn-primary fg-sell-go">${tr('fg.sellGo')}</button><button class="btn-ghost fg-trade-go">${tr('fg.tradeGo')}</button><button class="btn-ghost fg-sell-all">${tr('fg.sellAll', { x: ` · +${fmtCoins(paidAll)}` })}</button><button class="linkish fg-sell-back">${tr('fg.sellBack')}</button></div>`;
     const row = box.querySelector<HTMLElement>('.fg-sell-row')!;
     for (const s of p.sell) row.append(cardTile(s.cardId, s.rarity, { mini: true, label: `${s.count > 1 ? `${s.count}× ` : ''}${fmtCoins(marketAdvised(s.rarity))}` }));
   }
@@ -222,8 +264,9 @@ export function createForge(backend: GameBackend, shell: Shell) {
     dups = forgeDups(st);
     quickBy = new Map();
     protBy = new Map();
+    void refreshWanted(dups.map((d) => d.cardId));
     for (const d of dups) {
-      if (d.protect.length) protBy.set(d.rarity, (protBy.get(d.rarity) ?? 0) + 1);
+      if (d.protect.length || keptByWish(d)) protBy.set(d.rarity, (protBy.get(d.rarity) ?? 0) + 1);
       else {
         const l = quickBy.get(d.rarity);
         if (l) l.push(d);
@@ -246,7 +289,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
       pendingPreselect = null;
       undo = null;
     }
-    const now = `${lockedN}#${dups.map((d) => `${cardKey(d)}|${d.spare}|${d.locked}|${d.protect.join(',')}`).join(';')}`;
+    const now = `${lockedN}#${keepWanted ? wantedSet.size : '-'}#${dups.map((d) => `${cardKey(d)}|${d.spare}|${d.locked}|${d.protect.join(',')}`).join(';')}`;
     if (now !== shape || !ui || !el.contains(ui.grid)) {
       shape = now;
       build(lockedN);
@@ -262,7 +305,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
     el.innerHTML = `<div class="gm-panel gm-forge"><div class="gm-ph"><b>${tr('fg.title')}</b><span class="muted">${tr('fg.count', { n: free, nf: fmtN(free), locked: lockedN ? tr('fg.locked', { n: lockedN, nf: fmtN(lockedN) }) : '' })}</span></div> <!-- i18n-ok -->
       <div class="muted fg-rate">${tr('fg.values')}</div>
       <div class="muted fg-yield"></div>
-      <div class="gm-quick">${rars.map((r) => `<button class="chip" data-q="${r}" style="--rc:${rarity(r).hex}"></button>`).join('')}${rars.filter((r) => starCount(r) <= LOW_MAX_STARS).length > 1 ? '<button class="chip gm-low" data-qle="1"></button>' : ''}<button class="btn-ghost sm gm-none"></button><button class="linkish gm-undo" hidden>${tr('fg.cancelQuick')}</button></div>
+      <div class="gm-quick">${rars.map((r) => `<button class="chip" data-q="${r}" style="--rc:${rarity(r).hex}"></button>`).join('')}${rars.filter((r) => starCount(r) <= LOW_MAX_STARS).length > 1 ? '<button class="chip gm-low" data-qle="1"></button>' : ''}<button class="btn-ghost sm gm-none"></button><button class="chip gm-keep${keepWanted ? ' on' : ''}" style="--rc:#6f9a74" aria-pressed="${keepWanted}" title="${esc(tr('fg.keepWantedT'))}">🤝 ${tr('fg.keepWanted')}</button><button class="linkish gm-undo" hidden>${tr('fg.cancelQuick')}</button></div>
       ${anyMark ? `<div class="gm-legend-p muted">${esc(LEGEND)}</div>` : ''}
       <div class="gm-legend-p muted gm-full" hidden>${tr('fg.maxItems', { n: BURN_MAX_ITEMS })}</div>
       <div class="gm-fgrid"></div>
@@ -310,7 +353,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
       for (const d of list.slice(0, FORGE_PER_RARITY)) {
         const k = cardKey(d);
         const why = [...d.protect, ...(d.locked ? [tr('fg.lockedN', { n: d.locked })] : [])];
-        const sig = `${d.spare}|${why.join(',')}`;
+        const sig = `${d.spare}|${why.join(',')}|${keptByWish(d) ? 1 : 0}`;
         const old = kept.get(k);
         if (old && old.sig === sig && old.badge) {
           old.d = d;
@@ -323,7 +366,7 @@ export function createForge(backend: GameBackend, shell: Shell) {
         const t = cardTile(d.cardId, d.rarity, { mini: true, count: d.spare, label });
         t.dataset.k = k;
         t.title = `${cardName(d.cardId)} · ${plural(d.spare, 'exemplaire brûlable', 'exemplaires brûlables')}${why.length ? ` · ${why.join(', ')}` : ''}`; // i18n-ok
-        const icons = protectIcons(d.protect) + (d.locked ? '🔒' : '');
+        const icons = protectIcons(d.protect) + (d.locked ? '🔒' : '') + (keptByWish(d) ? '🤝' : '');
         if (icons) t.insertAdjacentHTML('beforeend', `<span class="ct-prot gm-prot" aria-label="${esc(why.join(', '))}">${icons}</span>`);
         tiles.set(k, { t, sig, badge: t.querySelector<HTMLElement>(':scope > .badge'), label, on: false, d });
         frag.append(t);
@@ -444,6 +487,18 @@ export function createForge(backend: GameBackend, shell: Shell) {
       undo = null;
       return update(k);
     }
+    if (target.closest('.gm-keep')) {
+      keepWanted = !keepWanted;
+      try {
+        localStorage.setItem('bebou.fgKeepWanted', keepWanted ? '1' : '0');
+      } catch {
+        /* navigation privée */
+      }
+      // relue tout de suite à l'activation ; un toucher à la main sur une carte voulue la choisit quand même
+      if (keepWanted) wantedAt = 0;
+      shape = '';
+      return render();
+    }
     const chip = target.closest<HTMLButtonElement>('[data-q]');
     if (chip) {
       if (isPending('forge')) return;
@@ -479,11 +534,12 @@ export function createForge(backend: GameBackend, shell: Shell) {
       return update();
     }
     // (v2.1.41) la proposition « Forge → vente » : [Mettre en vente] (le reste est forgé) / [Tout forger quand même] / Annuler
-    const sellBtn = target.closest<HTMLButtonElement>('.fg-sell-go, .fg-sell-all');
+    const sellBtn = target.closest<HTMLButtonElement>('.fg-sell-go, .fg-sell-all, .fg-trade-go');
     if (sellBtn && offer) {
       const o = offer;
       const go = sellBtn.classList.contains('fg-sell-go');
-      return void guarded('forge', sellBtn, () => (go ? send(sellBtn, o.plan.rest, o.plan) : send(sellBtn, o.items)), { keepOnSuccess: true });
+      const trade = sellBtn.classList.contains('fg-trade-go');
+      return void guarded('forge', sellBtn, () => (go || trade ? send(sellBtn, o.plan.rest, o.plan, trade) : send(sellBtn, o.items)), { keepOnSuccess: true });
     }
     if (target.closest('.fg-sell-back')) {
       if (isPending('forge')) return;

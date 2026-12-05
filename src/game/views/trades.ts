@@ -23,6 +23,9 @@ import { DUR, EASING } from '../../core/motion';
 import { createTradeBalance, type BalSide } from './tradeBalance';
 import { wishSales } from '../wishSales';
 import '../echanges.css';
+import { dmKey } from '../../core/chat';
+/** (05/12, Hugo) messages rapides sous un échange en cours (message privé à l'autre joueur) */
+const QUICK_MSGS = () => [tr('tr.qm1'), tr('tr.qm2'), tr('tr.qm3'), tr('tr.qm4')];
 
 /**
  * (REFONTE 11/11 — « fouillis, compliqué, fastidieux » → une seule page, trois zones ; échanges serveur : convex/deals.ts)
@@ -565,9 +568,28 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
           ? `<div class="act t-sealed"><span class="t-seal" role="status"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="in" cx="32" cy="32" r="23"/><path d="M21.5 33 l7.5 7.5 l14.5 -16"/></svg><span class="t-seal-t"><b>${tr('tr.sealed')}</b><small>${tr('tr.sealedBy', { name: esc(t.fromName) })}</small></span></span></div>`
           : t.quick
           ? `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost t-pick">${tr('tr.pickOther')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`
-          : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">Contre-proposer</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
+          : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">${tr('tr.editResend')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
         r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div><div class="its">${itemsHtml(t.offered, [], true)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, lasts)}</div>${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${gaugeHtml(t.requested, t.offered, f.cls === 'warn' ? 'warn' : f.cls === 'ok' ? 'ok' : '')}${f.txt ? `<div class="fair ${f.cls}">${esc(f.txt)}</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
       } else r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tr('tr.toGive', { tag, when })}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, [], true)}</div><div class="act"><span class="muted">${tr('tr.waiting')}</span>${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('pf.cancel')}</button></div>`;
+      // (05/12, Hugo) messages rapides : partent en message privé à l'autre joueur, sans quitter l'échange
+      if (backend.chat && backend.state.user && !sealing.get(t.id)?.stamped) {
+        const other = dir === 'in' ? { id: t.fromId, name: t.fromName } : { id: t.toId, name: t.toName };
+        const qm = h('div', 'tq-msgs', QUICK_MSGS().map((m, i) => `<button class="chip tq-m" data-i="${i}">${esc(m)}</button>`).join(''));
+        qm.addEventListener('click', async (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.tq-m');
+          if (!b || b.disabled) return;
+          b.disabled = true;
+          try {
+            await backend.chat!.send(dmKey(backend.state.user!.id, other.id), { text: QUICK_MSGS()[Number(b.dataset.i)], clientId: `tq-${t.id}-${Date.now().toString(36)}` });
+            b.classList.add('sent');
+            toast(tr('tr.qmSent', { name: other.name }), 'ok');
+          } catch (err) {
+            b.disabled = false;
+            toast(errMsg(err), 'err');
+          }
+        });
+        r.append(qm);
+      }
       const act = async (fn: () => Promise<void>, ok: string, btn?: HTMLElement | null) => {
         if (r.dataset.busy || busyTrades.has(t.id)) return; // (anti double-toucher : les boutons sont aussi désactivés)
         r.dataset.busy = '1';
@@ -768,7 +790,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         r.className = `trade hist ${t.status}`;
         r.innerHTML = `<div class="who"><span class="hx-k">${tr('tr.h.trade')}</span> <b>${esc(out ? t.toName : t.fromName)}</b> · <span class="st">${LABEL[t.status]}</span> ${when(row.at)}</div>
         <div class="hist-row"><span class="hl">${out ? tr('tr.youGave') : tr('tr.theyGave')}</span><div class="its">${itemsHtml(t.offered)}</div></div>
-        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>`;
+        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>${out && t.status === 'declined' && Date.now() - row.at < 7 * 86400_000 ? `<div class="act"><button class="btn-ghost t-retry">${tr('tr.retry')}</button></div>` : ''}`;
+        // (05/12, Hugo) refusé : « Proposer autre chose » rouvre la proposition déjà remplie, à modifier avant d'envoyer
+        r.querySelector('.t-retry')?.addEventListener('click', () => void retryTrade(t));
       } else {
         const m = row.m;
         const sale = row.kind === 'sale';
@@ -882,9 +906,24 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   }
 
   /** Contre-proposer : on reprend l'échange reçu dans le composeur (inversé : je donne ce qu'il demandait, je demande ce qu'il offrait). */
+  async function retryTrade(t: TradeView) {
+    const f = backend.state.friends.find((x) => x.id === t.toId) ?? { id: t.toId, name: t.toName, online: false, packsOpened: 0 };
+    await pick(f);
+    give = t.offered.map((it) => ({ ...it }));
+    get = t.requested.map((it) => ({ ...it }));
+    for (const it of give) {
+      const c = backend.state.collection.find((x) => cardKey(x) === cardKey(it));
+      maxOf.set(`give:${cardKey(it)}`, c ? freeCount(c) : it.count);
+    }
+    for (const it of get) maxOf.set(`get:${cardKey(it)}`, theirs.find((x) => cardKey(x) === cardKey(it))?.count ?? it.count);
+    give = give.filter((it) => (maxOf.get(`give:${cardKey(it)}`) ?? 0) > 0);
+    renderTray();
+    if (!phone()) setTrayOpen(true);
+    toast(tr('tr.retryHelp'), 'info');
+  }
   async function startCounter(t: TradeView) {
-    const f = backend.state.friends.find((x) => x.id === t.fromId);
-    if (!f) return toast(tr('tr.friendNotFound'), 'err');
+    // (05/12, Hugo) « Modifier et renvoyer » aussi pour un joueur qui n'est pas (ou plus) ami : on est peu nombreux
+    const f = backend.state.friends.find((x) => x.id === t.fromId) ?? { id: t.fromId, name: t.fromName, online: false, packsOpened: 0 };
     countering = t;
     give = t.requested.map((it) => ({ ...it }));
     get = t.offered.map((it) => ({ ...it }));

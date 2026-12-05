@@ -223,7 +223,9 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
     const draw = () => {
       const sent = done.has(dKey(d));
       w.classList.toggle('sent', sent);
-      w.innerHTML = `<div class="fy-who"><span class="dot${d.online ? ' on' : ''}" title="${d.online ? tr('fy.online') : tr('fy.offline')}"></span><b>${esc(shortName(d.name))}</b><span class="fy-dup">${tr('fy.hasDup')}</span></div>
+      // (05/12, Hugo) échange parfait : il cherche aussi la carte que tu donnes — en tête de liste, badge et filet vert
+      w.classList.toggle('perfect', d.theyWish);
+      w.innerHTML = `<div class="fy-who"><span class="dot${d.online ? ' on' : ''}" title="${d.online ? tr('fy.online') : tr('fy.offline')}"></span><b>${esc(shortName(d.name))}</b><span class="fy-dup">${tr('fy.hasDup')}</span>${d.theyWish ? `<span class="fy-perfect">🤝 ${tr('fy.perfect')}</span>` : ''}</div>
         <div class="fy-swap">${cardChip(d.get, tr('fy.youGet'), '<em class="fy-wish">' + tr('fy.inWishes') + '</em>')}<span class="fy-arrow" aria-hidden="true">⇄</span>${cardChip(d.give, tr('fy.youGive'), d.theyWish ? '<em class="fy-wish">' + tr('fy.theyWantIt') + '</em>' : '<em class="fy-lack">' + tr('fy.theyLack') + '</em>')}</div>
         <div class="fy-act">${!sent ? `<button class="linkish fy-change">${tr('fy.giveOther')}</button>` : '<span></span>'}<button class="${sent ? 'btn-ghost' : 'btn-primary'} fy-ask"${sent ? ' disabled' : ''}>${sent ? tr('fy.asked') : tr('fy.ask')}</button></div>`;
       w.querySelector('.fy-ask')?.addEventListener('click', async (e) => {
@@ -264,7 +266,8 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
 
   function render() {
     if (!data) return;
-    const deals = data.deals;
+    // (05/12) les échanges parfaits (chacun veut la carte de l'autre) d'abord, puis l'ordre du serveur
+    const deals = [...data.deals].sort((a, b) => Number(b.theyWish) - Number(a.theyWish));
     dealsEl.replaceChildren(...deals.map(dealEl));
     if (!deals.length) {
       const wishes = backend.state.wishlist.length;

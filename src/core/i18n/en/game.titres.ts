@@ -4,6 +4,8 @@ import type { fr } from '../fr/game.titres';
 
 export const en: PartOf<typeof fr> = {
   'ut.tip': 'Unique title · first to complete {set}',
+  'ap.kicker': 'Album complete',
+  'ap.sub': 'Every card is yours · posted in the feed',
   'ut.kicker': 'Unique title',
   'ut.wonFirst': 'First in the club',
   'ut.wonSet': '{set} · {n}/{n}',

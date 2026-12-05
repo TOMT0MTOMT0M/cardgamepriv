@@ -60,6 +60,7 @@ export const fr = {
   'cp.online': 'actif récemment',
   'cp.forSaleT': 'En vente',
   'cp.avgT': 'Prix moyen des ventes :',
+  'cp.histT': 'Dernières ventes',
   'cp.avgD': { one: 'sur {n} vente · dernière {last}', other: 'sur {n} ventes · dernière {last}' },
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

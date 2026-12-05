@@ -94,3 +94,23 @@ describe('marché', () => {
     if (bebou) await expect(t.mutation(api.market.sell, { sessionToken: alice.token, cardId: bebou.id, rarity: 'secret', price: 5 })).rejects.toThrow(/⟦(deals\.5|market\.7)[⟧{]/);
   });
 });
+
+describe('changer le prix de sa vente (05/12, Hugo)', () => {
+  test('seulement le vendeur, bornes du marché, l’acheteur paie le prix affiché', async () => {
+    const t = convexTest(schema, modules);
+    const mk = (name: string) =>
+      t.run(async (ctx) => {
+        const id = await ctx.db.insert('users', { discordId: name, username: name, displayName: name, packBalance: 0, lastDailyClaimAt: 0, totalPacksOpened: 0, lastSeenAt: Date.now() });
+        await ctx.db.insert('sessions', { token: `tok-${name}`, userId: id, createdAt: Date.now(), expiresAt: Date.now() + 86400000 });
+        return id;
+      });
+    const sel = await mk('sel');
+    await mk('bob');
+    const id = await t.run((ctx) => ctx.db.insert('market', { sellerId: sel, cardId: 'x', rarity: 'common', mintNumber: 1, price: 10, status: 'open', createdAt: Date.now() }));
+    await expect(t.mutation(api.market.reprice, { sessionToken: 'tok-bob', id, price: 12 })).rejects.toThrow(/⟦(market\.11)[⟧{]/);
+    await expect(t.mutation(api.market.reprice, { sessionToken: 'tok-sel', id, price: 0 })).rejects.toThrow();
+    await t.mutation(api.market.reprice, { sessionToken: 'tok-sel', id, price: 12 });
+    expect((await t.run((ctx) => ctx.db.get(id)))!.price).toBe(12);
+    await expect(t.mutation(api.market.buy, { sessionToken: 'tok-bob', id, price: 10 })).rejects.toThrow(/⟦(market\.6)[⟧{]/);
+  });
+});

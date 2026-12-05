@@ -419,6 +419,8 @@ export interface Profile {
   avatarMedia?: string;
   bannerMedia?: string;
   bio?: string;
+  /** (05/12) l'album qu'il cherche (« Je cherche ») */
+  seekSub?: string;
   /** cartes choisies pour la vitrine (vide = les meilleures, automatiquement) */
   showcase: Array<{ cardId: string; rarity: RarityId }>;
   packsOpened: number;
@@ -458,6 +460,8 @@ export interface LeaderRow {
   albums?: number;
   wins?: number;
   earned?: number;
+  /** (05/12) cartes différentes par thème (gaming, pop, sport, monde) — classement « Par thème » */
+  th?: Record<string, number>;
 }
 
 /** Entrée du fil d'activité d'un joueur. */
@@ -605,8 +609,8 @@ export interface GameBackend {
   toggleWish(cardId: string): Promise<void>;
   /** (v2.1) Envies : marque / retire une famille entière (state.wishFams suit). */
   toggleWishFam(key: string): Promise<void>;
-  /** Récompense de la série de connexion (jour 7) : boosters gagnés. */
-  claimStreak(): Promise<number>;
+  /** Récompense de la série de connexion : (05/12) pièces des jours 1 à 6, boosters du jour 7. */
+  claimStreak(): Promise<{ packs: number; coins: number }>;
   /** Pochette d'un sous-thème (vue Albums) : une carte possédée, ou rien = automatique. */
   setSubthemeCover(subthemeId: string, cardId?: string): Promise<void>;
   // classeurs perso
@@ -646,6 +650,8 @@ export interface GameBackend {
   /** (v2.1.41) met ces exemplaires en vente au prix conseillé ; les joueurs qui les veulent sont prévenus (une fois chacun) */
   marketQuickSell(items: Array<{ cardId: string; rarity: RarityId; count: number }>): Promise<{ listed: number }>;
   marketCancel(id: string): Promise<void>;
+  /** (05/12) changer le prix de ma vente sans la retirer */
+  marketReprice?(id: string, price: number): Promise<void>;
   /** `price` : le prix affiché (refusé s'il a changé entre-temps) */
   marketBuy(id: string, price: number): Promise<void>;
   // ── (V3) ENCHÈRES (convex/auctions.ts) : abonnement seulement quand la pastille « Enchères » est à l'écran
@@ -661,6 +667,14 @@ export interface GameBackend {
   watchWishSales?(cb: (l: WishSale[]) => void): () => void;
   createListing(items: TradeItem[], wanted: Array<{ cardId: string; rarity: RarityId }>, note: string | undefined, hours: number): Promise<void>;
   cancelListing(id: string): Promise<void>;
+  /** (05/12) prolonger mon annonce de 48 h (moins de 6 h restantes) */
+  extendListing?(id: string): Promise<void>;
+  /** (05/12) je viens de finir cet album : le serveur revérifie et l'annonce dans le fil (une fois) */
+  albumDone?(subId: string): Promise<void>;
+  /** (05/12) « Je cherche cet album » sur mon profil (absent = retirer) */
+  setSeek?(subId?: string): Promise<void>;
+  /** (05/12) album ouvert : qui a en double les cartes qui me manquent (60 au plus) */
+  albumDups?(cardIds: string[]): Promise<{ cards: Array<{ cardId: string; rarity: RarityId; owners: Array<{ userId: string; name: string; online: boolean; count: number }> }> }>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
   makeOffer(listingId: string, offered: TradeItem[], note?: string): Promise<void>;
   withdrawOffer(id: string): Promise<void>;

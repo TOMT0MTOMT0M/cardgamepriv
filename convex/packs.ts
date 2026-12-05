@@ -543,6 +543,10 @@ export const preparePacks = mutation({
         out.push(await prepareOne(ctx, user, packKind, themeId, eventId, { lookup: false, tail: false }));
         sealed++;
       } catch (e) {
+        // (05/12, Hugo : « Encore ×10 n'en ouvre que 9, il en reste un en réserve ») réserve libre épuisée : les boosters
+        // d'avance des AUTRES sortes (normaux) sont dans la réserve affichée ; comme pour un booster seul (prepareOne),
+        // ce sont eux qui s'ouvrent
+        for (const p of all) if (out.length < n && p.ahead && !p.eventId && !out.includes(p)) out.push(p);
         if (!out.length) throw e;
         break; // réserve épuisée en cours de série : on garde ce qui est scellé
       }

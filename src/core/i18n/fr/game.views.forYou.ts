@@ -12,6 +12,7 @@ export const fr = {
   'fy.youGive': 'Tu donnes',
   'fy.theyWantIt': 'il la cherche',
   'fy.theyLack': 'elle lui manque',
+  'fy.perfect': 'Échange parfait',
   'fy.giveOther': 'Donner une autre carte',
   'fy.asked': 'Demandé',
   'fy.ask': 'Demander',

@@ -37,6 +37,11 @@ export function seasonBoosters(rank: number): number {
  * « Participant de la saison 0 » à partir de SEASON0_PLAYER_PACKS boosters ouverts dans la saison.
  */
 export const SEASON0_KEY = '2026-11';
+/** (05/12) numéro d'une saison : 0 pour novembre 2026, 1 pour décembre… */
+export function seasonNo(key: string): number {
+  const [y, m] = key.split('-').map(Number);
+  return Math.max(0, (y - 2026) * 12 + (m - 11));
+}
 export const SEASON0_PACKS = [1, 20, 15] as const;
 export const SEASON0_TOP10_PACKS = 10;
 export const SEASON0_PLAYER_PACKS = 100;

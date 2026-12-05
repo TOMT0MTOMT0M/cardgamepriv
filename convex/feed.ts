@@ -66,3 +66,4 @@ export const bigPulls = query({
 /** Un « gros tirage » : carte Légendaire, Mythique ou Secrète sortie d'un booster. */
 export const isBigPull = (f: { cardId?: string; rarity?: string; kind: string }): boolean =>
   !!f.cardId && (f.rarity === 'legendary' || f.rarity === 'mythic' || f.rarity === 'secret') && (f.kind === 'pull' || f.kind === 'mythic_pull' || f.kind === 'secret_pull');
+

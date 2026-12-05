@@ -189,3 +189,22 @@ describe('tableau d’offres', () => {
     expect(mine.listings[0].status).toBe('expired'); // reste visible 48 h dans « Mes annonces »
   });
 });
+
+describe('prolonger une annonce (05/12, Hugo)', () => {
+  test('seulement l’auteur, seulement à moins de 6 h de la fin, repart pour 48 h', async () => {
+    const { t, alice, bob } = await setup();
+    await give(t, alice.userId, A, 2);
+    const id = await t.mutation(api.listings.create, { sessionToken: alice.token, items: [one(A)], hours: 24 });
+    const exp0 = (await t.run((ctx) => ctx.db.get(id)))!.expiresAt;
+    // trop tôt : rien ne change
+    expect((await t.mutation(api.listings.extend, { sessionToken: alice.token, listingId: id })).expiresAt).toBe(exp0);
+    await expect(t.mutation(api.listings.extend, { sessionToken: bob.token, listingId: id })).rejects.toThrow(/⟦(listings\.21)[⟧{]/);
+    // à 2 h de la fin : prolongée de 48 h à partir de maintenant
+    await t.run((ctx) => ctx.db.patch(id, { expiresAt: Date.now() + 2 * 3600_000 }));
+    const r = await t.mutation(api.listings.extend, { sessionToken: alice.token, listingId: id });
+    expect(r.expiresAt - Date.now()).toBeGreaterThan(47 * 3600_000);
+    // expirée : refusée
+    await t.run((ctx) => ctx.db.patch(id, { expiresAt: Date.now() - 1 }));
+    await expect(t.mutation(api.listings.extend, { sessionToken: alice.token, listingId: id })).rejects.toThrow(/⟦(listings\.20)[⟧{]/);
+  });
+});

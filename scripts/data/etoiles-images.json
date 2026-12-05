@@ -300,9 +300,9 @@
 "src": "fourni-hugo:dofus eniripsa.webp"
 },
 "jv-dofus-ecaflip": {
-"file": "dofus-ecaflip.png",
+"file": "dofus-ecaflip-r2612051302.png",
 "art": "i",
-"src": "fourni-hugo:dofus ecaflip.webp"
+"src": "reillustre:jv-dofus-ecaflip.webp"
 },
 "jv-dofus-xelor": {
 "file": "dofus-xelor.jpg",
@@ -720,9 +720,9 @@
 "src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Nilou.png"
 },
 "jv-genshin-impact-sangonomiya-kokomi": {
-"file": "genshin-impact-sangonomiya-kokomi.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Kokomi.png"
+"file": "genshin-impact-sangonomiya-kokomi-r2612051302.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-sangonomiya-kokomi.jpg"
 },
 "jv-genshin-impact-shenhe": {
 "file": "genshin-impact-shenhe.png",
@@ -3085,9 +3085,9 @@
 "src": "wikipedia-en:https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Djelika_Diallo.jpg/960px-Djelika_Diallo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 },
 "spt-jason-grandry": {
-"file": "jason-grandry.jpg",
+"file": "jason-grandry-r2612051302.jpg",
 "art": "c",
-"src": "wikipedia-en:https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Jason_Grandry_2024.jpg/960px-Jason_Grandry_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+"src": "reillustre:spt-jason-grandry.jpg"
 },
 "spt-cyril-jonard": {
 "file": "cyril-jonard.jpg",
@@ -6480,9 +6480,9 @@
 "src": "tele"
 },
 "pop-tele-golden-buzzer": {
-"file": "tele-golden-buzzer.jpg",
+"file": "tele-golden-buzzer-r2612051302.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-golden-buzzer.webp"
 },
 "pop-tele-mask-singer": {
 "file": "tele-mask-singer.jpg",
@@ -7510,9 +7510,9 @@
 "src": "tele"
 },
 "pop-tele-etoile-mysterieuse": {
-"file": "tele-etoile-mysterieuse.jpg",
+"file": "tele-etoile-mysterieuse-r2612051302.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-etoile-mysterieuse.jpg"
 },
 "pop-tele-50-50": {
 "file": "tele-50-50.jpg",
@@ -9705,9 +9705,9 @@
 "src": "tele"
 },
 "pop-tele-telecommande": {
-"file": "tele-telecommande.jpg",
+"file": "tele-telecommande-r2612051302.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-telecommande.webp"
 },
 "pop-tele-televiseur-cathodique": {
 "file": "tele-televiseur-cathodique.jpg",

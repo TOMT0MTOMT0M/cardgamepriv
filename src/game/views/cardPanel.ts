@@ -12,6 +12,10 @@ import { haptics } from '../../core/haptics';
 import { COIN_ICON } from './wallet';
 import '../echanges.css';
 import { pickCardSheet } from './forYou';
+import { ago } from './friends';
+/** (05/12) « 4★ », « ✷ » dans l'historique des ventes */
+const starsTxtOf = (r: RarityId) => (r === 'secret' ? '✷' : `${rarity(r).rank + 1}★`);
+const agoShort = (t: number) => ago(t);
 
 /**
  * REFONTE DES ÉCHANGES (11/11), lot A — « CHEZ LES JOUEURS » sous chaque carte (fiche de la collection, carte manquante
@@ -282,6 +286,8 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
     }
     // (13/11, retours Hugo) prix de référence : la moyenne des dernières ventes
     if (p.sold) list.append(h('p', 'cp-avg', `${tr('cp.avgT')} <span class="cp-c">${COIN_ICON}<b>${fmtCoins(p.sold.avg)}</b></span> <small>${tr('cp.avgD', { n: p.sold.n, last: fmtCoins(p.sold.last) })}</small>`));
+    // (05/12, Hugo) les dernières ventes une à une : prix, étoiles, il y a combien de temps
+    if (p.recent?.length) list.append(h('div', 'cp-hist', `<span class="cp-hist-t">${tr('cp.histT')}</span>${p.recent.map((s) => `<span class="cp-hist-i" style="--rc:${rarity(s.rarity as RarityId).hex}"><b>${fmtCoins(s.price)}</b><small>${starsTxtOf(s.rarity as RarityId)} · ${agoShort(s.at)}</small></span>`).join('')}`));
     // en vente
     if (p.sellers.length) {
       sec(tr('cp.forSaleT'), p.sellers.length);
@@ -292,6 +298,7 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
           try {
             await busyButton(b, backend.marketBuy(m.id, m.price));
             invalidatePanel(cardId);
+            haptics.pulse([10, 40, 18]);
             toast(tr('cp.got', { name: e.name }), 'ok');
             close();
           } catch (err) {

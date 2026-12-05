@@ -2872,7 +2872,7 @@ const RAW: Array<[number, string, string, keyof typeof K, keyof typeof R, number
   [136, "jin-kazama", "Jin Kazama", 'p', 'l', 0, "tekken--jin-kazama-r2611301840.jpg", "c"],
   [136, "kazuya-mishima", "Kazuya Mishima", 'p', 'l', 0, "tekken--kazuya-mishima-r2611300259.jpg", "c"],
   [136, "king", "King", 'p', 'l', 0, "tekken--king.png", "i"],
-  [136, "marshall-law", "Marshall Law", 'p', 'l', 0, "tekken--marshall-law.jpg", "c"],
+  [136, "marshall-law", "Marshall Law", 'p', 'l', 0, "tekken--marshall-law-r2612051302.jpg", "c"],
   [136, "nina-williams", "Nina Williams", 'p', 'l', 0, "tekken--nina-williams.png", "i"],
   [136, "paul-phoenix", "Paul Phoenix", 'p', 'l', 0, "tekken--paul-phoenix.jpg", "c"],
   [136, "tekken-3", "Tekken 3", 'j', 'l', 1997, "tekken--tekken-3.jpg", "c"],

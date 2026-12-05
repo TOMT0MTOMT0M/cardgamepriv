@@ -493,23 +493,31 @@ describe('retours du 3 nov. : pity, envies, série de connexion', () => {
     await expect(t.mutation(api.users.toggleWish, { sessionToken: alice.token, cardId: 'nope' })).rejects.toThrow();
   });
 
-  test('série de connexion : le battement compte le jour, la récompense du 7e jour ajoute 10 boosters (retours live 04)', async () => {
+  test('série de connexion (05/12) : des pièces chaque jour du 1er au 6e, 10 boosters au 7e, rien ne se perd', async () => {
     const { t, alice } = await setup();
     await t.mutation(api.users.heartbeat, { sessionToken: alice.token });
     let me = await t.query(api.users.me, { sessionToken: alice.token });
     expect(me?.streak?.count).toBe(1);
-    expect(me?.streakClaimable).toBe(false);
-    await expect(t.mutation(api.users.claimStreak, { sessionToken: alice.token })).rejects.toThrow();
-    // 7 jours d'affilée (le 7e = aujourd'hui)
-    await t.run(async (ctx) => ctx.db.patch(alice.userId, { streak: { count: 7, day: me!.streak!.day, rewardedAt: 0 } }));
+    expect(me?.streakClaimable).toBe(true); // jour 1 : 50 pièces
+    const coins0 = (await t.run((ctx) => ctx.db.get(alice.userId)))!.coins ?? 0;
+    let r = await t.mutation(api.users.claimStreak, { sessionToken: alice.token });
+    expect(r).toEqual({ reward: 0, coins: 50 });
+    expect((await t.run((ctx) => ctx.db.get(alice.userId)))!.coins).toBe(coins0 + 50);
+    await expect(t.mutation(api.users.claimStreak, { sessionToken: alice.token })).rejects.toThrow(); // une fois par jour
+    // 7e jour (aujourd'hui) : 10 boosters, pas de pièces
+    const day = me!.streak!.day;
+    await t.run(async (ctx) => ctx.db.patch(alice.userId, { streak: { count: 7, day, rewardedAt: 0, coinDay: '2000-01-01' } }));
     me = await t.query(api.users.me, { sessionToken: alice.token });
     expect(me?.streakClaimable).toBe(true);
-    const r = await t.mutation(api.users.claimStreak, { sessionToken: alice.token });
-    expect(r.reward).toBe(10);
+    r = await t.mutation(api.users.claimStreak, { sessionToken: alice.token });
+    expect(r).toEqual({ reward: 10, coins: 0 });
     me = await t.query(api.users.me, { sessionToken: alice.token });
     expect(me?.packBalance).toBe(15);
     expect(me?.streakClaimable).toBe(false);
-    await expect(t.mutation(api.users.claimStreak, { sessionToken: alice.token })).rejects.toThrow();
+    // 7e jour pas réclamé, on revient le 8e : les boosters attendent toujours, avec les pièces du jour 1 du cycle
+    await t.run(async (ctx) => ctx.db.patch(alice.userId, { streak: { count: 8, day, rewardedAt: 0 } }));
+    r = await t.mutation(api.users.claimStreak, { sessionToken: alice.token });
+    expect(r).toEqual({ reward: 10, coins: 50 });
   });
 });
 

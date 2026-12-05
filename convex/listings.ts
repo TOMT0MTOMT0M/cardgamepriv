@@ -300,6 +300,24 @@ export const cancel = mutation({
   },
 });
 
+/** (05/12, Hugo) moins de tant d'heures avant la fin : l'auteur peut prolonger son annonce */
+export const EXTEND_BEFORE_H = 6;
+/** L'auteur prolonge son annonce encore ouverte de la plus longue durée (48 h à partir de maintenant), près de la fin. */
+export const extend = mutation({
+  args: { sessionToken: v.string(), listingId: v.id('listings') },
+  handler: async (ctx, { sessionToken, listingId }) => {
+    const me = await requireUser(ctx, sessionToken);
+    const l = await ctx.db.get(listingId);
+    const now = Date.now();
+    if (!isLive(l, now)) throw new ConvexError(fe('listings.20'));
+    if (l.userId !== me._id) throw new ConvexError(fe('listings.21'));
+    if (l.expiresAt - now > EXTEND_BEFORE_H * HOUR) return { expiresAt: l.expiresAt };
+    const expiresAt = now + LISTING_HOURS[LISTING_HOURS.length - 1] * HOUR;
+    await ctx.db.patch(l._id, { expiresAt });
+    return { expiresAt };
+  },
+});
+
 // ─────────────────────────────────────────── offres
 
 /** Faire (ou refaire) une offre sur l'annonce d'un autre joueur. */

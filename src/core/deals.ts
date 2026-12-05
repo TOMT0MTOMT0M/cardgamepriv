@@ -106,8 +106,12 @@ export interface CardPanel {
    * SOLD_AVG_N), avec leur nombre et la dernière ; absent tant qu'elle ne s'est jamais vendue
    */
   sold?: { avg: number; n: number; last: number };
+  /** (05/12, Hugo) les dernières ventes une à une (prix, étoiles, date), les plus récentes d'abord — mêmes lignes que `sold` */
+  recent?: Array<{ price: number; rarity: string; at: number }>;
   reads: number;
 }
+/** (05/12) ventes montrées une à une sur la fiche */
+export const SOLD_RECENT_N = 5;
 /** ventes prises en compte dans le prix moyen d'une carte */
 export const SOLD_AVG_N = 20;
 /** moyenne arrondie des prix de vente (les plus récentes d'abord) */

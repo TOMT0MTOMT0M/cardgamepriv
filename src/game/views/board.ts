@@ -7,6 +7,9 @@ import { cardsValue, fmtCoins } from '../../core/economy';
 import { cardTile, errMsg, esc, fold, h, popLayer, pushLayer, thumbUrl, toast } from '../ui';
 import { confirmTap, guarded } from './safety';
 import { leave } from '../../core/morph';
+import { haptics } from '../../core/haptics';
+/** (05/12) moins de tant avant la fin : « Prolonger » (convex/listings.ts EXTEND_BEFORE_H) */
+const EXTEND_BEFORE_MS = 6 * 3600_000;
 
 /**
  * TABLEAU D'OFFRES (retours live 02, point 4) — onglet de la vue Échanges, ouvert à TOUS les joueurs.
@@ -161,7 +164,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
     const act = !live
       ? `<span class="ob-st end">${endLbl}</span>`
       : mine
-        ? `<span class="ob-cnt">${l.offerCount ? tr('bd.offers', { n: l.offerCount }) : tr('bd.noOffer')}</span><span class="btn-ghost ob-go">${pend ? `<b class="ob-dot"></b>${tr('bd.seeOffers', { what: pend > 1 ? tr('bd.theOffers', { n: pend }) : tr('bd.theOffer') })}` : tr('bd.manage')}</span>`
+        ? `<span class="ob-cnt">${l.offerCount ? tr('bd.offers', { n: l.offerCount }) : tr('bd.noOffer')}</span><span class="btn-ghost ob-go">${l.expiresAt - Date.now() < EXTEND_BEFORE_MS && !pend ? `<b class="ob-dot"></b>${tr('bd.extendShort')}` : pend ? `<b class="ob-dot"></b>${tr('bd.seeOffers', { what: pend > 1 ? tr('bd.theOffers', { n: pend }) : tr('bd.theOffer') })}` : tr('bd.manage')}</span>`
         : mo
           ? `<span class="ob-st ${mo.status}">${tr('bd.yourOffer', { st: STATUS()[mo.status] })}</span><span class="btn-ghost ob-go">${mo.status === 'countered' ? '<b class="ob-dot"></b>' + tr('bd.reply') + '' : tr('bd.see')}</span>`
           : `<span class="ob-cnt">${l.offerCount ? tr('bd.offers', { n: l.offerCount }) : tr('bd.beFirst')}</span><span class="btn-primary ob-go">${tr('bd.makeOffer')}</span>`;
@@ -471,6 +474,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
         try {
           await backend.createListing(items, wanted, m.box.querySelector<HTMLInputElement>('.ob-note-in')!.value.trim() || undefined, hours);
           deps.chime();
+          haptics.pulse(10);
           toast(tr('bd.posted', { h: hours }), 'ok');
           m.close();
           setTab('mine');
@@ -513,10 +517,24 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
             ${l.wanted.length ? `<h4>${tr('bd.seeks')}</h4><div class="ob-wants">${l.wanted.map((w) => `<span class="ob-w${!mine && freeOf(w) > 0 ? ' have' : ''}" style="--rc:${rarity(w.rarity).hex}">${esc(nameOf(w.cardId))} <i>${starLbl(w.rarity)}</i>${!mine && freeOf(w) > 0 ? ' <b>' + tr('bd.youHave') + '</b>' : ''}</span>`).join('')}</div>` : ''}
             ${l.note ? `<p class="ob-note">« ${esc(l.note)} »</p>` : ''}
             <p class="muted">${tr('bd.postedAgo', { ago: deps.ago(l.createdAt), lock: mine && live ? tr('bd.lockedTill') : '' })}</p>
+            ${mine && live && backend.extendListing && l.expiresAt - Date.now() < EXTEND_BEFORE_MS ? `<p class="ob-soon">${tr('bd.endsSoon', { left: left(l.expiresAt) })}</p><button class="btn-primary ob-extend">${tr('bd.extend')}</button>` : ''}
             ${mine && live ? '<button class="btn-ghost danger ob-cancel">' + tr('bd.withdraw') + '</button>' : ''}</section>
           <section class="ob-side2"></section>
         </div>`;
       m.box.querySelector('.ob-x')!.addEventListener('click', () => m.close());
+      // (05/12, Hugo) moins de 6 h avant la fin : relancer l'annonce pour 48 h, mêmes cartes, offres gardées
+      m.box.querySelector<HTMLButtonElement>('.ob-extend')?.addEventListener('click', (e) => {
+        const b = e.currentTarget as HTMLButtonElement;
+        void guarded(`board-extend-${l.id}`, b, async () => {
+          try {
+            await backend.extendListing!(l.id);
+            toast(tr('bd.extended'), 'ok');
+            m.close();
+          } catch (err) {
+            toast(errMsg(err), 'err');
+          }
+        });
+      });
       m.box.querySelector<HTMLButtonElement>('.ob-cancel')?.addEventListener('click', (e) => {
         const b = e.currentTarget as HTMLButtonElement;
         if (!confirmTap(b, l.offerCount ? tr('bd.withdrawN', { n: l.offerCount }) : tr('bd.withdrawQ'))) return;
@@ -561,6 +579,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
           try {
             await backend.acceptOffer(o.id);
             deps.chime();
+            haptics.pulse([10, 40, 18]);
             toast(tr('bd.doneWith', { name: o.fromName }), 'ok');
           } catch (err) {
             toast(errMsg(err), 'err');
@@ -663,6 +682,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
           try {
             await backend.respondCounter(mo.id, true);
             deps.chime();
+            haptics.pulse([10, 40, 18]);
             toast(tr('bd.doneWith', { name: l.userName }), 'ok');
           } catch (err) {
             toast(errMsg(err), 'err');
@@ -762,6 +782,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
       void guarded(`board-make-${l.id}`, send, async () => {
         try {
           await backend.makeOffer(l.id, give, note.value.trim() || undefined);
+          haptics.pulse(10);
           toast(tr('bd.sentTo', { name: l.userName }), 'ok');
           composing = false;
           refreshSheet();

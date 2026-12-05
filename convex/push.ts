@@ -24,7 +24,7 @@ import { missionDay, parisHour } from '../src/core/parisTime';
  * absent = tout). Garde-fous : rien entre 23 h et 8 h (heure de Paris) sauf `trade` / `friend` / `game` reportés à 8 h ;
  * un même type regroupé : au plus une notification par type et par joueur toutes les 2 minutes (la dernière gagne).
  */
-export const KINDS = ['reserve', 'trade', 'friend', 'referral', 'game', 'streak', 'news', 'chat', 'roulette', 'daily'] as const;
+export const KINDS = ['reserve', 'trade', 'friend', 'referral', 'game', 'streak', 'news', 'chat', 'roulette', 'daily', 'market'] as const;
 /** (13/11, retours Hugo) types À LA DEMANDE : envoyés seulement si le joueur les a cochés (absent ≠ tout) */
 // (v2.0.7, décision de Tom) plus aucun type « à cocher » : tout est actif par défaut, le joueur décoche ce qu'il ne veut pas
 export const OPT_IN: readonly Kind[] = [];
@@ -35,14 +35,20 @@ export const OPT_IN: readonly Kind[] = [];
  */
 export const NEW_KINDS: readonly Kind[] = ['streak', 'daily'];
 export const PREFS_V3 = '~v3';
+/**
+ * (05/12, Hugo) `market` (ventes, enchères, envies en vente) séparé de `trade` (échanges). Réglages enregistrés avant :
+ * `market` suit `trade` tant que la marque `PREFS_MK` n'est pas posée (réglages enregistrés depuis ce patch).
+ */
+export const PREFS_MK = '~mk';
 /** préférences effectives : celles du joueur, ou tout sauf les types à la demande */
 export const prefsOf = (u: { notifPrefs?: string[] }): string[] => {
   const p = u.notifPrefs;
   if (!p) return KINDS.filter((k) => !OPT_IN.includes(k));
-  if (p.includes(PREFS_V3)) return p.filter((k) => k !== PREFS_V3);
+  const mk = (l: string[]) => (!p.includes(PREFS_MK) && l.includes('trade') ? [...new Set([...l, 'market'])] : l);
+  if (p.includes(PREFS_V3)) return mk(p.filter((k) => k !== PREFS_V3 && k !== PREFS_MK));
   // (revue 30/11) tout décoché en V2 : il n'en voulait aucune, les nouveaux types non plus
   if (!p.length) return [];
-  return [...new Set([...p, ...NEW_KINDS])];
+  return mk([...new Set([...p, ...NEW_KINDS])]);
 };
 export type Kind = (typeof KINDS)[number];
 const kindValidator = v.union(...KINDS.map((k) => v.literal(k)));
@@ -116,10 +122,11 @@ export const unsubscribe = mutation({
 
 export const setPrefs = mutation({
   // (V3) `full` : la liste vient des réglages V3 (qui montrent tous les types) → elle fait foi pour les nouveaux types aussi
-  args: { sessionToken: v.string(), prefs: v.array(kindValidator), full: v.optional(v.boolean()) },
-  handler: async (ctx, { sessionToken, prefs, full }) => {
+  // (05/12) `mk` : la liste vient de réglages qui montrent « Marché » à part → elle fait foi pour `market`
+  args: { sessionToken: v.string(), prefs: v.array(kindValidator), full: v.optional(v.boolean()), mk: v.optional(v.boolean()) },
+  handler: async (ctx, { sessionToken, prefs, full, mk }) => {
     const user = await requireUser(ctx, sessionToken);
-    await ctx.db.patch(user._id, { notifPrefs: [...new Set(prefs), ...(full ? [PREFS_V3] : [])] });
+    await ctx.db.patch(user._id, { notifPrefs: [...new Set(prefs), ...(full ? [PREFS_V3] : []), ...(mk ? [PREFS_MK] : [])] });
     return { ok: true };
   },
 });
