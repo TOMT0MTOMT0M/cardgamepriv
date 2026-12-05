@@ -5,12 +5,13 @@ import { internalAction, internalMutation, internalQuery, mutation, query, type 
 import { internal } from './_generated/api';
 import type { Doc } from './_generated/dataModel';
 import { requireUser } from './auth';
-import { catalogCard, rarityValidator } from './cardsCatalog';
+import { CATALOG_CARDS, catalogCard, rarityValidator } from './cardsCatalog';
 import { pinnedOf } from './binders';
 import { DEFAULT_OPENING, OPENINGS, bestCard, cleanCosmetics, profileMediaProblem, statsFrom, type PlayerStats } from '../src/core/cosmetics';
 import { adventOpened } from '../src/core/avent';
 import { streakDay, touchStreak } from '../src/core/streak';
-import { PUBLIC_CARD_COUNT, SUBTHEMES, THEMES } from '../src/core/sets/themes';
+import { PUBLIC_CARD_COUNT, SUBTHEMES, THEMES, subthemeById } from '../src/core/sets/themes';
+import { fm, feedMsg } from '../src/core/msgs';
 import { achievementStats, visibleAchievements, visibleAchievementsDone } from '../src/core/economy';
 import { econOf } from './econLib';
 import { seenAtOf, syncPresence } from './presence';
@@ -564,5 +565,31 @@ export const setProfileMedia = mutation({
       if (await ctx.db.system.get(old)) await ctx.storage.delete(old);
     }
     return { url, error: undefined as string | undefined };
+  },
+});
+
+/**
+ * (05/12, Hugo) « Hugo a fini Dofus » : le jeu voit qu'un album vient d'être complété (il connaît la collection) et le
+ * signale ; le serveur revérifie CHAQUE carte (une lecture indexée par carte, une seule fois par album et par joueur)
+ * avant d'écrire la ligne du fil. Albums secrets (Bébous) exclus. Kind `contract` : un accomplissement, comme un contrat
+ * (pas de nouvelle valeur dans l'union : l'ancienne version doit pouvoir être remise).
+ */
+export const albumDone = mutation({
+  args: { sessionToken: v.string(), subId: v.string() },
+  handler: async (ctx, { sessionToken, subId }) => {
+    const me = await requireUser(ctx, sessionToken);
+    const st = subthemeById(subId);
+    const cards = CATALOG_CARDS.filter((c) => c.subthemeId === subId && c.baseRarity !== 'secret');
+    if (!st || !cards.length || cards.length > 400) throw new ConvexError('album inconnu');
+    const done = await ctx.db.query('albumsDone').withIndex('by_user_sub', (q) => q.eq('userId', me._id).eq('subId', subId)).first();
+    if (done) return { posted: false };
+    for (const c of cards) {
+      const row = await ctx.db.query('inventory').withIndex('by_user_card_rarity', (q) => q.eq('userId', me._id).eq('cardId', c.id)).first();
+      if (!row || row.count < 1) return { posted: false };
+    }
+    const now = Date.now();
+    await ctx.db.insert('albumsDone', { userId: me._id, subId, at: now });
+    await ctx.db.insert('activityFeed', { userId: me._id, displayName: me.displayName, avatarUrl: me.avatarUrl, kind: 'contract', ...feedMsg(fm('f.album', { name: me.displayName, album: st.label })), createdAt: now });
+    return { posted: true };
   },
 });

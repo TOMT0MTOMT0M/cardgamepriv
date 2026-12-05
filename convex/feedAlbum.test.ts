@@ -18,11 +18,11 @@ test('albumDone : refusé tant qu’il manque une carte, puis une ligne dans le 
     return id;
   });
   const feed = () => t.run((ctx) => ctx.db.query('activityFeed').collect());
-  expect((await t.mutation(api.feed.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(false);
+  expect((await t.mutation(api.profiles.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(false);
   expect(await feed()).toHaveLength(0);
   await t.run((ctx) => ctx.db.insert('inventory', { userId, cardId: cards[0].id, rarity: cards[0].baseRarity, count: 1, bestMintNumber: 1, foilSeed: 1, firstPulledAt: 0, lastPulledAt: 0 }));
-  expect((await t.mutation(api.feed.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(true);
-  expect((await t.mutation(api.feed.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(false);
+  expect((await t.mutation(api.profiles.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(true);
+  expect((await t.mutation(api.profiles.albumDone, { sessionToken: 'tok', subId: sub })).posted).toBe(false);
   const f = await feed();
   expect(f).toHaveLength(1);
   expect(f[0].message).toMatch(/Alice a fini l’album/);
