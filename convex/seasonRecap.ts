@@ -5,7 +5,6 @@ import type { Doc } from './_generated/dataModel';
 import { getUserIdByToken } from './auth';
 // (audit perf V3 n°10) rien qui charge le catalogue (inventory.ts, econLib.ts, core/streak.ts) : convex/catalogImports.test.ts
 import { missionDay } from '../src/core/parisTime';
-import { SEASON0_KEY } from '../src/core/seasons';
 import { beatPct, invSummary, rankIn, topThemeOf, type SeasonRecap } from '../src/core/seasonRecap';
 
 /**
@@ -98,7 +97,7 @@ export const finish = internalMutation({
   },
 });
 
-/** Mon récap de la saison 0 (null : pas encore calculé, ou pas joué). Lecture ponctuelle (pas d'abonnement). */
+/** Mon récap de la dernière saison close (null : pas encore calculé, ou pas joué). Lecture ponctuelle (pas d'abonnement). */
 export const mine = query({
   args: { sessionToken: v.optional(v.string()) },
   handler: async (ctx, { sessionToken }) => {
@@ -106,8 +105,9 @@ export const mine = query({
     if (!userId) return null;
     const r = await ctx.db
       .query('seasonRecaps')
-      .withIndex('by_user_key', (q) => q.eq('userId', userId).eq('key', SEASON0_KEY))
-      .first();
+      .withIndex('by_user_key', (q) => q.eq('userId', userId))
+      .order('desc')
+      .first(); // (05/12) le récap de la DERNIÈRE saison close (clé « AAAA-MM » : l'ordre de l'index est l'ordre des saisons)
     return r ? { data: r.data as SeasonRecap, seen: !!r.seenAt } : null;
   },
 });
@@ -120,8 +120,9 @@ export const markSeen = mutation({
     if (!userId) return;
     const r = await ctx.db
       .query('seasonRecaps')
-      .withIndex('by_user_key', (q) => q.eq('userId', userId).eq('key', SEASON0_KEY))
-      .first();
+      .withIndex('by_user_key', (q) => q.eq('userId', userId))
+      .order('desc')
+      .first(); // (05/12) le récap de la DERNIÈRE saison close (clé « AAAA-MM » : l'ordre de l'index est l'ordre des saisons)
     if (r && !r.seenAt) await ctx.db.patch(r._id, { seenAt: Date.now() });
   },
 });

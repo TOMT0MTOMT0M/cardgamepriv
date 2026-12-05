@@ -6,7 +6,7 @@ import '../../core/i18n/fr/game.views.recap'; // (30/11) bouton « Récap saison
 import { accentColor, frameOf, titleOf } from '../../core/cosmetics';
 import { nameStyle } from '../cosmeticArt';
 import { framed, titleHtml } from '../cosmeticArt';
-import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonCloseAt, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
+import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonNo, seasonCloseAt, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
 import { errMsg, esc, fmtN, fmtPct, h, plural, toast } from '../ui';
 import { themeById } from '../../core/sets/themes';
 import { friendBtn } from './friends';
@@ -214,7 +214,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
           const pod = [...top, ...[1, 2, 3].slice(top.length).map(() => undefined)];
           return `<section class="lb-ps"><header><b>${tr('lb.seasonOf', { s: esc(seasonOf(p.key)) })}</b><span>${esc(seasonLabel(p.key).split(' ')[1] ?? '')}</span></header><ol class="lb-ps-pod${pod.length > 3 ? ' tie' : ''}">${pod
             .map((r, i) => (r ? `<li class="p${r.rank}"><span class="lb-ps-r">0${r.rank}</span><a href="#/profil/${encodeURIComponent(r.userId)}">${esc(r.name)}</a><em>+${plural(r.gained, 'carte')}</em></li>` : `<li class="p${i + 1} empty"><span class="lb-ps-r">0${i + 1}</span><span>—</span></li>`))
-            .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}${me && p.key === SEASON0_KEY ? `<button type="button" class="btn-ghost lb-recap" hidden>${esc(tr('rc.open'))}</button>` : ''}</section>`;
+            .join('')}</ol>${mine ? `<p class="lb-ps-me">${tr('lb.you', { rank: mine.rank })}<sup>${mine.rank === 1 ? 'er' : 'e'}</sup> ${tr('lb.gained', { cards: plural(mine.gained, 'carte'), packs: mine.god ? 'God pack' : plural(mine.boosters, 'booster'), n: mine.boosters })}</p>` : ''}${me ? `<button type="button" class="btn-ghost lb-recap" data-key="${esc(p.key)}" hidden>${esc(tr('rc.open', { n: seasonNo(p.key) }))}</button>` : ''}</section>`;
         })
         .join('');
     void recapBtn();
@@ -229,7 +229,8 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       recapP = backend.seasonRecap().catch(() => null);
     }
     const r = await recapP;
-    const b = pastEl.querySelector<HTMLButtonElement>('.lb-recap');
+    // (05/12) le récap de la dernière saison close, sous cette saison-là
+    const b = r ? pastEl.querySelector<HTMLButtonElement>(`.lb-recap[data-key="${r.data.key}"]`) : null;
     if (!r || !b) return;
     b.hidden = false;
     b.onclick = () => void import('./recap').then((m) => m.openRecap(r.data));

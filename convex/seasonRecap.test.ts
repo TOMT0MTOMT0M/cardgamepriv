@@ -100,3 +100,22 @@ describe('récap : clôture de la saison 0', () => {
     expect(await t.mutation(internal.seasonRecap.build, { key: '2026-11' })).toEqual({ skipped: 'saison 2026-11 pas encore fermée' });
   });
 });
+
+describe('récap de chaque saison (05/12, Hugo)', () => {
+  test('mine / markSeen : le récap de la DERNIÈRE saison close', async () => {
+    const t = convexTest(schema, modules);
+    const userId = await t.run(async (ctx) => {
+      const u = await ctx.db.insert('users', { discordId: 'r', username: 'r', displayName: 'R', packBalance: 0, lastDailyClaimAt: 0, totalPacksOpened: 0, lastSeenAt: Date.now() });
+      await ctx.db.insert('sessions', { token: 'tok-r', userId: u, createdAt: Date.now(), expiresAt: Date.now() + 86400000 });
+      await ctx.db.insert('seasonRecaps', { userId: u, key: '2026-11', data: { key: '2026-11' }, builtAt: 1, seenAt: 2 });
+      await ctx.db.insert('seasonRecaps', { userId: u, key: '2026-12', data: { key: '2026-12' }, builtAt: 3 });
+      return u;
+    });
+    const r = await t.query(api.seasonRecap.mine, { sessionToken: 'tok-r' });
+    expect(r?.data.key).toBe('2026-12');
+    expect(r?.seen).toBe(false);
+    await t.mutation(api.seasonRecap.markSeen, { sessionToken: 'tok-r' });
+    expect((await t.query(api.seasonRecap.mine, { sessionToken: 'tok-r' }))?.seen).toBe(true);
+    expect(userId).toBeTruthy();
+  });
+});
