@@ -263,6 +263,8 @@
   .eco-t th, .eco-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
   .eco-b { display: inline-block; height: 6px; vertical-align: middle; margin-left: 6px; border-radius: 3px; max-width: 160px; }
   .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .af-liste { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .af-l { text-align: left; white-space: normal; font-size: 13px; }
   .rev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .rev-c { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--plan-2); }
   .rev-c img, .rev-vide { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: calc(var(--r) - 2px); background: #0003; }
@@ -909,6 +911,23 @@ function cible() {
   const duBot = j.fix && ['active', 'confirmee', 'validee'].includes(j.fix.state) ? j.fix.after : '';
   return { job: true, src: 'manuels', cardId: j.cardId, name: j.name, family: j.family, stars: j.stars, art: duBot || j.art, duBot: !!duBot, reporters: j.reporters, at: j.at, fix: admin.manuels?.data?.[j.cardId] || null };
 }
+/**
+ * (05/12, Hugo) FICHE UNIFIÉE : tout ce qu'on sait de la carte du tiroir, d'où qu'on l'ouvre — passages du réparateur
+ * (avec les signalements des joueurs), tirages 6★, image posée à la main, revue dans « À revoir ». Un toucher ouvre la
+ * fiche correspondante. Données déjà lues (le tiroir ouvert fait lire réparateur et tirages, cf. lireAdmin).
+ */
+function ailleursHtml(d) {
+  const jobs = (admin?.bot?.data?.jobs || []).filter((j) => j.cardId === d.cardId && !(d.job && ouverte === 'job:' + j.id));
+  const tirs = (admin?.drops?.data?.drops || []).filter((x) => x.cardId === d.cardId && x.id !== ouverte);
+  const rev = revoir?.liste.find((x) => x.id === d.cardId);
+  const lignes = [
+    ...jobs.map((j) => { const [t, c] = etiquette(j); return `<button class="bouton af-l" data-main="${esc(j.id)}">🤖 Réparateur · <span class="etiq ${c}">${esc(t)}</span> · ${j.reporters} signalement${j.reporters > 1 ? 's' : ''} · ${ilya(j.at, true)}</button>`; }),
+    ...tirs.map((x) => `<button class="bouton af-l" data-drop="${esc(x.id)}">⭐ Tirée par ${esc(x.player)} · n° ${x.mint} · ${ilya(x.at, true)}</button>`),
+    ...(rev ? [`<span class="af-l sourd">🖼 Ré-illustrée ${ilya(rev.t, true)} · ${rev.statut === 'ok' ? '👍 bonne' : rev.statut === 'refaire' ? '↩ à refaire' : 'pas encore revue'}</span>`] : []),
+    ...(!d.job && admin?.manuels?.data?.[d.cardId] ? ['<span class="af-l sourd">✋ Une image posée à la main attend</span>'] : []),
+  ];
+  return lignes.length ? `<details class="plus af" open><summary>Cette carte ailleurs (${lignes.length})</summary><div class="af-liste">${lignes.join('')}</div></details>` : '';
+}
 function rendreTiroir() {
   const t = $('tiroir');
   const d = cible();
@@ -928,6 +947,7 @@ function rendreTiroir() {
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
     <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? (valide ? 'Validée' : 'Proposée : à valider') : 'Nouvelle image'}</figcaption></figure></div>
+    ${ailleursHtml(d)}
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
     ${d.fix && !apercus[d.cardId] ? (valide
       ? `<div class="valide"><span>✅ Validée par ${esc(d.fix.validatedBy || '?')} : elle part au prochain patch.</span><button class="bouton" data-valider="${esc(d.fix.id)}" data-ok="0">Retirer la validation</button></div>`
@@ -965,6 +985,8 @@ async function lireAdmin() {
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
+  // (05/12) fiche unifiée : tiroir ouvert → réparateur et tirages lus aussi (leurs délais de cache habituels)
+  if (vue && ouverte) for (const n of ['bot', 'drops']) if (!voir.includes(n)) voir.push(n);
   let vieux = false;
   try {
     const r = await fetch(`/api/admin?voir=${voir.join(',')}&force=${force.join(',')}`, { headers: { 'x-jeton': K } });
