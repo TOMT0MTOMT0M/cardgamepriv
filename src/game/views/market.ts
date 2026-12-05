@@ -316,6 +316,24 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     const foot = h('div', 'mk-dfoot');
     if (isAuction(m) && plugin?.dealFoot) plugin.dealFoot(m, foot, closeSheet);
     else {
+      // (05/12, Hugo) ma vente : changer le prix sur place (conseillé proposé)
+      if (mine && backend.marketReprice) {
+        const rp = h('div', 'mk-reprice', `<input class="mk-rp-in" type="number" inputmode="numeric" min="1" step="1" value="${m.price}" aria-label="${tr('mk.newPrice')}"><button class="btn-ghost mk-rp-go">${tr('mk.reprice')}</button><button class="linkish mk-rp-adv">${tr('mk.advisedX', { n: fmtCoins(marketAdvised(m.rarity)) })}</button>`);
+        const inp = rp.querySelector<HTMLInputElement>('.mk-rp-in')!;
+        rp.querySelector('.mk-rp-adv')!.addEventListener('click', () => (inp.value = String(marketAdvised(m.rarity))));
+        rp.querySelector<HTMLButtonElement>('.mk-rp-go')!.addEventListener('click', async (e) => {
+          const p = Math.round(Number(inp.value));
+          if (!Number.isFinite(p) || p < 1 || p === m.price) return;
+          try {
+            await busyButton(e.currentTarget as HTMLButtonElement, backend.marketReprice!(m.id, p));
+            toast(tr('mk.repriced', { price: fmtCoins(p) }), 'ok');
+            closeSheet();
+          } catch (err) {
+            toast(errMsg(err), 'err');
+          }
+        });
+        foot.append(rp);
+      }
       const b = h('button', mine ? 'btn-ghost mk-cancel' : 'btn-primary mk-buy', mine ? tr('mk.withdraw') : `${tr('mk.buy')} · ${fmtCoins(m.price)}`);
       b.addEventListener('click', () => void (mine ? cancel(m, b) : buy(m, b)));
       foot.append(b);

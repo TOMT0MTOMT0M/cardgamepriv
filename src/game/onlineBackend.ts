@@ -563,6 +563,9 @@ export function createOnlineBackend(): GameBackend {
     async setSeek(subId) {
       await net.call(api.profiles.setSeek, { subId });
     },
+    async marketReprice(id, price) {
+      await net.call(api.market.reprice, { id: id as Id<'market'>, price });
+    },
     async albumDone(subId) {
       await net.call(api.profiles.albumDone, { subId });
     },

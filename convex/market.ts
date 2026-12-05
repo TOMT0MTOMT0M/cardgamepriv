@@ -251,6 +251,22 @@ export const cancel = mutation({
   },
 });
 
+/** (05/12, Hugo) changer le prix de ma vente sans la retirer (mêmes bornes qu'à la mise en vente). L'acheteur paie
+ *  toujours le prix qu'il voit : `buy` refuse si le prix a changé entre-temps. */
+export const reprice = mutation({
+  args: { sessionToken: v.string(), id: v.id('market'), price: v.number() },
+  handler: async (ctx, { sessionToken, id, price }) => {
+    const me = await requireUser(ctx, sessionToken);
+    const m = await ctx.db.get(id);
+    if (!m || m.sellerId !== me._id) throw new ConvexError(fe('market.11'));
+    if (m.status !== 'open') throw new ConvexError(fe('market.3'));
+    const problem = marketProblem(m.rarity, price);
+    if (problem) throw new ConvexError(problem);
+    if (m.price !== price) await ctx.db.patch(id, { price });
+    return { price };
+  },
+});
+
 export const buy = mutation({
   args: { sessionToken: v.string(), id: v.id('market'), price: v.number() },
   handler: async (ctx, { sessionToken, id, price }) => {

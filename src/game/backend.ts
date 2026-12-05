@@ -648,6 +648,8 @@ export interface GameBackend {
   /** (v2.1.41) met ces exemplaires en vente au prix conseillé ; les joueurs qui les veulent sont prévenus (une fois chacun) */
   marketQuickSell(items: Array<{ cardId: string; rarity: RarityId; count: number }>): Promise<{ listed: number }>;
   marketCancel(id: string): Promise<void>;
+  /** (05/12) changer le prix de ma vente sans la retirer */
+  marketReprice?(id: string, price: number): Promise<void>;
   /** `price` : le prix affiché (refusé s'il a changé entre-temps) */
   marketBuy(id: string, price: number): Promise<void>;
   // ── (V3) ENCHÈRES (convex/auctions.ts) : abonnement seulement quand la pastille « Enchères » est à l'écran
