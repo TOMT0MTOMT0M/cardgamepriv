@@ -19,6 +19,7 @@ export const MSG_FR = {
   'f.trade': '{name} et {other} ont conclu un échange !',
   'f.listing': '{name} et {other} ont conclu un échange sur le tableau d’offres !',
   'f.god': '✦ {name} a ouvert un GOD PACK ! (1 booster sur 2 000)',
+  'f.album': '📗 {name} a fini l’album {album} !',
   'f.secret': '✷ {name} a tiré une CARTE SECRÈTE : {card} ! (1 chance sur {odds})',
   'f.pull': '{name} a obtenu {card} [{rarity} #{mint}] !',
   'f.pullBattle': '{name} a tiré {card} [{rarity} #{mint}] dans un Pack Battle !',

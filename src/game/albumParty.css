@@ -1,0 +1,11 @@
+/* (05/12, Hugo) album fini : bandeau en haut, vert = information « terminé », reflet qui passe une fois */
+.ap-banner { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); z-index: 125; translate: -50% 0; display: grid; justify-items: center; gap: 2px; min-width: min(360px, 90vw); padding: 12px 22px; overflow: hidden; border: 1px solid #6f9a74; border-radius: var(--r-box); background: rgba(10, 14, 11, 0.95); box-shadow: 0 0 0 1px rgba(111, 154, 116, 0.25), 0 12px 40px rgba(111, 154, 116, 0.28); cursor: pointer; animation: ap-in var(--dur-emphatique) var(--ease-entree) both; }
+.ap-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%); translate: -100% 0; animation: ap-shine calc(var(--dur-emphatique) * 2.5) var(--ease-standard) var(--dur-emphatique) both; pointer-events: none; }
+.ap-banner.is-leaving { animation: ap-out var(--dur-emphatique) var(--ease-sortie) forwards; }
+.ap-k { font: var(--gm-label); letter-spacing: 0.18em; text-transform: uppercase; color: #6f9a74; }
+.ap-banner b { font: 700 18px/1.2 var(--title); color: #fff; text-align: center; }
+.ap-s { font: 500 11px var(--mono); color: var(--ink-3); }
+@keyframes ap-in { from { opacity: 0; translate: -50% -16px; scale: 0.96; } }
+@keyframes ap-out { to { opacity: 0; translate: -50% -10px; } }
+@keyframes ap-shine { to { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .ap-banner, .ap-banner::after { animation: none; } }

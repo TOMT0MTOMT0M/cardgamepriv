@@ -464,6 +464,9 @@ export default defineSchema({
   /**
    * Real-time global activity feed (Rare+ pulls, Mythics, trades, new friends).
    */
+  /** (05/12, Hugo) albums finis : une ligne par joueur et album, pour n'annoncer la fin d'un album qu'une fois dans le fil */
+  albumsDone: defineTable({ userId: v.id('users'), subId: v.string(), at: v.number() }).index('by_user_sub', ['userId', 'subId']),
+
   activityFeed: defineTable({
     userId: v.id('users'),
     displayName: v.string(),

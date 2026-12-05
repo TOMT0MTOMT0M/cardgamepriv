@@ -663,6 +663,8 @@ export interface GameBackend {
   cancelListing(id: string): Promise<void>;
   /** (05/12) prolonger mon annonce de 48 h (moins de 6 h restantes) */
   extendListing?(id: string): Promise<void>;
+  /** (05/12) je viens de finir cet album : le serveur revérifie et l'annonce dans le fil (une fois) */
+  albumDone?(subId: string): Promise<void>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
   makeOffer(listingId: string, offered: TradeItem[], note?: string): Promise<void>;
   withdrawOffer(id: string): Promise<void>;

@@ -140,6 +140,8 @@ const backend: GameBackend = await backendP.catch((e: unknown) => {
 if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && syncPushOnce()));
 // (V3, C bis) pastille « une carte que tu veux est en vente » sur « Marché » (src/game/wishSales.ts)
 if (backend.state.mode === 'online') backend.onChange((st) => void (st.ready && st.user && wishSales.start(backend)));
+// (05/12, Hugo) petite fête quand un album vient d'être fini (+ une ligne dans le fil, côté serveur)
+void import('./albumParty').then((m) => m.watchAlbums(backend, () => void shellP.then((s) => s.sfx.chime(4, 0.1))));
 let pushSynced = false;
 function syncPushOnce() {
   if (pushSynced) return;

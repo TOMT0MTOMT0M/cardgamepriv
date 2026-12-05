@@ -1,5 +1,9 @@
-import { v } from 'convex/values';
-import { query, type MutationCtx } from './_generated/server';
+import { ConvexError, v } from 'convex/values';
+import { mutation, query, type MutationCtx } from './_generated/server';
+import { requireUser } from './auth';
+import { CATALOG_CARDS } from './cardsCatalog';
+import { subthemeById } from '../src/core/sets/themesCore';
+import { fm, feedMsg } from '../src/core/msgs';
 import type { Doc, Id } from './_generated/dataModel';
 
 /** une ligne de « Gros tirages » : seulement les champs que le jeu lit (src/game/onlineBackend.ts) */
@@ -66,3 +70,29 @@ export const bigPulls = query({
 /** Un « gros tirage » : carte Légendaire, Mythique ou Secrète sortie d'un booster. */
 export const isBigPull = (f: { cardId?: string; rarity?: string; kind: string }): boolean =>
   !!f.cardId && (f.rarity === 'legendary' || f.rarity === 'mythic' || f.rarity === 'secret') && (f.kind === 'pull' || f.kind === 'mythic_pull' || f.kind === 'secret_pull');
+
+/**
+ * (05/12, Hugo) « Hugo a fini Dofus » : le jeu voit qu'un album vient d'être complété (il connaît la collection) et le
+ * signale ; le serveur revérifie CHAQUE carte (une lecture indexée par carte, une seule fois par album et par joueur)
+ * avant d'écrire la ligne du fil. Albums secrets (Bébous) exclus. Kind `contract` : un accomplissement, comme un contrat
+ * (pas de nouvelle valeur dans l'union : l'ancienne version doit pouvoir être remise).
+ */
+export const albumDone = mutation({
+  args: { sessionToken: v.string(), subId: v.string() },
+  handler: async (ctx, { sessionToken, subId }) => {
+    const me = await requireUser(ctx, sessionToken);
+    const st = subthemeById(subId);
+    const cards = CATALOG_CARDS.filter((c) => c.subthemeId === subId && c.baseRarity !== 'secret');
+    if (!st || !cards.length || cards.length > 400) throw new ConvexError('album inconnu');
+    const done = await ctx.db.query('albumsDone').withIndex('by_user_sub', (q) => q.eq('userId', me._id).eq('subId', subId)).first();
+    if (done) return { posted: false };
+    for (const c of cards) {
+      const row = await ctx.db.query('inventory').withIndex('by_user_card_rarity', (q) => q.eq('userId', me._id).eq('cardId', c.id)).first();
+      if (!row || row.count < 1) return { posted: false };
+    }
+    const now = Date.now();
+    await ctx.db.insert('albumsDone', { userId: me._id, subId, at: now });
+    await ctx.db.insert('activityFeed', { userId: me._id, displayName: me.displayName, avatarUrl: me.avatarUrl, kind: 'contract', ...feedMsg(fm('f.album', { name: me.displayName, album: st.label })), createdAt: now });
+    return { posted: true };
+  },
+});
