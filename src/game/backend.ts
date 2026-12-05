@@ -460,6 +460,8 @@ export interface LeaderRow {
   albums?: number;
   wins?: number;
   earned?: number;
+  /** (05/12) cartes différentes par thème (gaming, pop, sport, monde) — classement « Par thème » */
+  th?: Record<string, number>;
 }
 
 /** Entrée du fil d'activité d'un joueur. */

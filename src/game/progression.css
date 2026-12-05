@@ -252,6 +252,9 @@
 .lb-mv.down { color: #e06b6b; }
 .lb-mine-go { display: inline-block; margin-top: 4px; font: 600 11px var(--mono); color: #5fd08a; text-decoration: none; }
 .lb-mine-go:hover { text-decoration: underline; }
+/* (05/12) classement par thème : 4 boutons sous les classements */
+.lb-themes { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+.lb-themes .chip.on { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 20%, transparent); color: #fff; }
 .lb-wrap .lb-row .lb-v { color: color-mix(in srgb, var(--lc) 70%, #fff); }
 .lb-wrap .lb-row .lb-bar { height: 3px; background: var(--lc); }
 .lb-wrap .lb-row::before { content: ''; position: absolute; inset: 0 auto 0 0; z-index: -2; width: var(--w); pointer-events: none;

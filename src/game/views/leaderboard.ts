@@ -8,6 +8,7 @@ import { nameStyle } from '../cosmeticArt';
 import { framed, titleHtml } from '../cosmeticArt';
 import { SEASON0_KEY, SEASON0_PLAYER_PACKS, seasonCloseAt, seasonEndAt, seasonLabel, seasonOf, seasonReward, seasonStandings, type SeasonBoard } from '../../core/seasons';
 import { errMsg, esc, fmtN, fmtPct, h, plural, toast } from '../ui';
+import { themeById } from '../../core/sets/themes';
 import { friendBtn } from './friends';
 import '../progression.css';
 import { onUniqueTitles, utag } from '../uniqueTitle';
@@ -19,12 +20,22 @@ import { onUniqueTitles, utag } from '../uniqueTitle';
  */
 /** case vide sous une place du podium (même hauteur que le bouton « + Ami ») */
 const SLOT = '<span class="lb-pd-slot" aria-hidden="true"></span>';
-type Board = 'pct' | 'season' | 'mythic' | 'packs' | 'trades' | 'streak' | 'albums' | 'games' | 'fortune';
+type Board = 'pct' | 'theme' | 'season' | 'mythic' | 'packs' | 'trades' | 'streak' | 'albums' | 'games' | 'fortune';
+/**
+ * (05/12, Hugo) classement PAR THÈME : un seul onglet et 4 boutons (Gaming, Pop, Sport, Monde), pas un classement par
+ * album. Cartes différentes du thème (hors secrètes), comptées par le serveur (`th` de la ligne ; absent = ligne d'avant).
+ */
+const LB_THEMES = ['gaming', 'pop', 'sport', 'monde'] as const;
+type LbTheme = (typeof LB_THEMES)[number];
+let lbTheme: LbTheme = 'gaming';
+const themeTotal = (id: string) => themeById(id)?.cards.filter((c) => c.rarity !== 'secret').length || 1;
+const thOf = (r: LeaderRow) => r.th?.[lbTheme] ?? 0;
 /** (11/11) saison en cours : cartes différentes gagnées depuis le début du mois, par joueur (rempli au chargement) */
 const seasonGain = new Map<string, number>();
 /** `gap(a, b)` : ce qui sépare `b` de `a` (13/11, retours Hugo : carte « ta place » au-dessus du podium) */
 const BOARDS = (): Array<{ id: Board; label: string; unit: (r: LeaderRow) => string; value: (r: LeaderRow) => number; gap: (a: LeaderRow, b: LeaderRow) => string; crown?: boolean }> => [
   { id: 'pct', label: tr('lb.completion'), crown: true, value: (r) => r.pct, unit: (r) => tr('lb.pctUnit', { pct: fmtPct(r.pct), n: fmtN(r.uniques) }), gap: (a, b) => plural(Math.max(1, a.uniques - b.uniques), 'carte') },
+  { id: 'theme', label: tr('lb.theme'), value: (r) => thOf(r), unit: (r) => `${fmtPct(thOf(r) / themeTotal(lbTheme))} · ${plural(thOf(r), 'carte')}`, gap: (a, b) => plural(Math.max(1, thOf(a) - thOf(b)), 'carte') },
   { id: 'season', label: tr('lb.season'), value: (r) => seasonGain.get(r.id) ?? 0, unit: (r) => `+${plural(seasonGain.get(r.id) ?? 0, 'carte')}`, gap: (a, b) => plural(Math.max(1, (seasonGain.get(a.id) ?? 0) - (seasonGain.get(b.id) ?? 0)), 'carte') },
   { id: 'mythic', label: tr('lb.mythics'), value: (r) => r.mythics + r.secrets * 10, unit: (r) => `${fmtN(r.mythics)} × 6★${r.secrets ? ` · ✷ ${fmtN(r.secrets)}` : ''}`, gap: (a, b) => `${fmtN(Math.max(1, a.mythics + a.secrets * 10 - (b.mythics + b.secrets * 10)))} × 6★` },
   { id: 'packs', label: 'Boosters', value: (r) => r.packsOpened, unit: (r) => plural(r.packsOpened, 'booster'), gap: (a, b) => plural(Math.max(1, a.packsOpened - b.packsOpened), 'booster') }, // i18n-ok
@@ -83,6 +94,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
   const el = h('div', 'lb-wrap');
   el.innerHTML = `
     <div class="seg lb-boards">${BOARDS().map((b) => `<button data-b="${b.id}"${b.id === 'pct' ? ' class="on"' : ''}>${b.label}</button>`).join('')}</div>
+    <div class="lb-themes" hidden>${LB_THEMES.map((t) => `<button class="chip${t === lbTheme ? ' on' : ''}" data-th="${t}" style="--rc:${themeById(t)?.style.accent ?? '#fff'}">${esc(themeById(t)?.label ?? t)}</button>`).join('')}</div>
     <div class="lb-filt" hidden><button class="chip" data-f="friends" aria-pressed="false">${tr('lb.fFriends')}</button></div>
     <div class="lb-season" hidden></div>
     <div class="lb-mine" hidden></div>
@@ -134,6 +146,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
   el.querySelectorAll<HTMLButtonElement>('.lb-boards button').forEach((b) =>
     b.addEventListener('click', () => {
       board = b.dataset.b as Board;
+      el.querySelector<HTMLElement>('.lb-themes')!.hidden = board !== 'theme';
       el.querySelectorAll<HTMLButtonElement>('.lb-boards button').forEach((x) => (x.classList.toggle('on', x === b), x.setAttribute('aria-pressed', String(x === b))));
       b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       shell?.sfx.tick(1.2, 0.04);
@@ -141,6 +154,14 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
     }),
   );
 
+  el.querySelector('.lb-themes')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-th]');
+    if (!b) return;
+    lbTheme = b.dataset.th as LbTheme;
+    el.querySelectorAll<HTMLButtonElement>('.lb-themes [data-th]').forEach((x) => x.classList.toggle('on', x === b));
+    shell?.sfx.tick(1.2, 0.04);
+    render();
+  });
   // (14/11, refonte de la personnalisation) cadre en version LÉGÈRE : l'anneau et son ornement, fixes (aucun effet dans une liste)
   const ava = (r: LeaderRow) => {
     const c = accentColor(r.cosmetics.accent);

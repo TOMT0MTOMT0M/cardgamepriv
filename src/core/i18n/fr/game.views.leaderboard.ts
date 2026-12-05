@@ -31,6 +31,7 @@ export const fr = {
   'lb.youAre': 'Tu es {r} sur {n}',
   'lb.toPass': 'Il te manque <b>{gap}</b> pour passer devant {name}',
   'lb.toMarket': 'Les trouver au marché',
+  'lb.theme': 'Par thème',
   'lb.behind': '{name} est à {gap} derrière toi',
   'lb.king': 'Le classement roi : la complétion globale de la collection. Le premier gagne le titre « Numéro un ».',
   'lb.upT': { one: 'Gagne {n} place depuis hier', other: 'Gagne {n} places depuis hier' },

@@ -53,7 +53,7 @@ async function lastInvOf(ctx: QueryCtx, userId: Doc<'users'>['_id']) {
 function rankSigFrom(u: Doc<'users'>, inv: Doc<'inventory'> | null, gone: Doc<'invGone'> | null): string {
   const e = econOf(u);
   return JSON.stringify([
-    2, PUBLIC_CARD_COUNT, SUBTHEMES.length, // (2 : 01/12, lignes avec albums, victoires, fortune)
+    3, PUBLIC_CARD_COUNT, SUBTHEMES.length, // (2 : 01/12, lignes avec albums, victoires, fortune ; 3 : 05/12, cartes par thème `th`)
     inv?._id ?? '', inv?.rev ?? 0, inv?.count ?? 0, inv?.lastPulledAt ?? 0, gone?._id ?? '',
     u.displayName, u.avatarUrl ?? '', u.cosmetics ?? null,
     u.totalPacksOpened, u.totalTrades ?? 0, u.totalContracts ?? 0, liveStreak(u), u.wasTop ? 1 : 0, u.seasonPodiums ?? 0, u.seasonWins ?? 0,
@@ -224,6 +224,8 @@ async function rankRowOf(ctx: QueryCtx, u: Doc<'users'>, known?: PlayerStats) {
     albums: stats.fullSubthemes,
     wins: econOf(u).gamesWon + econOf(u).rouletteWins,
     earned: econOf(u).earned,
+    // (05/12, Hugo) classement « Par thème » : cartes différentes par thème (déjà comptées dans les stats)
+    th: { gaming: stats.gamingUniques ?? 0, pop: stats.popUniques ?? 0, sport: stats.sportUniques ?? 0, monde: stats.worldUniques ?? 0 },
   };
 }
 type RankRow = Awaited<ReturnType<typeof rankRowOf>>;
