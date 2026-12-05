@@ -554,6 +554,9 @@ export function createOnlineBackend(): GameBackend {
     async cancelListing(id) {
       await net.call(api.listings.cancel, { listingId: id as Id<'listings'> });
     },
+    async extendListing(id) {
+      await net.call(api.listings.extend, { listingId: id as Id<'listings'> });
+    },
     async makeOffer(listingId, offered, note) {
       await net.call(api.listings.offer, { listingId: listingId as Id<'listings'>, offered, note });
     },

@@ -1599,6 +1599,12 @@ export function createLocalBackend(): GameBackend {
       closeOffersOf(l, l.resolvedAt);
       sync();
     },
+    async extendListing(id) {
+      const l = L().find((x) => x.id === id && x.userId === 'me' && x.status === 'open');
+      if (!l || !listingLive(l)) throw new Error(fe('listings.12'));
+      if (l.expiresAt - Date.now() <= 6 * 3600_000) l.expiresAt = Date.now() + 48 * 3600_000;
+      sync();
+    },
     async makeOffer(listingId, offered, note) {
       await delay(120);
       const l = L().find((x) => x.id === listingId);

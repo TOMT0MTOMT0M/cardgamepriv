@@ -661,6 +661,8 @@ export interface GameBackend {
   watchWishSales?(cb: (l: WishSale[]) => void): () => void;
   createListing(items: TradeItem[], wanted: Array<{ cardId: string; rarity: RarityId }>, note: string | undefined, hours: number): Promise<void>;
   cancelListing(id: string): Promise<void>;
+  /** (05/12) prolonger mon annonce de 48 h (moins de 6 h restantes) */
+  extendListing?(id: string): Promise<void>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
   makeOffer(listingId: string, offered: TradeItem[], note?: string): Promise<void>;
   withdrawOffer(id: string): Promise<void>;

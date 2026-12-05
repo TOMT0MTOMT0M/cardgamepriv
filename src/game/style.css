@@ -2213,6 +2213,8 @@ button.pg-info:hover { color: var(--ink); }
 .ob-w.rm b { color: var(--ink-3); }
 button.ob-w { min-height: 36px; }
 .ob-note { margin: 0; font: italic 400 13px/1.4 var(--title); color: var(--ink-2); }
+/* (05/12) annonce bientôt finie : rappel avant « Prolonger » */
+.ob-soon { margin: 8px 0 6px; font: 500 12px/1.4 var(--mono); color: #e0a24a; }
 .ob-card footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
 .ob-cnt { flex: 1; font: 400 12px var(--mono); color: var(--ink-3); }
 .ob-card footer .ob-go { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; }
