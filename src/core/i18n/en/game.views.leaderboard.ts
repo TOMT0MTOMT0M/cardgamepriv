@@ -33,6 +33,8 @@ export const en: PartOf<typeof fr> = {
   'lb.toPass': 'You need <b>{gap}</b> to pass {name}',
   'lb.behind': '{name} is {gap} behind you',
   'lb.king': 'The main ranking: overall collection completion. First place gets the “Number one” title.',
+  'lb.upT': { one: 'Up {n} place since yesterday', other: 'Up {n} places since yesterday' },
+  'lb.downT': { one: 'Down {n} place since yesterday', other: 'Down {n} places since yesterday' },
   'lb.joining': ' <b>You join the season within the hour</b>: your cards count from then on.',
   'lb.mythics': '6★ & secrets',
   'lb.fFriends': 'Friends',

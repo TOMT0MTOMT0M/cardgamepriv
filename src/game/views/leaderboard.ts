@@ -38,6 +38,39 @@ const BOARDS = (): Array<{ id: Board; label: string; unit: (r: LeaderRow) => str
 /** 1er, 2e… */
 const ord = (n: number) => `${n}<sup>${n === 1 ? 'er' : 'e'}</sup>`;
 /** (05/12, Hugo) couleur de la place (progression.css, `--lc`) : podium 1-3, top 10, top 20, le reste */
+/**
+ * (05/12, Hugo) flèches ↑↓ « depuis hier » : le jeu garde (localStorage) les rangs vus par classement ; au premier
+ * affichage d'un nouveau jour, ceux de la veille deviennent la référence. Rien côté serveur. Filtre Amis : pas de flèche.
+ */
+const LB_MEM = 'bebou.lbRanks';
+type RankMem = { day: string; cur: Record<string, Record<string, number>>; prev: Record<string, Record<string, number>> };
+const today = () => new Date().toISOString().slice(0, 10);
+function rankMem(): RankMem {
+  let m: RankMem | null = null;
+  try {
+    m = JSON.parse(localStorage.getItem(LB_MEM) ?? 'null');
+  } catch {
+    /* illisible : on repart de zéro */
+  }
+  if (!m || typeof m !== 'object' || !m.cur) m = { day: today(), cur: {}, prev: {} };
+  if (m.day !== today()) m = { day: today(), cur: {}, prev: { ...m.prev, ...m.cur } };
+  return m;
+}
+function rememberRanks(board: string, ranks: Record<string, number>) {
+  const m = rankMem();
+  m.cur[board] = ranks;
+  try {
+    localStorage.setItem(LB_MEM, JSON.stringify(m));
+  } catch {
+    /* stockage plein / navigation privée */
+  }
+}
+function moveHtml(board: string, id: string, rank: number): string {
+  const was = rankMem().prev[board]?.[id];
+  if (!was || was === rank) return '';
+  const up = was > rank;
+  return `<span class="lb-mv ${up ? 'up' : 'down'}" title="${up ? tr('lb.upT', { n: was - rank }) : tr('lb.downT', { n: rank - was })}">${up ? '▲' : '▼'}${Math.abs(was - rank)}</span>`;
+}
 const tierOf = (rank: number) => (rank <= 3 ? `t-${rank}` : rank <= 10 ? 't-top' : rank <= 20 ? 't-mid' : 't-low');
 
 export interface Leaderboard {
@@ -234,7 +267,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       const a = h('a', `lb-pd p${i + 1}${r.id === me ? ' is-me' : ''}`);
       a.href = `#/profil/${encodeURIComponent(r.id)}`;
       // (v3.0.21) rang en étiquette « 01 » (direction usinage) ; plus de marche colorée sous la place
-      a.innerHTML = `<span class="lb-pd-rank">0${i + 1}</span>${ava(r)}<b${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span>`;
+      a.innerHTML = `<span class="lb-pd-rank">0${i + 1}${!(onlyFriends && canFriends) ? moveHtml(b.id, r.id, i + 1) : ''}</span>${ava(r)}<b${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</b>${utag(r.id, { compact: true })}${r.id === me ? '<span class="lb-you">toi</span>' : '<span class="lb-you none">&nbsp;</span>'}<span class="lb-pd-v">${b.unit(r)}</span>`;
       // bouton ami (lot A2) sous la place du podium, hors du lien
       // retours live 02 (bug 3) : TOUTES les places ont la même case sous la carte — le bouton « + Ami » ou, pour moi
       // (on ne s'ajoute pas soi-même) / hors connexion, un emplacement vide de même hauteur → podium toujours aligné
@@ -244,6 +277,9 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       row.append(cell);
     }
     podiumEl.append(row);
+    const track = !(onlyFriends && canFriends);
+    if (track) rememberRanks(b.id, Object.fromEntries(sorted.map((r, i) => [r.id, i + 1])));
+    const mv = (id: string, rank: number) => (track ? moveHtml(b.id, id, rank) : '');
     // la liste reprend APRÈS le podium (les 3 premiers n'y sont plus répétés : audit UX3-17)
     for (const [i, r] of sorted.entries()) {
       if (i < 3) continue;
@@ -252,7 +288,7 @@ export function createLeaderboard(backend: GameBackend, shell?: Shell): Leaderbo
       line.style.setProperty('--w', `${pctOf(r)}%`); // (05/12) voile coloré de la ligne, à la part du premier
       if (r.id === me) line.dataset.me = '1';
       const t = titleOf(r.cosmetics.title);
-      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}</span>${ava(r)}<span class="lb-name"><span><span class="lb-nm"${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</span>${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
+      line.innerHTML = `<i class="lb-bar" style="--w:${pctOf(r)}%;--wn:${pctOf(r)}" aria-hidden="true"></i><span class="lb-rank">${i + 1}${mv(r.id, i + 1)}</span>${ava(r)}<span class="lb-name"><span><span class="lb-nm"${nameStyle(r.cosmetics.nameColor)}>${esc(r.name)}</span>${utag(r.id, { compact: true })}${r.id === me ? ' <span class="lb-you">toi</span>' : ''}</span>${t ? `<small${accentColor(r.cosmetics.accent) ? ` style="--pa:${accentColor(r.cosmetics.accent)}"` : ''}>${titleHtml(t.label, r.cosmetics.titleStyle, 'ts-light')}</small>` : ''}</span><span class="lb-v">${b.unit(r)}</span>`;
       // bouton ami (lot A2) à côté de la ligne — pas dedans : un bouton dans un lien n'est ni valide ni accessible
       const fb = friendBtn(backend, r.id, r.name, 'row');
       if (!fb) listEl.append(line);
