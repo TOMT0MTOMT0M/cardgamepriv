@@ -23,6 +23,7 @@ import {
   proposable,
   rankGives,
   SOLD_AVG_N,
+  SOLD_RECENT_N,
   soldStats,
   type CardPanel,
   type Deal,
@@ -190,7 +191,8 @@ export const cardPanel = query({
       .filter((p) => p.u._id !== me?._id)
       .map((p) => ({ userId: p.u._id as string, name: p.u.displayName, avatarUrl: p.u.avatarUrl, online: p.online }))
       .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
-    return { owners, sellers, wanters, protected: !!me?.tradeProtected?.includes(cardId), ...(sold ? { sold } : {}), reads: reads() };
+    const recent = soldRows.slice(0, SOLD_RECENT_N).map((m) => ({ price: m.price, rarity: m.rarity, at: m.resolvedAt ?? m.createdAt }));
+    return { owners, sellers, wanters, protected: !!me?.tradeProtected?.includes(cardId), ...(sold ? { sold, recent } : {}), reads: reads() };
   },
 });
 

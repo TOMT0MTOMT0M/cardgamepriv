@@ -61,5 +61,6 @@ export const en: PartOf<typeof fr> = {
   'cp.online': 'recently active',
   'cp.forSaleT': 'For sale',
   'cp.avgT': 'Average sale price:',
+  'cp.histT': 'Latest sales',
   'cp.avgD': { one: 'over {n} sale · last {last}', other: 'over {n} sales · last {last}' },
 };
