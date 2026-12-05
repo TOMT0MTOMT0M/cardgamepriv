@@ -177,7 +177,9 @@ body.card-open .views { pointer-events: none; }
 /* ───────────── boutique */
 .shop > * { pointer-events: auto; }
 .shop .hud, .shop .hud * { pointer-events: none; }
-.stars { color: var(--gold); letter-spacing: 1px; font-family: var(--mono); }
+.stars { color: var(--rc, var(--gold)); letter-spacing: 1px; font-family: var(--mono); }
+.stars.r-mythic { background: linear-gradient(100deg, #ff6b9a, #ffd36b, #6bffb8, #6bc8ff, #c86bff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stars.r-mythic i { -webkit-text-fill-color: rgba(255, 255, 255, 0.15); }
 .stars i { font-style: normal; color: rgba(255, 255, 255, 0.15); }
 .stars.secret { color: var(--rose-l); letter-spacing: 0.15em; font-size: 0.85em; }
 
