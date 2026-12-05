@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 03/12/2026 (Hugo : **v3.0.21 EN LIGNE** à 20 h 50, master `268d286` : classement redessiné, roulette des abonnés numéro + couleur, boutique à 300, 17 images de l'admin en plein écran ; avant : **v3.0.19 et v3.0.20 EN LIGNE** à 19 h 11 et 19 h 28, master `b14e430` : 5★ à 1 sur 9, God pack 1 sur 2 000 ; avant : v3.0.18 le 02/12 à 16 h 50, v3.0.17 le 01/12 vers 17 h 55, v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 05/12/2026 (Hugo : **v3.0.22 EN LIGNE** vers 15 h, master `312bc21` : gros patch échanges / marché / albums / classement par thème / récap à chaque saison / notifications Marché / économie de données + lanceur Économie, À revoir, fiche unifiée — `v3.0.22.md` ; avant : **v3.0.21 EN LIGNE** le 03/12 à 20 h 50, master `268d286` : classement redessiné, roulette des abonnés numéro + couleur, boutique à 300, 17 images de l'admin en plein écran ; avant : **v3.0.19 et v3.0.20 EN LIGNE** à 19 h 11 et 19 h 28, master `b14e430` : 5★ à 1 sur 9, God pack 1 sur 2 000 ; avant : v3.0.18 le 02/12 à 16 h 50, v3.0.17 le 01/12 vers 17 h 55, v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.22` → `v2` | Gros patch du 5/12 : connexion, forge, marché (achat groupé, changer le prix), albums (doublons, « Je cherche »), échanges (messages rapides), classement par thème, récap de saison, notifications Marché, économie de données ; lanceur Économie / À revoir / fiche unifiée | EN LIGNE le 05/12 vers 15 h (master `312bc21`), MP envoyés, 7 lignes admin « corrigées » ; rendu à voir au téléphone — `v3.0.22.md` |
 | Hugo + Claude | `patch-v3.0.21` → `v2` | Classement redessiné (usinage), roulette des abonnés numéro + couleur, boutique à 300 (événement 3 000), 17 images de l'admin en plein écran | EN LIGNE le 03/12 à 20 h 50 (master `268d286`), MP envoyés ; rendu à voir en jeu (classement, cadrage des 17) — `v3.0.21.md`, `economie-03-12.md` |
 | Hugo + Claude | `patch-v3.0.19`, `patch-v3.0.20` → `v2` | Taux : 5★ poids 0,8 → 1,2 (1 booster sur 9), God pack 1/1000 → 1/2000 (≈ 3 → 1,3 par jour sur le serveur) | EN LIGNE le 03/12 à 19 h 11 et 19 h 28 (`05eeba9`, `be29f8b`, master `b14e430`), MP envoyés ; fiche booster et fiche God pack à voir — `v3.0.19.md`, `v3.0.20.md` |
 | Hugo + Claude | racine / `v2` (lanceur, pas de patch) | « ✍ Réparer à la main » sur les fiches du réparateur d'images | poussé le 02/12 (`fd2d070`), rendu à voir par Hugo — `images-auto.md` |
