@@ -256,6 +256,13 @@
   .filtres { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .filtres .champ { width: 260px; }
   .djour + .djour { margin-top: 22px; }
+  .eco-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .eco-chiffres b { display: block; font-size: 22px; }
+  .eco-chiffres small, .eco-motifs small { color: var(--encre-2); }
+  .eco-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .eco-t th, .eco-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
+  .eco-b { display: inline-block; height: 6px; vertical-align: middle; margin-left: 6px; border-radius: 3px; max-width: 160px; }
+  .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .djour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
   .djour h2::first-letter { text-transform: uppercase; }
   .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -366,6 +373,7 @@
     <div class="sous">
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
+      <button data-sous="eco" aria-pressed="false">📈 Économie</button>
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
 
@@ -409,6 +417,10 @@
         </div>
       </div>
       <div id="drops-liste"><div class="vide">Lecture de la base des joueurs…</div></div>
+    </div>
+
+    <div class="apage" id="a-eco">
+      <div class="bloc"><div class="titre">Pièces sur 7 jours <small>créées (gains) et détruites (dépenses) par jour, heure de Paris — relu toutes les 10 min au plus</small></div><div id="eco-corps"><div class="vide">Lecture de la base des joueurs…</div></div></div>
     </div>
 
     <div class="apage" id="a-outils">
@@ -792,6 +804,31 @@ function jourDe(t) {
   const ecart = Math.round((j(auj) - j(d)) / 86400000);
   return ecart === 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : jourLong(t);
 }
+// (05/12, Hugo) tableau de l'économie : pièces créées / détruites par jour, motifs, circulation, prix moyens du marché
+const nb = (x) => Math.round(x).toLocaleString('fr-FR');
+const ETOILES = { common: '1★', uncommon: '2★', rare: '3★', epic: '4★', legendary: '5★', mythic: '6★', secret: 'Bébou' };
+function rendreEco() {
+  const v = admin.eco;
+  if (!v) return;
+  const d = v.data;
+  if (!d) return poser('eco-corps', `<div class="vide">${v.erreur ? `<span class="echec">Lecture impossible</span> — ${esc(v.erreur)}${/economie/.test(v.erreur) ? ' (la fonction arrive avec le patch v3.0.22)' : ''}` : 'Lecture de la base des joueurs…'}</div>`);
+  const max = Math.max(1, ...d.jours.map((j) => Math.max(j.cree, j.detruit)));
+  const barre = (x, c) => `<span class="eco-b" style="width:${(x / max) * 100}%;background:var(--${c})"></span>`;
+  const motifs = Object.entries(d.motifs).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const cree = d.jours.reduce((a, j) => a + j.cree, 0), detruit = d.jours.reduce((a, j) => a + j.detruit, 0);
+  poser('eco-corps', `<div class="eco-chiffres">
+      <div><b>${nb(d.circulation)}</b><small>pièces en circulation · ${d.joueurs} joueurs</small></div>
+      <div><b>${nb(d.mediane)}</b><small>solde médian</small></div>
+      <div><b>${d.circulation ? Math.round((d.top5 / d.circulation) * 100) : 0} %</b><small>détenu par les 5 plus riches</small></div>
+      <div><b style="color:${cree >= detruit ? 'var(--ambre)' : 'var(--vert)'}">${cree >= detruit ? '+' : '−'}${nb(Math.abs(cree - detruit))}</b><small>solde net sur 7 jours (créées − détruites)</small></div>
+    </div>
+    <table class="eco-t"><thead><tr><th>Jour</th><th>Créées</th><th>Détruites</th><th>Net</th></tr></thead><tbody>${d.jours.map((j) => `<tr><td>${esc(j.jour)}</td><td>${nb(j.cree)} ${barre(j.cree, 'vert')}</td><td>${nb(j.detruit)} ${barre(j.detruit, 'rouge')}</td><td>${j.cree - j.detruit >= 0 ? '+' : '−'}${nb(Math.abs(j.cree - j.detruit))}</td></tr>`).join('')}</tbody></table>
+    ${d.tronque ? '<p class="sourd">Fenêtre tronquée (trop de lignes) : les jours les plus anciens sont incomplets.</p>' : ''}
+    <div class="titre" style="margin-top:18px">Par motif <small>sur 7 jours ; positif = créé, négatif = détruit</small></div>
+    <div class="eco-motifs">${motifs.map(([m, x]) => `<span><b>${esc(m)}</b> ${x >= 0 ? '+' : '−'}${nb(Math.abs(x))}</span>`).join('') || '<span class="sourd">Rien sur 7 jours.</span>'}</div>
+    <div class="titre" style="margin-top:18px">Marché <small>ventes conclues sur 7 jours, prix moyen</small></div>
+    <div class="eco-motifs">${d.ventes.length ? d.ventes.sort((a, b) => Object.keys(ETOILES).indexOf(a.rarity) - Object.keys(ETOILES).indexOf(b.rarity)).map((x) => `<span><b>${ETOILES[x.rarity] || esc(x.rarity)}</b> ${x.n} vente${x.n > 1 ? 's' : ''} · ${nb(x.moyenne)} pièces</span>`).join('') : '<span class="sourd">Aucune vente sur 7 jours.</span>'}</div>`);
+}
 function rendreDrops() {
   const v = admin.drops;
   const tous = v.data?.drops || [];
@@ -873,7 +910,7 @@ function recue(d, j) {
 
 async function lireAdmin() {
   const vue = pageAdminVue();
-  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : [];
+  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : sousPage === 'eco' ? ['eco'] : [];
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
@@ -900,6 +937,7 @@ async function lireAdmin() {
   if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
   rendreBot();
   rendreDrops();
+  rendreEco();
   const im = admin.images;
   $('adm-url').textContent = admin.liens.admin;
   const n = im.liste ? im.liste.length : 0;

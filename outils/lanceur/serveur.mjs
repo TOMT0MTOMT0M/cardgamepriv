@@ -387,6 +387,8 @@ const vues = {
   bot: { fn: 'lanceurAdmin:bot', ttl: 60000 },
   drops: { fn: 'lanceurAdmin:drops', ttl: 180000 },
   memoire: { fn: 'lanceurAdmin:memoire', ttl: 300000 },
+  // (05/12, Hugo) Économie : pièces créées / détruites par jour, prix moyens du marché (fonction du patch v3.0.22)
+  eco: { fn: 'lanceurAdmin:economie', ttl: 600000 },
   // (02/12, Hugo) images posées à la main sur une carte du réparateur : lignes ouvertes de cardFixes, par carte
   manuels: { fn: 'cardFixes', run: lireManuels, ttl: 60000 },
 };
@@ -436,7 +438,7 @@ function etatAdmin(voir = [], force = []) {
   for (const nom of voir) rafraichirVue(nom, force.includes(nom)); // sans attendre : la page relit 1 à 4 s plus tard
   return {
     lanceurs: lanceursAdmin(), images, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
-    direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'),
+    direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'), eco: etatVue('eco'),
   };
 }
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
