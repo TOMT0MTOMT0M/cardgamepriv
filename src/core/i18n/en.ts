@@ -355,6 +355,8 @@ export const en: Dict = {
   'shop.dupPack': 'duplicate in this booster',
   'shop.cardSub': '{sub}{theme} · print #{n}',
   'shop.newCaps': 'NEW',
+  'shop.secNew': { one: '{n} new', other: '{n} new' },
+  'shop.secDup': { one: '{n} duplicate', other: '{n} duplicates' },
   'shop.notCredited': '{what}: it stays as is in the shop (Open button), nothing is lost.',
   'shop.batchPending': 'Booster {i}/{n} isn’t credited yet',
   'shop.onePending': 'This booster isn’t credited yet',

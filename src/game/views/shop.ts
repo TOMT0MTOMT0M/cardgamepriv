@@ -2039,7 +2039,11 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
     });
     if (grid) {
       const cards = summary.querySelector<HTMLElement>('.sum-cards')!;
-      for (const [k, c] of sorted.entries()) {
+      // (05/12, Hugo) les NOUVELLES d'abord, puis les doublons (chaque groupe des plus étoilées aux moins), avec un intertitre
+      const grouped = [...sorted.filter((c) => c.isNew), ...sorted.filter((c) => !c.isNew)];
+      const split = fresh > 0 && dups > 0;
+      for (const [k, c] of grouped.entries()) {
+        if (split && (k === 0 || k === fresh)) cards.append(h('h4', 'sum-sec', k === 0 ? tr('shop.secNew', { n: fresh }) : tr('shop.secDup', { n: dups })));
         const tile = cardTile(c.cardId, c.rarity, { mini: true, label: c.isNew ? tr('shop.newCaps') : undefined });
         tile.style.setProperty('--i', String(k)); // arrivée en cascade
         tile.addEventListener('click', () => void viewCard(c));

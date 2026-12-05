@@ -276,6 +276,8 @@ export const fr = {
   'shop.dupPack': 'en double dans ce booster',
   'shop.cardSub': '{sub}{theme} · n°{n}\u00a0imprimé',
   'shop.newCaps': 'NOUVELLE',
+  'shop.secNew': { one: '{n} nouvelle', other: '{n} nouvelles' },
+  'shop.secDup': { one: '{n} doublon', other: '{n} doublons' },
   'shop.notCredited': '{what} : il reste tel quel à la boutique (bouton Ouvrir), rien n’est perdu.',
   'shop.batchPending': 'Le booster {i}/{n} n’est pas encore crédité',
   'shop.onePending': 'Ce booster n’est pas encore crédité',

@@ -298,6 +298,9 @@ body.card-open .views { pointer-events: none; }
 .sum-title { font: 500 12px var(--mono); letter-spacing: 0.12em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 10px; }
 .sum-title b { color: var(--gold); font-weight: 600; }
 .sum-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+/* (05/12) récap : intertitres « nouvelles » / « doublons » sur toute la largeur */
+.sum-cards .sum-sec { grid-column: 1 / -1; margin: 6px 0 0; font: var(--gm-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.sum-cards .sum-sec:first-child { margin-top: 0; }
 .sum-cards .tile { animation: sum-in 0.55s cubic-bezier(0.34, 1.5, 0.6, 1) backwards; animation-delay: calc(0.12s + min(var(--i, 0), 6) * 0.045s); }
 @keyframes sum-in { from { opacity: 0; transform: translateY(14px) scale(0.9); } }
 .sum-actions { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; }
