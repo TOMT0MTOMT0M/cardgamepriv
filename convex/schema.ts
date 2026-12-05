@@ -1108,6 +1108,16 @@ export default defineSchema({
     .index('by_status', ['status', 'updatedAt'])
     .index('by_card', ['cardId']),
 
+  /**
+   * (05/12, Hugo) « Design validé » dans le lanceur (Admin › 6★ tirés) : le dessin de la carte est bon, elle ne revient
+   * plus dans la liste des tirages à retoucher, même tirée à nouveau. Une ligne par carte (quelques centaines au plus).
+   */
+  designOk: defineTable({
+    cardId: v.string(),
+    by: v.string(),
+    at: v.number(),
+  }).index('by_card', ['cardId']),
+
   /** (V2, 10/11) notes internes de l'équipe sur un joueur (dashboard admin) — jamais visibles du joueur. */
   playerNotes: defineTable({
     userId: v.id('users'),

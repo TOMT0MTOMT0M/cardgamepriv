@@ -106,7 +106,7 @@ export const memoire = internalQuery({
 /** gestes de la fiche du MP, depuis le lanceur : l'index R2 est republié tout de suite quand il le faut */
 export const botAction = internalAction({
   args: {
-    action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier'), v.literal('oublier')),
+    action: v.union(v.literal('annuler'), v.literal('reessayer'), v.literal('valider'), v.literal('relancer'), v.literal('publier'), v.literal('oublier'), v.literal('cestbon')),
     fixId: v.optional(v.string()),
     jobId: v.optional(v.string()),
     lessonId: v.optional(v.string()),
@@ -133,6 +133,8 @@ export const drops = internalQuery({
       .withIndex('by_creation_time', (q) => q.gt('_creationTime', Date.now() - DROP_DAYS * DAY))
       .order('desc')
       .take(400);
+    // (05/12, Hugo) cartes au design validé : plus jamais dans la liste, même tirées à nouveau
+    const okIds = new Set((await ctx.db.query('designOk').take(3000)).map((d) => d.cardId));
     const open = await ctx.db.query('cardFixes').withIndex('by_status', (q) => q.eq('status', 'afaire')).take(300);
     const fixes = new Map<string, { id: string; image: string; validatedAt: number; validatedBy: string; by: string }>();
     for (const f of open) {
@@ -141,7 +143,8 @@ export const drops = internalQuery({
       fixes.set(f.cardId, { id: f._id as string, image, validatedAt: f.validatedAt ?? 0, validatedBy: f.validatedBy ?? '', by: f.byName });
     }
     const out = [];
-    for (const d of rows)
+    for (const d of rows) {
+      if (okIds.has(d.cardId)) continue;
       out.push({
         id: d._id as string,
         at: d.createdAt,
@@ -154,7 +157,21 @@ export const drops = internalQuery({
         shot: d.storageId ? ((await ctx.storage.getUrl(d.storageId)) ?? '') : '',
         fix: fixes.get(d.cardId) ?? null,
       });
+    }
     return { now: Date.now(), drops: out };
+  },
+});
+
+/** (05/12, Hugo) « Design validé » : la carte sort pour de bon de la liste des 6★ tirés (`ok: false` l'y remet) */
+export const designOk = internalMutation({
+  args: { cardId: v.string(), ok: v.boolean(), by: v.string() },
+  handler: async (ctx, { cardId, ok, by }) => {
+    const e = catalogEntry(cardId);
+    if (!e) throw new ConvexError('Carte inconnue.');
+    const row = await ctx.db.query('designOk').withIndex('by_card', (q) => q.eq('cardId', cardId)).first();
+    if (ok && !row) await ctx.db.insert('designOk', { cardId, by: by.slice(0, 40), at: Date.now() });
+    if (!ok && row) await ctx.db.delete(row._id);
+    return ok ? `${e.name} : design validé, elle ne revient plus dans la liste.` : `${e.name} : remise dans la liste.`;
   },
 });
 

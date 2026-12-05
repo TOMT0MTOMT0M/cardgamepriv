@@ -73,3 +73,33 @@ test('equipier : seul un membre de l’équipe signe une proposition', async () 
   expect((await t.query(internal.lanceurAdmin.equipier, { name: 'tom' })).name).toBe('Tom');
   await expect(t.query(internal.lanceurAdmin.equipier, { name: 'inconnu' })).rejects.toThrow(/équipe/);
 });
+
+test("(05/12) design validé : la carte sort de la liste des 6★ tirés, même tirée à nouveau ; « ok: false » l'y remet", async () => {
+  const t = convexTest(schema, modules);
+  const { userId } = await job(t, 'doute');
+  const tirer = () => t.run(async (ctx) => { await ctx.db.insert('dropShots', { userId, displayName: 'Tom', cardId: CARD.id, cardName: CARD.name, rarity: 'mythic', mintNumber: 1, createdAt: Date.now() }); });
+  await tirer();
+  expect((await t.query(internal.lanceurAdmin.drops, {})).drops).toHaveLength(1);
+  expect(await t.mutation(internal.lanceurAdmin.designOk, { cardId: CARD.id, ok: true, by: 'Hugo' })).toMatch(/design validé/);
+  await t.mutation(internal.lanceurAdmin.designOk, { cardId: CARD.id, ok: true, by: 'Hugo' }); // deux clics : une seule ligne
+  expect(await t.run((ctx) => ctx.db.query('designOk').collect())).toHaveLength(1);
+  await tirer();
+  expect((await t.query(internal.lanceurAdmin.drops, {})).drops).toHaveLength(0);
+  await t.mutation(internal.lanceurAdmin.designOk, { cardId: CARD.id, ok: false, by: 'Hugo' });
+  expect((await t.query(internal.lanceurAdmin.drops, {})).drops).toHaveLength(2);
+});
+
+test("(05/12) c'est bon : la fiche en doute est rangée (image gardée), la proposition du bot refusée", async () => {
+  const t = convexTest(schema, modules);
+  const { jobId } = await job(t, 'doute');
+  const fixId = await t.run(async (ctx) => {
+    const now = Date.now();
+    return await ctx.db.insert('imageFixes', { cardId: CARD.id, file: 'auto/x-a1.jpg', thumb: 'auto/thumbs/x-a1.webp', prev: CARD.file, art: 'c', state: 'proposee', diagnosis: 'd', rationale: 'r', provenance: 'p', source: 'https://exemple.org/x.jpg', lessons: [], cost: 0.2, createdAt: now, updatedAt: now });
+  });
+  const r = await t.mutation(internal.imageAgent.ficheAct, { action: 'cestbon', jobId, fixId, text: '' });
+  expect(r.ok).toBe(true);
+  expect(r.publish).toBe(false);
+  const [j, f] = await t.run(async (ctx) => [await ctx.db.get(jobId), await ctx.db.get(fixId)] as const);
+  expect(j!.status).toBe('gardee');
+  expect(f!.state).toBe('annulee');
+});
