@@ -263,6 +263,17 @@
   .eco-t th, .eco-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--trait); }
   .eco-b { display: inline-block; height: 6px; vertical-align: middle; margin-left: 6px; border-radius: 3px; max-width: 160px; }
   .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .rev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .rev-c { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--plan-2); }
+  .rev-c img, .rev-vide { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: calc(var(--r) - 2px); background: #0003; }
+  .rev-vide { display: grid; place-items: center; font-size: 11px; color: var(--encre-3); }
+  .rev-c b { font-size: 12px; word-break: break-all; }
+  .rev-c small { color: var(--encre-3); font-size: 11px; }
+  .rev-c.ok { border-color: color-mix(in srgb, var(--vert) 50%, var(--trait)); }
+  .rev-c.refaire { border-color: color-mix(in srgb, var(--ambre) 60%, var(--trait)); }
+  .rev-b { display: flex; gap: 6px; }
+  .rev-b .bouton { padding: 4px 8px; }
+  .rev-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 12px; }
   .djour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
   .djour h2::first-letter { text-transform: uppercase; }
   .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -373,6 +384,7 @@
     <div class="sous">
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
+      <button data-sous="revoir" aria-pressed="false">🖼 À revoir <span class="cpt" id="c-revoir"></span></button>
       <button data-sous="eco" aria-pressed="false">📈 Économie</button>
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
@@ -417,6 +429,19 @@
         </div>
       </div>
       <div id="drops-liste"><div class="vide">Lecture de la base des joueurs…</div></div>
+    </div>
+
+    <div class="apage" id="a-revoir">
+      <div class="bloc">
+        <div class="filtres">
+          <button class="bouton actif" data-frev="avoir">À voir</button>
+          <button class="bouton" data-frev="refaire">À refaire</button>
+          <button class="bouton" data-frev="ok">Bonnes</button>
+          <span class="sourd" id="rev-total" style="margin-left:auto"></span>
+        </div>
+      </div>
+      <div class="bloc" id="rev-refaire-bloc" hidden><div class="titre">À refaire <small>ids à donner à Claude (ou au réparateur)</small></div><div class="rev-ids" id="rev-ids"></div><button class="bouton" id="rev-copier">Copier la liste</button></div>
+      <div class="rev-grille" id="rev-liste"><div class="vide">Lecture du journal…</div></div>
     </div>
 
     <div class="apage" id="a-eco">
@@ -804,6 +829,32 @@ function jourDe(t) {
   const ecart = Math.round((j(auj) - j(d)) / 86400000);
   return ecart === 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : jourLong(t);
 }
+// (05/12, Hugo) À revoir : images ré-illustrées depuis 7 jours (journal local), 👍 ou ↩ à refaire
+let revoir = null, filtreRev = 'avoir';
+async function lireRevoir() {
+  try { const r = await fetch('/api/revoir', { headers: { 'x-jeton': K } }); if (r.ok) revoir = await r.json(); } catch {}
+  rendreRevoir();
+}
+function rendreRevoir() {
+  if (!revoir) return;
+  const tout = revoir.liste;
+  const avoir = tout.filter((x) => !x.statut), refaire = tout.filter((x) => x.statut === 'refaire');
+  $('c-revoir').textContent = avoir.length ? String(avoir.length) : '';
+  const liste = filtreRev === 'avoir' ? avoir : tout.filter((x) => x.statut === filtreRev);
+  $('rev-total').textContent = `${avoir.length} à voir · ${refaire.length} à refaire · ${tout.length} images sur ${revoir.jours} jours`;
+  $('rev-refaire-bloc').hidden = !refaire.length;
+  poser('rev-ids', refaire.map((x) => `<code>${esc(x.id)}</code>`).join(' '));
+  poser('rev-liste', liste.length ? liste.slice(0, 300).map((x) => `<div class="rev-c${x.statut ? ' ' + x.statut : ''}" data-rev="${esc(x.id)}">${x.img ? `<img loading="lazy" alt="" src="/api/img?p=${encodeURIComponent(x.img)}&k=${encodeURIComponent(K)}">` : '<span class="rev-vide">image absente du PC</span>'}<b>${esc(court(x.id, 38))}</b><small>${ilya(x.t, true)}${x.par ? ` · ${esc(x.par)}` : ''}</small><span class="rev-b"><button class="bouton" data-revs="ok" title="Bonne">👍</button><button class="bouton" data-revs="refaire" title="À refaire">↩</button>${x.statut ? '<button class="bouton" data-revs="" title="Remettre à voir">✕</button>' : ''}</span></div>`).join('') : '<div class="vide">Rien ici.</div>');
+}
+async function noterRevue(id, statut) {
+  const x = revoir?.liste.find((y) => y.id === id);
+  if (x) { x.statut = statut; rendreRevoir(); }
+  try {
+    const r = await fetch('/api/revoir', { method: 'POST', headers: { 'x-jeton': K, 'content-type': 'application/json' }, body: JSON.stringify({ id, statut }) });
+    if (!r.ok) { avis('Non enregistré', (await r.json()).erreur || '', 'ambre'); lireRevoir(); }
+  } catch { avis('Non enregistré', 'Lanceur injoignable.', 'ambre'); }
+}
+
 // (05/12, Hugo) tableau de l'économie : pièces créées / détruites par jour, motifs, circulation, prix moyens du marché
 const nb = (x) => Math.round(x).toLocaleString('fr-FR');
 const ETOILES = { common: '1★', uncommon: '2★', rare: '3★', epic: '4★', legendary: '5★', mythic: '6★', secret: 'Bébou' };
@@ -968,7 +1019,19 @@ document.addEventListener('click', async (ev) => {
     document.querySelectorAll('[data-sous]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll('.apage').forEach((p) => p.classList.toggle('vue', p.id === 'a-' + sousPage));
     try { localStorage.setItem('sousAdmin', sousPage); } catch {}
+    if (sousPage === 'revoir') lireRevoir();
     return lireAdmin();
+  }
+  if (b.dataset.frev) {
+    filtreRev = b.dataset.frev;
+    document.querySelectorAll('[data-frev]').forEach((x) => x.classList.toggle('actif', x === b));
+    return rendreRevoir();
+  }
+  if (b.dataset.revs !== undefined && b.closest('[data-rev]')) return noterRevue(b.closest('[data-rev]').dataset.rev, b.dataset.revs);
+  if (b.id === 'rev-copier') {
+    const ids = (revoir?.liste || []).filter((x) => x.statut === 'refaire').map((x) => x.id).join('\n');
+    try { await navigator.clipboard.writeText(ids); avis('Copié', `${ids.split('\n').filter(Boolean).length} ids`, 'vert'); } catch { avis('Copie impossible', '', 'ambre'); }
+    return;
   }
   if (b.dataset.fdrops) {
     filtreDrops = b.dataset.fdrops;

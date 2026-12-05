@@ -578,6 +578,58 @@ function relancerSiMisAJour() {
   setTimeout(suite, 3000);
 }
 
+// ---------- (05/12, Hugo) Admin › À revoir : images ré-illustrées depuis 7 jours (journal de scripts/reillustrer.py) ----------
+// Un coup d'œil, puis 👍 (bonne) ou ↩ (à refaire) : gardé dans donnees/suivi/revues-images.json (id → { s, t, par }).
+// Les miniatures sont lues dans public/art (le dossier du PC), servies par /api/img (jeton exigé comme le reste de /api/).
+const JOURNAL_REILL = join(racine, 'donnees', 'suivi', 'reillustrees.json');
+const REVUES = join(racine, 'donnees', 'suivi', 'revues-images.json');
+// deux dossiers d'images : la racine (v2) et .wt-master (le patch en cours, où arrivent les ré-illustrations)
+const ARTS = { r: join(racine, 'public', 'art'), m: join(master, 'public', 'art') };
+const REVOIR_JOURS = 7;
+let indexArt = null;
+function cheminArt(fichier) {
+  const chercher = () => {
+    indexArt = new Map();
+    for (const [b, ART] of Object.entries(ARTS)) {
+      if (!existsSync(ART)) continue;
+      for (const d of readdirSync(ART, { withFileTypes: true })) {
+        if (!d.isDirectory()) continue;
+        for (const f of readdirSync(join(ART, d.name))) if (!indexArt.has(f)) indexArt.set(f, `${b}:${d.name}/${f}`);
+        const th = join(ART, d.name, 'thumbs');
+        if (existsSync(th)) for (const f of readdirSync(th)) if (!indexArt.has(`thumbs:${f}`)) indexArt.set(`thumbs:${f}`, `${b}:${d.name}/thumbs/${f}`);
+      }
+    }
+  };
+  if (!indexArt || !indexArt.has(fichier)) { try { chercher(); } catch { indexArt = new Map(); } }
+  const pleine = indexArt.get(fichier);
+  const mini = indexArt.get(`thumbs:${fichier.replace(/\.[a-z0-9]+$/i, '.webp')}`);
+  return mini || pleine || '';
+}
+function aRevoir() {
+  const journal = lireJson(JOURNAL_REILL) || {};
+  const revues = lireJson(REVUES) || {};
+  const depuis = Date.now() / 1000 - REVOIR_JOURS * 86400;
+  const liste = Object.entries(journal)
+    .filter(([, x]) => x && x.t >= depuis)
+    .sort((a, b) => b[1].t - a[1].t)
+    .map(([id, x]) => {
+      const r = revues[id];
+      // une revue d'avant la dernière ré-illustration ne compte plus (nouvelle image à revoir)
+      const s = r && r.t >= x.t ? r.s : '';
+      return { id, fichier: x.file, t: x.t * 1000, img: cheminArt(x.file), statut: s, par: s ? r.par : '' };
+    });
+  return { jours: REVOIR_JOURS, liste };
+}
+function noterRevue(id, statut) {
+  if (!/^[a-z0-9][a-z0-9_-]{1,100}$/i.test(id) || !['ok', 'refaire', ''].includes(statut)) return 'Carte ou statut inconnu';
+  const revues = lireJson(REVUES) || {};
+  if (statut) revues[id] = { s: statut, t: Math.floor(Date.now() / 1000), par: moi() };
+  else delete revues[id];
+  writeFileSync(REVUES, JSON.stringify(revues, null, 1));
+  return null;
+}
+const TYPES_IMG = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+
 function repondre(res, code, corps, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
   res.end(typeof corps === 'string' ? corps : JSON.stringify(corps));
@@ -614,6 +666,24 @@ const serveur = createServer(async (req, res) => {
       } catch (e) {
         return repondre(res, 400, { erreur: e.message });
       }
+    }
+    if (url.pathname === '/api/revoir' && req.method === 'GET') return repondre(res, 200, aRevoir());
+    if (url.pathname === '/api/revoir' && req.method === 'POST') {
+      let corps = '';
+      for await (const bout of req) { corps += bout; if (corps.length > 2000) return repondre(res, 413, { erreur: 'trop long' }); }
+      const { id, statut } = JSON.parse(corps || '{}');
+      const r = noterRevue(String(id || ''), String(statut || ''));
+      return r ? repondre(res, 400, { erreur: r }) : repondre(res, 200, { ok: true });
+    }
+    if (url.pathname === '/api/img') {
+      const [b, p = ''] = (url.searchParams.get('p') || '').split(':');
+      const ext = (p.split('.').pop() || '').toLowerCase();
+      if (!/^[a-z0-9_-]+\/(thumbs\/)?[^/\\]+$/i.test(p) || p.includes('..') || !TYPES_IMG[ext]) return repondre(res, 400, { erreur: 'image refusée' });
+      if (!ARTS[b]) return repondre(res, 400, { erreur: 'image refusée' });
+      const chemin = join(ARTS[b], p);
+      if (!existsSync(chemin)) return repondre(res, 404, { erreur: 'image absente' });
+      res.writeHead(200, { 'content-type': TYPES_IMG[ext], 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' });
+      return res.end(readFileSync(chemin));
     }
     if (url.pathname === '/api/vie') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
