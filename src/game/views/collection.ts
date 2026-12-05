@@ -6,12 +6,14 @@ import type { Shell } from '../shell';
 import type { ViewerScene } from '../scenes/viewer';
 import { ALL_THEMES, BEBOU_PACK, SUBTHEMES, catalogEntry, numberingSize, subthemeById, subthemeViews, themeById, type CatalogEntry, type SubTheme, type SubthemeView, type ThemeInfo } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
-import { SEEN_KEY, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { SEEN_KEY, busyButton, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
 import { myTradeState, showCardPanel } from './cardPanel';
 import { moreButton, replayButton, reportAct, type MoreAct } from './cardMore';
 import { cardQuery, type CardQuery } from '../../core/cardSearch';
 import { preloadOwned, preloadThumbs } from '../preload';
 import { haptics } from '../../core/haptics';
+import { marketAdvised } from '../../core/market';
+import { fmtCoins } from '../../core/economy';
 import { DUR, EASING, SPRING, STAGGER } from '../../core/motion';
 import { Spring } from '../../core/ease';
 import { createForge, forgeCount } from './forge';
@@ -250,6 +252,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       <div class="seg cb-theme" aria-label="${tr('coll.theme')}"></div>
       <div class="starf cb-stars"></div>
       <button class="chip cb-dups" aria-pressed="false" title="${tr('coll.dupsT')}">${tr('coll.dups')}</button>
+      <button class="chip cb-sell" aria-pressed="false" title="${tr('coll.sellModeT')}">🏷 ${tr('coll.sellMode')}</button>
       <div class="seg cb-sort" aria-label="${tr('coll.sort')}"><button data-s="rarity">${tr('coll.rarity')}</button><button data-s="date">Date</button><button data-s="alpha">A → Z</button><button data-s="album">${tr('coll.byAlbum')}</button></div>
       ${densSeg()}
       <input class="search cb-search" type="search" placeholder="${tr('coll.searchAllPh')}" autocomplete="off" spellcheck="false" aria-label="${tr('coll.searchAllA')}">
@@ -274,6 +277,12 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const alSearch = q<HTMLInputElement>('.al-search');
   const filtersEl = q('.filters');
   const grid = q('.grid');
+  // (05/12) vente groupée : état déclaré tôt (le premier rendu le lit déjà)
+  let sellMode = false;
+  const sellSel = new Map<string, { cardId: string; rarity: RarityId; count: number }>();
+  const sellBar = h('div', 'cb-sellbar', '<span class="cb-sell-n"></span><button class="btn-primary cb-sell-go"></button><button class="linkish cb-sell-x"></button>');
+  sellBar.hidden = true;
+  el.append(sellBar);
   const pager = q('.pager');
   const empty = q('.empty');
   const starf = q('.starf');
@@ -1583,6 +1592,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const frag = document.createDocumentFragment();
     for (const e of list.slice(page * per, (page + 1) * per)) frag.append(takeTile(`${e.id}|${e.rarity}`, tileSig(e, mine, wish), () => tileFor(e, mine, wish)));
     grid.replaceChildren(frag);
+    markPicked();
     flipChanged = changed;
     shownList = list;
     preloadThumbs(list.slice(page * per, (page + 1) * per), true); // la page affichée passe devant (PERF2-04)
@@ -1749,6 +1759,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       }
     }
     grid.replaceChildren(frag);
+    markPicked();
     flipChanged = changed;
     shownList = list;
     preloadThumbs(list.slice(page * per, (page + 1) * per), true); // la page affichée passe devant (PERF2-04)
@@ -2123,6 +2134,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     albums.hidden = !inAlbums;
     filtersEl.hidden = !inGrid;
     cardsBar.hidden = !inCards;
+    if (!inCards && sellMode) setSellMode(false);
     grid.hidden = !(inGrid || inCards);
     pager.hidden = !(inGrid || inCards);
     empty.hidden = true;
@@ -2188,7 +2200,120 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   // ── carte focus (visionneuse 3D) + actions
   let browse: Array<{ id: string; r: RarityId }> = [];
   let at = -1;
+  // ── (05/12, Hugo) VENTE GROUPÉE : « Vendre » dans la barre Cartes, puis un toucher par doublon ; tout part au prix
+  // conseillé (même circuit que la Forge : `marketQuickSell`, les joueurs qui la veulent sont prévenus)
+  /** exemplaires que je peux vendre : on en garde un, ni protégée, ni engagée ailleurs */
+  const sellable = (cardId: string, r: RarityId) => {
+    const st = backend.state;
+    if (st.tradeProtected.includes(cardId)) return 0;
+    const c = st.collection.find((x) => x.cardId === cardId && x.rarity === r);
+    if (!c) return 0;
+    return Math.max(0, c.count - 1 - (lockedCards(st).get(`${cardId}:${r}`) ?? 0));
+  };
+  function markPicked() {
+    grid.classList.toggle('cb-selling', sellMode);
+    if (!sellMode) return;
+    for (const t of grid.querySelectorAll<HTMLElement>('.tile.owned')) {
+      const n = sellSel.get(`${t.dataset.card}:${t.dataset.rarity}`)?.count;
+      t.classList.toggle('cb-picked', !!n);
+      if (n) t.dataset.sellN = String(n);
+    }
+  }
+  function syncSellBar() {
+    const n = [...sellSel.values()].reduce((a, v) => a + v.count, 0);
+    const total = [...sellSel.values()].reduce((a, v) => a + v.count * marketAdvised(v.rarity), 0);
+    sellBar.hidden = !sellMode;
+    q('.cb-sell').classList.toggle('on', sellMode);
+    q('.cb-sell').setAttribute('aria-pressed', String(sellMode));
+    sellBar.querySelector('.cb-sell-n')!.textContent = n ? tr('coll.sellSum', { n, coins: fmtCoins(total) }) : tr('coll.sellPick');
+    const go = sellBar.querySelector<HTMLButtonElement>('.cb-sell-go')!;
+    go.textContent = tr('coll.sellGo');
+    go.disabled = !n;
+    sellBar.querySelector('.cb-sell-x')!.textContent = tr('coll.sellCancel');
+  }
+  function setSellMode(on: boolean) {
+    sellMode = on;
+    sellSel.clear();
+    markPicked();
+    syncSellBar();
+  }
+  q('.cb-sell').addEventListener('click', () => setSellMode(!sellMode));
+  sellBar.querySelector('.cb-sell-x')!.addEventListener('click', () => setSellMode(false));
+  sellBar.querySelector('.cb-sell-go')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    const items = [...sellSel.values()];
+    if (!items.length) return;
+    try {
+      const { listed } = await busyButton(b, backend.marketQuickSell(items));
+      toast(tr('coll.sold', { n: listed }), 'ok');
+      setSellMode(false);
+    } catch (err) {
+      toast(errMsg(err), 'err');
+    }
+  });
+  function pickForSale(t: HTMLElement) {
+    const cardId = t.dataset.card!;
+    const r = t.dataset.rarity as RarityId;
+    const k = `${cardId}:${r}`;
+    const cur = sellSel.get(k);
+    const max = sellable(cardId, r);
+    if (!max) return toast(backend.state.tradeProtected.includes(cardId) ? tr('coll.sellProt') : tr('coll.sellNoDup'), 'info');
+    // chaque toucher ajoute un exemplaire ; au-delà des doublons libres, la carte sort de la sélection
+    if (cur && cur.count >= max) sellSel.delete(k);
+    else sellSel.set(k, { cardId, rarity: r, count: (cur?.count ?? 0) + 1 });
+    t.classList.toggle('cb-picked', sellSel.has(k));
+    t.dataset.sellN = String(sellSel.get(k)?.count ?? '');
+    haptics.pulse(6);
+    syncSellBar();
+  }
+
+  // ── (05/12, Hugo) APPUI LONG sur une carte (clic droit à la souris) : la protéger / ne plus la protéger
+  let pressTimer = 0;
+  let pressAt: { x: number; y: number } | null = null;
+  let swallowClick = false;
+  const toggleProtect = (t: HTMLElement) => {
+    const cardId = t.dataset.card!;
+    const on = !backend.state.tradeProtected.includes(cardId);
+    haptics.pulse([10, 30, 10]);
+    void backend
+      .setTradeProtect(cardId, on)
+      .then(() => toast(on ? tr('coll.protOn', { name: catalogEntry(cardId)?.name ?? '' }) : tr('coll.protOff', { name: catalogEntry(cardId)?.name ?? '' }), 'ok'))
+      .catch((err) => toast(errMsg(err), 'err'));
+  };
+  grid.addEventListener('pointerdown', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.tile.owned');
+    if (!t || e.pointerType === 'mouse' || (e.target as HTMLElement).closest('button')) return;
+    clearTimeout(pressTimer);
+    pressAt = { x: e.clientX, y: e.clientY };
+    pressTimer = window.setTimeout(() => {
+      pressAt = null;
+      swallowClick = true;
+      toggleProtect(t);
+    }, 550);
+  });
+  const pressOff = () => {
+    clearTimeout(pressTimer);
+    pressAt = null;
+  };
+  grid.addEventListener('pointermove', (e) => {
+    if (pressAt && Math.hypot(e.clientX - pressAt.x, e.clientY - pressAt.y) > 10) pressOff();
+  });
+  grid.addEventListener('pointerup', pressOff);
+  grid.addEventListener('pointercancel', pressOff);
+  grid.addEventListener('contextmenu', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.tile.owned');
+    if (!t) return;
+    e.preventDefault();
+    // au doigt, le menu du navigateur suit l'appui long : déjà traité par le minuteur
+    if (swallowClick || pressAt) return;
+    toggleProtect(t);
+  });
+
   const clickTile = (ev: Event, from: 'grid' | 'binder' | 'search') => {
+    if (swallowClick) {
+      swallowClick = false;
+      return;
+    }
     const sh = (ev.target as HTMLElement).closest<HTMLElement>('.cards-sub[data-sub]');
     if (sh) return openAlbum(sh.dataset.sub!);
     const miss = (ev.target as HTMLElement).closest<HTMLElement>('.tile.missing');
@@ -2204,6 +2329,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     const t = (ev.target as HTMLElement).closest<HTMLElement>('.tile.owned');
     if (!t || (ev.target as HTMLElement).closest('button')) return;
     if (from === 'binder' && binderEdit) return;
+    if (from === 'grid' && sellMode) return pickForSale(t);
     shell.requestGyro();
     const mine = owned();
     if (from === 'search') browse = searchShown.filter((e) => mine.has(e.id)).map((e) => ({ id: e.id, r: e.rarity as RarityId }));

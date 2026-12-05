@@ -3661,6 +3661,14 @@ body.viewer-zoomed .viewer-ui .v-actions .va { pointer-events: none; }
 .crumb .crumb-wish[hidden] { display: none; }
 
 .cards-bar .cb-dups.on, .ob-pdup.on { background: #fff; color: #000; border-color: #fff; }
+/* (05/12) vente groupée : barre en bas, cartes choisies cerclées, ×N vendus */
+.cards-bar .cb-sell.on { background: #e0a24a; color: #000; border-color: #e0a24a; }
+.cb-sellbar { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px auto; padding: 10px 14px; max-width: 640px; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); background: rgba(12, 12, 14, 0.94); backdrop-filter: blur(8px); }
+.cb-sellbar .cb-sell-n { flex: 1; font: 500 13px var(--mono); }
+.grid.cb-selling .tile.owned { transition: opacity var(--dur-rapide), outline-color var(--dur-rapide); }
+.grid.cb-selling .tile.owned:not(.cb-picked) { opacity: 0.72; }
+.grid.cb-selling .tile.cb-picked { outline: 2px solid #e0a24a; outline-offset: 2px; }
+.grid.cb-selling .tile.cb-picked[data-sell-n]::after { content: '×' attr(data-sell-n); position: absolute; top: 6px; left: 6px; z-index: 3; padding: 1px 7px; border-radius: var(--r-pill); background: #e0a24a; color: #000; font: 700 11px var(--mono); }
 .ob-pt .ob-pdup { flex: none; }
 
 /* (v2.0.7) demande d'activation des notifications au lancement */
