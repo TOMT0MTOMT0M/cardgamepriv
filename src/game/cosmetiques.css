@@ -30,6 +30,8 @@
 @keyframes cf-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
 @keyframes cf-tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .cf-spin { animation: cf-spin var(--amb-tour) linear infinite; }
+/* (06/12) houle du fond de « Vague » : tourne dans l'autre sens, un peu plus lentement */
+.cf-spinr { animation: cf-spin calc(var(--amb-tour) * 1.4) linear infinite reverse; }
 .cf-tick { animation: cf-spin var(--amb-cadran) steps(60) infinite; }
 .cf-flick { animation: cf-flick var(--amb-neon) linear infinite; }
 .cf-breath { animation: cf-breath var(--amb-souffle) ease-in-out infinite; }
@@ -56,6 +58,10 @@ span.pf-title.ts.ts-light { --t-col: var(--tc); padding: 0; border-width: 0; bac
 
 /* ── le plus d'un accord : éléments animés derrière la photo (accordFx) ── */
 .ac-fx { position: absolute; left: 50%; top: 50%; z-index: -1; width: 300px; height: 300px; margin: -150px 0 0 -150px; pointer-events: none; }
+/* (06/12) l'accord reste AUTOUR de la photo : boîte ramenée à la taille du cadre et fondue sur ses bords (avant, l'anneau
+   du néon ou la gerbe du manga passaient sur le pseudo et les onglets) */
+.ac-fx { scale: 0.62; -webkit-mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%); }
+@media (max-width: 720px) { .ac-fx { scale: 0.46; } }
 .ac-fx i { position: absolute; display: block; }
 @keyframes ac-rise-a { 0% { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 100% { translate: 14px -170px; opacity: 0; } }
 @keyframes ac-rise-b { 0% { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 100% { translate: -12px -150px; opacity: 0; } }
@@ -94,6 +100,8 @@ span.pf-badge > .bd { margin: 0; }
 /* ── vitrine « Galerie » (mur clair) : cases vides et consigne lisibles sur le clair ── */
 .pf-case[data-vit='galerie'] { color: #2a2a2a; }
 .pf-case[data-vit='galerie'] .pf-empty { border-color: rgba(0, 0, 0, 0.18); }
+/* (06/12) mur clair : filet de lumière du haut invisible sur le clair, ombre intérieure douce et neutre à la place */
+.pf-case.has-vc[data-vit='galerie'] { box-shadow: inset 0 -18px 28px -24px rgba(90, 80, 60, 0.35), 0 22px 44px -30px color-mix(in srgb, var(--vc) 55%, transparent), 0 10px 18px -12px rgba(0, 0, 0, 0.5); }
 .pf-case[data-vit='galerie'] .muted, .pf-case[data-vit='galerie'] .pf-case-empty { color: #3a3a3a; }
 
 /* ── chat et page Amis : photo ronde + cadre en version légère, dans la place de l'ancien avatar ── */
@@ -106,7 +114,8 @@ span.pf-badge > .bd { margin: 0; }
 
 /* ── fonds animés : le canevas du shader (src/game/bgShader.ts) par-dessus le fond CSS ; « Nuages » dérive en CSS ── */
 .bg-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; }
-@keyframes bg-nuages { to { background-position: 140px 0, -110px 0, 90px 0, -160px 0, 0 0; } }
+/* (06/12) bandes de nuages en répétition horizontale : la dérive ne laisse jamais de vide ; seule la position X bouge */
+@keyframes bg-nuages { to { background-position-x: 140px, -110px, 90px, -160px, 0, 0; } }
 .pf-bg[data-bg='nuages'], .at-pv-bg[data-bg='nuages'] { animation: bg-nuages calc(var(--amb-tour) * 2) ease-in-out infinite alternate; }
 
 /* (v2.1.13) ANIMATIONS DE PROFIL (src/core/cosmetics.ts PROFILE_FX, calque : cosmeticArt.ts pfxHtml) — par-dessus la
