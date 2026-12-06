@@ -300,6 +300,12 @@ export const fr = {
   // ───── src/game/views/shop.ts (à la main) ─────
   'shop.saveFailed': 'Enregistrement impossible ({err})',
   'shop.dupWord': { one: 'doublon', other: 'doublons' },
+  'shop.wishWord': { one: 'de tes envies', other: 'de tes envies' },
+  'shop.soughtWord': { one: 'qu’un joueur cherche', other: 'que des joueurs cherchent' },
+  'shop.swHead': 'Tu viens de tirer ce qu’ils cherchent :',
+  'shop.swWants': '{name} la cherche',
+  'shop.swOthers': { one: '(et 1 autre)', other: '(et {n} autres)' },
+  'shop.swGo': 'Proposer',
   'shop.best': 'meilleure',
   'shop.newBang': 'NOUVELLE !',
 

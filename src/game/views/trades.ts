@@ -24,7 +24,9 @@ import { createTradeBalance, type BalSide } from './tradeBalance';
 import { wishSales } from '../wishSales';
 import '../echanges.css';
 import { dmKey } from '../../core/chat';
-import { wantsCard } from '../../core/wishFams';
+import { famCards, wantsCard } from '../../core/wishFams';
+/** envies regardées au plus pour les pastilles « ♥ N » (= WISH_OWNERS_MAX, convex/deals.ts) */
+const WISH_SCAN = 40;
 /** (05/12, Hugo) messages rapides sous un échange en cours (message privé à l'autre joueur) */
 const QUICK_MSGS = () => [tr('tr.qm1'), tr('tr.qm2'), tr('tr.qm3'), tr('tr.qm4')];
 
@@ -819,11 +821,54 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     renderHistory();
   });
 
+  /**
+   * (v3.0.23, Hugo) « ♥ 3 » à côté de chaque joueur : combien de mes envies (cartes de ma liste, puis de mes albums
+   * voulus, qui me manquent) il a en double. Lecture ponctuelle `wishOwners`, gardée 10 min tant que mes envies ne
+   * changent pas ; ceux qui en ont passent en tête.
+   */
+  let wishN = new Map<string, number>();
+  let wishSig = '';
+  let wishAt = 0;
+  let wishBusy = false;
+  function myMissingWishes(): string[] {
+    const st = backend.state;
+    const have = new Set(st.collection.map((c) => c.cardId));
+    const out = new Set<string>();
+    for (const id of st.wishlist) if (!have.has(id)) out.add(id);
+    for (const k of st.wishFams) for (const e of famCards(k)) if (out.size < WISH_SCAN && !have.has(e.id)) out.add(e.id);
+    return [...out].slice(0, WISH_SCAN);
+  }
+  function refreshWishN() {
+    if (!backend.wishOwners || wishBusy || backend.state.mode !== 'online') return;
+    const ids = myMissingWishes();
+    const sig = ids.join(',');
+    if (sig === wishSig && Date.now() - wishAt < 600_000) return;
+    if (!ids.length) {
+      wishN = new Map();
+      wishSig = sig;
+      return;
+    }
+    wishBusy = true;
+    backend
+      .wishOwners(ids)
+      .then((r) => {
+        wishN = new Map(r.users.map((u) => [u.userId, u.n]));
+        wishSig = sig;
+        wishAt = Date.now();
+        if (el.isConnected) renderFriends();
+      })
+      .catch(() => {
+        /* hors ligne / serveur sans réponse : pas de pastille */
+      })
+      .finally(() => (wishBusy = false));
+  }
   function renderFriends() {
-    const fs = backend.state.friends;
+    refreshWishN();
+    const fs = [...backend.state.friends].sort((a, b) => (wishN.get(b.id) ?? 0) - (wishN.get(a.id) ?? 0));
     friendsEl.innerHTML = fs.length ? '' : `<div class="muted">${backend.state.mode === 'online' ? tr('tr.nobodyYet') : tr('tr.noFriend')}</div>`;
     for (const f of fs) {
-      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `<span class="dot${f.online ? ' on' : ''}"></span><span class="fn">${esc(f.name)}</span>${f.status ? `<span class="fs">${esc(f.status)}</span>` : ''}`);
+      const wn = wishN.get(f.id) ?? 0;
+      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `<span class="dot${f.online ? ' on' : ''}"></span><span class="fn">${esc(f.name)}</span>${wn ? `<span class="fw" title="${esc(tr('tr.hasWishesT', { n: wn }))}">♥ ${wn}</span>` : ''}${f.status ? `<span class="fs">${esc(f.status)}</span>` : ''}`);
       b.addEventListener('click', () => void pick(f));
       friendsEl.append(b);
     }

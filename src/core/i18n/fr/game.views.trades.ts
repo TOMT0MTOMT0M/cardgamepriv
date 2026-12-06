@@ -47,6 +47,7 @@ export const fr = {
   'tr.theyMiss': 'qui lui manquent',
   'tr.iMiss': 'qui me manquent',
   'tr.myWishes': '♥ mes envies',
+  'tr.hasWishesT': { one: 'A 1 de tes envies en double', other: 'A {n} de tes envies en double' },
   'tr.theirWishes': '♥ ses envies',
   'tr.inMyWishes': ', dans tes envies',
   'tr.inTheirWishesS': ', dans ses envies',

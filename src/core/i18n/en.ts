@@ -379,6 +379,12 @@ export const en: Dict = {
   // ───── src/game/views/shop.ts (à la main) ─────
   'shop.saveFailed': 'Couldn’t save ({err})',
   'shop.dupWord': { one: 'duplicate', other: 'duplicates' },
+  'shop.wishWord': { one: 'from your wishes', other: 'from your wishes' },
+  'shop.soughtWord': { one: 'a player is after', other: 'players are after' },
+  'shop.swHead': 'You just pulled what they’re after:',
+  'shop.swWants': '{name} wants it',
+  'shop.swOthers': { one: '(and 1 other)', other: '(and {n} others)' },
+  'shop.swGo': 'Offer',
   'shop.best': 'best',
   'shop.newBang': 'NEW!',
 

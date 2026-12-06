@@ -675,6 +675,10 @@ export interface GameBackend {
   setSeek?(subId?: string): Promise<void>;
   /** (05/12) album ouvert : qui a en double les cartes qui me manquent (60 au plus) */
   albumDups?(cardIds: string[]): Promise<{ cards: Array<{ cardId: string; rarity: RarityId; owners: Array<{ userId: string; name: string; online: boolean; count: number }> }> }>;
+  /** (v3.0.23) récap d'ouverture : qui cherche (et n'a pas) ces cartes tirées — 3 joueurs au plus par carte */
+  pullWanters?(cards: Array<{ cardId: string; rarity: RarityId }>): Promise<{ cards: Array<{ cardId: string; rarity: RarityId; userIds: string[] }> }>;
+  /** (v3.0.23) « Échanger avec… » : par joueur, combien de ces envies il a en double */
+  wishOwners?(cardIds: string[]): Promise<{ users: Array<{ userId: string; n: number }> }>;
   /** Faire (ou refaire : remplace la précédente) une offre sur l'annonce d'un autre. */
   makeOffer(listingId: string, offered: TradeItem[], note?: string): Promise<void>;
   withdrawOffer(id: string): Promise<void>;

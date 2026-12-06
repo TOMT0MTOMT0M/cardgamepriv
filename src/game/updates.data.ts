@@ -46,6 +46,8 @@ export const UPDATES: UpdateMonth[] = [
         points: [
           '♥ Nouvel échange : case « ♥ mes envies » côté « Je demande » (tes cartes et albums voulus seulement) et « ♥ ses envies » côté « Je donne ». Sans la case, les envies passent quand même en tête de la liste.',
           '🔨 Forge, avec « Garder ce que les joueurs veulent » : toucher une carte 🤝 propose de la vendre au marché, de l’échanger avec un joueur qui la cherche, ou de la forger quand même.',
+          '♥ « Échanger avec… » : à côté de chaque joueur, combien de tes envies il a en double (♥ 3) ; ceux qui en ont passent en tête.',
+          '🤝 Récap d’ouverture : « ♥ N de tes envies » et « 🤝 N qu’un joueur cherche ». Tu viens de tirer en double une carte qu’un joueur cherche ? « Proposer » directement depuis le récap.',
           '📦 Ouverture (×1, ×5, ×10) : la dernière carte reste en grand jusqu’à ce que tu touches l’écran, puis le récap.',
           '🐛 Changer de joueur pendant un échange n’affiche plus les cartes (et les matchs parfaits) du joueur d’avant pendant le chargement.',
         ],
