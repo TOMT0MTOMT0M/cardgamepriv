@@ -264,20 +264,22 @@ export function createMarket(backend: GameBackend, o: { chime(): void; mode?: 'b
     const coins = backend.eco.snapshot?.coins ?? 0;
     if (coins < total) return toast(tr('mk.short', { n: fmtCoins(total - coins) }), 'err');
     if (!confirmTap(b, tr('mk.cartSure', { n: items.length, coins: fmtCoins(total) }))) return;
-    let got = 0;
     b.disabled = true;
     try {
-      for (const m of items) {
-        await backend.marketBuy(m.id, m.price);
-        got++;
-        cart.delete(m.id);
+      // (v3.0.24, Hugo : « hyper long ») tout le panier en un appel serveur (avant : un aller-retour par carte)
+      const { got, err } = await busyButton(b, backend.marketBuyMany(items.map((m) => ({ id: m.id, price: m.price }))));
+      items.slice(0, got).forEach((m) => cart.delete(m.id));
+      if (err) {
+        toast(`${got ? tr('mk.cartPartial', { n: got }) + ' ' : ''}${errMsg({ data: err })}`, 'err');
+        syncCart();
+        return;
       }
       haptics.pulse([10, 40, 18]);
       o.chime();
       toast(tr('mk.cartDone', { n: got }), 'ok');
       setMulti(false);
     } catch (e) {
-      toast(`${got ? tr('mk.cartPartial', { n: got }) + ' ' : ''}${errMsg(e)}`, 'err');
+      toast(errMsg(e), 'err');
       syncCart();
     } finally {
       b.disabled = false;

@@ -267,23 +267,50 @@ export const reprice = mutation({
   },
 });
 
+/** un achat : vérifications, pièces, carte, flux anti-abus (partagé par `buy` et `buyMany`) */
+async function buyOne(ctx: MutationCtx, me: Doc<'users'>, m: Doc<'market'> | null, price: number) {
+  if (!m || m.status !== 'open') throw new ConvexError(fe('market.4'));
+  if (m.sellerId === me._id) throw new ConvexError(fe('market.5'));
+  // le prix affiché est celui payé : une annonce modifiée entre-temps n'est jamais achetée à l'aveugle
+  if (m.price !== price) throw new ConvexError(fe('market.6'));
+  const now = Date.now();
+  await addCoins(ctx, me._id, -m.price, 'market-buy', fm('c.marketBuy', { card: nameOf(m.cardId), cardId: m.cardId }));
+  await addCoins(ctx, m.sellerId, m.price, 'market-sell', fm('c.marketSell', { card: nameOf(m.cardId), cardId: m.cardId }));
+  await ctx.db.patch(m._id, { status: 'sold', buyerId: me._id, resolvedAt: now });
+  await giveCards(ctx, me._id, [{ cardId: m.cardId, rarity: m.rarity, mintNumber: m.mintNumber }]);
+  // anti-abus : les deux sens du flux de valeur (comme un échange)
+  await recordFlow(ctx, m.sellerId, me._id, CARD_VALUE[m.rarity] ?? 0, 'market');
+  await recordFlow(ctx, me._id, m.sellerId, m.price, 'market');
+  return { cardId: m.cardId, rarity: m.rarity };
+}
+
 export const buy = mutation({
   args: { sessionToken: v.string(), id: v.id('market'), price: v.number() },
   handler: async (ctx, { sessionToken, id, price }) => {
     const me = await requireUser(ctx, sessionToken);
-    const m = await ctx.db.get(id);
-    if (!m || m.status !== 'open') throw new ConvexError(fe('market.4'));
-    if (m.sellerId === me._id) throw new ConvexError(fe('market.5'));
-    // le prix affiché est celui payé : une annonce modifiée entre-temps n'est jamais achetée à l'aveugle
-    if (m.price !== price) throw new ConvexError(fe('market.6'));
-    const now = Date.now();
-    await addCoins(ctx, me._id, -m.price, 'market-buy', fm('c.marketBuy', { card: nameOf(m.cardId), cardId: m.cardId }));
-    await addCoins(ctx, m.sellerId, m.price, 'market-sell', fm('c.marketSell', { card: nameOf(m.cardId), cardId: m.cardId }));
-    await ctx.db.patch(id, { status: 'sold', buyerId: me._id, resolvedAt: now });
-    await giveCards(ctx, me._id, [{ cardId: m.cardId, rarity: m.rarity, mintNumber: m.mintNumber }]);
-    // anti-abus : les deux sens du flux de valeur (comme un échange)
-    await recordFlow(ctx, m.sellerId, me._id, CARD_VALUE[m.rarity] ?? 0, 'market');
-    await recordFlow(ctx, me._id, m.sellerId, m.price, 'market');
-    return { cardId: m.cardId, rarity: m.rarity };
+    return await buyOne(ctx, me, await ctx.db.get(id), price);
+  },
+});
+
+/** (v3.0.24, Hugo : « l'achat multiple est hyper long ») le panier du marché en UNE mutation (avant : un aller-retour
+ *  et une mise à jour de l'écran par carte). Dans l'ordre, arrêt au premier refus : ce qui est déjà acheté reste
+ *  acheté (comme avant), la raison du refus est renvoyée. */
+const BUY_MANY_MAX = 50;
+export const buyMany = mutation({
+  args: { sessionToken: v.string(), items: v.array(v.object({ id: v.id('market'), price: v.number() })) },
+  handler: async (ctx, { sessionToken, items }) => {
+    const me = await requireUser(ctx, sessionToken);
+    if (items.length > BUY_MANY_MAX) throw new ConvexError(fe('market.4'));
+    let got = 0;
+    for (const it of items) {
+      try {
+        await buyOne(ctx, me, await ctx.db.get(it.id), it.price);
+      } catch (e) {
+        if (e instanceof ConvexError) return { got, err: String(e.data) };
+        throw e;
+      }
+      got++;
+    }
+    return { got, err: null as string | null };
   },
 });

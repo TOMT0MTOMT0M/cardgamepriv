@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '6 Dec', title: '🛒 Much faster market bulk buy', tag: 'corrigé',
+        points: [
+          '🛒 Market: “Buy all” buys the whole cart at once instead of one card after another.',
+          '📦 Opening: the last card, even a 1★, 2★ or 3★, no longer closes at the pace of your taps on the previous cards: it reveals fully and stays a moment before a tap takes you to the recap.',
+        ],
+      },
+      {
         date: '6 Dec', title: '♥ Trades: sort by wishes, and the Forge offers to sell or trade', tag: 'amélioré',
         points: [
           '♥ New trade: a “♥ my wishes” box on the “I ask” side (only the cards and albums you want) and “♥ their wishes” on the “I give” side. Even without the box, wishes come first in the list.',
