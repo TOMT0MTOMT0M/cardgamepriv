@@ -1,8 +1,8 @@
 /**
  * DESSIN DES COSMÉTIQUES DU PROFIL (14/11, refonte de la personnalisation) — un seul endroit pour tout ce qui se voit
  * d'un élément équipé, partout où un profil apparaît (profil, atelier, classement, chat, amis) :
- *  - les CADRES, dessinés au trait et à l'aplat dans un <svg> posé sur la photo (viewBox −60..60, photo de rayon 34) ;
- *    la couleur du profil arrive par `--fc` (posée sur `.cf`), jamais de halo flou ;
+ *  - les CADRES : un <svg> posé sur la photo, dessiné par src/game/frameArt.ts (06/12 : volume, matière, lumière) ;
+ *    la couleur du profil arrive par `--fc` (posée sur `.cf`) ;
  *  - les ICÔNES au trait de l'interface (cadenas, coche, crayon, maillon…) et des badges : plus aucun emoji ;
  *  - le TITRE dans son style d'écriture (`.ts-<id>`, src/game/atelier.css) ;
  *  - le « plus » d'un ACCORD (cadre + fond de la même matière) : quelques éléments animés derrière la photo.
@@ -14,6 +14,10 @@ import type { Cosmetic, Matter } from '../core/cosmetics';
 import { titleStyleOf, accentColor, mediaPos } from '../core/cosmetics';
 import { esc } from './ui';
 import { badgeMedal } from './badgeArt';
+import { frameSvg } from './frameArt';
+
+// (06/12) le dessin des cadres vit dans src/game/frameArt.ts (refonte du rendu)
+export { frameSvg };
 
 // ───────────────────────── icônes au trait (grille 24, trait 1,6) ─────────────────────────
 const ICONS = {
@@ -42,180 +46,6 @@ export const icon = (name: IconName, size = 16) =>
 /** Badge : le médaillon (src/game/badgeArt.ts, même gabarit que le labo 048). 20 px par défaut ; repli : médaillon neutre. */
 export const badgeIcon = (id: string, size = 20) => badgeMedal(id, size);
 
-// ───────────────────────────────── tracés des cadres ─────────────────────────────────
-const TAU = Math.PI * 2;
-const P = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
-const circ = (r: number) => `M${r} 0A${r} ${r} 0 1 0 ${-r} 0A${r} ${r} 0 1 0 ${r} 0Z`;
-const dot = (x: number, y: number, s: number) => `M${(x + s).toFixed(2)} ${y.toFixed(2)}a${s} ${s} 0 1 0 ${-2 * s} 0a${s} ${s} 0 1 0 ${2 * s} 0Z`;
-const dots = (n: number, r: number, s: number) => Array.from({ length: n }, (_, i) => dot(r * Math.cos((i / n) * TAU), r * Math.sin((i / n) * TAU), s)).join('');
-const poly = (n: number, rf: (i: number, a: number) => number) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * TAU - Math.PI / 2;
-    return (i ? 'L' : 'M') + P(rf(i, a), a);
-  }).join('') + 'Z';
-const ticks = (n: number, r1: number, r2: number, k: number, r3: number) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * TAU - Math.PI / 2;
-    return `M${P(r1, a)}L${P(i % k === 0 ? r3 : r2, a)}`;
-  }).join('');
-const f2 = (v: number) => v.toFixed(2);
-const star4 = (x: number, y: number, s: number) => {
-  const c = `${f2(x)} ${f2(y)} `;
-  return `M${f2(x)} ${f2(y - s)}Q${c}${f2(x + s)} ${f2(y)}Q${c}${f2(x)} ${f2(y + s)}Q${c}${f2(x - s)} ${f2(y)}Q${c}${f2(x)} ${f2(y - s)}Z`;
-};
-const heart = (x: number, y: number, s: number) =>
-  `M${f2(x)} ${f2(y + 3 * s)}C${f2(x - 6 * s)} ${f2(y - s)} ${f2(x - 3 * s)} ${f2(y - 5 * s)} ${f2(x)} ${f2(y - 2 * s)}C${f2(x + 3 * s)} ${f2(y - 5 * s)} ${f2(x + 6 * s)} ${f2(y - s)} ${f2(x)} ${f2(y + 3 * s)}Z`;
-
-/**
- * Un cadre = trois tracés au plus : `d` (trait), `f` (aplat) et `m` (la partie qui bouge, classe `an`). Sans couleur
- * propre (`c`, `fc`, `mf`, `ms`), un tracé prend la couleur du profil (`--fc`).
- */
-interface Art {
-  d?: string;
-  sw?: number;
-  c?: string;
-  f?: string;
-  fc?: string;
-  m?: string;
-  mf?: string;
-  ms?: string;
-  msw?: number;
-  an?: 'spin' | 'tick' | 'flick' | 'breath' | 'float' | 'tw';
-}
-const FC = 'var(--fc)';
-let ARTS: Record<string, Art> | null = null;
-/** Tracés calculés une seule fois, à la première demande (jamais au chargement du module). */
-function arts(): Record<string, Art> {
-  if (ARTS) return ARTS;
-  // pixel : petits carrés posés sur une grille de 4
-  let pixel = '';
-  const seen = new Set<string>();
-  for (let i = 0; i < 72; i++) {
-    const a = (i / 72) * TAU;
-    const x = Math.round((44 * Math.cos(a)) / 4) * 4, y = Math.round((44 * Math.sin(a)) / 4) * 4;
-    if (seen.has(`${x}_${y}`)) continue;
-    seen.add(`${x}_${y}`);
-    pixel += `M${x - 2} ${y - 2}h4v4h-4Z`;
-  }
-  let petales = '';
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * TAU;
-    petales += `M${P(39, a - 0.17)}Q${P(50, a - 0.24)} ${P(53, a)}Q${P(50, a + 0.24)} ${P(39, a + 0.17)}Z`;
-  }
-  let conf1 = '', conf2 = '';
-  for (let i = 0; i < 26; i++) {
-    const a = i * 2.39996, r = 41 + ((i * 7) % 15), rot = i * 1.3;
-    const cx = r * Math.cos(a), cy = r * Math.sin(a), co = Math.cos(rot), si = Math.sin(rot);
-    const q = (ux: number, uy: number) => `${f2(cx + ux * co - uy * si)} ${f2(cy + ux * si + uy * co)}`;
-    const seg = `M${q(-2.6, -1.2)}L${q(2.6, -1.2)}L${q(2.6, 1.2)}L${q(-2.6, 1.2)}Z`;
-    if (i % 2) conf1 += seg;
-    else conf2 += seg;
-  }
-  let chat1 = '', chat2 = '';
-  for (const a of [-2.2, -0.94]) {
-    chat1 += `M${P(39.5, a - 0.3)}L${P(58, a)}L${P(39.5, a + 0.3)}Z`;
-    chat2 += `M${P(42.5, a - 0.15)}L${P(52, a)}L${P(42.5, a + 0.15)}Z`;
-  }
-  let epines = '';
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * TAU + 0.1, sg = i % 2 ? 1 : -1;
-    epines += `M${P(45, a - 0.05)}L${P(53 + ((i * 5) % 4), a + sg * 0.07)}L${P(45, a + 0.06)}Z`;
-  }
-  let laurier = '';
-  for (const sd of [-1, 1])
-    for (let j = 0; j < 9; j++) {
-      const a = Math.PI / 2 + sd * (0.32 + j * 0.28);
-      laurier += `M${P(41.5, a)}Q${P(48, a - sd * 0.02)} ${P(52.5, a + sd * 0.2)}Q${P(44, a + sd * 0.22)} ${P(41.5, a)}Z`;
-    }
-  const hs = [9, 3, 13, 5, 10, 2, 15, 6, 11, 4, 14, 7];
-  const impact = poly(48, (i) => (i % 2 ? 41.5 : 44 + hs[(i / 2) % 12])) + circ(39);
-  // orbite : une ellipse inclinée, dont l'arrière passe DERRIÈRE la photo (segments cachés sous le rayon 37)
-  let orbite = '', pen = false;
-  const cr = Math.cos(-0.38), sr = Math.sin(-0.38);
-  for (let i = 0; i <= 120; i++) {
-    const t = (i / 120) * TAU, ex = 56 * Math.cos(t), ey = 17 * Math.sin(t), X = ex * cr - ey * sr, Y = ex * sr + ey * cr;
-    if (ey >= 0 || Math.hypot(X, Y) > 37) {
-      orbite += `${pen ? 'L' : 'M'}${f2(X)} ${f2(Y)}`;
-      pen = true;
-    } else pen = false;
-  }
-  const sat = dot(56 * Math.cos(0.9) * cr - 17 * Math.sin(0.9) * sr, 56 * Math.cos(0.9) * sr + 17 * Math.sin(0.9) * cr, 2.4);
-  let eclairs = '';
-  const bolt = [[41, -2.5], [50, -1], [47.5, 2.2], [58, 3.2], [46, 6], [48.5, 2.4], [41, 3.5]];
-  for (const a of [-0.75, 2.4]) {
-    const c = Math.cos(a), s = Math.sin(a);
-    eclairs += bolt.map((p, j) => `${j ? 'L' : 'M'}${f2(p[0] * c - p[1] * s)} ${f2(p[0] * s + p[1] * c)}`).join('') + 'Z';
-  }
-  let feu1 = '', feu2 = '';
-  for (let i = 0; i < 22; i++) {
-    const a = (i / 22) * TAU, up = Math.max(0, -Math.sin(a)), h = 3.5 + 13 * Math.pow(up, 1.4) + ((i * 5) % 4);
-    feu1 += `M${P(40, a - 0.13)}Q${P(44 + h * 0.5, a - 0.12)} ${P(41 + h, a + 0.04)}Q${P(43 + h * 0.4, a + 0.15)} ${P(40, a + 0.13)}Z`;
-    if (up > 0.2) feu2 += `M${P(40, a - 0.07)}Q${P(42 + h * 0.3, a - 0.06)} ${P(40.5 + h * 0.55, a + 0.02)}Q${P(42 + h * 0.25, a + 0.08)} ${P(40, a + 0.07)}Z`;
-  }
-  let coeurs = '';
-  for (let i = 0; i < 6; i++) coeurs += heart(48 * Math.cos((i / 6) * TAU), 48 * Math.sin((i / 6) * TAU), 0.85);
-  // (v2.1.13, Avent 2026) flocon : trois branches et leurs petits « V », au trait
-  const flake = (cx: number, cy: number, r: number, rot = 0) => {
-    let s = '';
-    for (let k = 0; k < 6; k++) {
-      const b = (k / 6) * TAU + rot, ex = cx + r * Math.cos(b), ey = cy + r * Math.sin(b);
-      s += `M${f2(cx)} ${f2(cy)}L${f2(ex)} ${f2(ey)}`;
-      const mx = cx + r * 0.58 * Math.cos(b), my = cy + r * 0.58 * Math.sin(b), w = r * 0.3;
-      for (const sg of [-1, 1]) s += `M${f2(mx)} ${f2(my)}L${f2(mx + w * Math.cos(b + sg * 0.9))} ${f2(my + w * Math.sin(b + sg * 0.9))}`;
-    }
-    return s;
-  };
-  let givre = '';
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * TAU + TAU / 12;
-    givre += flake(47 * Math.cos(a), 47 * Math.sin(a), i % 2 ? 3.6 : 5);
-  }
-  // sucre d'orge : l'anneau rayé de rouge en biais, comme la canne
-  let sucre = '';
-  for (let i = 0; i < 20; i++) {
-    const a = (i / 20) * TAU;
-    sucre += `M${P(38.6, a)}L${P(38.6, a + 0.13)}L${P(45.4, a + 0.27)}L${P(45.4, a + 0.14)}Z`;
-  }
-  // chapeau de Noël : le bonnet posé sur le haut de la photo, sa bordure blanche et son pompon
-  let bord = '';
-  const b0 = -2.62, b1 = -0.52;
-  for (let i = 0; i <= 24; i++) bord += `${i ? 'L' : 'M'}${P(45, b0 + ((b1 - b0) * i) / 24)}`;
-  for (let i = 24; i >= 0; i--) bord += `L${P(37, b0 + ((b1 - b0) * i) / 24)}`;
-  bord += 'Z' + dot(47, -46, 5.5);
-  ARTS = {
-    none: { d: circ(37.5), sw: 0.6, c: 'var(--gm-line-2, rgba(255,255,255,0.24))' },
-    ring: { d: circ(40.5), sw: 2.4 },
-    filet: { d: circ(39.5) + circ(44.5), sw: 1 },
-    points: { m: dots(44, 43.5, 1.1), mf: FC, an: 'spin' },
-    crans: { d: ticks(60, 40, 43.5, 5, 47), sw: 1, m: 'M0 -38.5L0 -50', ms: '#ffffff', msw: 1.6, an: 'tick' },
-    pixel: { f: pixel },
-    petales: { d: circ(38.6), sw: 0.8, c: '#ffffff', f: petales },
-    engrenage: { d: circ(39.2), sw: 0.8, m: poly(96, (i) => (i % 8 < 4 ? 47.5 : 43)), ms: FC, msw: 1.5, an: 'spin' },
-    vague: { d: poly(180, (_, a) => 44 + 2.4 * Math.sin(9 * a)), sw: 1.6, m: poly(180, (_, a) => 44 + 2.4 * Math.sin(9 * a + Math.PI)), ms: 'color-mix(in srgb, var(--fc) 45%, transparent)', msw: 1, an: 'spin' },
-    confettis: { d: circ(38.8), sw: 1, f: conf1, m: conf2, mf: '#ffffff', an: 'tw' },
-    chat: { d: circ(40.5), sw: 2.2, f: chat1, m: chat2, mf: 'rgba(0,0,0,0.4)' },
-    // (les deux tiges se croisent lentement : la seconde tourne)
-    ronces: { d: poly(180, (_, a) => 43 + 1.8 * Math.sin(7 * a)), sw: 1.1, f: epines, m: poly(180, (_, a) => 45 + 1.8 * Math.sin(7 * a + 2.4)), ms: FC, msw: 1.1, an: 'spin' },
-    laurier: { d: circ(39), sw: 0.8, f: laurier },
-    // (l'éclat respire)
-    impact: { d: circ(39), sw: 1.5, m: impact, mf: '#ffffff', an: 'breath' },
-    orbite: { d: circ(39.5) + orbite, sw: 1.1, m: sat, mf: '#ffffff', an: 'tw' },
-    // cadres animés d'avant (retours live 6, C14), redessinés au trait : l'anneau prend la couleur du profil
-    eclairs: { d: circ(40.5), sw: 1.6, m: eclairs, mf: '#bfe6ff', an: 'flick' },
-    feu: { d: circ(40), sw: 1.6, f: feu1, fc: '#ff7a2a', m: feu2, mf: '#ffd36b', an: 'breath' },
-    ange: { d: circ(40) + 'M-41 -6Q-58 -22 -60 -2M-41 2Q-56 -8 -58 10M-40 10Q-52 4 -53 19M41 -6Q58 -22 60 -2M41 2Q56 -8 58 10M40 10Q52 4 53 19', sw: 1.3, c: '#ffffff', m: 'M-15 -51a15 4.6 0 1 0 30 0a15 4.6 0 1 0 -30 0Z', ms: '#fff3c4', msw: 1.8, an: 'float' },
-    coeurs: { d: circ(40.5), sw: 1.4, m: coeurs, mf: '#ff5d8f', an: 'spin' },
-    galaxie: { d: circ(40), sw: 0.8, f: star4(40, -34, 5) + star4(-44, 26, 4) + star4(-30, -44, 3) + star4(46, 28, 3), fc: '#ffffff', m: dots(40, 45, 0.75), mf: '#b59cff', an: 'spin' },
-    neon: { d: circ(43), sw: 3.4, c: '#39ffd2', m: circ(43), ms: '#eafffb', msw: 1, an: 'flick' },
-    podium: { d: circ(40.5), sw: 2.2, c: '#ffc94a', f: 'M-9 46h6v7h-6ZM-3 42h6v11h-6ZM3 48h6v5h-6Z', fc: '#ffc94a' },
-    // (v2.1.13) cadres de Noël (calendrier de l'Avent) : le givre scintille, la canne et le bonnet restent fixes
-    flocon: { d: circ(40) + flake(0, -50, 8.5, -Math.PI / 2), sw: 1.2, c: '#cfeaff', m: givre, ms: '#ffffff', msw: 1, an: 'tw' },
-    sucre: { d: circ(38.6) + circ(45.4), sw: 0.8, c: '#ffffff', f: sucre, fc: '#ff3346' },
-    bonnet: { d: circ(40.5), sw: 2, c: '#e8333f', f: 'M-38 -22Q-28 -66 18 -60Q38 -57 44 -45L32 -28Q0 -44 -38 -22Z', fc: '#e8333f', m: bord, mf: '#ffffff' },
-  };
-  return ARTS;
-}
-
 /**
  * (v2.1.13) ANIMATION DE PROFIL (src/core/cosmetics.ts, PROFILE_FX) : un calque posé par-dessus la bannière
  * (`.pfx`, cosmetiques.css). Neige : 16 flocons en CSS pur ; aurore : deux voiles de dégradés qui ondulent. Rien en
@@ -231,13 +61,6 @@ export function pfxHtml(id: string): string {
 
 /** Couleur propre d'un cadre « anneau de couleur » (palette, couleur libre, cadres d'avant le 07/11) ; sinon celle du profil. */
 const ownColor = (f: Cosmetic) => (f.art || f.id === 'none' ? undefined : f.css && !/gradient/.test(f.css) ? f.css : f.id === 'mythic' ? '#c86bff' : undefined);
-
-/** Le <svg> d'un cadre. `light` : fixe (listes). */
-export function frameSvg(f: Cosmetic, light = false): string {
-  const a = arts()[f.art ?? (f.id === 'none' ? 'none' : 'ring')] ?? arts().ring;
-  const g = a.m ? `<g${light || !a.an ? '' : ` class="cf-a cf-${a.an}"`}><path d="${a.m}" fill="${a.mf ?? 'none'}" fill-rule="evenodd" stroke="${a.ms ?? 'none'}" stroke-width="${a.msw ?? 1}"/></g>` : '';
-  return `<svg class="cf-svg" viewBox="-60 -60 120 120" aria-hidden="true">${a.d ? `<path d="${a.d}" fill="none" stroke="${a.c ?? FC}" stroke-width="${a.sw ?? 1}"/>` : ''}${a.f ? `<path d="${a.f}" fill="${a.fc ?? FC}" fill-rule="evenodd"/>` : ''}${g}</svg>`;
-}
 
 /**
  * Photo + cadre : `<span class="cf">` (taille : celle de la photo, donnée par le CSS de l'appelant sur `.cf`), la photo

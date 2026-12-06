@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '6 Dec', title: '✨ Profile: frames, backgrounds, banners and showcases redrawn', tag: 'amélioré',
+        points: [
+          '✨ Every photo frame is redrawn with depth, light and material: polished band, pearls, cat ears, rising flames, feathered wings, glossy hearts, laurel, neon tube, candy cane… Same idea, much nicer.',
+          '🌌 Profile backgrounds, banners and showcase backgrounds get the same finish. Nothing to redo: whatever you picked stays picked.',
+        ],
+      },
+      {
         date: '6 Dec', title: '🖼️ New 6★ cards go full art', tag: 'corrigé',
         points: [
           '🖼️ 27 6★ cards illustrated over the last few days now go full art, centred on the character: Tanjiro, Rengoku, Mihawk, Bakugo, WALL-E, Chandler, Navarro, Tengen Uzui, Oliver Kahn…',
