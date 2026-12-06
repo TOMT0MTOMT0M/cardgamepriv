@@ -65,6 +65,24 @@ describe('marché', () => {
     expect((await t.query(api.market.board, {})).open).toHaveLength(0);
   });
 
+  test('(v3.0.24) achat groupé en un appel : dans l’ordre, arrêt au premier refus, le déjà acheté reste acheté', async () => {
+    const { t, alice, bob } = await setup();
+    await give(t, alice.userId, A, 3);
+    for (const p of [5, 6, 7]) await t.mutation(api.market.sell, { sessionToken: alice.token, cardId: A, rarity: 'common', price: p });
+    const open = (await t.query(api.market.board, {})).open.sort((a, b) => a.price - b.price);
+    // la 2e annonce au mauvais prix : la 1re est achetée, la 3e non
+    const r = await t.mutation(api.market.buyMany, { sessionToken: bob.token, items: [{ id: open[0].id, price: 5 }, { id: open[1].id, price: 1 }, { id: open[2].id, price: 7 }] });
+    expect(r.got).toBe(1);
+    expect(r.err).toMatch(/⟦market\.6/);
+    expect(await coinsOf(t, bob.userId)).toBe(95);
+    expect(await countOf(t, bob.token)).toBe(1);
+    const r2 = await t.mutation(api.market.buyMany, { sessionToken: bob.token, items: [{ id: open[1].id, price: 6 }, { id: open[2].id, price: 7 }] });
+    expect(r2).toEqual({ got: 2, err: null });
+    expect(await coinsOf(t, bob.userId)).toBe(82);
+    expect(await coinsOf(t, alice.userId)).toBe(18);
+    expect(await countOf(t, bob.token)).toBe(3);
+  });
+
   test('achat : pièces de l’acheteur au vendeur, carte à l’acheteur, une seule fois ; pas assez de pièces = refus', async () => {
     const { t, alice, bob, carol } = await setup();
     await give(t, alice.userId, A, 2);

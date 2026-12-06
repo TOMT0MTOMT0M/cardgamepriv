@@ -2965,8 +2965,9 @@ export function createOpeningScene(): OpeningScene {
       return;
     }
     if (phase === 'lastHold') {
-      // (un toucher trop tôt, reste d'un toucher rapide sur la carte d'avant, est ignoré)
-      if (performance.now() - shownAt < REVEAL_DWELL_MS) return;
+      // (un toucher trop tôt, reste d'un toucher rapide sur la carte d'avant, est ignoré) — (v3.0.24, Hugo) DUR.dramatique
+      // au lieu de 320 ms : une 1★ / 2★ / 3★ ne part plus au rythme des touchers des cartes d'avant
+      if (performance.now() - shownAt < DUR.dramatique) return;
       phase = 'busy';
       finish(0.15);
       return;
@@ -2981,6 +2982,9 @@ export function createOpeningScene(): OpeningScene {
     }
     if (phase === 'opened') revealCurrent();
     else if (phase === 'shown') nextCard(true);
+    // (v3.0.24, Hugo) dernière carte de toute l'ouverture : un toucher pendant sa révélation ne l'accélère pas et
+    // n'est pas gardé (elle se révèle à vitesse normale puis attend, quelle que soit sa rareté)
+    else if (phase === 'busy' && seriesLast && cursor === order.length - 1 && curTier < 4) return;
     // (audit UX2-16) légendaire / mythique : le suspense reste sacré, mais un toucher APRÈS le payoff accélère la fin
     // (étoiles, flare) : ×1,6 pour une 5★, ×2,5 pour une 6★
     else if (phase === 'busy' && tl && curTier >= 4 && tl.time() > curPay) {

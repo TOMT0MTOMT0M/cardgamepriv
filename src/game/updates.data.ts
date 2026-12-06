@@ -42,6 +42,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '6 déc.', title: '🛒 Achat groupé du marché bien plus rapide', tag: 'corrigé',
+        points: [
+          '🛒 Marché : « Tout acheter » achète tout le panier d’un coup au lieu d’une carte après l’autre.',
+          '📦 Ouverture : la dernière carte, même une 1★, 2★ ou 3★, ne se ferme plus au rythme des touchers des cartes d’avant : elle se révèle en entier et reste un instant avant qu’un toucher mène au récap.',
+        ],
+      },
+      {
         date: '6 déc.', title: '♥ Échanges : trier par envies, et la Forge qui propose de vendre ou d’échanger', tag: 'amélioré',
         points: [
           '♥ Nouvel échange : case « ♥ mes envies » côté « Je demande » (tes cartes et albums voulus seulement) et « ♥ ses envies » côté « Je donne ». Sans la case, les envies passent quand même en tête de la liste.',
