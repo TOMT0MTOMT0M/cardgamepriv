@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Tom + Claude | `patch-v3.0.27` → `v2` | Profil : rendu des 42 cadres refait (`src/game/frameArt.ts`), 13 fonds + 4 shaders, 16 vitrines, bannières (oklch) ; accords gardés autour de la photo ; mêmes ids et déblocages | EN LIGNE le 06/12 vers 18 h 15 (`59223a7`, master `d6fa854`), MP « Hugo : envoyé » ; fluidité au téléphone à voir — `v3.0.27.md` |
 | Hugo + Claude | `patch-v3.0.26` → `v2` | 27 cartes 6★ récentes recadrées en plein écran (768:1072) : les 18 de v3.0.25 + 9 de v3.0.18 | EN LIGNE le 06/12 vers 4 h 55 (`8e7d17b`, master `cd9b4d2`), MP envoyés ; cadrage à voir au téléphone — `v3.0.26.md` |
 | Hugo + Claude | `patch-v3.0.25` → `v2` | Noms japonais à l'européenne (1 110, `make-romaji.py` à relancer après `make-pop.py gen`), 25 images posées dans l'admin, 95 musiques de 6★ (thèmes de persos animés / JV, 6★ muettes) | EN LIGNE le 06/12 vers 4 h 45 (master `b3f5bbd`), MP envoyés, 25 lignes admin « corrigées » ; images et musiques à voir au téléphone — `v3.0.25.md` |
 | Hugo + Claude | `patch-v3.0.24` → `v2` | Marché : « Tout acheter » en une mutation (`market:buyMany`, arrêt au premier refus, repli un par un) ; dernière carte de l'ouverture : toucher ignoré 900 ms (`DUR.dramatique`), pas d'accélération pendant sa révélation (1★–3★) | EN LIGNE le 06/12 vers 2 h 20 (`d9c779a`, master `ceffcba`), MP envoyés ; rendu à voir au téléphone ; ×10 « plus long » pas tranché — `v3.0.24.md` |
@@ -39,6 +40,12 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 ### Au 01/12
 - [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps
 - [x] (01/12, Hugo : « tout est bon pour la saison 1 ») **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
+
+### Après v3.0.27 (06/12)
+- [ ] Au téléphone (Tom) : profil fluide avec cadre animé (Feu, Vague, Néon) + fond animé (Synthwave, Braise) ; grille des cadres de « Personnaliser » qui défile bien (42 tuiles avec ombres et lueurs)
+- [ ] Si ça rame : version légère (`light`) des cadres dans les tuiles de l'atelier (`atelier.ts`, `tile()`)
+- Vérifs à relancer : `npm run typecheck`, `npm run test:server` (458 OK au 06/12), `npm run check:i18n`
+- **Piège** : `publier-patch.cmd` fusionne dans `.wt-master` sur sa branche COURANTE → remettre `.wt-master` sur `master` avant de le lancer
 
 ### Après v3.0.26 (06/12)
 - [ ] Au téléphone : cadrage des 27 6★ ; Tanjiro, Alice, Carlito (petites sources, floues ?) ; Happier Than Ever (titre coupé)
