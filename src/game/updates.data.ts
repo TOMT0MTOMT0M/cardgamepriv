@@ -42,6 +42,12 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '6 déc.', title: '🈴 Noms des personnages d’animés à l’européenne', tag: 'corrigé',
+        points: [
+          '🈴 Plus de 1 100 personnages d’animés prennent le nom qu’ils ont en France et en Europe : Tanjiro Kamado au lieu de Tanjirou Kamado, Kyojuro Rengoku, Satoru Gojo, Shoto Todoroki, Jotaro Kujo… Tes cartes ne changent pas, seul leur nom s’écrit autrement.',
+        ],
+      },
+      {
         date: '6 déc.', title: '🛒 Achat groupé du marché bien plus rapide', tag: 'corrigé',
         points: [
           '🛒 Marché : « Tout acheter » achète tout le panier d’un coup au lieu d’une carte après l’autre.',

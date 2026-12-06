@@ -1,7 +1,9 @@
 import { PURGE_08_11, PURGE_15_11, PURGE_23_11, PURGE_BRUEL, RENAME_15_11, RERATE_08_11, RERATE_11_11, RERATE_13_11, RERATE_15_11, RERATE_17_11, RERATE_20_11, RERATE_23_11, RESUB_13_11, RESUB_15_11 } from './curation';
+import { RENAME_ROMAJI } from './renomRomaji';
 import { artV } from '../artRev';
 import { autoFixOf } from '../art/autoFix';
 import { msgRef, str } from '../msgRefs';
+const RENAME: Readonly<Record<string, string>> = { ...RENAME_ROMAJI, ...RENAME_15_11 };
 /**
  * Registre des THÈMES — données pures, sans three.js : partagé par le client (boutique, collection, échanges) et par
  * convex/ (catalogue du serveur). Une seule source de vérité pour « quelles cartes existent, dans quel booster ».
@@ -579,7 +581,8 @@ export function installCatalog(big: typeof BigSets, opts: InstallOptions = {}): 
   }
   // (15/11) renommages : le nom affiché seulement (curation.ts)
   // (24/11) … sauf un nom fixé par la base Etoiles, qui passe en dernier
-  for (const s of SUBTHEMES) for (const c of s.cards) if (RENAME_15_11[c.id]) c.name = etoilesRename[c.id] ?? RENAME_15_11[c.id];
+  // (06/12) + noms japonais des animés à l'européenne (renomRomaji.ts, généré) ; les renommages à la main passent devant
+  for (const s of SUBTHEMES) for (const c of s.cards) if (RENAME[c.id]) c.name = etoilesRename[c.id] ?? RENAME[c.id];
   indexCatalog();
   GAME_CARD_COUNT = ALL_THEMES.reduce((a, t) => a + t.cards.length, 0);
   PUBLIC_CARD_COUNT = THEMES.reduce((a, t) => a + t.cards.length, 0);
@@ -753,7 +756,7 @@ export const frLabelOf = (s: SubTheme): string => FR_OF.get(s)?.label ?? s.label
 function applyCatalogLang() {
   const L = catLang;
   for (const e of BY_ID.values()) {
-    swapField(e, 'name', RENAME_15_11[e.id] || etoilesRename[e.id] ? undefined : L?.cards[e.id]); // (15/11) renommées : même nom dans les deux langues
+    swapField(e, 'name', RENAME[e.id] || etoilesRename[e.id] ? undefined : L?.cards[e.id]); // (15/11) renommées : même nom dans les deux langues
     if (e.label) swapField(e, 'label', L ? L.types[FR_OF.get(e)?.label ?? e.label] : undefined);
   }
   for (const s of SUB_BY_ID.values()) {
