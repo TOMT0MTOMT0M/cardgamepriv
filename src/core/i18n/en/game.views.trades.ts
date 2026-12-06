@@ -48,6 +48,7 @@ export const en: PartOf<typeof fr> = {
   'tr.theyMiss': 'that they’re missing',
   'tr.iMiss': 'that I’m missing',
   'tr.myWishes': '♥ my wishes',
+  'tr.hasWishesT': { one: 'Has 1 of your wishes as a duplicate', other: 'Has {n} of your wishes as duplicates' },
   'tr.theirWishes': '♥ their wishes',
   'tr.inMyWishes': ', in your wishes',
   'tr.inTheirWishesS': ', in their wishes',

@@ -2,7 +2,7 @@ import { fe } from '../src/core/errors';
 import { v, ConvexError } from 'convex/values';
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
-import { getUserByToken, requireUser } from './auth';
+import { getUserByToken, getUserIdByToken, requireUser } from './auth';
 import { catalogCard, rarityValidator, type RarityId } from './cardsCatalog';
 import { concludeTrade, lockedCards } from './trades';
 import { notify } from './push';
@@ -226,6 +226,71 @@ export const albumDups = query({
       cards.push({ cardId, rarity: owners[0].rarity, owners: owners.slice(0, ALBUM_DUPS_OWNERS).map(({ rarity: _r, ...o }) => o) });
     }
     return { cards, reads: reads() };
+  },
+});
+
+// ─────────────────────────────── (v3.0.23, Hugo) récap d'ouverture : qui cherche les cartes que je viens de tirer ?
+/** cartes tirées regardées au plus (les plus rares d'abord, envoyées par le jeu) */
+export const PULL_WANT_MAX = 20;
+/** joueurs montrés au plus par carte */
+const PULL_WANTERS = 3;
+/**
+ * Lecture PONCTUELLE à l'ouverture du récap (jamais abonnée) : pour chaque carte tirée, les joueurs qui la veulent
+ * (carte ou famille) et ne l'ont pas encore — en ligne d'abord. Même index que la fiche « Chez les joueurs ».
+ */
+export const pullWanters = query({
+  args: { sessionToken: v.optional(v.string()), cards: v.array(v.object({ cardId: v.string(), rarity: rarityValidator })) },
+  handler: async (raw, { sessionToken, cards }) => {
+    const { ctx, reads } = counting(raw);
+    // (coût) ni le document joueur (2,7 Ko) ni celui des autres : la session suffit, les noms sont connus du jeu ; on
+    // ne lit que l'index des envies et une ligne d'inventaire par demandeur
+    const meId = await getUserIdByToken(ctx, sessionToken);
+    const out: Array<{ cardId: string; rarity: RarityId; userIds: string[] }> = [];
+    if (!meId || !(await wishesReady(ctx))) return { cards: out, reads: reads() };
+    const seen = new Set<string>();
+    for (const c of cards.slice(0, PULL_WANT_MAX)) {
+      if (seen.has(c.cardId) || c.rarity === 'secret' || !catalogCard(c.cardId)) continue;
+      seen.add(c.cardId);
+      const ids: string[] = [];
+      for (const id of await wishersOfCard(ctx, c.cardId)) {
+        if (id === meId || ids.length >= PULL_WANTERS) continue;
+        if (((await invRow(ctx, id, { cardId: c.cardId, rarity: c.rarity }))?.count ?? 0) > 0) continue;
+        ids.push(id);
+      }
+      if (ids.length) out.push({ cardId: c.cardId, rarity: c.rarity, userIds: ids });
+    }
+    return { cards: out, reads: reads() };
+  },
+});
+
+// ─────────────────────────────── (v3.0.23, Hugo) « Échanger avec… » : combien de mes envies chaque joueur a en double
+/** envies regardées au plus par appel (le jeu envoie celles qui me manquent : ma liste d'abord, puis mes albums voulus) */
+export const WISH_OWNERS_MAX = 40;
+/**
+ * Lecture PONCTUELLE (le jeu la garde 10 min) : pour chaque joueur, le nombre de mes envies qu'il a en double. Une
+ * lecture d'index par carte, aucun document joueur lu (coût) : une carte qu'il protège compte quand même — c'est un
+ * repère pour choisir chez qui aller, le composeur et le serveur revérifient tout.
+ */
+export const wishOwners = query({
+  args: { sessionToken: v.optional(v.string()), cardIds: v.array(v.string()) },
+  handler: async (raw, { sessionToken, cardIds }) => {
+    const { ctx, reads } = counting(raw);
+    const meId = await getUserIdByToken(ctx, sessionToken);
+    if (!meId) return { users: [] as Array<{ userId: string; n: number }>, reads: reads() };
+    const n = new Map<string, number>();
+    for (const cardId of [...new Set(cardIds)].slice(0, WISH_OWNERS_MAX)) {
+      const c = catalogCard(cardId);
+      if (!c || c.baseRarity === 'secret') continue;
+      const rows = await ctx.db.query('inventory').withIndex('by_card_rarity', (q) => q.eq('cardId', cardId)).collect();
+      const counted = new Set<string>();
+      for (const r of rows) {
+        if (r.userId === meId || counted.has(r.userId)) continue;
+        if (proposable(r, 0, {}) <= 0) continue;
+        counted.add(r.userId);
+        n.set(r.userId, (n.get(r.userId) ?? 0) + 1);
+      }
+    }
+    return { users: [...n].map(([userId, k]) => ({ userId, n: k })), reads: reads() };
   },
 });
 

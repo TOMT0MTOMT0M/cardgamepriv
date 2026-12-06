@@ -560,6 +560,12 @@ export function createOnlineBackend(): GameBackend {
     async albumDups(cardIds) {
       return await net.ask(api.deals.albumDups, { cardIds });
     },
+    async pullWanters(cards) {
+      return await net.ask(api.deals.pullWanters, { cards });
+    },
+    async wishOwners(cardIds) {
+      return await net.ask(api.deals.wishOwners, { cardIds });
+    },
     async setSeek(subId) {
       await net.call(api.profiles.setSeek, { subId });
     },
