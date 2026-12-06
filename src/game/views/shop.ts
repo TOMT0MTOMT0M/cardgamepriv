@@ -21,7 +21,11 @@ import { markWildSeen } from '../wildEncounter';
 import { markDuelSeen } from '../duelEncounter';
 import type { WildExperiment } from '../../experiments/041-pokemon-wild/index';
 import { rarity } from '../../core/rarity';
-import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, toast } from '../ui';
+import { busyButton, cardTile, errMsg, esc, fmtN, h, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
+import { wantsCard } from '../../core/wishFams';
+/** (v3.0.23) récap : cartes tirées envoyées à `pullWanters` (= PULL_WANT_MAX, convex/deals.ts), lignes « Proposer » montrées */
+const PULL_ASK_MAX = 20;
+const PULL_ROWS_MAX = 4;
 import { moreButton, replayButton, reportAct } from './cardMore';
 import { createPackSheet, shopPacks, type SheetPack } from './packSheet';
 import { EVENT_KEY, contentLabel, contentSig, eventCards, fmtLeft, liveEvent, type PackEvent } from '../../core/events';
@@ -1575,6 +1579,11 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
         hintTxt.textContent = HINT.last;
         setCount(`${series}${off + p.cards.length} / ${all}`);
       },
+      onLastHold() {
+        // (v3.0.23, Hugo) la dernière carte reste en grand : un toucher pour passer au récap
+        hint.hidden = false;
+        hintTxt.textContent = TOUCH ? tr('shop.contTouch') : tr('shop.contMouse');
+      },
       onPokemon(card) {
         void runWild(card);
       },
@@ -2092,6 +2101,64 @@ export function createShopView(backend: GameBackend, shell: Shell, opening: Open
       go('collection/forge');
     });
     summary.querySelector('.back')!.addEventListener('click', back);
+    if (!pend) void fillWants(all, ++sumGen);
+  }
+
+  /**
+   * (v3.0.23, Hugo) RÉCAP : « ♥ N de tes envies » (nouvelles cartes de ta liste ou de tes albums voulus) et « 🤝 N qu'un
+   * joueur cherche » (cartes tirées que tu as maintenant en double et qu'un autre veut sans les avoir), avec « Proposer »
+   * en un toucher (tu choisis ce que tu reçois en échange). Lecture ponctuelle `pullWanters`, après l'affichage du récap.
+   */
+  let sumGen = 0;
+  async function fillWants(all: PackCard[], gen: number) {
+    const st = backend.state;
+    const wished = new Set(all.filter((c) => c.isNew && wantsCard(st.wishlist, st.wishFams, c.cardId)).map((c) => c.cardId)).size;
+    const line = summary.querySelector<HTMLElement>('.sum-line');
+    if (wished && line) line.insertAdjacentHTML('beforeend', `<span class="sum-k hi">♥ <b>${wished}</b> ${tr('shop.wishWord', { n: wished })}</span>`);
+    if (!backend.pullWanters || st.mode !== 'online') return;
+    const mine = new Map<string, number>();
+    for (const c of st.collection) mine.set(c.cardId, (mine.get(c.cardId) ?? 0) + c.count);
+    const seen = new Set<string>();
+    const ask = [...all]
+      .sort((a, b) => rarity(b.rarity).rank - rarity(a.rarity).rank)
+      .filter((c) => !rarity(c.rarity).secret && (mine.get(c.cardId) ?? 0) >= 2 && !seen.has(c.cardId) && !!seen.add(c.cardId))
+      .slice(0, PULL_ASK_MAX)
+      .map((c) => ({ cardId: c.cardId, rarity: c.rarity }));
+    if (!ask.length) return;
+    let res: Awaited<ReturnType<NonNullable<GameBackend['pullWanters']>>>;
+    try {
+      res = await backend.pullWanters(ask);
+    } catch {
+      return; // serveur sans réponse : le récap reste comme avant
+    }
+    if (gen !== sumGen || mode !== 'summary') return;
+    const who = new Map(backend.state.friends.map((f) => [f.id, f]));
+    const rows = res.cards
+      .map((c) => ({ c, ws: c.userIds.map((id) => who.get(id)).filter((f): f is NonNullable<typeof f> => !!f).sort((a, b) => Number(b.online) - Number(a.online)) }))
+      .filter((x) => x.ws.length);
+    if (!rows.length) return;
+    line?.insertAdjacentHTML('beforeend', `<span class="sum-k hi">🤝 <b>${rows.length}</b> ${tr('shop.soughtWord', { n: rows.length })}</span>`);
+    const box = h('div', 'sum-want');
+    box.append(h('div', 'sw-head', tr('shop.swHead')));
+    for (const { c, ws } of rows.slice(0, PULL_ROWS_MAX)) {
+      const e = catalogEntry(c.cardId);
+      const f = ws[0];
+      const others = ws.length - 1;
+      const row = h('div', 'sw-row', `${e ? `<img alt="" loading="lazy" src="${thumbUrl(e)}">` : ''}<span class="sw-txt"><b>${esc(e?.name ?? c.cardId)}</b><small>${esc(tr('shop.swWants', { name: f.name }))}${others ? ` ${esc(tr('shop.swOthers', { n: others }))}` : ''}</small></span>`);
+      const go = h('button', 'btn-ghost sw-go', tr('shop.swGo'));
+      go.addEventListener('click', async () => {
+        haptics.pulse(8);
+        try {
+          (await import('./cardPanel')).chooseGet(backend, { userId: f.id, name: f.name }, { cardId: c.cardId, rarity: c.rarity }, () => go.replaceWith(h('span', 'muted', '✓')));
+        } catch (err) {
+          toast(errMsg(err), 'err');
+        }
+      });
+      row.append(go);
+      box.append(row);
+    }
+    summary.querySelector('.sum-actions')?.before(box);
+    syncSummaryInset();
   }
 
   // ── carte en grand (éventail final ou miniature du récap) dans la visionneuse 3D

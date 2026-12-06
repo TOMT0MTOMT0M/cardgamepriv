@@ -20,7 +20,12 @@ const IDS = join(DIR, 'lignes-admin.json');
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 
 function convex(fn, args = {}) {
-  const out = execFileSync(npx, ['convex', 'run', fn, JSON.stringify(args)], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });
+  // (05/12) Windows : `shell: true` retirait les guillemets du JSON (« Failed to parse arguments as JSON ») → la CLI
+  // Convex est lancée par node directement, sans shell
+  const bin = join('node_modules', 'convex', 'bin', 'main.js');
+  const out = existsSync(bin)
+    ? execFileSync(process.execPath, [bin, 'run', fn, JSON.stringify(args)], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
+    : execFileSync(npx, ['convex', 'run', fn, JSON.stringify(args)], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });
   const i = out.search(/[[{"]/);
   return i < 0 ? null : JSON.parse(out.slice(i));
 }

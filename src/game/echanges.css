@@ -380,3 +380,17 @@
 .tq-msgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tq-msgs .tq-m { font-size: 11px; }
 .tq-msgs .tq-m.sent { border-color: #6f9a74; color: #6f9a74; }
+/* (v3.0.23) « ♥ N » : combien de mes envies ce joueur a en double */
+.friends .friend { grid-template-columns: 10px 1fr auto; }
+.friends .friend .fs { grid-column: 2 / -1; }
+.friend .fw { align-self: center; padding: 1px 7px; border: 1px solid var(--rose); border-radius: var(--r-pill); color: var(--rose); font: 600 11px var(--mono); white-space: nowrap; }
+.friend.on .fw { background: var(--rose); color: #000000; }
+/* (v3.0.23) récap d'ouverture : envies tirées, cartes que d'autres cherchent */
+.sum-want { display: grid; gap: 6px; margin-top: 8px; }
+.sum-want .sw-head { font: 500 12px var(--mono); color: var(--ink-2); }
+.sum-want .sw-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
+.sum-want .sw-row img { width: 28px; height: 38px; object-fit: cover; border-radius: 3px; }
+.sum-want .sw-txt { flex: 1; min-width: 0; font-size: 12px; line-height: 1.3; }
+.sum-want .sw-txt b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-want .sw-txt small { color: var(--ink-3); }
+.sum-want .sw-go { font-size: 11px; padding: 4px 10px; }

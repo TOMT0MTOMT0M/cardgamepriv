@@ -24,6 +24,9 @@ import { createTradeBalance, type BalSide } from './tradeBalance';
 import { wishSales } from '../wishSales';
 import '../echanges.css';
 import { dmKey } from '../../core/chat';
+import { famCards, wantsCard } from '../../core/wishFams';
+/** envies regardées au plus pour les pastilles « ♥ N » (= WISH_OWNERS_MAX, convex/deals.ts) */
+const WISH_SCAN = 40;
 /** (05/12, Hugo) messages rapides sous un échange en cours (message privé à l'autre joueur) */
 const QUICK_MSGS = () => [tr('tr.qm1'), tr('tr.qm2'), tr('tr.qm3'), tr('tr.qm4')];
 
@@ -109,10 +112,13 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   let countering: TradeView | null = null;
   const phone = () => matchMedia('(max-width: 860px)').matches;
   /** filtres par côté */
-  const flt: Record<Side, { q: string; star: RarityId | null; pack: string; dups: boolean; onlyMissing: boolean }> = {
-    get: { q: '', star: null, pack: '', dups: false, onlyMissing: true },
-    give: { q: '', star: null, pack: '', dups: true, onlyMissing: true },
+  /** (v3.0.23, retours des joueurs) `wish` : « ♥ mes envies » (Je demande, cartes et albums voulus) · « ♥ ses envies » (Je donne) */
+  const flt: Record<Side, { q: string; star: RarityId | null; pack: string; dups: boolean; onlyMissing: boolean; wish: boolean }> = {
+    get: { q: '', star: null, pack: '', dups: false, onlyMissing: true, wish: false },
+    give: { q: '', star: null, pack: '', dups: true, onlyMissing: true, wish: false },
   };
+  /** la carte est dans les envies du côté affiché : les miennes (Je demande) ou les siennes (Je donne) */
+  const wishedOn = (sd: Side, cardId: string) => (sd === 'get' ? wantsCard(backend.state.wishlist, backend.state.wishFams, cardId) : theirWish.has(cardId));
 
   el.innerHTML = `
     <header class="ex-head">
@@ -155,6 +161,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
           <div class="starf tr-stars">${STARS.map((r) => `<button class="chip" data-r="${r}" style="--rc:${rarity(r).hex}" title="${rarity(r).label}">${RANK[r] + 1}★</button>`).join('')}</div>
           <label class="tr-tog"><input type="checkbox" class="tr-dups"><span class="tr-dups-l"></span></label>
           <label class="tr-tog"><input type="checkbox" class="tr-missing"><span class="tr-missing-l"></span></label>
+          <label class="tr-tog tr-wish-t"><input type="checkbox" class="tr-wish"><span class="tr-wish-l"></span></label>
         </div>
         <div class="picks" data-side="get">
           <div class="pk pk-get"><h4 class="t-get"></h4><div class="grid mini g-get"></div></div>
@@ -202,6 +209,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   const starBtns = [...el.querySelectorAll<HTMLButtonElement>('.tr-stars .chip')];
   const dupsTog = q<HTMLInputElement>('.tr-dups');
   const missingTog = q<HTMLInputElement>('.tr-missing');
+  const wishTog = q<HTMLInputElement>('.tr-wish');
   const picks = q('.picks');
   const sideBtns = el.querySelectorAll<HTMLButtonElement>('.tr-side button');
   const traySum = q('.tb-sum');
@@ -353,6 +361,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     missingTog.checked = f.onlyMissing;
     q('.tr-dups-l').textContent = side === 'give' ? tr('tr.myDupsOnly') : tr('tr.theirDups');
     q('.tr-missing-l').textContent = side === 'give' ? tr('tr.theyMiss') : tr('tr.iMiss');
+    wishTog.checked = f.wish;
+    q('.tr-wish-l').textContent = side === 'give' ? tr('tr.theirWishes') : tr('tr.myWishes');
   }
   let searchT = 0;
   search.addEventListener('input', () => {
@@ -370,6 +380,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   );
   dupsTog.addEventListener('change', () => ((flt[side].dups = dupsTog.checked), renderPicks(side)));
   missingTog.addEventListener('change', () => ((flt[side].onlyMissing = missingTog.checked), renderPicks(side)));
+  wishTog.addEventListener('change', () => ((flt[side].wish = wishTog.checked), renderPicks(side)));
 
   // ── volet de la proposition (téléphone)
   const setTrayOpen = (open: boolean) => {
@@ -454,7 +465,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     const tile = cardTile(c.cardId, c.rarity, { mini: true, count: c.count });
     const iHave = sd === 'get' && haveOf(c.cardId) > 0;
     if (iHave) tile.insertAdjacentHTML('beforeend', `<span class="wb have">✓ ${tr('tr.haveIt')}</span>`);
-    const wishMine = !iHave && backend.state.wishlist.includes(c.cardId);
+    const wishMine = !iHave && wishedOn('get', c.cardId);
     const wishTheirs = theirWish.has(c.cardId);
     if (sd === 'get' && wishMine) tile.insertAdjacentHTML('beforeend', '<span class="wb mine" title="' + tr('tr.inYourWishes') + '">' + tr('tr.youWant') + '</span>');
     if (sd === 'give' && wishTheirs) tile.insertAdjacentHTML('beforeend', `<span class="wb theirs" title="${tr('tr.inTheirWishes')}">${tr('tr.theyWant', { name: friend?.name.split(' ')[0] ?? tr('tr.they') })}</span>`);
@@ -810,11 +821,54 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     renderHistory();
   });
 
+  /**
+   * (v3.0.23, Hugo) « ♥ 3 » à côté de chaque joueur : combien de mes envies (cartes de ma liste, puis de mes albums
+   * voulus, qui me manquent) il a en double. Lecture ponctuelle `wishOwners`, gardée 10 min tant que mes envies ne
+   * changent pas ; ceux qui en ont passent en tête.
+   */
+  let wishN = new Map<string, number>();
+  let wishSig = '';
+  let wishAt = 0;
+  let wishBusy = false;
+  function myMissingWishes(): string[] {
+    const st = backend.state;
+    const have = new Set(st.collection.map((c) => c.cardId));
+    const out = new Set<string>();
+    for (const id of st.wishlist) if (!have.has(id)) out.add(id);
+    for (const k of st.wishFams) for (const e of famCards(k)) if (out.size < WISH_SCAN && !have.has(e.id)) out.add(e.id);
+    return [...out].slice(0, WISH_SCAN);
+  }
+  function refreshWishN() {
+    if (!backend.wishOwners || wishBusy || backend.state.mode !== 'online') return;
+    const ids = myMissingWishes();
+    const sig = ids.join(',');
+    if (sig === wishSig && Date.now() - wishAt < 600_000) return;
+    if (!ids.length) {
+      wishN = new Map();
+      wishSig = sig;
+      return;
+    }
+    wishBusy = true;
+    backend
+      .wishOwners(ids)
+      .then((r) => {
+        wishN = new Map(r.users.map((u) => [u.userId, u.n]));
+        wishSig = sig;
+        wishAt = Date.now();
+        if (el.isConnected) renderFriends();
+      })
+      .catch(() => {
+        /* hors ligne / serveur sans réponse : pas de pastille */
+      })
+      .finally(() => (wishBusy = false));
+  }
   function renderFriends() {
-    const fs = backend.state.friends;
+    refreshWishN();
+    const fs = [...backend.state.friends].sort((a, b) => (wishN.get(b.id) ?? 0) - (wishN.get(a.id) ?? 0));
     friendsEl.innerHTML = fs.length ? '' : `<div class="muted">${backend.state.mode === 'online' ? tr('tr.nobodyYet') : tr('tr.noFriend')}</div>`;
     for (const f of fs) {
-      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `<span class="dot${f.online ? ' on' : ''}"></span><span class="fn">${esc(f.name)}</span>${f.status ? `<span class="fs">${esc(f.status)}</span>` : ''}`);
+      const wn = wishN.get(f.id) ?? 0;
+      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `<span class="dot${f.online ? ' on' : ''}"></span><span class="fn">${esc(f.name)}</span>${wn ? `<span class="fw" title="${esc(tr('tr.hasWishesT', { n: wn }))}">♥ ${wn}</span>` : ''}${f.status ? `<span class="fs">${esc(f.status)}</span>` : ''}`);
       b.addEventListener('click', () => void pick(f));
       friendsEl.append(b);
     }
@@ -861,6 +915,19 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     if (phone()) el.scrollTo({ top: 0 });
     q('.fname').textContent = f.name;
     syncCounterUi();
+    // (v3.0.23, capture de Hugo) l'ami précédent ne reste JAMAIS à l'écran pendant le chargement : avant, ses cartes
+    // revenaient sous les 5 cases d'attente au défilement (`growMore` relisait l'ancienne liste), avec son nom dans le
+    // titre (« Les cartes de Dungoose » chez ImBraaqz) et ses matchs parfaits, proposables au mauvais joueur
+    if (changed) {
+      theirs = [];
+      theirWish = new Set();
+      matchesEl.hidden = true;
+      matchList.replaceChildren();
+      q('.t-get').textContent = q('.t-give').textContent = '';
+    }
+    lists.get = [];
+    lists.give = [];
+    shown.get = shown.give = 0;
     gGet.innerHTML = gGive.innerHTML = '<div class="tile mini skel"></div>'.repeat(5);
     // « Proposer en échange » depuis la fiche d'une carte (collection) : elle est déjà dans « Je donne »
     const pre = sessionStorage.getItem('bebou.tradeGive');
@@ -1008,7 +1075,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     // pertinentes d'abord pendant une recherche
     const cq = cardQuery(f.q);
     const rel = (c: PlayerCard) => (f.q ? cq.score(catalogEntry(c.cardId)!) : 0);
-    const sort = (a: PlayerCard, b: PlayerCard) => rel(a) - rel(b) || RANK[b.rarity] - RANK[a.rarity] || (catalogEntry(a.cardId)?.num ?? 0) - (catalogEntry(b.cardId)?.num ?? 0);
+    // (v3.0.23) les envies du côté affiché passent devant (sauf pendant une recherche : la pertinence d'abord)
+    const wished = (c: PlayerCard) => (f.q ? 0 : Number(wishedOn(sd, c.cardId)));
+    const sort = (a: PlayerCard, b: PlayerCard) => rel(a) - rel(b) || wished(b) - wished(a) || RANK[b.rarity] - RANK[a.rarity] || (catalogEntry(a.cardId)?.num ?? 0) - (catalogEntry(b.cardId)?.num ?? 0);
     const match = (c: PlayerCard) => {
       const e = catalogEntry(c.cardId);
       if (!e) return false;
@@ -1019,24 +1088,26 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     };
     // une recherche passe outre « doublons » (on cherche UNE carte précise, UX4-11) — (v3.0.12) plus « qui me manquent » :
     // chercher « pokemon » montrait, case cochée, des cartes déjà possédées. Rien de trouvé : « tout voir » est là.
-    const dupsOn = f.dups && !f.q, missOn = f.onlyMissing;
+    const dupsOn = f.dups && !f.q, missOn = f.onlyMissing, wishOn = f.wish;
     const ids = new Set([...m.values()].map((c) => c.cardId));
     const theirIds = new Set(theirs.map((c) => c.cardId));
+    const wishOk = (c: PlayerCard) => !wishOn || wishedOn(sd, c.cardId);
     const list =
       sd === 'get'
-        ? theirs.filter((c) => (!missOn || !ids.has(c.cardId)) && (!dupsOn || c.count >= 2) && match(c)).sort(sort)
-        : [...m.values()].filter((c) => (!missOn || !theirIds.has(c.cardId)) && (!dupsOn || c.count >= 2) && match(c)).sort((a, b) => Number(freeCount(b) > 0) - Number(freeCount(a) > 0) || sort(a, b));
+        ? theirs.filter((c) => (!missOn || !ids.has(c.cardId)) && (!dupsOn || c.count >= 2) && wishOk(c) && match(c)).sort(sort)
+        : [...m.values()].filter((c) => (!missOn || !theirIds.has(c.cardId)) && (!dupsOn || c.count >= 2) && wishOk(c) && match(c)).sort((a, b) => Number(freeCount(b) > 0) - Number(freeCount(a) > 0) || sort(a, b));
     const fname = friend?.name ?? tr('tr.yourFriend');
     // le titre dit TOUS les filtres actifs, avec « tout afficher » toujours là
     const titleOf = () => {
-      const base = sd === 'get' ? `${dupsOn ? tr('tr.theirDupsC') : tr('tr.cardsOf', { name: fname })}${missOn ? tr('tr.youMiss') : ''}` : `${dupsOn ? tr('tr.yourDups') : tr('tr.yourCards')}${missOn ? tr('tr.theyMissS') : ''}`;
-      return `${esc(base)} <small>${tr('tr.tapHint', { what: sd === 'get' ? tr('tr.toAsk') : tr('tr.toGive2') })}</small>${dupsOn || missOn ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
+      const base = sd === 'get' ? `${dupsOn ? tr('tr.theirDupsC') : tr('tr.cardsOf', { name: fname })}${missOn ? tr('tr.youMiss') : ''}${wishOn ? tr('tr.inMyWishes') : ''}` : `${dupsOn ? tr('tr.yourDups') : tr('tr.yourCards')}${missOn ? tr('tr.theyMissS') : ''}${wishOn ? tr('tr.inTheirWishesS') : ''}`;
+      return `${esc(base)} <small>${tr('tr.tapHint', { what: sd === 'get' ? tr('tr.toAsk') : tr('tr.toGive2') })}</small>${dupsOn || missOn || wishOn ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
     };
     const tEl = q(sd === 'get' ? '.t-get' : '.t-give');
     tEl.innerHTML = titleOf();
     tEl.querySelector('.tr-all')?.addEventListener('click', () => {
       f.onlyMissing = false;
       f.dups = false;
+      f.wish = false;
       syncFilterUi();
       renderPicks(sd);
     });
@@ -1046,10 +1117,12 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     shown[sd] = 0;
     grid.innerHTML = '';
     if (!list.length) {
-      grid.innerHTML = `<div class="muted">${f.q || f.star || f.pack ? tr('tr.noMatchFilters') : sd === 'get' ? tr('tr.nothingNew') : tr('tr.nothingMissing')}${missOn || dupsOn ? ' <button class="linkish see-all">' + tr('tr.seeAll') + '</button>' : ''}</div>`;
+      const why = f.q || f.star || f.pack ? tr('tr.noMatchFilters') : wishOn ? (sd === 'get' ? tr('tr.noMyWishes', { name: fname }) : tr('tr.noTheirWishes', { name: fname })) : sd === 'get' ? tr('tr.nothingNew') : tr('tr.nothingMissing');
+      grid.innerHTML = `<div class="muted">${esc(why)}${missOn || dupsOn || wishOn ? ' <button class="linkish see-all">' + tr('tr.seeAll') + '</button>' : ''}</div>`;
       grid.querySelector('.see-all')?.addEventListener('click', () => {
         f.onlyMissing = false;
         f.dups = false;
+        f.wish = false;
         syncFilterUi();
         renderPicks(sd);
       });

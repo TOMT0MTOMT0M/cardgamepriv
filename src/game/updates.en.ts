@@ -6,6 +6,17 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '6 Dec', title: '♥ Trades: sort by wishes, and the Forge offers to sell or trade', tag: 'amélioré',
+        points: [
+          '♥ New trade: a “♥ my wishes” box on the “I ask” side (only the cards and albums you want) and “♥ their wishes” on the “I give” side. Even without the box, wishes come first in the list.',
+          '🔨 Forge, with “Keep what players want”: tapping a 🤝 card offers to sell it at the market, trade it with a player who wants it, or forge it anyway.',
+          '♥ “Trade with…”: next to each player, how many of your wishes they have as duplicates (♥ 3); those who have some come first.',
+          '🤝 Opening recap: “♥ N from your wishes” and “🤝 N a player is after”. Just pulled a duplicate someone wants? “Offer” right from the recap.',
+          '📦 Opening (×1, ×5, ×10): the last card stays big until you tap the screen, then the recap.',
+          '🐛 Switching players during a trade no longer shows the previous player’s cards (and perfect matches) while loading.',
+        ],
+      },
+      {
         date: '5 Dec', title: '🤝 Easier trades, market and albums, a reward for every login', tag: 'amélioré',
         points: [
           '🎁 Login streak: a gift every day (50 to 200 coins from day 1 to day 6), then 10 boosters on day 7. Day-7 boosters stay yours until you claim them.',
