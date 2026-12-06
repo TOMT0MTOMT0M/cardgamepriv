@@ -6,9 +6,11 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
-        date: '6 Dec', title: '🈴 Anime character names, Western spelling', tag: 'corrigé',
+        date: '6 Dec', title: '🎵 6★ music, Western anime names, new pictures', tag: 'amélioré',
         points: [
           '🈴 Over 1,100 anime characters now use their usual Western spelling: Tanjiro Kamado instead of Tanjirou Kamado, Kyojuro Rengoku, Satoru Gojo, Shoto Todoroki, Jotaro Kujo… Your cards stay the same, only their names are spelled differently.',
+          '🎵 95 6★ cards now have their own music: Homura for Rengoku, Il vento d’oro for Giorno, Blizzard for Broly, The Rumbling for Eren, Binks’ Sake for Brook, To Zanarkand, Welcome to Los Santos, Mario, Zelda, Kirikou, Dallas, The Office…',
+          '🖼️ 25 new pictures, including Tanjiro, Rengoku, Mihawk, Yoh Asakura, Navarro and Chandler.',
         ],
       },
       {
