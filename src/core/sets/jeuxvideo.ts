@@ -1128,7 +1128,7 @@ const RAW: Array<[number, string, string, keyof typeof K, keyof typeof R, number
   [58, "half-life-2", "Half-Life 2", 'j', 'm', 2004, "half-life--half-life-2.jpg", "c"],
   [58, "alyx-vance", "Alyx Vance", 'p', 'l', 0, "half-life--alyx-vance.jpg", "c"],
   [58, "g-man", "G-Man", 'p', 'l', 0, "half-life--g-man.jpg", "c"],
-  [58, "gordon-freeman", "Gordon Freeman", 'p', 'l', 0, "half-life--gordon-freeman-r2612060414.jpg", "c"],
+  [58, "gordon-freeman", "Gordon Freeman", 'p', 'l', 0, "half-life--gordon-freeman-r2612060451.jpg", "c"],
   [58, "half-life", "Half-Life", 'j', 'l', 1998, "half-life--half-life.jpg", "c"],
   [58, "half-life-alyx", "Half-Life: Alyx", 'j', 'r', 2020, "half-life--half-life-alyx.jpg", "c"],
   [58, "half-life-2-episode-one-two", "Half-Life 2: Episode One/Two", 'j', 'u', 2006, "half-life--half-life-2-episode-one-two.jpg", "c"],

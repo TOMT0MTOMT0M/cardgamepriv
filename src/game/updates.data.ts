@@ -42,6 +42,12 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '6 déc.', title: '🖼️ Les nouvelles 6★ en plein écran', tag: 'corrigé',
+        points: [
+          '🖼️ 27 cartes 6★ illustrées ces derniers jours passent en plein écran, centrées sur le personnage : Tanjiro, Rengoku, Mihawk, Bakugo, WALL-E, Chandler, Navarro, Tengen Uzui, Oliver Kahn…',
+        ],
+      },
+      {
         date: '6 déc.', title: '🎵 Musiques des 6★, noms d’animés à l’européenne, nouvelles images', tag: 'amélioré',
         points: [
           '🈴 Plus de 1 100 personnages d’animés prennent le nom qu’ils ont en France et en Europe : Tanjiro Kamado au lieu de Tanjirou Kamado, Kyojuro Rengoku, Satoru Gojo, Shoto Todoroki, Jotaro Kujo… Tes cartes ne changent pas, seul leur nom s’écrit autrement.',

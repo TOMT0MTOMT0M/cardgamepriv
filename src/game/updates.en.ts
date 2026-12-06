@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '6 Dec', title: '🖼️ New 6★ cards go full art', tag: 'corrigé',
+        points: [
+          '🖼️ 27 6★ cards illustrated over the last few days now go full art, centred on the character: Tanjiro, Rengoku, Mihawk, Bakugo, WALL-E, Chandler, Navarro, Tengen Uzui, Oliver Kahn…',
+        ],
+      },
+      {
         date: '6 Dec', title: '🎵 6★ music, Western anime names, new pictures', tag: 'amélioré',
         points: [
           '🈴 Over 1,100 anime characters now use their usual Western spelling: Tanjiro Kamado instead of Tanjirou Kamado, Kyojuro Rengoku, Satoru Gojo, Shoto Todoroki, Jotaro Kujo… Your cards stay the same, only their names are spelled differently.',
