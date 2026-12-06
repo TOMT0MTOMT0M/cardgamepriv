@@ -42,6 +42,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '6 déc.', title: '✨ Profil : cadres, fonds, bannières et vitrines redessinés', tag: 'amélioré',
+        points: [
+          '✨ Tous les cadres de photo sont redessinés avec du volume, de la lumière et de la matière : jonc poli, perles, oreilles de chat, flammes qui montent, ailes en plumes, cœurs vernis, laurier, tube néon, sucre d’orge… Même idée, bien plus beau.',
+          '🌌 Les fonds du profil, les bannières et les fonds de vitrine ont la même finition. Rien à refaire : ce que tu as choisi reste choisi.',
+        ],
+      },
+      {
         date: '6 déc.', title: '🖼️ Les nouvelles 6★ en plein écran', tag: 'corrigé',
         points: [
           '🖼️ 27 cartes 6★ illustrées ces derniers jours passent en plein écran, centrées sur le personnage : Tanjiro, Rengoku, Mihawk, Bakugo, WALL-E, Chandler, Navarro, Tengen Uzui, Oliver Kahn…',
