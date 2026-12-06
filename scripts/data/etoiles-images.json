@@ -300,9 +300,9 @@
 "src": "fourni-hugo:dofus eniripsa.webp"
 },
 "jv-dofus-ecaflip": {
-"file": "dofus-ecaflip-r2612051302.png",
+"file": "dofus-ecaflip-r2612060413.jpg",
 "art": "i",
-"src": "reillustre:jv-dofus-ecaflip.webp"
+"src": "reillustre:jv-dofus-ecaflip.jpg"
 },
 "jv-dofus-xelor": {
 "file": "dofus-xelor.jpg",
@@ -3085,14 +3085,14 @@
 "src": "wikipedia-en:https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Djelika_Diallo.jpg/960px-Djelika_Diallo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 },
 "spt-jason-grandry": {
-"file": "jason-grandry-r2612051302.jpg",
+"file": "jason-grandry-r2612060413.jpg",
 "art": "c",
 "src": "reillustre:spt-jason-grandry.jpg"
 },
 "spt-cyril-jonard": {
-"file": "cyril-jonard.jpg",
+"file": "cyril-jonard-r2612060413.jpg",
 "art": "c",
-"src": "wikipedia-en:https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Cyril_Jonard_2024.jpg/960px-Cyril_Jonard_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+"src": "reillustre:spt-cyril-jonard.jpg"
 },
 "spt-ludovic-lemoine": {
 "file": "ludovic-lemoine.jpg",
@@ -6280,9 +6280,9 @@
 "src": "tele"
 },
 "pop-tele-epreuve-des-poteaux": {
-"file": "tele-epreuve-des-poteaux.jpg",
+"file": "tele-epreuve-des-poteaux-r2612060414.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-epreuve-des-poteaux.jpg"
 },
 "pop-tele-gregoire-delachaux": {
 "file": "tele-gregoire-delachaux.jpg",
@@ -6480,7 +6480,7 @@
 "src": "tele"
 },
 "pop-tele-golden-buzzer": {
-"file": "tele-golden-buzzer-r2612051302.jpg",
+"file": "tele-golden-buzzer-r2612060413.jpg",
 "art": "c",
 "src": "reillustre:pop-tele-golden-buzzer.webp"
 },
@@ -7510,7 +7510,7 @@
 "src": "tele"
 },
 "pop-tele-etoile-mysterieuse": {
-"file": "tele-etoile-mysterieuse-r2612051302.jpg",
+"file": "tele-etoile-mysterieuse-r2612060413.jpg",
 "art": "c",
 "src": "reillustre:pop-tele-etoile-mysterieuse.jpg"
 },
@@ -8995,9 +8995,9 @@
 "src": "tele"
 },
 "pop-tele-vincent-lagaf": {
-"file": "tele-vincent-lagaf.jpg",
+"file": "tele-vincent-lagaf-r2612060414.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-vincent-lagaf.webp"
 },
 "pop-tele-yann-barthes": {
 "file": "tele-yann-barthes.jpg",
@@ -9705,7 +9705,7 @@
 "src": "tele"
 },
 "pop-tele-telecommande": {
-"file": "tele-telecommande-r2612051302.jpg",
+"file": "tele-telecommande-r2612060413.jpg",
 "art": "c",
 "src": "reillustre:pop-tele-telecommande.webp"
 },
