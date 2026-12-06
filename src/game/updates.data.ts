@@ -42,6 +42,14 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '6 déc.', title: '🎵 Musiques des 6★, noms d’animés à l’européenne, nouvelles images', tag: 'amélioré',
+        points: [
+          '🈴 Plus de 1 100 personnages d’animés prennent le nom qu’ils ont en France et en Europe : Tanjiro Kamado au lieu de Tanjirou Kamado, Kyojuro Rengoku, Satoru Gojo, Shoto Todoroki, Jotaro Kujo… Tes cartes ne changent pas, seul leur nom s’écrit autrement.',
+          '🎵 95 cartes 6★ ont leur propre musique : Homura pour Rengoku, Il vento d’oro pour Giorno, Blizzard pour Broly, The Rumbling pour Eren, Binks’ Sake pour Brook, To Zanarkand, Welcome to Los Santos, Mario, Zelda, Kirikou, Dallas, The Office…',
+          '🖼️ 25 nouvelles images, dont Tanjiro, Rengoku, Mihawk, Yoh Asakura, Navarro et Chandler.',
+        ],
+      },
+      {
         date: '6 déc.', title: '🛒 Achat groupé du marché bien plus rapide', tag: 'corrigé',
         points: [
           '🛒 Marché : « Tout acheter » achète tout le panier d’un coup au lieu d’une carte après l’autre.',

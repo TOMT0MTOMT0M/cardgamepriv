@@ -20,6 +20,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'donnees', 'base', 'Etoiles-8.xlsx')
 IMAGES = os.path.join(ROOT, 'scripts', 'data', 'etoiles-images.json')
 OUT = os.path.join(ROOT, 'src', 'core', 'sets', 'etoiles.ts')
+_ROMAJI_TS = os.path.join(ROOT, 'src', 'core', 'sets', 'renomRomaji.ts')
+ROMAJI = set(re.findall(r'^  "([^"]+)":', open(_ROMAJI_TS, encoding='utf-8').read(), re.M)) if os.path.exists(_ROMAJI_TS) else set()
+
+
+def romaji_fold(s):
+    return re.sub(r'oo|ou', 'o', re.sub(r'uu', 'u', s.lower()))
 R = ['', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'secret']
 THEME = {'voitures': 'monde'}
 # (03/12, v3.0.21) curation par-dessus la base : cartes que la base range ailleurs mais qui RESTENT dans leur album actuel.
@@ -227,7 +233,9 @@ def main():
             # (v2.1.17, Hugo) les Merveilles ne sont plus secrètes : la base les note 6★, elles le deviennent
             if R[st] != a['rarity']:
                 rerate[k] = R[st]
-            if n != a['name']:
+            # (06/12) noms japonais à l'européenne (renomRomaji.ts) : la base garde « Tanjirou », le catalogue dit « Tanjiro »
+            # — même nom, pas un renommage (sinon la couche Etoiles remettrait l'écriture japonaise)
+            if n != a['name'] and not (k in ROMAJI and romaji_fold(n) == romaji_fold(a['name'])):
                 rename[k] = n
             if sb != a['sub'] and k not in KEEP_SUB:
                 resub[k] = sb
