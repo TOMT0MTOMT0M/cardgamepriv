@@ -525,6 +525,31 @@ export function createOnlineBackend(): GameBackend {
     async marketBuy(id, price) {
       await net.call(api.market.buy, { id: id as Id<'market'>, price });
     },
+    async marketBuyMany(items) {
+      // par lots de 50 (borne serveur) ; serveur pas encore à jour (quelques minutes pendant une mise en ligne) : un par un
+      let got = 0;
+      for (let i = 0; i < items.length; i += 50) {
+        const part = items.slice(i, i + 50);
+        let r: { got: number; err: string | null };
+        try {
+          r = await net.call(api.market.buyMany, { items: part.map((x) => ({ id: x.id as Id<'market'>, price: x.price })) });
+        } catch (e) {
+          if (!/Could not find public function/i.test(String((e as Error)?.message ?? e))) throw e;
+          r = { got: 0, err: null };
+          for (const x of part) {
+            try {
+              await net.call(api.market.buy, { id: x.id as Id<'market'>, price: x.price });
+            } catch (e2) {
+              return { got: got + r.got, err: String((e2 as { data?: string })?.data ?? (e2 as Error)?.message ?? e2) };
+            }
+            r.got++;
+          }
+        }
+        got += r.got;
+        if (r.err) return { got, err: r.err };
+      }
+      return { got, err: null };
+    },
     // ── (V3) enchères (convex/auctions.ts)
     watchAuctions: (cb) =>
       net.watch(

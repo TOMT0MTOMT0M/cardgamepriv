@@ -1546,6 +1546,18 @@ export function createLocalBackend(): GameBackend {
       add(save.inv, m.cardId, m.rarity, 1, m.mintNumber);
       sync();
     },
+    async marketBuyMany(items) {
+      let got = 0;
+      for (const x of items) {
+        try {
+          await this.marketBuy(x.id, x.price);
+        } catch (e) {
+          return { got, err: (e as Error).message };
+        }
+        got++;
+      }
+      return { got, err: null };
+    },
     // ── (V3) enchères (auctionsLocal.ts)
     watchAuctions(cb) {
       auctionWatchers.add(cb);

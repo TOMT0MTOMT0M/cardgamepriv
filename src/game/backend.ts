@@ -654,6 +654,8 @@ export interface GameBackend {
   marketReprice?(id: string, price: number): Promise<void>;
   /** `price` : le prix affiché (refusé s'il a changé entre-temps) */
   marketBuy(id: string, price: number): Promise<void>;
+  /** (v3.0.24) panier du marché en un appel : dans l'ordre, arrêt au premier refus (`err` : sa raison) */
+  marketBuyMany(items: Array<{ id: string; price: number }>): Promise<{ got: number; err: string | null }>;
   // ── (V3) ENCHÈRES (convex/auctions.ts) : abonnement seulement quand la pastille « Enchères » est à l'écran
   watchAuctions(cb: (b: AuctionBoard) => void): () => void;
   /** met UNE carte aux enchères (elle quitte la collection jusqu'à la clôture ou au retrait) ; `days` : 1, 2 ou 3 */
