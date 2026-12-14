@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 3379 étoiles · 43 noms · 36 albums déplacés · 2430 cartes déplacées · 2078 nouvelles cartes · 228 retirées (50 transférées à leur double)
+ * 3378 étoiles · 43 noms · 36 albums déplacés · 2430 cartes déplacées · 2078 nouvelles cartes · 228 retirées (50 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -715,7 +715,7 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "jv-warcraft-gul-dan": "uncommon",
   "jv-warcraft-illidan": "legendary",
   "jv-warcraft-jaina": "epic",
-  "jv-warcraft-kael-thas": "rare",
+  "jv-warcraft-kael-thas": "uncommon",
   "jv-warcraft-kil-jaeden": "epic",
   "jv-warcraft-lames-de-guerre-d-azzinoth": "epic",
   "jv-warcraft-malygos": "uncommon",
@@ -723,7 +723,6 @@ export const ETOILES_RERATE: Readonly<Record<string, CatalogRarity>> = {
   "jv-warcraft-nefarian": "rare",
   "jv-warcraft-ner-zhul": "rare",
   "jv-warcraft-onyxia": "epic",
-  "jv-warcraft-peon": "rare",
   "jv-warcraft-sargeras": "epic",
   "jv-warcraft-sylvanas": "legendary",
   "jv-warcraft-thrall": "legendary",
@@ -6246,7 +6245,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["jv-gta", "jv-gta-gta-vi", "GTA VI", 6, "gta-gta-vi.jpg", "c"],
   ["naruto", "pop-kurama-naruto", "Kurama", 6, "kurama-naruto.jpg", "c"],
   ["naruto", "pop-yamato-naruto", "Yamato", 4, "yamato-naruto.jpg", "c"],
-  ["naruto", "pop-a-quatrieme-raikage", "A (Quatrième Raikage)", 4, "a-quatrieme-raikage.jpg", "c"],
+  ["naruto", "pop-a-quatrieme-raikage", "A (Quatrième Raikage)", 4, "a-quatrieme-raikage-r2612141458.jpg", "c"],
   ["naruto", "pop-hanzo-de-la-salamandre", "Hanzo de la Salamandre", 3, "hanzo-de-la-salamandre.jpg", "c"],
   ["naruto", "pop-muu-deuxieme-tsuchikage", "Muu (Deuxième Tsuchikage)", 3, "muu-deuxieme-tsuchikage.png", "i"],
   ["naruto", "pop-roshi-naruto", "Roshi (Naruto)", 3, "roshi-naruto.jpg", "c"],
@@ -7101,7 +7100,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["kingdom-manga", "pop-ou-ki", "Ou Ki", 5, "ou-ki.jpg", "c"],
   ["kingdom-manga", "pop-duc-hyou", "Duc Hyou", 4, "", ""],
   ["kingdom-manga", "pop-ka-ryou-ten", "Ka Ryou Ten", 4, "ka-ryou-ten.jpg", "c"],
-  ["kingdom-manga", "pop-mou-ten", "Mou Ten", 4, "", ""],
+  ["kingdom-manga", "pop-mou-ten", "Mou Ten", 4, "mou-ten-r2612141458.jpg", "c"],
   ["kingdom-manga", "pop-ou-hon", "Ou Hon", 4, "", ""],
   ["kingdom-manga", "pop-ri-boku", "Ri Boku", 4, "ri-boku.jpg", "c"],
   ["kingdom-manga", "pop-heki", "Heki", 3, "heki.jpg", "c"],
@@ -7128,7 +7127,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["gundam", "pop-sayla-mass", "Sayla Mass", 3, "sayla-mass.jpg", "c"],
   ["gundam", "pop-bright-noa", "Bright Noa", 2, "bright-noa.jpg", "c"],
   ["fate", "pop-gilgamesh-fate", "Gilgamesh", 6, "gilgamesh-fate.jpg", "c"],
-  ["fate", "pop-rin-tohsaka", "Rin Tohsaka", 6, "rin-tohsaka.jpg", "c"],
+  ["fate", "pop-rin-tohsaka", "Rin Tohsaka", 6, "rin-tohsaka-r2612141458.jpg", "c"],
   ["fate", "pop-saber-artoria-pendragon", "Saber (Artoria Pendragon)", 6, "saber-artoria-pendragon.jpg", "c"],
   ["fate", "pop-archer-emiya", "Archer (Emiya)", 5, "archer-emiya.jpg", "c"],
   ["fate", "pop-kirei-kotomine", "Kirei Kotomine", 5, "kirei-kotomine.jpg", "c"],
@@ -7349,7 +7348,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["tele-koh-lanta", "pop-tele-claude-dartois", "Claude Dartois", 6, "tele-claude-dartois.jpg", "c"],
   ["tele-koh-lanta", "pop-tele-clemence-castel", "Clémence Castel", 6, "tele-clemence-castel.jpg", "c"],
   ["tele-koh-lanta", "pop-tele-denis-brogniart", "Denis Brogniart", 6, "tele-denis-brogniart.jpg", "c"],
-  ["tele-koh-lanta", "pop-tele-freddy-boucher", "Freddy Boucher", 6, "tele-freddy-boucher.jpg", "c"],
+  ["tele-koh-lanta", "pop-tele-freddy-boucher", "Freddy Boucher", 6, "tele-freddy-boucher-r2612141458.jpg", "c"],
   ["tele-koh-lanta", "pop-tele-koh-lanta", "Koh-Lanta", 6, "tele-koh-lanta.jpg", "c"],
   ["tele-koh-lanta", "pop-tele-moundir", "Moundir", 6, "tele-moundir.jpg", "c"],
   ["tele-koh-lanta", "pop-tele-teheiura", "Teheiura", 6, "tele-teheiura.jpg", "c"],
@@ -7691,7 +7690,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["tele-humour", "pop-tele-marionnette-de-jacques-chirac", "Marionnette de Jacques Chirac", 4, "tele-marionnette-de-jacques-chirac.jpg", "c"],
   ["tele-humour", "pop-tele-message-a-caractere-informatif", "Message à caractère informatif", 4, "tele-message-a-caractere-informatif.jpg", "c"],
   ["tele-humour", "pop-tele-monsieur-poulpe", "Monsieur Poulpe", 4, "tele-monsieur-poulpe.jpg", "c"],
-  ["tele-humour", "pop-tele-monsieur-sylvestre", "Monsieur Sylvestre", 4, "tele-monsieur-sylvestre.jpg", "c"],
+  ["tele-humour", "pop-tele-monsieur-sylvestre", "Monsieur Sylvestre", 4, "tele-monsieur-sylvestre-r2612141458.jpg", "c"],
   ["tele-humour", "pop-tele-nicolas-canteloup", "Nicolas Canteloup", 4, "tele-nicolas-canteloup.jpg", "c"],
   ["tele-humour", "pop-tele-nulle-part-ailleurs", "Nulle part ailleurs", 4, "tele-nulle-part-ailleurs.jpg", "c"],
   ["tele-humour", "pop-tele-omar-et-fred", "Omar et Fred", 4, "tele-omar-et-fred.jpg", "c"],

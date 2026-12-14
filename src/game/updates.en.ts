@@ -29,6 +29,20 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '14 Dec', title: '🖼️ 48 new full-card pictures', tag: 'amélioré',
+        points: [
+          '🖼️ Darth Vader, Kratos, Batman, Lara Croft, Pain, Yuta Okkotsu, Lucy, Homer Simpson, Freddie Mercury, Shakira, Mike Tyson, David Beckham, Carlos Alcaraz, Dante, Chun-Li, Sub-Zero, Kinder Bueno and 31 others have a new full-card picture.',
+          '⚔️ Warcraft: Peon is back to 1★ and Kael’thas to 2★. Your collection follows on its own.',
+        ],
+      },
+      {
+        date: '14 Dec', title: '📌 Offer board: picking your cards', tag: 'corrigé',
+        points: [
+          '📌 “Pick from my collection” opens right away, even with thousands of cards, and you can scroll through your whole collection.',
+          '🛟 Your offer no longer closes by itself when the phone lags, and picked cards are marked in the grid.',
+        ],
+      },
+      {
         date: '14 Dec', title: '🏁 The “Album complete” banner no longer loops', tag: 'corrigé',
         points: [
           '🏁 On phones, the game announced every album you had already finished, one by one, each time it opened. Now only an album you have just finished is celebrated, once, with a single banner.',

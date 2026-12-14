@@ -54,7 +54,6 @@ export const en: PartOf<typeof fr> = {
   'bd.ok': 'Confirm',
   'bd.type2': 'Type at least 2 letters of the card’s name.',
   'bd.wishesOr': 'Your wishes — or type the name of another card',
-  'bd.andMore': '… and {n} others: refine your search.',
   'bd.noMatch': 'No card matches.',
   'bd.noFree': 'No card available (cards committed 🔒 don’t count).',
   'bd.maxItems': '{n} different cards max.',

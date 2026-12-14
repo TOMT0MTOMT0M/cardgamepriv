@@ -235,11 +235,15 @@ const whenSettled: Array<() => void> = [];
 function travel() {
   travelling = true;
   clearTimeout(travelTimer);
-  // filet : un retour qui n'arrive jamais ne bloque pas les couches suivantes
-  travelTimer = window.setTimeout(() => {
+  // filet : un retour qui n'arrive jamais ne bloque pas les couches suivantes. (14/12) Page gelée pendant ce temps : le
+  // retour est en route, on l'attend encore — pris pour celui du joueur, il fermait aussi la fenêtre du dessous (offre perdue)
+  let rounds = 3;
+  const giveUp = () => {
+    if (--rounds > 0) return void (travelTimer = window.setTimeout(giveUp, 700));
     travelling = false;
     reconcile();
-  }, 1000);
+  };
+  travelTimer = window.setTimeout(giveUp, 700);
   history.back();
 }
 /** Met l'historique d'accord avec la pile : recule s'il y a trop d'entrées, crée celles qui manquent. */
