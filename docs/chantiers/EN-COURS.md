@@ -80,7 +80,8 @@ Le premier joueur à 100 % de l'album gagne le titre. À ouvrir quand l'album a 
 - [ ] **Conteur d'histoires** — Life is Strange, Ace Attorney & jeux à histoire (100 cartes, 111 avec les cartes à créer)
 
 ### Gros albums Jeux vidéo (14/12, sur `v2`, PAS chez les joueurs)
-- [ ] Hugo : remplir les images (lanceur › Admin › 🆕 À créer), puis « importe les cartes à créer »
+- [ ] Hugo : dans Antigravity, taper `/images-a-creer` (Gemini cherche les images full art), puis dire à Claude « importe les images de Gemini » (`python scripts/futures/gemini.py importe --essai`, planches à regarder, puis sans `--essai`)
+- [ ] Hugo : finir les images à la main (lanceur › Admin › 🆕 À créer), puis « importe les cartes à créer »
 - [ ] Au patch : note de patch FR + EN, ouvrir les titres des albums assez remplis, relire l'affichage au téléphone
 - **Piège** : `v2` porte ce classement → `publier-patch.cmd` l'enverrait chez les joueurs. Tout correctif d'ici là = branche depuis `master` (`/patch`)
 - Vérifs à relancer : `npm run typecheck`, `npm run test:server` (472 OK au 14/12), `npm run check:i18n`

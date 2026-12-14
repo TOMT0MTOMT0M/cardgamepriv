@@ -2,7 +2,7 @@
 // Liste : donnees/futures-cartes-a-chercher/cartes.json (scripts/futures/recolte.py). Images posées : images/<id>.<ext>, sur ce
 // PC seulement (pas versionné). Décisions (étoiles changées, image validée, carte écartée) : decisions.json, versionné.
 // Rien ne part chez les joueurs d'ici : les cartes validées entrent dans le jeu par un patch.
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/avif': 'avif', 'image/gif': 'gif' };
@@ -61,7 +61,10 @@ export function creerACreer(racine, moi) {
       const f = fichiers(), d = lire(fDecisions, {});
       return cartes().map((c) => {
         const x = d[c.id] || {};
-        return { ...c, s: x.s || c.s, s0: c.s, img: f.get(c.id) || '', v: x.t || 0, ok: !!x.ok && f.has(c.id), main: !!x.main, non: !!x.non };
+        // date du fichier dans l'adresse : une image remplacée (Gemini, même nom) n'est pas servie depuis le cache
+        let v = 0;
+        try { if (f.has(c.id)) v = Math.round(statSync(join(images, f.get(c.id))).mtimeMs); } catch {}
+        return { ...c, s: x.s || c.s, s0: c.s, img: f.get(c.id) || '', v, ok: !!x.ok && f.has(c.id), main: !!x.main, non: !!x.non };
       });
     },
     image(nom) {

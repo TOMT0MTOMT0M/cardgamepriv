@@ -48,3 +48,5 @@ CLAUDE.local.md
 
 # worktrees locaux (.wt-master…)
 /.wt-*/
+# images proposées par Gemini pour les cartes à créer (scripts/futures/gemini.py)
+donnees/futures-cartes-a-chercher/a-integrer/
