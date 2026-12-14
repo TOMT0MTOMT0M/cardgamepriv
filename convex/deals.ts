@@ -31,6 +31,7 @@ import {
   type ForYou,
   type PickOption,
   type TheyWant,
+  groupPref,
 } from '../src/core/deals';
 import { seenAtAll, seenAtOf } from './presence';
 import { wishersOf, wishesReady } from './wishes';
@@ -354,6 +355,10 @@ export const forYou = query({
     };
 
     const deals: Deal[] = [];
+    /** (14/12, échange groupé) échanges déjà prêts par joueur, et cartes que j'y donne : jamais deux fois la même au
+     *  même joueur, et de préférence pas la même à deux joueurs (je n'en ai souvent qu'un doublon) */
+    const perUser = new Map<string, number>();
+    const given = new Map<string, Set<string>>();
     const wishes: string[] = [];
     const famWant = (want ?? []).slice(0, DEALS_WISH_SCAN).filter((id) => wantsCard(undefined, me.wishFams, id));
     for (const id of [...new Set([...(me.wishlist ?? []), ...famWant])]) {
@@ -370,17 +375,22 @@ export const forYou = query({
         if (!p || asked.has(`${p.u._id}|${cardId}`) || proposable(r, 0, guardOf(p.u)) <= 0) continue;
         cands.push({ ...p, r });
       }
-      cands.sort((a, b) => Number(b.online) - Number(a.online) || b.r.count - a.r.count);
+      cands.sort((a, b) => Number(b.online) - Number(a.online) || groupPref(perUser.get(b.u._id) ?? 0) - groupPref(perUser.get(a.u._id) ?? 0) || b.r.count - a.r.count);
       for (const { u, online, r } of cands.slice(0, DEALS_OWNERS_TRY)) {
         if (proposable(r, (await lockOf(u._id)).get(key(r)) ?? 0, guardOf(u)) <= 0) continue;
         const theirWish = new Set(u.wishlist ?? []);
         const ok: DealCard[] = [];
-        for (const c of rankGives(gives.get(r.rarity) ?? [], theirWish, u.wishFams).slice(0, DEAL_LACK_CHECKS)) {
+        const free = (gives.get(r.rarity) ?? []).filter((c) => !given.get(c.cardId)?.has(u._id));
+        const fresh = [...free.filter((c) => !given.has(c.cardId)), ...free.filter((c) => given.has(c.cardId))];
+        for (const c of rankGives(fresh, theirWish, u.wishFams).slice(0, DEAL_LACK_CHECKS)) {
           if (!(await has(u._id, c))) ok.push(c);
           if (ok.length > DEAL_ALTS) break;
         }
         if (!ok.length) continue;
         deals.push({ userId: u._id, name: u.displayName, avatarUrl: u.avatarUrl, online, get: { cardId, rarity: r.rarity }, give: ok[0], alts: ok.slice(1).map((c) => c.cardId), theyWish: wantsCard(u.wishlist, u.wishFams, ok[0].cardId) });
+        perUser.set(u._id, (perUser.get(u._id) ?? 0) + 1);
+        if (!given.has(ok[0].cardId)) given.set(ok[0].cardId, new Set());
+        given.get(ok[0].cardId)!.add(u._id);
         break;
       }
     }

@@ -179,6 +179,8 @@ export interface TradeView {
 /** Échange terminé (historique). */
 export interface TradeHistoryItem extends TradeView {
   status: 'accepted' | 'declined' | 'cancelled' | 'countered';
+  /** (14/12) fermée par le temps (7 jours sans réponse), pas par le joueur */
+  expired?: boolean;
   resolvedAt: number;
 }
 
@@ -548,6 +550,8 @@ export interface GameBackend {
   marketHistory(): Promise<MarketHistoryItem[]>;
   /** Envies d'un ami (ids de cartes). */
   friendWishlist(friendId: string): Promise<string[]>;
+  /** (14/12) toutes ses envies : cartes de sa liste ET albums / familles voulus (core/wishFams.ts) */
+  friendWishes(friendId: string): Promise<{ cards: string[]; fams: string[] }>;
   // ── REFONTE DES ÉCHANGES (11/11, convex/deals.ts, règles src/core/deals.ts)
   /** sous une carte : qui l'a, qui la vend et à quel prix, qui la veut */
   cardPanel(cardId: string): Promise<CardPanel>;

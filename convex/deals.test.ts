@@ -7,6 +7,7 @@ import schema from './schema';
 import type { Id } from './_generated/dataModel';
 import { CATALOG_CARDS } from './cardsCatalog';
 import { famKeysOfCard } from '../src/core/wishFams';
+import { groupDeals } from '../src/core/deals';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.d.ts']);
 async function setup() {
@@ -30,6 +31,24 @@ const give = (t: T, userId: Id<'users'>, cardId: string, count: number, rarity: 
 const wish = (t: T, userId: Id<'users'>, ids: string[]) => t.run((ctx) => ctx.db.patch(userId, { wishlist: ids }));
 const countOf = (t: T, userId: Id<'users'>, cardId: string) =>
   t.run(async (ctx) => (await ctx.db.query('inventory').withIndex('by_user_card_rarity', (q) => q.eq('userId', userId).eq('cardId', cardId).eq('rarity', 'common')).unique())?.count ?? 0);
+
+describe('échange groupé (14/12)', () => {
+  test('plusieurs envies chez un même joueur : réunies, avec une carte différente donnée à chaque fois', async () => {
+    const { t, alice, bob, carol } = await setup();
+    for (const id of [A, B]) await give(t, bob.userId, id, 2);
+    await give(t, carol.userId, C, 2);
+    await give(t, alice.userId, D, 3);
+    await give(t, alice.userId, E, 2);
+    await wish(t, alice.userId, [A, B, C]);
+    await wish(t, bob.userId, [E]);
+    const f = await t.query(api.deals.forYou, { sessionToken: alice.token });
+    const g = groupDeals(f.deals);
+    expect(g.map((x) => [x.name, x.deals.length])).toEqual([['bob', 2], ['carol', 1]]);
+    expect(g[0].deals.map((d) => d.get.cardId).sort()).toEqual([A, B].sort());
+    expect(new Set(g[0].deals.map((d) => d.give.cardId))).toEqual(new Set([D, E]));
+    expect(g[0].deals.find((d) => d.give.cardId === E)?.theyWish).toBe(true);
+  });
+});
 
 describe('fiche : chez les joueurs', () => {
   test('qui l’a (doublon, en ligne), qui la vend, qui la veut', async () => {

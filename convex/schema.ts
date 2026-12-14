@@ -427,9 +427,12 @@ export default defineSchema({
     /** (refonte des échanges 11/11, convex/deals.ts) demande en un toucher : 1 carte contre 1 de même étoile ; le
      *  destinataire peut « choisir autre chose » parmi les doublons proposables du demandeur */
     quick: v.optional(v.boolean()),
+    /** (14/12) `cancelled` par le temps : sans réponse au bout de TRADE_TTL_MS (src/core/deals.ts) */
+    expired: v.optional(v.boolean()),
     createdAt: v.number(),
     resolvedAt: v.optional(v.number()),
   })
+    .index('by_status_created', ['status', 'createdAt'])
     .index('by_toUser_status', ['toUserId', 'status'])
     .index('by_fromUser_status', ['fromUserId', 'status']),
 

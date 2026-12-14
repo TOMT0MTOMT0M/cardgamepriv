@@ -6,6 +6,18 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '14 Dec', title: '🤝 Trades, rebuilt from scratch', tag: 'amélioré',
+        points: [
+          '🤝 Offers you receive show the cards face to face: what you get, what you give, and who comes out ahead.',
+          '♥ Wishes come first, on both sides: your wishes they own and theirs you own (♥ cards and albums), then duplicates, then the rest.',
+          '📦 Group trade: when a player has several of your wishes, a single button offers all the cards at once.',
+          '📱 On phones, a trade takes 3 full-screen steps: who with, what you want, what you give.',
+          '🖥️ On a computer, their cards and yours sit side by side: drag a card onto the offer.',
+          '💬 “Trade” is also in your private chats and on your cards.',
+          '⏳ An offer with no reply closes after 7 days and frees your cards. Those already older than that close right away.',
+        ],
+      },
+      {
         date: '14 Dec', title: '🏁 The “Album complete” banner no longer loops', tag: 'corrigé',
         points: [
           '🏁 On phones, the game announced every album you had already finished, one by one, each time it opened. Now only an album you have just finished is celebrated, once, with a single banner.',

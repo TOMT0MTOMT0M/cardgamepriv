@@ -16,9 +16,9 @@ import { createBoard } from './board';
 import { createMarket } from './market';
 import { installAuctions } from './auctions';
 import { cardQuery, searchCatalog } from '../../core/cardSearch';
-import { createForYou, pickCardSheet } from './forYou';
+import { createForYou, miniHtml, pickCardSheet } from './forYou';
 import { invalidatePanel, showCardPanel } from './cardPanel';
-import { proposable } from '../../core/deals';
+import { proposable, TRADE_TTL_MS } from '../../core/deals';
 import { DUR, EASING } from '../../core/motion';
 import { createTradeBalance, type BalSide } from './tradeBalance';
 import { wishSales } from '../wishSales';
@@ -38,7 +38,12 @@ const QUICK_MSGS = () => [tr('tr.qm1'), tr('tr.qm2'), tr('tr.qm3'), tr('tr.qm4')
  *  - EN COURS : reçus (Accepter / Choisir autre chose / Refuser pour une demande en un toucher ; Accepter /
  *    Contre-proposer / Refuser sinon) et envoyés (Changer / Annuler), annonces du tableau d'offres encore ouvertes
  *    (retiré de l'interface : elles vont à leur terme), historique ; le composeur manuel derrière « Composer moi-même ».
- * Le composeur (ci-dessous, inchangé) :
+ * (14/12, Hugo — « horrible à utiliser ») REFONTE : accueil court (reçus en cartes face à face, « Nouvel échange », envoyés
+ * repliés, échanges prêts regroupés par joueur ; le tableau d'offres a son propre volet) et composeur en 3 étapes au
+ * téléphone (avec qui · ce que je veux · ce que je donne, plein écran), en deux colonnes sur ordinateur (ses cartes ·
+ * les miennes, la proposition à droite, glisser-déposer). Les cartes sont rangées par SECTIONS : les envies d'abord (cartes et albums
+ * voulus, des deux côtés), puis les doublons qui manquent à l'autre, puis le reste.
+ * Le composeur :
  * ÉCHANGES de cartes entre nous (n'importe quelle carte, doublon ou non) — refonte retours du 3 nov.
  *  - En cours : propositions reçues (accepter / refuser / CONTRE-PROPOSER) et envoyées (annuler) ; historique dessous.
  *  - Nouvel échange : on choisit un ami ; le jeu croise les deux collections. En haut, les MATCHS PARFAITS (ses doublons
@@ -89,6 +94,11 @@ const ago = (t: number) => {
   const d = Math.round(s / 86400);
   return d === 1 ? 'hier' : tr('time.agoD', { n: d });
 };
+/** « expire dans 5 j » : une proposition sans réponse se ferme au bout de 7 jours (core/deals.ts) */
+const expIn = (createdAt: number) => {
+  const left = createdAt + TRADE_TTL_MS - Date.now();
+  return left > 86_400_000 ? tr('tr.expD', { n: Math.ceil(left / 86_400_000) }) : tr('tr.expH', { n: Math.max(1, Math.ceil(left / 3_600_000)) });
+};
 /** « 4★+5★ » : résumé des étoiles d'un côté */
 const starsSummary = (l: TradeItem[]) => {
   const parts: string[] = [];
@@ -96,11 +106,25 @@ const starsSummary = (l: TradeItem[]) => {
   return parts.length > 5 ? `${parts.slice(0, 5).join('+')}+${parts.length - 5}` : parts.join('+') || 'rien';
 };
 
+/** (14/12) barre de filtres d'un côté : la recherche et « Filtres » sur une ligne, le reste replié */
+const filterBar = (sd: Side) => `<div class="tr-filters" data-f="${sd}">
+          <div class="tf-row"><input class="search tr-search" type="search" placeholder="${tr('tr.searchCard')}" autocomplete="off" spellcheck="false" aria-label="${tr('tr.searchCardA')}"><button class="chip tf-more" aria-expanded="false">${tr('tr.filters')} <b></b></button></div>
+          <div class="tf-panel" hidden>
+            <div class="starf tr-stars">${STARS.map((r) => `<button class="chip" data-r="${r}" style="--rc:${rarity(r).hex}" title="${rarity(r).label}">${RANK[r] + 1}★</button>`).join('')}</div>
+            <label class="tr-tog"><input type="checkbox" class="tr-wish"><span>${sd === 'give' ? tr('tr.theirWishes') : tr('tr.myWishes')}</span></label>
+            <label class="tr-tog"><input type="checkbox" class="tr-dups"><span>${sd === 'give' ? tr('tr.myDupsOnly') : tr('tr.theirDups')}</span></label>
+            <label class="tr-tog"><input type="checkbox" class="tr-missing"><span>${sd === 'give' ? tr('tr.theyMiss') : tr('tr.iMiss')}</span></label>
+            <select class="tr-pack" aria-label="Pack"><option value="">${tr('tr.allPacks')}</option>${ALL_THEMES.map((t) => `<option value="${t.id}">${esc(t.label)}</option>`).join('')}</select> <!-- i18n-ok -->
+          </div>
+        </div>`;
+
 export function createTradesView(backend: GameBackend, shell: Shell, getViewer: () => Promise<ViewerScene>): TradesView {
   const el = h('section', 'view trades');
   let friend: Friend | null = null;
   let theirs: PlayerCard[] = [];
   let theirWish = new Set<string>();
+  /** (14/12) ses albums / familles voulus : comptent comme des envies, comme les miens */
+  let theirFams: string[] = [];
   let give: TradeItem[] = [];
   let get: TradeItem[] = [];
   let loading = 0;
@@ -118,7 +142,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     give: { q: '', star: null, pack: '', dups: true, onlyMissing: true, wish: false },
   };
   /** la carte est dans les envies du côté affiché : les miennes (Je demande) ou les siennes (Je donne) */
-  const wishedOn = (sd: Side, cardId: string) => (sd === 'get' ? wantsCard(backend.state.wishlist, backend.state.wishFams, cardId) : theirWish.has(cardId));
+  const wishedOn = (sd: Side, cardId: string) => (sd === 'get' ? wantsCard(backend.state.wishlist, backend.state.wishFams, cardId) : theyWantIt(cardId));
+  const theyWantIt = (cardId: string) => theirWish.has(cardId) || (theirFams.length > 0 && wantsCard(undefined, theirFams, cardId));
 
   el.innerHTML = `
     <header class="ex-head">
@@ -133,9 +158,14 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     <div class="ex-zone ex-acheter" data-z="acheter"></div>
     <div class="ex-zone ex-vendre" data-z="vendre" hidden></div>
     <div class="ex-zone ex-echanges" data-z="echanges" hidden>
-      <div class="ex-cours"><div class="pending"></div></div>
-      <div class="ex-pour"></div>
-      <div class="ex-compose-cta"><button class="btn-ghost ex-compose">${tr('tr.compose')}</button></div>
+      <div class="seg ex-sub" role="tablist"><button role="tab" data-p="mine" class="on" aria-selected="true">${tr('tr.subMine')}<b class="badge ex-b-mine" hidden></b></button><button role="tab" data-p="board" aria-selected="false">${tr('tr.subBoard')}<b class="badge ex-b-board" hidden></b></button></div>
+      <div class="ex-mine">
+        <div class="ex-cours"><div class="pending"></div></div>
+        <button class="btn-primary ex-compose">${tr('tr.new')}</button>
+        <details class="ex-out" hidden><summary>${tr('tr.outT')} <small class="ex-out-n"></small></summary><div class="pending out"></div></details>
+        <div class="ex-pour"></div>
+      </div>
+      <div class="ex-board" hidden></div>
     </div>
     <div class="ex-zone ex-hist" data-z="activite" hidden>
       <section class="aw-sec" hidden><h3 class="aw-h">${tr('tr.aw.title')}</h3><ul class="aw-list"></ul></section>
@@ -144,28 +174,19 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     </div>
     <div class="tr-col left">
       <button class="linkish ex-back">${tr('tr.back')}</button>
-      <h3>${tr('tr.with')}</h3><div class="friends"></div>
+      <h3>${tr('tr.with')}</h3><input class="search fr-q" type="search" placeholder="${tr('tr.searchPlayer')}" autocomplete="off" spellcheck="false" aria-label="${tr('tr.searchPlayer')}"><div class="friends"></div>
     </div>
     <div class="tr-col compose">
-      <div class="placeholder">${tr('tr.pickFriend')}</div>
       <div class="work" hidden>
-        <div class="work-head"><button class="tr-back" aria-label="${tr('tr.backFriends')}">‹</button><h3 class="fname"></h3><span class="counter-tag" hidden>contre-proposition</span></div>
-        <div class="matches" hidden><h4>Matchs parfaits <small>${tr('tr.crossD')}</small></h4><div class="match-list"></div></div>
+        <div class="work-head"><button class="tr-back" aria-label="${tr('tr.backFriends')}">‹</button><div class="wh-id"><h3 class="fname"></h3><small class="wh-n"></small></div><span class="counter-tag" hidden>${tr('tr.counterTag')}</span></div>
         <div class="tr-side" role="tablist">
-          <button role="tab" data-s="get" class="on" aria-selected="true"><b>Je demande</b><span>${tr('tr.theirCards')} <i class="n-get">0</i></span><em class="p-get"></em></button>
-          <button role="tab" data-s="give" aria-selected="false"><b>Je donne</b><span>${tr('tr.myCards')} <i class="n-give">0</i></span><em class="p-give"></em></button>
+          <button role="tab" data-s="get" class="on" aria-selected="true"><b>${tr('tr.stepGet')}</b><em class="p-get"></em></button>
+          <button role="tab" data-s="give" aria-selected="false"><b>${tr('tr.stepGive')}</b><em class="p-give"></em></button>
         </div>
-        <div class="tr-filters">
-          <input class="search tr-search" type="search" placeholder="${tr('tr.searchCard')}" autocomplete="off" spellcheck="false" aria-label="${tr('tr.searchCardA')}">
-          <select class="tr-pack" aria-label="Pack"><option value="">${tr('tr.allPacks')}</option>${ALL_THEMES.map((t) => `<option value="${t.id}">${esc(t.label)}</option>`).join('')}</select> <!-- i18n-ok -->
-          <div class="starf tr-stars">${STARS.map((r) => `<button class="chip" data-r="${r}" style="--rc:${rarity(r).hex}" title="${rarity(r).label}">${RANK[r] + 1}★</button>`).join('')}</div>
-          <label class="tr-tog"><input type="checkbox" class="tr-dups"><span class="tr-dups-l"></span></label>
-          <label class="tr-tog"><input type="checkbox" class="tr-missing"><span class="tr-missing-l"></span></label>
-          <label class="tr-tog tr-wish-t"><input type="checkbox" class="tr-wish"><span class="tr-wish-l"></span></label>
-        </div>
+        <div class="matches" hidden><h4>${tr('tr.bothWin')} <small>${tr('tr.crossD')}</small></h4><div class="match-list"></div></div>
         <div class="picks" data-side="get">
-          <div class="pk pk-get"><h4 class="t-get"></h4><div class="grid mini g-get"></div></div>
-          <div class="pk pk-give"><h4 class="t-give"></h4><div class="grid mini g-give"></div></div>
+          <div class="pk pk-get"><h4 class="t-get"></h4>${filterBar('get')}<div class="grid mini g-get"></div></div>
+          <div class="pk pk-give"><h4 class="t-give"></h4>${filterBar('give')}<div class="grid mini g-give"></div></div>
         </div>
       </div>
     </div>
@@ -176,7 +197,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         <div class="tray-sec"><h4>${tr('tr.youGiveC')}</h4><div class="tray-list l-give"></div></div>
         <div class="tr-bal"></div>
         <div class="fair"></div>
-        <input class="note" maxlength="140" placeholder="Un petit mot ? (optionnel)">
+        <input class="note" maxlength="140" placeholder="${tr('tr.notePh')}">
       </div>
       <div class="tray-bar">
         <button class="tray-toggle" aria-expanded="false" aria-label="${tr('tr.detailA')}"><span class="tb-bal"></span><span class="tb-sum"></span><span class="tb-chev" aria-hidden="true">▴</span></button>
@@ -189,7 +210,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   const pendingEl = q('.pending');
   const friendsEl = q('.friends');
   const historyEl = q('.history');
-  const placeholder = q('.placeholder');
+  const outEl = q('.pending.out');
   const work = q('.work');
   const tray = q('.tray');
   const gGet = q('.g-get');
@@ -204,12 +225,6 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   const sendBtn = q<HTMLButtonElement>('.send');
   const counterCancel = q<HTMLButtonElement>('.counter-cancel');
   const note = q<HTMLInputElement>('.note');
-  const search = q<HTMLInputElement>('.tr-search');
-  const packSel = q<HTMLSelectElement>('.tr-pack');
-  const starBtns = [...el.querySelectorAll<HTMLButtonElement>('.tr-stars .chip')];
-  const dupsTog = q<HTMLInputElement>('.tr-dups');
-  const missingTog = q<HTMLInputElement>('.tr-missing');
-  const wishTog = q<HTMLInputElement>('.tr-wish');
   const picks = q('.picks');
   const sideBtns = el.querySelectorAll<HTMLButtonElement>('.tr-side button');
   const traySum = q('.tb-sum');
@@ -223,7 +238,18 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   const forYou = createForYou(backend, { chime: () => shell.sfx.chime(3, 0.08), search: () => setZone('acheter') });
   q('.ex-pour').append(forYou.el);
   const board = createBoard(backend, { fairness, gaugeHtml, ago, chime: () => shell.sfx.chime(3, 0.08) });
-  q('.ex-pour').append(board.el);
+  q('.ex-board').append(board.el);
+  /** volets d'Échanges : les miens, ou le tableau d'offres */
+  function setPart(p: 'mine' | 'board') {
+    q('.ex-mine').hidden = p !== 'mine';
+    q('.ex-board').hidden = p !== 'board';
+    el.querySelectorAll<HTMLButtonElement>('.ex-sub button').forEach((b) => {
+      const on = b.dataset.p === p;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+  }
+  el.querySelectorAll<HTMLButtonElement>('.ex-sub button').forEach((b) => b.addEventListener('click', () => setPart(b.dataset.p as 'mine' | 'board')));
   // ACHETER : le marché (views/market.ts) ; une recherche y montre aussi les cartes du catalogue (« chez les joueurs »)
   const findRes = h('div', 'ex-results');
   findRes.setAttribute('aria-live', 'polite');
@@ -314,11 +340,21 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     el.scrollTo({ top: 0 });
   }
   tabBtns.forEach((x) => x.addEventListener('click', () => setZone(x.dataset.z as Zone)));
-  q('.ex-compose').addEventListener('click', () => setZone('compose'));
+  q('.ex-compose').addEventListener('click', () => {
+    wantedBy = null;
+    setZone('compose');
+  });
   q('.ex-back').addEventListener('click', () => setZone('echanges'));
   function syncTabBadges() {
     // Échanges : reçus + échanges tout faits + offres reçues sur mes annonces / contre-offres
-    const ne = backend.state.trades.incoming.length + forYou.count() + board.attention();
+    const nm = backend.state.trades.incoming.length + forYou.count();
+    const nb = board.attention();
+    const ne = nm + nb;
+    for (const [c, n] of [['.ex-b-mine', nm], ['.ex-b-board', nb]] as const) {
+      const b = q(c);
+      b.hidden = !n;
+      b.textContent = String(n);
+    }
     const be = q('.ex-b-echanges');
     be.hidden = !ne;
     be.textContent = String(ne);
@@ -343,44 +379,65 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', String(on));
     });
-    syncFilterUi();
-    if (scroll && phone()) {
-      const top = q('.tr-side').offsetTop - 8;
-      if (el.scrollTop > top) el.scrollTo({ top });
-    }
+    el.dataset.side = sd;
+    syncSend();
+    if (scroll && phone()) el.scrollTo({ top: 0 });
     requestAnimationFrame(() => growMore());
   }
   sideBtns.forEach((b) => b.addEventListener('click', () => setSide(b.dataset.s as Side)));
-  /** la barre de filtres reflète le côté affiché */
-  function syncFilterUi() {
-    const f = flt[side];
-    search.value = f.q;
-    packSel.value = f.pack;
-    starBtns.forEach((b) => b.classList.toggle('on', b.dataset.r === f.star));
-    dupsTog.checked = f.dups;
-    missingTog.checked = f.onlyMissing;
-    q('.tr-dups-l').textContent = side === 'give' ? tr('tr.myDupsOnly') : tr('tr.theirDups');
-    q('.tr-missing-l').textContent = side === 'give' ? tr('tr.theyMiss') : tr('tr.iMiss');
-    wishTog.checked = f.wish;
-    q('.tr-wish-l').textContent = side === 'give' ? tr('tr.theirWishes') : tr('tr.myWishes');
+  // ── une barre de filtres par côté (sur ordinateur, les deux côtés sont à l'écran)
+  const barOf = (sd: Side) => {
+    const root = q(`.tr-filters[data-f="${sd}"]`);
+    const g = <T extends HTMLElement>(c: string) => root.querySelector<T>(c)!;
+    return {
+      search: g<HTMLInputElement>('.tr-search'),
+      more: g<HTMLButtonElement>('.tf-more'),
+      panel: g('.tf-panel'),
+      pack: g<HTMLSelectElement>('.tr-pack'),
+      stars: [...root.querySelectorAll<HTMLButtonElement>('.tr-stars .chip')],
+      dups: g<HTMLInputElement>('.tr-dups'),
+      missing: g<HTMLInputElement>('.tr-missing'),
+      wish: g<HTMLInputElement>('.tr-wish'),
+    };
+  };
+  const bars = { get: barOf('get'), give: barOf('give') };
+  function syncFilterUi(sd: Side) {
+    const f = flt[sd], b = bars[sd];
+    b.search.value = f.q;
+    b.pack.value = f.pack;
+    b.stars.forEach((x) => x.classList.toggle('on', x.dataset.r === f.star));
+    b.dups.checked = f.dups;
+    b.missing.checked = f.onlyMissing;
+    b.wish.checked = f.wish;
+    const n = [f.star, f.pack, f.dups, f.onlyMissing, f.wish].filter(Boolean).length;
+    b.more.querySelector('b')!.textContent = n ? `· ${n}` : '';
   }
-  let searchT = 0;
-  search.addEventListener('input', () => {
-    clearTimeout(searchT);
-    searchT = window.setTimeout(() => ((flt[side].q = search.value.trim()), renderPicks(side)), 160);
-  });
-  packSel.addEventListener('change', () => ((flt[side].pack = packSel.value), renderPicks(side)));
-  starBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const r = b.dataset.r as RarityId;
-      flt[side].star = flt[side].star === r ? null : r;
-      syncFilterUi();
-      renderPicks(side);
-    }),
-  );
-  dupsTog.addEventListener('change', () => ((flt[side].dups = dupsTog.checked), renderPicks(side)));
-  missingTog.addEventListener('change', () => ((flt[side].onlyMissing = missingTog.checked), renderPicks(side)));
-  wishTog.addEventListener('change', () => ((flt[side].wish = wishTog.checked), renderPicks(side)));
+  for (const sd of ['get', 'give'] as const) {
+    const f = flt[sd], b = bars[sd];
+    const changed = () => (syncFilterUi(sd), renderPicks(sd));
+    let searchT = 0;
+    b.search.addEventListener('input', () => {
+      clearTimeout(searchT);
+      searchT = window.setTimeout(() => ((f.q = b.search.value.trim()), renderPicks(sd)), 160);
+    });
+    b.more.addEventListener('click', () => {
+      b.panel.hidden = !b.panel.hidden;
+      b.more.setAttribute('aria-expanded', String(!b.panel.hidden));
+      b.more.classList.toggle('on', !b.panel.hidden);
+    });
+    b.pack.addEventListener('change', () => ((f.pack = b.pack.value), changed()));
+    b.stars.forEach((x) =>
+      x.addEventListener('click', () => {
+        const r = x.dataset.r as RarityId;
+        f.star = f.star === r ? null : r;
+        changed();
+      }),
+    );
+    b.dups.addEventListener('change', () => ((f.dups = b.dups.checked), changed()));
+    b.missing.addEventListener('change', () => ((f.onlyMissing = b.missing.checked), changed()));
+    b.wish.addEventListener('change', () => ((f.wish = b.wish.checked), changed()));
+    syncFilterUi(sd);
+  }
 
   // ── volet de la proposition (téléphone)
   const setTrayOpen = (open: boolean) => {
@@ -397,7 +454,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     toast(countering ? tr('tr.counterCancelQ') : tr('tr.proposalCancelQ'), 'info');
     return false;
   };
-  q('.tr-back').addEventListener('click', () => askLeave() && leaveFriend());
+  /** étape « je donne » au téléphone : « retour » revient d'abord à « je veux » (rien n'est perdu) */
+  const stepBack = () => phone() && side === 'give' && (setSide('get'), true);
+  q('.tr-back').addEventListener('click', () => void (stepBack() || (askLeave() && leaveFriend())));
   /**
    * Téléphone : le composeur est une COUCHE (UX1-04) — « retour » ramène à la liste d'amis au lieu de quitter les
    * Échanges. Proposition en cours : le premier « retour » prévient (et remet la couche), le second abandonne.
@@ -407,8 +466,13 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     // proposition est gardée pour quand on revient (comme avant)
     if ((window.event as Event | undefined)?.type !== 'popstate' || !location.hash.startsWith('#/echanges')) return;
     // (remise APRÈS le traitement du retour : pendant, la pile la refermerait aussitôt)
-    if (!askLeave()) return void setTimeout(() => friend && pushLayer(composerBack), 0);
+    if (stepBack() || !askLeave()) return void setTimeout(() => friend && pushLayer(composerBack), 0);
     leaveFriend();
+  }
+  /** un joueur est choisi : composeur à l'écran (au téléphone : plein écran, sans en-tête ni bouton du chat — echanges.css) */
+  function composing(on: boolean) {
+    el.classList.toggle('composing', on);
+    document.body.classList.toggle('trading', on);
   }
   function leaveFriend() {
     popLayer(composerBack);
@@ -416,10 +480,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     friend = null;
     countering = null;
     loading++;
-    el.classList.remove('composing');
+    composing(false);
     work.hidden = true;
     tray.hidden = true;
-    placeholder.hidden = false;
     setTrayOpen(false);
     renderFriends();
     renderPending();
@@ -448,6 +511,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   const FIRST = 60, CHUNK = 60;
   const lists: Record<Side, PlayerCard[]> = { get: [], give: [] };
   const shown: Record<Side, number> = { get: 0, give: 0 };
+  /** intertitres de sections : rang de la première carte → libellé */
+  const secs: Record<Side, Map<number, string>> = { get: new Map(), give: new Map() };
   const gridOf = (sd: Side) => (sd === 'get' ? gGet : gGive);
   const mine = () => {
     const m = new Map<string, PlayerCard>();
@@ -466,13 +531,13 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     const iHave = sd === 'get' && haveOf(c.cardId) > 0;
     if (iHave) tile.insertAdjacentHTML('beforeend', `<span class="wb have">✓ ${tr('tr.haveIt')}</span>`);
     const wishMine = !iHave && wishedOn('get', c.cardId);
-    const wishTheirs = theirWish.has(c.cardId);
-    if (sd === 'get' && wishMine) tile.insertAdjacentHTML('beforeend', '<span class="wb mine" title="' + tr('tr.inYourWishes') + '">' + tr('tr.youWant') + '</span>');
-    if (sd === 'give' && wishTheirs) tile.insertAdjacentHTML('beforeend', `<span class="wb theirs" title="${tr('tr.inTheirWishes')}">${tr('tr.theyWant', { name: friend?.name.split(' ')[0] ?? tr('tr.they') })}</span>`);
+    const wishTheirs = sd === 'give' && theyWantIt(c.cardId);
+    if (sd === 'get' && wishMine) tile.insertAdjacentHTML('beforeend', '<span class="wb mine" title="' + tr('tr.inYourWishes') + '">♥</span>');
+    if (sd === 'give' && wishTheirs) tile.insertAdjacentHTML('beforeend', `<span class="wb theirs" title="${tr('tr.inTheirWishes')}">♥</span>`);
     if (sd === 'give' && free < c.count) tile.insertAdjacentHTML('beforeend', `<span class="tr-lock" title="${tr('tr.lockTitle', { n: c.count - free })}">🔒</span>`);
     tile.classList.toggle('locked', sd === 'give' && free <= 0);
     // ton seul exemplaire : visible sur la tuile (en bas, ne recouvre ni « ×N » ni les envies)
-    if (sd === 'give' && c.count === 1) tile.insertAdjacentHTML('beforeend', '<span class="wb last">dernier</span>');
+    if (sd === 'give' && c.count === 1) tile.insertAdjacentHTML('beforeend', `<span class="wb last">${tr('tr.lastBadge')}</span>`);
     // « + » du coin : ajout direct ; le reste de la tuile ouvre le zoom
     const plus = h('button', 'tr-plus', '+');
     plus.title = sd === 'get' ? tr('tr.ask', { name: name(c.cardId) }) : tr('tr.offerCard', { name: name(c.cardId), only: c.count === 1 ? tr('tr.onlyCopy') : '' });
@@ -483,25 +548,59 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     });
     plus.setAttribute('aria-label', plus.title);
     tile.append(plus);
+    // (14/12) ordinateur : glisser la carte jusqu'à la proposition
+    if (canDrag.matches) {
+      tile.draggable = true;
+      tile.addEventListener('dragstart', (e) => {
+        if (sd === 'give' && free <= 0) return e.preventDefault();
+        dragged = { c, sd, free };
+        e.dataTransfer?.setData('text/plain', name(c.cardId));
+        tray.classList.add('drop');
+      });
+      tile.addEventListener('dragend', () => ((dragged = null), tray.classList.remove('drop', 'over')));
+    }
     tile.addEventListener('click', () => void zoom(c, sd, free));
     return tile;
   }
+  const canDrag = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 861px)');
+  let dragged: { c: PlayerCard; sd: Side; free: number } | null = null;
+  tray.addEventListener('dragover', (e) => {
+    if (!dragged) return;
+    e.preventDefault();
+    tray.classList.add('over');
+  });
+  tray.addEventListener('dragleave', (e) => !tray.contains(e.relatedTarget as Node | null) && tray.classList.remove('over'));
+  tray.addEventListener('drop', (e) => {
+    if (!dragged) return;
+    e.preventDefault();
+    const { c, sd, free } = dragged;
+    if (!listOf(sd).some((x) => cardKey(x) === cardKey(c))) add(sd, c, free); // (déjà dedans : lâcher ne la retire pas)
+  });
   function appendTiles(sd: Side, n: number) {
     const list = lists[sd], from = shown[sd], to = Math.min(list.length, from + n);
     if (to <= from) return;
     const frag = document.createDocumentFragment();
-    for (let i = from; i < to; i++) frag.append(tileFor(list[i], sd));
+    for (let i = from; i < to; i++) {
+      const t = secs[sd].get(i);
+      if (t) frag.append(h('div', 'pk-sec', t));
+      frag.append(tileFor(list[i], sd));
+    }
     gridOf(sd).append(frag);
     shown[sd] = to;
     preloadThumbs(list.slice(from, to).map((c) => catalogEntry(c.cardId)), true);
     markPicks();
   }
   function growMore() {
-    if (work.hidden || shown[side] >= lists[side].length) return;
-    const g = gridOf(side);
-    if (g.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom > el.clientHeight * 1.5) return;
-    appendTiles(side, CHUNK);
-    requestAnimationFrame(() => growMore());
+    if (work.hidden) return;
+    let grew = false;
+    // (ordinateur : les deux colonnes grandissent ; téléphone : le côté affiché)
+    for (const sd of phone() ? [side] : (['get', 'give'] as const)) {
+      if (shown[sd] >= lists[sd].length) continue;
+      if (gridOf(sd).getBoundingClientRect().bottom - el.getBoundingClientRect().bottom > el.clientHeight * 1.5) continue;
+      appendTiles(sd, CHUNK);
+      grew = true;
+    }
+    if (grew) requestAnimationFrame(() => growMore());
   }
   el.addEventListener('scroll', () => growMore(), { passive: true });
 
@@ -518,6 +617,22 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
           .join('')
       : '<span class="it none">' + tr('tr.nothing') + '</span>';
   }
+  /** (14/12) les deux côtés d'un échange, cartes face à face, vu de MON côté (je reçois · je donne) */
+  function faceHtml(getL: TradeItem[], giveL: TradeItem[], lasts: TradeItem[] = []) {
+    const card = (it: TradeItem, tag: string) => {
+      const e = catalogEntry(it.cardId);
+      const img = e && it.rarity !== 'secret' ? `<img alt="" loading="lazy" decoding="async" data-zoom="${esc(`${it.cardId}|${it.rarity}`)}" src="${thumbUrl(e)}">` : '<span class="fy-q">?</span>';
+      return `<span class="tx-card" style="--rc:${rarity(it.rarity).hex}">${img}${it.count > 1 ? `<u>×${it.count}</u>` : ''}<b>${esc(name(it.cardId))}</b><i>${starsHtml(it.rarity)}</i>${tag}</span>`;
+    };
+    const col = (k: string, l: TradeItem[], tagOf: (it: TradeItem) => string) =>
+      `<div class="tx-side"><span class="fy-k">${k}</span><div class="tx-cards n${Math.min(3, l.length)}">${l.length ? l.map((it) => card(it, tagOf(it))).join('') : `<span class="muted">${tr('tr.nothing')}</span>`}</div></div>`;
+    const getTag = (it: TradeItem) => (haveOf(it.cardId) ? `<em>✓ ${tr('tr.haveIt')}</em>` : wishedOn('get', it.cardId) ? `<em class="w">♥ ${tr('tr.inYourWishes')}</em>` : `<em>${tr('tr.newOne')}</em>`);
+    const giveTag = (it: TradeItem) => (lasts.includes(it) ? `<em class="l">${tr('tr.yourLast')}</em>` : `<em>${tr('tr.youHave', { n: haveOf(it.cardId) })}</em>`);
+    return `<div class="tx">${col(tr('tr.youGet'), getL, getTag)}<span class="fy-arrow" aria-hidden="true">⇄</span>${col(tr('tr.youGiveC'), giveL, giveTag)}</div>`;
+  }
+  /** « À ton avantage · 4★+3★ contre 4★ » */
+  const verdictHtml = (f: { cls: string; txt: string }, giveL: TradeItem[], getL: TradeItem[], at: number) =>
+    `<div class="tx-v"><b class="fair ${f.cls}">${esc(f.txt)}</b><small>${esc(starsSummary(getL))} ${tr('tr.against')} ${esc(starsSummary(giveL))} · ${expIn(at)}</small></div>`;
   /** Échange reçu en cours de confirmation / en cours d'envoi / dernière erreur — survivent aux redessins. */
   let confirmingTrade: string | null = null;
   const busyTrades = new Set<string>();
@@ -561,31 +676,38 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     for (const [id, sl] of sealing) if (!incoming.some((t) => t.id === id)) incoming.splice(Math.min(sl.at, incoming.length), 0, sl.t);
     // (V3, moins de texte) rien en attente : rien d'écrit, « Pour toi » suit directement
     pendingEl.innerHTML = '';
+    outEl.innerHTML = '';
+    q('.ex-out').hidden = !outgoing.length;
+    q('.ex-out-n').textContent = String(outgoing.length);
     const owned = mine();
     const row = (t: TradeView, dir: 'in' | 'out') => {
       const r = h('div', `trade ${dir}${countering?.id === t.id ? ' countering' : ''}`);
       r.dataset.tid = t.id;
-      const tag = t.counterOf ? '<span class="ctr-tag">contre-proposition</span>' : '';
+      const tag = t.counterOf ? `<span class="ctr-tag">${tr('tr.counterTag')}</span>` : '';
       const when = `<span class="when">${ago(t.createdAt)}</span>`;
       if (dir === 'in') {
         // vu de mon côté : je donne ce qu'il demande, je reçois ce qu'il offre — même jauge que dans le composeur (UX4-03)
         const f = fairness(t.requested, t.offered);
+        const sl = sealing.get(t.id);
+        // (échange scellé : la collection a déjà bougé, l'avertissement n'a plus de sens)
         const lasts = t.requested.filter((it) => {
           const have = owned.get(cardKey(it))?.count ?? 0;
-          return have > 0 && have <= it.count;
+          return !sl?.stamped && have > 0 && have <= it.count;
         });
-        const sl = sealing.get(t.id);
         const acts = sl?.stamped
           ? `<div class="act t-sealed"><span class="t-seal" role="status"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="in" cx="32" cy="32" r="23"/><path d="M21.5 33 l7.5 7.5 l14.5 -16"/></svg><span class="t-seal-t"><b>${tr('tr.sealed')}</b><small>${tr('tr.sealedBy', { name: esc(t.fromName) })}</small></span></span></div>`
           : t.quick
           ? `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost t-pick">${tr('tr.pickOther')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`
-          : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">${tr('tr.editResend')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
-        r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div><div class="its">${itemsHtml(t.offered, [], true)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, lasts)}</div>${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${gaugeHtml(t.requested, t.offered, f.cls === 'warn' ? 'warn' : f.cls === 'ok' ? 'ok' : '')}${f.txt ? `<div class="fair ${f.cls}">${esc(f.txt)}</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
-      } else r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tr('tr.toGive', { tag, when })}</div><div class="its">${itemsHtml(t.offered)}</div><div class="who">${tr('tr.against')}</div><div class="its">${itemsHtml(t.requested, [], true)}</div><div class="act"><span class="muted">${tr('tr.waiting')}</span>${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('pf.cancel')}</button></div>`;
+          : `<div class="act"><button class="linkish t-decline">${tr('tr.refuse')}</button><button class="btn-ghost ctr">${tr('tr.edit')}</button><button class="btn-primary t-accept">${tr('tr.accept')}</button></div>`;
+        r.innerHTML = `<div class="who"><b>${esc(t.fromName)}</b> ${t.quick ? tr('tr.asksYou') : tr('tr.offersYou')} ${tag} ${when}</div>${faceHtml(t.offered, t.requested, lasts)}${verdictHtml(f, t.requested, t.offered, t.createdAt)}${t.note ? `<div class="tnote">« ${esc(t.note)} »</div>` : ''}${lasts.length ? `<div class="fair warn">${tr('tr.lastCopy', { names: lasts.map((it) => esc(name(it.cardId))).join(', ') })}</div>` : ''}${tradeErr.get(t.id) ? `<div class="fair warn t-err" role="alert">${esc(tradeErr.get(t.id)!)}</div>` : ''}${confirmingTrade === t.id && !sl?.stamped ? `<div class="act t-confirm"><span class="cf-q">${tr('tr.confirmQ')}</span><button class="btn-ghost cf-no">${tr('pf.cancel')}</button><button class="btn-primary cf-ok">${tr('tr.yesTrade')}</button></div>` : acts}`;
+      } else {
+        const f = fairness(t.offered, t.requested);
+        r.innerHTML = `<div class="who">${tr('tr.toWho', { name: esc(t.toName) })} ${tag} ${when}</div>${faceHtml(t.requested, t.offered)}${verdictHtml(f, t.offered, t.requested, t.createdAt)}<div class="act">${t.quick ? '<button class="btn-ghost t-swap">' + tr('tr.change') + '</button>' : ''}<button class="btn-ghost cancel">${tr('tr.withdraw')}</button></div>`;
+      }
       // (05/12, Hugo) messages rapides : partent en message privé à l'autre joueur, sans quitter l'échange
       if (backend.chat && backend.state.user && !sealing.get(t.id)?.stamped) {
         const other = dir === 'in' ? { id: t.fromId, name: t.fromName } : { id: t.toId, name: t.toName };
-        const qm = h('div', 'tq-msgs', QUICK_MSGS().map((m, i) => `<button class="chip tq-m" data-i="${i}">${esc(m)}</button>`).join(''));
+        const qm = h('details', 'tq-msgs', `<summary>${tr('tr.quickMsg', { name: esc(other.name) })}</summary>` + QUICK_MSGS().map((m, i) => `<button class="chip tq-m" data-i="${i}">${esc(m)}</button>`).join(''));
         qm.addEventListener('click', async (e) => {
           const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.tq-m');
           if (!b || b.disabled) return;
@@ -755,7 +877,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       if (sealing.get(t.id)?.stamped) r.classList.add('sealed');
       // (accord envoyé, réponse du serveur pas encore là) : rien à toucher en attendant
       else if (sealing.has(t.id)) r.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
-      pendingEl.append(r);
+      (dir === 'in' ? pendingEl : outEl).append(r);
     };
     incoming.forEach((t) => row(t, 'in'));
     outgoing.forEach((t) => row(t, 'out'));
@@ -799,9 +921,9 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         const t = row.t;
         const out = t.fromId === me;
         r.className = `trade hist ${t.status}`;
-        r.innerHTML = `<div class="who"><span class="hx-k">${tr('tr.h.trade')}</span> <b>${esc(out ? t.toName : t.fromName)}</b> · <span class="st">${LABEL[t.status]}</span> ${when(row.at)}</div>
+        r.innerHTML = `<div class="who"><span class="hx-k">${tr('tr.h.trade')}</span> <b>${esc(out ? t.toName : t.fromName)}</b> · <span class="st">${t.expired ? tr('tr.st.expired') : LABEL[t.status]}</span> ${when(row.at)}</div>
         <div class="hist-row"><span class="hl">${out ? tr('tr.youGave') : tr('tr.theyGave')}</span><div class="its">${itemsHtml(t.offered)}</div></div>
-        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>${out && t.status === 'declined' && Date.now() - row.at < 7 * 86400_000 ? `<div class="act"><button class="btn-ghost t-retry">${tr('tr.retry')}</button></div>` : ''}`;
+        <div class="hist-row"><span class="hl">${tr('tr.h.against')}</span><div class="its">${itemsHtml(t.requested)}</div></div>${out && (t.status === 'declined' || t.expired) && Date.now() - row.at < 7 * 86400_000 ? `<div class="act"><button class="btn-ghost t-retry">${tr('tr.retry')}</button></div>` : ''}`;
         // (05/12, Hugo) refusé : « Proposer autre chose » rouvre la proposition déjà remplie, à modifier avant d'envoyer
         r.querySelector('.t-retry')?.addEventListener('click', () => void retryTrade(t));
       } else {
@@ -862,13 +984,39 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       })
       .finally(() => (wishBusy = false));
   }
+  /** (14/12) « Proposer en échange » depuis une carte : les joueurs qui la cherchent, en tête de la liste */
+  let wantedBy: Set<string> | null = null;
+  function findWanters() {
+    wantedBy = null;
+    const id = sessionStorage.getItem('bebou.tradeGive')?.split(',')[0]?.split(':')[0];
+    if (!id) return;
+    const who = new Set<string>();
+    wantedBy = who;
+    void backend.cardPanel(id).then(
+      (p) => {
+        if (wantedBy !== who) return;
+        p.wanters.forEach((w) => who.add(w.userId));
+        if (el.isConnected && !friend) renderFriends();
+      },
+      () => undefined,
+    );
+  }
+  const frQ = q<HTMLInputElement>('.fr-q');
+  frQ.addEventListener('input', () => renderFriends());
+  const foldN = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function renderFriends() {
     refreshWishN();
-    const fs = [...backend.state.friends].sort((a, b) => (wishN.get(b.id) ?? 0) - (wishN.get(a.id) ?? 0));
-    friendsEl.innerHTML = fs.length ? '' : `<div class="muted">${backend.state.mode === 'online' ? tr('tr.nobodyYet') : tr('tr.noFriend')}</div>`;
+    const qn = foldN(frQ.value.trim());
+    const wants = (f: Friend) => Number(wantedBy?.has(f.id) ?? false);
+    const all = backend.state.friends;
+    const fs = all.filter((f) => !qn || foldN(f.name).includes(qn)).sort((a, b) => wants(b) - wants(a) || (wishN.get(b.id) ?? 0) - (wishN.get(a.id) ?? 0) || Number(b.online) - Number(a.online));
+    frQ.hidden = all.length < 8;
+    friendsEl.innerHTML = fs.length ? '' : `<div class="muted">${all.length ? tr('tr.noPlayer') : backend.state.mode === 'online' ? tr('tr.nobodyYet') : tr('tr.noFriend')}</div>`;
     for (const f of fs) {
       const wn = wishN.get(f.id) ?? 0;
-      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `<span class="dot${f.online ? ' on' : ''}"></span><span class="fn">${esc(f.name)}</span>${wn ? `<span class="fw" title="${esc(tr('tr.hasWishesT', { n: wn }))}">♥ ${wn}</span>` : ''}${f.status ? `<span class="fs">${esc(f.status)}</span>` : ''}`);
+      const ava = f.avatarUrl ? `<img class="fa" alt="" loading="lazy" src="${esc(f.avatarUrl)}">` : `<span class="fa">${esc(f.name.slice(0, 1))}</span>`;
+      const sub = wants(f) ? `<span class="fs w">♥ ${tr('tr.seeksCard')}</span>` : wn ? `<span class="fs w">♥ ${tr('tr.hasWishesT', { n: wn })}</span>` : f.status ? `<span class="fs">${esc(f.status)}</span>` : '';
+      const b = h('button', `friend${friend?.id === f.id ? ' on' : ''}`, `${ava}<span class="fn">${esc(f.name)}</span><span class="dot${f.online ? ' on' : ''}"></span>${sub}`);
       b.addEventListener('click', () => void pick(f));
       friendsEl.append(b);
     }
@@ -876,7 +1024,6 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
 
   // ── ACHETER : une recherche montre aussi les cartes du CATALOGUE qui correspondent (en vente ou non), en petite
   // rangée de cartes (toucher = « chez les joueurs » : qui l'a, la vend, la veut — views/cardPanel.ts)
-  let pendingGet: string | null = null;
   function renderFind(v: string) {
     if (!v) return void findRes.replaceChildren();
     const have = new Map(backend.state.collection.map((c) => [c.cardId, c.count]));
@@ -905,15 +1052,15 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     }
     if (zone !== 'compose') setZone('compose');
     renderFriends();
-    placeholder.hidden = true;
     work.hidden = false;
     tray.hidden = false;
-    el.classList.add('composing');
+    composing(true);
     if (phone()) pushLayer(composerBack);
     setTrayOpen(false);
     if (changed && !keep) setSide('get', false);
     if (phone()) el.scrollTo({ top: 0 });
     q('.fname').textContent = f.name;
+    q('.wh-n').textContent = '';
     syncCounterUi();
     // (v3.0.23, capture de Hugo) l'ami précédent ne reste JAMAIS à l'écran pendant le chargement : avant, ses cartes
     // revenaient sous les 5 cases d'attente au défilement (`growMore` relisait l'ancienne liste), avec son nom dans le
@@ -921,6 +1068,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     if (changed) {
       theirs = [];
       theirWish = new Set();
+      theirFams = [];
       matchesEl.hidden = true;
       matchList.replaceChildren();
       q('.t-get').textContent = q('.t-give').textContent = '';
@@ -929,43 +1077,45 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     lists.give = [];
     shown.get = shown.give = 0;
     gGet.innerHTML = gGive.innerHTML = '<div class="tile mini skel"></div>'.repeat(5);
-    // « Proposer en échange » depuis la fiche d'une carte (collection) : elle est déjà dans « Je donne »
-    const pre = sessionStorage.getItem('bebou.tradeGive');
-    if (pre && !keep) {
-      sessionStorage.removeItem('bebou.tradeGive');
-      const [cardId, r] = pre.split(':');
-      const c = backend.state.collection.find((x) => x.cardId === cardId && x.rarity === r);
-      if (c && freeCount(c) > 0) {
-        give.push({ cardId: c.cardId, rarity: c.rarity, count: 1 });
-        maxOf.set(`give:${cardKey(c)}`, freeCount(c));
-        setSide('give', false);
-      }
-    }
-    // (v1.0.9) « Chercher un propriétaire » → « Échanger » : sa carte est déjà dans « Je demande »
-    const preGet = keep ? null : (pendingGet ?? sessionStorage.getItem('bebou.tradeGet'));
-    pendingGet = null;
+    // cartes déjà choisies ailleurs (carte, profil, chat, « Pour toi ») : une ou plusieurs, « id:rareté » (cardPanel.ts openComposer)
+    const parse = (v: string | null) => (v ?? '').split(',').filter(Boolean).map((x) => ({ cardId: x.slice(0, x.lastIndexOf(':')), rarity: x.slice(x.lastIndexOf(':') + 1) as RarityId }));
+    const preGive = keep ? [] : parse(sessionStorage.getItem('bebou.tradeGive'));
+    const preGet = keep ? [] : parse(sessionStorage.getItem('bebou.tradeGet'));
+    sessionStorage.removeItem('bebou.tradeGive');
     sessionStorage.removeItem('bebou.tradeGet');
+    for (const p of preGive) {
+      const c = backend.state.collection.find((x) => cardKey(x) === cardKey(p));
+      if (!c || freeCount(c) <= 0 || give.some((x) => cardKey(x) === cardKey(c))) continue;
+      give.push({ cardId: c.cardId, rarity: c.rarity, count: 1 });
+      maxOf.set(`give:${cardKey(c)}`, freeCount(c));
+    }
     const my = ++loading;
     try {
-      const [coll, wish] = await Promise.all([backend.friendCollection(f.id), backend.friendWishlist(f.id).catch(() => [] as string[])]);
+      const [coll, wish] = await Promise.all([backend.friendCollection(f.id), backend.friendWishes(f.id).catch(() => ({ cards: [] as string[], fams: [] as string[] }))]);
+      if (my !== loading) return;
       theirs = coll.filter((c) => catalogEntry(c.cardId));
-      theirWish = new Set(wish);
+      theirWish = new Set(wish.cards);
+      theirFams = wish.fams;
     } catch (e) {
+      if (my !== loading) return;
       toast(errMsg(e), 'err');
       theirs = [];
       theirWish = new Set();
+      theirFams = [];
     }
-    if (my !== loading) return;
-    if (preGet) {
-      const [cid, rr] = preGet.split(':');
-      const c = theirs.find((x) => x.cardId === cid && x.rarity === rr);
-      if (c) {
-        if (!get.some((x) => cardKey(x) === cardKey(c))) get.push({ cardId: c.cardId, rarity: c.rarity, count: 1 });
-        maxOf.set(`get:${cardKey(c)}`, c.count);
-        setSide('give', false);
-        toast(tr('tr.inProposal', { card: name(c.cardId) }), 'info');
-      } else toast(tr('tr.noLonger', { name: f.name, card: name(cid) }), 'info');
+    const gone: string[] = [];
+    for (const p of preGet) {
+      const c = theirs.find((x) => cardKey(x) === cardKey(p));
+      if (!c) {
+        gone.push(name(p.cardId));
+        continue;
+      }
+      if (!get.some((x) => cardKey(x) === cardKey(c))) get.push({ cardId: c.cardId, rarity: c.rarity, count: 1 });
+      maxOf.set(`get:${cardKey(c)}`, c.count);
     }
+    if (gone.length) toast(tr('tr.noLonger', { name: f.name, card: gone.join(', ') }), 'info');
+    // la carte voulue est déjà là, rien encore en face : on passe à ce que je donne
+    if (get.length && !give.length && preGet.length) setSide('give', false);
     renderMatches();
     renderPicks('get');
     renderPicks('give');
@@ -1015,7 +1165,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     q('.counter-tag').hidden = !on;
     counterCancel.hidden = !on;
     q('.tray-t').textContent = on ? tr('tr.counterTo', { name: countering!.fromName }) : tr('tr.proposal');
-    sendBtn.textContent = on ? tr('tr.resend') : tr('tr.propose');
+    syncSend();
   }
   counterCancel.addEventListener('click', (e) => {
     if (!confirmTap(e.currentTarget as HTMLElement, tr('tr.dropCounterQ'))) return;
@@ -1027,45 +1177,79 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     renderPending();
   });
 
-  /** Matchs parfaits : ses doublons qui me manquent ↔ mes doublons qui lui manquent, même étoile, prêts en 1 clic. */
+  /**
+   * « Vous y gagnez tous les deux » : même étoile, une carte différente à chaque paire. Les ENVIES d'abord (14/12, Hugo) :
+   * d'un côté mes envies (son doublon, puis son seul exemplaire), puis ses doublons qui me manquent ; de l'autre ses envies
+   * que j'ai en double, puis mes doublons qui lui manquent. Toucher une paire l'ajoute à la proposition (ou l'en retire).
+   */
+  type Cand = { c: PlayerCard; w: boolean };
+  type Pair = { get: Cand; give: Cand };
+  let syncMatches: () => void = () => undefined;
   function renderMatches() {
-    const m = mine();
-    const t = new Map(theirs.map((c) => [cardKey(c), c]));
-    const ids = new Set([...m.values()].map((c) => c.cardId));
-    const hisDups = theirs.filter((c) => c.count >= 2 && !ids.has(c.cardId) && c.rarity !== 'secret');
-    const myDups = [...m.values()].filter((c) => freeCount(c) >= 2 && !t.has(cardKey(c)) && c.rarity !== 'secret');
-    const pairs: Array<{ get: PlayerCard; give: PlayerCard }> = [];
+    const st = backend.state;
+    const ids = new Set(st.collection.filter((c) => c.count > 0).map((c) => c.cardId));
+    const theirIds = new Set(theirs.map((c) => c.cardId));
+    const guard = { protected: st.tradeProtected, wishlist: st.wishlist };
+    const locked = lockedCards(st);
+    const gets: Cand[] = theirs.filter((c) => c.rarity !== 'secret' && !ids.has(c.cardId)).map((c) => ({ c, w: wishedOn('get', c.cardId) })).filter((x) => x.w || x.c.count >= 2);
+    const gives: Cand[] = st.collection.filter((c) => !theirIds.has(c.cardId) && catalogEntry(c.cardId) && proposable(c, locked.get(cardKey(c)) ?? 0, guard) > 0).map((c) => ({ c, w: theyWantIt(c.cardId) }));
+    const rank = (a: Cand, b: Cand) => Number(b.w) - Number(a.w) || Number(b.c.count >= 2) - Number(a.c.count >= 2) || b.c.count - a.c.count;
+    const wins = (p: Pair) => Number(p.get.w) * 2 + Number(p.give.w);
+    const all: Pair[] = [];
     for (const r of [...STARS].reverse()) {
-      const a = hisDups.filter((c) => c.rarity === r);
-      const b = myDups.filter((c) => c.rarity === r);
-      // en priorité ce que chacun cherche (envies)
-      a.sort((x, y) => Number(backend.state.wishlist.includes(y.cardId)) - Number(backend.state.wishlist.includes(x.cardId)));
-      b.sort((x, y) => Number(theirWish.has(y.cardId)) - Number(theirWish.has(x.cardId)));
-      for (let i = 0; i < Math.min(a.length, b.length) && pairs.length < 6; i++) pairs.push({ get: a[i], give: b[i] });
+      const a = gets.filter((x) => x.c.rarity === r).sort(rank);
+      const b = gives.filter((x) => x.c.rarity === r).sort(rank);
+      for (let i = 0; i < Math.min(a.length, b.length, 12); i++) all.push({ get: a[i], give: b[i] });
     }
+    const pairs = all.map((p, i) => ({ p, i })).sort((a, b) => wins(b.p) - wins(a.p) || a.i - b.i).slice(0, 10).map((x) => x.p);
+    const nGet = gets.filter((x) => x.w).length;
+    const nGive = st.collection.filter((c) => c.count > 0 && !theirIds.has(c.cardId) && theyWantIt(c.cardId)).length;
+    q('.wh-n').textContent = nGet || nGive ? tr('tr.wishSum', { a: nGet, b: nGive }) : '';
     matchesEl.hidden = !pairs.length;
     matchList.replaceChildren();
-    for (const p of pairs) {
-      const row = h('button', 'match');
-      const eg = catalogEntry(p.get.cardId)!, ev = catalogEntry(p.give.cardId)!;
-      row.innerHTML = `<span class="m-card" style="--rc:${rarity(p.get.rarity).hex}"><img alt="" loading="lazy" src="${thumbUrl(eg)}"><b>${esc(eg.name)}</b><i>${starsHtml(p.get.rarity)}</i>${backend.state.wishlist.includes(eg.id) ? '<em>' + tr('tr.youWant') + '</em>' : ''}</span>
-        <span class="m-arrow">⇄</span>
-        <span class="m-card" style="--rc:${rarity(p.give.rarity).hex}"><img alt="" loading="lazy" src="${thumbUrl(ev)}"><b>${esc(ev.name)}</b><i>${starsHtml(p.give.rarity)}</i>${theirWish.has(ev.id) ? '<em>' + tr('tr.heWants') + '</em>' : ''}</span>
-        <span class="m-go">${tr('tr.offer')}</span>`;
-      row.title = tr('tr.bothDup', { get: eg.name, give: ev.name });
-      row.addEventListener('click', () => {
-        get = [{ cardId: p.get.cardId, rarity: p.get.rarity, count: 1 }];
-        give = [{ cardId: p.give.cardId, rarity: p.give.rarity, count: 1 }];
-        maxOf.set(`get:${cardKey(p.get)}`, p.get.count);
-        maxOf.set(`give:${cardKey(p.give)}`, freeCount(p.give));
-        haptics.pulse(8);
-        shell.sfx.chime(2, 0.06);
-        renderTray();
-        setTrayOpen(true);
-        if (!phone()) tray.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const inIt = (l: TradeItem[], c: PlayerCard) => l.some((x) => cardKey(x) === cardKey(c));
+    const isIn = (p: Pair) => inIt(get, p.get.c) && inIt(give, p.give.c);
+    const put = (p: Pair) => {
+      for (const [sd, l, c, max] of [['get', get, p.get.c, p.get.c.count], ['give', give, p.give.c, freeCount(p.give.c)]] as const) {
+        if (inIt(l, c) || l.length >= 12) continue;
+        l.push({ cardId: c.cardId, rarity: c.rarity, count: 1 });
+        maxOf.set(`${sd}:${cardKey(c)}`, max);
+      }
+    };
+    const drop = (p: Pair) => {
+      get = get.filter((x) => cardKey(x) !== cardKey(p.get.c));
+      give = give.filter((x) => cardKey(x) !== cardKey(p.give.c));
+    };
+    const done = () => {
+      haptics.pulse(8);
+      shell.sfx.chime(2, 0.06);
+      renderTray();
+    };
+    const marks: Array<() => void> = [];
+    syncMatches = () => marks.forEach((f) => f());
+    // échange groupé : toutes les paires où au moins une envie est servie, d'un seul geste
+    const best = pairs.filter((p) => wins(p) > 0);
+    if (best.length > 1) {
+      const b = h('button', 'match m-all', `<b>${tr('tr.takeAll', { n: best.length })}</b><small>${tr('tr.takeAllD')}</small>`);
+      b.addEventListener('click', () => {
+        best.forEach(best.every(isIn) ? drop : put);
+        done();
       });
+      marks.push(() => b.classList.toggle('on', best.every(isIn)));
+      matchList.append(b);
+    }
+    for (const p of pairs) {
+      const row = h('button', 'match', `${miniHtml(p.get.c, p.get.w, true)}<span class="m-arrow" aria-hidden="true">⇄</span>${miniHtml(p.give.c, p.give.w, true)}<span class="m-n"><b>${esc(name(p.get.c.cardId))}</b><b>${esc(name(p.give.c.cardId))}</b></span>`);
+      row.title = tr('tr.pairT', { get: name(p.get.c.cardId), give: name(p.give.c.cardId) });
+      row.setAttribute('aria-label', row.title);
+      row.addEventListener('click', () => {
+        (isIn(p) ? drop : put)(p);
+        done();
+      });
+      marks.push(() => (row.classList.toggle('on', isIn(p)), row.setAttribute('aria-pressed', String(isIn(p)))));
       matchList.append(row);
     }
+    syncMatches();
   }
 
   function renderPicks(sd: Side) {
@@ -1075,9 +1259,6 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     // pertinentes d'abord pendant une recherche
     const cq = cardQuery(f.q);
     const rel = (c: PlayerCard) => (f.q ? cq.score(catalogEntry(c.cardId)!) : 0);
-    // (v3.0.23) les envies du côté affiché passent devant (sauf pendant une recherche : la pertinence d'abord)
-    const wished = (c: PlayerCard) => (f.q ? 0 : Number(wishedOn(sd, c.cardId)));
-    const sort = (a: PlayerCard, b: PlayerCard) => rel(a) - rel(b) || wished(b) - wished(a) || RANK[b.rarity] - RANK[a.rarity] || (catalogEntry(a.cardId)?.num ?? 0) - (catalogEntry(b.cardId)?.num ?? 0);
     const match = (c: PlayerCard) => {
       const e = catalogEntry(c.cardId);
       if (!e) return false;
@@ -1089,29 +1270,35 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     // une recherche passe outre « doublons » (on cherche UNE carte précise, UX4-11) — (v3.0.12) plus « qui me manquent » :
     // chercher « pokemon » montrait, case cochée, des cartes déjà possédées. Rien de trouvé : « tout voir » est là.
     const dupsOn = f.dups && !f.q, missOn = f.onlyMissing, wishOn = f.wish;
-    const ids = new Set([...m.values()].map((c) => c.cardId));
-    const theirIds = new Set(theirs.map((c) => c.cardId));
-    const wishOk = (c: PlayerCard) => !wishOn || wishedOn(sd, c.cardId);
-    const list =
-      sd === 'get'
-        ? theirs.filter((c) => (!missOn || !ids.has(c.cardId)) && (!dupsOn || c.count >= 2) && wishOk(c) && match(c)).sort(sort)
-        : [...m.values()].filter((c) => (!missOn || !theirIds.has(c.cardId)) && (!dupsOn || c.count >= 2) && wishOk(c) && match(c)).sort((a, b) => Number(freeCount(b) > 0) - Number(freeCount(a) > 0) || sort(a, b));
+    const has = new Set((sd === 'get' ? [...m.values()] : theirs).map((c) => c.cardId));
+    // (14/12, Hugo) SECTIONS, les envies d'abord : 0 envie qui manque · 1 doublon qui manque · 2 autre carte qui manque ·
+    // 3 déjà possédée. Une envie passe outre « doublons » : un seul exemplaire compte aussi (la tuile le dit).
+    const secOf = (c: PlayerCard) => (has.has(c.cardId) ? 3 : wishedOn(sd, c.cardId) ? 0 : c.count >= 2 ? 1 : 2);
+    const keep = (c: PlayerCard, k: number) => match(c) && (k === 0 || (!wishOn && (!missOn || k < 3) && (!dupsOn || c.count >= 2)));
+    const rows = (sd === 'get' ? theirs : [...m.values()]).map((c) => ({ c, k: secOf(c) })).filter((x) => keep(x.c, x.k));
+    const busy = (c: PlayerCard) => Number(sd === 'give' && freeCount(c) <= 0);
+    const locks = new Map(rows.map((x) => [x.c, busy(x.c)]));
+    rows.sort((a, b) => (f.q ? rel(a.c) - rel(b.c) : a.k - b.k) || locks.get(a.c)! - locks.get(b.c)! || RANK[b.c.rarity] - RANK[a.c.rarity] || (catalogEntry(a.c.cardId)?.num ?? 0) - (catalogEntry(b.c.cardId)?.num ?? 0));
+    const list = rows.map((x) => x.c);
+    secs[sd].clear();
+    if (!f.q) {
+      const LBL = sd === 'get' ? (['tr.sg0', 'tr.sg1', 'tr.sg2', 'tr.sg3'] as const) : (['tr.sv0', 'tr.sv1', 'tr.sv2', 'tr.sv3'] as const);
+      const n = [0, 0, 0, 0];
+      for (const x of rows) n[x.k]++;
+      rows.forEach((x, i) => {
+        if (!i || rows[i - 1].k !== x.k) secs[sd].set(i, `${tr(LBL[x.k])} <small>${n[x.k]}</small>`);
+      });
+    }
     const fname = friend?.name ?? tr('tr.yourFriend');
-    // le titre dit TOUS les filtres actifs, avec « tout afficher » toujours là
-    const titleOf = () => {
-      const base = sd === 'get' ? `${dupsOn ? tr('tr.theirDupsC') : tr('tr.cardsOf', { name: fname })}${missOn ? tr('tr.youMiss') : ''}${wishOn ? tr('tr.inMyWishes') : ''}` : `${dupsOn ? tr('tr.yourDups') : tr('tr.yourCards')}${missOn ? tr('tr.theyMissS') : ''}${wishOn ? tr('tr.inTheirWishesS') : ''}`;
-      return `${esc(base)} <small>${tr('tr.tapHint', { what: sd === 'get' ? tr('tr.toAsk') : tr('tr.toGive2') })}</small>${dupsOn || missOn || wishOn ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
-    };
     const tEl = q(sd === 'get' ? '.t-get' : '.t-give');
-    tEl.innerHTML = titleOf();
+    tEl.innerHTML = `${esc(sd === 'get' ? tr('tr.cardsOf', { name: fname }) : tr('tr.yourCards'))} <small>${list.length}</small>${dupsOn || missOn || wishOn ? ' <button class="linkish tr-all">' + tr('tr.showAll') + '</button>' : ''}`;
     tEl.querySelector('.tr-all')?.addEventListener('click', () => {
       f.onlyMissing = false;
       f.dups = false;
       f.wish = false;
-      syncFilterUi();
+      syncFilterUi(sd);
       renderPicks(sd);
     });
-    q(sd === 'get' ? '.n-get' : '.n-give').textContent = String(list.length);
     const grid = gridOf(sd);
     lists[sd] = list;
     shown[sd] = 0;
@@ -1123,7 +1310,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
         f.onlyMissing = false;
         f.dups = false;
         f.wish = false;
-        syncFilterUi();
+        syncFilterUi(sd);
         renderPicks(sd);
       });
       return;
@@ -1272,13 +1459,14 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     bal.set({ vg: value(give), vr: value(get), give: tiersOf(give), get: tiersOf(get), balanced: f.cls === 'ok' && give.length > 0 && get.length > 0 }, kick);
   }
   /** la carte se pose sur son plateau : coup feutré, à gauche (je donne) ou à droite (je reçois), plus plein pour une grosse étoile */
-  const landSound = (sd: Side, tier: number) => shell.sfx.thump(0.2 + tier * 0.03, 52, sd === 'give' ? -0.35 : 0.35, 'feedback');
+  const landSound = (sd: Side, tier: number) => shell.sfx.thump(0.2 + tier * 0.03, 52, sd === 'give' ? 0.35 : -0.35, 'feedback');
   /**
    * Vol d'une carte de la grille de sélection jusqu'à son plateau (grande balance si le volet est ouvert, sinon la
    * petite de la barre) : une copie de la tuile, transform seul, en arc léger. Faux si rien à l'écran (on pose direct).
    */
   function flyToPan(tile: HTMLElement, sd: Side, tier: number): boolean {
-    const target = bal.pan(sd);
+    // (téléphone : les vignettes de la barre ; ordinateur : le plateau de la balance)
+    const target = bal.pan(sd) ?? traySum.querySelectorAll('.tb-c')[sd === 'get' ? 0 : 1] ?? traySum;
     if (!target || !tile.isConnected) return false;
     const a = tile.getBoundingClientRect();
     const b = target.getBoundingClientRect();
@@ -1337,14 +1525,27 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     bal.el.classList.toggle('warn', f.cls === 'warn');
     syncBalance(kick);
     const unchanged = !!orig && sameItems(orig.give, give) && sameItems(orig.get, get);
-    sendBtn.disabled = sending || !friend || (!give.length && !get.length) || unchanged;
-    if (countering) sendBtn.textContent = unchanged ? tr('tr.noChange') : tr('tr.resend');
+    sendState = { blocked: !friend || (!give.length && !get.length) || unchanged, unchanged };
     const n = (l: TradeItem[]) => l.reduce((a, it) => a + it.count, 0);
     const ng = n(get), nd = n(give);
-    traySum.innerHTML = !ng && !nd ? '<span class="muted">' + tr('tr.trayHint') + '</span>' : `${tr('tr.trayGot', { n: ng })} · ${tr('tr.trayGave', { n: nd })}${f.txt ? ` <span class="fair ${f.cls}">· ${esc(f.txt.replace(/\.$/, ''))}</span>` : ''}${lasts.length ? ` <span class="fair warn">· ${tr('tr.lastCopyW')}</span>` : ''}`;
-    q('.p-get').textContent = ng ? `${ng} choisie${ng > 1 ? 's' : ''}` : '';
-    q('.p-give').textContent = nd ? `${nd} choisie${nd > 1 ? 's' : ''}` : '';
+    /** les cartes choisies, en vignettes : d'un coup d'œil, sans ouvrir le volet */
+    const strip = (l: TradeItem[]) =>
+      `<span class="tb-c">${l.length ? l.slice(0, 3).map((it) => `<img alt="" style="--rc:${rarity(it.rarity).hex}" src="${thumbUrl(catalogEntry(it.cardId)!)}">`).join('') : '<i></i>'}${l.length > 3 ? `<b>+${l.length - 3}</b>` : ''}</span>`;
+    traySum.innerHTML = !ng && !nd ? '<span class="muted">' + tr('tr.trayHint') + '</span>' : `<span class="tb-cs">${strip(get)}<span aria-hidden="true">⇄</span>${strip(give)}</span><span class="fair ${lasts.length ? 'warn' : f.cls}">${lasts.length ? tr('tr.lastCopyW') : esc(f.txt)}</span>`;
+    q('.p-get').textContent = ng ? String(ng) : '';
+    q('.p-give').textContent = nd ? String(nd) : '';
+    syncMatches();
+    syncSend();
   }
+  let sendState = { blocked: true, unchanged: false };
+  /** téléphone, étape « je veux » : le bouton mène à « je donne » ; sinon il envoie */
+  const isNext = () => phone() && side === 'get' && !countering;
+  function syncSend() {
+    const next = isNext();
+    sendBtn.disabled = sending || (!next && sendState.blocked);
+    if (!sending) sendBtn.textContent = next ? tr('tr.next') : countering ? (sendState.unchanged ? tr('tr.noChange') : phone() ? tr('tr.resendS') : tr('tr.resend')) : phone() ? tr('tr.offer') : tr('tr.propose');
+  }
+  matchMedia('(max-width: 860px)').addEventListener('change', () => (syncSend(), growMore()));
   const sameItems = (a: TradeItem[], b: TradeItem[]) => a.length === b.length && a.every((x) => b.some((y) => cardKey(y) === cardKey(x) && y.count === x.count));
 
   function markPicks() {
@@ -1352,6 +1553,8 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       for (const t of grid.querySelectorAll<HTMLElement>('.tile')) {
         const it = list.find((x) => x.cardId === t.dataset.card && x.rarity === t.dataset.rarity);
         t.classList.toggle('picked', !!it);
+        const plus = t.querySelector('.tr-plus');
+        if (plus) plus.textContent = it ? '✓' : '+';
         let b = t.querySelector<HTMLElement>('.badge');
         if (it && !b) t.append((b = h('span', 'badge')));
         if (b) {
@@ -1365,6 +1568,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
   /** envoi en cours : renderTray (un « + » touché pendant l'attente) ne réactive pas le bouton (UX4-01) */
   let sending = false;
   sendBtn.addEventListener('click', async () => {
+    if (isNext()) return setSide('give');
     if (!friend || sending) return;
     sending = true;
     sendBtn.disabled = true;
@@ -1382,9 +1586,11 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       note.value = '';
       setTrayOpen(false);
       syncCounterUi();
-      renderTray();
-      renderPicks('give'); // les cartes engagées passent en 🔒
       void loadHistory();
+      // envoyée : retour à l'accueil des échanges, où elle est dans « Envoyés »
+      sending = false;
+      setPart('mine');
+      setZone('echanges');
     } catch (e) {
       toast(errMsg(e), 'err');
     } finally {
@@ -1408,7 +1614,7 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
     viewerUi.hidden = false;
     vInfo.className = `v-info r-${c.rarity}`;
     vInfo.style.setProperty('--ra', rr.accentHex);
-    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? c.cardId)}</div><div class="ci-meta">${starsHtml(c.rarity)}</div><div class="ci-sub">${sd === 'get' ? tr('tr.theyHave', { name: esc(friend?.name ?? ''), n: c.count }) : tr('tr.youHaveN', { n: c.count, busy: free < c.count ? tr('tr.engaged', { n: c.count - free }) : '' })}${sd === 'get' ? ` · ${haveOf(c.cardId) ? `✓ ${tr('tr.haveIt')}` : tr('tr.notYet')}` : ''}${sd === 'give' && theirWish.has(c.cardId) ? tr('tr.heWantsDot') : ''}</div>`;
+    vInfo.innerHTML = `<div class="ci-name">${esc(e?.name ?? c.cardId)}</div><div class="ci-meta">${starsHtml(c.rarity)}</div><div class="ci-sub">${sd === 'get' ? tr('tr.theyHave', { name: esc(friend?.name ?? ''), n: c.count }) : tr('tr.youHaveN', { n: c.count, busy: free < c.count ? tr('tr.engaged', { n: c.count - free }) : '' })}${sd === 'get' ? ` · ${haveOf(c.cardId) ? `✓ ${tr('tr.haveIt')}` : tr('tr.notYet')}` : ''}${sd === 'give' && theyWantIt(c.cardId) ? tr('tr.heWantsDot') : ''}</div>`;
     const inList = (sd === 'get' ? get : give).some((x) => cardKey(x) === cardKey(c));
     vActions.innerHTML = `<button class="va va-add${inList ? ' on' : ''}">${inList ? tr('tr.inOfferRemove') : sd === 'get' ? tr('tr.askThis') : tr('tr.giveThis')}</button>`;
     vActions.append(...replayButton(c.cardId), moreButton(c.cardId, c.rarity, () => ({ facts: [], acts: [reportAct(backend, c.cardId, 'echanges/carte')] })));
@@ -1504,7 +1710,10 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
       const want = sessionStorage.getItem('bebou.tradeWith');
       sessionStorage.removeItem('bebou.tradeWith');
       sessionStorage.removeItem('bebou.boardGive'); // (ancien « Proposer sur le tableau » : le tableau est retiré)
-      const toCompose = sub === 'composer' || sub === 'ami' || !!want || !!sessionStorage.getItem('bebou.tradeGive') || !!friend;
+      // (14/12) une carte choisie ailleurs, sans joueur : on repart de « avec qui », pas du brouillon laissé avec un autre
+      const fromCard = !want && !!sessionStorage.getItem('bebou.tradeGive');
+      if (fromCard && friend) leaveFriend();
+      const toCompose = sub === 'composer' || sub === 'ami' || !!want || fromCard || !!friend;
       let last: string | null = null;
       try {
         last = sessionStorage.getItem('bebou.exZone');
@@ -1522,14 +1731,17 @@ export function createTradesView(backend: GameBackend, shell: Shell, getViewer: 
             : last === 'acheter' || last === 'vendre' || last === 'echanges' || last === 'activite'
               ? last
               : 'acheter';
+      if (z === 'echanges') setPart(sub === 'tableau' ? 'board' : 'mine');
       setZone(z);
       if (z !== 'compose') return;
+      if (!want && !friend) findWanters();
       const wanted = want ? backend.state.friends.find((f) => f.id === want) : undefined;
       if (wanted) void pick(wanted);
       else if (friend) void pick(backend.state.friends.find((f) => f.id === friend!.id) ?? friend, true);
       else if (sessionStorage.getItem('bebou.tradeGive')) toast(tr('tr.pickPlayer'), 'info');
     },
     leave() {
+      document.body.classList.remove('trading');
       if (open) closeViewer();
       setTrayOpen(false);
       board.leave();

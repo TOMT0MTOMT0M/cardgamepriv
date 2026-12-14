@@ -3,8 +3,8 @@ import '../../core/i18n/fr/game.views.forYou'; // (textes de ce module, version 
 import { collectionSig, type GameBackend } from '../backend';
 import { catalogEntry } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
-import type { Deal, DealCard, ForYou } from '../../core/deals';
-import { errMsg, esc, h, navigate, popLayer, pushLayer, starsHtml, thumbUrl } from '../ui';
+import { groupDeals, type Deal, type DealCard, type DealGroup, type ForYou, type TheyWant } from '../../core/deals';
+import { busyButton, errMsg, esc, h, navigate, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
 import { askFor, chooseGet, invalidatePanel, openComposer } from './cardPanel';
 import '../echanges.css';
 
@@ -13,6 +13,8 @@ import '../echanges.css';
  * (convex/deals.ts `forYou` : mes envies × les doublons proposables de tous, même étoile). Chaque échange : « tu reçois
  * [sa carte] ⇄ tu donnes [ton doublon] » (contrepartie choisie automatiquement, « changer » pour une autre) et UN bouton
  * « Demander ». Dessous, « ils cherchent tes doublons » (Proposer : le serveur choisit ce que tu reçois).
+ * (14/12, Hugo) ÉCHANGE GROUPÉ : les échanges prêts avec un même joueur sont réunis (core/deals.ts `groupDeals`) en une
+ * seule proposition, modifiable dans le composeur. Au téléphone, une rangée à faire glisser.
  * Coût : une requête ponctuelle (pas d'abonnement), refaite au plus toutes les 90 s ou quand envies / collection changent.
  */
 export interface ForYouView {
@@ -23,6 +25,8 @@ export interface ForYouView {
 }
 
 const STALE = 90_000;
+/** vignettes montrées par côté d'un échange groupé (le reste : « + N », tout est dans « Modifier ») */
+const MINI_MAX = 4;
 const nameOf = (id: string) => catalogEntry(id)?.name ?? id;
 const shortName = (n: string) => n.replace(/ \(robot\)$/, '');
 const ago = (t: number) => {
@@ -35,6 +39,13 @@ export function cardChip(c: DealCard, label: string, extra = '') {
   const e = catalogEntry(c.cardId);
   const rr = rarity(c.rarity);
   return `<span class="fy-card" style="--rc:${rr.hex}"><span class="fy-k">${label}</span>${e && !rr.secret ? `<img alt="" loading="lazy" decoding="async" data-zoom="${esc(`${c.cardId}|${c.rarity}`)}" src="${thumbUrl(e)}">` : '<span class="fy-q">?</span>'}<b>${esc(nameOf(c.cardId))}</b><i>${starsHtml(c.rarity)}</i>${extra}</span>`;
+}
+
+/** Petite vignette d'un échange à plusieurs cartes (toucher = en grand) ; ♥ : envie de celui qui la reçoit. */
+export function miniHtml(c: DealCard, wished: boolean, bare = false) {
+  const e = catalogEntry(c.cardId);
+  const rr = rarity(c.rarity);
+  return `<span class="fy-mini" style="--rc:${rr.hex}" title="${esc(nameOf(c.cardId))}">${e && !rr.secret ? `<img alt="${esc(nameOf(c.cardId))}" loading="lazy" decoding="async" data-zoom="${esc(`${c.cardId}|${c.rarity}`)}" src="${thumbUrl(e)}">` : '<span class="fy-q">?</span>'}${wished ? '<em aria-hidden="true">♥</em>' : ''}${bare ? '' : `<b>${esc(nameOf(c.cardId))}</b>`}</span>`;
 }
 
 /**
@@ -174,7 +185,7 @@ export function pickCardSheet(o: { title: string; sub: string; load: () => Promi
 export function createForYou(backend: GameBackend, o: { chime(): void; search(): void }): ForYouView {
   const el = h('section', 'fy');
   el.innerHTML = `
-    <div class="fy-head"><p class="fy-intro">${tr('fy.intro')}</p><button class="btn-ghost fy-refresh" aria-label="${tr('fy.refreshA')}">${tr('fy.refresh')}</button></div>
+    <div class="fy-head"><h3 class="fy-h">${tr('fy.title')} <small class="fy-n"></small></h3><button class="btn-ghost fy-refresh" aria-label="${tr('fy.refreshA')}">${tr('fy.refresh')}</button></div>
     <div class="fy-deals" aria-live="polite"></div>
     <div class="fy-want" hidden><h3 class="fy-h">${tr('fy.theyWant')} <small class="fy-want-n"></small></h3><div class="fy-want-list"></div></div>
     <p class="fy-foot muted"></p>`;
@@ -264,11 +275,44 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
     return w;
   }
 
+  /** Plusieurs échanges prêts avec le même joueur : une seule proposition, cartes face à face. */
+  function groupEl(g: DealGroup) {
+    const w = h('article', `fy-deal fy-group${g.deals.some((d) => d.theyWish) ? ' perfect' : ''}`);
+    const n = g.deals.length, wins = g.deals.filter((d) => d.theyWish).length;
+    const gets = g.deals.map((d) => d.get), gives = g.deals.map((d) => d.give);
+    const side = (k: string, cards: DealCard[], wished: (i: number) => boolean) =>
+      `<div class="fy-side"><span class="fy-k">${k}</span><div class="fy-minis">${cards.slice(0, MINI_MAX).map((c, i) => miniHtml(c, wished(i))).join('')}</div>${cards.length > MINI_MAX ? `<small class="fy-plus">+ ${cards.length - MINI_MAX}</small>` : ''}</div>`;
+    const draw = () => {
+      const sent = g.deals.every((d) => done.has(dKey(d)));
+      w.classList.toggle('sent', sent);
+      w.innerHTML = `<div class="fy-who"><span class="dot${g.online ? ' on' : ''}" title="${g.online ? tr('fy.online') : tr('fy.offline')}"></span><b>${esc(shortName(g.name))}</b><span class="fy-dup">${wins ? tr('fy.groupBoth', { n, m: wins }) : tr('fy.groupMine', { n })}</span></div>
+        <div class="fy-swap">${side(tr('fy.youGet'), gets, () => true)}<span class="fy-arrow" aria-hidden="true">⇄</span>${side(tr('fy.youGive'), gives, (i) => g.deals[i].theyWish)}</div>
+        <div class="fy-act">${!sent ? `<button class="linkish fy-change">${tr('fy.edit')}</button>` : '<span></span>'}<button class="${sent ? 'btn-ghost' : 'btn-primary'} fy-ask"${sent ? ' disabled' : ''}>${sent ? tr('fy.asked') : tr('fy.askAll', { n })}</button></div>`;
+      w.querySelector('.fy-change')?.addEventListener('click', () => openComposer(g.userId, gets, gives));
+      w.querySelector('.fy-ask')?.addEventListener('click', async (e) => {
+        const one = (c: DealCard) => ({ cardId: c.cardId, rarity: c.rarity, count: 1 });
+        try {
+          await busyButton(e.currentTarget as HTMLElement, backend.proposeTrade(g.userId, gives.map(one), gets.map(one)));
+          for (const d of g.deals) done.add(dKey(d)), invalidatePanel(d.get.cardId);
+          toast(tr('fy.groupSent', { n, name: shortName(g.name) }), 'ok');
+          o.chime();
+        } catch (err) {
+          toast(errMsg(err), 'err');
+        }
+        draw();
+      });
+    };
+    draw();
+    return w;
+  }
+  const groups = () => (data ? groupDeals(data.deals) : []);
+
   function render() {
     if (!data) return;
     // (05/12) les échanges parfaits (chacun veut la carte de l'autre) d'abord, puis l'ordre du serveur
-    const deals = [...data.deals].sort((a, b) => Number(b.theyWish) - Number(a.theyWish));
-    dealsEl.replaceChildren(...deals.map(dealEl));
+    const deals = groups();
+    dealsEl.replaceChildren(...deals.map((g) => (g.deals.length > 1 ? groupEl(g) : dealEl(g.deals[0]))));
+    q('.fy-n').textContent = deals.length ? String(deals.length) : '';
     if (!deals.length) {
       const wishes = backend.state.wishlist.length;
       dealsEl.innerHTML = `<div class="fy-empty"><p>${
@@ -282,8 +326,18 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
     const want = data.theyWant;
     q('.fy-want').hidden = !want.length;
     q('.fy-want-n').textContent = want.length ? String(want.length) : '';
+    // (14/12) un joueur qui cherche plusieurs de mes doublons : une seule ligne, le composeur s'ouvre avec ces cartes
+    const byUser = new Map<string, TheyWant[]>();
+    for (const w of want) byUser.set(w.userId, [...(byUser.get(w.userId) ?? []), w]);
     q('.fy-want-list').replaceChildren(
-      ...want.map((w) => {
+      ...[...byUser.values()].map((ws) => {
+        const w = ws[0];
+        if (ws.length > 1) {
+          const r = h('div', 'fy-row');
+          r.innerHTML = `<span class="fy-minis fy-mini-row">${ws.slice(0, 4).map((x) => miniHtml(x.card, false, true)).join('')}</span><span class="fy-rw"><b>${esc(shortName(w.name))}</b><small><span class="dot${w.online ? ' on' : ''}"></span>${tr('fy.seeksN', { n: ws.length })}</small></span><button class="btn-ghost fy-offer">${tr('fy.offer')}</button>`;
+          r.querySelector('.fy-offer')!.addEventListener('click', () => openComposer(w.userId, undefined, ws.map((x) => x.card)));
+          return r;
+        }
         const sent = done.has(wKey(w));
         const r = h('div', `fy-row${sent ? ' sent' : ''}`);
         r.style.setProperty('--rc', rarity(w.card.rarity).hex);
@@ -309,7 +363,7 @@ export function createForYou(backend: GameBackend, o: { chime(): void; search():
       void load(force);
       if (data) render();
     },
-    count: () => (data ? data.deals.filter((d) => !done.has(dKey(d))).length : 0),
+    count: () => groups().filter((g) => !g.deals.every((d) => done.has(dKey(d)))).length,
   };
 }
 

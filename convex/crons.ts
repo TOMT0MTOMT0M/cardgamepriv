@@ -12,6 +12,8 @@ const crons = cronJobs();
 crons.interval('roulette : tirages 10 h et 20 h', { minutes: 5 }, internal.games.rouletteTick, {});
 // tableau d'offres (retours live 02) : annonces arrivées à 24 / 48 h → expirées, offres closes (la lecture filtre déjà)
 crons.interval('annonces : expiration', { minutes: 15 }, internal.listings.expireTick, {});
+// (14/12) propositions d'échange sans réponse depuis 7 jours → fermées (index : 0 document lu quand il n'y a rien)
+crons.hourly('echanges : expiration a 7 jours', { minuteUTC: 7 }, internal.trades.expireTick, {});
 
 // (v1.0.11) classement : lignes recalculées joueur par joueur (actifs toutes les 5 min, tout le monde toutes les 6 h) ;
 // le premier est marqué « Numéro un » (retours live 6, C15). Avant : une seule requête qui lisait toutes les

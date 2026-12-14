@@ -23,6 +23,7 @@ export const fr = {
   'cp.forSale': 'en vente dès',
   'cp.reqSent': 'Demande envoyée à {to} : {get} contre {give}. À suivre dans Marché › En cours.',
   'cp.reqSentWish': 'Demande envoyée à {to} : {get} contre {give}, une de ses envies ♥. À suivre dans Marché › En cours.', // (v2.1.38)
+  'cp.trade': '⇄ Échanger',
   'cp.openComposer': '{msg}. On ouvre le composeur.',
   'cp.chooseT': 'Quelle carte tu donnes ?',
   'cp.chooseSub': 'Contre {get}, à {to}. Ses envies en premier.',

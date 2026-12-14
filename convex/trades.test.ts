@@ -2,7 +2,8 @@
 /** Échanges directs (08/11) : proposer, accepter, refuser, contre-proposer, annuler. */
 import { convexTest } from 'convex-test';
 import { describe, expect, test } from 'vitest';
-import { api } from './_generated/api';
+import { api, internal } from './_generated/api';
+import { TRADE_TTL_MS } from '../src/core/deals';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
 import { CATALOG_CARDS } from './cardsCatalog';
@@ -51,5 +52,24 @@ describe('échanges directs', () => {
     expect(await t.mutation(api.trades.respond, { sessionToken: alice.token, tradeId: id2, accept: true })).toEqual({ status: 'accepted' });
     expect(await countOf(t, bob.token, A)).toBe(2);
     expect(await countOf(t, alice.token, C)).toBe(1);
+  });
+  test('(14/12) sans réponse depuis 7 jours : fermée, « expiré » dans l’historique, carte de nouveau libre', async () => {
+    const { t, alice, bob } = await setup();
+    await give(t, alice.userId, A, 1);
+    await give(t, bob.userId, B, 1);
+    const propose = () => t.mutation(api.trades.propose, { sessionToken: alice.token, toUserId: bob.userId, offered: [one(A)], requested: [one(B)] });
+    const id = await propose();
+    await expect(propose()).rejects.toThrow(); // (A est engagée)
+    expect(await t.mutation(internal.trades.expireTick, {})).toBe(0);
+    await t.run((ctx) => ctx.db.patch(id, { createdAt: Date.now() - TRADE_TTL_MS - 1000 }));
+    expect(await t.mutation(internal.trades.expireTick, {})).toBe(1);
+    await expect(t.mutation(api.trades.respond, { sessionToken: bob.token, tradeId: id, accept: true })).rejects.toThrow();
+    expect((await t.query(api.trades.history, { sessionToken: alice.token }))[0]).toMatchObject({ status: 'cancelled', expired: true });
+    await propose();
+  });
+  test('(14/12) toutes ses envies : la liste et les albums voulus', async () => {
+    const { t, bob } = await setup();
+    await t.run((ctx) => ctx.db.patch(bob.userId, { wishlist: [A], wishFams: ['s:pkm-kanto'] }));
+    expect(await t.query(api.trades.wishesOf, { userId: bob.userId })).toEqual({ cards: [A], fams: ['s:pkm-kanto'] });
   });
 });

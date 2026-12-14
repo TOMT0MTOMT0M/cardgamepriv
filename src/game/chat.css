@@ -82,10 +82,11 @@ body:has(.f-drawer-open) .chat { display: none; }
 .chat-sub { grid-column: 1 / -1; font: 400 11.5px var(--mono); letter-spacing: 0.03em; color: var(--ink-3); }
 .chat-sub.live::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 1px; background: #fff; }
 .chat-tools { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
-.chat-x, .chat-back, .chat-mute { flex: none; height: 32px; border: 1px solid var(--gm-line-2); border-radius: var(--r-ctl); background: none; transition: border-color var(--dur-rapide), background-color var(--dur-rapide), color var(--dur-rapide); }
+.chat-x, .chat-back, .chat-mute, .chat-trade { flex: none; height: 32px; border: 1px solid var(--gm-line-2); border-radius: var(--r-ctl); background: none; transition: border-color var(--dur-rapide), background-color var(--dur-rapide), color var(--dur-rapide); }
 .chat-x, .chat-back { width: 32px; display: grid; place-items: center; font: 400 14px/1 var(--mono); }
 .chat-mute { display: inline-flex; align-items: center; gap: 7px; padding: 0 9px; font: 500 9.5px var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
 /* voyant : plein = notifications actives, vide = sourdine */
+.chat-trade { padding: 0 10px; border-color: var(--ink-3); color: var(--ink); font: 600 11px var(--mono); letter-spacing: 0.06em; white-space: nowrap; }
 .chat-mute::before { content: ''; width: 6px; height: 6px; box-sizing: border-box; border: 1px solid currentColor; }
 .chat-mute.on { color: #fff; }
 .chat-mute.on::before { background: currentColor; }
@@ -296,7 +297,10 @@ body.chat-on .views > .view:not(.shop) { padding-bottom: calc(84px + env(safe-ar
   .chat-panel.kb { padding-bottom: 0; }
   .chat-head { padding: 12px 12px 10px; }
   .chat-title > b { font-size: 30px; }
-  .chat-x, .chat-back, .chat-mute { height: 40px; }
+  /* (14/12) conversation privée : les boutons sur la ligne du haut, le pseudo a toute la largeur */
+  .chat-head:has(.chat-trade:not([hidden])) .chat-tools { grid-row: 1; }
+  .chat-head:has(.chat-trade:not([hidden])) .chat-title { grid-column: 1 / -1; }
+  .chat-x, .chat-back, .chat-mute, .chat-trade { height: 40px; }
   .chat-x, .chat-back { width: 40px; }
   .chat .seg button { min-height: 38px; }
   .cm { padding-left: 12px; padding-right: 12px; }

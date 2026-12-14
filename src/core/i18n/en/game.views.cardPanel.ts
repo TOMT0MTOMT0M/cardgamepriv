@@ -24,6 +24,7 @@ export const en: PartOf<typeof fr> = {
   'cp.forSale': 'for sale from',
   'cp.reqSent': 'Request sent to {to}: {get} for {give}. Follow it in Market › Ongoing.',
   'cp.reqSentWish': 'Request sent to {to}: {get} for {give}, one of their wishes ♥. Follow it in Market › Ongoing.',
+  'cp.trade': '⇄ Trade',
   'cp.openComposer': '{msg}. Opening the trade builder.',
   'cp.chooseT': 'Which card do you give?',
   'cp.chooseSub': 'For {get}, to {to}. Their wishes come first.',
