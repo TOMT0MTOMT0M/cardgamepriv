@@ -1027,7 +1027,7 @@ function rendreTiroir() {
         : `<span>tirée par <b>${esc(d.player)}</b> ${ilya(d.at)}</span><span>n° ${d.mint}</span>${d.isNew ? '<span class="etiq gris">1re sortie</span>' : ''}`}</div></div>
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
-    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${image ? `<div class="cadre" id="cadre" data-fix="${esc(ligne?.id || '')}"><img id="cadre-img" src="${esc(image)}" alt="" draggable="false" referrerpolicy="no-referrer"></div><input type="range" id="cadre-zoom" min="1" max="3" step="0.02" value="1" aria-label="Zoom" style="width:100%">` : carteHtml('', d.stars)}<figcaption>${image ? 'Nouvelle : fais-la glisser pour la cadrer' : 'Nouvelle image'}</figcaption></figure></div>
+    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${image ? `<div class="cadre" id="cadre" data-fix="${esc(ligne?.id || '')}"><img id="cadre-img" src="${esc(image)}" alt="" draggable="false" referrerpolicy="no-referrer"></div><input type="range" id="cadre-zoom" min="1" max="3" step="0.02" value="1" aria-label="Zoom" style="width:100%"><small id="cadre-net"></small>` : carteHtml('', d.stars)}<figcaption>${image ? 'Nouvelle : fais-la glisser pour la cadrer' : 'Nouvelle image'}</figcaption></figure></div>
     ${ailleursHtml(d)}
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
     ${d.fix && !apercus[d.cardId] ? `<div class="valide"><span>✅ Prête : elle part quand tu cliques « 🚀 Mettre en ligne ».</span>${d.fix.id ? `<button class="bouton non" data-retirer="${esc(d.fix.id)}" data-id="${esc(d.cardId)}">Retirer cette image</button>` : ''}</div>` : ''}
@@ -1053,6 +1053,8 @@ function dessinerCadre() {
   const k = boite.clientWidth / cw;
   Object.assign(img.style, { width: `${w * k}px`, height: `${h * k}px`, left: `${-x * k}px`, top: `${-y * k}px` });
   cadre.k = k;
+  const net = $('cadre-net');
+  if (net) { net.textContent = cw < 350 ? `⚠ ${Math.round(cw)} px de large : elle sera floue` : `${Math.round(cw)} px de large`; net.className = cw < 350 ? 'echec' : 'sourd'; }
 }
 function brancherCadre(url, ligne) {
   const img = $('cadre-img');
