@@ -265,6 +265,11 @@
   .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .af-liste { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .af-l { text-align: left; white-space: normal; font-size: 13px; }
+  .pub { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pub[hidden] { display: none; }
+  #tiroir .cadre { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 768 / 1072; border: 2px solid var(--bleu); background: #fff; cursor: grab; touch-action: none; }
+  #tiroir .cadre:active { cursor: grabbing; }
+  #tiroir .cadre img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
   .at { display: grid; gap: 6px; align-content: start; }
   .at > button.tirage { width: 100%; }
   .at .carte.entier img { object-fit: contain; }
@@ -389,6 +394,8 @@
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
 
+    <div class="bloc pub" id="pub"><span id="pub-texte">Lecture…</span><button class="bouton oui gros" id="pub-bouton" data-publier="1" disabled>🚀 Mettre en ligne</button></div>
+
     <div class="apage vue" id="a-bot">
       <div class="bloc"><div class="statut" id="bot-statut">Lecture de la base des joueurs…</div></div>
       <div class="bloc" id="bot-direct-bloc" hidden>
@@ -396,7 +403,7 @@
         <div id="bot-direct"></div>
       </div>
       <div id="bot-decider-bloc" hidden>
-        <div class="titre">À toi de décider <small>il n'a rien publié : publie, refuse ou relance avec une consigne</small></div>
+        <div class="titre">À toi de décider <small>il n'a rien publié : prends son image, garde l'ancienne ou relance-le avec une consigne</small></div>
         <div class="fiches" id="bot-decider"></div>
       </div>
       <div id="bot-faites-bloc" hidden>
@@ -439,12 +446,11 @@
           <input class="champ" id="q-refaire" type="search" placeholder="Chercher une carte" aria-label="Chercher une carte">
           <span class="sourd" id="n-refaire" style="margin-left:auto"></span>
         </div>
-        <p class="sourd" style="margin:10px 0 0">Touche une carte pour mettre une nouvelle image (lien ou photo). Elle part toute seule au prochain patch, puis revient dans « À revoir ».</p>
+        <p class="sourd" style="margin:10px 0 0">Touche une carte pour mettre une nouvelle image (lien ou photo). Cadre-la en la faisant glisser, puis « 🚀 Mettre en ligne » en haut quand tu veux : tout part d'un coup chez les joueurs.</p>
       </div>
       <div class="bloc" id="attente-bloc">
-        <div class="titre">Nouvelles images qui attendent le prochain patch <small><button class="lien" style="width:auto;padding:0;display:inline" data-action="admin-images">relire</button></small></div>
+        <div class="titre">Nouvelles images prêtes à partir <small><button class="lien" style="width:auto;padding:0;display:inline" data-action="admin-images">relire</button></small></div>
         <div id="adm-images"><div class="vide">Lecture…</div></div>
-        <div class="gestes"><button class="bouton" data-action="admin-patch">Ouvrir une session PATCH qui les met en ligne</button></div>
       </div>
       <div id="l-refaire"><div class="vide">Lecture…</div></div>
     </div>
@@ -735,7 +741,7 @@ function carteHtml(src, stars, badges = '') {
 /** ne pas effacer ce que la personne est en train d'écrire (consigne, lien) quand la liste se met à jour */
 function poserSaufSaisie(id, html) {
   const el = $(id);
-  if ([...el.querySelectorAll('input')].some((i) => i === document.activeElement || (i.type !== 'file' && i.value))) return;
+  if ([...el.querySelectorAll('input')].some((i) => i === document.activeElement || (i.type !== 'file' && i.type !== 'range' && i.value))) return;
   poser(id, html);
 }
 async function agirR(id, arg) {
@@ -755,19 +761,22 @@ function etiquette(j) {
   return STAT[j.status] || [j.status, 'gris'];
 }
 const geste = (action, texte, cls, j) => `<button class="bouton ${cls}" data-bot="${action}" data-fix="${esc(j.fix?.id || '')}" data-job="${esc(j.id)}">${texte}</button>`;
+// (14/12, Hugo) « 👍 C'est bon » refusait l'image du bot sans le dire : ces fiches reviennent dans « À toi de décider »
+const ECARTEE = 'image déjà bonne (équipe)';
 function ficheBot(j, mode) {
   const [lib, coul] = etiquette(j);
-  const prop = j.fix?.state === 'proposee';
-  const apres = j.fix && j.fix.state !== 'annulee' ? j.fix.after : '';
+  const ecartee = j.status === 'gardee' && j.fix?.state === 'annulee' && j.fix.feedback === ECARTEE;
+  const prop = j.fix?.state === 'proposee' || ecartee;
+  const apres = j.fix && (prop || j.fix.state !== 'annulee') ? j.fix.after : '';
   const gestes = [];
-  if (mode === 'decider' && prop) gestes.push(geste('publier', '✅ Publier', 'oui gros', j), geste('annuler', '✖ Refuser', 'non', j), geste('reessayer', '↻ Refuser et réessayer', '', j));
+  if (mode === 'decider' && prop) gestes.push(geste('publier', '✅ Prendre l’image du bot (en ligne tout de suite)', 'oui gros', j), geste('cestbon', 'Garder l’ancienne', 'non', j), geste('relancer', '↻ Il en cherche une autre', '', j));
   else if (mode === 'decider') gestes.push(geste('relancer', '↻ Relancer avec ma consigne', 'gros', j));
   else if (mode === 'faites') gestes.push(geste('valider', '👍 Bonne image', 'oui', j), geste('annuler', '↩ Remettre l’ancienne', 'non', j), geste('reessayer', '↻ Remettre et réessayer', '', j));
   else if (j.status !== 'attente' && j.status !== 'encours') gestes.push(geste('relancer', '↻ Relancer', '', j));
   // (02/12, Hugo) le bot n'y arrive pas, ou son image ne plaît pas : image choisie à la main (lien ou photo) → prochain patch
   if (gestes.length) gestes.push(`<button class="bouton" data-main="${esc(j.id)}">✍ Réparer à la main</button>`);
   // (05/12, Hugo) la carte va bien (telle quelle, ou déjà réparée à la main) : la fiche est rangée, rien ne change en jeu
-  if (mode === 'decider') gestes.unshift(geste('cestbon', '👍 C’est bon', 'oui', j));
+  if (mode === 'decider' && !prop) gestes.unshift(geste('cestbon', '👍 Garder l’image actuelle', 'oui', j));
   const main = admin?.manuels?.data?.[j.cardId];
   const avisBot = prop ? j.fix.rationale : j.fix?.rationale || j.note;
   return `<div class="fiche${mode === 'decider' ? ' urgent' : ''}">
@@ -777,7 +786,7 @@ function ficheBot(j, mode) {
     ${avisBot ? `<p><b>${prop ? 'Pourquoi il te demande' : 'Son avis'} :</b> ${esc(court(avisBot, 280))}</p>` : ''}
     ${j.fix?.source && apres ? `<p class="meta">Source : ${lienExt(j.fix.sourcePage || j.fix.source)}</p>` : ''}
     ${j.fix?.feedback ? `<p class="meta">Ta remarque : « ${esc(court(j.fix.feedback, 160))} »</p>` : ''}
-    ${main ? `<p class="meta"><span class="etiq vert">✍ Image à la main reçue : prochain patch</span></p>` : ''}
+    ${main ? `<p class="meta"><span class="etiq vert">✍ Image à la main prête : « 🚀 Mettre en ligne »</span></p>` : ''}
     ${gestes.length ? `<div class="gestes"><input class="champ" placeholder="Consigne ou remarque pour le bot (facultatif)" maxlength="600">${gestes.join('')}</div>` : ''}
     ${j.steps?.length ? `<details class="plus"><summary>Ce qu’il a fait (${j.steps.length} étapes)</summary>${etapesHtml(j.steps)}</details>` : ''}
   </div>`;
@@ -818,7 +827,7 @@ function rendreBot() {
   if (d.data && enCoursVus !== null && cle !== enCoursVus) forcer.add('bot');
   if (d.data) enCoursVus = cle;
 
-  const decider = jobs.filter((j) => j.status === 'doute' || j.status === 'echec');
+  const decider = jobs.filter((j) => j.status === 'doute' || j.status === 'echec' || (j.status === 'gardee' && j.fix?.state === 'annulee' && j.fix.feedback === ECARTEE && !atelier?.par.get(j.cardId)?.refaite));
   const faites = jobs.filter((j) => j.status === 'remplacee' && (j.fix?.state === 'active' || j.fix?.state === 'confirmee'));
   const histo = jobs.filter((j) => !decider.includes(j) && !faites.includes(j) && j.status !== 'attente' && j.status !== 'encours');
   $('bot-decider-bloc').hidden = !decider.length;
@@ -848,7 +857,7 @@ function jourDe(t) {
 // (14/12, Hugo) ATELIER DES 6★ : un seul avis par carte (« Design OK » / « À refaire »), quatre onglets qui le lisent.
 //   6★ tirés : sorties au moins une fois, sans avis · À revoir : image changée depuis 7 jours, sans avis
 //   Design à refaire : avis « à refaire » · 6★ à régler : sans image, pas plein écran, floue, à refaire
-// Une nouvelle image posée range la carte dans « attendent le prochain patch » ; mise en ligne, elle revient dans À revoir.
+// Une nouvelle image posée range la carte dans « prêtes à partir » ; « 🚀 Mettre en ligne » l'envoie et la note Design OK.
 const PB = { sans: 'sans image', absente: 'image introuvable', cadre: 'pas full art', flou: 'floue', refaire: 'à refaire' };
 const ONGLETS_AT = ['drops', 'revoir', 'refaire', 'regler'];
 const PAS = 120;
@@ -1002,7 +1011,8 @@ function rendreTiroir() {
   const d = cible();
   t.classList.toggle('vue', !!d);
   if (!d) return;
-  const image = apercus[d.cardId]?.url || (admin.images.liste || []).find((x) => x.cardId === d.cardId)?.url || d.fix?.image || d.fix?.url || '';
+  const ligne = (admin.images.liste || []).find((x) => x.cardId === d.cardId);
+  const image = apercus[d.cardId]?.url || ligne?.url || d.fix?.image || d.fix?.url || '';
   const c = atelier?.par.get(d.cardId);
   // (05/12, Hugo : « je reste bloqué sur l'Ecaflip ») une autre carte : le tiroir est redessiné même si le champ du
   // lien a gardé le curseur ou un texte (avant : poserSaufSaisie le laissait sur la carte précédente)
@@ -1017,16 +1027,75 @@ function rendreTiroir() {
         : `<span>tirée par <b>${esc(d.player)}</b> ${ilya(d.at)}</span><span>n° ${d.mint}</span>${d.isNew ? '<span class="etiq gris">1re sortie</span>' : ''}`}</div></div>
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
-    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? 'Nouvelle : part au prochain patch' : 'Nouvelle image'}</figcaption></figure></div>
+    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${image ? `<div class="cadre" id="cadre" data-fix="${esc(ligne?.id || '')}"><img id="cadre-img" src="${esc(image)}" alt="" draggable="false" referrerpolicy="no-referrer"></div><input type="range" id="cadre-zoom" min="1" max="3" step="0.02" value="1" aria-label="Zoom" style="width:100%">` : carteHtml('', d.stars)}<figcaption>${image ? 'Nouvelle : fais-la glisser pour la cadrer' : 'Nouvelle image'}</figcaption></figure></div>
     ${ailleursHtml(d)}
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
-    ${d.fix && !apercus[d.cardId] ? `<div class="valide"><span>✅ Rien d’autre à faire : elle part au prochain patch.</span>${d.fix.id ? `<button class="bouton non" data-retirer="${esc(d.fix.id)}" data-id="${esc(d.cardId)}">Retirer cette image</button>` : ''}</div>` : ''}
+    ${d.fix && !apercus[d.cardId] ? `<div class="valide"><span>✅ Prête : elle part quand tu cliques « 🚀 Mettre en ligne ».</span>${d.fix.id ? `<button class="bouton non" data-retirer="${esc(d.fix.id)}" data-id="${esc(d.cardId)}">Retirer cette image</button>` : ''}</div>` : ''}
     ${c && !image ? `<div class="gestes">${c.s === 'ok' ? '' : `<button class="bouton oui gros" data-avis="ok" data-id="${esc(c.id)}">👍 Design OK</button>`}${c.s === 'refaire' ? '' : `<button class="bouton non gros" data-avis="refaire" data-id="${esc(c.id)}">🎨 Design à refaire</button>`}${c.s ? `<button class="bouton" data-avis="" data-id="${esc(c.id)}">Retirer l’avis</button>` : ''}</div>` : ''}
     <div class="titre" style="margin:6px 0 0">Changer l'image</div>
     <form class="gestes" id="f-lien"><input class="champ" id="lien-img" placeholder="Colle le lien d’une image (clic droit → Copier l’adresse de l’image)"><button class="bouton gros">Envoyer le lien</button></form>
     <div class="depot" id="depot">Glisse une photo ici<button class="bouton" data-choisir="1">ou choisis un fichier</button><input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden></div>
-    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant le prochain patch${d.duBot ? ' : d’ici là, l’image du bot reste (« Remettre l’ancienne » sur sa fiche pour la retirer tout de suite) ; après le patch, la tienne passe devant' : ''}.</p>`);
+    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant « 🚀 Mettre en ligne ».</p>`);
+  brancherCadre(image, ligne);
 }
+// (14/12) CADRAGE : même calcul que portraitCrop (convex/imageAgentLib.ts) — ce qu'on voit ici est ce qui part en jeu
+const FORMAT = 768 / 1072;
+const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+let cadre = null; // { url, id, fx, fy, zoom }
+function dessinerCadre() {
+  const boite = $('cadre'), img = $('cadre-img');
+  if (!cadre || !boite || !img?.naturalWidth) return;
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const cw = (w / h > FORMAT ? h * FORMAT : w) / cadre.zoom, ch = cw / FORMAT;
+  const x = borne(cadre.fx * w - cw / 2, 0, w - cw), y = borne(cadre.fy * h - ch * 0.33, 0, h - ch);
+  // le point suit l'image : pas de course morte quand on repart du bord
+  cadre.fx = (x + cw / 2) / w; cadre.fy = (y + ch * 0.33) / h;
+  const k = boite.clientWidth / cw;
+  Object.assign(img.style, { width: `${w * k}px`, height: `${h * k}px`, left: `${-x * k}px`, top: `${-y * k}px` });
+  cadre.k = k;
+}
+function brancherCadre(url, ligne) {
+  const img = $('cadre-img');
+  if (!img) { cadre = null; return; }
+  if (cadre?.url !== url) { const c = ligne && admin.cadrages?.[ligne.id]; cadre = { url, fx: 0.5, fy: 0.4, zoom: 1, ...(c && c.url === url ? { fx: c.fx, fy: c.fy, zoom: c.zoom } : {}) }; }
+  if (ligne) { const neuf = cadre.id !== ligne.id; cadre.id = ligne.id; if (neuf && cadre.bouge) garderCadre(); }
+  $('cadre-zoom').value = cadre.zoom;
+  if (img.complete) dessinerCadre(); else img.onload = dessinerCadre;
+}
+function garderCadre() {
+  if (!cadre) return;
+  cadre.bouge = true; // déplacée avant que la ligne soit relue : gardé dès qu'elle arrive
+  if (cadre.id) { cadre.bouge = false; agirR('cadrage', { id: cadre.id, url: cadre.url, fx: cadre.fx, fy: cadre.fy, zoom: cadre.zoom }); }
+}
+let prise = null;
+document.addEventListener('pointerdown', (ev) => { if (!cadre || !ev.target.closest?.('#cadre')) return; prise = { x: ev.clientX, y: ev.clientY }; ev.preventDefault(); });
+document.addEventListener('pointermove', (ev) => {
+  const img = $('cadre-img');
+  if (!prise || !cadre?.k || !img) return;
+  cadre.fx -= (ev.clientX - prise.x) / (img.naturalWidth * cadre.k);
+  cadre.fy -= (ev.clientY - prise.y) / (img.naturalHeight * cadre.k);
+  prise = { x: ev.clientX, y: ev.clientY };
+  dessinerCadre();
+});
+document.addEventListener('pointerup', () => { if (prise) { prise = null; garderCadre(); } });
+document.addEventListener('input', (ev) => { if (ev.target.id === 'cadre-zoom' && cadre) { cadre.zoom = Number(ev.target.value); dessinerCadre(); } });
+document.addEventListener('change', (ev) => { if (ev.target.id === 'cadre-zoom') garderCadre(); });
+
+/** barre « 🚀 Mettre en ligne » : toujours visible en haut de l'Admin */
+let pubVue = 0;
+function rendrePublication() {
+  const p = admin.publication, im = admin.images;
+  if (!p) return;
+  const n = im.liste?.length || 0;
+  $('pub-bouton').disabled = p.enCours || !n;
+  $('pub-bouton').textContent = p.enCours ? `Envoi… ${p.fait} / ${p.total}` : `🚀 Mettre en ligne${n ? ` (${n})` : ''}`;
+  const nom = (id) => esc(atelier?.par.get(id)?.name || id);
+  poser('pub-texte', p.enCours ? `Envoi des images chez les joueurs : ${p.fait} / ${p.total}`
+    : `${n ? `<b>${n} nouvelle${n > 1 ? 's' : ''} image${n > 1 ? 's' : ''}</b> prête${n > 1 ? 's' : ''} à partir` : im.liste ? 'Aucune image en attente.' : im.erreur ? `<span class="echec">${esc(im.erreur)}</span>` : 'Lecture…'}${p.erreurs.length ? `<br><span class="echec">Pas parties : ${p.erreurs.slice(0, 6).map((x) => `${nom(x.cardId)} (${esc(x.msg)})`).join(' · ')}</span>` : ''}`);
+  if (p.enCours) pubVue = 1;
+  else if (pubVue) { pubVue = 0; avis(`${p.fait} image${p.fait > 1 ? 's' : ''} en ligne`, p.erreurs.length ? `${p.erreurs.length} pas partie(s)` : 'Les joueurs la voient au prochain chargement du jeu.', p.erreurs.length ? 'ambre' : 'vert'); }
+}
+
 async function envoyerPhoto(fichier) {
   const d = cible();
   if (!d || !fichier) return;
@@ -1071,11 +1140,12 @@ async function lireAdmin() {
     return;
   }
   // une donnée encore en lecture côté serveur : relire bientôt
-  if (voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
+  if (admin.images.enCours || admin.publication?.enCours || voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
   for (const [carte, a] of Object.entries(apercus)) { const v = admin[a.src] || admin.drops; if (v && v.at > a.at && !v.enCours) delete apercus[carte]; }
   // essai / lien direct : ?tirage=<id> ouvre le tiroir de ce tirage (une fois, ou ?tirage=1 pour le plus récent)
   const t = PARAMS.get('tirage');
   if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
+  rendrePublication();
   rendreBot();
   // analyse, sorties ou designs relus côté serveur : la liste est rechargée (une fois par changement)
   const cleAt = admin.atelier.pret ? ['atelier', 'sorties', 'designs'].map((n) => (admin[n].pret ? admin[n].at : 0)).join(':') : '';
@@ -1088,7 +1158,7 @@ async function lireAdmin() {
   const aDecider = Number($('c-bot').textContent || 0);
   $('c-admin').textContent = n + aDecider ? String(n + aDecider) : '';
   poser('adm-images', im.liste
-    ? (n ? `<div class="adm-imgs">${im.liste.map((x) => `<div class="adm-img"><img src="${esc(x.url)}" alt="" loading="lazy"><b>${esc(court(atelier?.par.get(x.cardId)?.name || x.cardId, 40))}</b><small>${esc(x.by || '?')} · ${ilya(x.at, true)}</small></div>`).join('')}</div>` : '<div class="vide">Aucune image en attente : tout ce que tu as posé est en ligne.</div>')
+    ? (n ? `<div class="adm-imgs">${im.liste.map((x) => `<button class="adm-img" data-carte="${esc(x.cardId)}" title="Voir, cadrer ou retirer"><img src="${esc(x.url)}" alt="" loading="lazy"><b>${esc(court(atelier?.par.get(x.cardId)?.name || x.cardId, 40))}</b><small>${esc(x.by || '?')} · ${ilya(x.at, true)}</small></button>`).join('')}</div>` : '<div class="vide">Aucune image en attente : tout ce que tu as posé est en ligne.</div>')
     : `<div class="vide">${im.enCours || !im.at ? 'Lecture de la base…' : `<span class="echec">Lecture impossible</span> — ${esc(im.erreur || '')}`}</div>`);
   poser('adm-lanceurs', admin.lanceurs.map((g) => `<div class="adm-groupe"><div class="et" style="margin-bottom:6px">${esc(g.groupe)}</div>${g.lanceurs.map((l) => `<div class="ligne"><div><b>${esc(l.nom)}</b><small>${esc(l.info)}</small></div><button class="bouton" data-lanceur="${esc(l.nom)}">Lancer</button></div>`).join('')}</div>`).join('') || '<div class="vide">Aucun lanceur admin.</div>');
 }
@@ -1125,6 +1195,14 @@ document.addEventListener('click', async (ev) => {
   if (b.dataset.suite) { limite[b.dataset.suite] = (limite[b.dataset.suite] || PAS) + PAS; return rendreAtelier(); }
   if (b.dataset.avis !== undefined) return donnerAvis(b.dataset.id, b.dataset.avis);
   if (b.dataset.carte) { ouverte = 'c:' + b.dataset.carte; vus.tiroir = ''; rendreTiroir(); lireAdmin(); return; }
+  if (b.dataset.publier) {
+    const n = admin?.images?.liste?.length || 0;
+    if (!n || !confirm(`Mettre ${n} image${n > 1 ? 's' : ''} en ligne chez tous les joueurs ?`)) return;
+    b.disabled = true;
+    const r = await agirR('mettre-en-ligne');
+    if (r) avis('Mise en ligne', r.msg || '');
+    return lireAdmin();
+  }
   if (b.dataset.retirer) {
     b.disabled = true;
     const r = await agirR('image-retirer', { id: b.dataset.retirer, cardId: b.dataset.id });

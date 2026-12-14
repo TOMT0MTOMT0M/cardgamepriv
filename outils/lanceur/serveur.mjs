@@ -512,10 +512,43 @@ function etatAdmin(voir = [], force = []) {
   if (!images.at || Date.now() - images.at > 5 * 60000) lireImages();
   for (const nom of voir) rafraichirVue(nom, force.includes(nom)); // sans attendre : la page relit 1 à 4 s plus tard
   return {
-    lanceurs: lanceursAdmin(), images, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
+    lanceurs: lanceursAdmin(), images, cadrages, publication, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
     direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'), eco: etatVue('eco'),
     ...Object.fromEntries(['atelier', 'sorties', 'designs'].map((n) => [n, { ...etatVue(n), data: null, pret: !!vues[n].data }])), // contenu : /api/atelier
   };
+}
+// ---------- (14/12, Hugo) 🚀 Mettre en ligne : les images posées à la main partent chez les joueurs sans patch ----------
+// Cadrage choisi dans le tiroir (point du visage + zoom), gardé ici par ligne ; ne vaut que pour l'image sur laquelle il
+// a été fait (`url`). Le découpage, l'envoi R2 et l'index : convex/imageAgentRun.ts `mettreEnLigne`.
+const fichierCadrages = join(tmp, 'lanceur-cadrages.json');
+const cadrages = lireJson(fichierCadrages) || {};
+const ecrireCadrages = () => { try { mkdirSync(tmp, { recursive: true }); writeFileSync(fichierCadrages, JSON.stringify(cadrages)); } catch {} };
+const CADRE = { fx: 0.5, fy: 0.4, zoom: 1 };
+let publication = { enCours: false, fait: 0, total: 0, erreurs: [], at: 0 };
+async function mettreEnLigne(liste) {
+  publication = { enCours: true, fait: 0, total: liste.length, erreurs: [], at: Date.now() };
+  noter(`admin : mise en ligne de ${liste.length} image(s)`);
+  for (let i = 0; i < liste.length; i += 8) {
+    const lot = liste.slice(i, i + 8);
+    try {
+      const r = await convexRun('imageAgentRun:mettreEnLigne', { images: lot.map((x) => { const c = cadrages[x.id]?.url === x.url ? cadrages[x.id] : CADRE; return { id: x.id, fx: c.fx, fy: c.fy, zoom: c.zoom }; }) }, 300000);
+      for (const x of r) {
+        if (!x.ok) { publication.erreurs.push({ cardId: x.cardId, msg: x.msg }); continue; }
+        publication.fait++;
+        delete cadrages[x.id];
+        delete apercusServeur[x.cardId];
+        noterRevue(x.cardId, 'ok'); // choisie et cadrée à la main : plus rien à juger
+      }
+    } catch (e) {
+      const msg = /Could not find/i.test(e.message) ? 'le serveur du jeu n’a pas encore cette fonction (patch v3.0.29)' : e.message;
+      for (const x of lot) publication.erreurs.push({ cardId: x.cardId, msg });
+    }
+  }
+  ecrireCadrages();
+  noter(`admin : mise en ligne finie, ${publication.fait} / ${publication.total}${publication.erreurs.length ? ` — ${publication.erreurs.map((x) => `${x.cardId} ${x.msg}`).join(' ; ')}` : ''}`);
+  for (const n of ['manuels', 'drops', 'bot', 'atelier']) rafraichirVue(n, true);
+  images.at = 0; lireImages();
+  publication.enCours = false; publication.at = Date.now();
 }
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
 const idConvex = (x) => (typeof x === 'string' && /^[a-z0-9]{10,40}$/.test(x) ? x : undefined);
@@ -588,7 +621,7 @@ async function action(id, arg) {
       const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
       retenirApercu(a.cardId, r.url);
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
-      return { msg: `${r.name} : image reçue, elle part au prochain patch.`, url: r.url };
+      return { msg: `${r.name} : image reçue, cadre-la puis « Mettre en ligne ».`, url: r.url };
     }
     case 'image-valider': {
       const a = arg || {};
@@ -596,6 +629,23 @@ async function action(id, arg) {
       const msg = await convexRun('lanceurAdmin:valider', { id: a.id, ok: a.ok !== false, by: moi() });
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
       return { msg };
+    }
+    case 'cadrage': {
+      const a = arg || {};
+      const n = [a.fx, a.fy, a.zoom];
+      if (!idConvex(a.id) || !n.every((x) => typeof x === 'number' && x >= 0 && x <= 3)) return 'Cadrage inconnu';
+      cadrages[a.id] = { url: String(a.url || '').slice(0, 2000), fx: a.fx, fy: a.fy, zoom: a.zoom };
+      ecrireCadrages();
+      return null;
+    }
+    case 'mettre-en-ligne': {
+      if (publication.enCours) return 'Une mise en ligne est déjà en cours';
+      // relecture de la base : on publie ce qui attend maintenant, pas une liste vieille de 5 min
+      const s = await lancer([join('scripts', 'images-validees.mjs'), '--lister'], 90000);
+      const liste = JSON.parse(s.trim().split(/\r?\n/).pop());
+      if (!liste.length) return 'Aucune image en attente';
+      void mettreEnLigne(liste);
+      return { msg: `${liste.length} image${liste.length > 1 ? 's' : ''} en route.` };
     }
     // (14/12, Hugo) image posée par erreur : la ligne est fermée, la carte garde son image
     case 'image-retirer': {
@@ -713,7 +763,7 @@ const serveur = createServer(async (req, res) => {
       }
       try {
         const r = await envoyerPhoto(carte, type, Buffer.concat(bouts));
-        return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, elle part au prochain patch.`, url: r.url });
+        return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, cadre-la puis « Mettre en ligne ».`, url: r.url });
       } catch (e) {
         return repondre(res, 400, { erreur: e.message });
       }

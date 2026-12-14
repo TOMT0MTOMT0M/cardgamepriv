@@ -435,3 +435,55 @@ describe('briques de l’agent', () => {
     expect(await sign('s', 'f:1')).not.toBe(await sign('s', 'f:2'));
   });
 });
+
+// (14/12, Hugo) « 🚀 Mettre en ligne » du lanceur : image posée à la main → index R2, sans patch
+describe('image posée à la main', () => {
+  const ligne = (t: T, cardId = CARD) =>
+    t.run(async (ctx) => {
+      const now = Date.now();
+      return await ctx.db.insert('cardFixes', { cardId, note: 'x', imageUrl: 'https://exemple.org/x.jpg', status: 'afaire', byName: 'Hugo', createdAt: now, updatedAt: now });
+    });
+
+  test('elle remplace l’image du bot, ferme la ligne et les signalements', async () => {
+    const { t, u } = await setup();
+    await report(t, u.alice.token);
+    await t.run(async (ctx) => {
+      const { proposed: _p, lessons: _l, ...f } = FIX;
+      await ctx.db.insert('imageFixes', { cardId: CARD, ...f, lessons: [], state: 'active', cost: 0, createdAt: 1, updatedAt: 1 });
+    });
+    const id = await ligne(t);
+    const l = await t.query(internal.imageAgent.mainAPoser, { id });
+    if (!l.ok) throw new Error(l.msg);
+    expect((await t.mutation(internal.imageAgent.poserMain, { id, rev: l.rev, file: 'auto/m.jpg', thumb: 'auto/thumbs/m.webp' })).ok).toBe(true);
+    expect(await live(t)).toEqual([{ cardId: CARD, file: 'auto/m.jpg', thumb: 'auto/thumbs/m.webp', prev: FILE, art: 'c' }]);
+    expect((await t.run((ctx) => ctx.db.get(id)))?.status).toBe('fait');
+    expect((await job(t))?.status).toBe('remplacee');
+    expect((await t.run((ctx) => ctx.db.query('suggestions').first()))?.status).toBe('traitee');
+    expect((await t.query(internal.imageAgent.mainAPoser, { id })).ok).toBe(false);
+  });
+
+  test('changée pendant l’envoi, ou bot au travail : rien n’est publié', async () => {
+    const { t, u } = await setup();
+    const id = await ligne(t);
+    expect((await t.mutation(internal.imageAgent.poserMain, { id, rev: 1, file: 'auto/m.jpg', thumb: 'auto/m.webp' })).ok).toBe(false);
+    await report(t, u.alice.token);
+    await t.run(async (ctx) => { const j = await ctx.db.query('imageJobs').first(); await ctx.db.patch(j!._id, { status: 'encours' }); });
+    expect((await t.query(internal.imageAgent.mainAPoser, { id })).ok).toBe(false);
+    expect(await live(t)).toEqual([]);
+  });
+
+  test('une proposition écartée par « C’est bon » se reprend', async () => {
+    const { t, u } = await setup();
+    await report(t, u.alice.token);
+    const j = (await job(t))!;
+    const { proposed: _p, lessons: _l, ...f } = FIX;
+    const fixId = await t.run(async (ctx) => {
+      await ctx.db.patch(j._id, { status: 'doute' });
+      return await ctx.db.insert('imageFixes', { cardId: CARD, ...f, lessons: [], state: 'proposee', cost: 0, createdAt: 1, updatedAt: 1 });
+    });
+    await t.mutation(internal.imageAgent.ficheAct, { action: 'cestbon', fixId, jobId: j._id, text: '' });
+    expect(await live(t)).toEqual([]);
+    expect((await t.mutation(internal.imageAgent.ficheAct, { action: 'publier', fixId, text: '' })).publish).toBe(true);
+    expect(await live(t)).toHaveLength(1);
+  });
+});

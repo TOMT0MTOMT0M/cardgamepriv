@@ -42,6 +42,10 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '14 déc.', title: '🖼️ Images des cartes corrigées plus vite', tag: 'amélioré',
+        points: ['🖼️ Une image floue ou ratée que nous remplaçons arrive maintenant tout de suite dans le jeu, sans attendre une mise à jour. Continue à les signaler avec 🖼.'],
+      },
+      {
         date: '14 déc.', title: '🤝 Les échanges, refaits de zéro', tag: 'amélioré',
         points: [
           '🤝 Les propositions reçues montrent les cartes face à face : ce que tu reçois, ce que tu donnes, et qui y gagne.',

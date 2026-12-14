@@ -86,7 +86,7 @@ export const bot = internalQuery({
   args: {},
   handler: async (ctx) => {
     const jobs: Doc<'imageJobs'>[] = [];
-    const PRIS = { encours: 2, attente: 20, doute: 20, echec: 10, remplacee: 16, gardee: 10 } as const;
+    const PRIS = { encours: 2, attente: 20, doute: 20, echec: 10, remplacee: 16, gardee: 40 } as const;
     for (const st of Object.keys(PRIS) as Array<keyof typeof PRIS>) jobs.push(...(await ctx.db.query('imageJobs').withIndex('by_status', (q) => q.eq('status', st)).order('desc').take(PRIS[st])));
     jobs.sort((a, b) => b.updatedAt - a.updatedAt);
     const out = [];

@@ -6,6 +6,10 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '14 Dec', title: '🖼️ Card images fixed faster', tag: 'amélioré',
+        points: ['🖼️ When we replace a blurry or broken image, it now shows up in the game right away, without waiting for an update. Keep reporting them with 🖼.'],
+      },
+      {
         date: '14 Dec', title: '🤝 Trades, rebuilt from scratch', tag: 'amélioré',
         points: [
           '🤝 Offers you receive show the cards face to face: what you get, what you give, and who comes out ahead.',
