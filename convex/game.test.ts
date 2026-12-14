@@ -54,7 +54,7 @@ describe('boosters', () => {
       expect(pack.packKind).toBe('theme');
       expect(pack.themeId).toBe('gaming');
       expect(pack.cards).toHaveLength(5);
-      expect(pack.cards.every((c) => c.themeId === 'gaming' && ((!!c.subthemeId?.startsWith('pkm-') && c.cardId.startsWith('pkm-')) || (!!c.subthemeId?.startsWith('val-') && c.cardId.startsWith('val-')) || (!!c.subthemeId?.startsWith('lol-') && c.cardId.startsWith('lol-')) || (!!c.subthemeId?.startsWith('cs-') && c.cardId.startsWith('cs-')) || (!!c.subthemeId?.startsWith('jv-') && c.cardId.startsWith(`${c.subthemeId}-`))))).toBe(true);
+      expect(pack.cards.every((c) => c.themeId === 'gaming' && ((!!c.subthemeId?.startsWith('pkm-') && c.cardId.startsWith('pkm-')) || (!!c.subthemeId?.startsWith('val-') && c.cardId.startsWith('val-')) || (!!c.subthemeId?.startsWith('lol-') && c.cardId.startsWith('lol-')) || (!!c.subthemeId?.startsWith('cs-') && c.cardId.startsWith('cs-')) || (!!c.subthemeId?.startsWith('jv-') && c.cardId.startsWith('jv-'))))).toBe(true);
       expect(pack.cards.some((c) => c.rarity === 'secret')).toBe(false);
       expect(['rare', 'epic', 'legendary', 'mythic']).toContain(pack.cards[4].rarity);
       await t.mutation(api.packs.revealPack, { sessionToken: alice.token, packId: pack._id });

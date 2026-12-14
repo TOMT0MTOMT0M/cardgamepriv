@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `v2` | Gros albums Jeux vidéo : 182 familles → 39 albums (`src/core/sets/albumsJeux.ts`), licence gardée en grand sur la carte ; 922 cartes à créer dans le lanceur | Sur le lien V3 le 14/12, **pas chez les joueurs** ; Hugo fait les images — `albums-jeux-video.md` |
 | Hugo + Claude | `v2` → v3.0.29 | « 🚀 Mettre en ligne » : images posées à la main chez les joueurs sans patch, cadrage ; propositions du bot écartées par « C'est bon » récupérées | EN LIGNE le 14/12 vers 16 h 30 (master `d7842b4`), MP « envoyé » à Tom et Hugo ; reste : premier vrai clic de Hugo sur 🚀, avis de Tom (change sa règle du 30/11) — `v3.0.29.md` |
 | Hugo + Claude | `v2` (lanceur) | Admin : « Design OK » / « À refaire », toutes les 6★ sorties, « 6★ à régler » ; plus de « Valider » | Fait le 14/12 ; garde-fou « Corrigée » en ligne avec v3.0.29 ; reste : 4 images perdues le 30/11 à remettre (Hugo) — `admin-6etoiles.md` |
 | Hugo + Claude | `patch-v3.0.28` → `v2` | Gros patch de mi-décembre : refonte des échanges (envies d'abord, 3 étapes au téléphone, échange groupé, expiration à 7 jours), bandeau « Album terminé » en boucle, menu en bas + « À faire » + écrans plus simples au téléphone, « Passer » l'animation d'une carte, tableau d'offres réparé, 48 images, Peon / Kael'thas | EN LIGNE le 14/12 ; reste : avis au téléphone, badge Fondateur, liste triée des images — `v3.0.28.md` |
@@ -39,6 +40,50 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 ## Reste à faire
 
 _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste, cases cochées et détails compris : `archive/reste-a-faire-30-11.md`._
+
+### Nouveaux succès d'albums : titres uniques (Hugo, 14/12)
+Le premier joueur à 100 % de l'album gagne le titre. À ouvrir quand l'album a ses cartes (une ligne dans `src/core/uniqueTitles.ts` + anglais `ut.<id>`). Les 5 déjà en jeu (Mario, Genshin, Summoners War, Palworld, Dofus) ne sont pas listés.
+- [ ] **Porteur de la Triforce** — Zelda (69 cartes, 82 avec les cartes à créer)
+- [ ] **Légende de Nintendo** — Héros Nintendo (139 cartes, 151 avec les cartes à créer)
+- [ ] **Dompteur de monstres** — Digimon, Monster Hunter & Yo-kai (46 cartes, 81 avec les cartes à créer)
+- [ ] **Plus rapide que le son** — Sonic, Yakuza & Sega (83 cartes, 90 avec les cartes à créer)
+- [ ] **Guerrier de la Lumière** — Final Fantasy (79 cartes, 101 avec les cartes à créer)
+- [ ] **Élu de la prophétie** — Dragon Quest, Kingdom Hearts & Persona (124 cartes, 138 avec les cartes à créer)
+- [ ] **Roi de l'Arène** — Brawl Stars, Clash Royale & mobile (108 cartes, 113 avec les cartes à créer)
+- [ ] **Pionnier de l'Astral** — Honkai: Star Rail (0 cartes, 78 avec les cartes à créer)
+- [ ] **Proxy légendaire** — Zenless Zone Zero & Wuthering Waves (0 cartes, 97 avec les cartes à créer)
+- [ ] **Champion d'Azeroth** — Warcraft, Overwatch, Diablo & MMO (172 cartes, 198 avec les cartes à créer)
+- [ ] **Roi du Poing de Fer** — Tekken & Soulcalibur (85 cartes)
+- [ ] **Maître de la Fatalité** — Street Fighter & Mortal Kombat (88 cartes)
+- [ ] **Roi des combattants** — King of Fighters, Guilty Gear & combat (80 cartes)
+- [ ] **Roi de Vice City** — GTA, Red Dead & Mafia (55 cartes, 173 avec les cartes à créer)
+- [ ] **Chef de Rainbow** — Rainbow Six & Splinter Cell (89 cartes)
+- [ ] **Top 1** — Fortnite, Apex & battle royale (88 cartes, 90 avec les cartes à créer)
+- [ ] **Spartan d'élite** — Call of Duty, Halo & Battlefield (89 cartes, 109 avec les cartes à créer)
+- [ ] **Doom Slayer** — Half-Life, Doom, BioShock & Borderlands (111 cartes, 130 avec les cartes à créer)
+- [ ] **Gardien du Multivers** — Marvel Rivals, Star Wars & super-héros (45 cartes, 103 avec les cartes à créer)
+- [ ] **Seigneur d'Elden** — Dark Souls & Elden Ring (51 cartes, 94 avec les cartes à créer)
+- [ ] **Enfant de dragon** — Skyrim, Fallout & The Witcher (75 cartes, 112 avec les cartes à créer)
+- [ ] **Maître du jeu** — Baldur's Gate, Mass Effect & Clair Obscur (62 cartes, 93 avec les cartes à créer)
+- [ ] **Dernier survivant** — Resident Evil, Silent Hill & horreur (105 cartes, 123 avec les cartes à créer)
+- [ ] **As de la plateforme** — Crash, Rayman, Ratchet & plateforme (88 cartes, 104 avec les cartes à créer)
+- [ ] **Dieu de la Guerre** — God of War, The Last of Us & Uncharted (75 cartes, 96 avec les cartes à créer)
+- [ ] **Maître Assassin** — Assassin's Creed, Far Cry & Tomb Raider (89 cartes, 98 avec les cartes à créer)
+- [ ] **Big Boss** — Metal Gear, Devil May Cry & samouraïs (81 cartes, 87 avec les cartes à créer)
+- [ ] **Roi de l'Arcade** — Tetris, Pac-Man, Mega Man & rétro (81 cartes, 83 avec les cartes à créer)
+- [ ] **Ballon d'Or virtuel** — FIFA, NBA 2K & sports (80 cartes)
+- [ ] **Roi du Bitume** — Gran Turismo, Need for Speed & courses (96 cartes, 97 avec les cartes à créer)
+- [ ] **Empereur suprême** — Age of Empires, Warhammer & stratégie (58 cartes, 90 avec les cartes à créer)
+- [ ] **Maire de la ville** — Les Sims, Stardew Valley & gestion (68 cartes, 82 avec les cartes à créer)
+- [ ] **Maître des Blocs** — Minecraft, Roblox & jeux entre amis (113 cartes, 147 avec les cartes à créer)
+- [ ] **Esprit indépendant** — Hollow Knight, Undertale & indés (98 cartes, 139 avec les cartes à créer)
+- [ ] **Conteur d'histoires** — Life is Strange, Ace Attorney & jeux à histoire (100 cartes, 111 avec les cartes à créer)
+
+### Gros albums Jeux vidéo (14/12, sur `v2`, PAS chez les joueurs)
+- [ ] Hugo : remplir les images (lanceur › Admin › 🆕 À créer), puis « importe les cartes à créer »
+- [ ] Au patch : note de patch FR + EN, ouvrir les titres des albums assez remplis, relire l'affichage au téléphone
+- **Piège** : `v2` porte ce classement → `publier-patch.cmd` l'enverrait chez les joueurs. Tout correctif d'ici là = branche depuis `master` (`/patch`)
+- Vérifs à relancer : `npm run typecheck`, `npm run test:server` (472 OK au 14/12), `npm run check:i18n`
 
 ### Au 01/12
 - [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps

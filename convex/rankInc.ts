@@ -23,7 +23,7 @@
  */
 import type { Doc, Id } from './_generated/dataModel';
 import type { MutationCtx, QueryCtx } from './_generated/server';
-import { catalogEntry, SUBTHEMES } from '../src/core/sets/themes';
+import { catalogEntry, LICENCES, SUBTHEMES } from '../src/core/sets/themes';
 import { CATALOG_CARDS } from './cardsCatalog';
 import { UNIQUE_TITLES } from '../src/core/uniqueTitles';
 import { RACE_KEY } from './titleRace';
@@ -54,7 +54,7 @@ export interface RankInc {
   secrets: number;
   /** cartes différentes (hors secrètes) par thème */
   th: Record<string, number>;
-  /** cartes différentes (hors secrètes) par sous-thème, dans l'ordre de SUBTHEMES */
+  /** cartes différentes (hors secrètes) par sous-thème, dans l'ordre de ALBUMS() */
   sub: number[];
 }
 
@@ -70,6 +70,9 @@ export interface CollStats {
   popUniques: number;
   sportUniques: number;
 }
+
+/** albums comptés : les vrais, puis les anciens petits albums de jeux vidéo (14/12, mêmes règles que `statsFrom`) */
+const ALBUMS = () => [...SUBTHEMES, ...LICENCES];
 
 const key = (c: { cardId: string; rarity: string }) => `${c.cardId}|${c.rarity}`;
 
@@ -92,7 +95,7 @@ function index() {
   if (subIdx && subSize) return { subIdx, subSize };
   const idx = new Map<string, number[]>();
   const size: number[] = [];
-  SUBTHEMES.forEach((st, i) => {
+  ALBUMS().forEach((st, i) => {
     const ids = new Set(st.cards.map((c) => c.id));
     size.push(ids.size);
     for (const id of ids) {
@@ -108,7 +111,7 @@ function index() {
 export function incCatalogSig(): string {
   return (catSig ??= fnv([
     `v${INC_V}`,
-    ...SUBTHEMES.map((st) => `${st.id}:${st.cards.map((c) => c.id).join(',')}`),
+    ...ALBUMS().map((st) => `${st.id}:${st.cards.map((c) => c.id).join(',')}`),
     ...CATALOG_CARDS.map((c) => `${c.id}:${catalogEntry(c.id)?.themeId ?? ''}`),
   ]));
 }

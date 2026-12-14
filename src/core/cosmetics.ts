@@ -7,7 +7,7 @@
 import { fe } from './errors';
 import { tData } from './i18n';
 import { locale } from './i18n';
-import { PUBLIC_CARD_COUNT, SUBTHEMES, catalogEntry } from './sets/themes';
+import { LICENCES, PUBLIC_CARD_COUNT, SUBTHEMES, catalogEntry } from './sets/themes';
 import { ACHIEVEMENTS, achievementDone, achievementRetired, achievementStats, emptyEcon } from './economy';
 
 export interface PlayerStats {
@@ -481,7 +481,8 @@ export function statsFrom(
     if (c.rarity === 'legendary') legendaries++;
   }
   let fullSubthemes = 0;
-  for (const st of SUBTHEMES) if (st.cards.length && st.cards.every((c) => ids.has(c.id))) fullSubthemes++;
+  // (14/12, Hugo) les anciens petits albums de jeux vidéo comptent toujours : aucun succès ni cosmétique ne se reverrouille
+  for (const st of [...SUBTHEMES, ...LICENCES]) if (st.cards.length && st.cards.every((c) => ids.has(c.id))) fullSubthemes++;
   const n = (t: string) => byTheme.get(t)?.size ?? 0;
   return {
     ...extra,

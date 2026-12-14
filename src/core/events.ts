@@ -145,9 +145,11 @@ export function eventCards(c: EventContent): CatalogEntry[] {
       if (t.secret) continue;
       // par sous-thème (quelques centaines), pas par carte (37 000) : le serveur le calcule à froid
       for (const st of t.subthemes) {
-        if (!scopes.some((s) => inSubthemeScope(s, st.id))) continue;
+        const all = scopes.some((s) => inSubthemeScope(s, st.id));
+        // (14/12) événement créé sur un ancien petit album de jeux vidéo : ses cartes sont maintenant dans un gros album
+        if (!all && !st.licences?.some((l) => scopes.includes(l.id))) continue;
         for (const e of st.cards)
-          if (e.rarity !== 'secret' && !seen.has(e.id)) {
+          if ((all || scopes.includes(e.licence ?? '')) && e.rarity !== 'secret' && !seen.has(e.id)) {
             seen.add(e.id);
             out.push(e);
           }

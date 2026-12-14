@@ -44,7 +44,9 @@ export function famKeysOfCard(cardId: string): string[] {
   if (!e || e.rarity === 'secret') return [];
   const st = subthemeById(e.subthemeId);
   if (!st || st.themeId === 'bebous') return [];
-  return st.group ? [`s:${st.id}`, `g:${st.group.id}`] : [`s:${st.id}`];
+  // (14/12) envie posée sur un ancien petit album (« Kirby ») : elle vaut toujours pour les cartes de cette licence
+  const lic = e.licence && e.licence !== st.id ? [`s:${e.licence}`] : [];
+  return st.group ? [`s:${st.id}`, ...lic, `g:${st.group.id}`] : [`s:${st.id}`, ...lic];
 }
 
 /** Ce joueur veut-il cette carte ? (envie directe, ou une de ses familles voulues — sans regarder s'il l'a déjà) */

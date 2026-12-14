@@ -15,7 +15,7 @@
  */
 import { tData } from '../../core/i18n';
 import { isEclipseCard } from '../eclipse';
-import { SUBTHEMES, catalogEntry, fmtCount, subthemeById, themeById, type SubTheme } from '../../core/sets/themes';
+import { LICENCES, SUBTHEMES, catalogEntry, fmtCount, licenceOf, themeById, type SubTheme } from '../../core/sets/themes';
 import { reducedMotion } from '../../core/motion';
 import type { Shell } from '../shell';
 import type { Sfx } from '../../core/audio';
@@ -76,7 +76,7 @@ export function mythicFamily(cardId: string, rarity: string): string | null {
   if (isEclipseCard({ cardId, rarity })) return 'berserk';
   const e = catalogEntry(cardId);
   if (!e) return null;
-  const st = subthemeById(e.subthemeId);
+  const st = licenceOf(e);
   const fam = st?.group?.id ?? e.subthemeId;
   return SCENES[fam] ? fam : null;
 }
@@ -87,12 +87,12 @@ const tidy = (s: string) => s.replace(/^[^—]+—\s*/, '').replace(/\s*★\s*$/
 export function mythicCard(cardId: string): MythicCard | null {
   const e = catalogEntry(cardId);
   if (!e) return null;
-  const st = subthemeById(e.subthemeId);
+  const st = licenceOf(e);
   return {
     id: cardId,
     theme: e.themeId,
     family: st?.group?.id ?? e.subthemeId,
-    subId: e.subthemeId,
+    subId: e.licence ?? e.subthemeId,
     sub: tidy(st?.label ?? ''),
     year: e.year || undefined,
     label: e.label,
@@ -104,7 +104,7 @@ let mythCount: Map<string, number> | null = null;
 function mythicsIn(subId: string): number {
   if (!mythCount) {
     mythCount = new Map();
-    for (const st of SUBTHEMES) mythCount.set(st.id, st.cards.reduce((a, c) => a + (c.rarity === 'mythic' ? 1 : 0), 0));
+    for (const st of [...SUBTHEMES, ...LICENCES]) mythCount.set(st.id, st.cards.reduce((a, c) => a + (c.rarity === 'mythic' ? 1 : 0), 0));
   }
   return mythCount.get(subId) ?? 0;
 }
@@ -119,13 +119,13 @@ const familySize = (st: SubTheme | undefined) => (st?.group ? SUBTHEMES.filter((
 export function mythicClues(cardId: string): string[] {
   const e = catalogEntry(cardId);
   if (!e) return [];
-  const st = subthemeById(e.subthemeId);
+  const st = licenceOf(e);
   const theme = themeById(e.themeId)?.label ?? '';
   const out = [theme];
   const fam = st?.group?.label ?? st?.label ?? '';
   if (fam) out.push(fam);
   const sub = tidy(st?.label ?? '');
-  const safe = mythicsIn(e.subthemeId) >= 3;
+  const safe = mythicsIn(e.licence ?? e.subthemeId) >= 3;
   const generic = /^(musique|youtube|chansons|albums)/i.test(sub) || sub.toLowerCase() === fam.toLowerCase();
   const n = familySize(st);
   let third = '';

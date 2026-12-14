@@ -1,7 +1,7 @@
 # Chantier — gros albums « Jeux vidéo » (14/12, Hugo + Claude)
 
 Demande de Hugo : peu d'albums, gros, chacun assez fourni pour porter un **titre unique** (1er joueur à 100 %, comme Pokémon). Repère : 100 cartes, 80 si c'est cohérent. Hors sujet : Pokémon, Valorant, LoL, CS ; étoiles Warcraft figées.
-**Le rangement est une proposition : rien de changé dans le jeu.** À valider : `donnees/coherence/ALBUMS-JEUX-VIDEO-14-12.xlsx` (albums + titres, puis toutes les cartes). Même chose pour les scripts : `albums-jeux-video.json`.
+**Rangement accepté par Hugo et posé sur `v2` le 14/12, pas chez les joueurs** (il fait d'abord les images). Liste lisible : `donnees/coherence/ALBUMS-JEUX-VIDEO-14-12.xlsx`. Titres : EN-COURS, « Nouveaux succès d'albums ».
 
 ## Chiffres
 - 182 albums → 40 (+ « Pokémon (jeux) », 21 cartes, pas touché). Le plus petit : Honkai: Star Rail, 78. Aucune carte supprimée, aucun id ni étoile changé.
@@ -14,14 +14,14 @@ Demande de Hugo : peu d'albums, gros, chacun assez fourni pour porter un **titre
 - Noms et étoiles des idées : proposés par Claude, pas tous vérifiés sur les wikis.
 - Sites qui refusent le robot (Minecraft, Monster Hunter, Stardew, Diablo, Borderlands…) : images à la main.
 
-## Technique (après accord)
-- Source du rangement : `NEW_SUBS` et `donnees/base/Etoiles-8.xlsx` via `scripts/make-etoiles.py`, jamais `etoiles.ts` à la main. Libellés EN + `i18n.test.ts` (albums vidés).
-- Un album regroupé prend un NOUVEL id : sinon un joueur qui a déjà touché la prime de `sub:jv-kirby` ne toucherait jamais celle de l'album agrandi. Gardent leur id (titre unique) : mario, dofus, genshin-impact, palworld, summoners-war.
-- Titres : une ligne par album dans `src/core/uniqueTitles.ts` + anglais `ut.<id>`.
-- La carte imprime le nom de son album en grand (`cardFamily`) : garder la licence (« The Witcher ») et mettre l'album en petit, recherche comprise ; dessin changé → monter `bebou-cartes-vN`.
-- **Piège** : le nombre d'albums complétés est recalculé ; les cosmétiques des paliers `full-*` se reverrouilleraient (`cosmetics.ts`, `unlock` lit les stats). Les garder acquis avant de publier.
-- Envies d'album `s:jv-…` (table `wishes`, `users.wishFams`) : migration idempotente vers le nouvel id.
-- Les trois protections (cosmétiques, primes, licence en grand) : accord de Hugo le 14/12.
+## Technique (fait)
+- Source du rangement : `src/core/sets/albumsJeux.ts`, tenu à la main (album → licences + cartes isolées). La base Etoiles ne change pas : elle range chaque carte dans sa LICENCE, `applyAlbums` (`themesCore.ts`) la verse dans l'album. Une carte créée dans une licence listée rejoint l'album seule ; les licences à venir (Marvel Rivals, Zenless…) y sont déjà. Honkai: Star Rail = album à elle seule, il suffit de créer la licence (`NEW_SUBS`, `make-etoiles.py`).
+- La carte porte `licence` (« jv-kirby ») et `subthemeId` (« jv-album-nintendo »). `licenceOf(e)` = nom imprimé en grand, musique, indices 6★, réparateur ; album en bas (raccourci au-delà de 34 lettres). Images peintes : `bebou-cartes-v19`.
+- Un album regroupé a un nouvel id (prime rejouable) ; mario et dofus gardent le leur (titre unique).
+- Rien ne se reverrouille : un ancien petit album fini compte toujours dans « albums complétés » (`LICENCES` ajouté dans `statsFrom` et `rankInc.ts`) : pas de migration.
+- Envies, « je cherche » et événements posés sur un ancien petit album marchent toujours (`subthemeById` le connaît encore).
+- Tests : `convex/albumsJeux.test.ts`.
 
-## À décider (Hugo)
-- [ ] Les 40 albums et leurs titres.
+## Pièges
+- `publier-patch.cmd` enverrait ce classement en prod : correctifs depuis `master` d'ici là.
+- Couverture d'album choisie par un joueur sur un ancien petit album : perdue, à rechoisir.

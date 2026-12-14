@@ -43,6 +43,8 @@ export interface CatalogEntry {
   themeId: ThemeId;
   /** sous-thème (pokemon, lol, mcu, foot…) */
   subthemeId: string;
+  /** (14/12) Jeux vidéo : la licence (« jv-kirby ») quand la carte est rangée dans un gros album (albumsJeux.ts) */
+  licence?: string;
   /** numéro dans le sous-thème (1..taille) */
   num: number;
   /** (29/11) ancien numéro quand l'album a été renuméroté sans trous : garde la graine du rendu (cardData) */
@@ -90,6 +92,8 @@ export interface SubTheme {
    * Valorant, CS) et non propres au sous-thème. Absent : nombre de cartes du sous-thème.
    */
   size?: number;
+  /** (14/12) gros album « Jeux vidéo » : les licences qu'il réunit (recherche d'album) */
+  licences?: SubTheme[];
 }
 
 export interface BoosterStyle {
@@ -379,6 +383,13 @@ export const BEBOU_PACK = {
 const BY_ID = new Map<string, CatalogEntry>();
 const THEME_BY_ID = new Map<string, ThemeInfo>(ALL_THEMES.map((t) => [t.id, t]));
 const SUB_BY_ID = new Map<string, SubTheme>();
+/**
+ * (14/12, Hugo) LICENCES réunies dans un gros album « Jeux vidéo » (albumsJeux.ts) : ce ne sont plus des albums, mais leur
+ * nom reste imprimé sur la carte, et une envie ou un « je cherche » posé sur l'ancien petit album continue de marcher.
+ */
+export const LICENCES: SubTheme[] = [];
+const LIC_BY_ID = new Map<string, SubTheme>();
+let albumEn = new Map<string, string>();
 function indexCatalog() {
   BY_ID.clear();
   for (const t of ALL_THEMES) for (const c of t.cards) BY_ID.set(c.id, c);
@@ -399,7 +410,11 @@ export function themeById(id: string): ThemeInfo | undefined {
 }
 
 export function subthemeById(id: string): SubTheme | undefined {
-  return SUB_BY_ID.get(id);
+  return SUB_BY_ID.get(id) ?? LIC_BY_ID.get(id);
+}
+/** La licence d'une carte (« Kirby »), ou son album quand il n'en réunit pas plusieurs : le nom à montrer sur la carte. */
+export function licenceOf(e: CatalogEntry): SubTheme | undefined {
+  return (e.licence ? LIC_BY_ID.get(e.licence) : undefined) ?? SUB_BY_ID.get(e.subthemeId);
 }
 
 /** Un thème a-t-il des cartes ? (sinon son booster est affiché « bientôt » et ne peut pas être ouvert) */
@@ -560,6 +575,51 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   return subs.filter((st) => st.cards.length || !emptied.has(st.id));
 }
 
+/**
+ * (14/12, Hugo) GROS ALBUMS « JEUX VIDÉO » (albumsJeux.ts) : après la couche Etoiles, chaque licence listée verse ses cartes
+ * dans son album (placé là où était sa première licence), renumérotées licence par licence ; graine du rendu gardée.
+ */
+function applyAlbums(subs: SubTheme[], albums: (typeof BigSets)['ALBUMS_JEUX']): SubTheme[] {
+  const byId = new Map(subs.map((s) => [s.id, s]));
+  albumEn = new Map(albums.map((a) => [a.id, a.en]));
+  const dest = new Map<string, SubTheme>(); // carte → album (exceptions)
+  const made: Array<{ st: SubTheme; from: SubTheme[]; at: SubTheme }> = [];
+  for (const a of albums) {
+    const from = a.licences.map((id) => byId.get(id)).filter((s): s is SubTheme => !!s);
+    if (!from.length) continue;
+    const st: SubTheme = { id: a.id, label: a.label, code: a.code, themeId: from[0].themeId, artDir: from[0].artDir, group: from[0].group, cards: [] };
+    made.push({ st, from, at: from[0] });
+    for (const id of a.cartes ?? []) dest.set(id, st);
+  }
+  const gone = new Set(made.flatMap((m) => m.from));
+  for (const { st, from } of made) for (const lic of from) for (const c of lic.cards) (dest.get(c.id) ?? st).cards.push(c);
+  for (const { st } of made) {
+    // une licence à la suite de l'autre, les exceptions après les cartes de l'album
+    const own = new Set(made.find((m) => m.st === st)!.from.map((l) => l.id));
+    const cards = [...st.cards].sort((a, b) => Number(!own.has(a.subthemeId)) - Number(!own.has(b.subthemeId)));
+    const lics = new Set<SubTheme>();
+    cards.forEach((c, i) => {
+      lics.add(byId.get(c.subthemeId)!);
+      if (c.num !== i + 1) {
+        c.numSeed ??= c.num;
+        c.num = i + 1;
+      }
+    });
+    st.cards = cards;
+    st.licences = [...lics];
+  }
+  for (const { st } of made)
+    for (const c of st.cards) {
+      c.licence = c.subthemeId;
+      c.subthemeId = st.id;
+    }
+  for (const l of gone) {
+    LICENCES.push(l);
+    LIC_BY_ID.set(l.id, l);
+  }
+  return subs.flatMap((s) => (gone.has(s) ? made.filter((m) => m.at === s && m.st.cards.length).map((m) => m.st) : [s]));
+}
+
 export function installCatalog(big: typeof BigSets, opts: InstallOptions = {}): void {
   if (installed) return;
   installed = true;
@@ -569,7 +629,7 @@ export function installCatalog(big: typeof BigSets, opts: InstallOptions = {}): 
   // (v2.1.46) les étoiles de la base valent aussi pour le NOYAU (Pokémon, Valorant, LoL, CS) : applyEtoiles ne voit que les gros sets
   if (!opts.noEtoiles) applyCuration(new Set(), new Map(Object.entries(big.ETOILES_RERATE)));
   const bigs = bigSubthemes(big, { purge, rerate });
-  for (const s of opts.noEtoiles ? bigs : applyEtoiles(bigs, big)) SUBTHEMES.push(s);
+  for (const s of opts.noEtoiles ? bigs : applyAlbums(applyEtoiles(bigs, big), big.ALBUMS_JEUX)) SUBTHEMES.push(s);
   for (const t of THEMES) {
     const subs = subsOf(t.id);
     t.subthemes.length = 0;
@@ -659,6 +719,8 @@ export function cardFamily(id: string): { family: string; sub?: string } | null 
   const e = BY_ID.get(id);
   const st = e ? SUB_BY_ID.get(e.subthemeId) : undefined;
   if (!st) return null;
+  // (14/12, Hugo) gros album de jeux vidéo : « THE WITCHER » en grand, l'album en bas
+  if (e!.licence) return { family: licenceOf(e!)!.label, sub: st.label };
   if (!st.group) return { family: st.label };
   // (retours 06/11) seuls Pokémon, LoL, Valorant et CS gardent la famille en grand (« POKÉMON » / « JOHTO ») ; partout
   // ailleurs (mangas, films, animaux, jeux vidéo…) c'est l'inverse : « NARUTO » en grand, « MANGAS & ANIME » en bas
@@ -760,9 +822,10 @@ function applyCatalogLang() {
     if (e.label) swapField(e, 'label', L ? L.types[FR_OF.get(e)?.label ?? e.label] : undefined);
   }
   for (const s of SUB_BY_ID.values()) {
-    swapField(s, 'label', L?.subs[s.id] ?? (L ? etoilesSubEn.get(s.id) : undefined));
+    swapField(s, 'label', (L ? albumEn.get(s.id) : undefined) ?? L?.subs[s.id] ?? (L ? etoilesSubEn.get(s.id) : undefined));
     if (s.group) swapField(s.group, 'label', L ? L.groups[s.group.id] ?? L.subs[s.group.id] : undefined); // (25/11) famille d'un seul album (Paralympiques) : libellé de l'album
   }
+  for (const s of LICENCES) swapField(s, 'label', L?.subs[s.id] ?? (L ? etoilesSubEn.get(s.id) : undefined));
   VIEWS = new WeakMap();
   for (const fn of catHooks) fn();
 }
