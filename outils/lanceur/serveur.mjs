@@ -9,8 +9,10 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EN_LIGNE_MS, etatLanceur, lirePresence, moi, nomAuteur, racine, sessionsLocales, titreSession } from './presence.mjs';
+import { creerACreer } from './acreer.mjs';
 
 const ici = dirname(fileURLToPath(import.meta.url));
+const aCreer = creerACreer(racine, moi); // (14/12, Hugo) Admin › 🆕 À créer
 const master = join(racine, '.wt-master');
 const tmp = join(racine, '.claude-tmp');
 const fichierEnCours = join(racine, 'docs', 'chantiers', 'EN-COURS.md');
@@ -630,6 +632,9 @@ async function action(id, arg) {
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
       return { msg };
     }
+    // (14/12, Hugo) cartes à créer : image par lien, valider, refuser, écarter, étoiles
+    case 'acreer-lien': return aCreer.lien(arg?.id, arg?.url);
+    case 'acreer': return aCreer.geste(arg);
     case 'cadrage': {
       const a = arg || {};
       const n = [a.fx, a.fy, a.zoom];
@@ -693,7 +698,7 @@ let port = RELAIS ? Number(RELAIS[1]) : PORT;
 // (30/11) le lanceur se met à jour tout seul : un `git pull` (garde-fous au démarrage d'une session) qui change ce
 // fichier ou presence.mjs relance le serveur sur le même port avec le même jeton. La page, elle, se recharge déjà
 // quand index.html change. Avant : il fallait fermer et rouvrir le lanceur (« Action inconnue » sinon).
-const fichiersServeur = [fileURLToPath(import.meta.url), join(ici, 'presence.mjs')];
+const fichiersServeur = [fileURLToPath(import.meta.url), join(ici, 'presence.mjs'), join(ici, 'acreer.mjs')];
 const versionServeur = () => fichiersServeur.map((f) => { try { return statSync(f).mtimeMs; } catch { return 0; } }).join(':');
 const versionDepart = versionServeur();
 let relance = false;
@@ -767,6 +772,20 @@ const serveur = createServer(async (req, res) => {
       } catch (e) {
         return repondre(res, 400, { erreur: e.message });
       }
+    }
+    if (url.pathname === '/api/acreer' && req.method === 'GET') return repondre(res, 200, aCreer.etat());
+    if (url.pathname === '/api/acreer-img') {
+      const im = aCreer.image(url.searchParams.get('f') || '');
+      if (!im) return repondre(res, 404, { erreur: 'image absente' });
+      res.writeHead(200, { 'content-type': im.type, 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff' });
+      return res.end(im.octets);
+    }
+    if (url.pathname === '/api/acreer-photo' && req.method === 'POST') {
+      const bouts = [];
+      let taille = 0;
+      for await (const bout of req) { taille += bout.length; if (taille > 12 << 20) return repondre(res, 413, { erreur: 'Image trop lourde (12 Mo max)' }); bouts.push(bout); }
+      const err = aCreer.poserImage(url.searchParams.get('carte') || '', Buffer.concat(bouts));
+      return err ? repondre(res, 400, { erreur: err }) : repondre(res, 200, { ok: true });
     }
     if (url.pathname === '/api/atelier') return repondre(res, 200, atelier());
     if (url.pathname === '/api/revoir' && req.method === 'POST') {

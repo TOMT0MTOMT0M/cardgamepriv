@@ -1,0 +1,9222 @@
+[
+{
+"id": "jv-digimon-greymon",
+"n": "Greymon",
+"s": 4,
+"f": "Digimon",
+"lot": "validee",
+"w": "https://digimon.fandom.com/wiki/Greymon",
+"q": "Greymon Digimon",
+"src": ""
+},
+{
+"id": "jv-digimon-metalgreymon",
+"n": "MetalGreymon",
+"s": 4,
+"f": "Digimon",
+"lot": "validee",
+"w": "https://digimon.fandom.com/wiki/MetalGreymon_%28disambiguation%29",
+"q": "MetalGreymon Digimon",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-tess-servopoulos",
+"n": "Tess Servopoulos",
+"s": 4,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Tess_Servopoulos",
+"q": "Tess The Last of Us",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-asriel-dreemurr",
+"n": "Asriel Dreemurr",
+"s": 4,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://undertale.fandom.com/wiki/Asriel_Dreemurr",
+"q": "Asriel Dreemurr Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-chara",
+"n": "Chara",
+"s": 4,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://undertale.fandom.com/wiki/Chara",
+"q": "Chara Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-warcraft-cendres-d-al-ar",
+"n": "Cendres d'Al'ar",
+"s": 4,
+"f": "Warcraft",
+"lot": "validee",
+"w": "",
+"q": "Ashes of Al'ar Warcraft",
+"src": ""
+},
+{
+"id": "jv-warcraft-lame-tonnerre",
+"n": "Lame-tonnerre",
+"s": 4,
+"f": "Warcraft",
+"lot": "validee",
+"w": "",
+"q": "Thunderfury, Blessed Blade of the Windseeker Warcraft",
+"src": ""
+},
+{
+"id": "jv-bioshock-persos-songbird-bioshock",
+"n": "Songbird (BioShock)",
+"s": 3,
+"f": "BioShock (persos)",
+"lot": "validee",
+"w": "https://bioshock.fandom.com/wiki/Songbird",
+"q": "Songbird BioShock",
+"src": ""
+},
+{
+"id": "jv-bloodborne-la-poupee",
+"n": "La Poupée",
+"s": 3,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "",
+"q": "Doll Bloodborne",
+"src": ""
+},
+{
+"id": "jv-bloodborne-ludwig-le-maudit",
+"n": "Ludwig, le Maudit",
+"s": 3,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Ludwig%2C_the_Accursed",
+"q": "Ludwig, the Accursed Bloodborne",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-gary-roach-sanderson",
+"n": "Gary « Roach » Sanderson",
+"s": 3,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Gary_%22Roach%22_Sanderson",
+"q": "Gary \"Roach\" Sanderson Call of Duty",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-raul-menendez",
+"n": "Raul Menendez",
+"s": 3,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Raul_Menendez",
+"q": "Raul Menendez Call of Duty",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-esquie",
+"n": "Esquie",
+"s": 3,
+"f": "Clair Obscur",
+"lot": "validee",
+"w": "https://clair-obscur.fandom.com/wiki/Esquie",
+"q": "Esquie Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clash-of-clans-supercell-gobelin-clash",
+"n": "Gobelin (Clash)",
+"s": 3,
+"f": "Clash of Clans / Supercell",
+"lot": "validee",
+"w": "https://clashofclans.fandom.com/wiki/Goblin",
+"q": "Goblin Clash of Clans / Supercell",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-goro-takemura",
+"n": "Goro Takemura",
+"s": 3,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Goro_Takemura",
+"q": "Goro Takemura Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-solomon-reed",
+"n": "Solomon Reed",
+"s": 3,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Solomon_Reed",
+"q": "Solomon Reed Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-songbird",
+"n": "Songbird",
+"s": 3,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Song_So_Mi",
+"q": "Song So Mi Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-dark-souls-siegmeyer-de-catarina",
+"n": "Siegmeyer de Catarina",
+"s": 3,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Siegmeyer_of_Catarina",
+"q": "Siegmeyer of Catarina Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-smough-le-bourreau",
+"n": "Smough le Bourreau",
+"s": 3,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Executioner_Smough",
+"q": "Executioner Smough Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-sur-friede",
+"n": "Sœur Friede",
+"s": 3,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Sister_Friede",
+"q": "Sister Friede Dark Souls",
+"src": ""
+},
+{
+"id": "jv-diablo-andariel",
+"n": "Andariel",
+"s": 3,
+"f": "Diablo",
+"lot": "validee",
+"w": "https://diablo.fandom.com/wiki/Andariel",
+"q": "Andariel Diablo",
+"src": ""
+},
+{
+"id": "jv-doki-doki-literature-club-sayori",
+"n": "Sayori",
+"s": 3,
+"f": "Doki Doki Literature Club",
+"lot": "validee",
+"w": "https://doki-doki-literature-club.fandom.com/wiki/Sayori_%28DDLC%29",
+"q": "Sayori Doki Doki Literature Club",
+"src": ""
+},
+{
+"id": "jv-dragon-quest-gluant-de-mercure",
+"n": "Gluant de mercure",
+"s": 3,
+"f": "Dragon Quest",
+"lot": "validee",
+"w": "https://dragonquest.fandom.com/wiki/Liquid_metal_slime",
+"q": "Liquid Metal Slime Dragon Quest",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-godfrey-premier-seigneur-d-elden",
+"n": "Godfrey, premier Seigneur d'Elden",
+"s": 3,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/Godfrey%2C_First_Elden_Lord",
+"q": "Godfrey, First Elden Lord Elden Ring",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-rennala-reine-de-la-pleine-lune",
+"n": "Rennala, reine de la Pleine Lune",
+"s": 3,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/Rennala%2C_Queen_of_the_Full_Moon",
+"q": "Rennala, Queen of the Full Moon Elden Ring",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-adalbert-steiner",
+"n": "Adalbert Steiner",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "",
+"q": "Adelbert Steiner Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-jill-warrick",
+"n": "Jill Warrick",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Jill_Warrick",
+"q": "Jill Warrick Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-kain-highwind",
+"n": "Kain Highwind",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Kain_Highwind",
+"q": "Kain Highwind Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-laguna-loire",
+"n": "Laguna Loire",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Laguna_Loire",
+"q": "Laguna Loire Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-wakka",
+"n": "Wakka",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Wakka",
+"q": "Wakka Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-zell-dincht",
+"n": "Zell Dincht",
+"s": 3,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Zell_Dincht",
+"q": "Zell Dincht Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-five-nights-at-freddy-s-la-marionnette",
+"n": "La Marionnette",
+"s": 3,
+"f": "Five Nights at Freddy's",
+"lot": "validee",
+"w": "https://freddy-fazbears-pizza.fandom.com/wiki/The_Puppet",
+"q": "The Puppet Five Nights at Freddy's",
+"src": ""
+},
+{
+"id": "jv-hades-persos-achille",
+"n": "Achille",
+"s": 3,
+"f": "Hades (persos)",
+"lot": "validee",
+"w": "https://hades.fandom.com/wiki/Achilles",
+"q": "Achilles Hades",
+"src": ""
+},
+{
+"id": "jv-mass-effect-l-homme-trouble",
+"n": "L'Homme trouble",
+"s": 3,
+"f": "Mass Effect",
+"lot": "validee",
+"w": "https://masseffect.fandom.com/wiki/Illusive_Man",
+"q": "Illusive Man Mass Effect",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-charles-smith",
+"n": "Charles Smith",
+"s": 3,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Charles_Smith",
+"q": "Charles Smith Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-lenny-summers",
+"n": "Lenny Summers",
+"s": 3,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Lenny_Summers",
+"q": "Lenny Summers Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-emma-la-medecin",
+"n": "Emma, la Médecin",
+"s": 3,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Emma",
+"q": "Emma Sekiro",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-la-chouette",
+"n": "La Chouette",
+"s": 3,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Owl",
+"q": "Owl Sekiro",
+"src": ""
+},
+{
+"id": "jv-starcraft-tassadar",
+"n": "Tassadar",
+"s": 3,
+"f": "StarCraft",
+"lot": "validee",
+"w": "https://starcraft.fandom.com/wiki/Tassadar",
+"q": "Tassadar StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-zergling",
+"n": "Zergling",
+"s": 3,
+"f": "StarCraft",
+"lot": "validee",
+"w": "https://starcraft.fandom.com/wiki/Zergling",
+"q": "Zergling StarCraft",
+"src": ""
+},
+{
+"id": "jv-the-elder-scrolls-ciceron",
+"n": "Cicéron",
+"s": 3,
+"f": "The Elder Scrolls",
+"lot": "validee",
+"w": "https://elderscrolls.fandom.com/wiki/Cicero",
+"q": "Cicero The Elder Scrolls",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-bill-the-last-of-us",
+"n": "Bill (The Last of Us)",
+"s": 3,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Bill",
+"q": "Bill The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-lev",
+"n": "Lev",
+"s": 3,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Lev",
+"q": "Lev The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-tommy-miller",
+"n": "Tommy Miller",
+"s": 3,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Tommy_Miller",
+"q": "Tommy The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-witcher-emiel-regis",
+"n": "Emiel Regis",
+"s": 3,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Emiel_Regis_Rohellec_Terzieff-Godefroy",
+"q": "Emiel Regis Rohellec Terzieff-Godefroy The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-eredin-breacc-glas",
+"n": "Eredin Bréacc Glas",
+"s": 3,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Eredin_Br%C3%A9acc_Glas",
+"q": "Eredin Bréacc Glas The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-olgierd-von-everec",
+"n": "Olgierd von Everec",
+"s": 3,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Olgierd_von_Everec",
+"q": "Olgierd von Everec The Witcher",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-asgore-dreemurr",
+"n": "Asgore Dreemurr",
+"s": 3,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://undertale.fandom.com/wiki/Asgore_Dreemurr",
+"q": "Asgore Dreemurr Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-kris",
+"n": "Kris",
+"s": 3,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://deltarune.fandom.com/wiki/Kris",
+"q": "Kris Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-warhammer-adepta-sororitas-surs-de-bataille",
+"n": "Adepta Sororitas (Sœurs de Bataille)",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Adepta_Sororitas",
+"q": "Adepta Sororitas Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-adeptus-mechanicus",
+"n": "Adeptus Mechanicus",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Adeptus_Mechanicus",
+"q": "Adeptus Mechanicus Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-aeldari-eldars",
+"n": "Aeldari (Eldars)",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Aeldari",
+"q": "Aeldari Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-astra-militarum-garde-imperiale",
+"n": "Astra Militarum (Garde Impériale)",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Astra_Militarum",
+"q": "Astra Militarum Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-empire-t-au",
+"n": "Empire T'au",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/T%27au_Empire",
+"q": "T'au Empire Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-sanguinius",
+"n": "Sanguinius",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Sanguinius",
+"q": "Sanguinius Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-ultramarines",
+"n": "Ultramarines",
+"s": 3,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Ultramarines",
+"q": "Ultramarines Warhammer",
+"src": ""
+},
+{
+"id": "jv-bloodborne-eileen-le-corbeau",
+"n": "Eileen le Corbeau",
+"s": 2,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Eileen_the_Crow",
+"q": "Eileen the Crow Bloodborne",
+"src": ""
+},
+{
+"id": "jv-bloodborne-orphelin-de-kos",
+"n": "Orphelin de Kos",
+"s": 2,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Orphan_of_Kos",
+"q": "Orphan of Kos Bloodborne",
+"src": ""
+},
+{
+"id": "jv-bloodborne-vicaire-amelia",
+"n": "Vicaire Amelia",
+"s": 2,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Vicar_Amelia",
+"q": "Vicar Amelia Bloodborne",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-frank-woods",
+"n": "Frank Woods",
+"s": 2,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Frank_Woods",
+"q": "Frank Woods Call of Duty",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-takeo-masaki",
+"n": "Takeo Masaki",
+"s": 2,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Takeo_Masaki",
+"q": "Takeo Masaki Call of Duty",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-tank-dempsey",
+"n": "Tank Dempsey",
+"s": 2,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/%22Tank%22_Dempsey",
+"q": "Tank Dempsey Call of Duty",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-la-peintresse",
+"n": "La Peintresse",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "validee",
+"w": "https://clair-obscur.fandom.com/wiki/The_Paintress",
+"q": "The Paintress Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-alt-cunningham",
+"n": "Alt Cunningham",
+"s": 2,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Altiera_Cunningham",
+"q": "Alt Cunningham Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-kerry-eurodyne",
+"n": "Kerry Eurodyne",
+"s": 2,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Kerry_Eurodyne",
+"q": "Kerry Eurodyne Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-viktor-vektor",
+"n": "Viktor Vektor",
+"s": 2,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Viktor_Vektor",
+"q": "Viktor Vektor Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-dark-souls-chevalier-esclave-gael",
+"n": "Chevalier esclave Gaël",
+"s": 2,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Slave_Knight_Gael",
+"q": "Slave Knight Gael Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-nito-le-premier-des-morts",
+"n": "Nito, le Premier des Morts",
+"s": 2,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Gravelord_Nito",
+"q": "Gravelord Nito Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-seath-l-ecorche",
+"n": "Seath l'Écorché",
+"s": 2,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Seath_the_Scaleless",
+"q": "Seath the Scaleless Dark Souls",
+"src": ""
+},
+{
+"id": "jv-diablo-azmodan",
+"n": "Azmodan",
+"s": 2,
+"f": "Diablo",
+"lot": "validee",
+"w": "https://diablo.fandom.com/wiki/Azmodan",
+"q": "Azmodan Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-inarius",
+"n": "Inarius",
+"s": 2,
+"f": "Diablo",
+"lot": "validee",
+"w": "https://diablo.fandom.com/wiki/Inarius",
+"q": "Inarius Diablo",
+"src": ""
+},
+{
+"id": "jv-digimon-imperialdramon",
+"n": "Imperialdramon",
+"s": 2,
+"f": "Digimon",
+"lot": "validee",
+"w": "https://digimon.fandom.com/wiki/Imperialdramon_%28disambiguation%29",
+"q": "Imperialdramon Digimon",
+"src": ""
+},
+{
+"id": "jv-digimon-magnaangemon",
+"n": "MagnaAngemon",
+"s": 2,
+"f": "Digimon",
+"lot": "validee",
+"w": "https://digimon.fandom.com/wiki/MagnaAngemon",
+"q": "MagnaAngemon Digimon",
+"src": ""
+},
+{
+"id": "jv-doki-doki-literature-club-yuri",
+"n": "Yuri",
+"s": 2,
+"f": "Doki Doki Literature Club",
+"lot": "validee",
+"w": "https://doki-doki-literature-club.fandom.com/wiki/Yuri_%28DDLC%29",
+"q": "Yuri Doki Doki Literature Club",
+"src": ""
+},
+{
+"id": "jv-dragon-quest-jade-dqxi",
+"n": "Jade (DQXI)",
+"s": 2,
+"f": "Dragon Quest",
+"lot": "validee",
+"w": "https://dragonquest.fandom.com/wiki/Jade",
+"q": "Jade Dragon Quest",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-marika-l-eternelle",
+"n": "Marika l'Éternelle",
+"s": 2,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/Queen_Marika_the_Eternal",
+"q": "Queen Marika the Eternal Elden Ring",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-bartz-klauser",
+"n": "Bartz Klauser",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Bartz_Klauser",
+"q": "Bartz Klauser Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-fang",
+"n": "Fang",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Oerba_Yun_Fang",
+"q": "Oerba Yun Fang Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-garland",
+"n": "Garland",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Garland",
+"q": "Garland Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-guerrier-de-la-lumiere",
+"n": "Guerrier de la Lumière",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Warrior_of_Light",
+"q": "Warrior of Light Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-jecht",
+"n": "Jecht",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Jecht",
+"q": "Jecht Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-joshua-rosfield",
+"n": "Joshua Rosfield",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Joshua_Rosfield",
+"q": "Joshua Rosfield Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-ultimecia",
+"n": "Ultimecia",
+"s": 2,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Ultimecia",
+"q": "Ultimecia Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-five-nights-at-freddy-s-circus-baby",
+"n": "Circus Baby",
+"s": 2,
+"f": "Five Nights at Freddy's",
+"lot": "validee",
+"w": "https://freddy-fazbears-pizza.fandom.com/wiki/Circus_Baby",
+"q": "Circus Baby Five Nights at Freddy's",
+"src": ""
+},
+{
+"id": "jv-five-nights-at-freddy-s-mangle",
+"n": "Mangle",
+"s": 2,
+"f": "Five Nights at Freddy's",
+"lot": "validee",
+"w": "https://freddy-fazbears-pizza.fandom.com/wiki/Mangle",
+"q": "Mangle Five Nights at Freddy's",
+"src": ""
+},
+{
+"id": "jv-fortnite-kitsune-fortnite",
+"n": "Kitsune (Fortnite)",
+"s": 2,
+"f": "Fortnite",
+"lot": "validee",
+"w": "https://fortnite.fandom.com/wiki/Kitsune",
+"q": "Kitsune Fortnite",
+"src": ""
+},
+{
+"id": "jv-hades-persos-artemis-hades",
+"n": "Artémis (Hades)",
+"s": 2,
+"f": "Hades (persos)",
+"lot": "validee",
+"w": "https://hades.fandom.com/wiki/Artemis",
+"q": "Artemis Hades",
+"src": ""
+},
+{
+"id": "jv-hades-persos-athena-hades",
+"n": "Athéna (Hades)",
+"s": 2,
+"f": "Hades (persos)",
+"lot": "validee",
+"w": "https://hades.fandom.com/wiki/Athena",
+"q": "Athena Hades",
+"src": ""
+},
+{
+"id": "jv-mass-effect-legion-mass-effect",
+"n": "Légion (Mass Effect)",
+"s": 2,
+"f": "Mass Effect",
+"lot": "validee",
+"w": "https://masseffect.fandom.com/wiki/Legion",
+"q": "Legion Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-saren-arterius",
+"n": "Saren Arterius",
+"s": 2,
+"f": "Mass Effect",
+"lot": "validee",
+"w": "https://masseffect.fandom.com/wiki/Saren_Arterius",
+"q": "Saren Arterius Mass Effect",
+"src": ""
+},
+{
+"id": "jv-metroid-metroide",
+"n": "Métroïde",
+"s": 2,
+"f": "Metroid",
+"lot": "validee",
+"w": "https://metroid.fandom.com/wiki/Metroid_%28game%29",
+"q": "Metroid Metroid",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-jack-marston",
+"n": "Jack Marston",
+"s": 2,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Jack_Marston",
+"q": "Jack Marston Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-oncle-red-dead",
+"n": "Oncle (Red Dead)",
+"s": 2,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Uncle",
+"q": "Uncle Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-sean-macguire",
+"n": "Sean MacGuire",
+"s": 2,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Sean_MacGuire",
+"q": "Sean MacGuire Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-resident-evil-osmund-saddler",
+"n": "Osmund Saddler",
+"s": 2,
+"f": "Resident Evil",
+"lot": "validee",
+"w": "https://residentevil.fandom.com/wiki/Osmund_Saddler",
+"q": "Osmund Saddler Resident Evil",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-kuro-l-heritier-divin",
+"n": "Kuro, l'Héritier divin",
+"s": 2,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Kuro%2C_The_Divine_Heir",
+"q": "Kuro Sekiro",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-singe-gardien",
+"n": "Singe gardien",
+"s": 2,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Guardian_Ape",
+"q": "Guardian Ape Sekiro",
+"src": ""
+},
+{
+"id": "jv-starcraft-arcturus-mengsk",
+"n": "Arcturus Mengsk",
+"s": 2,
+"f": "StarCraft",
+"lot": "validee",
+"w": "https://starcraft.fandom.com/wiki/Arcturus_Mengsk",
+"q": "Arcturus Mengsk StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-fenix-starcraft",
+"n": "Fénix (StarCraft)",
+"s": 2,
+"f": "StarCraft",
+"lot": "validee",
+"w": "https://starcraft.fandom.com/wiki/Fenix",
+"q": "Fenix StarCraft",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-marlene",
+"n": "Marlene",
+"s": 2,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Marlene",
+"q": "Marlene The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-riley-abel",
+"n": "Riley Abel",
+"s": 2,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Riley_Abel",
+"q": "Riley Abel The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-witcher-ablette",
+"n": "Ablette",
+"s": 2,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Roach",
+"q": "Roach The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-dettlaff-van-der-eretein",
+"n": "Dettlaff van der Eretein",
+"s": 2,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Dettlaff_van_der_Eretein",
+"q": "Dettlaff van der Eretein The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-zoltan-chivay",
+"n": "Zoltan Chivay",
+"s": 2,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Zoltan_Chivay",
+"q": "Zoltan Chivay The Witcher",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-jevil",
+"n": "Jevil",
+"s": 2,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://deltarune.fandom.com/wiki/Jevil",
+"q": "Jevil Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-noelle-holiday",
+"n": "Noelle Holiday",
+"s": 2,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://deltarune.fandom.com/wiki/Noelle_Holiday",
+"q": "Noelle Holiday Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-spamton",
+"n": "Spamton",
+"s": 2,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://deltarune.fandom.com/wiki/Spamton",
+"q": "Spamton Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-warhammer-angron",
+"n": "Angron",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Angron",
+"q": "Angron Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-khorne",
+"n": "Khorne",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Khorne",
+"q": "Khorne Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-leman-russ",
+"n": "Leman Russ",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Leman_Russ",
+"q": "Leman Russ Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-lion-el-jonson",
+"n": "Lion El'Jonson",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Lion_El%27Jonson",
+"q": "Lion El'Jonson Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-magnus-le-rouge",
+"n": "Magnus le Rouge",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Magnus_the_Red",
+"q": "Magnus the Red Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-mortarion",
+"n": "Mortarion",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Mortarion",
+"q": "Mortarion Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-nurgle",
+"n": "Nurgle",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Nurgle",
+"q": "Nurgle Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-slaanesh",
+"n": "Slaanesh",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Slaanesh",
+"q": "Slaanesh Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-tzeentch",
+"n": "Tzeentch",
+"s": 2,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Tzeentch",
+"q": "Tzeentch Warhammer",
+"src": ""
+},
+{
+"id": "jv-zelda-arbre-mojo",
+"n": "Arbre Mojo",
+"s": 2,
+"f": "Zelda",
+"lot": "validee",
+"w": "https://zelda.fandom.com/wiki/The_Great_Deku_Tree",
+"q": "Great Deku Tree Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-gerudo",
+"n": "Gerudo",
+"s": 2,
+"f": "Zelda",
+"lot": "validee",
+"w": "https://zelda.fandom.com/wiki/Gerudo",
+"q": "Gerudo Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-masque-de-majora",
+"n": "Masque de Majora",
+"s": 2,
+"f": "Zelda",
+"lot": "validee",
+"w": "https://zelda.fandom.com/wiki/The_Legend_of_Zelda%3A_Majora%27s_Mask",
+"q": "Majora's Mask Zelda",
+"src": ""
+},
+{
+"id": "jv-bloodborne-ebrietas-fille-du-cosmos",
+"n": "Ebrietas, Fille du Cosmos",
+"s": 1,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Ebrietas%2C_Daughter_of_the_Cosmos",
+"q": "Ebrietas, Daughter of the Cosmos Bloodborne",
+"src": ""
+},
+{
+"id": "jv-bloodborne-martyr-logarius",
+"n": "Martyr Logarius",
+"s": 1,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Martyr_Logarius",
+"q": "Martyr Logarius Bloodborne",
+"src": ""
+},
+{
+"id": "jv-bloodborne-micolash-hote-du-cauchemar",
+"n": "Micolash, Hôte du Cauchemar",
+"s": 1,
+"f": "Bloodborne",
+"lot": "validee",
+"w": "https://bloodborne.fandom.com/wiki/Micolash%2C_Host_of_the_Nightmare",
+"q": "Micolash, Host of the Nightmare Bloodborne",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-alejandro-vargas",
+"n": "Alejandro Vargas",
+"s": 1,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Alejandro_Vargas",
+"q": "Alejandro Vargas Call of Duty",
+"src": ""
+},
+{
+"id": "jv-call-of-duty-russell-adler",
+"n": "Russell Adler",
+"s": 1,
+"f": "Call of Duty",
+"lot": "validee",
+"w": "https://callofduty.fandom.com/wiki/Russell_Adler",
+"q": "Russell Adler Call of Duty",
+"src": ""
+},
+{
+"id": "jv-clash-of-clans-supercell-grand-gardien",
+"n": "Grand Gardien",
+"s": 1,
+"f": "Clash of Clans / Supercell",
+"lot": "validee",
+"w": "https://clashofclans.fandom.com/wiki/Grand_Warden",
+"q": "Grand Warden Clash of Clans / Supercell",
+"src": ""
+},
+{
+"id": "jv-clash-of-clans-supercell-la-buche",
+"n": "La Bûche",
+"s": 1,
+"f": "Clash of Clans / Supercell",
+"lot": "validee",
+"w": "https://clashroyale.fandom.com/wiki/The_Log",
+"q": "The Log Clash of Clans / Supercell",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-evelyn-parker",
+"n": "Evelyn Parker",
+"s": 1,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Evelyn_Parker",
+"q": "Evelyn Parker Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-misty-olszewski",
+"n": "Misty Olszewski",
+"s": 1,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/Misty_Olszewski",
+"q": "Misty Olszewski Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-cyberpunk-persos-river-ward",
+"n": "River Ward",
+"s": 1,
+"f": "Cyberpunk (persos)",
+"lot": "validee",
+"w": "https://cyberpunk.fandom.com/wiki/River_Ward",
+"q": "River Ward Cyberpunk",
+"src": ""
+},
+{
+"id": "jv-dark-souls-manus-pere-des-abysses",
+"n": "Manus, Père des Abysses",
+"s": 1,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Manus%2C_Father_of_the_Abyss",
+"q": "Manus, Father of the Abyss Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-midir-le-mangeur-d-obscurite",
+"n": "Midir, le Mangeur d'obscurité",
+"s": 1,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Darkeater_Midir",
+"q": "Darkeater Midir Dark Souls",
+"src": ""
+},
+{
+"id": "jv-dark-souls-veilleurs-des-abysses",
+"n": "Veilleurs des Abysses",
+"s": 1,
+"f": "Dark Souls",
+"lot": "validee",
+"w": "https://darksouls.fandom.com/wiki/Abyss_Watchers",
+"q": "Abyss Watchers Dark Souls",
+"src": ""
+},
+{
+"id": "jv-diablo-duriel",
+"n": "Duriel",
+"s": 1,
+"f": "Diablo",
+"lot": "validee",
+"w": "https://diablo.fandom.com/wiki/Duriel",
+"q": "Duriel Diablo",
+"src": ""
+},
+{
+"id": "jv-doki-doki-literature-club-natsuki",
+"n": "Natsuki",
+"s": 1,
+"f": "Doki Doki Literature Club",
+"lot": "validee",
+"w": "https://doki-doki-literature-club.fandom.com/wiki/Natsuki_%28DDLC%29",
+"q": "Natsuki Doki Doki Literature Club",
+"src": ""
+},
+{
+"id": "jv-dota-2-roshan",
+"n": "Roshan",
+"s": 1,
+"f": "Dota 2",
+"lot": "validee",
+"w": "https://dota2.fandom.com/wiki/Roshan",
+"q": "Roshan Dota 2",
+"src": ""
+},
+{
+"id": "jv-dragon-quest-hendrik",
+"n": "Hendrik",
+"s": 1,
+"f": "Dragon Quest",
+"lot": "validee",
+"w": "https://dragonquest.fandom.com/wiki/Hendrik",
+"q": "Hendrik Dragon Quest",
+"src": ""
+},
+{
+"id": "jv-dragon-quest-rab",
+"n": "Rab",
+"s": 1,
+"f": "Dragon Quest",
+"lot": "validee",
+"w": "https://dragonquest.fandom.com/wiki/Rab",
+"q": "Rab Dragon Quest",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-bayle-l-effroyable",
+"n": "Bayle l'Effroyable",
+"s": 1,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/Bayle_the_Dread",
+"q": "Bayle the Dread Elden Ring",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-d-chasseur-de-morts",
+"n": "D, Chasseur de morts",
+"s": 1,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/D%2C_Hunter_of_the_Dead",
+"q": "D, Hunter of the Dead Elden Ring",
+"src": ""
+},
+{
+"id": "jv-elden-ring-persos-maitre-forgeron-hewg",
+"n": "Maître forgeron Hewg",
+"s": 1,
+"f": "Elden Ring (persos)",
+"lot": "validee",
+"w": "https://eldenring.fandom.com/wiki/Smithing_Master_Hewg",
+"q": "Smithing Master Hewg Elden Ring",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-benedikta-harman",
+"n": "Benedikta Harman",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Benedikta_Harman",
+"q": "Benedikta Harman Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-chevalier-oignon",
+"n": "Chevalier Oignon",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Onion_Knight",
+"q": "Onion Knight Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-firion",
+"n": "Firion",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Firion",
+"q": "Firion Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-galuf-halm-baldesion",
+"n": "Galuf Halm Baldesion",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Galuf_Halm_Baldesion",
+"q": "Galuf Halm Baldesion Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-luneth",
+"n": "Luneth",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Luneth",
+"q": "Luneth Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-maria-ffii",
+"n": "Maria (FFII)",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Maria",
+"q": "Maria Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-prishe",
+"n": "Prishe",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Prishe",
+"q": "Prishe Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-serah-farron",
+"n": "Serah Farron",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Serah_Farron",
+"q": "Serah Farron Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-final-fantasy-shantotto",
+"n": "Shantotto",
+"s": 1,
+"f": "Final Fantasy",
+"lot": "validee",
+"w": "https://finalfantasy.fandom.com/wiki/Shantotto",
+"q": "Shantotto Final Fantasy",
+"src": ""
+},
+{
+"id": "jv-five-nights-at-freddy-s-ennard",
+"n": "Ennard",
+"s": 1,
+"f": "Five Nights at Freddy's",
+"lot": "validee",
+"w": "https://freddy-fazbears-pizza.fandom.com/wiki/Ennard",
+"q": "Ennard Five Nights at Freddy's",
+"src": ""
+},
+{
+"id": "jv-fortnite-bus-de-combat",
+"n": "Bus de combat",
+"s": 1,
+"f": "Fortnite",
+"lot": "validee",
+"w": "https://fortnite.fandom.com/wiki/Battle_Bus",
+"q": "Battle Bus Fortnite",
+"src": ""
+},
+{
+"id": "jv-hades-persos-chaos-hades",
+"n": "Chaos (Hades)",
+"s": 1,
+"f": "Hades (persos)",
+"lot": "validee",
+"w": "https://hades.fandom.com/wiki/Chaos",
+"q": "Chaos Hades",
+"src": ""
+},
+{
+"id": "jv-mass-effect-david-anderson",
+"n": "David Anderson",
+"s": 1,
+"f": "Mass Effect",
+"lot": "validee",
+"w": "https://masseffect.fandom.com/wiki/David_Anderson",
+"q": "David Anderson Mass Effect",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-josiah-trelawny",
+"n": "Josiah Trelawny",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Josiah_Trelawny",
+"q": "Josiah Trelawny Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-leopold-strauss",
+"n": "Leopold Strauss",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "validee",
+"w": "https://reddead.fandom.com/wiki/Leopold_Strauss",
+"q": "Leopold Strauss Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-dame-papillon",
+"n": "Dame Papillon",
+"s": 1,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Lady_Butterfly",
+"q": "Lady Butterfly Sekiro",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-gyoubu-masataka-oniwa",
+"n": "Gyoubu Masataka Oniwa",
+"s": 1,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Gyoubu_Masataka_Oniwa",
+"q": "Gyoubu Masataka Oniwa Sekiro",
+"src": ""
+},
+{
+"id": "jv-sekiro-elden-ring-activision-religieuse-corrompue",
+"n": "Religieuse corrompue",
+"s": 1,
+"f": "Sekiro / Elden Ring (Activision)",
+"lot": "validee",
+"w": "https://sekiro-shadows-die-twice.fandom.com/wiki/Corrupted_Monk",
+"q": "Corrupted Monk Sekiro",
+"src": ""
+},
+{
+"id": "jv-starcraft-abathur",
+"n": "Abathur",
+"s": 1,
+"f": "StarCraft",
+"lot": "validee",
+"w": "https://starcraft.fandom.com/wiki/Abathur",
+"q": "Abathur StarCraft",
+"src": ""
+},
+{
+"id": "jv-the-elder-scrolls-hermaeus-mora",
+"n": "Hermaeus Mora",
+"s": 1,
+"f": "The Elder Scrolls",
+"lot": "validee",
+"w": "https://elderscrolls.fandom.com/wiki/Hermaeus_Mora",
+"q": "Hermaeus Mora The Elder Scrolls",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-colosse-the-last-of-us",
+"n": "Colosse (The Last of Us)",
+"s": 1,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Bloater",
+"q": "Bloater The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-last-of-us-sarah-miller",
+"n": "Sarah Miller",
+"s": 1,
+"f": "The Last of Us",
+"lot": "validee",
+"w": "https://thelastofus.fandom.com/wiki/Sarah_Miller",
+"q": "Sarah The Last of Us",
+"src": ""
+},
+{
+"id": "jv-the-witcher-emhyr-var-emreis",
+"n": "Emhyr var Emreis",
+"s": 1,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Emhyr_var_Emreis",
+"q": "Emhyr var Emreis The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-keira-metz",
+"n": "Keira Metz",
+"s": 1,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Keira_Metz",
+"q": "Keira Metz The Witcher",
+"src": ""
+},
+{
+"id": "jv-the-witcher-sigismund-dijkstra",
+"n": "Sigismund Dijkstra",
+"s": 1,
+"f": "The Witcher",
+"lot": "validee",
+"w": "https://witcher.fandom.com/wiki/Sigismund_Dijkstra",
+"q": "Sigismund Dijkstra The Witcher",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-alphys",
+"n": "Alphys",
+"s": 1,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://undertale.fandom.com/wiki/Alphys",
+"q": "Alphys Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-lancer-deltarune",
+"n": "Lancer (Deltarune)",
+"s": 1,
+"f": "Undertale / Deltarune",
+"lot": "validee",
+"w": "https://deltarune.fandom.com/wiki/Lancer",
+"q": "Lancer Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-warcraft-chen-brune-d-orage",
+"n": "Chen Brune-d'Orage",
+"s": 1,
+"f": "Warcraft",
+"lot": "validee",
+"w": "https://wowpedia.fandom.com/wiki/Chen_Stormstout",
+"q": "Chen Stormstout Warcraft",
+"src": ""
+},
+{
+"id": "jv-warhammer-adeptus-custodes",
+"n": "Adeptus Custodes",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Adeptus_Custodes",
+"q": "Adeptus Custodes Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-archaon-l-elu",
+"n": "Archaon l'Élu",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammerfantasy.fandom.com/wiki/Archaon",
+"q": "Archaon Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-ciaphas-cain",
+"n": "Ciaphas Cain",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Ciaphas_Cain",
+"q": "Ciaphas Cain Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-ghazghkull-mag-uruk-thraka",
+"n": "Ghazghkull Mag Uruk Thraka",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Ghazghkull_Mag_Uruk_Thraka",
+"q": "Ghazghkull Mag Uruk Thraka Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-gotrek-gurnisson",
+"n": "Gotrek Gurnisson",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammerfantasy.fandom.com/wiki/Gotrek_and_Felix",
+"q": "Gotrek Gurnisson Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-gregor-eisenhorn",
+"n": "Gregor Eisenhorn",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Gregor_Eisenhorn",
+"q": "Gregor Eisenhorn Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-karl-franz",
+"n": "Karl Franz",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammerfantasy.fandom.com/wiki/Karl_Franz",
+"q": "Karl Franz Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-nagash",
+"n": "Nagash",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammerfantasy.fandom.com/wiki/Nagash",
+"q": "Nagash Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-skavens",
+"n": "Skavens",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammerfantasy.fandom.com/wiki/Skaven",
+"q": "Skaven Warhammer",
+"src": ""
+},
+{
+"id": "jv-warhammer-trazyn-l-infini",
+"n": "Trazyn l'Infini",
+"s": 1,
+"f": "Warhammer",
+"lot": "validee",
+"w": "https://warhammer40k.fandom.com/wiki/Trazyn",
+"q": "Trazyn the Infinite Warhammer",
+"src": ""
+},
+{
+"id": "jv-yo-kai-watch-kyubi",
+"n": "Kyubi",
+"s": 1,
+"f": "Yo-kai Watch",
+"lot": "validee",
+"w": "https://yokaiwatch.fandom.com/wiki/Kyubi",
+"q": "Kyubi Yo-kai Watch",
+"src": ""
+},
+{
+"id": "pop-michka",
+"n": "Michka",
+"s": 5,
+"f": "Masha et Michka",
+"lot": "validee",
+"w": "",
+"q": "Michka Masha et Michka",
+"src": ""
+},
+{
+"id": "pop-bill-boule-bill",
+"n": "Bill",
+"s": 4,
+"f": "Boule & Bill",
+"lot": "validee",
+"w": "",
+"q": "Bill Boule & Bill",
+"src": ""
+},
+{
+"id": "pop-boule",
+"n": "Boule",
+"s": 4,
+"f": "Boule & Bill",
+"lot": "validee",
+"w": "",
+"q": "Boule Boule & Bill",
+"src": ""
+},
+{
+"id": "pop-hector",
+"n": "Héctor",
+"s": 4,
+"f": "Coco",
+"lot": "validee",
+"w": "",
+"q": "Héctor Coco",
+"src": ""
+},
+{
+"id": "pop-les-lemmings",
+"n": "Les Lemmings",
+"s": 4,
+"f": "Grizzy et les Lemmings",
+"lot": "validee",
+"w": "",
+"q": "Les Lemmings Grizzy et les Lemmings",
+"src": ""
+},
+{
+"id": "pop-kid-paddle",
+"n": "Kid Paddle",
+"s": 4,
+"f": "Kid Paddle",
+"lot": "validee",
+"w": "",
+"q": "Kid Paddle Kid Paddle",
+"src": ""
+},
+{
+"id": "pop-said",
+"n": "Saïd",
+"s": 4,
+"f": "La Haine",
+"lot": "validee",
+"w": "",
+"q": "Saïd La Haine",
+"src": ""
+},
+{
+"id": "pop-john-smith",
+"n": "John Smith",
+"s": 4,
+"f": "Pocahontas",
+"lot": "validee",
+"w": "",
+"q": "John Smith Pocahontas",
+"src": ""
+},
+{
+"id": "pop-colere",
+"n": "Colère",
+"s": 4,
+"f": "Vice-Versa",
+"lot": "validee",
+"w": "",
+"q": "Colère Vice-Versa",
+"src": ""
+},
+{
+"id": "pop-tristesse",
+"n": "Tristesse",
+"s": 4,
+"f": "Vice-Versa",
+"lot": "validee",
+"w": "",
+"q": "Tristesse Vice-Versa",
+"src": ""
+},
+{
+"id": "pop-aisha-layla",
+"n": "Aisha (Layla)",
+"s": 4,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Aisha (Layla) Winx Club",
+"src": ""
+},
+{
+"id": "pop-flora-winx-club",
+"n": "Flora",
+"s": 4,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Flora Winx Club",
+"src": ""
+},
+{
+"id": "pop-musa",
+"n": "Musa",
+"s": 4,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Musa Winx Club",
+"src": ""
+},
+{
+"id": "pop-stella",
+"n": "Stella",
+"s": 4,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Stella Winx Club",
+"src": ""
+},
+{
+"id": "pop-tecna",
+"n": "Tecna",
+"s": 4,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Tecna Winx Club",
+"src": ""
+},
+{
+"id": "pop-le-sultan",
+"n": "Le Sultan",
+"s": 3,
+"f": "Aladdin",
+"lot": "validee",
+"w": "",
+"q": "Le Sultan Aladdin",
+"src": ""
+},
+{
+"id": "pop-le-tapis-volant",
+"n": "Le Tapis volant",
+"s": 3,
+"f": "Aladdin",
+"lot": "validee",
+"w": "",
+"q": "Le Tapis volant Aladdin",
+"src": ""
+},
+{
+"id": "pop-grincheux",
+"n": "Grincheux",
+"s": 3,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Grincheux Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-simplet",
+"n": "Simplet",
+"s": 3,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Simplet Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-ernesto-de-la-cruz",
+"n": "Ernesto de la Cruz",
+"s": 3,
+"f": "Coco",
+"lot": "validee",
+"w": "",
+"q": "Ernesto de la Cruz Coco",
+"src": ""
+},
+{
+"id": "pop-x-a-n-a",
+"n": "X.A.N.A.",
+"s": 3,
+"f": "Code Lyoko",
+"lot": "validee",
+"w": "",
+"q": "X.A.N.A. Code Lyoko",
+"src": ""
+},
+{
+"id": "pop-isabela-madrigal",
+"n": "Isabela Madrigal",
+"s": 3,
+"f": "Encanto",
+"lot": "validee",
+"w": "",
+"q": "Isabela Madrigal Encanto",
+"src": ""
+},
+{
+"id": "pop-luisa-madrigal",
+"n": "Luisa Madrigal",
+"s": 3,
+"f": "Encanto",
+"lot": "validee",
+"w": "",
+"q": "Luisa Madrigal Encanto",
+"src": ""
+},
+{
+"id": "pop-celine-kpop-demon-hunters",
+"n": "Celine",
+"s": 3,
+"f": "KPop Demon Hunters",
+"lot": "validee",
+"w": "",
+"q": "Celine KPop Demon Hunters",
+"src": ""
+},
+{
+"id": "pop-derpy",
+"n": "Derpy",
+"s": 3,
+"f": "KPop Demon Hunters",
+"lot": "validee",
+"w": "",
+"q": "Derpy KPop Demon Hunters",
+"src": ""
+},
+{
+"id": "pop-maitre-oogway",
+"n": "Maître Oogway",
+"s": 3,
+"f": "Kung Fu Panda",
+"lot": "validee",
+"w": "",
+"q": "Maître Oogway Kung Fu Panda",
+"src": ""
+},
+{
+"id": "pop-oogie-boogie",
+"n": "Oogie Boogie",
+"s": 3,
+"f": "L'Étrange Noël de M. Jack",
+"lot": "validee",
+"w": "",
+"q": "Oogie Boogie L'Étrange Noël de M. Jack",
+"src": ""
+},
+{
+"id": "pop-zero-l-etrange-noel-de-m-jack",
+"n": "Zéro",
+"s": 3,
+"f": "L'Étrange Noël de M. Jack",
+"lot": "validee",
+"w": "",
+"q": "Zéro L'Étrange Noël de M. Jack",
+"src": ""
+},
+{
+"id": "pop-anais-watterson",
+"n": "Anaïs Watterson",
+"s": 3,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Anaïs Watterson Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-nicole-watterson",
+"n": "Nicole Watterson",
+"s": 3,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Nicole Watterson Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-richard-watterson",
+"n": "Richard Watterson",
+"s": 3,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Richard Watterson Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-bert",
+"n": "Bert",
+"s": 3,
+"f": "Mary Poppins",
+"lot": "validee",
+"w": "",
+"q": "Bert Mary Poppins",
+"src": ""
+},
+{
+"id": "pop-leslie-chow",
+"n": "Leslie Chow",
+"s": 3,
+"f": "Very Bad Trip",
+"lot": "validee",
+"w": "",
+"q": "Leslie Chow Very Bad Trip",
+"src": ""
+},
+{
+"id": "pop-bing-bong",
+"n": "Bing Bong",
+"s": 3,
+"f": "Vice-Versa",
+"lot": "validee",
+"w": "",
+"q": "Bing Bong Vice-Versa",
+"src": ""
+},
+{
+"id": "pop-degout",
+"n": "Dégoût",
+"s": 3,
+"f": "Vice-Versa",
+"lot": "validee",
+"w": "",
+"q": "Dégoût Vice-Versa",
+"src": ""
+},
+{
+"id": "pop-peur",
+"n": "Peur",
+"s": 3,
+"f": "Vice-Versa",
+"lot": "validee",
+"w": "",
+"q": "Peur Vice-Versa",
+"src": ""
+},
+{
+"id": "pop-icy",
+"n": "Icy",
+"s": 3,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Icy Winx Club",
+"src": ""
+},
+{
+"id": "pop-petit-tonnerre",
+"n": "Petit Tonnerre",
+"s": 3,
+"f": "Yakari",
+"lot": "validee",
+"w": "",
+"q": "Petit Tonnerre Yakari",
+"src": ""
+},
+{
+"id": "pop-atchoum",
+"n": "Atchoum",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Atchoum Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-dormeur",
+"n": "Dormeur",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Dormeur Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-joyeux",
+"n": "Joyeux",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Joyeux Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-le-prince",
+"n": "Le Prince",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Le Prince Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-prof",
+"n": "Prof",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Prof Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-timide",
+"n": "Timide",
+"s": 2,
+"f": "Blanche-Neige",
+"lot": "validee",
+"w": "",
+"q": "Timide Blanche-Neige",
+"src": ""
+},
+{
+"id": "pop-caroline-boule-bill",
+"n": "Caroline",
+"s": 2,
+"f": "Boule & Bill",
+"lot": "validee",
+"w": "",
+"q": "Caroline Boule & Bill",
+"src": ""
+},
+{
+"id": "pop-dante",
+"n": "Dante",
+"s": 2,
+"f": "Coco",
+"lot": "validee",
+"w": "",
+"q": "Dante Coco",
+"src": ""
+},
+{
+"id": "pop-abuela-alma",
+"n": "Abuela Alma",
+"s": 2,
+"f": "Encanto",
+"lot": "validee",
+"w": "",
+"q": "Abuela Alma Encanto",
+"src": ""
+},
+{
+"id": "pop-bobby",
+"n": "Bobby",
+"s": 2,
+"f": "KPop Demon Hunters",
+"lot": "validee",
+"w": "",
+"q": "Bobby KPop Demon Hunters",
+"src": ""
+},
+{
+"id": "pop-gwi-ma",
+"n": "Gwi-Ma",
+"s": 2,
+"f": "KPop Demon Hunters",
+"lot": "validee",
+"w": "",
+"q": "Gwi-Ma KPop Demon Hunters",
+"src": ""
+},
+{
+"id": "pop-sussie",
+"n": "Sussie",
+"s": 2,
+"f": "KPop Demon Hunters",
+"lot": "validee",
+"w": "",
+"q": "Sussie KPop Demon Hunters",
+"src": ""
+},
+{
+"id": "pop-big-bang",
+"n": "Big Bang",
+"s": 2,
+"f": "Kid Paddle",
+"lot": "validee",
+"w": "",
+"q": "Big Bang Kid Paddle",
+"src": ""
+},
+{
+"id": "pop-horace-kid-paddle",
+"n": "Horace",
+"s": 2,
+"f": "Kid Paddle",
+"lot": "validee",
+"w": "",
+"q": "Horace Kid Paddle",
+"src": ""
+},
+{
+"id": "pop-le-petit-barbare",
+"n": "Le Petit Barbare",
+"s": 2,
+"f": "Kid Paddle",
+"lot": "validee",
+"w": "",
+"q": "Le Petit Barbare Kid Paddle",
+"src": ""
+},
+{
+"id": "pop-grue",
+"n": "Grue",
+"s": 2,
+"f": "Kung Fu Panda",
+"lot": "validee",
+"w": "",
+"q": "Grue Kung Fu Panda",
+"src": ""
+},
+{
+"id": "pop-mante",
+"n": "Mante",
+"s": 2,
+"f": "Kung Fu Panda",
+"lot": "validee",
+"w": "",
+"q": "Mante Kung Fu Panda",
+"src": ""
+},
+{
+"id": "pop-docteur-finkelstein",
+"n": "Docteur Finkelstein",
+"s": 2,
+"f": "L'Étrange Noël de M. Jack",
+"lot": "validee",
+"w": "",
+"q": "Docteur Finkelstein L'Étrange Noël de M. Jack",
+"src": ""
+},
+{
+"id": "pop-le-maire-d-halloween",
+"n": "Le Maire d'Halloween",
+"s": 2,
+"f": "L'Étrange Noël de M. Jack",
+"lot": "validee",
+"w": "",
+"q": "Le Maire d'Halloween L'Étrange Noël de M. Jack",
+"src": ""
+},
+{
+"id": "pop-madame-samovar",
+"n": "Madame Samovar",
+"s": 2,
+"f": "La Belle et la Bête",
+"lot": "validee",
+"w": "",
+"q": "Madame Samovar La Belle et la Bête",
+"src": ""
+},
+{
+"id": "pop-zip",
+"n": "Zip",
+"s": 2,
+"f": "La Belle et la Bête",
+"lot": "validee",
+"w": "",
+"q": "Zip La Belle et la Bête",
+"src": ""
+},
+{
+"id": "pop-penny-fitzgerald",
+"n": "Penny Fitzgerald",
+"s": 2,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Penny Fitzgerald Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-tina-rex",
+"n": "Tina Rex",
+"s": 2,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Tina Rex Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-george-banks",
+"n": "George Banks",
+"s": 2,
+"f": "Mary Poppins",
+"lot": "validee",
+"w": "",
+"q": "George Banks Mary Poppins",
+"src": ""
+},
+{
+"id": "pop-meeko",
+"n": "Meeko",
+"s": 2,
+"f": "Pocahontas",
+"lot": "validee",
+"w": "",
+"q": "Meeko Pocahontas",
+"src": ""
+},
+{
+"id": "pop-dragonne",
+"n": "Dragonne",
+"s": 2,
+"f": "Shrek",
+"lot": "validee",
+"w": "",
+"q": "Dragonne Shrek",
+"src": ""
+},
+{
+"id": "pop-jerry-totally-spies",
+"n": "Jerry (Totally Spies)",
+"s": 2,
+"f": "Totally Spies!",
+"lot": "validee",
+"w": "",
+"q": "Jerry (Totally Spies) Totally Spies!",
+"src": ""
+},
+{
+"id": "pop-doug-billings",
+"n": "Doug Billings",
+"s": 2,
+"f": "Very Bad Trip",
+"lot": "validee",
+"w": "",
+"q": "Doug Billings Very Bad Trip",
+"src": ""
+},
+{
+"id": "pop-brandon",
+"n": "Brandon",
+"s": 2,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Brandon Winx Club",
+"src": ""
+},
+{
+"id": "pop-darcy",
+"n": "Darcy",
+"s": 2,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Darcy Winx Club",
+"src": ""
+},
+{
+"id": "pop-sky",
+"n": "Sky",
+"s": 2,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Sky Winx Club",
+"src": ""
+},
+{
+"id": "pop-stormy",
+"n": "Stormy",
+"s": 2,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Stormy Winx Club",
+"src": ""
+},
+{
+"id": "pop-arc-en-ciel",
+"n": "Arc-en-Ciel",
+"s": 2,
+"f": "Yakari",
+"lot": "validee",
+"w": "",
+"q": "Arc-en-Ciel Yakari",
+"src": ""
+},
+{
+"id": "pop-grand-aigle",
+"n": "Grand Aigle",
+"s": 2,
+"f": "Yakari",
+"lot": "validee",
+"w": "",
+"q": "Grand Aigle Yakari",
+"src": ""
+},
+{
+"id": "pop-rajah",
+"n": "Rajah",
+"s": 1,
+"f": "Aladdin",
+"lot": "validee",
+"w": "",
+"q": "Rajah Aladdin",
+"src": ""
+},
+{
+"id": "pop-am-stram-et-gram",
+"n": "Am, Stram et Gram",
+"s": 1,
+"f": "L'Étrange Noël de M. Jack",
+"lot": "validee",
+"w": "",
+"q": "Am, Stram et Gram L'Étrange Noël de M. Jack",
+"src": ""
+},
+{
+"id": "pop-banana-joe",
+"n": "Banana Joe",
+"s": 1,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Banana Joe Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-carrie-krueger",
+"n": "Carrie Krueger",
+"s": 1,
+"f": "Le Monde incroyable de Gumball",
+"lot": "validee",
+"w": "",
+"q": "Carrie Krueger Le Monde incroyable de Gumball",
+"src": ""
+},
+{
+"id": "pop-jane-banks",
+"n": "Jane Banks",
+"s": 1,
+"f": "Mary Poppins",
+"lot": "validee",
+"w": "",
+"q": "Jane Banks Mary Poppins",
+"src": ""
+},
+{
+"id": "pop-michael-banks",
+"n": "Michael Banks",
+"s": 1,
+"f": "Mary Poppins",
+"lot": "validee",
+"w": "",
+"q": "Michael Banks Mary Poppins",
+"src": ""
+},
+{
+"id": "pop-kiko",
+"n": "Kiko",
+"s": 1,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Kiko Winx Club",
+"src": ""
+},
+{
+"id": "pop-riven",
+"n": "Riven",
+"s": 1,
+"f": "Winx Club",
+"lot": "validee",
+"w": "",
+"q": "Riven Winx Club",
+"src": ""
+},
+{
+"id": "jv-gta-cal-hampton",
+"n": "Cal Hampton",
+"s": 5,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Cal Hampton GTA",
+"src": "https://gta.wiki/images/CalHampton-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-boobie-ike",
+"n": "Boobie Ike",
+"s": 5,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Boobie Ike GTA",
+"src": "https://gta.wiki/images/BoobieIke-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-dre-quan-priest",
+"n": "Dre'Quan Priest",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Dre'Quan Priest GTA",
+"src": "https://gta.wiki/images/DreQuanPriest-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-raul-bautista",
+"n": "Raul Bautista",
+"s": 5,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Raul Bautista GTA",
+"src": "https://gta.wiki/images/RaulBautista-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-brian-heder",
+"n": "Brian Heder",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Brian Heder GTA",
+"src": "https://gta.wiki/images/BrianHeder-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-bae-luxe",
+"n": "Bae-Luxe",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Bae-Luxe GTA",
+"src": "https://gta.wiki/images/BaeLuxe-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-roxy-gta-vi",
+"n": "Roxy (GTA VI)",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Roxy (GTA VI) GTA",
+"src": "https://gta.wiki/images/Roxy-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-real-dimez",
+"n": "Real Dimez",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Real Dimez GTA",
+"src": "https://gta.wiki/images/RealDimez-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-lori-heder",
+"n": "Lori Heder",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Lori Heder GTA",
+"src": "https://gta.wiki/images/LoriHeder-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-mia-caminos",
+"n": "Mia Caminos",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Mia Caminos GTA",
+"src": "https://gta.wiki/images/MiaCaminos-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-aldo-mendez",
+"n": "Aldo Méndez",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Aldo Méndez GTA",
+"src": "https://gta.wiki/images/Mendez-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-giorgio-gallo",
+"n": "Giorgio Gallo",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Giorgio Gallo GTA",
+"src": "https://gta.wiki/images/GiorgioGallo-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-abraham-gonzalez",
+"n": "Abraham Gonzalez",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Abraham Gonzalez GTA",
+"src": "https://gta.wiki/images/AbrahamGonzalez-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-andrea-gta-vi",
+"n": "Andrea (GTA VI)",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Andrea (GTA VI) GTA",
+"src": "https://gta.wiki/images/Andrea-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-andres-de-leon",
+"n": "Andrés de León",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Andrés de León GTA",
+"src": "https://gta.wiki/images/AndresdeLeon-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-donnie-carter",
+"n": "Donnie Carter",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Donnie Carter GTA",
+"src": "https://gta.wiki/images/Donnie-GTAVI-AnExtendedLook-Portrait.png"
+},
+{
+"id": "jv-gta-karim-gta-vi",
+"n": "Karim (GTA VI)",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Karim (GTA VI) GTA",
+"src": "https://gta.wiki/images/Karim-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-katerina-rosselli",
+"n": "Katerina Rosselli",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Katerina Rosselli GTA",
+"src": "https://gta.wiki/images/KaterinaRosselli-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-kordell-grant",
+"n": "Kordell Grant",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Kordell Grant GTA",
+"src": "https://gta.wiki/images/KordellGrant-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-mattia-tauro",
+"n": "Mattia Tauro",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Mattia Tauro GTA",
+"src": "https://gta.wiki/images/Mattia-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-nate-bozer",
+"n": "Nate Bozer",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Nate Bozer GTA",
+"src": "https://gta.wiki/images/NateBozer-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-valentina-gta-vi",
+"n": "Valentina (GTA VI)",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Valentina (GTA VI) GTA",
+"src": "https://gta.wiki/images/Valentina-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-wyman",
+"n": "Wyman",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Wyman GTA",
+"src": "https://gta.wiki/images/Wyman-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-dunk-porter",
+"n": "Dunk Porter",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Dunk Porter GTA",
+"src": "https://gta.wiki/images/Dunk-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-dwnply",
+"n": "DWNPLY",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "DWNPLY GTA",
+"src": "https://gta.wiki/images/DWNPLY-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-kenton-rees",
+"n": "Kenton Rees",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Kenton Rees GTA",
+"src": "https://gta.wiki/images/KentonRees-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-nicole-park",
+"n": "Nicole Park",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Nicole Park GTA",
+"src": "https://gta.wiki/images/NicolePark-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-moses-watkins",
+"n": "Moses Watkins",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Moses Watkins GTA",
+"src": "https://gta.wiki/images/MosesWatkins-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-raina-koleva",
+"n": "Raina Koleva",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Raina Koleva GTA",
+"src": "https://gta.wiki/images/RainaKoleva-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-randy-kozlov",
+"n": "Randy Kozlov",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Randy Kozlov GTA",
+"src": "https://gta.wiki/images/RandyKozlov-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-tyrone-russo",
+"n": "Tyrone Russo",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Tyrone Russo GTA",
+"src": "https://gta.wiki/images/TyroneRusso-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-vinny-capsik",
+"n": "Vinny Capsik",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Vinny Capsik GTA",
+"src": "https://gta.wiki/images/Vinny-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-yasmani-cabrera",
+"n": "Yasmani Cabrera",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Yasmani Cabrera GTA",
+"src": "https://gta.wiki/images/Yasmani-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-benedict-halifax",
+"n": "Benedict Halifax",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Benedict Halifax GTA",
+"src": "https://gta.wiki/images/BenedictHalifax-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-dardan",
+"n": "Dardan",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Dardan GTA",
+"src": "https://gta.wiki/images/Dardan-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-francisco-delgado",
+"n": "Francisco Delgado",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Francisco Delgado GTA",
+"src": "https://gta.wiki/images/FranciscoDelgado-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-gustavo-herrera",
+"n": "Gustavo Herrera",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Gustavo Herrera GTA",
+"src": "https://gta.wiki/images/GustavoHerrera-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-pilot-pete",
+"n": "Pilot Pete",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Pilot Pete GTA",
+"src": "https://gta.wiki/images/PilotPete-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-macca-l-alligator",
+"n": "Macca l'alligator",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Macca l'alligator GTA",
+"src": "https://gta.wiki/images/Macca%26Friends-MaccaTheGator-GTAVI-CE-Artwork.png"
+},
+{
+"id": "jv-gta-chunkee-le-lamantin",
+"n": "Chunkee le lamantin",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Chunkee le lamantin GTA",
+"src": "https://gta.wiki/images/Macca%26Friends-ChunkeeTheManatee-GTAVI-CE-Artwork.png"
+},
+{
+"id": "jv-gta-pinche-le-crabe",
+"n": "Pinche le crabe",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Pinche le crabe GTA",
+"src": "https://gta.wiki/images/Macca%26Friends-PincheTheCrab-GTAVI-CE-Artwork.png"
+},
+{
+"id": "jv-gta-vice-city-gta-vi",
+"n": "Vice City (GTA VI)",
+"s": 6,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Vice City (GTA VI) GTA",
+"src": "https://gta.wiki/images/ViceCity-GTAVI-Montage.jpg"
+},
+{
+"id": "jv-gta-etat-de-leonida",
+"n": "État de Leonida",
+"s": 5,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "État de Leonida GTA",
+"src": "https://gta.wiki/images/Leonida-GTAVI-Montage.png"
+},
+{
+"id": "jv-gta-leonida-keys",
+"n": "Leonida Keys",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Leonida Keys GTA",
+"src": "https://gta.wiki/images/LeonidaKeys-GTAVI-CroppedPostcard.png"
+},
+{
+"id": "jv-gta-port-gellhorn",
+"n": "Port Gellhorn",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Port Gellhorn GTA",
+"src": "https://gta.wiki/images/PortGellhorn-GTAVI-Montage.png"
+},
+{
+"id": "jv-gta-grassrivers",
+"n": "Grassrivers",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Grassrivers GTA",
+"src": "https://gta.wiki/images/Grassrivers-GTAVI-CroppedPostcard.png"
+},
+{
+"id": "jv-gta-ambrosia-leonida",
+"n": "Ambrosia (Leonida)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ambrosia (Leonida) GTA",
+"src": "https://gta.wiki/images/Ambrosia-GTAVI-CroppedPostcard.png"
+},
+{
+"id": "jv-gta-mont-kalaga",
+"n": "Mont Kalaga",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Mont Kalaga GTA",
+"src": "https://gta.wiki/images/MountKalaga-GTAVI-CroppedPostcard.png"
+},
+{
+"id": "jv-gta-only-raw-records",
+"n": "Only Raw Records",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Only Raw Records GTA",
+"src": "https://gta.wiki/images/OnlyRawRecords-GTAVI-OfficialScreenshot-DreQuanPriest04.png"
+},
+{
+"id": "jv-gta-jack-of-hearts",
+"n": "Jack of Hearts",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Jack of Hearts GTA",
+"src": "https://gta.wiki/images/JackofHearts-GTAVI-CollectibleCardSetLogo.png"
+},
+{
+"id": "jv-gta-ocean-beach-gta-vi",
+"n": "Ocean Beach (GTA VI)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ocean Beach (GTA VI) GTA",
+"src": "https://gta.wiki/images/OceanBeach-GTAVI-Trailer1.png"
+},
+{
+"id": "jv-gta-ryder",
+"n": "Ryder (GTA)",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ryder (GTA) GTA",
+"src": "https://gta.wiki/images/LanceWilson-GTASA.png"
+},
+{
+"id": "jv-gta-roman-bellic",
+"n": "Roman Bellic",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Roman Bellic GTA",
+"src": "https://gta.wiki/images/RomanBellic-GTAIVpc.jpg"
+},
+{
+"id": "jv-gta-sweet",
+"n": "Sweet (GTA)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Sweet (GTA) GTA",
+"src": "https://gta.wiki/images/SeanJohnson-GTASA.png"
+},
+{
+"id": "jv-gta-frank-tenpenny",
+"n": "Frank Tenpenny",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Frank Tenpenny GTA",
+"src": "https://gta.wiki/images/FrankTenpenny-GTASA.png"
+},
+{
+"id": "jv-gta-og-loc",
+"n": "OG Loc",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "OG Loc GTA",
+"src": ""
+},
+{
+"id": "jv-gta-cesar-vialpando",
+"n": "Cesar Vialpando",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Cesar Vialpando GTA",
+"src": "https://gta.wiki/images/CesarVialpando-GTASA.jpg"
+},
+{
+"id": "jv-gta-lance-vance",
+"n": "Lance Vance",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Lance Vance GTA",
+"src": "https://gta.wiki/images/LanceVance-GTAVC.jpg"
+},
+{
+"id": "jv-gta-ken-rosenberg",
+"n": "Ken Rosenberg",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ken Rosenberg GTA",
+"src": "https://gta.wiki/images/KenRosenberg-GTASA.jpg"
+},
+{
+"id": "jv-gta-ricardo-diaz",
+"n": "Ricardo Diaz",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ricardo Diaz GTA",
+"src": "https://gta.wiki/images/RicardoDiaz-GTAVC.jpg"
+},
+{
+"id": "jv-gta-brucie-kibbutz",
+"n": "Brucie Kibbutz",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Brucie Kibbutz GTA",
+"src": "https://gta.wiki/images/BrucieKibbutz-GTAO.png"
+},
+{
+"id": "jv-gta-lester-crest",
+"n": "Lester Crest",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Lester Crest GTA",
+"src": "https://gta.wiki/images/LesterCrest-GTAOe-2019Portrait.png"
+},
+{
+"id": "jv-gta-chop",
+"n": "Chop (GTA)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Chop (GTA) GTA",
+"src": "https://gta.wiki/images/Chop-GTAOe-Portrait.png"
+},
+{
+"id": "jv-gta-wade-hebert",
+"n": "Wade Hebert",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Wade Hebert GTA",
+"src": "https://gta.wiki/images/WadeHebert-GTAV-Portrait.png"
+},
+{
+"id": "jv-gta-ron-jakowski",
+"n": "Ron Jakowski",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ron Jakowski GTA",
+"src": "https://gta.wiki/images/RonJakowski-GTAOe-2022Portrait.png"
+},
+{
+"id": "jv-gta-amanda-de-santa",
+"n": "Amanda De Santa",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Amanda De Santa GTA",
+"src": "https://gta.wiki/images/AmandaDeSanta-GTAOee-Portrait.png"
+},
+{
+"id": "jv-gta-jimmy-de-santa",
+"n": "Jimmy De Santa",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Jimmy De Santa GTA",
+"src": "https://gta.wiki/images/JimmyDeSanta-GTAVI-Portrait.png"
+},
+{
+"id": "jv-gta-tracey-de-santa",
+"n": "Tracey De Santa",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Tracey De Santa GTA",
+"src": "https://gta.wiki/images/TraceyDeSanta-GTAVe-Portrait.png"
+},
+{
+"id": "jv-gta-steve-haines",
+"n": "Steve Haines",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Steve Haines GTA",
+"src": "https://gta.wiki/images/SteveHaines-GTAVee.png"
+},
+{
+"id": "jv-gta-dave-norton",
+"n": "Dave Norton",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Dave Norton GTA",
+"src": "https://gta.wiki/images/DaveNorton-GTAVee.png"
+},
+{
+"id": "jv-gta-devin-weston",
+"n": "Devin Weston",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Devin Weston GTA",
+"src": "https://gta.wiki/images/DevinWeston-GTAVee-DevinCloseup.jpg"
+},
+{
+"id": "jv-gta-toni-cipriani",
+"n": "Toni Cipriani",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Toni Cipriani GTA",
+"src": "https://gta.wiki/images/ToniCipriani-GTAIII.png"
+},
+{
+"id": "jv-gta-victor-vance",
+"n": "Victor Vance",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Victor Vance GTA",
+"src": "https://gta.wiki/images/VictorVance-GTAVC2.png"
+},
+{
+"id": "jv-gta-kate-mcreary",
+"n": "Kate McReary",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Kate McReary GTA",
+"src": "https://gta.wiki/images/KateMcReary-GTAIV.png"
+},
+{
+"id": "jv-gta-packie-mcreary",
+"n": "Packie McReary",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Packie McReary GTA",
+"src": "https://gta.wiki/images/PatrickMcReary-GTAO-2019Portrait.png"
+},
+{
+"id": "jv-gta-little-jacob",
+"n": "Little Jacob",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Little Jacob GTA",
+"src": "https://gta.wiki/images/LittleJacob-GTAIV-Closeup.png"
+},
+{
+"id": "jv-gta-johnny-klebitz",
+"n": "Johnny Klebitz",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Johnny Klebitz GTA",
+"src": "https://gta.wiki/images/JohnnyKlebitz-GTAV.png"
+},
+{
+"id": "jv-gta-luis-fernando-lopez",
+"n": "Luis Fernando Lopez",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Luis Fernando Lopez GTA",
+"src": "https://gta.wiki/images/LuisFernandoLopez-TBOGT.jpg"
+},
+{
+"id": "jv-gta-gay-tony",
+"n": "Gay Tony",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Gay Tony GTA",
+"src": "https://gta.wiki/images/TonyPrince-GTAO-AfterHoursTrailer.png"
+},
+{
+"id": "jv-gta-dimitri-rascalov",
+"n": "Dimitri Rascalov",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Dimitri Rascalov GTA",
+"src": "https://gta.wiki/images/DimitriRascalov-GTAIV.jpg"
+},
+{
+"id": "jv-gta-kendl-johnson",
+"n": "Kendl Johnson",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Kendl Johnson GTA",
+"src": "https://gta.wiki/images/KendlJohnson-GTASA.png"
+},
+{
+"id": "jv-gta-the-truth",
+"n": "The Truth (GTA)",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "The Truth (GTA) GTA",
+"src": "https://gta.wiki/images/TheTruth-GTASA-HD.jpg"
+},
+{
+"id": "jv-gta-wu-zi-mu",
+"n": "Wu Zi Mu",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Wu Zi Mu GTA",
+"src": "https://gta.wiki/images/Woozie-GTASA-HD.jpg"
+},
+{
+"id": "jv-gta-mike-toreno",
+"n": "Mike Toreno",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Mike Toreno GTA",
+"src": "https://gta.wiki/images/MikeToreno-GTASA.jpg"
+},
+{
+"id": "jv-gta-eddie-pulaski",
+"n": "Eddie Pulaski",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Eddie Pulaski GTA",
+"src": "https://gta.wiki/images/EddiePulaski-GTASA.jpg"
+},
+{
+"id": "jv-gta-phil-cassidy",
+"n": "Phil Cassidy",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Phil Cassidy GTA",
+"src": "https://gta.wiki/images/Phil-GTAIII.jpg"
+},
+{
+"id": "jv-gta-mercedes-cortez",
+"n": "Mercedes Cortez",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Mercedes Cortez GTA",
+"src": "https://gta.wiki/images/MercedesCortez-GTAVC.jpg"
+},
+{
+"id": "jv-gta-asuka-kasen",
+"n": "Asuka Kasen",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Asuka Kasen GTA",
+"src": "https://gta.wiki/images/AsukaKasen-GTAIII.png"
+},
+{
+"id": "jv-gta-8-ball",
+"n": "8-Ball (GTA)",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "8-Ball (GTA) GTA",
+"src": "https://gta.wiki/images/8-Ball-GTAIII.jpg"
+},
+{
+"id": "jv-gta-salvatore-leone",
+"n": "Salvatore Leone",
+"s": 2,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Salvatore Leone GTA",
+"src": "https://gta.wiki/images/SalvatoreLeone-GTAIII.jpg"
+},
+{
+"id": "jv-gta-stretch-gta-v",
+"n": "Stretch (GTA V)",
+"s": 1,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Stretch (GTA V) GTA",
+"src": "https://gta.wiki/images/Stretch-GTAV-front.png"
+},
+{
+"id": "jv-gta-los-santos",
+"n": "Los Santos",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Los Santos GTA",
+"src": ""
+},
+{
+"id": "jv-gta-liberty-city",
+"n": "Liberty City",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Liberty City GTA",
+"src": "https://gta.wiki/images/LibertyCity-GTAIV-Montage.jpg"
+},
+{
+"id": "jv-gta-san-andreas",
+"n": "San Andreas",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "San Andreas GTA",
+"src": "https://gta.wiki/images/SanAndreas-GTASA-Montage.png"
+},
+{
+"id": "jv-gta-infernus",
+"n": "Infernus (GTA)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Infernus (GTA) GTA",
+"src": "https://gta.wiki/images/Infernus-GTAVee-FrontQuarter.png"
+},
+{
+"id": "jv-gta-rhino",
+"n": "Rhino (GTA)",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Rhino (GTA) GTA",
+"src": "https://gta.wiki/images/RhinoTank-GTAVI-FrontQuarter.png"
+},
+{
+"id": "jv-gta-jetpack",
+"n": "Jetpack (GTA)",
+"s": 4,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Jetpack (GTA) GTA",
+"src": "https://gta.wiki/images/Jetpack-GTASA.jpg"
+},
+{
+"id": "jv-gta-grove-street",
+"n": "Grove Street",
+"s": 5,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Grove Street GTA",
+"src": "https://gta.wiki/images/GroveStreetFamilies-GTASA.png"
+},
+{
+"id": "jv-gta-ballas",
+"n": "Ballas",
+"s": 3,
+"f": "GTA",
+"lot": "manque",
+"w": "",
+"q": "Ballas GTA",
+"src": ""
+},
+{
+"id": "jv-marvel-rivals-spider-man",
+"n": "Spider-Man",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Spider-Man Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Spider-Man_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-iron-man",
+"n": "Iron Man",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Iron Man Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Iron_Man_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-jeff-le-requin",
+"n": "Jeff le requin",
+"s": 6,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Jeff le requin Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Jeff_The_Landshark_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-luna-snow",
+"n": "Luna Snow",
+"s": 6,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Luna Snow Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Luna_Snow_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-venom",
+"n": "Venom",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Venom Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Venom_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-wolverine",
+"n": "Wolverine",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Wolverine Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Wolverine_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-deadpool",
+"n": "Deadpool",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Deadpool Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Deadpool_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-la-femme-invisible",
+"n": "La Femme Invisible",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "La Femme Invisible Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Invisible_Woman_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-psylocke",
+"n": "Psylocke",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Psylocke Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Psylocke_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-magik",
+"n": "Magik",
+"s": 5,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Magik Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Magik_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-doctor-strange",
+"n": "Doctor Strange",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Doctor Strange Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Doctor_Strange_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-black-panther",
+"n": "Black Panther",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Black Panther Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Black_Panther_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-captain-america",
+"n": "Captain America",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Captain America Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Captain_America_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-hulk",
+"n": "Hulk",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Hulk Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Hulk_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-thor",
+"n": "Thor",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Thor Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Thor_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-loki",
+"n": "Loki",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Loki Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Loki_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-scarlet-witch",
+"n": "Scarlet Witch",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Scarlet Witch Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Scarlet_Witch_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-hela",
+"n": "Hela",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Hela Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Hela_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-magneto",
+"n": "Magneto",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Magneto Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Magneto_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-tornade",
+"n": "Tornade",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Tornade Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Storm_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-emma-frost",
+"n": "Emma Frost",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Emma Frost Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Emma_Frost_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-phoenix",
+"n": "Phoenix",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Phoenix Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Phoenix_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-gambit",
+"n": "Gambit",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Gambit Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Gambit_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-malicia",
+"n": "Malicia",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Malicia Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Rogue_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-daredevil",
+"n": "Daredevil",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Daredevil Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Daredevil_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-la-cape-l-epee",
+"n": "La Cape & l'Épée",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "La Cape & l'Épée Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Cloak_%26_Dagger_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-rocket-raccoon",
+"n": "Rocket Raccoon",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Rocket Raccoon Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Rocket_Raccoon_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-groot",
+"n": "Groot",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Groot Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Groot_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-peni-parker",
+"n": "Peni Parker",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Peni Parker Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Peni_Parker_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-black-widow",
+"n": "Black Widow",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Black Widow Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Black_Widow_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-le-soldat-de-l-hiver",
+"n": "Le Soldat de l'hiver",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Le Soldat de l'hiver Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Winter_Soldier_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-punisher",
+"n": "Punisher",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Punisher Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/The_Punisher_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-star-lord",
+"n": "Star-Lord",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Star-Lord Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Star-Lord_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-mantis",
+"n": "Mantis",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Mantis Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Mantis_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-moon-knight",
+"n": "Moon Knight",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Moon Knight Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Moon_Knight_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-namor",
+"n": "Namor",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Namor Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Namor_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-hawkeye",
+"n": "Hawkeye",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Hawkeye Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Hawkeye_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-adam-warlock",
+"n": "Adam Warlock",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Adam Warlock Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Adam_Warlock_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-squirrel-girl",
+"n": "Squirrel Girl",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Squirrel Girl Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Squirrel_Girl_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-la-torche-humaine",
+"n": "La Torche Humaine",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "La Torche Humaine Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Human_Torch_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-mister-fantastic",
+"n": "Mister Fantastic",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Mister Fantastic Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Mister_Fantastic_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-la-chose",
+"n": "La Chose",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "La Chose Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/The_Thing_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-iron-fist",
+"n": "Iron Fist",
+"s": 2,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Iron Fist Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Iron_Fist_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-ultron",
+"n": "Ultron",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Ultron Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Ultron_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-blade",
+"n": "Blade",
+"s": 3,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Blade Marvel Rivals",
+"src": ""
+},
+{
+"id": "jv-marvel-rivals-angela",
+"n": "Angela",
+"s": 2,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Angela Marvel Rivals",
+"src": ""
+},
+{
+"id": "jv-marvel-rivals-elsa-bloodstone",
+"n": "Elsa Bloodstone",
+"s": 2,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "Elsa Bloodstone Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/Elsa_Bloodstone_Prestige_Artwork.png"
+},
+{
+"id": "jv-marvel-rivals-white-fox",
+"n": "White Fox",
+"s": 2,
+"f": "Marvel Rivals",
+"lot": "manque",
+"w": "",
+"q": "White Fox Marvel Rivals",
+"src": "https://marvelrivals.wiki.gg/images/White_Fox_Prestige_Artwork.png"
+},
+{
+"id": "jv-wuthering-waves-rover",
+"n": "Rover",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Rover Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Rover_1.png"
+},
+{
+"id": "jv-wuthering-waves-jinhsi",
+"n": "Jinhsi",
+"s": 5,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Jinhsi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Jinhsi_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-camellya",
+"n": "Camellya",
+"s": 6,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Camellya Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Camellya_Splash_Art.png"
+},
+{
+"id": "jv-wuthering-waves-la-gardienne-du-rivage",
+"n": "La Gardienne du rivage",
+"s": 5,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "La Gardienne du rivage Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Shorekeeper_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-changli",
+"n": "Changli",
+"s": 5,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Changli Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Changli_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-carlotta",
+"n": "Carlotta",
+"s": 5,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Carlotta Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Carlotta_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-cartethyia",
+"n": "Cartethyia",
+"s": 6,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Cartethyia Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Cartethyia_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-phoebe",
+"n": "Phoebe",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Phoebe Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Phoebe_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-phrolova",
+"n": "Phrolova",
+"s": 5,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Phrolova Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Phrolova_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-cantarella",
+"n": "Cantarella",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Cantarella Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Cantarella_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-zani",
+"n": "Zani",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Zani Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Zani_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-yinlin",
+"n": "Yinlin",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Yinlin Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Yinlin_Splash_Art.png"
+},
+{
+"id": "jv-wuthering-waves-jiyan",
+"n": "Jiyan",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Jiyan Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Jiyan_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-xiangli-yao",
+"n": "Xiangli Yao",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Xiangli Yao Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Xiangli_Yao_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-roccia",
+"n": "Roccia",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Roccia Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Roccia_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-brant",
+"n": "Brant",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Brant Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Brant_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-ciaccona",
+"n": "Ciaccona",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Ciaccona Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Ciaccona_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-lupa",
+"n": "Lupa",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Lupa Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Lupa_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-augusta",
+"n": "Augusta",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Augusta Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Augusta_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-iuno",
+"n": "Iuno",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Iuno Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Iuno_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-galbrena",
+"n": "Galbrena",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Galbrena Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Galbrena_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-qiuyuan",
+"n": "Qiuyuan",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Qiuyuan Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Qiuyuan_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-chisa",
+"n": "Chisa",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Chisa Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Chisa_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-zhezhi",
+"n": "Zhezhi",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Zhezhi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Zhezhi_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-encore",
+"n": "Encore",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Encore Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Encore_Splash_Art.png"
+},
+{
+"id": "jv-wuthering-waves-verina",
+"n": "Verina",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Verina Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Verina_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-calcharo",
+"n": "Calcharo",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Calcharo Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Calcharo_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-lingyang",
+"n": "Lingyang",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Lingyang Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Lingyang_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-jianxin",
+"n": "Jianxin",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Jianxin Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Jianxin_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-lynae",
+"n": "Lynae",
+"s": 3,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Lynae Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Lynae_Splash_Art.png"
+},
+{
+"id": "jv-wuthering-waves-mornye",
+"n": "Mornye",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Mornye Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Mornye_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-aemeath",
+"n": "Aemeath",
+"s": 4,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Aemeath Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Aemeath_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-luuk-herssen",
+"n": "Luuk Herssen",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Luuk Herssen Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Luuk_Herssen_Splash_Art.png"
+},
+{
+"id": "jv-wuthering-waves-baizhi",
+"n": "Baizhi",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Baizhi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Baizhi_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-yangyang",
+"n": "Yangyang",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Yangyang Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Yangyang_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-sanhua",
+"n": "Sanhua",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Sanhua Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Sanhua_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-danjin",
+"n": "Danjin",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Danjin Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Danjin_Card.png"
+},
+{
+"id": "jv-wuthering-waves-mortefi",
+"n": "Mortefi",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Mortefi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Mortefi_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-chixia",
+"n": "Chixia",
+"s": 2,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Chixia Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Chixia_Card.png"
+},
+{
+"id": "jv-wuthering-waves-taoqi",
+"n": "Taoqi",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Taoqi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Taoqi_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-aalto",
+"n": "Aalto",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Aalto Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Aalto_Card.jpg"
+},
+{
+"id": "jv-wuthering-waves-yuanwu",
+"n": "Yuanwu",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Yuanwu Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Yuanwu_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-youhu",
+"n": "Youhu",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Youhu Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Youhu_Full_Sprite.png"
+},
+{
+"id": "jv-wuthering-waves-lumi",
+"n": "Lumi",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Lumi Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Lumi_Card.jpg"
+},
+{
+"id": "jv-wuthering-waves-buling",
+"n": "Buling",
+"s": 1,
+"f": "Wuthering Waves",
+"lot": "manque",
+"w": "",
+"q": "Buling Wuthering Waves",
+"src": "https://wutheringwaves.wiki.gg/images/Buling_Full_Sprite.png"
+},
+{
+"id": "jv-honkai-star-rail-kafka",
+"n": "Kafka",
+"s": 6,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Kafka Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1005.png"
+},
+{
+"id": "jv-honkai-star-rail-luciole",
+"n": "Luciole",
+"s": 6,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Luciole Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1310.png"
+},
+{
+"id": "jv-honkai-star-rail-acheron",
+"n": "Achéron",
+"s": 6,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Achéron Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1308.png"
+},
+{
+"id": "jv-honkai-star-rail-louve-d-argent",
+"n": "Louve d'argent",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Louve d'argent Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1006.png"
+},
+{
+"id": "jv-honkai-star-rail-jingliu",
+"n": "Jingliu",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Jingliu Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1212.png"
+},
+{
+"id": "jv-honkai-star-rail-robin",
+"n": "Robin",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Robin Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1309.png"
+},
+{
+"id": "jv-honkai-star-rail-castorice",
+"n": "Castorice",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Castorice Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1407.png"
+},
+{
+"id": "jv-honkai-star-rail-phaenon",
+"n": "Phaénon",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Phaénon Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1408.png"
+},
+{
+"id": "jv-honkai-star-rail-sparkle",
+"n": "Sparkle",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Sparkle Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1306.png"
+},
+{
+"id": "jv-honkai-star-rail-ruan-mei",
+"n": "Ruan Mei",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Ruan Mei Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1303.png"
+},
+{
+"id": "jv-honkai-star-rail-aventurine",
+"n": "Aventurine",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Aventurine Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1304.png"
+},
+{
+"id": "jv-honkai-star-rail-nocterna",
+"n": "Nocterna",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Nocterna Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1413.png"
+},
+{
+"id": "jv-honkai-star-rail-cyrene",
+"n": "Cyrène",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Cyrène Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1415.png"
+},
+{
+"id": "jv-honkai-star-rail-la-grande-herta",
+"n": "La Grande Herta",
+"s": 5,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "La Grande Herta Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1401.png"
+},
+{
+"id": "jv-honkai-star-rail-march-7th",
+"n": "March 7th",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "March 7th Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1001.png"
+},
+{
+"id": "jv-honkai-star-rail-seele",
+"n": "Seele",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Seele Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1102.png"
+},
+{
+"id": "jv-honkai-star-rail-blade",
+"n": "Blade",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Blade Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1205.png"
+},
+{
+"id": "jv-honkai-star-rail-cygne-noir",
+"n": "Cygne noir",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Cygne noir Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1307.png"
+},
+{
+"id": "jv-honkai-star-rail-feixiao",
+"n": "Feixiao",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Feixiao Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1220.png"
+},
+{
+"id": "jv-honkai-star-rail-jing-yuan",
+"n": "Jing Yuan",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Jing Yuan Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1204.png"
+},
+{
+"id": "jv-honkai-star-rail-sunday",
+"n": "Sunday",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Sunday Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1313.png"
+},
+{
+"id": "jv-honkai-star-rail-fu-xuan",
+"n": "Fu Xuan",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Fu Xuan Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1208.png"
+},
+{
+"id": "jv-honkai-star-rail-hyacine",
+"n": "Hyacine",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Hyacine Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1409.png"
+},
+{
+"id": "jv-honkai-star-rail-mydei",
+"n": "Mydei",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Mydei Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1404.png"
+},
+{
+"id": "jv-honkai-star-rail-tribbie",
+"n": "Tribbie",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Tribbie Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1403.png"
+},
+{
+"id": "jv-honkai-star-rail-aglae",
+"n": "Aglaé",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Aglaé Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1402.png"
+},
+{
+"id": "jv-honkai-star-rail-himeko",
+"n": "Himeko",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Himeko Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1003.png"
+},
+{
+"id": "jv-honkai-star-rail-bronya",
+"n": "Bronya",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Bronya Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1101.png"
+},
+{
+"id": "jv-honkai-star-rail-dr-ratio",
+"n": "Dr Ratio",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Dr Ratio Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1305.png"
+},
+{
+"id": "jv-honkai-star-rail-jade",
+"n": "Jade",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Jade Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1314.png"
+},
+{
+"id": "jv-honkai-star-rail-dan-heng-imbibitor-lunae",
+"n": "Dan Heng • Imbibitor Lunae",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Dan Heng • Imbibitor Lunae Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1213.png"
+},
+{
+"id": "jv-honkai-star-rail-huohuo",
+"n": "Huohuo",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Huohuo Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1217.png"
+},
+{
+"id": "jv-honkai-star-rail-topaz-et-compti",
+"n": "Topaz et Compti",
+"s": 4,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Topaz et Compti Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1112.png"
+},
+{
+"id": "jv-honkai-star-rail-dan-heng",
+"n": "Dan Heng",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Dan Heng Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1002.png"
+},
+{
+"id": "jv-honkai-star-rail-welt",
+"n": "Welt",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Welt Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1004.png"
+},
+{
+"id": "jv-honkai-star-rail-gepard",
+"n": "Gepard",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Gepard Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1104.png"
+},
+{
+"id": "jv-honkai-star-rail-clara",
+"n": "Clara",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Clara Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1107.png"
+},
+{
+"id": "jv-honkai-star-rail-luocha",
+"n": "Luocha",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Luocha Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1203.png"
+},
+{
+"id": "jv-honkai-star-rail-yanqing",
+"n": "Yanqing",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Yanqing Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1209.png"
+},
+{
+"id": "jv-honkai-star-rail-bailu",
+"n": "Bailu",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Bailu Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1211.png"
+},
+{
+"id": "jv-honkai-star-rail-jiaoqiu",
+"n": "Jiaoqiu",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Jiaoqiu Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1218.png"
+},
+{
+"id": "jv-honkai-star-rail-yunli",
+"n": "Yunli",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Yunli Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1221.png"
+},
+{
+"id": "jv-honkai-star-rail-lingsha",
+"n": "Lingsha",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Lingsha Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1222.png"
+},
+{
+"id": "jv-honkai-star-rail-argenti",
+"n": "Argenti",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Argenti Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1302.png"
+},
+{
+"id": "jv-honkai-star-rail-le-fossoyeur",
+"n": "Le Fossoyeur",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Le Fossoyeur Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1315.png"
+},
+{
+"id": "jv-honkai-star-rail-rappa",
+"n": "Rappa",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Rappa Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1317.png"
+},
+{
+"id": "jv-honkai-star-rail-le-dahlia",
+"n": "Le Dahlia",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Le Dahlia Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1321.png"
+},
+{
+"id": "jv-honkai-star-rail-anaxa",
+"n": "Anaxa",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Anaxa Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1405.png"
+},
+{
+"id": "jv-honkai-star-rail-cipher",
+"n": "Cipher",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Cipher Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1406.png"
+},
+{
+"id": "jv-honkai-star-rail-hysilens",
+"n": "Hysilens",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Hysilens Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1410.png"
+},
+{
+"id": "jv-honkai-star-rail-cerydra",
+"n": "Cérydra",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Cérydra Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1412.png"
+},
+{
+"id": "jv-honkai-star-rail-herta",
+"n": "Herta",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Herta Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1013.png"
+},
+{
+"id": "jv-honkai-star-rail-tingyun",
+"n": "Tingyun",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Tingyun Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1202.png"
+},
+{
+"id": "jv-honkai-star-rail-gallagher",
+"n": "Gallagher",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Gallagher Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1301.png"
+},
+{
+"id": "jv-honkai-star-rail-peregrine",
+"n": "Pérégrine",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Pérégrine Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1225.png"
+},
+{
+"id": "jv-honkai-star-rail-sparxie",
+"n": "Sparxie",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Sparxie Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1501.png"
+},
+{
+"id": "jv-honkai-star-rail-yao-guang",
+"n": "Yao Guang",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Yao Guang Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1502.png"
+},
+{
+"id": "jv-honkai-star-rail-perle",
+"n": "Perle",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Perle Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1503.png"
+},
+{
+"id": "jv-honkai-star-rail-dan-heng-permansor-terrae",
+"n": "Dan Heng • Permansor Terrae",
+"s": 3,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Dan Heng • Permansor Terrae Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1414.png"
+},
+{
+"id": "jv-honkai-star-rail-serval",
+"n": "Serval",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Serval Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1103.png"
+},
+{
+"id": "jv-honkai-star-rail-natasha",
+"n": "Natasha",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Natasha Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1105.png"
+},
+{
+"id": "jv-honkai-star-rail-pela",
+"n": "Pela",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Pela Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1106.png"
+},
+{
+"id": "jv-honkai-star-rail-sampo",
+"n": "Sampo",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Sampo Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1108.png"
+},
+{
+"id": "jv-honkai-star-rail-hook",
+"n": "Hook",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Hook Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1109.png"
+},
+{
+"id": "jv-honkai-star-rail-lynx",
+"n": "Lynx",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Lynx Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1110.png"
+},
+{
+"id": "jv-honkai-star-rail-asta",
+"n": "Asta",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Asta Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1009.png"
+},
+{
+"id": "jv-honkai-star-rail-qingque",
+"n": "Qingque",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Qingque Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1201.png"
+},
+{
+"id": "jv-honkai-star-rail-sushang",
+"n": "Sushang",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Sushang Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1206.png"
+},
+{
+"id": "jv-honkai-star-rail-guinaifen",
+"n": "Guinaifen",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Guinaifen Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1210.png"
+},
+{
+"id": "jv-honkai-star-rail-yukong",
+"n": "Yukong",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Yukong Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1207.png"
+},
+{
+"id": "jv-honkai-star-rail-xueyi",
+"n": "Xueyi",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Xueyi Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1214.png"
+},
+{
+"id": "jv-honkai-star-rail-hanya",
+"n": "Hanya",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Hanya Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1215.png"
+},
+{
+"id": "jv-honkai-star-rail-moze",
+"n": "Moze",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Moze Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1223.png"
+},
+{
+"id": "jv-honkai-star-rail-micha",
+"n": "Micha",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Micha Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1312.png"
+},
+{
+"id": "jv-honkai-star-rail-ashveil",
+"n": "Ashveil",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Ashveil Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1504.png"
+},
+{
+"id": "jv-honkai-star-rail-evanescia",
+"n": "Evanescia",
+"s": 2,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Evanescia Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1505.png"
+},
+{
+"id": "jv-honkai-star-rail-arlan",
+"n": "Arlan",
+"s": 1,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Arlan Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1008.png"
+},
+{
+"id": "jv-honkai-star-rail-luka",
+"n": "Luka",
+"s": 1,
+"f": "Honkai: Star Rail",
+"lot": "manque",
+"w": "",
+"q": "Luka Honkai: Star Rail",
+"src": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_portrait/1111.png"
+},
+{
+"id": "jv-zenless-zone-zero-miyabi",
+"n": "Miyabi",
+"s": 6,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Miyabi Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole13.png"
+},
+{
+"id": "jv-zenless-zone-zero-ellen",
+"n": "Ellen",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Ellen Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole21.png"
+},
+{
+"id": "jv-zenless-zone-zero-jane",
+"n": "Jane",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Jane Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole24.png"
+},
+{
+"id": "jv-zenless-zone-zero-yixuan",
+"n": "Yixuan",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Yixuan Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole44.png"
+},
+{
+"id": "jv-zenless-zone-zero-viviane",
+"n": "Viviane",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Viviane Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole41.png"
+},
+{
+"id": "jv-zenless-zone-zero-evelyne",
+"n": "Evelyne",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Evelyne Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole37.png"
+},
+{
+"id": "jv-zenless-zone-zero-astra-yao",
+"n": "Astra Yao",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Astra Yao Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole36.png"
+},
+{
+"id": "jv-zenless-zone-zero-ye-shunguang",
+"n": "Ye Shunguang",
+"s": 5,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Ye Shunguang Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole55.png"
+},
+{
+"id": "jv-zenless-zone-zero-nicole",
+"n": "Nicole",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Nicole Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole12.png"
+},
+{
+"id": "jv-zenless-zone-zero-anby",
+"n": "Anby",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Anby Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole01.png"
+},
+{
+"id": "jv-zenless-zone-zero-zhu-yuan",
+"n": "Zhu Yuan",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Zhu Yuan Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole23.png"
+},
+{
+"id": "jv-zenless-zone-zero-lycaon",
+"n": "Lycaon",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Lycaon Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole18.png"
+},
+{
+"id": "jv-zenless-zone-zero-burnice",
+"n": "Burnice",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Burnice Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole32.png"
+},
+{
+"id": "jv-zenless-zone-zero-cesar",
+"n": "César",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "César Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole25.png"
+},
+{
+"id": "jv-zenless-zone-zero-yanagi",
+"n": "Yanagi",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Yanagi Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole31.png"
+},
+{
+"id": "jv-zenless-zone-zero-alice",
+"n": "Alice",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Alice Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole46.png"
+},
+{
+"id": "jv-zenless-zone-zero-soldat-0-anby",
+"n": "Soldat 0 - Anby",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Soldat 0 - Anby Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole40.png"
+},
+{
+"id": "jv-zenless-zone-zero-gachette",
+"n": "Gâchette",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Gâchette Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole39.png"
+},
+{
+"id": "jv-zenless-zone-zero-soldat-11",
+"n": "Soldat 11",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Soldat 11 Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole05.png"
+},
+{
+"id": "jv-zenless-zone-zero-nekomata",
+"n": "Nekomata",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Nekomata Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole11.png"
+},
+{
+"id": "jv-zenless-zone-zero-billy",
+"n": "Billy",
+"s": 4,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Billy Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole10.png"
+},
+{
+"id": "jv-zenless-zone-zero-qingyi",
+"n": "Qingyi",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Qingyi Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole29.png"
+},
+{
+"id": "jv-zenless-zone-zero-grace",
+"n": "Grace",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Grace Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole20.png"
+},
+{
+"id": "jv-zenless-zone-zero-koleda",
+"n": "Koleda",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Koleda Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole14.png"
+},
+{
+"id": "jv-zenless-zone-zero-rina",
+"n": "Rina",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Rina Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole22.png"
+},
+{
+"id": "jv-zenless-zone-zero-lighter",
+"n": "Lighter",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Lighter Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole26.png"
+},
+{
+"id": "jv-zenless-zone-zero-hugo",
+"n": "Hugo",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Hugo Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole42.png"
+},
+{
+"id": "jv-zenless-zone-zero-harumasa",
+"n": "Harumasa",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Harumasa Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole35.png"
+},
+{
+"id": "jv-zenless-zone-zero-yuzuha",
+"n": "Yuzuha",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Yuzuha Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole47.png"
+},
+{
+"id": "jv-zenless-zone-zero-ju-fufu",
+"n": "Ju Fufu",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Ju Fufu Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole43.png"
+},
+{
+"id": "jv-zenless-zone-zero-lucia",
+"n": "Lucia",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Lucia Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole50.png"
+},
+{
+"id": "jv-zenless-zone-zero-seed",
+"n": "Seed",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Seed Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole48.png"
+},
+{
+"id": "jv-zenless-zone-zero-orphie-magus",
+"n": "Orphie & Magus",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Orphie & Magus Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole49.png"
+},
+{
+"id": "jv-zenless-zone-zero-yidhari",
+"n": "Yidhari",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Yidhari Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole52.png"
+},
+{
+"id": "jv-zenless-zone-zero-dialyn",
+"n": "Dialyn",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Dialyn Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole54.png"
+},
+{
+"id": "jv-zenless-zone-zero-zhao",
+"n": "Zhao",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Zhao Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole56.png"
+},
+{
+"id": "jv-zenless-zone-zero-piper",
+"n": "Piper",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Piper Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole28.png"
+},
+{
+"id": "jv-zenless-zone-zero-lucy",
+"n": "Lucy",
+"s": 3,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Lucy Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole27.png"
+},
+{
+"id": "jv-zenless-zone-zero-corin",
+"n": "Corin",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Corin Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole09.png"
+},
+{
+"id": "jv-zenless-zone-zero-soukaku",
+"n": "Soukaku",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Soukaku Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole17.png"
+},
+{
+"id": "jv-zenless-zone-zero-pulchra",
+"n": "Pulchra",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Pulchra Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole38.png"
+},
+{
+"id": "jv-zenless-zone-zero-pan-yinhu",
+"n": "Pan Yinhu",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Pan Yinhu Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole45.png"
+},
+{
+"id": "jv-zenless-zone-zero-manato",
+"n": "Manato",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Manato Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole51.png"
+},
+{
+"id": "jv-zenless-zone-zero-banyue",
+"n": "Banyue",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Banyue Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole53.png"
+},
+{
+"id": "jv-zenless-zone-zero-aria",
+"n": "Aria",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Aria Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole57.png"
+},
+{
+"id": "jv-zenless-zone-zero-sunniva",
+"n": "Sunniva",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Sunniva Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole58.png"
+},
+{
+"id": "jv-zenless-zone-zero-nangong-yu",
+"n": "Nangong Yu",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Nangong Yu Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole59.png"
+},
+{
+"id": "jv-zenless-zone-zero-cissia",
+"n": "Cissia",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Cissia Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole60.png"
+},
+{
+"id": "jv-zenless-zone-zero-billy-stellaire",
+"n": "Billy - Stellaire",
+"s": 2,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Billy - Stellaire Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole62.png"
+},
+{
+"id": "jv-zenless-zone-zero-anton",
+"n": "Anton",
+"s": 1,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Anton Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole15.png"
+},
+{
+"id": "jv-zenless-zone-zero-ben",
+"n": "Ben",
+"s": 1,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Ben Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole16.png"
+},
+{
+"id": "jv-zenless-zone-zero-seth",
+"n": "Seth",
+"s": 1,
+"f": "Zenless Zone Zero",
+"lot": "manque",
+"w": "",
+"q": "Seth Zenless Zone Zero",
+"src": "https://enka.network/ui/zzz/IconRole30.png"
+},
+{
+"id": "jv-animal-crossing-amiral",
+"n": "Amiral",
+"s": 1,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Amiral Animal Crossing",
+"src": "https://dodo.ac/np/images/2/2f/Kapp%27n_NH_2.png"
+},
+{
+"id": "jv-animal-crossing-rosie",
+"n": "Rosie",
+"s": 3,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Rosie Animal Crossing",
+"src": ""
+},
+{
+"id": "jv-animal-crossing-neferti",
+"n": "Neferti",
+"s": 4,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Neferti Animal Crossing",
+"src": "https://dodo.ac/np/images/5/56/Ankha_NH.png"
+},
+{
+"id": "jv-animal-crossing-laura",
+"n": "Laura",
+"s": 2,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Laura Animal Crossing",
+"src": ""
+},
+{
+"id": "jv-animal-crossing-robert",
+"n": "Robert",
+"s": 3,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Robert Animal Crossing",
+"src": "https://dodo.ac/np/images/e/ea/Bob_NH.png"
+},
+{
+"id": "jv-animal-crossing-charlene",
+"n": "Charlène",
+"s": 1,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Charlène Animal Crossing",
+"src": "https://dodo.ac/np/images/1/16/Muffy_NH.png"
+},
+{
+"id": "jv-animal-crossing-meli-et-melo",
+"n": "Méli et Mélo",
+"s": 4,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Méli et Mélo Animal Crossing",
+"src": "https://dodo.ac/np/images/a/a1/Timmy_%26_Tommy_NH_Transparent.png"
+},
+{
+"id": "jv-animal-crossing-thibou",
+"n": "Thibou",
+"s": 3,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Thibou Animal Crossing",
+"src": "https://dodo.ac/np/images/f/fe/Blathers_NH_2.png"
+},
+{
+"id": "jv-animal-crossing-rounard",
+"n": "Rounard",
+"s": 3,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Rounard Animal Crossing",
+"src": "https://dodo.ac/np/images/4/42/Redd_NH.png"
+},
+{
+"id": "jv-animal-crossing-layette",
+"n": "Layette",
+"s": 3,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Layette Animal Crossing",
+"src": "https://dodo.ac/np/images/8/80/Mabel_NH.png"
+},
+{
+"id": "jv-animal-crossing-blaise",
+"n": "Blaise",
+"s": 2,
+"f": "Animal Crossing",
+"lot": "idee",
+"w": "",
+"q": "Blaise Animal Crossing",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-diablos",
+"n": "Diablos",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Diablos Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-tigrex",
+"n": "Tigrex",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Tigrex Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-zinogre",
+"n": "Zinogre",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Zinogre Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-kirin",
+"n": "Kirin",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Kirin Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-fatalis",
+"n": "Fatalis",
+"s": 5,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Fatalis Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-teostra",
+"n": "Teostra",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Teostra Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-rathian",
+"n": "Rathian",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Rathian Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-gore-magala",
+"n": "Gore Magala",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Gore Magala Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-deviljho",
+"n": "Deviljho",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Deviljho Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-lagiacrus",
+"n": "Lagiacrus",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Lagiacrus Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-gypceros",
+"n": "Gypceros",
+"s": 1,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Gypceros Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-bazelgeuse",
+"n": "Bazelgeuse",
+"s": 2,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Bazelgeuse Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-velkhana",
+"n": "Velkhana",
+"s": 2,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Velkhana Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-magnamalo",
+"n": "Magnamalo",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Magnamalo Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-palico",
+"n": "Palico",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Palico Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-kushala-daora",
+"n": "Kushala Daora",
+"s": 2,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Kushala Daora Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-arkveld",
+"n": "Arkveld",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Arkveld Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-god-of-war-brok",
+"n": "Brok",
+"s": 4,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Brok God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-sindri",
+"n": "Sindri",
+"s": 4,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Sindri God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-faye",
+"n": "Faye",
+"s": 2,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Faye God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-thrud",
+"n": "Thrúd",
+"s": 2,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Thrúd God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-heimdall-gow",
+"n": "Heimdall (GoW)",
+"s": 3,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Heimdall (GoW) God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-hades-gow",
+"n": "Hadès (GoW)",
+"s": 3,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Hadès (GoW) God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-poseidon-gow",
+"n": "Poséidon (GoW)",
+"s": 3,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Poséidon (GoW) God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-hache-leviathan",
+"n": "Hache Léviathan",
+"s": 4,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Hache Léviathan God of War",
+"src": ""
+},
+{
+"id": "jv-god-of-war-jormungandr",
+"n": "Jörmungandr",
+"s": 4,
+"f": "God of War",
+"lot": "idee",
+"w": "",
+"q": "Jörmungandr God of War",
+"src": ""
+},
+{
+"id": "jv-minecraft-ghast",
+"n": "Ghast",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Ghast Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-blaze",
+"n": "Blaze",
+"s": 2,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Blaze Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-golem-de-fer",
+"n": "Golem de fer",
+"s": 4,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Golem de fer Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-squelette-wither",
+"n": "Squelette Wither",
+"s": 2,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Squelette Wither Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-slime",
+"n": "Slime",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Slime Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-araignee",
+"n": "Araignée",
+"s": 2,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Araignée Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-sorciere",
+"n": "Sorcière",
+"s": 2,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Sorcière Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-endermite",
+"n": "Endermite",
+"s": 1,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Endermite Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-axolotl",
+"n": "Axolotl",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Axolotl Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-tnt",
+"n": "TNT",
+"s": 4,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "TNT Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-table-d-enchantement",
+"n": "Table d'enchantement",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Table d'enchantement Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-pomme-doree",
+"n": "Pomme dorée",
+"s": 4,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Pomme dorée Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-portail-du-nether",
+"n": "Portail du Nether",
+"s": 4,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Portail du Nether Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-coffre",
+"n": "Coffre",
+"s": 2,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Coffre Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-etabli",
+"n": "Établi",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Établi Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-piston",
+"n": "Piston",
+"s": 1,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Piston Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-totem-d-immortalite",
+"n": "Totem d'immortalité",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Totem d'immortalité Minecraft",
+"src": ""
+},
+{
+"id": "jv-minecraft-elytres",
+"n": "Élytres",
+"s": 3,
+"f": "Minecraft",
+"lot": "idee",
+"w": "",
+"q": "Élytres Minecraft",
+"src": ""
+},
+{
+"id": "jv-roblox-99-nights-in-the-forest",
+"n": "99 Nights in the Forest",
+"s": 3,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "99 Nights in the Forest Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-royale-high",
+"n": "Royale High",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Royale High Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-bee-swarm-simulator",
+"n": "Bee Swarm Simulator",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Bee Swarm Simulator Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-phantom-forces",
+"n": "Phantom Forces",
+"s": 1,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Phantom Forces Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-theme-park-tycoon-2",
+"n": "Theme Park Tycoon 2",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Theme Park Tycoon 2 Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-piggy",
+"n": "Piggy",
+"s": 3,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Piggy Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-king-legacy",
+"n": "King Legacy",
+"s": 1,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "King Legacy Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-rivals",
+"n": "Rivals",
+"s": 3,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Rivals Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-forsaken",
+"n": "Forsaken",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Forsaken Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-the-strongest-battlegrounds",
+"n": "The Strongest Battlegrounds",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "The Strongest Battlegrounds Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-bacon-hair",
+"n": "Bacon Hair",
+"s": 4,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Bacon Hair Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-noob",
+"n": "Noob",
+"s": 5,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Noob Roblox",
+"src": ""
+},
+{
+"id": "jv-roblox-builderman",
+"n": "Builderman",
+"s": 2,
+"f": "Roblox",
+"lot": "idee",
+"w": "",
+"q": "Builderman Roblox",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-colm-o-driscoll",
+"n": "Colm O'Driscoll",
+"s": 2,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Colm O'Driscoll Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-kieran-duffy",
+"n": "Kieran Duffy",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Kieran Duffy Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-reverend-swanson",
+"n": "Reverend Swanson",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Reverend Swanson Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-landon-ricketts",
+"n": "Landon Ricketts",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Landon Ricketts Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-eagle-flies",
+"n": "Eagle Flies",
+"s": 2,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Eagle Flies Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-red-dead-redemption-le-marquis-de-strange",
+"n": "Le Marquis de Strange",
+"s": 1,
+"f": "Red Dead Redemption",
+"lot": "idee",
+"w": "",
+"q": "Le Marquis de Strange Red Dead Redemption",
+"src": ""
+},
+{
+"id": "jv-fallout-mister-handy",
+"n": "Mister Handy",
+"s": 3,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Mister Handy Fallout",
+"src": "https://images.fallout.wiki/2/25/RobCo_banner.webp"
+},
+{
+"id": "jv-fallout-deathclaw",
+"n": "Deathclaw",
+"s": 4,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Deathclaw Fallout",
+"src": "https://images.fallout.wiki/b/bb/Deathclaw_fo4.png"
+},
+{
+"id": "jv-fallout-le-coursier",
+"n": "Le Coursier",
+"s": 3,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Le Coursier Fallout",
+"src": "https://images.fallout.wiki/a/a2/Couriers_side_by_side.png"
+},
+{
+"id": "jv-fallout-benny",
+"n": "Benny",
+"s": 2,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Benny Fallout",
+"src": "https://images.fallout.wiki/9/95/FNV_Character_Benny.png"
+},
+{
+"id": "jv-fallout-caesar-fallout",
+"n": "Caesar (Fallout)",
+"s": 2,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Caesar (Fallout) Fallout",
+"src": "https://images.fallout.wiki/d/de/Caesar_Banner_Template.png"
+},
+{
+"id": "jv-fallout-mr-house",
+"n": "Mr. House",
+"s": 3,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Mr. House Fallout",
+"src": "https://images.fallout.wiki/2/25/RobCo_banner.webp"
+},
+{
+"id": "jv-fallout-pere-institut",
+"n": "Père (Institut)",
+"s": 1,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Père (Institut) Fallout",
+"src": ""
+},
+{
+"id": "jv-fallout-frank-horrigan",
+"n": "Frank Horrigan",
+"s": 2,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Frank Horrigan Fallout",
+"src": "https://images.fallout.wiki/8/89/Enclave_banner.webp"
+},
+{
+"id": "jv-fallout-supermutant",
+"n": "Supermutant",
+"s": 3,
+"f": "Fallout",
+"lot": "idee",
+"w": "",
+"q": "Supermutant Fallout",
+"src": ""
+},
+{
+"id": "jv-the-elder-scrolls-aela-la-chasseresse",
+"n": "Aela la Chasseresse",
+"s": 3,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Aela la Chasseresse The Elder Scrolls",
+"src": "https://images.uesp.net/5/52/SR-npc-Aela_the_Huntress.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-farkas",
+"n": "Farkas",
+"s": 1,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Farkas The Elder Scrolls",
+"src": "https://images.uesp.net/c/c2/SR-npc-Farkas.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-delphine",
+"n": "Delphine",
+"s": 1,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Delphine The Elder Scrolls",
+"src": "https://images.uesp.net/7/73/SR-npc-Delphine_02.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-m-aiq-le-menteur",
+"n": "M'aiq le Menteur",
+"s": 3,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "M'aiq le Menteur The Elder Scrolls",
+"src": "https://images.uesp.net/6/61/SR-npc-M%27aiq_the_Liar.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-astrid",
+"n": "Astrid",
+"s": 2,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Astrid The Elder Scrolls",
+"src": "https://images.uesp.net/e/e7/SR-npc-Astrid.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-draugr",
+"n": "Draugr",
+"s": 2,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Draugr The Elder Scrolls",
+"src": "https://images.uesp.net/a/a8/SR-quest-Evil_in_Waiting_03.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-j-zargo",
+"n": "J'zargo",
+"s": 2,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "J'zargo The Elder Scrolls",
+"src": "https://images.uesp.net/0/0e/SR-npc-J%27zargo.jpg"
+},
+{
+"id": "jv-the-elder-scrolls-martin-septim",
+"n": "Martin Septim",
+"s": 2,
+"f": "The Elder Scrolls",
+"lot": "idee",
+"w": "",
+"q": "Martin Septim The Elder Scrolls",
+"src": "https://images.uesp.net/1/17/OBR-npc-Brother_Martin.jpg"
+},
+{
+"id": "jv-borderlands-maya-borderlands",
+"n": "Maya (Borderlands)",
+"s": 2,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Maya (Borderlands) Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-gaige",
+"n": "Gaige",
+"s": 2,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Gaige Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-mordecai",
+"n": "Mordecai",
+"s": 2,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Mordecai Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-roland-borderlands",
+"n": "Roland (Borderlands)",
+"s": 3,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Roland (Borderlands) Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-tannis",
+"n": "Tannis",
+"s": 1,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Tannis Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-ellie-borderlands",
+"n": "Ellie (Borderlands)",
+"s": 1,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Ellie (Borderlands) Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-scooter",
+"n": "Scooter",
+"s": 2,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Scooter Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-troy-et-tyreen-calypso",
+"n": "Troy et Tyreen Calypso",
+"s": 2,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Troy et Tyreen Calypso Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-psycho",
+"n": "Psycho",
+"s": 4,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Psycho Borderlands",
+"src": ""
+},
+{
+"id": "jv-borderlands-marcus-kincaid",
+"n": "Marcus Kincaid",
+"s": 1,
+"f": "Borderlands",
+"lot": "idee",
+"w": "",
+"q": "Marcus Kincaid Borderlands",
+"src": ""
+},
+{
+"id": "jv-diablo-barbare-diablo",
+"n": "Barbare (Diablo)",
+"s": 3,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Barbare (Diablo) Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-sorciere-diablo",
+"n": "Sorcière (Diablo)",
+"s": 2,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Sorcière (Diablo) Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-necromancien-diablo",
+"n": "Nécromancien (Diablo)",
+"s": 3,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Nécromancien (Diablo) Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-nova-horadrim",
+"n": "Nova Horadrim",
+"s": 1,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Nova Horadrim Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-vache-infernale",
+"n": "Vache infernale",
+"s": 3,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Vache infernale Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-neyrelle",
+"n": "Neyrelle",
+"s": 1,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Neyrelle Diablo",
+"src": ""
+},
+{
+"id": "jv-diablo-le-vagabond-noir",
+"n": "Le Vagabond noir",
+"s": 3,
+"f": "Diablo",
+"lot": "idee",
+"w": "",
+"q": "Le Vagabond noir Diablo",
+"src": ""
+},
+{
+"id": "jv-far-cry-citra",
+"n": "Citra",
+"s": 2,
+"f": "Far Cry",
+"lot": "idee",
+"w": "",
+"q": "Citra Far Cry",
+"src": ""
+},
+{
+"id": "jv-far-cry-jason-brody",
+"n": "Jason Brody",
+"s": 2,
+"f": "Far Cry",
+"lot": "idee",
+"w": "",
+"q": "Jason Brody Far Cry",
+"src": ""
+},
+{
+"id": "jv-far-cry-ajay-ghale",
+"n": "Ajay Ghale",
+"s": 1,
+"f": "Far Cry",
+"lot": "idee",
+"w": "",
+"q": "Ajay Ghale Far Cry",
+"src": ""
+},
+{
+"id": "jv-far-cry-faith-seed",
+"n": "Faith Seed",
+"s": 2,
+"f": "Far Cry",
+"lot": "idee",
+"w": "",
+"q": "Faith Seed Far Cry",
+"src": ""
+},
+{
+"id": "jv-watch-dogs-wrench",
+"n": "Wrench",
+"s": 3,
+"f": "Watch Dogs",
+"lot": "idee",
+"w": "",
+"q": "Wrench Watch Dogs",
+"src": ""
+},
+{
+"id": "jv-watch-dogs-marcus-holloway",
+"n": "Marcus Holloway",
+"s": 3,
+"f": "Watch Dogs",
+"lot": "idee",
+"w": "",
+"q": "Marcus Holloway Watch Dogs",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-simon-clair-obscur",
+"n": "Simon (Clair Obscur)",
+"s": 4,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Simon (Clair Obscur) Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_Simon.png"
+},
+{
+"id": "jv-clair-obscur-noco",
+"n": "Noco",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Noco Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-golgra",
+"n": "Golgra",
+"s": 1,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Golgra Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_Golgra.png"
+},
+{
+"id": "jv-clair-obscur-le-curateur",
+"n": "Le Curateur",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Le Curateur Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-francois-clair-obscur",
+"n": "François (Clair Obscur)",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "François (Clair Obscur) Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_Francois.png"
+},
+{
+"id": "jv-clair-obscur-gestral",
+"n": "Gestral",
+"s": 3,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Gestral Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-mime",
+"n": "Mime",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Mime Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_Mime.png"
+},
+{
+"id": "jv-clair-obscur-sirene-clair-obscur",
+"n": "Sirène (Clair Obscur)",
+"s": 2,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Sirène (Clair Obscur) Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-visages",
+"n": "Visages",
+"s": 1,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Visages Clair Obscur",
+"src": ""
+},
+{
+"id": "jv-clair-obscur-goblu",
+"n": "Goblu",
+"s": 1,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Goblu Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_Goblu.png"
+},
+{
+"id": "jv-clair-obscur-lampmaster",
+"n": "Lampmaster",
+"s": 1,
+"f": "Clair Obscur",
+"lot": "idee",
+"w": "",
+"q": "Lampmaster Clair Obscur",
+"src": "https://clairobscur.wiki.gg/images/T_UI_HUD_Portrait_LampMaster.png"
+},
+{
+"id": "jv-starcraft-tychus-findlay",
+"n": "Tychus Findlay",
+"s": 2,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Tychus Findlay StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-alexei-stukov",
+"n": "Alexei Stukov",
+"s": 1,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Alexei Stukov StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-amon-starcraft",
+"n": "Amon (StarCraft)",
+"s": 2,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Amon (StarCraft) StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-marine",
+"n": "Marine",
+"s": 4,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Marine StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-hydralisk",
+"n": "Hydralisk",
+"s": 3,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Hydralisk StarCraft",
+"src": ""
+},
+{
+"id": "jv-starcraft-zealot",
+"n": "Zealot",
+"s": 3,
+"f": "StarCraft",
+"lot": "idee",
+"w": "",
+"q": "Zealot StarCraft",
+"src": ""
+},
+{
+"id": "jv-age-of-empires-roi-guillaume-wallace",
+"n": "Roi Guillaume Wallace",
+"s": 1,
+"f": "Age of Empires",
+"lot": "idee",
+"w": "",
+"q": "Roi Guillaume Wallace Age of Empires",
+"src": ""
+},
+{
+"id": "jv-age-of-empires-archer-long-anglais",
+"n": "Archer long anglais",
+"s": 1,
+"f": "Age of Empires",
+"lot": "idee",
+"w": "",
+"q": "Archer long anglais Age of Empires",
+"src": ""
+},
+{
+"id": "jv-age-of-empires-villageois-age-of-empires",
+"n": "Villageois (Age of Empires)",
+"s": 4,
+"f": "Age of Empires",
+"lot": "idee",
+"w": "",
+"q": "Villageois (Age of Empires) Age of Empires",
+"src": ""
+},
+{
+"id": "jv-age-of-empires-pretre-wololo",
+"n": "Prêtre Wololo",
+"s": 5,
+"f": "Age of Empires",
+"lot": "idee",
+"w": "",
+"q": "Prêtre Wololo Age of Empires",
+"src": ""
+},
+{
+"id": "jv-command-and-conquer-tanya-adams",
+"n": "Tanya Adams",
+"s": 2,
+"f": "Command & Conquer",
+"lot": "idee",
+"w": "",
+"q": "Tanya Adams Command & Conquer",
+"src": ""
+},
+{
+"id": "jv-command-and-conquer-yuri",
+"n": "Yuri",
+"s": 3,
+"f": "Command & Conquer",
+"lot": "idee",
+"w": "",
+"q": "Yuri Command & Conquer",
+"src": ""
+},
+{
+"id": "jv-les-sims-bella-gothic",
+"n": "Bella Gothic",
+"s": 4,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "Bella Gothic Les Sims",
+"src": ""
+},
+{
+"id": "jv-les-sims-mortimer-gothic",
+"n": "Mortimer Gothic",
+"s": 2,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "Mortimer Gothic Les Sims",
+"src": ""
+},
+{
+"id": "jv-les-sims-la-faucheuse-sims",
+"n": "La Faucheuse (Sims)",
+"s": 3,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "La Faucheuse (Sims) Les Sims",
+"src": ""
+},
+{
+"id": "jv-les-sims-plumbob",
+"n": "Plumbob",
+"s": 4,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "Plumbob Les Sims",
+"src": ""
+},
+{
+"id": "jv-les-sims-vache-plante",
+"n": "Vache-plante",
+"s": 3,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "Vache-plante Les Sims",
+"src": ""
+},
+{
+"id": "jv-les-sims-nancy-landgraab",
+"n": "Nancy Landgraab",
+"s": 1,
+"f": "Les Sims",
+"lot": "idee",
+"w": "",
+"q": "Nancy Landgraab Les Sims",
+"src": ""
+},
+{
+"id": "jv-black-myth-le-destine-black-myth",
+"n": "Le Destiné (Black Myth)",
+"s": 4,
+"f": "Black Myth",
+"lot": "idee",
+"w": "",
+"q": "Le Destiné (Black Myth) Black Myth",
+"src": ""
+},
+{
+"id": "jv-black-myth-sun-wukong-black-myth",
+"n": "Sun Wukong (Black Myth)",
+"s": 4,
+"f": "Black Myth",
+"lot": "idee",
+"w": "",
+"q": "Sun Wukong (Black Myth) Black Myth",
+"src": ""
+},
+{
+"id": "jv-black-myth-erlang-shen",
+"n": "Erlang Shen",
+"s": 2,
+"f": "Black Myth",
+"lot": "idee",
+"w": "",
+"q": "Erlang Shen Black Myth",
+"src": ""
+},
+{
+"id": "jv-black-myth-yellow-wind-sage",
+"n": "Yellow Wind Sage",
+"s": 1,
+"f": "Black Myth",
+"lot": "idee",
+"w": "",
+"q": "Yellow Wind Sage Black Myth",
+"src": ""
+},
+{
+"id": "jv-bloodborne-alfred-bloodborne",
+"n": "Alfred (Bloodborne)",
+"s": 1,
+"f": "Bloodborne",
+"lot": "idee",
+"w": "",
+"q": "Alfred (Bloodborne) Bloodborne",
+"src": ""
+},
+{
+"id": "jv-lies-of-p-sophia-lies-of-p",
+"n": "Sophia (Lies of P)",
+"s": 2,
+"f": "Lies of P",
+"lot": "idee",
+"w": "",
+"q": "Sophia (Lies of P) Lies of P",
+"src": ""
+},
+{
+"id": "jv-lies-of-p-geppetto-lies-of-p",
+"n": "Geppetto (Lies of P)",
+"s": 2,
+"f": "Lies of P",
+"lot": "idee",
+"w": "",
+"q": "Geppetto (Lies of P) Lies of P",
+"src": ""
+},
+{
+"id": "jv-halo-sergent-johnson",
+"n": "Sergent Johnson",
+"s": 3,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Sergent Johnson Halo",
+"src": "https://halo.wiki.gallery/images/7/7b/Hw2-leader-crop-johnson.png"
+},
+{
+"id": "jv-halo-le-didacte",
+"n": "Le Didacte",
+"s": 1,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Le Didacte Halo",
+"src": "https://halo.wiki.gallery/images/1/13/HTMCC-H4_Didact_Composer_1.png"
+},
+{
+"id": "jv-halo-noble-six",
+"n": "Noble Six",
+"s": 4,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Noble Six Halo",
+"src": "https://halo.wiki.gallery/images/b/b7/HTMCC-HR_Visegrad_Six_1.png"
+},
+{
+"id": "jv-halo-grunt",
+"n": "Grunt",
+"s": 3,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Grunt Halo",
+"src": "https://halo.wiki.gallery/images/c/c4/HINF-Unggoy_Conscript.png"
+},
+{
+"id": "jv-halo-elite",
+"n": "Elite",
+"s": 3,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Elite Halo",
+"src": "https://halo.wiki.gallery/images/8/89/CEVelite.png"
+},
+{
+"id": "jv-halo-escharum",
+"n": "Escharum",
+"s": 1,
+"f": "Halo",
+"lot": "idee",
+"w": "",
+"q": "Escharum Halo",
+"src": "https://halo.wiki.gallery/images/d/dc/HINF_BearWitness.png"
+},
+{
+"id": "jv-gears-of-war-baird",
+"n": "Baird",
+"s": 2,
+"f": "Gears of War",
+"lot": "idee",
+"w": "",
+"q": "Baird Gears of War",
+"src": ""
+},
+{
+"id": "jv-gears-of-war-cole-train",
+"n": "Cole Train",
+"s": 3,
+"f": "Gears of War",
+"lot": "idee",
+"w": "",
+"q": "Cole Train Gears of War",
+"src": ""
+},
+{
+"id": "jv-gears-of-war-anya-stroud",
+"n": "Anya Stroud",
+"s": 1,
+"f": "Gears of War",
+"lot": "idee",
+"w": "",
+"q": "Anya Stroud Gears of War",
+"src": ""
+},
+{
+"id": "jv-gears-of-war-kait-diaz",
+"n": "Kait Diaz",
+"s": 2,
+"f": "Gears of War",
+"lot": "idee",
+"w": "",
+"q": "Kait Diaz Gears of War",
+"src": ""
+},
+{
+"id": "jv-gears-of-war-general-raam",
+"n": "General RAAM",
+"s": 3,
+"f": "Gears of War",
+"lot": "idee",
+"w": "",
+"q": "General RAAM Gears of War",
+"src": ""
+},
+{
+"id": "jv-portal-atlas-et-p-body",
+"n": "Atlas et P-Body",
+"s": 4,
+"f": "Portal",
+"lot": "idee",
+"w": "",
+"q": "Atlas et P-Body Portal",
+"src": ""
+},
+{
+"id": "jv-portal-cube-de-voyage",
+"n": "Cube de voyage",
+"s": 5,
+"f": "Portal",
+"lot": "idee",
+"w": "",
+"q": "Cube de voyage Portal",
+"src": ""
+},
+{
+"id": "jv-portal-tourelle",
+"n": "Tourelle",
+"s": 4,
+"f": "Portal",
+"lot": "idee",
+"w": "",
+"q": "Tourelle Portal",
+"src": "https://i1.theportalwiki.net/img/3/3e/Turret_Boxed.png"
+},
+{
+"id": "jv-half-life-strider",
+"n": "Strider",
+"s": 2,
+"f": "Half-Life",
+"lot": "idee",
+"w": "",
+"q": "Strider Half-Life",
+"src": "https://combineoverwiki.net/images/f/fd/Strider_crouched.jpg"
+},
+{
+"id": "jv-half-life-vortigaunt",
+"n": "Vortigaunt",
+"s": 2,
+"f": "Half-Life",
+"lot": "idee",
+"w": "",
+"q": "Vortigaunt Half-Life",
+"src": "https://combineoverwiki.net/images/5/5f/Vortigaunt-Trio.png"
+},
+{
+"id": "jv-half-life-le-professeur-kleiner",
+"n": "Le Professeur Kleiner",
+"s": 1,
+"f": "Half-Life",
+"lot": "idee",
+"w": "",
+"q": "Le Professeur Kleiner Half-Life",
+"src": "https://combineoverwiki.net/images/1/13/Kleiner_Portrait.jpg"
+},
+{
+"id": "jv-half-life-eli-vance",
+"n": "Eli Vance",
+"s": 2,
+"f": "Half-Life",
+"lot": "idee",
+"w": "",
+"q": "Eli Vance Half-Life",
+"src": "https://combineoverwiki.net/images/0/0d/Eli_Portrait.jpg"
+},
+{
+"id": "jv-half-life-pied-de-biche",
+"n": "Pied-de-biche",
+"s": 4,
+"f": "Half-Life",
+"lot": "idee",
+"w": "",
+"q": "Pied-de-biche Half-Life",
+"src": "https://combineoverwiki.net/images/9/9b/Crowbar_worldmodel.jpg"
+},
+{
+"id": "jv-elden-ring-persos-torrent",
+"n": "Torrent",
+"s": 3,
+"f": "Elden Ring (persos)",
+"lot": "idee",
+"w": "",
+"q": "Torrent Elden Ring (persos)",
+"src": "https://eldenring.wiki.gg/images/Eldenringtorrentidle.jpg"
+},
+{
+"id": "jv-elden-ring-persos-patches-elden-ring",
+"n": "Patches (Elden Ring)",
+"s": 2,
+"f": "Elden Ring (persos)",
+"lot": "idee",
+"w": "",
+"q": "Patches (Elden Ring) Elden Ring (persos)",
+"src": "https://eldenring.wiki.gg/images/Elden_Ring_Patches_questline_guide_header_image.jpg"
+},
+{
+"id": "jv-elden-ring-persos-nepheli-loux",
+"n": "Nepheli Loux",
+"s": 1,
+"f": "Elden Ring (persos)",
+"lot": "idee",
+"w": "",
+"q": "Nepheli Loux Elden Ring (persos)",
+"src": "https://eldenring.wiki.gg/images/ER_NPC_Nepheli_%28Stormveil%29_%289.16%29.png"
+},
+{
+"id": "jv-elden-ring-persos-commandant-niall",
+"n": "Commandant Niall",
+"s": 1,
+"f": "Elden Ring (persos)",
+"lot": "idee",
+"w": "",
+"q": "Commandant Niall Elden Ring (persos)",
+"src": "https://eldenring.wiki.gg/images/ER_Commander_Niall.png"
+},
+{
+"id": "jv-elden-ring-persos-hoarah-loux",
+"n": "Hoarah Loux",
+"s": 2,
+"f": "Elden Ring (persos)",
+"lot": "idee",
+"w": "",
+"q": "Hoarah Loux Elden Ring (persos)",
+"src": "https://eldenring.wiki.gg/images/ER_Godfrey%2C_First_Elden_Lord.png"
+},
+{
+"id": "jv-mass-effect-morinth",
+"n": "Morinth",
+"s": 1,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Morinth Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-samara",
+"n": "Samara",
+"s": 2,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Samara Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-grunt-mass-effect",
+"n": "Grunt (Mass Effect)",
+"s": 3,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Grunt (Mass Effect) Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-kaidan-alenko",
+"n": "Kaidan Alenko",
+"s": 2,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Kaidan Alenko Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-ashley-williams",
+"n": "Ashley Williams",
+"s": 2,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Ashley Williams Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-jaal",
+"n": "Jaal",
+"s": 1,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Jaal Mass Effect",
+"src": ""
+},
+{
+"id": "jv-mass-effect-moissonneur-sovereign",
+"n": "Moissonneur (Sovereign)",
+"s": 4,
+"f": "Mass Effect",
+"lot": "idee",
+"w": "",
+"q": "Moissonneur (Sovereign) Mass Effect",
+"src": ""
+},
+{
+"id": "jv-dragon-age-morrigan-dragon-age",
+"n": "Morrigan (Dragon Age)",
+"s": 4,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Morrigan (Dragon Age) Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-leliana",
+"n": "Leliana",
+"s": 3,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Leliana Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-iron-bull",
+"n": "Iron Bull",
+"s": 3,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Iron Bull Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-cassandra-pentaghast",
+"n": "Cassandra Pentaghast",
+"s": 2,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Cassandra Pentaghast Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-cullen",
+"n": "Cullen",
+"s": 2,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Cullen Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-dorian-pavus",
+"n": "Dorian Pavus",
+"s": 2,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Dorian Pavus Dragon Age",
+"src": ""
+},
+{
+"id": "jv-dragon-age-cole",
+"n": "Cole",
+"s": 1,
+"f": "Dragon Age",
+"lot": "idee",
+"w": "",
+"q": "Cole Dragon Age",
+"src": ""
+},
+{
+"id": "jv-batman-arkham-joker-arkham",
+"n": "Joker (Arkham)",
+"s": 5,
+"f": "Batman Arkham",
+"lot": "idee",
+"w": "",
+"q": "Joker (Arkham) Batman Arkham",
+"src": ""
+},
+{
+"id": "jv-batman-arkham-harley-quinn-arkham",
+"n": "Harley Quinn (Arkham)",
+"s": 4,
+"f": "Batman Arkham",
+"lot": "idee",
+"w": "",
+"q": "Harley Quinn (Arkham) Batman Arkham",
+"src": ""
+},
+{
+"id": "jv-batman-arkham-batman-arkham",
+"n": "Batman (Arkham)",
+"s": 5,
+"f": "Batman Arkham",
+"lot": "idee",
+"w": "",
+"q": "Batman (Arkham) Batman Arkham",
+"src": ""
+},
+{
+"id": "jv-batman-arkham-chevalier-d-arkham",
+"n": "Chevalier d'Arkham",
+"s": 3,
+"f": "Batman Arkham",
+"lot": "idee",
+"w": "",
+"q": "Chevalier d'Arkham Batman Arkham",
+"src": ""
+},
+{
+"id": "jv-infamous-cole-macgrath",
+"n": "Cole MacGrath",
+"s": 3,
+"f": "inFamous",
+"lot": "idee",
+"w": "",
+"q": "Cole MacGrath inFamous",
+"src": ""
+},
+{
+"id": "jv-infamous-delsin-rowe",
+"n": "Delsin Rowe",
+"s": 2,
+"f": "inFamous",
+"lot": "idee",
+"w": "",
+"q": "Delsin Rowe inFamous",
+"src": ""
+},
+{
+"id": "jv-marvel-s-spider-man-spider-man-insomniac",
+"n": "Spider-Man (Insomniac)",
+"s": 5,
+"f": "Marvel's Spider-Man",
+"lot": "idee",
+"w": "",
+"q": "Spider-Man (Insomniac) Marvel's Spider-Man",
+"src": ""
+},
+{
+"id": "jv-marvel-s-spider-man-miles-morales-insomniac",
+"n": "Miles Morales (Insomniac)",
+"s": 4,
+"f": "Marvel's Spider-Man",
+"lot": "idee",
+"w": "",
+"q": "Miles Morales (Insomniac) Marvel's Spider-Man",
+"src": ""
+},
+{
+"id": "jv-spyro-sparx",
+"n": "Sparx",
+"s": 3,
+"f": "Spyro",
+"lot": "idee",
+"w": "",
+"q": "Sparx Spyro",
+"src": ""
+},
+{
+"id": "jv-spyro-hunter-spyro",
+"n": "Hunter (Spyro)",
+"s": 2,
+"f": "Spyro",
+"lot": "idee",
+"w": "",
+"q": "Hunter (Spyro) Spyro",
+"src": ""
+},
+{
+"id": "jv-spyro-ripto",
+"n": "Ripto",
+"s": 3,
+"f": "Spyro",
+"lot": "idee",
+"w": "",
+"q": "Ripto Spyro",
+"src": ""
+},
+{
+"id": "jv-spyro-gnasty-gnorc",
+"n": "Gnasty Gnorc",
+"s": 2,
+"f": "Spyro",
+"lot": "idee",
+"w": "",
+"q": "Gnasty Gnorc Spyro",
+"src": ""
+},
+{
+"id": "jv-rayman-globox",
+"n": "Globox",
+"s": 4,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Globox Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-barbara-rayman",
+"n": "Barbara (Rayman)",
+"s": 2,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Barbara (Rayman) Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-murfy",
+"n": "Murfy",
+"s": 2,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Murfy Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-razorbeard",
+"n": "Razorbeard",
+"s": 2,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Razorbeard Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-grand-minimus",
+"n": "Grand Minimus",
+"s": 1,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Grand Minimus Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-mr-dark",
+"n": "Mr Dark",
+"s": 2,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Mr Dark Rayman",
+"src": ""
+},
+{
+"id": "jv-rayman-ptizetre",
+"n": "Ptizêtre",
+"s": 1,
+"f": "Rayman",
+"lot": "idee",
+"w": "",
+"q": "Ptizêtre Rayman",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-temmie",
+"n": "Temmie",
+"s": 3,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Temmie Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-napstablook",
+"n": "Napstablook",
+"s": 3,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Napstablook Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-gaster",
+"n": "Gaster",
+"s": 4,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Gaster Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-berdly",
+"n": "Berdly",
+"s": 1,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Berdly Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-reine-deltarune",
+"n": "Reine (Deltarune)",
+"s": 2,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Reine (Deltarune) Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-undertale-deltarune-tenna",
+"n": "Tenna",
+"s": 3,
+"f": "Undertale / Deltarune",
+"lot": "idee",
+"w": "",
+"q": "Tenna Undertale / Deltarune",
+"src": ""
+},
+{
+"id": "jv-hotline-miami-jacket",
+"n": "Jacket",
+"s": 4,
+"f": "Hotline Miami",
+"lot": "idee",
+"w": "",
+"q": "Jacket Hotline Miami",
+"src": ""
+},
+{
+"id": "jv-hotline-miami-richard-hotline-miami",
+"n": "Richard (Hotline Miami)",
+"s": 3,
+"f": "Hotline Miami",
+"lot": "idee",
+"w": "",
+"q": "Richard (Hotline Miami) Hotline Miami",
+"src": ""
+},
+{
+"id": "jv-ultrakill-v1-ultrakill",
+"n": "V1 (Ultrakill)",
+"s": 3,
+"f": "Ultrakill",
+"lot": "idee",
+"w": "",
+"q": "V1 (Ultrakill) Ultrakill",
+"src": "https://ultrakill.wiki.gg/images/V1Full.webp"
+},
+{
+"id": "jv-ultrakill-gabriel-ultrakill",
+"n": "Gabriel (Ultrakill)",
+"s": 2,
+"f": "Ultrakill",
+"lot": "idee",
+"w": "",
+"q": "Gabriel (Ultrakill) Ultrakill",
+"src": "https://ultrakill.wiki.gg/images/GabrielCustomRender.png"
+},
+{
+"id": "jv-mirror-s-edge-faith-connors",
+"n": "Faith Connors",
+"s": 4,
+"f": "Mirror's Edge",
+"lot": "idee",
+"w": "",
+"q": "Faith Connors Mirror's Edge",
+"src": ""
+},
+{
+"id": "jv-katana-zero-zero-katana-zero",
+"n": "Zero (Katana Zero)",
+"s": 2,
+"f": "Katana Zero",
+"lot": "idee",
+"w": "",
+"q": "Zero (Katana Zero) Katana Zero",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-makoto-makimura",
+"n": "Makoto Makimura",
+"s": 2,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Makoto Makimura Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-daigo-dojima",
+"n": "Daigo Dojima",
+"s": 1,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Daigo Dojima Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-koichi-adachi",
+"n": "Koichi Adachi",
+"s": 1,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Koichi Adachi Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-yu-nanba",
+"n": "Yu Nanba",
+"s": 1,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Yu Nanba Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-saeko-mukoda",
+"n": "Saeko Mukoda",
+"s": 1,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Saeko Mukoda Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-shenmue-ryo-hazuki",
+"n": "Ryo Hazuki",
+"s": 4,
+"f": "Shenmue",
+"lot": "idee",
+"w": "",
+"q": "Ryo Hazuki Shenmue",
+"src": ""
+},
+{
+"id": "jv-like-a-dragon-yakuza-nugget-le-poulet",
+"n": "Nugget le poulet",
+"s": 2,
+"f": "Like a Dragon / Yakuza",
+"lot": "idee",
+"w": "",
+"q": "Nugget le poulet Like a Dragon / Yakuza",
+"src": ""
+},
+{
+"id": "jv-little-nightmares-six",
+"n": "Six",
+"s": 5,
+"f": "Little Nightmares",
+"lot": "idee",
+"w": "",
+"q": "Six Little Nightmares",
+"src": ""
+},
+{
+"id": "jv-little-nightmares-mono",
+"n": "Mono",
+"s": 3,
+"f": "Little Nightmares",
+"lot": "idee",
+"w": "",
+"q": "Mono Little Nightmares",
+"src": ""
+},
+{
+"id": "jv-little-nightmares-the-janitor",
+"n": "The Janitor",
+"s": 1,
+"f": "Little Nightmares",
+"lot": "idee",
+"w": "",
+"q": "The Janitor Little Nightmares",
+"src": ""
+},
+{
+"id": "jv-stellar-blade-eve-stellar-blade",
+"n": "Eve (Stellar Blade)",
+"s": 4,
+"f": "Stellar Blade",
+"lot": "idee",
+"w": "",
+"q": "Eve (Stellar Blade) Stellar Blade",
+"src": ""
+},
+{
+"id": "jv-omori-omori",
+"n": "Omori",
+"s": 4,
+"f": "Omori",
+"lot": "idee",
+"w": "",
+"q": "Omori Omori",
+"src": ""
+},
+{
+"id": "jv-omori-sunny-omori",
+"n": "Sunny (Omori)",
+"s": 2,
+"f": "Omori",
+"lot": "idee",
+"w": "",
+"q": "Sunny (Omori) Omori",
+"src": ""
+},
+{
+"id": "jv-omori-aubrey",
+"n": "Aubrey",
+"s": 1,
+"f": "Omori",
+"lot": "idee",
+"w": "",
+"q": "Aubrey Omori",
+"src": ""
+},
+{
+"id": "jv-medal-of-honor-medal-of-honor",
+"n": "Medal of Honor",
+"s": 3,
+"f": "Medal of Honor",
+"lot": "idee",
+"w": "",
+"q": "Medal of Honor Medal of Honor",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/47790/library_600x900_2x.jpg"
+},
+{
+"id": "jv-medal-of-honor-medal-of-honor-debarquement-allie",
+"n": "Medal of Honor: Débarquement allié",
+"s": 4,
+"f": "Medal of Honor",
+"lot": "idee",
+"w": "",
+"q": "Medal of Honor: Débarquement allié Medal of Honor",
+"src": ""
+},
+{
+"id": "jv-ni-no-kuni-ni-no-kuni",
+"n": "Ni no Kuni",
+"s": 3,
+"f": "Ni no Kuni",
+"lot": "idee",
+"w": "",
+"q": "Ni no Kuni Ni no Kuni",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/798460/library_600x900_2x.jpg"
+},
+{
+"id": "jv-ni-no-kuni-lumi-drippy",
+"n": "Lumi (Drippy)",
+"s": 2,
+"f": "Ni no Kuni",
+"lot": "idee",
+"w": "",
+"q": "Lumi (Drippy) Ni no Kuni",
+"src": ""
+},
+{
+"id": "jv-skies-of-arcadia-skies-of-arcadia",
+"n": "Skies of Arcadia",
+"s": 2,
+"f": "Skies of Arcadia",
+"lot": "idee",
+"w": "",
+"q": "Skies of Arcadia Skies of Arcadia",
+"src": ""
+},
+{
+"id": "jv-goat-simulator-goat-simulator",
+"n": "Goat Simulator",
+"s": 4,
+"f": "Goat Simulator",
+"lot": "idee",
+"w": "",
+"q": "Goat Simulator Goat Simulator",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/265930/library_600x900_2x.jpg"
+},
+{
+"id": "jv-peak-peak",
+"n": "PEAK",
+"s": 3,
+"f": "PEAK",
+"lot": "idee",
+"w": "",
+"q": "PEAK PEAK",
+"src": ""
+},
+{
+"id": "jv-megabonk-megabonk",
+"n": "Megabonk",
+"s": 2,
+"f": "Megabonk",
+"lot": "idee",
+"w": "",
+"q": "Megabonk Megabonk",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/3405340/library_600x900_2x.jpg"
+},
+{
+"id": "jv-pokemon-tcg-pocket-pokemon-tcg-pocket",
+"n": "Pokémon TCG Pocket",
+"s": 4,
+"f": "Pokémon TCG Pocket",
+"lot": "idee",
+"w": "",
+"q": "Pokémon TCG Pocket Pokémon TCG Pocket",
+"src": ""
+},
+{
+"id": "jv-infinity-nikki-infinity-nikki",
+"n": "Infinity Nikki",
+"s": 2,
+"f": "Infinity Nikki",
+"lot": "idee",
+"w": "",
+"q": "Infinity Nikki Infinity Nikki",
+"src": ""
+},
+{
+"id": "jv-lords-of-the-fallen-lords-of-the-fallen",
+"n": "Lords of the Fallen",
+"s": 1,
+"f": "Lords of the Fallen",
+"lot": "idee",
+"w": "",
+"q": "Lords of the Fallen Lords of the Fallen",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1501750/library_600x900_2x.jpg"
+},
+{
+"id": "jv-oddworld-abe",
+"n": "Abe",
+"s": 4,
+"f": "Oddworld",
+"lot": "idee",
+"w": "",
+"q": "Abe Oddworld",
+"src": ""
+},
+{
+"id": "jv-oddworld-oddworld-l-odyssee-d-abe",
+"n": "Oddworld: L'Odyssée d'Abe",
+"s": 4,
+"f": "Oddworld",
+"lot": "idee",
+"w": "",
+"q": "Oddworld: L'Odyssée d'Abe Oddworld",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/15700/library_600x900_2x.jpg"
+},
+{
+"id": "jv-earthworm-jim-earthworm-jim",
+"n": "Earthworm Jim",
+"s": 4,
+"f": "Earthworm Jim",
+"lot": "idee",
+"w": "",
+"q": "Earthworm Jim Earthworm Jim",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/38480/library_600x900_2x.jpg"
+},
+{
+"id": "jv-bubsy-bubsy",
+"n": "Bubsy",
+"s": 1,
+"f": "Bubsy",
+"lot": "idee",
+"w": "",
+"q": "Bubsy Bubsy",
+"src": ""
+},
+{
+"id": "jv-another-world-another-world",
+"n": "Another World",
+"s": 3,
+"f": "Another World",
+"lot": "idee",
+"w": "",
+"q": "Another World Another World",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1246390/library_600x900_2x.jpg"
+},
+{
+"id": "jv-flashback-flashback",
+"n": "Flashback",
+"s": 2,
+"f": "Flashback",
+"lot": "idee",
+"w": "",
+"q": "Flashback Flashback",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2252960/library_600x900_2x.jpg"
+},
+{
+"id": "jv-alone-in-the-dark-alone-in-the-dark",
+"n": "Alone in the Dark",
+"s": 3,
+"f": "Alone in the Dark",
+"lot": "idee",
+"w": "",
+"q": "Alone in the Dark Alone in the Dark",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1310410/library_600x900_2x.jpg"
+},
+{
+"id": "jv-soul-reaver-raziel",
+"n": "Raziel",
+"s": 3,
+"f": "Soul Reaver",
+"lot": "idee",
+"w": "",
+"q": "Raziel Soul Reaver",
+"src": ""
+},
+{
+"id": "jv-soul-reaver-kain",
+"n": "Kain",
+"s": 2,
+"f": "Soul Reaver",
+"lot": "idee",
+"w": "",
+"q": "Kain Soul Reaver",
+"src": ""
+},
+{
+"id": "jv-psychonauts-raz",
+"n": "Raz",
+"s": 2,
+"f": "Psychonauts",
+"lot": "idee",
+"w": "",
+"q": "Raz Psychonauts",
+"src": ""
+},
+{
+"id": "jv-okami-issun",
+"n": "Issun",
+"s": 1,
+"f": "Okami",
+"lot": "idee",
+"w": "",
+"q": "Issun Okami",
+"src": ""
+},
+{
+"id": "jv-shadow-of-the-colossus-wander",
+"n": "Wander",
+"s": 4,
+"f": "Shadow of the Colossus",
+"lot": "idee",
+"w": "",
+"q": "Wander Shadow of the Colossus",
+"src": ""
+},
+{
+"id": "jv-shadow-of-the-colossus-agro",
+"n": "Agro",
+"s": 3,
+"f": "Shadow of the Colossus",
+"lot": "idee",
+"w": "",
+"q": "Agro Shadow of the Colossus",
+"src": ""
+},
+{
+"id": "jv-shadow-of-the-colossus-trico",
+"n": "Trico",
+"s": 4,
+"f": "Shadow of the Colossus",
+"lot": "idee",
+"w": "",
+"q": "Trico Shadow of the Colossus",
+"src": ""
+},
+{
+"id": "jv-detroit-connor-detroit",
+"n": "Connor (Detroit)",
+"s": 5,
+"f": "Detroit: Become Human",
+"lot": "idee",
+"w": "",
+"q": "Connor (Detroit) Detroit: Become Human",
+"src": ""
+},
+{
+"id": "jv-detroit-kara-detroit",
+"n": "Kara (Detroit)",
+"s": 4,
+"f": "Detroit: Become Human",
+"lot": "idee",
+"w": "",
+"q": "Kara (Detroit) Detroit: Become Human",
+"src": ""
+},
+{
+"id": "jv-detroit-markus-detroit",
+"n": "Markus (Detroit)",
+"s": 4,
+"f": "Detroit: Become Human",
+"lot": "idee",
+"w": "",
+"q": "Markus (Detroit) Detroit: Become Human",
+"src": ""
+},
+{
+"id": "jv-heavy-rain-ethan-mars",
+"n": "Ethan Mars",
+"s": 3,
+"f": "Heavy Rain",
+"lot": "idee",
+"w": "",
+"q": "Ethan Mars Heavy Rain",
+"src": ""
+},
+{
+"id": "jv-heavy-rain-le-tueur-aux-origamis",
+"n": "Le Tueur aux origamis",
+"s": 3,
+"f": "Heavy Rain",
+"lot": "idee",
+"w": "",
+"q": "Le Tueur aux origamis Heavy Rain",
+"src": ""
+},
+{
+"id": "jv-death-stranding-sam-porter-bridges",
+"n": "Sam Porter Bridges",
+"s": 4,
+"f": "Death Stranding",
+"lot": "idee",
+"w": "",
+"q": "Sam Porter Bridges Death Stranding",
+"src": ""
+},
+{
+"id": "jv-death-stranding-cliff-unger",
+"n": "Cliff Unger",
+"s": 3,
+"f": "Death Stranding",
+"lot": "idee",
+"w": "",
+"q": "Cliff Unger Death Stranding",
+"src": ""
+},
+{
+"id": "jv-death-stranding-fragile",
+"n": "Fragile",
+"s": 2,
+"f": "Death Stranding",
+"lot": "idee",
+"w": "",
+"q": "Fragile Death Stranding",
+"src": ""
+},
+{
+"id": "jv-death-stranding-higgs",
+"n": "Higgs",
+"s": 2,
+"f": "Death Stranding",
+"lot": "idee",
+"w": "",
+"q": "Higgs Death Stranding",
+"src": ""
+},
+{
+"id": "jv-returnal-selene",
+"n": "Selene",
+"s": 2,
+"f": "Returnal",
+"lot": "idee",
+"w": "",
+"q": "Selene Returnal",
+"src": ""
+},
+{
+"id": "jv-chrono-trigger-lucca",
+"n": "Lucca",
+"s": 3,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Lucca Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/6/6a/Lucca2.png"
+},
+{
+"id": "jv-chrono-trigger-marle",
+"n": "Marle",
+"s": 3,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Marle Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/0/01/Marle2.png"
+},
+{
+"id": "jv-chrono-trigger-frog-chrono-trigger",
+"n": "Frog (Chrono Trigger)",
+"s": 4,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Frog (Chrono Trigger) Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/8/87/Frog.jpg"
+},
+{
+"id": "jv-chrono-trigger-robo",
+"n": "Robo",
+"s": 3,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Robo Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/8/83/Robo.jpg"
+},
+{
+"id": "jv-chrono-trigger-ayla",
+"n": "Ayla",
+"s": 2,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Ayla Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/6/67/Ayla.jpg"
+},
+{
+"id": "jv-chrono-trigger-magus",
+"n": "Magus",
+"s": 4,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Magus Chrono Trigger",
+"src": "https://cdn.wikimg.net/en/chronowiki/images/a/a5/Magus2.png"
+},
+{
+"id": "jv-chrono-trigger-lavos",
+"n": "Lavos",
+"s": 2,
+"f": "Chrono Trigger",
+"lot": "idee",
+"w": "",
+"q": "Lavos Chrono Trigger",
+"src": ""
+},
+{
+"id": "jv-mafia-tommy-angelo",
+"n": "Tommy Angelo",
+"s": 3,
+"f": "Mafia",
+"lot": "idee",
+"w": "",
+"q": "Tommy Angelo Mafia",
+"src": ""
+},
+{
+"id": "jv-mafia-vito-scaletta",
+"n": "Vito Scaletta",
+"s": 4,
+"f": "Mafia",
+"lot": "idee",
+"w": "",
+"q": "Vito Scaletta Mafia",
+"src": ""
+},
+{
+"id": "jv-mafia-joe-barbaro",
+"n": "Joe Barbaro",
+"s": 3,
+"f": "Mafia",
+"lot": "idee",
+"w": "",
+"q": "Joe Barbaro Mafia",
+"src": ""
+},
+{
+"id": "jv-rockstar-jimmy-hopkins",
+"n": "Jimmy Hopkins",
+"s": 3,
+"f": "Rockstar",
+"lot": "idee",
+"w": "",
+"q": "Jimmy Hopkins Rockstar",
+"src": ""
+},
+{
+"id": "jv-rockstar-cole-phelps",
+"n": "Cole Phelps",
+"s": 3,
+"f": "Rockstar",
+"lot": "idee",
+"w": "",
+"q": "Cole Phelps Rockstar",
+"src": ""
+},
+{
+"id": "jv-sleeping-dogs-wei-shen",
+"n": "Wei Shen",
+"s": 2,
+"f": "Sleeping Dogs",
+"lot": "idee",
+"w": "",
+"q": "Wei Shen Sleeping Dogs",
+"src": ""
+},
+{
+"id": "jv-stardew-valley-abigail-stardew",
+"n": "Abigail (Stardew)",
+"s": 2,
+"f": "Stardew Valley",
+"lot": "idee",
+"w": "",
+"q": "Abigail (Stardew) Stardew Valley",
+"src": ""
+},
+{
+"id": "jv-stardew-valley-junimo",
+"n": "Junimo",
+"s": 3,
+"f": "Stardew Valley",
+"lot": "idee",
+"w": "",
+"q": "Junimo Stardew Valley",
+"src": ""
+},
+{
+"id": "jv-stardew-valley-maire-lewis",
+"n": "Maire Lewis",
+"s": 2,
+"f": "Stardew Valley",
+"lot": "idee",
+"w": "",
+"q": "Maire Lewis Stardew Valley",
+"src": ""
+},
+{
+"id": "jv-stardew-valley-krobus",
+"n": "Krobus",
+"s": 2,
+"f": "Stardew Valley",
+"lot": "idee",
+"w": "",
+"q": "Krobus Stardew Valley",
+"src": ""
+},
+{
+"id": "jv-terraria-oeil-de-cthulhu",
+"n": "Œil de Cthulhu",
+"s": 3,
+"f": "Terraria",
+"lot": "idee",
+"w": "",
+"q": "Œil de Cthulhu Terraria",
+"src": ""
+},
+{
+"id": "jv-terraria-mur-de-chair",
+"n": "Mur de chair",
+"s": 3,
+"f": "Terraria",
+"lot": "idee",
+"w": "",
+"q": "Mur de chair Terraria",
+"src": "https://terraria.wiki.gg/images/Wall_of_Flesh2.jpg"
+},
+{
+"id": "jv-terraria-seigneur-de-la-lune",
+"n": "Seigneur de la Lune",
+"s": 3,
+"f": "Terraria",
+"lot": "idee",
+"w": "",
+"q": "Seigneur de la Lune Terraria",
+"src": "https://terraria.wiki.gg/images/Moon_Lord_Phantasmal_Deathray.gif"
+},
+{
+"id": "jv-terraria-le-guide",
+"n": "Le Guide",
+"s": 3,
+"f": "Terraria",
+"lot": "idee",
+"w": "",
+"q": "Le Guide Terraria",
+"src": ""
+},
+{
+"id": "jv-celeste-madeline",
+"n": "Madeline",
+"s": 4,
+"f": "Celeste",
+"lot": "idee",
+"w": "",
+"q": "Madeline Celeste",
+"src": ""
+},
+{
+"id": "jv-celeste-badeline",
+"n": "Badeline",
+"s": 2,
+"f": "Celeste",
+"lot": "idee",
+"w": "",
+"q": "Badeline Celeste",
+"src": ""
+},
+{
+"id": "jv-shovel-knight-shovel-knight-perso",
+"n": "Shovel Knight (perso)",
+"s": 3,
+"f": "Shovel Knight",
+"lot": "idee",
+"w": "",
+"q": "Shovel Knight (perso) Shovel Knight",
+"src": ""
+},
+{
+"id": "jv-ori-ori",
+"n": "Ori",
+"s": 4,
+"f": "Ori",
+"lot": "idee",
+"w": "",
+"q": "Ori Ori",
+"src": ""
+},
+{
+"id": "jv-super-meat-boy-super-meat-boy-perso",
+"n": "Super Meat Boy (perso)",
+"s": 3,
+"f": "Super Meat Boy",
+"lot": "idee",
+"w": "",
+"q": "Super Meat Boy (perso) Super Meat Boy",
+"src": ""
+},
+{
+"id": "jv-slay-the-spire-ironclad",
+"n": "Ironclad",
+"s": 3,
+"f": "Slay the Spire",
+"lot": "idee",
+"w": "",
+"q": "Ironclad Slay the Spire",
+"src": "https://slaythespire.wiki.gg/images/Ironclad.png"
+},
+{
+"id": "jv-slay-the-spire-le-silencieux",
+"n": "Le Silencieux",
+"s": 2,
+"f": "Slay the Spire",
+"lot": "idee",
+"w": "",
+"q": "Le Silencieux Slay the Spire",
+"src": "https://slaythespire.wiki.gg/images/Silent.png"
+},
+{
+"id": "jv-slay-the-spire-le-defectueux",
+"n": "Le Défectueux",
+"s": 2,
+"f": "Slay the Spire",
+"lot": "idee",
+"w": "",
+"q": "Le Défectueux Slay the Spire",
+"src": "https://slaythespire.wiki.gg/images/Defect.png"
+},
+{
+"id": "jv-balatro-jimbo",
+"n": "Jimbo",
+"s": 4,
+"f": "Balatro",
+"lot": "idee",
+"w": "",
+"q": "Jimbo Balatro",
+"src": ""
+},
+{
+"id": "jv-vampire-survivors-antonio",
+"n": "Antonio",
+"s": 1,
+"f": "Vampire Survivors",
+"lot": "idee",
+"w": "",
+"q": "Antonio Vampire Survivors",
+"src": ""
+},
+{
+"id": "jv-among-us-impostor",
+"n": "Impostor",
+"s": 4,
+"f": "Among Us",
+"lot": "idee",
+"w": "",
+"q": "Impostor Among Us",
+"src": ""
+},
+{
+"id": "jv-fall-guys-bonhomme-fall-guys",
+"n": "Bonhomme Fall Guys",
+"s": 4,
+"f": "Fall Guys",
+"lot": "idee",
+"w": "",
+"q": "Bonhomme Fall Guys Fall Guys",
+"src": ""
+},
+{
+"id": "jv-dead-by-daylight-le-piegeur",
+"n": "Le Piégeur",
+"s": 4,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "Le Piégeur Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/IconHelpLoading_killer.png"
+},
+{
+"id": "jv-dead-by-daylight-la-chasseresse",
+"n": "La Chasseresse",
+"s": 3,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "La Chasseresse Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/IconHelpLoading_killer.png"
+},
+{
+"id": "jv-dead-by-daylight-le-spectre",
+"n": "Le Spectre",
+"s": 2,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "Le Spectre Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/IconHelpLoading_killer.png"
+},
+{
+"id": "jv-dead-by-daylight-l-infirmiere",
+"n": "L'Infirmière",
+"s": 3,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "L'Infirmière Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/IconHelpLoading_killer.png"
+},
+{
+"id": "jv-dead-by-daylight-dwight-fairfield",
+"n": "Dwight Fairfield",
+"s": 2,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "Dwight Fairfield Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/S01_DwightFairfield_Portrait.png"
+},
+{
+"id": "jv-dead-by-daylight-meg-thomas",
+"n": "Meg Thomas",
+"s": 2,
+"f": "Dead by Daylight",
+"lot": "idee",
+"w": "",
+"q": "Meg Thomas Dead by Daylight",
+"src": "https://deadbydaylight.wiki.gg/images/S02_MegThomas_Portrait.png"
+},
+{
+"id": "jv-poppy-playtime-huggy-wuggy",
+"n": "Huggy Wuggy",
+"s": 5,
+"f": "Poppy Playtime",
+"lot": "idee",
+"w": "",
+"q": "Huggy Wuggy Poppy Playtime",
+"src": "https://poppyplaytime.wiki.gg/images/PPT_Huggy_Wuggy_Passive_Render.png"
+},
+{
+"id": "jv-poppy-playtime-catnap",
+"n": "CatNap",
+"s": 4,
+"f": "Poppy Playtime",
+"lot": "idee",
+"w": "",
+"q": "CatNap Poppy Playtime",
+"src": "https://poppyplaytime.wiki.gg/images/PPT_CatNap_Render.png"
+},
+{
+"id": "jv-poppy-playtime-kissy-missy",
+"n": "Kissy Missy",
+"s": 3,
+"f": "Poppy Playtime",
+"lot": "idee",
+"w": "",
+"q": "Kissy Missy Poppy Playtime",
+"src": "https://poppyplaytime.wiki.gg/images/Newkissyrenderchpt4.webp"
+},
+{
+"id": "jv-monkey-island-lechuck",
+"n": "LeChuck",
+"s": 4,
+"f": "Monkey Island",
+"lot": "idee",
+"w": "",
+"q": "LeChuck Monkey Island",
+"src": ""
+},
+{
+"id": "jv-monkey-island-elaine-marley",
+"n": "Elaine Marley",
+"s": 2,
+"f": "Monkey Island",
+"lot": "idee",
+"w": "",
+"q": "Elaine Marley Monkey Island",
+"src": ""
+},
+{
+"id": "jv-lucasarts-manny-calavera",
+"n": "Manny Calavera",
+"s": 3,
+"f": "Classiques LucasArts",
+"lot": "idee",
+"w": "",
+"q": "Manny Calavera Classiques LucasArts",
+"src": ""
+},
+{
+"id": "jv-lucasarts-sam-et-max",
+"n": "Sam et Max",
+"s": 3,
+"f": "Classiques LucasArts",
+"lot": "idee",
+"w": "",
+"q": "Sam et Max Classiques LucasArts",
+"src": ""
+},
+{
+"id": "jv-lucasarts-bernard-bernoulli",
+"n": "Bernard Bernoulli",
+"s": 2,
+"f": "Classiques LucasArts",
+"lot": "idee",
+"w": "",
+"q": "Bernard Bernoulli Classiques LucasArts",
+"src": ""
+},
+{
+"id": "jv-lucasarts-tentacule-pourpre",
+"n": "Tentacule pourpre",
+"s": 3,
+"f": "Classiques LucasArts",
+"lot": "idee",
+"w": "",
+"q": "Tentacule pourpre Classiques LucasArts",
+"src": ""
+},
+{
+"id": "jv-marvel-rivals-marvel-rivals",
+"n": "Marvel Rivals",
+"s": 4,
+"f": "Marvel Rivals",
+"lot": "idee",
+"w": "",
+"q": "Marvel Rivals Marvel Rivals",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2767030/library_600x900_2x.jpg"
+},
+{
+"id": "jv-marvel-snap-marvel-snap",
+"n": "Marvel Snap",
+"s": 2,
+"f": "Marvel Snap",
+"lot": "idee",
+"w": "",
+"q": "Marvel Snap Marvel Snap",
+"src": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1997040/library_600x900_2x.jpg"
+},
+{
+"id": "jv-zelda-dark-link",
+"n": "Dark Link",
+"s": 5,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Dark Link Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-gardien-zelda",
+"n": "Gardien (Zelda)",
+"s": 4,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Gardien (Zelda) Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-lion-rouge",
+"n": "Lion Rouge",
+"s": 4,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Lion Rouge Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-link-cartoon",
+"n": "Link cartoon",
+"s": 4,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Link cartoon Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-marine-zelda",
+"n": "Marine (Zelda)",
+"s": 3,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Marine (Zelda) Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-poisson-reve",
+"n": "Poisson-Rêve",
+"s": 3,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Poisson-Rêve Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-mineru",
+"n": "Mineru",
+"s": 3,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Mineru Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-maitre-kohga",
+"n": "Maître Kohga",
+"s": 3,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Maître Kohga Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-moblin",
+"n": "Moblin",
+"s": 2,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Moblin Zelda",
+"src": ""
+},
+{
+"id": "jv-zelda-hinox",
+"n": "Hinox",
+"s": 2,
+"f": "Zelda",
+"lot": "idee",
+"w": "",
+"q": "Hinox Zelda",
+"src": ""
+},
+{
+"id": "jv-digimon-lucemon",
+"n": "Lucemon",
+"s": 5,
+"f": "Digimon",
+"lot": "idee",
+"w": "",
+"q": "Lucemon Digimon",
+"src": "https://wikimon.net/images/e/e7/Lucemon2.jpg"
+},
+{
+"id": "jv-digimon-myotismon",
+"n": "Myotismon",
+"s": 4,
+"f": "Digimon",
+"lot": "idee",
+"w": "",
+"q": "Myotismon Digimon",
+"src": "https://wikimon.net/images/6/66/Vamdemon.jpg"
+},
+{
+"id": "jv-digimon-piedmon",
+"n": "Piedmon",
+"s": 4,
+"f": "Digimon",
+"lot": "idee",
+"w": "",
+"q": "Piedmon Digimon",
+"src": "https://wikimon.net/images/4/44/Piemon.jpg"
+},
+{
+"id": "jv-digimon-magnamon",
+"n": "Magnamon",
+"s": 4,
+"f": "Digimon",
+"lot": "idee",
+"w": "",
+"q": "Magnamon Digimon",
+"src": "https://wikimon.net/images/6/6d/Magnamon.jpg"
+},
+{
+"id": "jv-digimon-biyomon",
+"n": "Biyomon",
+"s": 2,
+"f": "Digimon",
+"lot": "idee",
+"w": "",
+"q": "Biyomon Digimon",
+"src": "https://wikimon.net/images/d/d8/Piyomon.jpg"
+},
+{
+"id": "jv-monster-hunter-rajang",
+"n": "Rajang",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Rajang Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-nargacuga",
+"n": "Nargacuga",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Nargacuga Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-brachydios",
+"n": "Brachydios",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Brachydios Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-valstrax",
+"n": "Valstrax",
+"s": 4,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Valstrax Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-mizutsune",
+"n": "Mizutsune",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Mizutsune Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-barioth",
+"n": "Barioth",
+"s": 3,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Barioth Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-anjanath",
+"n": "Anjanath",
+"s": 2,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Anjanath Monster Hunter",
+"src": ""
+},
+{
+"id": "jv-monster-hunter-pukei-pukei",
+"n": "Pukei-Pukei",
+"s": 1,
+"f": "Monster Hunter",
+"lot": "idee",
+"w": "",
+"q": "Pukei-Pukei Monster Hunter",
+"src": ""
+}
+]
