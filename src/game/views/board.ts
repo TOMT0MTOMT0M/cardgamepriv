@@ -1,4 +1,4 @@
-import { t as tr } from '../../core/i18n';
+import { locale, t as tr } from '../../core/i18n';
 import '../../core/i18n/fr/game.views.board'; // (textes de ce module, version anglaise)
 import { BOARD_HOURS, BOARD_MAX_ITEMS, BOARD_MAX_OPEN, boardAttention, cardKey, listingLive, lockedCards, type GameBackend, type ListingOfferView, type ListingView, type PlayerCard, type TradeItem } from '../backend';
 import { ALL_THEMES, catalogEntry } from '../../core/sets/themes';
@@ -105,13 +105,28 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
   const starBtns = [...el.querySelectorAll<HTMLButtonElement>('.ob-stars .chip')];
 
   // ── aides « mes cartes »
-  const owned = () => new Map(backend.state.collection.map((c) => [cardKey(c), c] as const));
-  const ownedIds = () => new Set(backend.state.collection.map((c) => c.cardId));
+  // (14/12, retour de Hugo : « long chargement », offre perdue) ces index étaient refaits pour CHAQUE carte (collection ×
+  // collection : le téléphone gelait à l'ouverture du choix de cartes) ; ils valent maintenant pour tout le calcul en cours
+  const mk = () => ({
+    owned: new Map(backend.state.collection.map((c) => [cardKey(c), c] as const)),
+    ids: new Set(backend.state.collection.map((c) => c.cardId)),
+    locked: lockedCards(backend.state),
+  });
+  let memo: ReturnType<typeof mk> | null = null;
+  const index = () => {
+    if (!memo) {
+      memo = mk();
+      queueMicrotask(() => (memo = null));
+    }
+    return memo;
+  };
+  const owned = () => index().owned;
+  const ownedIds = () => index().ids;
   /** exemplaires libres (hors une offre qu'on remplace) */
   const freeOf = (c: { cardId: string; rarity: RarityId }, except?: ListingOfferView | null) => {
     const have = owned().get(cardKey(c))?.count ?? 0;
     const back = except?.offered.find((x) => cardKey(x) === cardKey(c))?.count ?? 0;
-    return Math.max(0, have - (lockedCards(backend.state).get(cardKey(c)) ?? 0) + back);
+    return Math.max(0, have - (index().locked.get(cardKey(c)) ?? 0) + back);
   };
   const myFreeRows = (except?: ListingOfferView | null) =>
     backend.state.collection.filter((c) => catalogEntry(c.cardId)).map((c) => ({ cardId: c.cardId, rarity: c.rarity, max: freeOf(c, except) })).filter((r) => r.max > 0);
@@ -282,8 +297,20 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
   }
 
   // ── choisir des cartes (mes cartes libres, celles d'un autre joueur, ou le catalogue pour « recherchées »)
+  const byName = new Intl.Collator(locale());
   interface Row { cardId: string; rarity: RarityId; max: number }
-  function chooseCards(o: { title: string; hint?: string; rows: Row[]; current: TradeItem[]; catalog?: boolean; tag?: (r: Row) => string; first?: (r: Row) => boolean }): Promise<TradeItem[] | null> {
+  let choosing = false;
+  /** un seul choix de cartes à la fois (un double toucher pendant l'ouverture en empilait deux) */
+  async function chooseCards(o: Parameters<typeof pickCards>[0]): Promise<TradeItem[] | null> {
+    if (choosing) return null;
+    choosing = true;
+    try {
+      return await pickCards(o);
+    } finally {
+      choosing = false;
+    }
+  }
+  function pickCards(o: { title: string; hint?: string; rows: Row[]; current: TradeItem[]; catalog?: boolean; tag?: (r: Row) => string; first?: (r: Row) => boolean }): Promise<TradeItem[] | null> {
     return new Promise((resolve) => {
       const picked = new Map<string, TradeItem>(o.current.map((c) => [cardKey(c), { ...c }]));
       let qq = '';
@@ -319,38 +346,60 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
         clearTimeout(t);
         t = window.setTimeout(() => ((qq = fold((e.target as HTMLInputElement).value.trim())), drawGrid()), 140);
       });
-      const LIMIT = 150;
+      // (14/12) par paquets, au défilement : la fenêtre s'ouvre tout de suite, et toute la collection se parcourt
+      const PAGE = 48;
+      let shown: Row[] = [];
+      let drawn = 0;
+      function more() {
+        for (const r of shown.slice(drawn, drawn + PAGE)) grid.append(tile(r));
+        drawn = Math.min(shown.length, drawn + PAGE);
+      }
+      grid.addEventListener('scroll', () => drawn < shown.length && grid.scrollTop + grid.clientHeight > grid.scrollHeight - 600 && more(), { passive: true });
       function drawGrid() {
         grid.replaceChildren();
+        grid.scrollTop = 0;
+        shown = [];
+        drawn = 0;
         if (o.catalog && qq.length < 2 && !rf) {
           // catalogue : rien avant de chercher, sauf les cartes mises en avant (mes envies)
           const firsts = o.rows.filter((r) => o.first?.(r));
           if (!firsts.length) return void (grid.innerHTML = '<div class="muted">' + tr('bd.type2') + '</div>');
           grid.insertAdjacentHTML('beforeend', '<div class="muted ob-gl">' + tr('bd.wishesOr') + '</div>');
-          firsts.slice(0, LIMIT).forEach((r) => grid.append(tile(r)));
-          return;
+          shown = firsts;
+          return more();
         }
-        const rows = o.rows
+        shown = o.rows
           .filter((c) => (!rf || c.rarity === rf) && (!dupOnly || c.max > 1) && (!qq || fold(nameOf(c.cardId)).includes(qq)))
-          .sort((a, b) => Number(!!o.first?.(b)) - Number(!!o.first?.(a)) || rarity(b.rarity).rank - rarity(a.rarity).rank || nameOf(a.cardId).localeCompare(nameOf(b.cardId)));
-        rows.slice(0, LIMIT).forEach((r) => grid.append(tile(r)));
-        if (rows.length > LIMIT) grid.insertAdjacentHTML('beforeend', `<div class="muted ob-gl">${tr('bd.andMore', { n: rows.length - LIMIT })}</div>`);
-        if (!rows.length) grid.innerHTML = `<div class="muted">${o.rows.length ? tr('bd.noMatch') : tr('bd.noFree')}</div>`;
+          .sort((a, b) => Number(!!o.first?.(b)) - Number(!!o.first?.(a)) || rarity(b.rarity).rank - rarity(a.rarity).rank || byName.compare(nameOf(a.cardId), nameOf(b.cardId)));
+        more();
+        if (!shown.length) grid.innerHTML = `<div class="muted">${o.rows.length ? tr('bd.noMatch') : tr('bd.noFree')}</div>`;
       }
+      /** une carte de la grille suit le choix SANS redessiner la grille (elle clignotait et revenait en haut) */
+      const refresh = new Map<string, () => void>();
+      const refreshAll = () => refresh.forEach((f) => f());
       function tile(r: Row) {
         const k = cardKey(r);
-        const left = r.max - (picked.get(k)?.count ?? 0);
+        const left = () => r.max - (picked.get(k)?.count ?? 0);
         const tg = o.tag?.(r) ?? '';
-        const el2 = cardTile(r.cardId, r.rarity, { mini: true, count: o.catalog ? undefined : left, owned: !o.catalog || ownedIds().has(r.cardId), label: tg || undefined });
-        el2.classList.toggle('gone', left <= 0);
-        if (o.catalog && picked.has(k)) el2.classList.add('picked');
+        const el2 = cardTile(r.cardId, r.rarity, { mini: true, count: o.catalog ? undefined : r.max, owned: !o.catalog || ownedIds().has(r.cardId), label: tg || undefined });
+        const sync = () => {
+          const n = picked.get(k)?.count ?? 0;
+          el2.classList.toggle('gone', !o.catalog && left() <= 0);
+          el2.classList.toggle('picked', n > 0);
+          let c = el2.querySelector<HTMLElement>('.ob-n');
+          if (!n || o.catalog) return c?.remove();
+          if (!c) el2.append((c = h('b', 'ob-n')));
+          c.textContent = r.max > 1 ? `${n}/${r.max}` : '✓';
+        };
+        sync();
+        refresh.set(k, sync);
         el2.addEventListener('click', () => {
-          if (left <= 0) return void (o.catalog && (picked.delete(k), drawGrid(), drawSel()));
+          if (left() <= 0) return void (o.catalog && (picked.delete(k), sync(), drawSel()));
           if (!picked.has(k) && picked.size >= BOARD_MAX_ITEMS) return toast(tr('bd.maxItems', { n: BOARD_MAX_ITEMS }), 'info');
           const p = picked.get(k) ?? { cardId: r.cardId, rarity: r.rarity, count: 0 };
           p.count++;
           picked.set(k, p);
-          drawGrid();
+          sync();
           drawSel();
         });
         return el2;
@@ -364,7 +413,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
           c.addEventListener('click', () => {
             p.count--;
             if (p.count <= 0) picked.delete(cardKey(p));
-            drawGrid();
+            refresh.get(cardKey(p))?.();
             drawSel();
           });
           sel.append(c);
@@ -374,7 +423,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
       let result: TradeItem[] | null = null;
       m.onClose = () => resolve(result);
       m.box.querySelector('.ob-x')!.addEventListener('click', () => m.close());
-      m.box.querySelector('.ob-pclear')!.addEventListener('click', () => (picked.clear(), drawGrid(), drawSel()));
+      m.box.querySelector('.ob-pclear')!.addEventListener('click', () => (picked.clear(), refreshAll(), drawSel()));
       m.box.querySelector('.ob-pok')!.addEventListener('click', () => ((result = [...picked.values()]), m.close()));
       drawGrid();
       drawSel();
@@ -771,6 +820,7 @@ export function createBoard(backend: GameBackend, deps: BoardDeps): BoardView {
       refreshSheet();
     });
     side.querySelector('.o-add')!.addEventListener('click', async () => {
+      if (choosing) return;
       composing = true; // (le détail ne se redessine pas sous le choix de cartes)
       const wantedKeys = new Set(l.wanted.map(cardKey));
       const r = await chooseCards({ title: tr('bd.yourOfferT'), hint: tr('bd.forCards', { list: l.items.map((it) => nameOf(it.cardId)).join(', ') }), rows: myFreeRows(prev), current: give, first: (x) => wantedKeys.has(cardKey(x)), tag: (x) => (wantedKeys.has(cardKey(x)) ? tr('bd.heSeeks') : '') });

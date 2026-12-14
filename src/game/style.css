@@ -2286,9 +2286,10 @@ button.ob-w { min-height: 36px; }
 .ob-pg { flex: 1 1 auto; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; padding: 2px; }
 .trades { align-content: start; }
 .ob-pg .tile.gone { opacity: 0.35; }
-.ob-pg .tile.picked { box-shadow: 0 0 0 2px var(--rose); }
+.ob-pg .tile.picked { box-shadow: 0 0 0 2px #fff; }
+.ob-pg .tile .ob-n { position: absolute; left: 6px; bottom: 6px; z-index: 3; min-width: 24px; padding: 0 6px; box-sizing: border-box; border-radius: var(--r-pill); background: #fff; color: #000; font: 600 12px/22px var(--mono); text-align: center; }
 .ob-pg .ob-gl, .ob-pg > .muted { grid-column: 1 / -1; }
-.ob-psel { display: flex; gap: 6px; overflow-x: auto; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); }
+.ob-psel { flex: none; display: flex; gap: 6px; overflow-x: auto; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); }
 .ob-psel .tile { flex: 0 0 72px; }
 .ob-hint { margin: -6px 0 0; }
 @media (max-width: 860px) {

@@ -53,7 +53,6 @@ export const fr = {
   'bd.ok': 'Valider',
   'bd.type2': 'Tape au moins 2 lettres du nom de la carte.',
   'bd.wishesOr': 'Tes envies — ou tape le nom d’une autre carte',
-  'bd.andMore': '… et {n} autres : affine la recherche.',
   'bd.noMatch': 'Aucune carte ne correspond.',
   'bd.noFree': 'Aucune carte disponible (les cartes engagées 🔒 ne comptent pas).',
   'bd.maxItems': '{n} cartes différentes au maximum.',
