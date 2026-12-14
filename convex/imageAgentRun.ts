@@ -753,6 +753,50 @@ function failureOf(err: unknown): Failure {
 
 const stamp = (now = Date.now()) => new Date(now).toISOString().replace(/\D/g, '').slice(2, 14);
 
+/** image posée à la main → JPEG au format de la carte (cadrage choisi dans le lanceur) + miniature */
+export async function imageMain(img: { buf: Buffer; w: number; h: number }, fx: number, fy: number, zoom: number) {
+  const c = portraitCrop(img.w, img.h, fx, fy, zoom);
+  const main = await sharp(img.buf, { failOn: 'none' }).extract(c).resize({ width: Math.min(OUT_PORTRAIT_W, c.width) }).flatten({ background: '#ffffff' }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+  const thumb = await sharp(main).resize(THUMB_SIZE, THUMB_SIZE, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toBuffer();
+  return { main, thumb };
+}
+
+/**
+ * (14/12, Hugo) « 🚀 Mettre en ligne » du lanceur Claude : les images posées à la main partent chez les joueurs tout de
+ * suite, sans patch. Par paquets de 8 au plus (lanceur) ; une image refusée n'arrête pas les autres ; l'index R2 n'est
+ * réécrit qu'une fois, à la fin (republié par la tâche de 15 min s'il échoue).
+ */
+export const mettreEnLigne = internalAction({
+  args: { images: v.array(v.object({ id: v.string(), fx: v.number(), fy: v.number(), zoom: v.number() })) },
+  handler: async (ctx, { images }): Promise<Array<{ id: string; cardId: string; ok: boolean; msg: string }>> => {
+    const out: Array<{ id: string; cardId: string; ok: boolean; msg: string }> = [];
+    for (const im of images.slice(0, 8)) {
+      const l = await ctx.runQuery(internal.imageAgent.mainAPoser, { id: im.id });
+      if (!l.ok) {
+        out.push({ id: im.id, cardId: l.cardId, ok: false, msg: l.msg });
+        continue;
+      }
+      try {
+        const { main, thumb } = await imageMain(await loadImage(l.url, 140), im.fx, im.fy, im.zoom);
+        const base = `${l.cardId}-m${stamp()}`;
+        const file = `auto/${base}.jpg`, th = `auto/thumbs/${base}.webp`;
+        await put(`art/${file}`, main, 'image/jpeg');
+        await put(`art/${th}`, thumb, 'image/webp');
+        out.push({ id: im.id, cardId: l.cardId, ...(await ctx.runMutation(internal.imageAgent.poserMain, { id: im.id, rev: l.rev, file, thumb: th })) });
+      } catch (e) {
+        out.push({ id: im.id, cardId: l.cardId, ok: false, msg: (e as Error).message.slice(0, 200) });
+      }
+    }
+    if (out.some((x) => x.ok)) {
+      await publishIndexNow(ctx).catch((e) => {
+        console.warn('mettreEnLigne : index non publié', e);
+        for (const x of out) if (x.ok) x.msg = 'enregistrée, visible dans 15 min au plus';
+      });
+    }
+    return out;
+  },
+});
+
 /** UN passage : prend la carte due suivante, la traite, enchaîne s'il en reste */
 export const work = internalAction({
   args: {},

@@ -577,7 +577,8 @@ export const ficheAct = internalMutation({
       if (a.action === 'annuler' && text) await ctx.scheduler.runAfter(0, internal.imageAgentRun.reflectOnly, { fixId: fix._id, signal: `annulée par Tom (l'ancienne image est revenue) : « ${text} »` });
       return { ok: true, publish: true, msg: a.action === 'reessayer' ? 'Annulée : l’ancienne image revient, l’agent réessaie avec ta remarque.' : 'Annulée : l’ancienne image revient pour tous les joueurs.' };
     }
-    if (a.action === 'publier' && fix?.state === 'proposee') {
+    // (14/12) une proposition refusée se reprend aussi (« C'est bon » la refusait sans le dire : 9 images écartées par erreur)
+    if (a.action === 'publier' && (fix?.state === 'proposee' || fix?.state === 'annulee')) {
       if (catalogEntry(fix.cardId)?.file !== fix.prev) return { ok: false, publish: false, msg: 'La carte a été ré-illustrée à la main depuis : proposition périmée.' };
       const old = await ctx.db.query('imageFixes').withIndex('by_card', (q) => q.eq('cardId', fix.cardId)).order('desc').take(6);
       for (const f of old) if (f._id !== fix._id && LIVE_FIX.includes(f.state)) await ctx.db.patch(f._id, { state: 'remplacee', updatedAt: now });
@@ -599,7 +600,7 @@ export const ficheAct = internalMutation({
     // (« Image gardée »), une proposition du bot en attente est refusée, les signalements ouverts sont traités. Rien ne
     // change chez les joueurs : aucune image en ligne n'est touchée.
     if (a.action === 'cestbon' && job && job.status !== 'attente') {
-      if (fix?.state === 'proposee') await ctx.db.patch(fix._id, { state: 'annulee', feedback: text || 'image déjà bonne (équipe)', updatedAt: now });
+      if (fix?.state === 'proposee' || fix?.state === 'annulee') await ctx.db.patch(fix._id, { state: 'annulee', feedback: text || 'ancienne image gardée (équipe)', updatedAt: now });
       await ctx.db.patch(job._id, { status: 'gardee', note: `c’est bon (équipe)${text ? ` : ${text}` : ''}`, updatedAt: now });
       for (const r of await openReports(ctx, job.cardId)) await ctx.db.patch(r._id, { status: 'traitee', adminNote: 'image jugée bonne par l’équipe (réparateur)', updatedAt: now });
       return { ok: true, publish: false, msg: 'C’est noté : fiche rangée, image gardée.' };
@@ -610,6 +611,53 @@ export const ficheAct = internalMutation({
       return { ok: true, publish: false, msg: 'Relancée : l’agent repasse dans un instant, tu auras un MP.' };
     }
     return { ok: false, publish: false, msg: 'Rien à faire (déjà traité ?).' };
+  },
+});
+
+/**
+ * (14/12, Hugo) « 🚀 Mettre en ligne » du lanceur : une image posée à la main (cardFixes) passe chez les joueurs sans patch,
+ * par le même index R2 que le réparateur. Ligne à poser, ou la raison pour laquelle elle ne peut pas l'être.
+ */
+export const mainAPoser = internalQuery({
+  args: { id: v.string() },
+  handler: async (ctx, { id }): Promise<{ ok: false; cardId: string; msg: string } | { ok: true; cardId: string; url: string; rev: number }> => {
+    const fid = ctx.db.normalizeId('cardFixes', id);
+    const f = fid ? await ctx.db.get(fid) : null;
+    const non = (msg: string) => ({ ok: false as const, cardId: f?.cardId ?? '', msg });
+    if (!f || f.status !== 'afaire') return non('ligne introuvable (déjà en ligne ?)');
+    const e = catalogEntry(f.cardId);
+    if (!e) return non('carte inconnue');
+    if (e.themeId === 'bebous' || f.cardId.startsWith('mrv-')) return non('Merveille ou Bébou : pas d’image posée ici');
+    const url = f.imageStorageId ? await ctx.storage.getUrl(f.imageStorageId) : f.imageUrl;
+    if (!url) return non('pas d’image');
+    const job = await ctx.db.query('imageJobs').withIndex('by_card', (q) => q.eq('cardId', f.cardId)).unique();
+    if (job?.status === 'encours') return non('le bot travaille sur cette carte : réessaie dans quelques minutes');
+    return { ok: true, cardId: f.cardId, url, rev: f.updatedAt };
+  },
+});
+
+/** l'image est dans R2 : elle remplace ce qui était montré, la ligne est fermée, les signalements traités */
+export const poserMain = internalMutation({
+  args: { id: v.string(), rev: v.number(), file: v.string(), thumb: v.string() },
+  handler: async (ctx, a): Promise<{ ok: boolean; msg: string }> => {
+    const now = Date.now();
+    const fid = ctx.db.normalizeId('cardFixes', a.id);
+    const f = fid ? await ctx.db.get(fid) : null;
+    // changée ou retirée pendant l'envoi : on ne publie pas l'ancienne
+    if (!f || f.status !== 'afaire' || f.updatedAt !== a.rev) return { ok: false, msg: 'image changée pendant l’envoi : relance' };
+    const job = await ctx.db.query('imageJobs').withIndex('by_card', (q) => q.eq('cardId', f.cardId)).unique();
+    if (job?.status === 'encours') return { ok: false, msg: 'le bot travaille sur cette carte : réessaie dans quelques minutes' };
+    const prev = catalogEntry(f.cardId)?.file;
+    if (prev === undefined) return { ok: false, msg: 'carte inconnue' };
+    for (const x of await ctx.db.query('imageFixes').withIndex('by_card', (q) => q.eq('cardId', f.cardId)).order('desc').take(6))
+      if (LIVE_FIX.includes(x.state) || x.state === 'proposee') await ctx.db.patch(x._id, { state: 'remplacee', updatedAt: now });
+    await ctx.db.insert('imageFixes', { cardId: f.cardId, file: a.file, thumb: a.thumb, prev, art: 'c', state: 'validee', diagnosis: 'image choisie par l’équipe', rationale: `posée à la main par ${f.byName}`, provenance: 'équipe', source: f.imageUrl ?? 'photo envoyée', lessons: [], cost: 0, createdAt: now, updatedAt: now });
+    if (f.imageStorageId) await ctx.storage.delete(f.imageStorageId).catch(() => undefined);
+    await ctx.db.patch(f._id, { status: 'fait', imageStorageId: undefined, updatedAt: now });
+    if (job) await ctx.db.patch(job._id, { status: 'remplacee', pending: 0, note: `image posée à la main par ${f.byName}`, updatedAt: now });
+    for (const r of await openReports(ctx, f.cardId)) await ctx.db.patch(r._id, { status: 'traitee', adminNote: `image remplacée à la main par ${f.byName}`, updatedAt: now });
+    await bumpIndex(ctx);
+    return { ok: true, msg: 'en ligne' };
   },
 });
 

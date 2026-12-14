@@ -2,7 +2,7 @@
 /** Dashboard admin (V2, 10/11) : réservé à l'équipe, actions journalisées, cartes à corriger. */
 import { convexTest } from 'convex-test';
 import { describe, expect, test } from 'vitest';
-import { api } from './_generated/api';
+import { api, internal } from './_generated/api';
 import schema from './schema';
 import { CATALOG_CARDS } from './cardsCatalog';
 
@@ -75,7 +75,9 @@ describe('dashboard admin', () => {
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ name: card.name, note: 'mauvaise photo · nom aussi', imageUrl: 'https://exemple.fr/a.png', status: 'afaire', fromPlayer: true });
     expect((await t.query(api.suggestions.adminList, { sessionToken: tom.token, status: 'acceptee' })).items).toHaveLength(1);
-    await t.mutation(api.adminDash.setFix, { sessionToken: tom.token, id: list[0].id as never, status: 'fait' });
+    // (14/12) image posée pas encore en ligne : « Corrigée » est refusé (elle serait perdue), seul le patch ferme la ligne
+    await expect(t.mutation(api.adminDash.setFix, { sessionToken: tom.token, id: list[0].id as never, status: 'fait' })).rejects.toThrow(/prochain patch/);
+    await t.mutation(internal.adminDash.markApplied, { ids: [list[0].id as never] });
     list = await t.query(api.adminDash.fixes, { sessionToken: tom.token });
     expect(list[0].status).toBe('fait');
     expect((await t.query(api.adminDash.overview, { sessionToken: tom.token })).fixesTodo).toBe(0);

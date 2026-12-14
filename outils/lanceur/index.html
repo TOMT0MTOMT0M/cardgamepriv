@@ -265,17 +265,18 @@
   .eco-motifs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .af-liste { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .af-l { text-align: left; white-space: normal; font-size: 13px; }
-  .rev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  .rev-c { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--plan-2); }
-  .rev-c img, .rev-vide { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: calc(var(--r) - 2px); background: #0003; }
-  .rev-vide { display: grid; place-items: center; font-size: 11px; color: var(--encre-3); }
-  .rev-c b { font-size: 12px; word-break: break-all; }
-  .rev-c small { color: var(--encre-3); font-size: 11px; }
-  .rev-c.ok { border-color: color-mix(in srgb, var(--vert) 50%, var(--trait)); }
-  .rev-c.refaire { border-color: color-mix(in srgb, var(--ambre) 60%, var(--trait)); }
-  .rev-b { display: flex; gap: 6px; }
-  .rev-b .bouton { padding: 4px 8px; }
-  .rev-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-size: 12px; }
+  .pub { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pub[hidden] { display: none; }
+  #tiroir .cadre { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 768 / 1072; border: 2px solid var(--bleu); background: #fff; cursor: grab; touch-action: none; }
+  #tiroir .cadre:active { cursor: grabbing; }
+  #tiroir .cadre img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+  .at { display: grid; gap: 6px; align-content: start; }
+  .at > button.tirage { width: 100%; }
+  .at .carte.entier img { object-fit: contain; }
+  .at .b2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .at .b2 .bouton { padding: 6px 4px; font-size: 12px; text-align: center; }
+  .badge.pb { background: #7a2b2b; }
+  .at-plus { margin: 18px auto 0; display: block; }
   .djour h2 { font-size: 15px; margin: 0 0 12px; color: var(--encre-2); }
   .djour h2::first-letter { text-transform: uppercase; }
   .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -387,9 +388,13 @@
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
       <button data-sous="revoir" aria-pressed="false">🖼 À revoir <span class="cpt" id="c-revoir"></span></button>
+      <button data-sous="refaire" aria-pressed="false">🎨 Design à refaire <span class="cpt" id="c-refaire"></span></button>
+      <button data-sous="regler" aria-pressed="false">🛠 6★ à régler <span class="cpt" id="c-regler"></span></button>
       <button data-sous="eco" aria-pressed="false">📈 Économie</button>
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
+
+    <div class="bloc pub" id="pub"><span id="pub-texte">Lecture…</span><button class="bouton oui gros" id="pub-bouton" data-publier="1" disabled>🚀 Mettre en ligne</button></div>
 
     <div class="apage vue" id="a-bot">
       <div class="bloc"><div class="statut" id="bot-statut">Lecture de la base des joueurs…</div></div>
@@ -398,7 +403,7 @@
         <div id="bot-direct"></div>
       </div>
       <div id="bot-decider-bloc" hidden>
-        <div class="titre">À toi de décider <small>il n'a rien publié : publie, refuse ou relance avec une consigne</small></div>
+        <div class="titre">À toi de décider <small>il n'a rien publié : prends son image, garde l'ancienne ou relance-le avec une consigne</small></div>
         <div class="fiches" id="bot-decider"></div>
       </div>
       <div id="bot-faites-bloc" hidden>
@@ -413,37 +418,53 @@
     <div class="apage" id="a-drops">
       <div class="bloc">
         <div class="filtres">
-          <input class="champ" id="drops-cherche" type="search" placeholder="Chercher une carte ou un joueur" aria-label="Chercher une carte ou un joueur">
-          <button class="bouton actif" data-fdrops="tous">Tous</button>
-          <button class="bouton" data-fdrops="neufs">1re sortie</button>
-          <button class="bouton" data-fdrops="prop">Image proposée</button>
-          <button class="bouton" data-fdrops="val">Validée</button>
-          <span class="sourd" id="drops-total" style="margin-left:auto"></span>
+          <input class="champ" id="q-drops" type="search" placeholder="Chercher une carte ou un joueur" aria-label="Chercher une carte ou un joueur">
+          <button class="bouton actif" data-filtre-at="drops:tous">Toutes</button>
+          <button class="bouton" data-filtre-at="drops:semaine">7 derniers jours</button>
+          <button class="bouton" data-filtre-at="drops:neufs">1re sortie</button>
+          <span class="sourd" id="n-drops" style="margin-left:auto"></span>
         </div>
-        <p class="sourd" style="margin:10px 0 0">Touche une carte pour changer son image : un lien ou une photo, l'aperçu, puis « Valider ». Les images validées partent au prochain patch.</p>
+        <p class="sourd" style="margin:10px 0 0">Toutes les 6★ déjà sorties, une fois chacune. « Design OK » : elle ne revient plus. « À refaire » : elle passe dans l'onglet Design à refaire.</p>
       </div>
-      <div class="bloc" id="drops-valides-bloc">
-        <div class="titre">Images validées → prochain patch <small><button class="lien" style="width:auto;padding:0;display:inline" data-action="admin-images">relire</button></small></div>
-        <div id="adm-images"><div class="vide">Lecture…</div></div>
-        <div class="gestes">
-          <button class="bouton" data-action="admin-preparer">1. Télécharger les images</button>
-          <button class="bouton" data-action="admin-patch">2. Session PATCH qui les applique</button>
-        </div>
-      </div>
-      <div id="drops-liste"><div class="vide">Lecture de la base des joueurs…</div></div>
+      <div id="l-drops"><div class="vide">Lecture de la base des joueurs…</div></div>
     </div>
 
     <div class="apage" id="a-revoir">
       <div class="bloc">
         <div class="filtres">
-          <button class="bouton actif" data-frev="avoir">À voir</button>
-          <button class="bouton" data-frev="refaire">À refaire</button>
-          <button class="bouton" data-frev="ok">Bonnes</button>
-          <span class="sourd" id="rev-total" style="margin-left:auto"></span>
+          <input class="champ" id="q-revoir" type="search" placeholder="Chercher une carte" aria-label="Chercher une carte">
+          <span class="sourd" id="n-revoir" style="margin-left:auto"></span>
         </div>
+        <p class="sourd" style="margin:10px 0 0">Les images changées ces 7 derniers jours et déjà en ligne : la nouvelle est bonne, ou encore à refaire ?</p>
       </div>
-      <div class="bloc" id="rev-refaire-bloc" hidden><div class="titre">À refaire <small>ids à donner à Claude (ou au réparateur)</small></div><div class="rev-ids" id="rev-ids"></div><button class="bouton" id="rev-copier">Copier la liste</button></div>
-      <div class="rev-grille" id="rev-liste"><div class="vide">Lecture du journal…</div></div>
+      <div id="l-revoir"><div class="vide">Lecture…</div></div>
+    </div>
+
+    <div class="apage" id="a-refaire">
+      <div class="bloc">
+        <div class="filtres">
+          <input class="champ" id="q-refaire" type="search" placeholder="Chercher une carte" aria-label="Chercher une carte">
+          <span class="sourd" id="n-refaire" style="margin-left:auto"></span>
+        </div>
+        <p class="sourd" style="margin:10px 0 0">Touche une carte pour mettre une nouvelle image (lien ou photo). Cadre-la en la faisant glisser, puis « 🚀 Mettre en ligne » en haut quand tu veux : tout part d'un coup chez les joueurs.</p>
+      </div>
+      <div class="bloc" id="attente-bloc">
+        <div class="titre">Nouvelles images prêtes à partir <small><button class="lien" style="width:auto;padding:0;display:inline" data-action="admin-images">relire</button></small></div>
+        <div id="adm-images"><div class="vide">Lecture…</div></div>
+      </div>
+      <div id="l-refaire"><div class="vide">Lecture…</div></div>
+    </div>
+
+    <div class="apage" id="a-regler">
+      <div class="bloc">
+        <div class="filtres">
+          <input class="champ" id="q-regler" type="search" placeholder="Chercher une carte ou une famille" aria-label="Chercher une carte ou une famille">
+          <span class="filtres" id="f-regler"></span>
+          <label class="sourd"><input type="checkbox" id="regler-sorties"> déjà sorties seulement</label>
+        </div>
+        <p class="sourd" style="margin:10px 0 0">Classées par l'ordinateur : « floue » est une estimation (petite image, ou peu de détails). Si elle te va, « Design OK » la retire d'ici. Pokémon et armes détourés, Merveilles : laissés de côté.</p>
+      </div>
+      <div id="l-regler"><div class="vide">Analyse des images (30 s la première fois)…</div></div>
     </div>
 
     <div class="apage" id="a-eco">
@@ -705,7 +726,6 @@ async function lire() {
 // est ouverte et visible : direct toutes les 4 s, le reste en cache côté serveur.
 let admin = null;
 let sousPage = 'bot';
-let filtreDrops = 'tous';
 let ouverte = null; // tirage affiché dans le tiroir
 let enCoursVus = null; // passages en cours vus au dernier tour : s'ils changent, la vue complète est relue
 let forcer = new Set();
@@ -721,7 +741,7 @@ function carteHtml(src, stars, badges = '') {
 /** ne pas effacer ce que la personne est en train d'écrire (consigne, lien) quand la liste se met à jour */
 function poserSaufSaisie(id, html) {
   const el = $(id);
-  if ([...el.querySelectorAll('input')].some((i) => i === document.activeElement || (i.type !== 'file' && i.value))) return;
+  if ([...el.querySelectorAll('input')].some((i) => i === document.activeElement || (i.type !== 'file' && i.type !== 'range' && i.value))) return;
   poser(id, html);
 }
 async function agirR(id, arg) {
@@ -741,19 +761,22 @@ function etiquette(j) {
   return STAT[j.status] || [j.status, 'gris'];
 }
 const geste = (action, texte, cls, j) => `<button class="bouton ${cls}" data-bot="${action}" data-fix="${esc(j.fix?.id || '')}" data-job="${esc(j.id)}">${texte}</button>`;
+// (14/12, Hugo) « 👍 C'est bon » refusait l'image du bot sans le dire : ces fiches reviennent dans « À toi de décider »
+const ECARTEE = 'image déjà bonne (équipe)';
 function ficheBot(j, mode) {
   const [lib, coul] = etiquette(j);
-  const prop = j.fix?.state === 'proposee';
-  const apres = j.fix && j.fix.state !== 'annulee' ? j.fix.after : '';
+  const ecartee = j.status === 'gardee' && j.fix?.state === 'annulee' && j.fix.feedback === ECARTEE;
+  const prop = j.fix?.state === 'proposee' || ecartee;
+  const apres = j.fix && (prop || j.fix.state !== 'annulee') ? j.fix.after : '';
   const gestes = [];
-  if (mode === 'decider' && prop) gestes.push(geste('publier', '✅ Publier', 'oui gros', j), geste('annuler', '✖ Refuser', 'non', j), geste('reessayer', '↻ Refuser et réessayer', '', j));
+  if (mode === 'decider' && prop) gestes.push(geste('publier', '✅ Prendre l’image du bot (en ligne tout de suite)', 'oui gros', j), geste('cestbon', 'Garder l’ancienne', 'non', j), geste('relancer', '↻ Il en cherche une autre', '', j));
   else if (mode === 'decider') gestes.push(geste('relancer', '↻ Relancer avec ma consigne', 'gros', j));
   else if (mode === 'faites') gestes.push(geste('valider', '👍 Bonne image', 'oui', j), geste('annuler', '↩ Remettre l’ancienne', 'non', j), geste('reessayer', '↻ Remettre et réessayer', '', j));
   else if (j.status !== 'attente' && j.status !== 'encours') gestes.push(geste('relancer', '↻ Relancer', '', j));
   // (02/12, Hugo) le bot n'y arrive pas, ou son image ne plaît pas : image choisie à la main (lien ou photo) → prochain patch
   if (gestes.length) gestes.push(`<button class="bouton" data-main="${esc(j.id)}">✍ Réparer à la main</button>`);
   // (05/12, Hugo) la carte va bien (telle quelle, ou déjà réparée à la main) : la fiche est rangée, rien ne change en jeu
-  if (mode === 'decider') gestes.unshift(geste('cestbon', '👍 C’est bon', 'oui', j));
+  if (mode === 'decider' && !prop) gestes.unshift(geste('cestbon', '👍 Garder l’image actuelle', 'oui', j));
   const main = admin?.manuels?.data?.[j.cardId];
   const avisBot = prop ? j.fix.rationale : j.fix?.rationale || j.note;
   return `<div class="fiche${mode === 'decider' ? ' urgent' : ''}">
@@ -763,7 +786,7 @@ function ficheBot(j, mode) {
     ${avisBot ? `<p><b>${prop ? 'Pourquoi il te demande' : 'Son avis'} :</b> ${esc(court(avisBot, 280))}</p>` : ''}
     ${j.fix?.source && apres ? `<p class="meta">Source : ${lienExt(j.fix.sourcePage || j.fix.source)}</p>` : ''}
     ${j.fix?.feedback ? `<p class="meta">Ta remarque : « ${esc(court(j.fix.feedback, 160))} »</p>` : ''}
-    ${main ? `<p class="meta"><span class="etiq ${main.validatedAt ? 'vert' : 'ambre'}">✍ ${main.validatedAt ? 'Image à la main validée : prochain patch' : 'Image à la main proposée : à valider'}</span></p>` : ''}
+    ${main ? `<p class="meta"><span class="etiq vert">✍ Image à la main prête : « 🚀 Mettre en ligne »</span></p>` : ''}
     ${gestes.length ? `<div class="gestes"><input class="champ" placeholder="Consigne ou remarque pour le bot (facultatif)" maxlength="600">${gestes.join('')}</div>` : ''}
     ${j.steps?.length ? `<details class="plus"><summary>Ce qu’il a fait (${j.steps.length} étapes)</summary>${etapesHtml(j.steps)}</details>` : ''}
   </div>`;
@@ -804,7 +827,7 @@ function rendreBot() {
   if (d.data && enCoursVus !== null && cle !== enCoursVus) forcer.add('bot');
   if (d.data) enCoursVus = cle;
 
-  const decider = jobs.filter((j) => j.status === 'doute' || j.status === 'echec');
+  const decider = jobs.filter((j) => j.status === 'doute' || j.status === 'echec' || (j.status === 'gardee' && j.fix?.state === 'annulee' && j.fix.feedback === ECARTEE && !atelier?.par.get(j.cardId)?.refaite));
   const faites = jobs.filter((j) => j.status === 'remplacee' && (j.fix?.state === 'active' || j.fix?.state === 'confirmee'));
   const histo = jobs.filter((j) => !decider.includes(j) && !faites.includes(j) && j.status !== 'attente' && j.status !== 'encours');
   $('bot-decider-bloc').hidden = !decider.length;
@@ -831,30 +854,101 @@ function jourDe(t) {
   const ecart = Math.round((j(auj) - j(d)) / 86400000);
   return ecart === 0 ? 'Aujourd’hui' : ecart === 1 ? 'Hier' : jourLong(t);
 }
-// (05/12, Hugo) À revoir : images ré-illustrées depuis 7 jours (journal local), 👍 ou ↩ à refaire
-let revoir = null, filtreRev = 'avoir';
-async function lireRevoir() {
-  try { const r = await fetch('/api/revoir', { headers: { 'x-jeton': K } }); if (r.ok) revoir = await r.json(); } catch {}
-  rendreRevoir();
+// (14/12, Hugo) ATELIER DES 6★ : un seul avis par carte (« Design OK » / « À refaire »), quatre onglets qui le lisent.
+//   6★ tirés : sorties au moins une fois, sans avis · À revoir : image changée depuis 7 jours, sans avis
+//   Design à refaire : avis « à refaire » · 6★ à régler : sans image, pas plein écran, floue, à refaire
+// Une nouvelle image posée range la carte dans « prêtes à partir » ; « 🚀 Mettre en ligne » l'envoie et la note Design OK.
+const PB = { sans: 'sans image', absente: 'image introuvable', cadre: 'pas full art', flou: 'floue', refaire: 'à refaire' };
+const ONGLETS_AT = ['drops', 'revoir', 'refaire', 'regler'];
+const PAS = 120;
+let atelier = null; // { at, cartes, par } — par : id → carte
+let filtreAt = { drops: 'tous', regler: 'tous' };
+const limite = {};
+let lectureAt = '';
+async function lireAtelier() {
+  try { const r = await fetch('/api/atelier', { headers: { 'x-jeton': K } }); if (!r.ok) return; const a = await r.json(); const adr = (p) => (/^[rm]:/.test(p) ? `/api/img?p=${encodeURIComponent(p)}&k=${encodeURIComponent(K)}` : p); for (const c of a.cartes || []) { c.img = adr(c.img); c.pleine = adr(c.pleine); } if (a.cartes) atelier = { ...a, par: new Map(a.cartes.map((c) => [c.id, c])) }; } catch {}
+  rendreAtelier();
 }
-function rendreRevoir() {
-  if (!revoir) return;
-  const tout = revoir.liste;
-  const avoir = tout.filter((x) => !x.statut), refaire = tout.filter((x) => x.statut === 'refaire');
-  $('c-revoir').textContent = avoir.length ? String(avoir.length) : '';
-  const liste = filtreRev === 'avoir' ? avoir : tout.filter((x) => x.statut === filtreRev);
-  $('rev-total').textContent = `${avoir.length} à voir · ${refaire.length} à refaire · ${tout.length} images sur ${revoir.jours} jours`;
-  $('rev-refaire-bloc').hidden = !refaire.length;
-  poser('rev-ids', refaire.map((x) => `<code>${esc(x.id)}</code>`).join(' '));
-  poser('rev-liste', liste.length ? liste.slice(0, 300).map((x) => `<div class="rev-c${x.statut ? ' ' + x.statut : ''}" data-rev="${esc(x.id)}">${x.img ? `<img loading="lazy" alt="" src="/api/img?p=${encodeURIComponent(x.img)}&k=${encodeURIComponent(K)}">` : '<span class="rev-vide">image absente du PC</span>'}<b>${esc(court(x.id, 38))}</b><small>${ilya(x.t, true)}${x.par ? ` · ${esc(x.par)}` : ''}</small><span class="rev-b"><button class="bouton" data-revs="ok" title="Bonne">👍</button><button class="bouton" data-revs="refaire" title="À refaire">↩</button>${x.statut ? '<button class="bouton" data-revs="" title="Remettre à voir">✕</button>' : ''}</span></div>`).join('') : '<div class="vide">Rien ici.</div>');
+/** nouvelle image posée, pas encore en ligne */
+const enAttente = (id) => admin?.manuels?.data?.[id] || (admin?.images?.liste || []).find((x) => x.cardId === id) || (apercus[id] ? { image: apercus[id].url } : null);
+const defauts = (c) => [...(c.s === 'refaire' ? ['refaire'] : []), ...c.pb.filter((p) => p !== 'detour')];
+function tuile(c, sous, badges = '', entete = null) {
+  const pbs = defauts(c).map((p) => `<span class="badge pb">${PB[p]}</span>`).join('');
+  return `<div class="at"><button class="tirage" data-carte="${esc(c.id)}" title="Voir la carte, changer l’image">${carteHtml(entete || c.img, c.stars, badges + pbs).replace('class="carte', `class="carte${!entete && c.pb.includes('cadre') ? ' entier' : ''}`)}<b>${esc(court(c.name, 40))}</b><small>${sous}</small></button>
+    <div class="b2">${c.s === 'ok' ? `<button class="bouton" data-avis="" data-id="${esc(c.id)}">↩ Remettre</button>` : `<button class="bouton oui" data-avis="ok" data-id="${esc(c.id)}">👍 Design OK</button>`}${c.s === 'refaire' ? `<button class="bouton" data-carte="${esc(c.id)}">🖼 Changer</button>` : `<button class="bouton non" data-avis="refaire" data-id="${esc(c.id)}">🎨 À refaire</button>`}</div></div>`;
 }
-async function noterRevue(id, statut) {
-  const x = revoir?.liste.find((y) => y.id === id);
-  if (x) { x.statut = statut; rendreRevoir(); }
+const grille = (l) => `<div class="tirages">${l.join('')}</div>`;
+/** liste longue : 120 cartes, puis « Afficher la suite » */
+function poserListe(nom, cartes, html, vide) {
+  const max = limite[nom] || PAS;
+  poser('l-' + nom, cartes.length ? html(cartes.slice(0, max)) + (cartes.length > max ? `<button class="bouton gros at-plus" data-suite="${nom}">Afficher la suite (${cartes.length - max})</button>` : '') : `<div class="vide">${vide}</div>`);
+}
+function rendreAtelier() {
+  if (!admin) return;
+  const v = admin.atelier;
+  if (!atelier) {
+    const msg = v?.erreur ? `<span class="echec">Analyse impossible</span> — ${esc(v.erreur)}` : 'Analyse des images (30 s la première fois)…';
+    for (const n of ONGLETS_AT) poser('l-' + n, `<div class="vide">${msg}</div>`);
+    return;
+  }
+  const cherche = (n, texte) => { const q = $('q-' + n).value.trim().toLowerCase(); return !q || texte.toLowerCase().includes(q); };
+  const texte = (c) => `${c.name} ${c.family}`;
+  const libres = atelier.cartes.filter((c) => !enAttente(c.id));
+
+  // 6★ tirés : le dernier tirage de chaque carte sur 7 jours, puis celles sorties avant
+  const dernier = new Map();
+  for (const d of admin.drops.data?.drops || []) if (!dernier.has(d.cardId)) dernier.set(d.cardId, d);
+  const sorties = libres.filter((c) => c.stars >= 6 && !c.s && (c.tirees || dernier.has(c.id)));
+  $('c-drops').textContent = sorties.length || '';
+  const f = filtreAt.drops;
+  const vuesD = sorties.filter((c) => { const d = dernier.get(c.id); return (f === 'tous' || (d && (f === 'semaine' || d.isNew))) && cherche('drops', `${texte(c)} ${d?.player || ''}`); })
+    .sort((a, b) => (dernier.get(b.id)?.at || 0) - (dernier.get(a.id)?.at || 0) || b.tirees - a.tirees);
+  $('n-drops').textContent = `${vuesD.length} carte${vuesD.length > 1 ? 's' : ''} à juger`;
+  const errD = admin.sorties?.erreur || admin.drops.erreur;
+  if (!admin.sorties?.pret && !dernier.size) poser('l-drops', `<div class="vide">${errD ? `<span class="echec">Lecture impossible</span> — ${esc(errD)}` : 'Lecture de la base des joueurs…'}</div>`);
+  else poserListe('drops', vuesD, (l) => {
+    const jours = new Map();
+    for (const c of l) { const d = dernier.get(c.id), k = d ? jourDe(d.at) : 'Avant'; if (!jours.has(k)) jours.set(k, []); jours.get(k).push(tuile(c, d ? `${esc(d.player)} · ${heure(d.at)} · n° ${d.mint}` : `${esc(c.family)} · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}`, d?.isNew ? '<span class="badge neuf">1re sortie</span>' : '', d?.shot)); }
+    return [...jours].map(([j, t]) => `<div class="djour"><h2>${esc(j)}</h2>${grille(t)}</div>`).join('');
+  }, 'Rien à juger ici.');
+
+  const revoir = libres.filter((c) => !c.s && c.refaite > Date.now() - 7 * 86400000).sort((a, b) => b.stars - a.stars || b.refaite - a.refaite);
+  $('c-revoir').textContent = revoir.length || '';
+  const vuesV = revoir.filter((c) => cherche('revoir', texte(c)));
+  $('n-revoir').textContent = `${vuesV.length} à revoir`;
+  poserListe('revoir', vuesV, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · changée ${ilya(c.refaite)}`))), 'Rien à revoir.');
+
+  const refaire = libres.filter((c) => c.s === 'refaire').sort((a, b) => b.stars - a.stars || b.t - a.t);
+  $('c-refaire').textContent = refaire.length || '';
+  const vuesR = refaire.filter((c) => cherche('refaire', texte(c)));
+  $('n-refaire').textContent = `${vuesR.length} à refaire`;
+  poserListe('refaire', vuesR, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · noté ${ilya(c.t)}${c.par ? ` par ${esc(c.par)}` : ''}`))), 'Rien à refaire. Note une carte « À refaire » dans un autre onglet et elle arrive ici.');
+
+  // 6★ à régler : les plus sorties d'abord (c'est ce que les joueurs voient)
+  const six = libres.filter((c) => c.stars === 6);
+  const regler = six.filter((c) => c.s !== 'ok' && defauts(c).length);
+  $('c-regler').textContent = regler.length || '';
+  const choix = [['tous', 'Toutes', regler.length], ...['sans', 'cadre', 'flou', 'refaire'].map((p) => [p, { sans: 'Sans image', cadre: 'Pas full art', flou: 'Floues', refaire: 'À refaire' }[p], regler.filter((c) => estPb(c, p)).length]), ['ok', 'Design OK', six.filter((c) => c.s === 'ok').length]];
+  poser('f-regler', choix.map(([k, t, n]) => `<button class="bouton${filtreAt.regler === k ? ' actif' : ''}" data-filtre-at="regler:${k}">${t} <span class="sourd">${n}</span></button>`).join(''));
+  const k = filtreAt.regler;
+  const vuesG = (k === 'ok' ? six.filter((c) => c.s === 'ok') : k === 'tous' ? regler : regler.filter((c) => estPb(c, k)))
+    .filter((c) => (!$('regler-sorties').checked || c.tirees) && cherche('regler', texte(c))).sort((a, b) => b.tirees - a.tirees || a.name.localeCompare(b.name));
+  poserListe('regler', vuesG, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · ${c.w ? `${c.w} × ${c.h}` : 'pas d’image'}${c.tirees ? ` · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}` : ''}`))), 'Plus rien à régler ici.');
+}
+const estPb = (c, p) => defauts(c).includes(p) || (p === 'sans' && c.pb.includes('absente'));
+async function donnerAvis(id, statut) {
+  const c = atelier?.par.get(id);
+  if (!c) return;
+  const avant = { s: c.s, t: c.t, par: c.par };
+  Object.assign(c, { s: statut, t: statut ? Date.now() : 0, par: statut ? admin?.moi || '' : '' });
+  if (ouverte && statut === 'ok') ouverte = null;
+  vus.tiroir = ''; rendreAtelier(); rendreTiroir();
+  const rate = (m) => { Object.assign(c, avant); rendreAtelier(); avis('Non enregistré', m, 'ambre'); };
   try {
     const r = await fetch('/api/revoir', { method: 'POST', headers: { 'x-jeton': K, 'content-type': 'application/json' }, body: JSON.stringify({ id, statut }) });
-    if (!r.ok) { avis('Non enregistré', (await r.json()).erreur || '', 'ambre'); lireRevoir(); }
-  } catch { avis('Non enregistré', 'Lanceur injoignable.', 'ambre'); }
+    if (!r.ok) return rate((await r.json()).erreur || '');
+    avis(statut === 'ok' ? 'Design OK' : statut ? 'À refaire' : 'Avis retiré', c.name, statut === 'ok' ? 'vert' : 'ambre');
+  } catch { rate('Lanceur injoignable.'); }
 }
 
 // (05/12, Hugo) tableau de l'économie : pièces créées / détruites par jour, motifs, circulation, prix moyens du marché
@@ -882,29 +976,13 @@ function rendreEco() {
     <div class="titre" style="margin-top:18px">Marché <small>ventes conclues sur 7 jours, prix moyen</small></div>
     <div class="eco-motifs">${d.ventes.length ? d.ventes.sort((a, b) => Object.keys(ETOILES).indexOf(a.rarity) - Object.keys(ETOILES).indexOf(b.rarity)).map((x) => `<span><b>${ETOILES[x.rarity] || esc(x.rarity)}</b> ${x.n} vente${x.n > 1 ? 's' : ''} · ${nb(x.moyenne)} pièces</span>`).join('') : '<span class="sourd">Aucune vente sur 7 jours.</span>'}</div>`);
 }
-function rendreDrops() {
-  const v = admin.drops;
-  const tous = v.data?.drops || [];
-  const q = $('drops-cherche').value.trim().toLowerCase();
-  const garde = (d) =>
-    (filtreDrops === 'tous' || (filtreDrops === 'neufs' && d.isNew) || (filtreDrops === 'prop' && d.fix && !d.fix.validatedAt) || (filtreDrops === 'val' && d.fix?.validatedAt)) &&
-    (!q || `${d.name} ${d.player} ${d.family}`.toLowerCase().includes(q));
-  const liste = tous.filter(garde);
-  $('drops-total').textContent = v.data ? `${liste.length} tirage${liste.length > 1 ? 's' : ''} sur 7 jours` : '';
-  const props = new Set(tous.filter((d) => d.fix && !d.fix.validatedAt).map((d) => d.cardId)).size;
-  $('c-drops').textContent = props ? String(props) : '';
-  if (!v.data) return poser('drops-liste', `<div class="vide">${v.erreur ? `<span class="echec">Lecture impossible</span> — ${esc(v.erreur)}` : 'Lecture de la base des joueurs…'}</div>`);
-  const jours = new Map();
-  for (const d of liste) { const k = jourDe(d.at); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(d); }
-  poser('drops-liste', [...jours].map(([jour, ds]) => `<div class="djour"><h2>${esc(jour)} <span class="sourd">· ${ds.length}</span></h2><div class="tirages">${ds.map((d) => {
-    const badges = `${d.isNew ? '<span class="badge neuf">1re sortie</span>' : ''}${d.fix ? (d.fix.validatedAt ? '<span class="badge val">validée</span>' : '<span class="badge prop">image proposée</span>') : ''}`;
-    return `<button class="tirage" data-drop="${esc(d.id)}">${carteHtml(d.shot || d.art, d.stars, badges)}<b>${esc(court(d.name, 40))}</b><small>${esc(d.player)} · ${heure(d.at)} · n° ${d.mint}</small></button>`;
-  }).join('')}</div></div>`).join('') || '<div class="vide">Aucun tirage avec ce filtre.</div>');
-  rendreTiroir();
-}
 /** carte du tiroir : un 6★ tiré (id du tirage) ou, depuis le réparateur, une carte signalée (« job:<id> », 02/12) */
 function cible() {
   if (!ouverte || !admin) return null;
+  if (ouverte.startsWith('c:')) {
+    const c = atelier?.par.get(ouverte.slice(2));
+    return c && { atelier: c, src: 'manuels', cardId: c.id, name: c.name, family: c.family, stars: c.stars, art: c.pleine || c.img, duBot: c.bot, fix: enAttente(c.id) };
+  }
   if (!ouverte.startsWith('job:')) { const d = (admin.drops.data?.drops || []).find((x) => x.id === ouverte); return d && { ...d, src: 'drops' }; }
   const j = (admin.bot.data?.jobs || []).find((x) => x.id === ouverte.slice(4));
   if (!j) return null;
@@ -919,12 +997,12 @@ function cible() {
 function ailleursHtml(d) {
   const jobs = (admin?.bot?.data?.jobs || []).filter((j) => j.cardId === d.cardId && !(d.job && ouverte === 'job:' + j.id));
   const tirs = (admin?.drops?.data?.drops || []).filter((x) => x.cardId === d.cardId && x.id !== ouverte);
-  const rev = revoir?.liste.find((x) => x.id === d.cardId);
+  const rev = !d.atelier && atelier?.par.get(d.cardId);
   const lignes = [
     ...jobs.map((j) => { const [t, c] = etiquette(j); return `<button class="bouton af-l" data-main="${esc(j.id)}">🤖 Réparateur · <span class="etiq ${c}">${esc(t)}</span> · ${j.reporters} signalement${j.reporters > 1 ? 's' : ''} · ${ilya(j.at, true)}</button>`; }),
     ...tirs.map((x) => `<button class="bouton af-l" data-drop="${esc(x.id)}">⭐ Tirée par ${esc(x.player)} · n° ${x.mint} · ${ilya(x.at, true)}</button>`),
-    ...(rev ? [`<span class="af-l sourd">🖼 Ré-illustrée ${ilya(rev.t, true)} · ${rev.statut === 'ok' ? '👍 bonne' : rev.statut === 'refaire' ? '↩ à refaire' : 'pas encore revue'}</span>`] : []),
-    ...(!d.job && admin?.manuels?.data?.[d.cardId] ? ['<span class="af-l sourd">✋ Une image posée à la main attend</span>'] : []),
+    ...(rev?.s ? [`<span class="af-l sourd">${rev.s === 'ok' ? '👍 Design OK' : '🎨 Design à refaire'}</span>`] : []),
+    ...(!d.job && !d.atelier && admin?.manuels?.data?.[d.cardId] ? ['<span class="af-l sourd">✋ Une image posée à la main attend</span>'] : []),
   ];
   return lignes.length ? `<details class="plus af" open><summary>Cette carte ailleurs (${lignes.length})</summary><div class="af-liste">${lignes.join('')}</div></details>` : '';
 }
@@ -933,32 +1011,93 @@ function rendreTiroir() {
   const d = cible();
   t.classList.toggle('vue', !!d);
   if (!d) return;
-  const image = apercus[d.cardId]?.url || d.fix?.image || '';
-  const valide = d.fix?.validatedAt && !apercus[d.cardId];
+  const ligne = (admin.images.liste || []).find((x) => x.cardId === d.cardId);
+  const image = apercus[d.cardId]?.url || ligne?.url || d.fix?.image || d.fix?.url || '';
+  const c = atelier?.par.get(d.cardId);
   // (05/12, Hugo : « je reste bloqué sur l'Ecaflip ») une autre carte : le tiroir est redessiné même si le champ du
   // lien a gardé le curseur ou un texte (avant : poserSaufSaisie le laissait sur la carte précédente)
   const cle = `${d.src}:${d.id || d.cardId}`;
   if (t.dataset.carte !== cle) { t.dataset.carte = cle; vus.tiroir = ''; t.querySelectorAll('input').forEach((i) => { i.value = ''; i.blur(); }); }
   poserSaufSaisie('tiroir', `
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
-      <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span>${d.job
+      <div><h2 style="margin:0;font-size:20px">${esc(d.name)}</h2><div class="meta"><span>${esc(d.family)}</span>${d.atelier
+        ? `${defauts(d.atelier).map((p) => `<span class="etiq ambre">${PB[p]}</span>`).join('')}<span>${d.atelier.w ? `${d.atelier.w} × ${d.atelier.h} px` : ''}</span>${d.atelier.tirees ? `<span>${d.atelier.tirees} sortie${d.atelier.tirees > 1 ? 's' : ''}</span>` : ''}`
+        : d.job
         ? `<span>signalée par ${d.reporters} joueur${d.reporters > 1 ? 's' : ''}</span><span>réparateur ${ilya(d.at)}</span>`
         : `<span>tirée par <b>${esc(d.player)}</b> ${ilya(d.at)}</span><span>n° ${d.mint}</span>${d.isNew ? '<span class="etiq gris">1re sortie</span>' : ''}`}</div></div>
       <button class="bouton" data-fermer="tiroir" aria-label="Fermer">✕</button>
     </div>
-    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${carteHtml(image, d.stars)}<figcaption>${image ? (valide ? 'Validée' : 'Proposée : à valider') : 'Nouvelle image'}</figcaption></figure></div>
+    <div class="duo"><figure>${carteHtml(d.art, d.stars)}<figcaption>${d.duBot ? 'Image actuelle (du bot)' : 'Image actuelle'}</figcaption></figure><span class="fleche">→</span><figure>${image ? `<div class="cadre" id="cadre" data-fix="${esc(ligne?.id || '')}"><img id="cadre-img" src="${esc(image)}" alt="" draggable="false" referrerpolicy="no-referrer"></div><input type="range" id="cadre-zoom" min="1" max="3" step="0.02" value="1" aria-label="Zoom" style="width:100%"><small id="cadre-net"></small>` : carteHtml('', d.stars)}<figcaption>${image ? 'Nouvelle : fais-la glisser pour la cadrer' : 'Nouvelle image'}</figcaption></figure></div>
     ${ailleursHtml(d)}
     ${d.shot ? `<details class="plus"><summary>La carte telle qu’envoyée sur Discord</summary><div style="width:180px;margin-top:8px">${carteHtml(d.shot, d.stars)}</div></details>` : ''}
-    ${d.fix && !apercus[d.cardId] ? (valide
-      ? `<div class="valide"><span>✅ Validée par ${esc(d.fix.validatedBy || '?')} : elle part au prochain patch.</span><button class="bouton" data-valider="${esc(d.fix.id)}" data-ok="0">Retirer la validation</button></div>`
-      : `<button class="bouton oui gros" data-valider="${esc(d.fix.id)}" data-ok="1">✅ Valider : elle part au prochain patch</button>`) : ''}
-    ${apercus[d.cardId] ? '<div class="vide">Image reçue : relecture de la base pour la valider…</div>' : ''}
-    ${!d.job ? `<button class="bouton oui" data-design="${esc(d.cardId)}" title="Le dessin est bon : la carte ne revient plus dans les 6★ tirés, même tirée à nouveau">✓ Design validé : ne plus la montrer</button>` : ''}
+    ${d.fix && !apercus[d.cardId] ? `<div class="valide"><span>✅ Prête : elle part quand tu cliques « 🚀 Mettre en ligne ».</span>${d.fix.id ? `<button class="bouton non" data-retirer="${esc(d.fix.id)}" data-id="${esc(d.cardId)}">Retirer cette image</button>` : ''}</div>` : ''}
+    ${c && !image ? `<div class="gestes">${c.s === 'ok' ? '' : `<button class="bouton oui gros" data-avis="ok" data-id="${esc(c.id)}">👍 Design OK</button>`}${c.s === 'refaire' ? '' : `<button class="bouton non gros" data-avis="refaire" data-id="${esc(c.id)}">🎨 Design à refaire</button>`}${c.s ? `<button class="bouton" data-avis="" data-id="${esc(c.id)}">Retirer l’avis</button>` : ''}</div>` : ''}
     <div class="titre" style="margin:6px 0 0">Changer l'image</div>
     <form class="gestes" id="f-lien"><input class="champ" id="lien-img" placeholder="Colle le lien d’une image (clic droit → Copier l’adresse de l’image)"><button class="bouton gros">Envoyer le lien</button></form>
     <div class="depot" id="depot">Glisse une photo ici<button class="bouton" data-choisir="1">ou choisis un fichier</button><input type="file" id="fichier" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden></div>
-    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant le prochain patch${d.duBot ? ' : d’ici là, l’image du bot reste (« Remettre l’ancienne » sur sa fiche pour la retirer tout de suite) ; après le patch, la tienne passe devant' : ''}.</p>`);
+    <p class="sourd" style="margin:0">Le serveur garde une copie de l’image : elle ne dépend plus du site d’origine. Rien ne change chez les joueurs avant « 🚀 Mettre en ligne ».</p>`);
+  brancherCadre(image, ligne);
 }
+// (14/12) CADRAGE : même calcul que portraitCrop (convex/imageAgentLib.ts) — ce qu'on voit ici est ce qui part en jeu
+const FORMAT = 768 / 1072;
+const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+let cadre = null; // { url, id, fx, fy, zoom }
+function dessinerCadre() {
+  const boite = $('cadre'), img = $('cadre-img');
+  if (!cadre || !boite || !img?.naturalWidth) return;
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const cw = (w / h > FORMAT ? h * FORMAT : w) / cadre.zoom, ch = cw / FORMAT;
+  const x = borne(cadre.fx * w - cw / 2, 0, w - cw), y = borne(cadre.fy * h - ch * 0.33, 0, h - ch);
+  // le point suit l'image : pas de course morte quand on repart du bord
+  cadre.fx = (x + cw / 2) / w; cadre.fy = (y + ch * 0.33) / h;
+  const k = boite.clientWidth / cw;
+  Object.assign(img.style, { width: `${w * k}px`, height: `${h * k}px`, left: `${-x * k}px`, top: `${-y * k}px` });
+  cadre.k = k;
+  const net = $('cadre-net');
+  if (net) { net.textContent = cw < 350 ? `⚠ ${Math.round(cw)} px de large : elle sera floue` : `${Math.round(cw)} px de large`; net.className = cw < 350 ? 'echec' : 'sourd'; }
+}
+function brancherCadre(url, ligne) {
+  const img = $('cadre-img');
+  if (!img) { cadre = null; return; }
+  if (cadre?.url !== url) { const c = ligne && admin.cadrages?.[ligne.id]; cadre = { url, fx: 0.5, fy: 0.4, zoom: 1, ...(c && c.url === url ? { fx: c.fx, fy: c.fy, zoom: c.zoom } : {}) }; }
+  if (ligne) { const neuf = cadre.id !== ligne.id; cadre.id = ligne.id; if (neuf && cadre.bouge) garderCadre(); }
+  $('cadre-zoom').value = cadre.zoom;
+  if (img.complete) dessinerCadre(); else img.onload = dessinerCadre;
+}
+function garderCadre() {
+  if (!cadre) return;
+  cadre.bouge = true; // déplacée avant que la ligne soit relue : gardé dès qu'elle arrive
+  if (cadre.id) { cadre.bouge = false; agirR('cadrage', { id: cadre.id, url: cadre.url, fx: cadre.fx, fy: cadre.fy, zoom: cadre.zoom }); }
+}
+let prise = null;
+document.addEventListener('pointerdown', (ev) => { if (!cadre || !ev.target.closest?.('#cadre')) return; prise = { x: ev.clientX, y: ev.clientY }; ev.preventDefault(); });
+document.addEventListener('pointermove', (ev) => {
+  const img = $('cadre-img');
+  if (!prise || !cadre?.k || !img) return;
+  cadre.fx -= (ev.clientX - prise.x) / (img.naturalWidth * cadre.k);
+  cadre.fy -= (ev.clientY - prise.y) / (img.naturalHeight * cadre.k);
+  prise = { x: ev.clientX, y: ev.clientY };
+  dessinerCadre();
+});
+document.addEventListener('pointerup', () => { if (prise) { prise = null; garderCadre(); } });
+document.addEventListener('input', (ev) => { if (ev.target.id === 'cadre-zoom' && cadre) { cadre.zoom = Number(ev.target.value); dessinerCadre(); } });
+document.addEventListener('change', (ev) => { if (ev.target.id === 'cadre-zoom') garderCadre(); });
+
+/** barre « 🚀 Mettre en ligne » : toujours visible en haut de l'Admin */
+let pubVue = 0;
+function rendrePublication() {
+  const p = admin.publication, im = admin.images;
+  if (!p) return;
+  const n = im.liste?.length || 0;
+  $('pub-bouton').disabled = p.enCours || !n;
+  $('pub-bouton').textContent = p.enCours ? `Envoi… ${p.fait} / ${p.total}` : `🚀 Mettre en ligne${n ? ` (${n})` : ''}`;
+  const nom = (id) => esc(atelier?.par.get(id)?.name || id);
+  poser('pub-texte', p.enCours ? `Envoi des images chez les joueurs : ${p.fait} / ${p.total}`
+    : `${n ? `<b>${n} nouvelle${n > 1 ? 's' : ''} image${n > 1 ? 's' : ''}</b> prête${n > 1 ? 's' : ''} à partir` : im.liste ? 'Aucune image en attente.' : im.erreur ? `<span class="echec">${esc(im.erreur)}</span>` : 'Lecture…'}${p.erreurs.length ? `<br><span class="echec">Pas parties : ${p.erreurs.slice(0, 6).map((x) => `${nom(x.cardId)} (${esc(x.msg)})`).join(' · ')}</span>` : ''}`);
+  if (p.enCours) pubVue = 1;
+  else if (pubVue) { pubVue = 0; avis(`${p.fait} image${p.fait > 1 ? 's' : ''} en ligne`, p.erreurs.length ? `${p.erreurs.length} pas partie(s)` : 'Les joueurs la voient au prochain chargement du jeu.', p.erreurs.length ? 'ambre' : 'vert'); }
+}
+
 async function envoyerPhoto(fichier) {
   const d = cible();
   if (!d || !fichier) return;
@@ -975,13 +1114,13 @@ function recue(d, j) {
   apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
   avis('Image reçue', j.msg || '', 'vert');
   vus.tiroir = ''; rendreTiroir();
-  forcer.add(d.src);
+  forcer.add(d.src); forcer.add('manuels');
   setTimeout(lireAdmin, 200);
 }
 
 async function lireAdmin() {
   const vue = pageAdminVue();
-  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : sousPage === 'drops' ? ['drops'] : sousPage === 'eco' ? ['eco'] : [];
+  const voir = !vue ? [] : sousPage === 'bot' ? ['direct', 'bot', 'manuels'] : ONGLETS_AT.includes(sousPage) ? ['atelier', 'sorties', 'designs', 'manuels', 'drops'] : sousPage === 'eco' ? ['eco'] : [];
   const force = [...forcer].filter((x) => voir.includes(x) || x === 'memoire');
   forcer = new Set([...forcer].filter((x) => !force.includes(x)));
   if (vue && sousPage === 'bot' && $('bot-memoire-bloc').open) voir.push('memoire');
@@ -995,21 +1134,25 @@ async function lireAdmin() {
     else if (!r.ok) return;
     else admin = await r.json();
   } catch { return; }
-  if (vieux || !admin.direct) {
+  if (vieux || !admin.direct || !admin.atelier) {
     // page à jour, serveur d'avant (ouvert avant la mise à jour) : une seule fois, ensuite il se relance tout seul
     const msg = '<span class="pastille pause"></span><span><b>Ferme cette fenêtre et rouvre le lanceur</b> (une seule fois) : son serveur date d’avant la mise à jour, il sera remplacé. Ensuite il se mettra à jour tout seul.</span>';
     poser('bot-statut', msg);
-    poser('drops-liste', `<div class="bloc statut">${msg}</div>`);
+    for (const n of ONGLETS_AT) poser('l-' + n, `<div class="bloc statut">${msg}</div>`);
     return;
   }
   // une donnée encore en lecture côté serveur : relire bientôt
-  if (voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
+  if (admin.images.enCours || admin.publication?.enCours || voir.some((n) => admin[n]?.enCours || !admin[n]?.at)) setTimeout(lireAdmin, 1500);
   for (const [carte, a] of Object.entries(apercus)) { const v = admin[a.src] || admin.drops; if (v && v.at > a.at && !v.enCours) delete apercus[carte]; }
   // essai / lien direct : ?tirage=<id> ouvre le tiroir de ce tirage (une fois, ou ?tirage=1 pour le plus récent)
   const t = PARAMS.get('tirage');
   if (t && !lireAdmin.tirageOuvert && admin.drops.data?.drops?.length) { lireAdmin.tirageOuvert = true; ouverte = t === '1' ? admin.drops.data.drops[0].id : t; vus.tiroir = ''; }
+  rendrePublication();
   rendreBot();
-  rendreDrops();
+  // analyse, sorties ou designs relus côté serveur : la liste est rechargée (une fois par changement)
+  const cleAt = admin.atelier.pret ? ['atelier', 'sorties', 'designs'].map((n) => (admin[n].pret ? admin[n].at : 0)).join(':') : '';
+  if (vue && cleAt && cleAt !== lectureAt) { lectureAt = cleAt; lireAtelier(); }
+  rendreAtelier(); rendreTiroir();
   rendreEco();
   const im = admin.images;
   $('adm-url').textContent = admin.liens.admin;
@@ -1017,7 +1160,7 @@ async function lireAdmin() {
   const aDecider = Number($('c-bot').textContent || 0);
   $('c-admin').textContent = n + aDecider ? String(n + aDecider) : '';
   poser('adm-images', im.liste
-    ? (n ? `<div class="adm-imgs">${im.liste.map((x) => `<div class="adm-img"><img src="${esc(x.url)}" alt="" loading="lazy"><b>${esc(court(x.name, 40))}</b><small>validée par ${esc(x.validatedBy || '?')} · ${ilya(x.validatedAt, true)}</small></div>`).join('')}</div>` : '<div class="vide">Aucune image validée en attente.</div>')
+    ? (n ? `<div class="adm-imgs">${im.liste.map((x) => `<button class="adm-img" data-carte="${esc(x.cardId)}" title="Voir, cadrer ou retirer"><img src="${esc(x.url)}" alt="" loading="lazy"><b>${esc(court(atelier?.par.get(x.cardId)?.name || x.cardId, 40))}</b><small>${esc(x.by || '?')} · ${ilya(x.at, true)}</small></button>`).join('')}</div>` : '<div class="vide">Aucune image en attente : tout ce que tu as posé est en ligne.</div>')
     : `<div class="vide">${im.enCours || !im.at ? 'Lecture de la base…' : `<span class="echec">Lecture impossible</span> — ${esc(im.erreur || '')}`}</div>`);
   poser('adm-lanceurs', admin.lanceurs.map((g) => `<div class="adm-groupe"><div class="et" style="margin-bottom:6px">${esc(g.groupe)}</div>${g.lanceurs.map((l) => `<div class="ligne"><div><b>${esc(l.nom)}</b><small>${esc(l.info)}</small></div><button class="bouton" data-lanceur="${esc(l.nom)}">Lancer</button></div>`).join('')}</div>`).join('') || '<div class="vide">Aucun lanceur admin.</div>');
 }
@@ -1041,24 +1184,33 @@ document.addEventListener('click', async (ev) => {
     document.querySelectorAll('[data-sous]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll('.apage').forEach((p) => p.classList.toggle('vue', p.id === 'a-' + sousPage));
     try { localStorage.setItem('sousAdmin', sousPage); } catch {}
-    if (sousPage === 'revoir') lireRevoir();
+    if (ONGLETS_AT.includes(sousPage) && atelier) lireAtelier();
     return lireAdmin();
   }
-  if (b.dataset.frev) {
-    filtreRev = b.dataset.frev;
-    document.querySelectorAll('[data-frev]').forEach((x) => x.classList.toggle('actif', x === b));
-    return rendreRevoir();
+  // (14/12) atelier des 6★
+  if (b.dataset.filtreAt) {
+    const [n, k] = b.dataset.filtreAt.split(':');
+    filtreAt[n] = k; limite[n] = 0;
+    document.querySelectorAll(`[data-filtre-at^="${n}:"]`).forEach((x) => x.classList.toggle('actif', x === b));
+    return rendreAtelier();
   }
-  if (b.dataset.revs !== undefined && b.closest('[data-rev]')) return noterRevue(b.closest('[data-rev]').dataset.rev, b.dataset.revs);
-  if (b.id === 'rev-copier') {
-    const ids = (revoir?.liste || []).filter((x) => x.statut === 'refaire').map((x) => x.id).join('\n');
-    try { await navigator.clipboard.writeText(ids); avis('Copié', `${ids.split('\n').filter(Boolean).length} ids`, 'vert'); } catch { avis('Copie impossible', '', 'ambre'); }
+  if (b.dataset.suite) { limite[b.dataset.suite] = (limite[b.dataset.suite] || PAS) + PAS; return rendreAtelier(); }
+  if (b.dataset.avis !== undefined) return donnerAvis(b.dataset.id, b.dataset.avis);
+  if (b.dataset.carte) { ouverte = 'c:' + b.dataset.carte; vus.tiroir = ''; rendreTiroir(); lireAdmin(); return; }
+  if (b.dataset.publier) {
+    const n = admin?.images?.liste?.length || 0;
+    if (!n || !confirm(`Mettre ${n} image${n > 1 ? 's' : ''} en ligne chez tous les joueurs ?`)) return;
+    b.disabled = true;
+    const r = await agirR('mettre-en-ligne');
+    if (r) avis('Mise en ligne', r.msg || '');
+    return lireAdmin();
+  }
+  if (b.dataset.retirer) {
+    b.disabled = true;
+    const r = await agirR('image-retirer', { id: b.dataset.retirer, cardId: b.dataset.id });
+    b.disabled = false;
+    if (r) { avis(r.msg || 'Fait', '', 'vert'); delete apercus[b.dataset.id]; forcer.add('drops'); forcer.add('manuels'); setTimeout(lireAdmin, 300); }
     return;
-  }
-  if (b.dataset.fdrops) {
-    filtreDrops = b.dataset.fdrops;
-    document.querySelectorAll('[data-fdrops]').forEach((x) => x.classList.toggle('actif', x === b));
-    return admin && rendreDrops();
   }
   if (b.dataset.drop) { ouverte = b.dataset.drop; vus.tiroir = ''; rendreTiroir(); return; }
   if (b.dataset.main) { ouverte = 'job:' + b.dataset.main; vus.tiroir = ''; forcer.add('manuels'); rendreTiroir(); lireAdmin(); return; }
@@ -1080,21 +1232,6 @@ document.addEventListener('click', async (ev) => {
     if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('memoire'); setTimeout(lireAdmin, 300); }
     return;
   }
-  // (05/12, Hugo) design validé : la carte sort pour de bon de la liste des 6★ tirés
-  if (b.dataset.design) {
-    b.disabled = true;
-    const r = await agirR('design-ok', { cardId: b.dataset.design, ok: true });
-    b.disabled = false;
-    if (r) { avis(r.msg || 'Fait', '', 'vert'); ouverte = null; rendreTiroir(); forcer.add('drops'); setTimeout(lireAdmin, 300); }
-    return;
-  }
-  if (b.dataset.valider) {
-    b.disabled = true;
-    const r = await agirR('image-valider', { id: b.dataset.valider, ok: b.dataset.ok === '1' });
-    b.disabled = false;
-    if (r) { avis(r.msg || 'Fait', '', 'vert'); forcer.add('drops'); forcer.add('manuels'); setTimeout(lireAdmin, 300); }
-    return;
-  }
   if (b.dataset.copier) { try { await navigator.clipboard.writeText(admin?.liens?.[b.dataset.copier] || ''); avis('Lien copié', 'À ouvrir sur le téléphone.'); } catch { avis('Copie impossible', '', 'ambre'); } return; }
   if (b.dataset.lanceur) {
     if (!confirm(`Lancer ${b.dataset.lanceur} ?\n\nIl s'ouvre dans un terminal et peut toucher la base des joueurs : lis ce qu'il demande.`)) return;
@@ -1102,7 +1239,6 @@ document.addEventListener('click', async (ev) => {
     return;
   }
   if (b.dataset.action === 'admin-images') { await agir('admin-images'); setTimeout(lireAdmin, 300); return avis('Relecture', 'Base des joueurs, quelques secondes.'); }
-  if (b.dataset.action === 'admin-preparer') { if (await agir('admin-preparer')) avis('Téléchargement', 'Dans un terminal : donnees/suivi/a-reillustrer-admin.'); return; }
   if (b.dataset.action === 'admin-patch') { if (await agir('admin-patch')) avis('Session PATCH ouverte', 'Dans .wt-master, avec la consigne des images.'); return; }
   if (b.dataset.reprendre) { if (await agir('reprendre', { id: b.dataset.reprendre, dossier: b.dataset.dossier })) avis('Session rouverte', 'Le terminal arrive.'); return; }
   if (b.dataset.filtre !== undefined) {
@@ -1168,7 +1304,8 @@ document.addEventListener('drop', (ev) => {
   z.classList.remove('survol');
   envoyerPhoto(ev.dataTransfer?.files?.[0]);
 });
-$('drops-cherche').addEventListener('input', () => admin && rendreDrops());
+for (const n of ONGLETS_AT) $('q-' + n).addEventListener('input', () => { limite[n] = 0; rendreAtelier(); });
+$('regler-sorties').addEventListener('change', rendreAtelier);
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ouverte) { ouverte = null; rendreTiroir(); } });
 try { const s = PARAMS.get('sous') || localStorage.getItem('sousAdmin'); if (s) document.querySelector(`[data-sous="${s}"]`)?.click(); } catch {}
 lireAdmin();

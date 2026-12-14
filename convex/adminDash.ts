@@ -433,6 +433,9 @@ export const setFix = mutation({
     const f = await ctx.db.get(id);
     if (!f) throw new ConvexError('Ligne introuvable.');
     const name = catalogCard(f.cardId)?.name ?? f.cardId;
+    // (14/12) « ✓ Corrigée » sur une image posée mais pas encore en ligne la perdait (4 cartes le 30/11) : seul le patch
+    // (scripts/images-validees.mjs --fait → markApplied) ferme ces lignes ; « Retirer » reste possible
+    if (status === 'fait' && f.status === 'afaire' && (f.imageStorageId || f.imageUrl)) throw new ConvexError(`${name} : une nouvelle image attend le prochain patch, la ligne se fermera toute seule. Pour abandonner l’image : « Retirer ».`);
     if ((remove || status === 'fait') && f.imageStorageId) {
       await ctx.storage.delete(f.imageStorageId).catch(() => undefined);
       if (!remove) await ctx.db.patch(id, { imageStorageId: undefined });
