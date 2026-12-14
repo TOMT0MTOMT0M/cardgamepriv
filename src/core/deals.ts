@@ -11,6 +11,12 @@
 import type { RarityId } from './rarity';
 import { wantsCard } from './wishFams';
 
+/**
+ * (14/12, Hugo) une proposition sans réponse se ferme toute seule au bout de 7 jours : les cartes offertes redeviennent
+ * libres (convex/trades.ts `expireTick`, toutes les heures). Historique : « expiré ».
+ */
+export const TRADE_TTL_MS = 7 * 86_400_000;
+
 /** échanges prêts renvoyés au plus (zone « Pour toi ») */
 export const DEALS_MAX = 12;
 /** envies examinées au plus (chacune = une lecture d'index) */
@@ -65,6 +71,14 @@ export function rankGives<T extends DealCard>(cands: readonly T[], theirWish: Re
     .map((x) => x.c);
 }
 
+/** cartes échangées au plus en un échange groupé avec un même joueur (« Pour toi ») */
+export const GROUP_PREF = 4;
+/**
+ * (14/12, Hugo) ÉCHANGE GROUPÉ : pour une envie, on préfère un joueur chez qui on prend déjà quelque chose (jusqu'à
+ * GROUP_PREF cartes), puis les joueurs pas encore vus, puis ceux déjà bien servis. `n` : ses échanges déjà prêts.
+ */
+export const groupPref = (n: number) => (n >= GROUP_PREF ? 0 : n > 0 ? 2 : 1);
+
 /** Échange prêt (zone « Pour toi ») : je reçois `get` de `userId`, je donne `give` (modifiable parmi `alts`). */
 export interface Deal {
   userId: string;
@@ -92,6 +106,36 @@ export interface ForYou {
   /** documents lus par le serveur pour ce calcul (mesure de coût) */
   reads: number;
   at: number;
+}
+
+/** (14/12) échanges prêts d'un même joueur, réunis en une seule proposition (cartes toutes différentes de chaque côté). */
+export interface DealGroup {
+  userId: string;
+  name: string;
+  avatarUrl?: string;
+  online: boolean;
+  deals: Deal[];
+}
+/**
+ * Réunit les échanges prêts par joueur. Une carte donnée deux fois au même joueur n'a pas de sens : le deuxième échange
+ * prend une de ses autres contreparties, ou sort du lot. Groupes où l'autre y gagne aussi une envie d'abord, puis les
+ * plus gros ; l'ordre du serveur départage.
+ */
+export function groupDeals(deals: readonly Deal[]): DealGroup[] {
+  const by = new Map<string, DealGroup>();
+  for (const d of deals) {
+    let g = by.get(d.userId);
+    if (!g) by.set(d.userId, (g = { userId: d.userId, name: d.name, avatarUrl: d.avatarUrl, online: d.online, deals: [] }));
+    if (g.deals.some((x) => x.get.cardId === d.get.cardId)) continue;
+    const used = new Set(g.deals.map((x) => x.give.cardId));
+    if (!used.has(d.give.cardId)) g.deals.push(d);
+    else {
+      const alt = d.alts.find((id) => !used.has(id));
+      if (alt) g.deals.push({ ...d, give: { ...d.give, cardId: alt }, alts: d.alts.filter((id) => id !== alt), theyWish: false });
+    }
+  }
+  const wins = (g: DealGroup) => g.deals.filter((d) => d.theyWish).length;
+  return [...by.values()].map((g, i) => ({ g, i })).sort((a, b) => wins(b.g) - wins(a.g) || b.g.deals.length - a.g.deals.length || a.i - b.i).map((x) => x.g);
 }
 
 /** « Chez les joueurs » sous une carte : qui l'a, qui la vend et à quel prix, qui la veut. */

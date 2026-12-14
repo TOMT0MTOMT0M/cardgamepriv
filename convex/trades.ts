@@ -1,6 +1,6 @@
 import { fe } from '../src/core/errors';
 import { v, ConvexError } from 'convex/values';
-import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
+import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
 import { getUserByToken, getUserIdByToken, requireUser } from './auth';
 import { notify } from './push';
@@ -12,6 +12,7 @@ import { dropInv, invRev } from './invRev';
 import { presenceOf, seenAtOf } from './presence';
 import { fm, feedMsg } from '../src/core/msgs';
 import { ONLINE_MS } from '../src/core/online';
+import { TRADE_TTL_MS } from '../src/core/deals';
 
 const tradeItemValidator = v.object({
   cardId: v.string(),
@@ -117,6 +118,29 @@ export const history = query({
 export const wishlistOf = query({
   args: { userId: v.id('users') },
   handler: async (ctx, { userId }) => (await ctx.db.get(userId))?.wishlist ?? [],
+});
+
+/**
+ * (14/12) TOUTES les envies d'un joueur : sa liste ET ses albums / familles voulus. Avant, le composeur ne lisait que la
+ * liste : un joueur qui veut un album entier n'y montrait aucune envie. Lecture ponctuelle (un document).
+ */
+export const wishesOf = query({
+  args: { userId: v.id('users') },
+  handler: async (ctx, { userId }) => {
+    const u = await ctx.db.get(userId);
+    return { cards: u?.wishlist ?? [], fams: u?.wishFams ?? [] };
+  },
+});
+
+/** (14/12, Hugo) propositions sans réponse depuis 7 jours : fermées, les cartes offertes redeviennent libres. */
+export const expireTick = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now();
+    const old = await ctx.db.query('trades').withIndex('by_status_created', (q) => q.eq('status', 'pending').lt('createdAt', now - TRADE_TTL_MS)).take(100);
+    for (const t of old) await ctx.db.patch(t._id, { status: 'cancelled', expired: true, resolvedAt: now });
+    return old.length;
+  },
 });
 
 export const myTrades = query({
