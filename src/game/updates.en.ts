@@ -18,6 +18,17 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '14 Dec', title: '📱 The menu moves to the bottom, under your thumb', tag: 'amélioré',
+        points: [
+          '📱 On phones: Shop, Collection, Market, Games and Chat are always at the bottom of the screen. “More” opens Event, Leaderboard and Achievements. The chat button no longer hides anything.',
+          '✅ Home: everything waiting for you is gathered at the top of the page (trades received, daily gift, calendar, achievements, missions, friend requests). One tap takes you there.',
+          '⏭️ A “Skip” button during the animation of a 6★ card you open from your collection.',
+          '🏆 Achievements: “Collect” is at the very top, and a single menu replaces the three rows of buttons.',
+          '🧹 On phones: smaller titles, no more cut-off tabs, details by star folded in the collection, and messages show at the bottom instead of covering the tabs.',
+          '🔢 The badge for trades received was showing on Event instead of Market: fixed.',
+        ],
+      },
+      {
         date: '14 Dec', title: '🏁 The “Album complete” banner no longer loops', tag: 'corrigé',
         points: [
           '🏁 On phones, the game announced every album you had already finished, one by one, each time it opened. Now only an album you have just finished is celebrated, once, with a single banner.',

@@ -47,7 +47,13 @@ export async function playWildEncounter(shell: Shell, cardId: string, back: stri
   btn.hidden = true;
   btn.innerHTML = '<button class="btn-primary">' + t('wild.continue') + '</button>';
   btn.style.cssText = 'position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:60;';
-  document.body.append(btn);
+  // (14/12, Hugo) « Passer » dès la première seconde (avant : il fallait attendre la fin pour « Continuer »)
+  const skip = document.createElement('button');
+  skip.type = 'button';
+  skip.className = 'anim-skip';
+  skip.textContent = t('anim.skip');
+  skip.setAttribute('aria-label', t('anim.skipA'));
+  document.body.append(btn, skip);
   let over = false;
   const end = () => {
     if (over) return;
@@ -56,6 +62,7 @@ export async function playWildEncounter(shell: Shell, cardId: string, back: stri
     window.removeEventListener('keydown', onKey, true);
     tr.destroy();
     btn.remove();
+    skip.remove();
     shell.sfx.stopMusic(0.8);
     if (shell.has(KEY)) {
       shell.show(back);
@@ -74,10 +81,11 @@ export async function playWildEncounter(shell: Shell, cardId: string, back: stri
   window.addEventListener('keydown', onKey, true);
   pushLayer(end);
   btn.querySelector('button')!.addEventListener('click', end);
+  skip.addEventListener('click', end);
   try {
     const mod = await import('../experiments/041-pokemon-wild/index');
     const dex = POKEMON_151.find((e) => pokemonCardId(e) === cardId)?.dex ?? 0;
-    const exp = mod.default({ card: cardById(cardId), type: POKEMON_MYTHIC_TYPE[dex] ?? 'plante', onRevealed: () => (btn.hidden = over) });
+    const exp = mod.default({ card: cardById(cardId), type: POKEMON_MYTHIC_TYPE[dex] ?? 'plante', onRevealed: () => ((btn.hidden = over), (skip.hidden = true)) });
     // chargée PENDANT le noir (carte, décor, compilation) : la transition ne fige jamais
     await tr.covered;
     if (over) return finished;

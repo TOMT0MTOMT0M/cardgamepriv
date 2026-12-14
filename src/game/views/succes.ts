@@ -93,7 +93,11 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
         <p class="muted">${t('sc.intro')}</p></div>
         <div class="sc-score"></div>
       </header>
-      <div class="seg sc-tabs" role="tablist" aria-label="${t('sc.tabsA')}"><button role="tab" data-tab="normal" class="on" aria-selected="true">${t('sc.tabNormal')}</button><button role="tab" data-tab="albums" aria-selected="false">${t('sc.tabAlbums')}</button></div>
+      <div class="sc-row">
+        <div class="seg sc-tabs" role="tablist" aria-label="${t('sc.tabsA')}"><button role="tab" data-tab="normal" class="on" aria-selected="true">${t('sc.tabNormal')}</button><button role="tab" data-tab="albums" aria-selected="false">${t('sc.tabAlbums')}</button></div>
+        <select class="sc-sel" data-in="normal" aria-label="${t('sc.filterA')}"><option value="f:all">${t('sc.all')}</option><option value="f:ready">${t('sc.toCollect')}</option><option value="f:got">${t('sc.earned')}</option><option value="f:todo">${t('sc.ongoing')}</option><option value="w:friends">${t('nav.friends.aria')}</option></select>
+        <select class="sc-sel" data-in="albums" aria-label="${t('ut.filterA')}" hidden><option value="uf:all">${t('sc.all')}</option><option value="uf:lead">${t('ut.fLead')}</option><option value="uf:want">${t('ut.fWant')}</option></select>
+      </div>
       <div class="sc-bar" data-in="normal">
         <div class="seg sc-who" aria-label="${t('sc.see')}"><button data-w="me" class="on" aria-pressed="true">${t('sc.me')}</button><button data-w="friends" aria-pressed="false">${t('nav.friends.aria')}</button></div>
         <div class="seg sc-filters" aria-label="${t('sc.filterA')}"><button data-f="all" class="on" aria-pressed="true">${t('sc.all')}</button><button data-f="ready" aria-pressed="false">${t('sc.toCollect')}</button><button data-f="got" aria-pressed="false">${t('sc.earned')}</button><button data-f="todo" aria-pressed="false">${t('sc.ongoing')}</button></div>
@@ -167,6 +171,16 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       el.querySelectorAll<HTMLButtonElement>('.sc-who button').forEach((x) => (x.classList.toggle('on', x === b), x.setAttribute('aria-pressed', String(x === b))));
       if (who === 'friends') void loadFriends();
       render();
+    }),
+  );
+  // (14/12) téléphone : un seul menu à la place des rangées de boutons (Moi / Amis + filtres) ; il actionne ces mêmes boutons
+  el.querySelectorAll<HTMLSelectElement>('.sc-sel').forEach((s) =>
+    s.addEventListener('change', () => {
+      const [k, v] = s.value.split(':');
+      const press = (q: string) => el.querySelector<HTMLButtonElement>(q)?.click();
+      if (k === 'uf') return press(`.ut-filters [data-uf="${v}"]`);
+      press(`.sc-who [data-w="${k === 'w' ? 'friends' : 'me'}"]`);
+      if (k === 'f') press(`.sc-filters [data-f="${v}"]`);
     }),
   );
   async function loadFriends() {

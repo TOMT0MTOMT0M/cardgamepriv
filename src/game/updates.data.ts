@@ -54,6 +54,17 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '14 déc.', title: '📱 Le menu passe en bas, sous le pouce', tag: 'amélioré',
+        points: [
+          '📱 Sur téléphone : Boutique, Collection, Marché, Jeux et Chat sont toujours en bas de l’écran. « Plus » ouvre Événement, Classement et Succès. Le bouton du chat ne cache plus rien.',
+          '✅ Accueil : ce qui t’attend est réuni en haut de la page (échanges reçus, cadeau du jour, calendrier, succès, missions, demandes d’ami). Un toucher t’y emmène.',
+          '⏭️ Un bouton « Passer » pendant l’animation d’une carte 6★ que tu regardes dans ta collection.',
+          '🏆 Succès : « Encaisser » est tout en haut, et un seul menu remplace les trois rangées de boutons.',
+          '🧹 Sur téléphone : titres plus petits, onglets plus coupés, détail par étoile replié dans la collection, et les messages s’affichent en bas au lieu de couvrir les onglets.',
+          '🔢 La pastille des échanges reçus s’affichait sur Événement au lieu de Marché : c’est corrigé.',
+        ],
+      },
+      {
         date: '14 déc.', title: '🏁 Le bandeau « Album terminé » ne tourne plus en boucle', tag: 'corrigé',
         points: [
           '🏁 Sur téléphone, le jeu annonçait un par un tous les albums déjà finis à chaque ouverture. Maintenant, seul un album que tu viens de finir est fêté, une fois, avec un seul bandeau.',
