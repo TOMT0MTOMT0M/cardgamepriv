@@ -80,7 +80,7 @@ Le premier joueur à 100 % de l'album gagne le titre. À ouvrir quand l'album a 
 - [ ] **Conteur d'histoires** — Life is Strange, Ace Attorney & jeux à histoire (100 cartes, 111 avec les cartes à créer)
 
 ### Gros albums Jeux vidéo (14/12, sur `v2`, PAS chez les joueurs)
-- [ ] Hugo : dans Antigravity, taper `/images-a-creer` (Gemini cherche les images full art), puis dire à Claude « importe les images de Gemini » (`python scripts/futures/gemini.py importe --essai`, planches à regarder, puis sans `--essai`)
+- [x] (14/12) Images des cartes à créer, faites par Claude (Hugo n'a plus de crédit Gemini) : 703 sur 922 en plein écran 768:1072, à trier par Hugo ; anciennes images dans `images/avant-gemini/` (PC de Hugo). 219 à trouver à la main. wallpaperflare a fini par refuser le robot (403) : ne pas relancer. La tâche Gemini `/images-a-creer` reste possible pour la suite.
 - [ ] Hugo : finir les images à la main (lanceur › Admin › 🆕 À créer), puis « importe les cartes à créer »
 - [ ] Au patch : note de patch FR + EN, ouvrir les titres des albums assez remplis, relire l'affichage au téléphone
 - **Piège** : `v2` porte ce classement → `publier-patch.cmd` l'enverrait chez les joueurs. Tout correctif d'ici là = branche depuis `master` (`/patch`)

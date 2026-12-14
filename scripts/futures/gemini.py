@@ -13,7 +13,7 @@ IMG = os.path.join(DIR, 'images')
 DEP = os.path.join(DIR, 'a-integrer', 'images-a-creer')
 EXT = ('.png', '.jpg', '.jpeg', '.webp', '.avif')
 W, H = 768, 1072
-MIN_H = 800  # hauteur utile après recadrage : en dessous, l'image serait floue en grand
+MIN_H = int(os.environ.get('MIN_H', 800))  # hauteur utile après recadrage : en dessous, l'image serait floue en grand
 sys.stdout.reconfigure(encoding='utf8')
 
 
