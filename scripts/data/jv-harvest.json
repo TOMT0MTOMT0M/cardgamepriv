@@ -1038,9 +1038,9 @@
 },
 "jv-baldur-s-gate-baldur-s-gate": {
 "art": "c",
-"file": "baldur-s-gate--baldur-s-gate.jpg",
-"src": "steam:1086940",
-"t": 1793635411
+"file": "baldur-s-gate--baldur-s-gate-r2612141458.jpg",
+"src": "reillustre:jv-baldur-s-gate-baldur-s-gate.jpg",
+"t": 1797256697
 },
 "jv-baldur-s-gate-baldur-s-gate-3": {
 "art": "c",
@@ -2470,11 +2470,10 @@
 "t": 1793635578
 },
 "jv-castlevania-alucard": {
-"art": "i",
-"file": "castlevania--alucard.png",
-"ok2": 1,
-"src": "wiki:Alucard (Castlevania)",
-"t": 1793635578
+"art": "c",
+"file": "castlevania--alucard-r2612141458.jpg",
+"src": "reillustre:jv-castlevania-alucard.jpg",
+"t": 1797256697
 },
 "jv-castlevania-aria-of-sorrow": {
 "art": "c",
@@ -3577,11 +3576,10 @@
 "t": 1793771526
 },
 "jv-devil-may-cry-dante": {
-"art": "i",
-"file": "devil-may-cry--dante.png",
-"ok2": 1,
-"src": "wiki:Dante (Devil May Cry)",
-"t": 1793635686
+"art": "c",
+"file": "devil-may-cry--dante-r2612141458.jpg",
+"src": "reillustre:jv-devil-may-cry-dante.jpg",
+"t": 1797256697
 },
 "jv-devil-may-cry-devil-may-cry": {
 "art": "c",
@@ -5283,10 +5281,9 @@
 },
 "jv-fifa-fc-fifa-06": {
 "art": "c",
-"file": "fifa-fc--fifa-06.jpg",
-"ok2": 1,
-"src": "wiki:FIFA 07",
-"t": 1793635836
+"file": "fifa-fc--fifa-06-r2612141458.jpg",
+"src": "reillustre:jv-fifa-fc-fifa-06.jpg",
+"t": 1797256697
 },
 "jv-fifa-fc-fifa-07": {
 "art": "c",
@@ -7091,11 +7088,10 @@
 "t": 1793636071
 },
 "jv-god-of-war-kratos": {
-"art": "i",
-"file": "god-of-war--kratos.png",
-"ok2": 1,
-"src": "wiki:Kratos (God of War)",
-"t": 1793636073
+"art": "c",
+"file": "god-of-war--kratos-r2612141458.jpg",
+"src": "reillustre:jv-god-of-war-kratos.jpg",
+"t": 1797256697
 },
 "jv-god-of-war-lames-du-chaos": {
 "art": "i",
@@ -11908,11 +11904,10 @@
 "t": 1793636716
 },
 "jv-mortal-kombat-sub-zero": {
-"art": "i",
-"file": "mortal-kombat--sub-zero.png",
-"ok2": 1,
-"src": "wiki:Sub-Zero (Mortal Kombat)",
-"t": 1793636671
+"art": "c",
+"file": "mortal-kombat--sub-zero-r2612141458.jpg",
+"src": "reillustre:jv-mortal-kombat-sub-zero.jpg",
+"t": 1797256697
 },
 "jv-mortal-kombat-tanya": {
 "art": "",
@@ -15860,10 +15855,10 @@
 "t": 1793788156
 },
 "jv-professeur-layton-professeur-layton": {
-"art": "i",
-"file": "professeur-layton--professeur-layton.jpg",
-"src": "fill:wikipedia:fr:Professeur Layton",
-"t": 1793772874
+"art": "c",
+"file": "professeur-layton--professeur-layton-r2612141458.jpg",
+"src": "reillustre:jv-professeur-layton-professeur-layton.jpg",
+"t": 1797256697
 },
 "jv-puzzle-indes-baba-is-you": {
 "art": "c",
@@ -20019,9 +20014,9 @@
 },
 "jv-street-fighter-chun-li": {
 "art": "c",
-"file": "street-fighter--chun-li.jpg",
-"src": "fill:fandom:streetfighter.fandom.com:Chun-Li/Pop Culture",
-"t": 1793768771
+"file": "street-fighter--chun-li-r2612141458.jpg",
+"src": "reillustre:jv-street-fighter-chun-li.jpg",
+"t": 1797256697
 },
 "jv-street-fighter-dan": {
 "art": "",
@@ -22455,11 +22450,10 @@
 "t": 1793638341
 },
 "jv-tomb-raider-lara-croft": {
-"art": "i",
-"file": "tomb-raider--lara-croft.png",
-"ok2": 1,
-"src": "wiki:Lara Croft",
-"t": 1793638345
+"art": "c",
+"file": "tomb-raider--lara-croft-r2612141458.jpg",
+"src": "reillustre:jv-tomb-raider-lara-croft.jpg",
+"t": 1797256697
 },
 "jv-tomb-raider-rise-of-the-tomb-raider": {
 "art": "c",

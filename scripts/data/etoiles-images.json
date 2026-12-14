@@ -840,9 +840,9 @@
 "src": "anilist:https://s4.anilist.co/file/anilistcdn/character/large/b2006-FTCz2Eu3cXsI.png"
 },
 "pop-a-quatrieme-raikage": {
-"file": "a-quatrieme-raikage.jpg",
+"file": "a-quatrieme-raikage-r2612141458.jpg",
 "art": "c",
-"src": "fourni-hugo:A quatriere raikage.webp"
+"src": "reillustre:pop-a-quatrieme-raikage.jpg"
 },
 "pop-shougo-haizaki": {
 "file": "shougo-haizaki.jpg",
@@ -5330,9 +5330,9 @@
 "src": "lot6-albums"
 },
 "pop-rin-tohsaka": {
-"file": "rin-tohsaka.jpg",
+"file": "rin-tohsaka-r2612141458.jpg",
 "art": "c",
-"src": "lot6-albums"
+"src": "reillustre:pop-rin-tohsaka.jpg"
 },
 "pop-saber-artoria-pendragon": {
 "file": "saber-artoria-pendragon.jpg",
@@ -6255,9 +6255,9 @@
 "src": "tele"
 },
 "pop-tele-freddy-boucher": {
-"file": "tele-freddy-boucher.jpg",
+"file": "tele-freddy-boucher-r2612141458.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-freddy-boucher.jpg"
 },
 "pop-tele-koh-lanta": {
 "file": "tele-koh-lanta.jpg",
@@ -7965,9 +7965,9 @@
 "src": "tele"
 },
 "pop-tele-monsieur-sylvestre": {
-"file": "tele-monsieur-sylvestre.jpg",
+"file": "tele-monsieur-sylvestre-r2612141458.jpg",
 "art": "c",
-"src": "tele"
+"src": "reillustre:pop-tele-monsieur-sylvestre.jpg"
 },
 "pop-tele-nicolas-canteloup": {
 "file": "tele-nicolas-canteloup.jpg",
@@ -10058,5 +10058,10 @@
 "file": "george-taylor-r2612032043.jpg",
 "art": "c",
 "src": "reillustre:pop-george-taylor.jpg"
+},
+"pop-mou-ten": {
+"file": "mou-ten-r2612141458.jpg",
+"art": "c",
+"src": "reillustre:pop-mou-ten.jpg"
 }
 }

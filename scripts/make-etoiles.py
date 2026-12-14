@@ -195,6 +195,7 @@ WARCRAFT_FIGEES = {
     'kil-jaeden': 4, 'archimonde': 4, 'lames-de-guerre-d-azzinoth': 4, 'onyxia': 4, 'sargeras': 4, 'jaina': 4, 'c-thun': 2,
     'alleria-coursevent': 3, 'ner-zhul': 3, 'vol-jin': 1, 'yogg-saron': 3, 'ysera': 3, 'garrosh': 3, 'gul-dan': 2,
     'varian': 3, 'malygos': 2, 'marteau-du-destin': 3, 'xal-atath': 4,
+    'peon': 1, 'kael-thas': 2,  # (14/12, Hugo)
 }
 
 

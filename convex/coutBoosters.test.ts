@@ -246,5 +246,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (v3.0.20) god pack 1 sur 1 000 → 1 sur 2 000 : idem
   // (01/12) audit de cohérence : 2 790 étoiles changées, même raison
   // (30/11) étoiles Warcraft et Sakamoto changées : le contenu des boosters tirés par le test change
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"d93c7d6b951ff1e5"`);
+  // (v3.0.28) Peon 1★ et Kael'thas 2★ : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"25fa67360ffbfb70"`);
 });

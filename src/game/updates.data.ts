@@ -65,6 +65,20 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '14 déc.', title: '🖼️ 48 nouvelles images, en pleine carte', tag: 'amélioré',
+        points: [
+          '🖼️ Dark Vador, Kratos, Batman, Lara Croft, Pain, Yuta Okkotsu, Lucy, Homer Simpson, Freddie Mercury, Shakira, Mike Tyson, David Beckham, Carlos Alcaraz, Dante, Chun-Li, Sub-Zero, Kinder Bueno et 31 autres ont une nouvelle image plein écran.',
+          '⚔️ Warcraft : Peon redevient 1★ et Kael’thas 2★. Ta collection suit toute seule.',
+        ],
+      },
+      {
+        date: '14 déc.', title: '📌 Tableau d’offres : choisir ses cartes', tag: 'corrigé',
+        points: [
+          '📌 « Choisir dans ma collection » s’ouvre tout de suite, même avec des milliers de cartes, et toute ta collection se parcourt en faisant défiler.',
+          '🛟 Ton offre ne se ferme plus toute seule quand le téléphone rame, et les cartes choisies sont marquées dans la grille.',
+        ],
+      },
+      {
         date: '14 déc.', title: '🏁 Le bandeau « Album terminé » ne tourne plus en boucle', tag: 'corrigé',
         points: [
           '🏁 Sur téléphone, le jeu annonçait un par un tous les albums déjà finis à chaque ouverture. Maintenant, seul un album que tu viens de finir est fêté, une fois, avec un seul bandeau.',
