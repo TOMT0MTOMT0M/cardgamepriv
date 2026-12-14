@@ -28,6 +28,7 @@ export const fr = {
   'coll.forgeAria': { one: 'Forge : {nf} doublon brûlable', other: 'Forge : {nf} doublons brûlables' },
   'coll.inTotal': 'au total',
   'coll.allFound': ' · toutes trouvées !',
+  'coll.perStar': 'Détail par étoile',
   'coll.uniqueOf': '/ {total} cartes uniques {label}{albums}',
   'coll.notLogged': 'pas connecté',
   'coll.connecting': 'connexion au serveur…',

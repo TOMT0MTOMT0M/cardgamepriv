@@ -42,7 +42,7 @@ const STEPS = (name: string): Step[] => [
 const V2_STEPS = (name: string): Step[] => [
   { label: t('gd.v2'), text: t('gd.v2D', { name }) },
   { nav: '', target: ['.ev-pill'], label: t('gd.event'), text: t('gd.eventD') },
-  { target: ['.chat-launch'], label: t('gd.chat'), text: t('gd.chatD') },
+  { target: ['.chat-launch', '.nav-dock [data-k="chat"]'], label: t('gd.chat'), text: t('gd.chatD') },
   { nav: 'echanges', target: ['button[role="tab"][data-z="echanges"]'], label: t('gd.simple'), text: t('gd.simpleD') },
   { target: ['button[role="tab"][data-z="acheter"]'], label: t('gd.market'), text: t('gd.marketD') },
   { nav: 'collection', label: t('gd.new'), text: t('gd.newD') },
@@ -258,7 +258,10 @@ async function run(steps: Step[], opts: { skippable: boolean; go: string; label:
     root.querySelectorAll('.gd-dots i').forEach((d, k) => d.classList.toggle('on', k <= i));
     // 1. onglet à toucher
     if (st.nav !== undefined) {
-      const a = document.querySelector<HTMLElement>(`.topbar nav a[data-r="${st.nav}"]`);
+      // (14/12) téléphone : l'onglet est dans le menu du bas ; Événement, Classement et Succès derrière « Plus »
+      const a =
+        [...document.querySelectorAll<HTMLElement>(`.topbar nav a[data-r="${st.nav}"], .nav-dock a[data-r="${st.nav}"]`)].find(visible) ??
+        (document.querySelector(`.nav-dock-more a[data-r="${st.nav}"]`) ? document.querySelector<HTMLElement>('.nav-dock [data-k="more"]') : null);
       if (a) {
         a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
         await sleep(120);
