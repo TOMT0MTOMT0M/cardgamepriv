@@ -42,6 +42,12 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '14 déc.', title: '🏁 Le bandeau « Album terminé » ne tourne plus en boucle', tag: 'corrigé',
+        points: [
+          '🏁 Sur téléphone, le jeu annonçait un par un tous les albums déjà finis à chaque ouverture. Maintenant, seul un album que tu viens de finir est fêté, une fois, avec un seul bandeau.',
+        ],
+      },
+      {
         date: '6 déc.', title: '✨ Profil : cadres, fonds, bannières et vitrines redessinés', tag: 'amélioré',
         points: [
           '✨ Tous les cadres de photo sont redessinés avec du volume, de la lumière et de la matière : jonc poli, perles, oreilles de chat, flammes qui montent, ailes en plumes, cœurs vernis, laurier, tube néon, sucre d’orge… Même idée, bien plus beau.',

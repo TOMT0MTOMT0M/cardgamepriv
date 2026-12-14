@@ -6,6 +6,12 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '14 Dec', title: '🏁 The “Album complete” banner no longer loops', tag: 'corrigé',
+        points: [
+          '🏁 On phones, the game announced every album you had already finished, one by one, each time it opened. Now only an album you have just finished is celebrated, once, with a single banner.',
+        ],
+      },
+      {
         date: '6 Dec', title: '✨ Profile: frames, backgrounds, banners and showcases redrawn', tag: 'amélioré',
         points: [
           '✨ Every photo frame is redrawn with depth, light and material: polished band, pearls, cat ears, rising flames, feathered wings, glossy hearts, laurel, neon tube, candy cane… Same idea, much nicer.',
