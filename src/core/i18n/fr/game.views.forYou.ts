@@ -2,7 +2,13 @@
 import { addFr } from '../../i18n';
 
 export const fr = {
-  'fy.intro': 'Tes envies contre tes doublons, même étoile. Un toucher pour demander.',
+  'fy.title': 'Échanges prêts',
+  'fy.groupMine': { one: 'a {n} de tes envies', other: 'a {n} de tes envies' },
+  'fy.groupBoth': 'a {n} de tes envies, tu as {m} des siennes',
+  'fy.edit': 'Modifier',
+  'fy.askAll': { one: 'Proposer', other: 'Proposer les {n}' },
+  'fy.groupSent': { one: 'Proposition envoyée à {name}.', other: 'Une seule proposition pour {n} cartes envoyée à {name}.' },
+  'fy.seeksN': { one: 'cherche {n} de tes doublons', other: 'cherche {n} de tes doublons' },
   'fy.refreshA': 'Chercher de nouveau',
   'fy.refresh': 'Actualiser',
   'fy.theyWant': 'Ils cherchent tes doublons',

@@ -42,6 +42,18 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '14 déc.', title: '🤝 Les échanges, refaits de zéro', tag: 'amélioré',
+        points: [
+          '🤝 Les propositions reçues montrent les cartes face à face : ce que tu reçois, ce que tu donnes, et qui y gagne.',
+          '♥ Les envies passent en premier, des deux côtés : d’abord tes envies chez l’autre et les siennes chez toi (cartes et albums ♥), puis les doublons, puis le reste.',
+          '📦 Échange groupé : quand un joueur a plusieurs de tes envies, un seul bouton propose toutes les cartes d’un coup.',
+          '📱 Sur téléphone, un échange se fait en 3 étapes plein écran : avec qui, ce que tu veux, ce que tu donnes.',
+          '🖥️ Sur ordinateur, ses cartes et les tiennes sont côte à côte : glisse une carte jusqu’à la proposition.',
+          '💬 « Échanger » est aussi dans tes conversations privées et sur tes cartes.',
+          '⏳ Une proposition sans réponse se ferme au bout de 7 jours et libère tes cartes. Celles qui attendent depuis plus longtemps se ferment dès maintenant.',
+        ],
+      },
+      {
         date: '14 déc.', title: '🏁 Le bandeau « Album terminé » ne tourne plus en boucle', tag: 'corrigé',
         points: [
           '🏁 Sur téléphone, le jeu annonçait un par un tous les albums déjà finis à chaque ouverture. Maintenant, seul un album que tu viens de finir est fêté, une fois, avec un seul bandeau.',

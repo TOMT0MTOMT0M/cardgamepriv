@@ -102,7 +102,7 @@ export function createChat(backend: GameBackend, o: { sound?: (k: 'in' | 'out' |
       <div class="chat-kick"></div>
       <div class="chat-title"><button class="chat-back" type="button" aria-label="${tr('chat.backDms')}" data-t-aria="chat.backDms" hidden>←</button><b></b></div>
       <div class="chat-sub"></div>
-      <div class="chat-tools"><button class="chat-mute" type="button" aria-pressed="false"></button><button class="chat-x" type="button" aria-label="${tr('chat.close')}" data-t-aria="chat.close">✕</button></div>
+      <div class="chat-tools"><button class="chat-trade" type="button" data-t="chat.trade" hidden>${tr('chat.trade')}</button><button class="chat-mute" type="button" aria-pressed="false"></button><button class="chat-x" type="button" aria-label="${tr('chat.close')}" data-t-aria="chat.close">✕</button></div>
       <div class="seg chat-tabs" data-seg-key="chat-tabs" role="tablist"><button type="button" data-tab="general" role="tab" data-t="chat.general">${tr('chat.general')}<b class="badge" hidden></b></button><button type="button" data-tab="dms" role="tab" data-t="chat.dms">${tr('chat.dms')}<b class="badge" hidden></b></button></div>
     </header>
     <div class="chat-body">
@@ -132,6 +132,14 @@ export function createChat(backend: GameBackend, o: { sound?: (k: 'in' | 'out' |
   const backBtn = q<HTMLButtonElement>('.chat-back');
   const subEl = q('.chat-sub');
   const muteBtn = q<HTMLButtonElement>('.chat-mute');
+  // (14/12, Hugo) « Échanger » dans une conversation privée : le composeur s'ouvre avec ce joueur
+  const tradeBtn = q<HTMLButtonElement>('.chat-trade');
+  tradeBtn.addEventListener('click', () => {
+    const peer = dmCur ? dmPeer(dmCur, backend.state.user?.id ?? '') : null;
+    if (!peer) return;
+    close();
+    void import('./views/cardPanel').then((m) => m.openComposer(peer));
+  });
   const tabsEl = q('.chat-tabs');
   const thread = q('.chat-thread');
   const listEl = q('.chat-list');
@@ -264,6 +272,7 @@ export function createChat(backend: GameBackend, o: { sound?: (k: 'in' | 'out' |
     kickEl.innerHTML = view === 'general' ? 'Chat <i>/</i> ' + tr('chat.kGeneral') + '' : 'Chat <i>/</i> ' + tr('chat.kDms') + ''; // i18n-ok (« Chat » pareil en anglais)
     titleEl.textContent = view === 'general' ? tr('chat.general') : view === 'dms' ? tr('chat.dms') : (peer?.name ?? nameOf(peerId ?? undefined));
     backBtn.hidden = view !== 'dm';
+    tradeBtn.hidden = !peer;
     const n = onlineCount();
     subEl.textContent = view === 'general' ? tr('chat.onlineCount', { on: String(n).padStart(2, '0'), n: players().size }) : view === 'dms' ? tr('chat.dmSub') : peer?.online ? tr('chat.dmOn') : tr('chat.dmOff');
     subEl.classList.toggle('live', view === 'dm' && !!peer?.online);

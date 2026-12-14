@@ -7,7 +7,7 @@ import type { ViewerScene } from '../scenes/viewer';
 import { ALL_THEMES, BEBOU_PACK, SUBTHEMES, catalogEntry, numberingSize, subthemeById, subthemeViews, themeById, type CatalogEntry, type SubTheme, type SubthemeView, type ThemeInfo } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import { SEEN_KEY, busyButton, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
-import { myTradeState, showCardPanel } from './cardPanel';
+import { myTradeState, openComposer, showCardPanel } from './cardPanel';
 import { moreButton, replayButton, reportAct, type MoreAct } from './cardMore';
 import { cardQuery, type CardQuery } from '../../core/cardSearch';
 import { preloadOwned, preloadThumbs } from '../preload';
@@ -2441,7 +2441,11 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   function renderActions(b: { id: string; r: RarityId }) {
     const players = h('button', 'va', tr('cp.playersH'));
     players.addEventListener('click', () => showCardPanel(backend, b.id));
-    vActions.replaceChildren(...replayButton(b.id), players, moreButton(b.id, b.r, () => moreSheet(b)));
+    // (14/12, Hugo) « Échanger » : le composeur avec cette carte déjà posée (les joueurs qui la cherchent en tête)
+    const me = myTradeState(backend, b.id, b.r);
+    const swap = h('button', 'va', tr('cp.trade'));
+    swap.addEventListener('click', () => openComposer(undefined, undefined, { cardId: b.id, rarity: b.r }));
+    vActions.replaceChildren(...replayButton(b.id), ...(me.count > me.locked && !me.secret && !me.isProtected ? [swap] : []), players, moreButton(b.id, b.r, () => moreSheet(b)));
   }
   function moreSheet(b: { id: string; r: RarityId }) {
     const e = catalogEntry(b.id);

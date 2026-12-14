@@ -193,15 +193,22 @@ export function chooseGet(backend: GameBackend, to: { userId: string; name: stri
     },
   });
 }
-/** Composeur manuel (« Composer moi-même »), avec ce joueur, la carte demandée et / ou la carte donnée déjà posées. */
-export function openComposer(userId?: string, get?: DealCard, give?: DealCard) {
+/**
+ * Composeur (« Nouvel échange »), avec ce joueur, la ou les cartes demandées et données déjà posées (14/12 : plusieurs,
+ * `id:rareté` séparés par des virgules). Ouvert de partout : profil, chat privé, carte, « Pour toi ».
+ */
+export function openComposer(userId?: string, get?: DealCard | DealCard[], give?: DealCard | DealCard[]) {
+  const put = (k: string, v: string | undefined) => (v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k));
+  const ids = (l?: DealCard | DealCard[]) => (l ? (Array.isArray(l) ? l : [l]) : []).map((c) => `${c.cardId}:${c.rarity}`).join(',');
   try {
-    if (give) sessionStorage.setItem('bebou.tradeGive', `${give.cardId}:${give.rarity}`);
-    if (userId) sessionStorage.setItem('bebou.tradeWith', userId);
-    if (get) sessionStorage.setItem('bebou.tradeGet', `${get.cardId}:${get.rarity}`);
+    put('bebou.tradeGive', ids(give));
+    put('bebou.tradeWith', userId);
+    put('bebou.tradeGet', ids(get));
   } catch {
     /* stockage bloqué : le composeur s'ouvre sans rien de prérempli */
   }
+  // (14/12) déjà sur cette adresse (composeur quitté par ses propres boutons) : sans ça, rien ne s'ouvrait
+  if (location.hash === '#/echanges/composer') history.replaceState(history.state, '', '#/echanges');
   navigate('#/echanges/composer');
 }
 

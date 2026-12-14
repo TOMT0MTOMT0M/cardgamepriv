@@ -6,6 +6,7 @@ export const fr = {
   'chat.yesterday': 'Hier',
   'chat.backDms': 'Retour aux privés',
   'chat.close': 'Fermer le chat',
+  'chat.trade': '⇄ Échanger',
   'chat.general': 'Général',
   'chat.dms': 'Privés',
   'chat.showCardTitle': 'Montrer une carte de ma collection',

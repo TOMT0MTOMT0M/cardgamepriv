@@ -7,6 +7,7 @@ export const en: PartOf<typeof fr> = {
   'chat.yesterday': 'Yesterday',
   'chat.backDms': 'Back to private chats',
   'chat.close': 'Close the chat',
+  'chat.trade': '⇄ Trade',
   'chat.general': 'General',
   'chat.dms': 'Private',
   'chat.showCardTitle': 'Show a card from my collection',
