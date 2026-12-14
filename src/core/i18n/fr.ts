@@ -584,7 +584,7 @@ export const fr = {
   'fg.nothing': 'Rien',
   'fg.cancelQuick': 'Annuler la sélection rapide',
   'fg.maxItems': '{n} cartes différentes au plus par fournée : brûle celles-ci, puis recommence pour la suite.',
-  'fg.tapHint': 'Touche des doublons pour les mettre au feu (touche encore pour en ajouter un exemplaire).',
+  'fg.tapHint': 'Touche les doublons à brûler.',
   'fg.burn': 'Brûler{x}',
   'fg.none': 'Aucun doublon à brûler pour l’instant{x}.',
   'fg.othersLocked': ' (tes autres doublons sont engagés 🔒)',

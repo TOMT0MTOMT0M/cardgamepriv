@@ -238,10 +238,13 @@ top.innerHTML = `
     <button class="nav-more" tabindex="-1" aria-hidden="true">›</button>
   </nav>
   <div class="nav-extra" role="group" aria-label="${tr('nav.extraAria')}">
+    <button class="nx-btn" type="button" aria-expanded="false" aria-controls="nx-pop" aria-label="${tr('nav.extraAria')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <div class="nx-pop" id="nx-pop">
     <a class="nav-sub" href="#/abonnement" data-r="abonnement" title="${tr('nav.sub')}">${tr('nav.sub')}</a>
     <a href="#/maj" data-r="maj" title="${tr('nav.updates')}" aria-label="${tr('nav.updates')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/tuto" data-r="tuto" title="${tr('nav.tutorial')}" aria-label="${tr('nav.tutorial')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/suggestions" data-r="suggestions" title="Suggestions" aria-label="Suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="badge sg-badge" hidden></b></a> <!-- i18n-ok -->
+    </div>
   </div>
   <div class="me"></div>`;
 // (retours live 6, C8) navigation à 7 onglets : Boutique · Collection · Échanges · Jeux · Classement · Succès · Amis.
@@ -262,6 +265,18 @@ const backToTop = (e: MouseEvent) => {
   if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 top.addEventListener('click', backToTop);
+// (14/12) « ⋯ » : Abonnement, Mises à jour, Tutoriel, Suggestions, rangés quand l'en-tête manque de place (dock.css)
+const nxBtn = top.querySelector<HTMLButtonElement>('.nx-btn')!;
+const nxPop = top.querySelector<HTMLElement>('.nx-pop')!;
+const setNx = (on: boolean) => {
+  nxPop.classList.toggle('on', on);
+  nxBtn.setAttribute('aria-expanded', String(on));
+};
+nxBtn.addEventListener('click', () => setNx(!nxPop.classList.contains('on')));
+nxPop.addEventListener('click', (e) => (e.target as Element).closest('a') && setNx(false));
+document.addEventListener('pointerdown', (e) => !nxBtn.parentElement!.contains(e.target as Node) && setNx(false), { capture: true, passive: true });
+window.addEventListener('keydown', (e) => e.key === 'Escape' && setNx(false));
+window.addEventListener('hashchange', () => setNx(false));
 const meEl = top.querySelector<HTMLElement>('.me')!;
 // (14/12) sur l'onglet Marché : le premier `.badge` de l'en-tête est celui d'Événement depuis l'Avent, les échanges reçus s'y affichaient
 const tradeBadge = top.querySelector<HTMLElement>('nav a[data-r="echanges"] .badge')!;
@@ -285,6 +300,7 @@ function relabelTop() {
   top.querySelector('.skip')!.textContent = tr('nav.skip');
   navEl.setAttribute('aria-label', tr('nav.aria'));
   top.querySelector('.nav-extra')?.setAttribute('aria-label', tr('nav.extraAria'));
+  nxBtn.setAttribute('aria-label', tr('nav.extraAria'));
   const sa = top.querySelector<HTMLElement>('.nav-sub');
   if (sa) (sa.textContent = tr('nav.sub'), sa.setAttribute('title', tr('nav.sub')));
   for (const [r, k] of [['maj', 'nav.updates'], ['tuto', 'nav.tutorial']] as const) {

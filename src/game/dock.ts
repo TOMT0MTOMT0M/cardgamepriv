@@ -1,8 +1,8 @@
 /**
- * MENU DU BAS (téléphone, ≤ 600 px — 14/12, Hugo) : Boutique · Collection · Marché · Jeux · Chat · Plus, toujours sous le
- * pouce. « Plus » ouvre Événement, Classement et Succès. Sur ordinateur, rien ne change (dock.css le cache).
+ * MENU DU BAS (téléphone et tablette, ≤ 1279 px — 14/12, Hugo) : Boutique · Collection · Marché · Jeux · Chat · Plus, toujours sous le
+ * pouce. « Plus » ouvre Événement, Classement et Succès. Au-delà, dock.css le cache.
  *
- * Les onglets de l'en-tête restent la seule source : cachés au téléphone, ils gardent leur état et leurs pastilles
+ * Les onglets de l'en-tête restent la seule source : cachés quand ce menu est là, ils gardent leur état et leurs pastilles
  * (main.ts, navDots.ts, albums, ventes…) et ce menu les RECOPIE (un seul MutationObserver). Rien à tenir à jour ici quand une
  * pastille s'ajoute à un onglet. Le chat : même principe avec son lanceur (chat.ts), caché lui aussi.
  */
@@ -110,7 +110,9 @@ export function createDock(top: HTMLElement) {
         copy(src, dst);
         chatBtn.setAttribute('aria-label', launch.getAttribute('aria-label') ?? 'Chat'); // i18n-ok
       };
-      chatBtn.addEventListener('click', () => launch.click());
+      // tablette : le panneau laisse le menu visible, « Chat » le referme aussi
+      const panel = document.querySelector<HTMLElement>('.chat');
+      chatBtn.addEventListener('click', () => (panel?.classList.contains('open') ? panel.querySelector<HTMLElement>('.chat-x')?.click() : launch.click()));
       new MutationObserver(run).observe(launch, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'aria-label'] });
       chatBtn.hidden = false;
       run();
