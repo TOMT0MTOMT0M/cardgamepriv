@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `v2` (lanceur) | Admin : « Design OK » / « À refaire », toutes les 6★ sorties, « 6★ à régler » ; plus de « Valider » | Fait le 14/12 ; reste : garde-fou « Corrigée » de `convex/adminDash.ts` à prendre dans le prochain patch — `admin-6etoiles.md` |
 | Hugo + Claude | `patch-v3.0.28` → `v2` | Gros patch de mi-décembre : refonte des échanges (envies d'abord, 3 étapes au téléphone, échange groupé, expiration à 7 jours), bandeau « Album terminé » en boucle, menu en bas + « À faire » + écrans plus simples au téléphone, « Passer » l'animation d'une carte, tableau d'offres réparé, 48 images, Peon / Kael'thas | EN LIGNE le 14/12 ; reste : avis au téléphone, badge Fondateur, liste triée des images — `v3.0.28.md` |
 | Tom + Claude | `patch-v3.0.27` → `v2` | Profil : rendu des 42 cadres refait (`src/game/frameArt.ts`), 13 fonds + 4 shaders, 16 vitrines, bannières (oklch) ; accords gardés autour de la photo ; mêmes ids et déblocages | EN LIGNE le 06/12 vers 18 h 15 (`59223a7`, master `d6fa854`), MP « Hugo : envoyé » ; fluidité au téléphone à voir — `v3.0.27.md` |
 | Hugo + Claude | `patch-v3.0.26` → `v2` | 27 cartes 6★ récentes recadrées en plein écran (768:1072) : les 18 de v3.0.25 + 9 de v3.0.18 | EN LIGNE le 06/12 vers 4 h 55 (`8e7d17b`, master `cd9b4d2`), MP envoyés ; cadrage à voir au téléphone — `v3.0.26.md` |

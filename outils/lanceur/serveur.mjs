@@ -391,6 +391,10 @@ const vues = {
   eco: { fn: 'lanceurAdmin:economie', ttl: 600000 },
   // (02/12, Hugo) images posées à la main sur une carte du réparateur : lignes ouvertes de cardFixes, par carte
   manuels: { fn: 'cardFixes', run: lireManuels, ttl: 60000 },
+  // (14/12, Hugo) atelier des 6★ : défauts d'image, toutes les 6★ déjà sorties, designs validés par l'équipe
+  atelier: { fn: 'atelier-6etoiles', run: lireAtelier, ttl: 10 * 60000 },
+  sorties: { fn: 'cardMints', run: lireSorties, ttl: 60 * 60000 },
+  designs: { fn: 'designOk', run: lireDesigns, ttl: 5 * 60000 },
 };
 for (const vue of Object.values(vues)) Object.assign(vue, { data: null, erreur: null, at: 0, enCours: null });
 
@@ -404,6 +408,77 @@ function retenirApercu(carte, url) {
   if (!url) return;
   apercusServeur[carte] = url;
   try { mkdirSync(tmp, { recursive: true }); writeFileSync(fichierApercus, JSON.stringify(apercusServeur)); } catch {}
+}
+// ---------- (14/12, Hugo) atelier des 6★ ----------
+const CACHE_ATELIER = join(racine, '.cache', 'atelier-6etoiles.json');
+const CACHE_SORTIES = join(racine, '.cache', 'atelier-sorties.json');
+const SORTIES_MS = 12 * 3600000;
+const lancer = (args, timeout) => new Promise((ok, ko) => {
+  execFile(process.execPath, args, { cwd: racine, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 << 20 }, (err, sortie, serr) =>
+    (err ? ko(new Error((String(serr || err.message).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).pop() || 'erreur').slice(0, 300))) : ok(String(sortie))));
+});
+/** scripts/atelier-6etoiles.mts : défauts de chaque 6★ (≈ 30 s la première fois, quelques secondes ensuite) */
+async function lireAtelier() {
+  // première lecture : le dernier résultat gardé s'affiche pendant que le nouveau se calcule
+  if (!vues.atelier.data) vues.atelier.data = lireJson(CACHE_ATELIER);
+  await lancer([join(racine, 'node_modules', 'esbuild', 'bin', 'esbuild'), 'scripts/atelier-6etoiles.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', '--outfile=.cache/atelier-6etoiles.mjs', '--log-level=warning'], 60000);
+  await lancer([join('.cache', 'atelier-6etoiles.mjs')], 300000);
+  return lireJson(CACHE_ATELIER);
+}
+const requete = async (q) => { const s = await lancer([convexBin, 'run', '--inline-query', q], 90000); return JSON.parse(s.slice(s.search(/[[{]/))); };
+/** toutes les 6★ et secrètes déjà sorties (compteur d'exemplaires) : ≈ 4 Mo lus, donc gardé 12 h ; plus récent = `drops` */
+async function lireSorties() {
+  const garde = lireJson(CACHE_SORTIES);
+  if (garde && Date.now() - garde.at < SORTIES_MS) return garde;
+  const cartes = {};
+  let apres = '';
+  for (let tour = 0; tour < 20; tour++) {
+    const r = await requete(`const a = await ctx.db.query('cardMints').withIndex('by_card_rarity', (q) => q.gt('cardId', ${JSON.stringify(apres)})).take(15000);
+return { fin: a.length < 15000 ? '' : a[a.length - 1].cardId, l: a.filter((x) => x.rarity === 'mythic' || x.rarity === 'secret').map((x) => [x.cardId, x.lastMintNumber]) };`);
+    for (const [id, n] of r.l) cartes[id] = n;
+    if (!r.fin) break;
+    apres = r.fin;
+  }
+  const out = { at: Date.now(), cartes };
+  mkdirSync(join(racine, '.cache'), { recursive: true });
+  writeFileSync(CACHE_SORTIES, JSON.stringify(out));
+  return out;
+}
+async function lireDesigns() {
+  return requete("return (await ctx.db.query('designOk').take(4000)).map((d) => [d.cardId, d.at, d.by])");
+}
+/** une carte à la fois vers Convex (30 « Design OK » d'affilée = 30 écritures à la suite, pas 30 processus) */
+let fileDesigns = Promise.resolve();
+function partagerDesign(cardId, ok) {
+  const par = moi();
+  fileDesigns = fileDesigns.then(() => convexRun('lanceurAdmin:designOk', { cardId, ok, by: par })).catch((e) => noter(`admin : designOk ${cardId} ERREUR ${e.message}`));
+}
+const ETOILES = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6, secret: 7 };
+/** chemin public d'une image → adresse pour la page : fichier du PC si présent, sinon celui du site */
+function adresseArt(p) {
+  if (!p) return '';
+  const court = p.replace(/^art\//, '');
+  for (const [b, ART] of Object.entries(ARTS)) if (existsSync(join(ART, court))) return `${b}:${court}`;
+  return `https://cardgamepriv.pages.dev/${p}`;
+}
+function atelier() {
+  const a = vues.atelier.data;
+  if (!a) return { cartes: null };
+  if (a.vu !== a.at) { for (const c of a.cartes) { c.img = adresseArt(c.vig); c.pleine = adresseArt(c.art); } a.vu = a.at; }
+  const journal = lireJson(JOURNAL_REILL) || {};
+  const revues = lireJson(REVUES) || {};
+  const equipe = new Map((vues.designs.data || []).map(([id, at, par]) => [id, { s: 'ok', t: at / 1000, par }]));
+  const sorties = vues.sorties.data?.cartes || {};
+  return {
+    at: a.at,
+    cartes: a.cartes.map((c) => {
+      const refaite = journal[c.id]?.t || 0;
+      const r = revues[c.id] || equipe.get(c.id);
+      // un avis donné avant la dernière ré-illustration ne compte plus : la nouvelle image est à revoir
+      const vaut = r && r.t >= refaite;
+      return { id: c.id, name: c.name, family: c.family, stars: ETOILES[c.rarity] || 0, img: c.img, pleine: c.pleine, pb: c.pb, w: c.w, h: c.h, n: c.n, bot: c.bot, tirees: sorties[c.id] || 0, refaite: refaite * 1000, s: vaut ? r.s : '', par: vaut ? r.par : '', t: vaut ? r.t * 1000 : 0 };
+    }),
+  };
 }
 function lireManuels() {
   return new Promise((ok, ko) => {
@@ -439,6 +514,7 @@ function etatAdmin(voir = [], force = []) {
   return {
     lanceurs: lanceursAdmin(), images, moi: moi(), liens: { admin: LIENS.admin, adminV3: LIENS.adminV3 },
     direct: etatVue('direct'), bot: etatVue('bot'), drops: etatVue('drops'), memoire: etatVue('memoire'), manuels: etatVue('manuels'), eco: etatVue('eco'),
+    ...Object.fromEntries(['atelier', 'sorties', 'designs'].map((n) => [n, { ...etatVue(n), data: null, pret: !!vues[n].data }])), // contenu : /api/atelier
   };
 }
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
@@ -451,7 +527,7 @@ async function envoyerPhoto(carte, type, octets) {
   const { storageId } = await r.json();
   const out = await convexRun('lanceurAdmin:proposer', { cardId: carte, storageId, by: moi() });
   retenirApercu(carte, out.url);
-  rafraichirVue('drops', true); rafraichirVue('manuels', true);
+  rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
   return out;
 }
 const DOSSIERS = { racine, '.wt-master': master };
@@ -511,8 +587,8 @@ async function action(id, arg) {
       if (typeof a.cardId !== 'string' || !a.cardId || !/^https?:\/\/\S+$/i.test(String(a.url || '').trim())) return 'Colle un lien d’image (http…)';
       const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
       retenirApercu(a.cardId, r.url);
-      rafraichirVue('drops', true); rafraichirVue('manuels', true);
-      return { msg: `${r.name} : image reçue, regarde l’aperçu puis valide.`, url: r.url };
+      rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
+      return { msg: `${r.name} : image reçue, elle part au prochain patch.`, url: r.url };
     }
     case 'image-valider': {
       const a = arg || {};
@@ -520,6 +596,15 @@ async function action(id, arg) {
       const msg = await convexRun('lanceurAdmin:valider', { id: a.id, ok: a.ok !== false, by: moi() });
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
       return { msg };
+    }
+    // (14/12, Hugo) image posée par erreur : la ligne est fermée, la carte garde son image
+    case 'image-retirer': {
+      const a = arg || {};
+      if (!idConvex(a.id)) return 'Ligne inconnue';
+      await convexRun('adminDash:markApplied', { ids: [a.id] });
+      if (typeof a.cardId === 'string' && apercusServeur[a.cardId]) { delete apercusServeur[a.cardId]; try { writeFileSync(fichierApercus, JSON.stringify(apercusServeur)); } catch {} }
+      rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
+      return { msg: 'Image retirée : rien ne part pour cette carte.' };
     }
     // (05/12, Hugo) 6★ tirés : design validé, la carte ne revient plus dans la liste (convex/lanceurAdmin.ts, v3.0.22)
     case 'design-ok': {
@@ -535,7 +620,7 @@ async function action(id, arg) {
       return null;
     case 'admin-patch':
       if (!existsSync(master)) return 'Pas de dossier .wt-master sur ce PC';
-      terminal(master, 'PATCH images', 'claude "/patch images validees depuis l admin (6 etoiles tires) : node scripts/images-validees.mjs, puis python scripts/reillustrer.py donnees/suivi/a-reillustrer-admin, puis le patch ; apres la mise en ligne : node scripts/images-validees.mjs --fait v2.X.Y"');
+      terminal(master, 'PATCH images', 'claude "/patch toutes les images posees dans l admin : node scripts/images-validees.mjs, recadrer les 6 etoiles en 768x1072, puis python scripts/reillustrer.py, puis le patch ; apres la mise en ligne : node scripts/images-validees.mjs --fait vX.Y.Z"');
       return null;
     case 'lanceur': {
       const nom = String(arg || '');
@@ -578,54 +663,20 @@ function relancerSiMisAJour() {
   setTimeout(suite, 3000);
 }
 
-// ---------- (05/12, Hugo) Admin › À revoir : images ré-illustrées depuis 7 jours (journal de scripts/reillustrer.py) ----------
-// Un coup d'œil, puis 👍 (bonne) ou ↩ (à refaire) : gardé dans donnees/suivi/revues-images.json (id → { s, t, par }).
+// ---------- (05/12, Hugo) Admin : avis sur les images (« Design OK » / « À refaire ») ----------
+// (14/12) le même avis partout (6★ tirés, À revoir, À refaire, 6★ à régler) : gardé dans donnees/suivi/revues-images.json (id → { s, t, par }).
 // Les miniatures sont lues dans public/art (le dossier du PC), servies par /api/img (jeton exigé comme le reste de /api/).
 const JOURNAL_REILL = join(racine, 'donnees', 'suivi', 'reillustrees.json');
 const REVUES = join(racine, 'donnees', 'suivi', 'revues-images.json');
 // deux dossiers d'images : la racine (v2) et .wt-master (le patch en cours, où arrivent les ré-illustrations)
 const ARTS = { r: join(racine, 'public', 'art'), m: join(master, 'public', 'art') };
-const REVOIR_JOURS = 7;
-let indexArt = null;
-function cheminArt(fichier) {
-  const chercher = () => {
-    indexArt = new Map();
-    for (const [b, ART] of Object.entries(ARTS)) {
-      if (!existsSync(ART)) continue;
-      for (const d of readdirSync(ART, { withFileTypes: true })) {
-        if (!d.isDirectory()) continue;
-        for (const f of readdirSync(join(ART, d.name))) if (!indexArt.has(f)) indexArt.set(f, `${b}:${d.name}/${f}`);
-        const th = join(ART, d.name, 'thumbs');
-        if (existsSync(th)) for (const f of readdirSync(th)) if (!indexArt.has(`thumbs:${f}`)) indexArt.set(`thumbs:${f}`, `${b}:${d.name}/thumbs/${f}`);
-      }
-    }
-  };
-  if (!indexArt || !indexArt.has(fichier)) { try { chercher(); } catch { indexArt = new Map(); } }
-  const pleine = indexArt.get(fichier);
-  const mini = indexArt.get(`thumbs:${fichier.replace(/\.[a-z0-9]+$/i, '.webp')}`);
-  return mini || pleine || '';
-}
-function aRevoir() {
-  const journal = lireJson(JOURNAL_REILL) || {};
-  const revues = lireJson(REVUES) || {};
-  const depuis = Date.now() / 1000 - REVOIR_JOURS * 86400;
-  const liste = Object.entries(journal)
-    .filter(([, x]) => x && x.t >= depuis)
-    .sort((a, b) => b[1].t - a[1].t)
-    .map(([id, x]) => {
-      const r = revues[id];
-      // une revue d'avant la dernière ré-illustration ne compte plus (nouvelle image à revoir)
-      const s = r && r.t >= x.t ? r.s : '';
-      return { id, fichier: x.file, t: x.t * 1000, img: cheminArt(x.file), statut: s, par: s ? r.par : '' };
-    });
-  return { jours: REVOIR_JOURS, liste };
-}
 function noterRevue(id, statut) {
   if (!/^[a-z0-9][a-z0-9_-]{1,100}$/i.test(id) || !['ok', 'refaire', ''].includes(statut)) return 'Carte ou statut inconnu';
   const revues = lireJson(REVUES) || {};
   if (statut) revues[id] = { s: statut, t: Math.floor(Date.now() / 1000), par: moi() };
   else delete revues[id];
   writeFileSync(REVUES, JSON.stringify(revues, null, 1));
+  partagerDesign(id, statut === 'ok');
   return null;
 }
 const TYPES_IMG = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
@@ -662,12 +713,12 @@ const serveur = createServer(async (req, res) => {
       }
       try {
         const r = await envoyerPhoto(carte, type, Buffer.concat(bouts));
-        return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, regarde l’aperçu puis valide.`, url: r.url });
+        return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, elle part au prochain patch.`, url: r.url });
       } catch (e) {
         return repondre(res, 400, { erreur: e.message });
       }
     }
-    if (url.pathname === '/api/revoir' && req.method === 'GET') return repondre(res, 200, aRevoir());
+    if (url.pathname === '/api/atelier') return repondre(res, 200, atelier());
     if (url.pathname === '/api/revoir' && req.method === 'POST') {
       let corps = '';
       for await (const bout of req) { corps += bout; if (corps.length > 2000) return repondre(res, 413, { erreur: 'trop long' }); }
