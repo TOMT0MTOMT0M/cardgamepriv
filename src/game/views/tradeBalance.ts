@@ -5,7 +5,7 @@ import { SPRING } from '../../core/motion';
 /**
  * (V3, lot 09 + moment signature S5) FLÉAU D'ÉQUITÉ du composeur d'échange — remplace la mini-jauge recréée par
  * `gauge.outerHTML = …` à chaque carte. Une balance d'horloger en acier noir et blanc, PERSISTANTE (créée une fois) :
- *  - à gauche le plateau « tu donnes », à droite « tu reçois » ; chaque carte posée y fait une petite plaque (pleine à
+ *  - (14/12) à gauche le plateau « tu reçois », à droite « tu donnes », comme les colonnes du composeur ; chaque carte posée y fait une petite plaque (pleine à
  *    partir de 4★) ;
  *  - le fléau penche du côté le plus lourd (valeur des cartes, même barème que l'anti-abus), sur [-24°, +24°], piloté
  *    par un ressort amorti (SPRING.carte) : une carte qui arrive donne une impulsion, le fléau oscille puis se pose ;
@@ -63,11 +63,11 @@ function svgOf(compact: boolean): string {
         return `<path class="bal-tick${i === 4 ? ' z' : ''}" d="M${p(r0)} L${p(r1)}"/>`;
       }).join('');
   const pan = (side: BalSide) => {
-    const x = side === 'give' ? PX - ARM : PX + ARM;
+    const x = side === 'give' ? PX + ARM : PX - ARM;
     return `<g class="bal-pan bal-${side}" data-x="${x}"><path class="bal-hang" d="M${x} ${PY} L${x - 24} ${PY + DROP} M${x} ${PY} L${x + 24} ${PY + DROP}"/><g class="bal-load"></g><path class="bal-plate" d="M${x - 28} ${PY + DROP} L${x + 28} ${PY + DROP}"/></g>`;
   };
   const ly = PY + DROP + SWING + 13;
-  const labels = compact ? '' : `<text class="bal-lbl" x="${PX - ARM}" y="${ly}">${tr('tr.bal.give')}</text><text class="bal-lbl" x="${PX + ARM}" y="${ly}">${tr('tr.bal.get')}</text>`;
+  const labels = compact ? '' : `<text class="bal-lbl" x="${PX - ARM}" y="${ly}">${tr('tr.bal.get')}</text><text class="bal-lbl" x="${PX + ARM}" y="${ly}">${tr('tr.bal.give')}</text>`;
   const vb = compact ? `${PX - ARM - 30} ${PY - SWING - 4} ${2 * ARM + 60} ${DROP + 2 * SWING + 8}` : `0 0 240 ${ly + 4}`;
   return `<svg viewBox="${vb}" aria-hidden="true" focusable="false">
     ${compact ? '' : `<g class="bal-dial">${ticks}<path class="bal-notch" d="M${PX - 3.4} ${PY - 33} L${PX + 3.4} ${PY - 33} L${PX} ${PY - 28.5} Z"/></g><path class="bal-needle" d="M${PX} ${PY} L${PX} ${PY - 25}"/>`}
@@ -143,8 +143,8 @@ export function createTradeBalance(sfx: { tick(pitch?: number, vol?: number, pan
       p.beam.setAttribute('transform', rot);
       p.needle?.setAttribute('transform', `rotate(${a.toFixed(3)} ${PX} ${PY})`);
       // plateaux : suspendus, ils restent horizontaux et suivent le bout du fléau
-      p.pans.give.setAttribute('transform', `translate(${(-dx).toFixed(3)} ${(-dy).toFixed(3)})`);
-      p.pans.get.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
+      p.pans.get.setAttribute('transform', `translate(${(-dx).toFixed(3)} ${(-dy).toFixed(3)})`);
+      p.pans.give.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
     }
   }
   function frame(now: number) {
@@ -182,7 +182,7 @@ export function createTradeBalance(sfx: { tick(pitch?: number, vol?: number, pan
     mini,
     set(s, kick) {
       const tot = s.vg + s.vr;
-      const target = s.balanced || !tot ? 0 : ((s.vr - s.vg) / tot) * MAX;
+      const target = s.balanced || !tot ? 0 : ((s.vg - s.vr) / tot) * MAX;
       // un déséquilibre (ou une carte posée) réarme le clic ; vider la proposition le désarme (pas de clic à l'envoi)
       armed = (s.give.length > 0 || s.get.length > 0) && (!s.balanced || !!kick || Math.abs(spring.value) >= 0.5);
       balanced = s.balanced;
@@ -193,13 +193,13 @@ export function createTradeBalance(sfx: { tick(pitch?: number, vol?: number, pan
         loadSig = sig;
         for (const p of all) {
           if (p.root === mini) continue; // (la petite balance n'a pas de plaques : trop petites pour se lire)
-          p.loads.give.innerHTML = loadSvg(PX - ARM, s.give);
-          p.loads.get.innerHTML = loadSvg(PX + ARM, s.get);
+          p.loads.give.innerHTML = loadSvg(PX + ARM, s.give);
+          p.loads.get.innerHTML = loadSvg(PX - ARM, s.get);
         }
       }
       spring.target = target;
       // une carte qui tombe : le plateau s'enfonce d'un coup (plus fort pour une grosse étoile) puis le fléau oscille
-      if (kick) spring.impulse((kick.side === 'give' ? -1 : 1) * (36 + kick.tier * 14));
+      if (kick) spring.impulse((kick.side === 'give' ? 1 : -1) * (36 + kick.tier * 14));
       if (spring.value !== target || spring.velocity) wake();
     },
     pan(side) {

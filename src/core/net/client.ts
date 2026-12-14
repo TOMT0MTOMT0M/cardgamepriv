@@ -1246,6 +1246,11 @@ class GameNetClient {
     if (!this.client) return [];
     return await this.client.query(api.trades.wishlistOf, { userId });
   }
+  /** (14/12) sa liste et ses albums voulus */
+  public async wishesOf(userId: Id<'users'>): Promise<{ cards: string[]; fams: string[] }> {
+    if (!this.client) return { cards: [], fams: [] };
+    return await this.client.query(api.trades.wishesOf, { userId });
+  }
 
   // ─────────────────────────────── missions & profils
   public async claimMission(missionId: string) {

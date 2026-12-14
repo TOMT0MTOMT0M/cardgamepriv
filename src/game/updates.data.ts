@@ -42,6 +42,51 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '14 déc.', title: '🤝 Les échanges, refaits de zéro', tag: 'amélioré',
+        points: [
+          '🤝 Les propositions reçues montrent les cartes face à face : ce que tu reçois, ce que tu donnes, et qui y gagne.',
+          '♥ Les envies passent en premier, des deux côtés : d’abord tes envies chez l’autre et les siennes chez toi (cartes et albums ♥), puis les doublons, puis le reste.',
+          '📦 Échange groupé : quand un joueur a plusieurs de tes envies, un seul bouton propose toutes les cartes d’un coup.',
+          '📱 Sur téléphone, un échange se fait en 3 étapes plein écran : avec qui, ce que tu veux, ce que tu donnes.',
+          '🖥️ Sur ordinateur, ses cartes et les tiennes sont côte à côte : glisse une carte jusqu’à la proposition.',
+          '💬 « Échanger » est aussi dans tes conversations privées et sur tes cartes.',
+          '⏳ Une proposition sans réponse se ferme au bout de 7 jours et libère tes cartes. Celles qui attendent depuis plus longtemps se ferment dès maintenant.',
+        ],
+      },
+      {
+        date: '14 déc.', title: '📱 Le menu passe en bas, sous le pouce', tag: 'amélioré',
+        points: [
+          '📱 Sur téléphone : Boutique, Collection, Marché, Jeux et Chat sont toujours en bas de l’écran. « Plus » ouvre Événement, Classement et Succès. Le bouton du chat ne cache plus rien.',
+          '✅ Accueil : ce qui t’attend est réuni en haut de la page (échanges reçus, cadeau du jour, calendrier, succès, missions, demandes d’ami). Un toucher t’y emmène.',
+          '⏭️ Un bouton « Passer » pendant l’animation d’une carte 6★ que tu regardes dans ta collection.',
+          '🏆 Succès : « Encaisser » est tout en haut, et un seul menu remplace les trois rangées de boutons.',
+          '🧹 Sur téléphone : titres plus petits, onglets plus coupés, détail par étoile replié dans la collection, et les messages s’affichent en bas au lieu de couvrir les onglets.',
+          '💻 Tablette et téléphone couché : le menu disparaissait, il est maintenant en bas aussi. Sur ordinateur, les 7 onglets sont tous visibles ; Abonnement, Mises à jour, Tutoriel et Suggestions sont rangés dans « ⋯ » si la place manque.',
+          '🔥 Forge : la barre « Brûler » ne se mélange plus avec les cartes.',
+          '🔢 La pastille des échanges reçus s’affichait sur Événement au lieu de Marché : c’est corrigé.',
+        ],
+      },
+      {
+        date: '14 déc.', title: '🖼️ 48 nouvelles images, en pleine carte', tag: 'amélioré',
+        points: [
+          '🖼️ Dark Vador, Kratos, Batman, Lara Croft, Pain, Yuta Okkotsu, Lucy, Homer Simpson, Freddie Mercury, Shakira, Mike Tyson, David Beckham, Carlos Alcaraz, Dante, Chun-Li, Sub-Zero, Kinder Bueno et 31 autres ont une nouvelle image plein écran.',
+          '⚔️ Warcraft : Peon redevient 1★ et Kael’thas 2★. Ta collection suit toute seule.',
+        ],
+      },
+      {
+        date: '14 déc.', title: '📌 Tableau d’offres : choisir ses cartes', tag: 'corrigé',
+        points: [
+          '📌 « Choisir dans ma collection » s’ouvre tout de suite, même avec des milliers de cartes, et toute ta collection se parcourt en faisant défiler.',
+          '🛟 Ton offre ne se ferme plus toute seule quand le téléphone rame, et les cartes choisies sont marquées dans la grille.',
+        ],
+      },
+      {
+        date: '14 déc.', title: '🏁 Le bandeau « Album terminé » ne tourne plus en boucle', tag: 'corrigé',
+        points: [
+          '🏁 Sur téléphone, le jeu annonçait un par un tous les albums déjà finis à chaque ouverture. Maintenant, seul un album que tu viens de finir est fêté, une fois, avec un seul bandeau.',
+        ],
+      },
+      {
         date: '6 déc.', title: '✨ Profil : cadres, fonds, bannières et vitrines redessinés', tag: 'amélioré',
         points: [
           '✨ Tous les cadres de photo sont redessinés avec du volume, de la lumière et de la matière : jonc poli, perles, oreilles de chat, flammes qui montent, ailes en plumes, cœurs vernis, laurier, tube néon, sucre d’orge… Même idée, bien plus beau.',

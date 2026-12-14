@@ -7,7 +7,7 @@ import type { ViewerScene } from '../scenes/viewer';
 import { ALL_THEMES, BEBOU_PACK, SUBTHEMES, catalogEntry, numberingSize, subthemeById, subthemeViews, themeById, type CatalogEntry, type SubTheme, type SubthemeView, type ThemeInfo } from '../../core/sets/themes';
 import { rarity, type RarityId } from '../../core/rarity';
 import { SEEN_KEY, busyButton, cardTile, errMsg, esc, fmtN, fmtPct, fold, fr, h, loadSeen, loginPrompt, plural, popLayer, pushLayer, starsHtml, thumbUrl, toast } from '../ui';
-import { myTradeState, showCardPanel } from './cardPanel';
+import { myTradeState, openComposer, showCardPanel } from './cardPanel';
 import { moreButton, replayButton, reportAct, type MoreAct } from './cardMore';
 import { cardQuery, type CardQuery } from '../../core/cardSearch';
 import { preloadOwned, preloadThumbs } from '../preload';
@@ -986,7 +986,11 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       <div class="p-main"><div class="p-pct${total && have === total ? ' full' : ''}">${fmtPct(pct).replace(/\s?%$/, '')}<small>${lang() === 'fr' ? ' %' : '%'}</small></div>
         <div class="p-txt"><b>${fmtN(have)}</b> ${tr('coll.uniqueOf', { total: fmtN(total), label: esc(label), albums: albumsN ? ` · ${plural(albumsN, 'album')}` : '' })}<br><span>${mine.size === 0 && signedOut() ? (backend.state.ready ? tr('coll.notLogged') : tr('coll.connecting')) : mine.size === 0 ? '' + tr('coll.empty') + ' <a class="p-link" href="#/">' + tr('coll.openFirst') + '</a>' : dups ? `${plural(dups, 'doublon')} · <a class="p-link" href="#/collection/forge">${tr('coll.burn')}</a> ${tr('coll.orTrade')}` : total && have === total ? tr('coll.complete') : tr('coll.noDup')}</span></div></div>
       <div class="p-bar"><i data-w="${pct}"></i></div>
+      <button type="button" class="p-more" aria-expanded="${progress.classList.contains('stars-on')}">${tr('coll.perStar')}</button>
       <div class="p-stars">${per}</div>`;
+    // (14/12) téléphone : le détail par étoile est replié, les cartes arrivent plus tôt (dock.css)
+    const more = progress.querySelector<HTMLButtonElement>('.p-more')!;
+    more.onclick = () => more.setAttribute('aria-expanded', String(progress.classList.toggle('stars-on')));
     const bars = [...progress.querySelectorAll<HTMLElement>('[data-w]')];
     // la largeur est posée d'un coup ; l'entrée (scaleX composité, `bar-in` dans style.css) ne rejoue qu'à l'arrivée
     bars.forEach((b) => {
@@ -2441,7 +2445,11 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   function renderActions(b: { id: string; r: RarityId }) {
     const players = h('button', 'va', tr('cp.playersH'));
     players.addEventListener('click', () => showCardPanel(backend, b.id));
-    vActions.replaceChildren(...replayButton(b.id), players, moreButton(b.id, b.r, () => moreSheet(b)));
+    // (14/12, Hugo) « Échanger » : le composeur avec cette carte déjà posée (les joueurs qui la cherchent en tête)
+    const me = myTradeState(backend, b.id, b.r);
+    const swap = h('button', 'va', tr('cp.trade'));
+    swap.addEventListener('click', () => openComposer(undefined, undefined, { cardId: b.id, rarity: b.r }));
+    vActions.replaceChildren(...replayButton(b.id), ...(me.count > me.locked && !me.secret && !me.isProtected ? [swap] : []), players, moreButton(b.id, b.r, () => moreSheet(b)));
   }
   function moreSheet(b: { id: string; r: RarityId }) {
     const e = catalogEntry(b.id);
@@ -2616,7 +2624,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     }
     // (lot 02) la carte revient se poser sur sa tuile (celle de la carte montrée : ‹ › et l'effeuillage ont pu en changer) ;
     // tuile absente de la grille affichée : elle file vers « Collection » dans l'en-tête
-    if (b) returnCard({ tile: tileOf(b), fallback: document.querySelector<HTMLElement>('nav a[data-r="collection"]'), from, canvas: shell.renderer.domElement, src: paintedCard(b.id, b.r) });
+    if (b) returnCard({ tile: tileOf(b), fallback: [...document.querySelectorAll<HTMLElement>('nav a[data-r="collection"]')].find((a) => a.offsetWidth) ?? null, from, canvas: shell.renderer.domElement, src: paintedCard(b.id, b.r) });
   }
   viewerUi.querySelector('.close')!.addEventListener('click', closeViewer);
   const prevBtn = viewerUi.querySelector<HTMLButtonElement>('.nav.prev')!;

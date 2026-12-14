@@ -8,7 +8,7 @@ import { rng } from '../core/ease';
 import { applyRegen, fmtCountdown } from '../core/packRegen';
 import { catalogEntry, BEBOU_PACK, themeById } from '../core/sets/themes';
 import { MARKET_MAX_OPEN, WANTED_CARDS_MAX, marketAdvised, marketMax, marketProblem, marketSuggested } from '../core/market';
-import { DEAL_ALTS, DEALS_MAX, PICK_MAX, GIVE_PICK_MAX, sortGives, THEY_WANT_MAX, proposable, rankGives, soldStats, type CardPanel, type Deal, type TheyWant } from '../core/deals';
+import { DEAL_ALTS, DEALS_MAX, TRADE_TTL_MS, groupPref, PICK_MAX, GIVE_PICK_MAX, sortGives, THEY_WANT_MAX, proposable, rankGives, soldStats, type CardPanel, type Deal, type TheyWant } from '../core/deals';
 import { wantsCard } from '../core/wishFams';
 import { POKEMON_151, pokemonCardId } from '../core/sets/pokemon151';
 import { rarity as rarityOf, type RarityId } from '../core/rarity';
@@ -280,6 +280,7 @@ export function createLocalBackend(): GameBackend {
     state.feed = save.feed.slice(0, 20);
     state.bigPulls = (save.bigPulls ?? []).slice(0, 30);
     state.sealed = save.sealed;
+    for (const t of save.trades) if (t.status === 'pending' && t.createdAt < Date.now() - TRADE_TTL_MS) Object.assign(t, { status: 'cancelled', expired: true, resolvedAt: Date.now() });
     const pending = save.trades.filter((t) => t.status === 'pending');
     state.trades = { incoming: pending.filter((t) => t.toId === 'me'), outgoing: pending.filter((t) => t.fromId === 'me') };
     state.missions = { ...currentMissions(save.missions, 'me', now), resetAt: nextMissionReset(now) };
@@ -966,17 +967,22 @@ export function createLocalBackend(): GameBackend {
       const gives = Object.values(save.inv).filter((c) => catalogEntry(c.cardId) && proposable(c, locked.get(cardKey(c)) ?? 0, guard) > 0).sort((a, b) => b.count - a.count);
       const asked = new Set(save.trades.filter((t) => t.status === 'pending' && t.fromId === 'me').flatMap((t) => t.requested.map((it) => `${t.toId}|${it.cardId}`)));
       const deals: Deal[] = [];
+      const perBot = new Map<string, number>();
+      const given = new Map<string, Set<string>>();
       for (const id of save.wishlist ?? []) {
         if (deals.length >= DEALS_MAX) break;
         const e = catalogEntry(id);
         if (!e || e.rarity === 'secret' || save.inv[cardKey({ cardId: id, rarity: e.rarity })]) continue;
         const bots = save.bots.map((b, i) => ({ b, i })).filter(({ b }) => !asked.has(`${b.id}|${id}`) && (b.inv[cardKey({ cardId: id, rarity: e.rarity })]?.count ?? 0) >= 2);
-        bots.sort((a, b) => Number(botOnline(b.i)) - Number(botOnline(a.i)));
+        bots.sort((a, b) => Number(botOnline(b.i)) - Number(botOnline(a.i)) || groupPref(perBot.get(b.b.id) ?? 0) - groupPref(perBot.get(a.b.id) ?? 0));
         for (const { b, i } of bots) {
           const tw = new Set(botWish(b.id));
-          const ok = rankGives(gives.filter((c) => c.rarity === e.rarity && !b.inv[cardKey(c)]), tw);
+          const free = gives.filter((c) => c.rarity === e.rarity && !b.inv[cardKey(c)] && !given.get(c.cardId)?.has(b.id));
+          const ok = rankGives([...free.filter((c) => !given.has(c.cardId)), ...free.filter((c) => given.has(c.cardId))], tw);
           if (!ok.length) continue;
           deals.push({ userId: b.id, name: b.name, online: botOnline(i), get: { cardId: id, rarity: e.rarity }, give: { cardId: ok[0].cardId, rarity: ok[0].rarity }, alts: ok.slice(1, DEAL_ALTS + 1).map((c) => c.cardId), theyWish: tw.has(ok[0].cardId) });
+          perBot.set(b.id, (perBot.get(b.id) ?? 0) + 1);
+          given.set(ok[0].cardId, (given.get(ok[0].cardId) ?? new Set()).add(b.id));
           break;
         }
       }
@@ -1102,6 +1108,9 @@ export function createLocalBackend(): GameBackend {
     async friendWishlist(friendId) {
       // un robot « cherche » quelques-unes de mes cartes qu'il n'a pas (stable d'une visite à l'autre)
       return botWish(friendId);
+    },
+    async friendWishes(friendId) {
+      return { cards: botWish(friendId), fams: [] };
     },
     async claimMission(id) {
       const r = claimMission(currentMissions(save.missions, 'me', Date.now()), id);

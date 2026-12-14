@@ -41,6 +41,8 @@ import { adventDay, adventWaiting } from '../core/avent';
 import { CANAL, mountCanalBadge } from '../core/canal';
 import { hardUpdate, setUpdateBusy, watchUpdates } from './maj';
 import { installNavDots } from './navDots';
+import { createDock } from './dock';
+import { createTodo, type TodoItem } from './views/todo';
 
 // polices du jeu (retours 05/11) : une seule source, src/core/fonts.ts
 applyFontVars();
@@ -236,10 +238,13 @@ top.innerHTML = `
     <button class="nav-more" tabindex="-1" aria-hidden="true">›</button>
   </nav>
   <div class="nav-extra" role="group" aria-label="${tr('nav.extraAria')}">
+    <button class="nx-btn" type="button" aria-expanded="false" aria-controls="nx-pop" aria-label="${tr('nav.extraAria')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <div class="nx-pop" id="nx-pop">
     <a class="nav-sub" href="#/abonnement" data-r="abonnement" title="${tr('nav.sub')}">${tr('nav.sub')}</a>
     <a href="#/maj" data-r="maj" title="${tr('nav.updates')}" aria-label="${tr('nav.updates')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/tuto" data-r="tuto" title="${tr('nav.tutorial')}" aria-label="${tr('nav.tutorial')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
     <a href="#/suggestions" data-r="suggestions" title="Suggestions" aria-label="Suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="badge sg-badge" hidden></b></a> <!-- i18n-ok -->
+    </div>
   </div>
   <div class="me"></div>`;
 // (retours live 6, C8) navigation à 7 onglets : Boutique · Collection · Échanges · Jeux · Classement · Succès · Amis.
@@ -248,7 +253,7 @@ top.innerHTML = `
 // lien d'évitement (visible seulement au clavier) : saute l'en-tête
 top.querySelector('.skip')!.addEventListener('click', () => viewHost.focus());
 // (05/12, Hugo) toucher l'onglet de la page où l'on est déjà = retour en haut (la page, et ce qui défile dedans)
-top.addEventListener('click', (e) => {
+const backToTop = (e: MouseEvent) => {
   const a = (e.target as HTMLElement).closest<HTMLElement>('nav a, .nav-extra a');
   if (!a || a.getAttribute('aria-current') !== 'page') return;
   const v = viewHost.firstElementChild as HTMLElement | null;
@@ -258,14 +263,32 @@ top.addEventListener('click', (e) => {
   e.preventDefault();
   for (const n of scrolled) n.scrollTo({ top: 0, behavior: 'smooth' });
   if (scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+};
+top.addEventListener('click', backToTop);
+// (14/12) « ⋯ » : Abonnement, Mises à jour, Tutoriel, Suggestions, rangés quand l'en-tête manque de place (dock.css)
+const nxBtn = top.querySelector<HTMLButtonElement>('.nx-btn')!;
+const nxPop = top.querySelector<HTMLElement>('.nx-pop')!;
+const setNx = (on: boolean) => {
+  nxPop.classList.toggle('on', on);
+  nxBtn.setAttribute('aria-expanded', String(on));
+};
+nxBtn.addEventListener('click', () => setNx(!nxPop.classList.contains('on')));
+nxPop.addEventListener('click', (e) => (e.target as Element).closest('a') && setNx(false));
+document.addEventListener('pointerdown', (e) => !nxBtn.parentElement!.contains(e.target as Node) && setNx(false), { capture: true, passive: true });
+window.addEventListener('keydown', (e) => e.key === 'Escape' && setNx(false));
+window.addEventListener('hashchange', () => setNx(false));
 const meEl = top.querySelector<HTMLElement>('.me')!;
-const tradeBadge = top.querySelector<HTMLElement>('.badge')!;
+// (14/12) sur l'onglet Marché : le premier `.badge` de l'en-tête est celui d'Événement depuis l'Avent, les échanges reçus s'y affichaient
+const tradeBadge = top.querySelector<HTMLElement>('nav a[data-r="echanges"] .badge')!;
 // cartes obtenues depuis la dernière visite de la collection : pastille dorée sur l'onglet
 const freshBadge = h('b', 'badge fresh-badge');
 freshBadge.hidden = true;
 freshBadge.title = tr('nav.freshCards');
 top.querySelector('nav a[data-r="collection"]')!.append(freshBadge);
+// (14/12) téléphone : menu du bas, recopié des onglets ci-dessus (dock.ts)
+const dock = createDock(top);
+dock.el.addEventListener('click', backToTop);
+app.append(dock.el, dock.menu);
 
 /** (version anglaise) libellés de l'en-tête refaits en place (les pastilles et écouteurs restent) au changement de langue */
 function relabelTop() {
@@ -277,6 +300,7 @@ function relabelTop() {
   top.querySelector('.skip')!.textContent = tr('nav.skip');
   navEl.setAttribute('aria-label', tr('nav.aria'));
   top.querySelector('.nav-extra')?.setAttribute('aria-label', tr('nav.extraAria'));
+  nxBtn.setAttribute('aria-label', tr('nav.extraAria'));
   const sa = top.querySelector<HTMLElement>('.nav-sub');
   if (sa) (sa.textContent = tr('nav.sub'), sa.setAttribute('title', tr('nav.sub')));
   for (const [r, k] of [['maj', 'nav.updates'], ['tuto', 'nav.tutorial']] as const) {
@@ -285,6 +309,8 @@ function relabelTop() {
     a?.setAttribute('aria-label', tr(k));
   }
   freshBadge.title = tr('nav.freshCards');
+  dock.el.setAttribute('aria-label', tr('nav.aria'));
+  todo.sync();
   placePill(false);
   syncNavMore();
 }
@@ -534,8 +560,38 @@ function layoutMenu() {
   syncFriendLink();
   syncSubNeon();
 }
+/**
+ * (14/12, Hugo) « À FAIRE » sur l'accueil : tout ce qui attend, un toucher chacun (views/todo.ts). Mêmes chiffres que les
+ * pastilles ; rejoué avec elles (`syncMenuDot`, appelée à chaque mise à jour des missions, de la série, du jeu).
+ */
+const todo = createTodo(
+  () => tr('todo.aria'),
+  () => {
+    const s = backend.state;
+    if (!s.user) return [];
+    const snap = backend.eco.snapshot;
+    const adv = snap?.advent;
+    const n = {
+      trades: s.trades.incoming.length + boardAttention(s),
+      ach: snap?.achievements.claimable.length ?? 0,
+      advent: adv ? adventWaiting(adventDay(Date.now()), adv.opened).length : 0,
+      msn: missions?.ready() ?? 0,
+      friends: s.social.ready ? s.social.incoming.length : 0,
+    };
+    const sk = status?.streak();
+    const list: TodoItem[] = [];
+    if (n.trades) list.push({ k: 'trades', n: n.trades, label: tr('todo.trades', { n: n.trades }), href: '#/echanges/echanges' });
+    if (sk?.claimable || sk?.calendar) list.push({ k: 'gift', label: tr('todo.gift'), run: () => status?.toggle('streak') });
+    if (n.advent) list.push({ k: 'advent', n: n.advent, label: tr('todo.advent', { n: n.advent }), href: '#/evenement' });
+    if (n.ach) list.push({ k: 'ach', n: n.ach, label: tr('todo.ach', { n: n.ach }), href: '#/succes' });
+    if (n.msn) list.push({ k: 'msn', n: n.msn, label: tr('todo.msn', { n: n.msn }), run: () => missions?.toggle() });
+    if (n.friends) list.push({ k: 'friends', n: n.friends, label: tr('todo.friends', { n: n.friends }), href: '#/profil/amis' });
+    return list;
+  },
+);
 /** Pastille de l'avatar (téléphone) : missions à réclamer, série ou cadeau du jour. */
 function syncMenuDot() {
+  todo.sync();
   const d = meEl.querySelector<HTMLElement>('.u-dot');
   if (!d) return;
   const n = (missions?.ready() ?? 0) + (status ? Number(status.streak().claimable || status.streak().calendar) : 0) + Number(navDots?.majUnread() ?? false);
@@ -1162,6 +1218,7 @@ async function boot() {
   };
 
   const shop = createShopView(backend, shell, opening, (r) => (location.hash = `#/${r}`), getViewer);
+  shop.el.querySelector('.shop-home')!.append(todo.el);
   // (14/11) pièces retenues pendant la révélation, versées quand tout est révélé (ou si on quitte l'ouverture)
   shop.onMode = (m) => {
     shopMode = m;
@@ -1223,7 +1280,7 @@ async function boot() {
   const getChat = () =>
     (chatP ??= import('./chat').then((m) =>
       m.createChat(backend, { sound: (k) => (k === 'in' ? shell.sfx.note(4, 0.04, 0.3) : k === 'out' ? shell.sfx.tick(1.45, 0.045) : shell.sfx.tick(1.1, 0.035)) }),
-    ));
+    ).then((c) => (dock.bindChat(document.querySelector<HTMLElement>('.chat-launch')), c)));
   let routed = false;
 
   /**

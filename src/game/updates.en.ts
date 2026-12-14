@@ -6,6 +6,51 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '14 Dec', title: '🤝 Trades, rebuilt from scratch', tag: 'amélioré',
+        points: [
+          '🤝 Offers you receive show the cards face to face: what you get, what you give, and who comes out ahead.',
+          '♥ Wishes come first, on both sides: your wishes they own and theirs you own (♥ cards and albums), then duplicates, then the rest.',
+          '📦 Group trade: when a player has several of your wishes, a single button offers all the cards at once.',
+          '📱 On phones, a trade takes 3 full-screen steps: who with, what you want, what you give.',
+          '🖥️ On a computer, their cards and yours sit side by side: drag a card onto the offer.',
+          '💬 “Trade” is also in your private chats and on your cards.',
+          '⏳ An offer with no reply closes after 7 days and frees your cards. Those already older than that close right away.',
+        ],
+      },
+      {
+        date: '14 Dec', title: '📱 The menu moves to the bottom, under your thumb', tag: 'amélioré',
+        points: [
+          '📱 On phones: Shop, Collection, Market, Games and Chat are always at the bottom of the screen. “More” opens Event, Leaderboard and Achievements. The chat button no longer hides anything.',
+          '✅ Home: everything waiting for you is gathered at the top of the page (trades received, daily gift, calendar, achievements, missions, friend requests). One tap takes you there.',
+          '⏭️ A “Skip” button during the animation of a 6★ card you open from your collection.',
+          '🏆 Achievements: “Collect” is at the very top, and a single menu replaces the three rows of buttons.',
+          '🧹 On phones: smaller titles, no more cut-off tabs, details by star folded in the collection, and messages show at the bottom instead of covering the tabs.',
+          '💻 Tablets and phones held sideways: the menu used to vanish, it is now at the bottom there too. On computers, all 7 tabs are visible; Subscription, Updates, Tutorial and Suggestions move into “⋯” when space is short.',
+          '🔥 Forge: the “Burn” bar no longer blends into the cards.',
+          '🔢 The badge for trades received was showing on Event instead of Market: fixed.',
+        ],
+      },
+      {
+        date: '14 Dec', title: '🖼️ 48 new full-card pictures', tag: 'amélioré',
+        points: [
+          '🖼️ Darth Vader, Kratos, Batman, Lara Croft, Pain, Yuta Okkotsu, Lucy, Homer Simpson, Freddie Mercury, Shakira, Mike Tyson, David Beckham, Carlos Alcaraz, Dante, Chun-Li, Sub-Zero, Kinder Bueno and 31 others have a new full-card picture.',
+          '⚔️ Warcraft: Peon is back to 1★ and Kael’thas to 2★. Your collection follows on its own.',
+        ],
+      },
+      {
+        date: '14 Dec', title: '📌 Offer board: picking your cards', tag: 'corrigé',
+        points: [
+          '📌 “Pick from my collection” opens right away, even with thousands of cards, and you can scroll through your whole collection.',
+          '🛟 Your offer no longer closes by itself when the phone lags, and picked cards are marked in the grid.',
+        ],
+      },
+      {
+        date: '14 Dec', title: '🏁 The “Album complete” banner no longer loops', tag: 'corrigé',
+        points: [
+          '🏁 On phones, the game announced every album you had already finished, one by one, each time it opened. Now only an album you have just finished is celebrated, once, with a single banner.',
+        ],
+      },
+      {
         date: '6 Dec', title: '✨ Profile: frames, backgrounds, banners and showcases redrawn', tag: 'amélioré',
         points: [
           '✨ Every photo frame is redrawn with depth, light and material: polished band, pearls, cat ears, rising flames, feathered wings, glossy hearts, laurel, neon tube, candy cane… Same idea, much nicer.',

@@ -235,11 +235,15 @@ const whenSettled: Array<() => void> = [];
 function travel() {
   travelling = true;
   clearTimeout(travelTimer);
-  // filet : un retour qui n'arrive jamais ne bloque pas les couches suivantes
-  travelTimer = window.setTimeout(() => {
+  // filet : un retour qui n'arrive jamais ne bloque pas les couches suivantes. (14/12) Page gelée pendant ce temps : le
+  // retour est en route, on l'attend encore — pris pour celui du joueur, il fermait aussi la fenêtre du dessous (offre perdue)
+  let rounds = 3;
+  const giveUp = () => {
+    if (--rounds > 0) return void (travelTimer = window.setTimeout(giveUp, 700));
     travelling = false;
     reconcile();
-  }, 1000);
+  };
+  travelTimer = window.setTimeout(giveUp, 700);
   history.back();
 }
 /** Met l'historique d'accord avec la pile : recule s'il y a trop d'entrées, crée celles qui manquent. */
@@ -563,6 +567,8 @@ function toastGesture(t: ToastItem) {
   let y0 = 0;
   let dx = 0;
   let dy = 0;
+  /** sens du bord le plus proche : 1 = en haut de l'écran, -1 = en bas (téléphone) */
+  let side = 1;
   const pts: Array<{ x: number; y: number; t: number }> = [];
   let spring: { x: Spring; y: Spring; raf: number } | null = null;
   const view = () => {
@@ -600,7 +606,8 @@ function toastGesture(t: ToastItem) {
     if (pts.length > 12) pts.shift();
     dx = e.clientX - x0;
     dy = e.clientY - y0;
-    if (dy > 0) dy *= 0.2; // vers le bas : ça résiste
+    side = el.parentElement && getComputedStyle(el.parentElement).flexDirection === 'column-reverse' ? -1 : 1; // (14/12) messages en bas au téléphone
+    if (dy * side > 0) dy *= 0.2; // vers le milieu de l'écran : ça résiste
     if (Math.abs(dx) > 6 || Math.abs(dy) > 6) dragMoved = true;
     if (dragMoved) view();
   });
@@ -619,12 +626,12 @@ function toastGesture(t: ToastItem) {
     const projX = dx + vx * SWIPE_FLING_MS;
     const projY = dy + vy * SWIPE_FLING_MS;
     const sideways = Math.abs(dx) > 12 && Math.abs(projX) >= SWIPE_DIST;
-    const up = dy < -8 && projY <= -SWIPE_UP;
+    const up = dy * side < -8 && projY * side <= -SWIPE_UP;
     if (e.type !== 'pointercancel' && (sideways || up)) {
       el.classList.remove('drag');
       haptics.pulse(6);
       const fx = sideways ? Math.sign(projX) * (innerWidth + el.offsetWidth) : dx;
-      const fy = sideways ? dy : -(el.offsetHeight + 80);
+      const fy = sideways ? dy : -side * (el.offsetHeight + 80);
       hideToast(t, (n) => {
         n.style.transform = '';
         n.style.opacity = '';

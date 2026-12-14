@@ -29,6 +29,7 @@ export const en: PartOf<typeof fr> = {
   'coll.forgeAria': { one: 'Forge: {nf} burnable duplicate', other: 'Forge: {nf} burnable duplicates' },
   'coll.inTotal': 'in total',
   'coll.allFound': ' · all found!',
+  'coll.perStar': 'Details by star',
   'coll.uniqueOf': '/ {total} unique cards {label}{albums}',
   'coll.notLogged': 'not logged in',
   'coll.connecting': 'connecting to the server…',

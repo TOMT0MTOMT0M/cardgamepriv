@@ -394,3 +394,180 @@
 .sum-want .sw-txt b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sum-want .sw-txt small { color: var(--ink-3); }
 .sum-want .sw-go { font-size: 11px; padding: 4px 10px; }
+
+/* ══ (14/12, Hugo) REFONTE DES ÉCHANGES — accueil court, échanges reçus face à face, composeur en 3 étapes (téléphone,
+   plein écran) ou en deux colonnes (ordinateur). Couleur = information : ♥ rose, --rc = étoile. */
+.ex-sub { display: inline-flex; margin-bottom: 14px; }
+.ex-sub button { min-height: 38px; padding: 0 16px; }
+.ex-sub .badge { margin-left: 7px; }
+.ex-mine > .ex-compose { display: block; min-height: 48px; width: min(360px, 100%); margin: 4px 0 14px; }
+.ex-out { margin: 0 0 16px; border-block: 1px solid var(--gm-line); }
+.ex-out > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; font: var(--gm-label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); list-style: none; }
+.ex-out > summary::-webkit-details-marker, .tq-msgs > summary::-webkit-details-marker { display: none; }
+.ex-out > summary::after, .tq-msgs > summary::after { content: '▾'; margin-left: auto; color: var(--ink-3); }
+.ex-out[open] > summary::after, .tq-msgs[open] > summary::after { rotate: 180deg; }
+.ex-out .pending { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; padding: 4px 0 14px; }
+
+/* un échange : cartes face à face */
+.pending .trade { gap: 12px; padding: 14px; }
+.pending .trade .who { font-size: 13px; }
+.pending .trade .who b { font: 600 16px var(--title); color: var(--ink); }
+.ctr-tag { padding: 1px 7px; border: 1px solid var(--gm-line-2); border-radius: var(--r-pill); font-size: 11px; }
+.tx { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; gap: 8px; }
+.tx-side { display: grid; justify-items: center; align-content: start; align-self: start; gap: 8px; min-width: 0; }
+.tx .fy-arrow { align-self: center; }
+.tx-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; width: 100%; }
+.tx-card { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 100px; min-width: 0; text-align: center; }
+.tx-cards.n2 .tx-card { width: calc(50% - 4px); max-width: 84px; }
+.tx-cards.n3 .tx-card { width: calc(33.33% - 6px); min-width: 58px; max-width: 70px; }
+.tx-card img, .tx-card .fy-q { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border: 1px solid var(--rc); border-radius: 7px; background: #0b0b0b; }
+.tx-card b { max-width: 100%; font: 600 12.5px/1.2 var(--title); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tx-card i { font-style: normal; font-size: 10px; }
+.tx-cards.n3 .tx-card b { font-size: 11px; }
+.tx-cards.n3 .tx-card i { display: none; }
+.tx-card em { font: 500 10.5px/1.25 var(--mono); font-style: normal; color: var(--ink-3); }
+.tx-card em.w { color: var(--rose); }
+.tx-card em.l { color: var(--err); }
+.tx-card u { position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: var(--r-pill); background: #fff; color: #000; font: 600 11px var(--mono); text-decoration: none; }
+.tx-v { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding-top: 10px; border-top: 1px solid var(--gm-line); }
+.tx-v .fair { font: 600 14px var(--mono); }
+.tx-v small { font: 500 11.5px var(--mono); color: var(--ink-3); }
+.trade .tnote { color: var(--ink-2); }
+/* Accepter d'abord, pleine largeur ; Refuser et Modifier dessous, à égalité */
+.pending .trade .act:not(.t-confirm, .t-sealed) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.pending .trade .act > button { min-height: 46px; margin: 0; padding: 0 10px; letter-spacing: 0.06em; }
+.pending .trade .act .t-accept { grid-column: 1 / -1; order: -1; }
+.pending .trade .act .t-decline { font: inherit; border: 1px solid var(--gm-line-2); border-radius: var(--r-pill); text-decoration: none; font-size: 13px; color: var(--ink-2); }
+.pending .trade .act .cancel:only-child { grid-column: 1 / -1; }
+.trade .t-confirm { flex-wrap: wrap; }
+.tq-msgs { display: block; margin: 0; border-top: 1px solid var(--gm-line); }
+.tq-msgs > summary { display: flex; align-items: center; min-height: 40px; cursor: pointer; list-style: none; font: 500 12px var(--mono); color: var(--ink-3); }
+.tq-msgs .tq-m { min-height: 38px; margin: 0 6px 6px 0; }
+
+/* échanges prêts, regroupés par joueur */
+.fy-head .fy-h { margin: 0; }
+.fy-side { display: grid; justify-items: center; align-self: start; gap: 8px; min-width: 0; }
+.fy-minis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fy-mini { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 3px; width: 64px; }
+.fy-mini img, .fy-mini .fy-q { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border: 1px solid var(--rc); border-radius: 6px; background: #0b0b0b; box-shadow: none; }
+.fy-mini img[data-zoom] { cursor: zoom-in; }
+.fy-mini b { font: 600 11px/1.2 var(--title); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fy-mini em { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-pill); background: var(--rose); color: #000; font: 700 10px/1 var(--mono); font-style: normal; }
+.fy-plus { font: 600 12px var(--mono); color: var(--ink-2); }
+.trades .wb:is(.mine, .theirs) { min-width: 0; padding: 2px 7px; }
+.fy-mini-row { flex: none; flex-wrap: nowrap; gap: 4px; }
+.fy-mini-row .fy-mini { width: 34px; }
+.fy-deal { align-content: space-between; }
+.fy-group .fy-dup { white-space: normal; }
+
+/* étape 1 : avec qui */
+.trades[data-z='compose']:not(.composing) > .compose { display: none !important; }
+.trades[data-z='compose']:not(.composing) > .left { grid-column: 1 / -1; }
+.trades[data-z='compose'].composing > .left { display: none !important; }
+.fr-q { width: min(420px, 100%); margin-bottom: 12px; }
+.trades .friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.trades .friends .friend { grid-template-columns: 40px minmax(0, 1fr) 10px; align-items: center; row-gap: 1px; min-height: 60px; }
+.friend .fa { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-pill); object-fit: cover; background: rgba(255, 255, 255, 0.08); font: 600 16px var(--title); }
+.friend .fn { align-self: end; font: 600 15px var(--title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friend .fn:last-of-type, .friend .fn:nth-last-child(2) { align-self: center; grid-row: 1 / span 2; }
+.trades .friends .friend .dot { grid-column: 3; grid-row: 1 / span 2; }
+.trades .friends .friend .fs { grid-column: 2; align-self: start; font-size: 12px; }
+.friend .fs.w { color: var(--rose); }
+
+/* composeur */
+.trades .work-head { flex-wrap: nowrap; justify-content: flex-start; gap: 12px; margin: 0; }
+.trades.composing .tr-back { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--gm-line-2); background: none; color: var(--ink); font-size: 24px; line-height: 1; }
+.wh-id { display: grid; gap: 2px; min-width: 0; }
+.trades .work-head h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wh-n { font: 500 12px var(--mono); color: var(--rose); }
+.wh-n:empty { display: none; }
+.trades .matches { margin: 0; padding: 0; border: 0; background: none; }
+.trades .matches h4 { margin-bottom: 8px; font: 600 15px var(--title); }
+.trades .match-list { flex-direction: row; gap: 8px; overflow-x: auto; padding: 6px 0 8px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.trades .match { flex: none; display: grid; grid-template-columns: 56px 16px 56px; justify-content: center; align-items: center; gap: 6px; width: 160px; padding: 10px 8px 8px; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); background: none; color: var(--ink); text-align: center; scroll-snap-align: start; transition: border-color var(--dur-rapide) var(--ease-standard), background-color var(--dur-rapide) var(--ease-standard); }
+.trades .match:hover { transform: none; border-color: var(--ink-3); }
+.trades .match.on { border-color: var(--ink); background: rgba(255, 255, 255, 0.1); }
+.match .fy-mini { width: 56px; }
+.match .m-arrow { color: var(--ink-3); font-size: 13px; }
+.match .m-n { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.match .m-n b { font: 600 10.5px/1.2 var(--title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trades .match.m-all { grid-template-columns: 1fr; align-content: center; width: 138px; background: var(--ink); color: #000; border-color: var(--ink); }
+.match.m-all b { font: 700 14px/1.25 var(--title); }
+.match.m-all small { font: 500 11px/1.3 var(--mono); color: rgba(0, 0, 0, 0.7); }
+.trades .match.m-all.on { background: none; color: var(--ink); }
+.trades .match.m-all.on b::before { content: '✓ '; }
+.trades .match.m-all.on small { color: var(--ink-3); }
+.pk > h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font: 600 17px var(--title); color: var(--ink); }
+.pk > h4 .tr-all { margin-left: auto; }
+.trades .tr-filters { display: block; margin: 0 0 12px; padding: 0; border: 0; background: none; }
+.tf-row { display: flex; gap: 8px; }
+.trades .tf-row .tr-search { flex: 1; min-width: 0; max-width: none; min-height: 42px; }
+.tf-more { flex: none; min-height: 42px; padding: 0 14px; }
+.tf-more.on { border-color: var(--ink); }
+.tf-panel { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+.tf-panel[hidden] { display: none; }
+.pk-sec { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--gm-line); font: 600 13px var(--mono); color: var(--ink-2); }
+.pk-sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.pk-sec small { color: var(--ink-3); }
+.tb-cs, .tb-c { display: inline-flex; align-items: center; gap: 6px; }
+.tb-c { gap: 3px; }
+.tb-c img, .tb-c i { width: 22px; height: 31px; object-fit: cover; border: 1px solid var(--rc, var(--gm-line-2)); border-radius: 3px; }
+.tb-c i { border-style: dashed; }
+.tb-c b { font: 600 11px var(--mono); }
+
+@media (min-width: 861px) {
+  /* ses cartes · les miennes côte à côte, la proposition à droite sur toute la hauteur : « Proposer » toujours à l'écran */
+  .trades.composing { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 310px; grid-template-rows: auto auto 1fr; grid-template-areas: 'head head tray' 'match match tray' 'get give tray'; gap: 18px 22px; }
+  .trades.composing > .compose, .trades.composing .work:not([hidden]), .trades.composing .picks { display: contents; }
+  .trades.composing .work-head { grid-area: head; }
+  .trades.composing .matches { grid-area: match; min-width: 0; }
+  .trades.composing .tr-side { display: none; }
+  .trades.composing .picks > .pk { display: block; min-width: 0; }
+  .trades.composing .pk-get { grid-area: get; }
+  .trades.composing .pk-give { grid-area: give; }
+  .trades.composing > .tray { grid-area: tray; z-index: 2; max-height: calc(100dvh - var(--top) - 100px); } /* (au-dessus du bouton du chat) */
+  .trades.composing .tray-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .trades.composing .tray-bar { flex: none; }
+  .tray.drop { outline: 2px dashed var(--ink-3); outline-offset: 4px; }
+  .tray.drop.over { outline-color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+  .tile[draggable='true'] img { -webkit-user-drag: none; pointer-events: none; }
+}
+@media (max-width: 860px) {
+  .trades { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .ex-sub { display: flex; }
+  .ex-sub button { flex: 1; padding: 0 8px; }
+  .ex-mine > .ex-compose { width: 100%; }
+  .ex-out .pending, .trades .friends { grid-template-columns: 1fr; }
+  /* échanges prêts et « ils cherchent » : une rangée à faire glisser */
+  .fy-deals:has(.fy-deal + .fy-deal), .fy-want-list:has(.fy-row + .fy-row) { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(86%, 330px); gap: 10px; margin: 0 -16px; padding: 6px 16px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; scrollbar-width: none; }
+  .fy-deals > .fy-deal, .fy-want-list > .fy-row { scroll-snap-align: start; }
+  .fy-want-list:has(.fy-row + .fy-row) .fy-row { padding: 8px 10px; border: 1px solid var(--gm-line); border-radius: var(--r-box); }
+  .fy-mini { width: 56px; }
+  /* plusieurs cartes cherchées par le même joueur : les vignettes sur leur ligne, le texte et « Proposer » dessous */
+  .fy-row:has(.fy-mini-row) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .fy-row .fy-mini-row { grid-column: 1 / -1; justify-content: flex-start; }
+  /* quatre boutons sous une carte = deux lignes : le nom monte d'autant */
+  .viewer-ui:has(.va:nth-child(4)) .v-info { bottom: calc(142px + env(safe-area-inset-bottom)); }
+  /* composeur plein écran : ni en-tête du jeu, ni bouton du chat */
+  body.trading .topbar { visibility: hidden; }
+  body.trading > .chat { display: none; }
+  .trades.composing { padding-top: 0; padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  /* (l'encoche est dans l'en-tête collant : les cartes ne passent jamais dessous) */
+  .trades.composing .work-head { position: sticky; top: 0; z-index: 5; box-sizing: border-box; height: calc(60px + env(safe-area-inset-top)); margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 6px; background: #000; }
+  .trades.composing .work-head h3 { font-size: 20px; }
+  .wh-id { flex: 1; }
+  .wh-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trades .counter-tag { flex: none; padding: 4px 8px; font-size: 10px; letter-spacing: 0; }
+  .trades .counter-cancel { display: none; } /* (« ‹ » l'abandonne déjà, en prévenant) */
+  .trades.composing .tr-side { position: sticky; top: calc(60px + env(safe-area-inset-top)); z-index: 4; margin: 0 -16px 12px; padding: 4px 16px 10px; background: #000; border-bottom: 1px solid var(--gm-line); }
+  .trades .tr-side button { flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; }
+  .trades .tr-side button em { position: static; min-width: 20px; padding: 2px 6px; border-radius: var(--r-pill); background: var(--ink); color: #000; font: 600 11px var(--mono); text-align: center; letter-spacing: 0; }
+  .trades .tr-side button em:empty { display: none; }
+  .trades[data-side='give'] .matches { display: none; }
+  .trades .matches { margin-bottom: 16px; }
+  .trades .match-list { margin: 0 -16px; padding: 6px 16px 8px; scroll-padding: 16px; scrollbar-width: none; }
+  .tb-bal { display: none; }
+  .trades .tb-sum { display: grid; gap: 4px; }
+  .trades .tray-bar .send { min-height: 48px; padding: 0 22px; }
+  .fr-q, .trades .tr-search { font-size: 16px; }
+}

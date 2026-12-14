@@ -3,7 +3,13 @@ import type { PartOf } from '../../i18n';
 import type { fr } from '../fr/game.views.forYou';
 
 export const en: PartOf<typeof fr> = {
-  'fy.intro': 'Your wishes for your duplicates, same stars. One tap to ask.',
+  'fy.title': 'Ready trades',
+  'fy.groupMine': { one: 'has {n} of your wishes', other: 'has {n} of your wishes' },
+  'fy.groupBoth': 'has {n} of your wishes, you have {m} of theirs',
+  'fy.edit': 'Edit',
+  'fy.askAll': { one: 'Offer', other: 'Offer all {n}' },
+  'fy.groupSent': { one: 'Offer sent to {name}.', other: 'A single offer for {n} cards sent to {name}.' },
+  'fy.seeksN': { one: 'is after {n} of your duplicates', other: 'is after {n} of your duplicates' },
   'fy.refreshA': 'Search again',
   'fy.refresh': 'Refresh',
   'fy.theyWant': 'They’re after your duplicates',

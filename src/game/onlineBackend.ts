@@ -271,7 +271,7 @@ export function createOnlineBackend(): GameBackend {
     },
     async tradeHistory() {
       const rows = await net.tradeHistory(30);
-      return rows.filter((t) => t.status !== 'pending').map((t): TradeHistoryItem => ({ ...toTrade(t), status: t.status as TradeHistoryItem['status'], resolvedAt: t.resolvedAt ?? t.createdAt }));
+      return rows.filter((t) => t.status !== 'pending').map((t): TradeHistoryItem => ({ ...toTrade(t), status: t.status as TradeHistoryItem['status'], ...(t.expired ? { expired: true } : {}), resolvedAt: t.resolvedAt ?? t.createdAt }));
     },
     async marketHistory() {
       const rows = await net.ask(api.market.history, {});
@@ -279,6 +279,9 @@ export function createOnlineBackend(): GameBackend {
     },
     async friendWishlist(friendId) {
       return await net.wishlistOf(friendId as Id<'users'>);
+    },
+    async friendWishes(friendId) {
+      return await net.wishesOf(friendId as Id<'users'>);
     },
     // refonte des échanges (11/11, convex/deals.ts)
     async cardPanel(cardId) {

@@ -84,9 +84,13 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
   clueBox.className = 'mp-clues';
   const flash = document.createElement('div');
   flash.className = 'mp-flash';
-  const hint = document.createElement('div');
-  hint.className = 'mp-hint';
-  hint.textContent = t('myth.skip');
+  // (14/12, Hugo) visionneuse : un vrai bouton « Passer » (la ligne grise du bas ne se voyait pas) ; toucher l'écran marche
+  // toujours (`skip` plus bas, sur tout le calque)
+  const hint = document.createElement('button');
+  hint.type = 'button';
+  hint.className = 'anim-skip';
+  hint.textContent = t('anim.skip');
+  hint.setAttribute('aria-label', t('anim.skipA'));
   const born = performance.now();
   root.append(stage, clueBox, flash);
   if (o.mode !== 'opening') root.append(hint); // (à l'ouverture, la scène ne se passe pas)
@@ -207,6 +211,7 @@ export function runPrelude(o: PreludeRun): PreludeHandle {
     void leave(true);
   };
   root.addEventListener('pointerdown', skip);
+  hint.addEventListener('click', skip); // (clavier, lecteur d'écran)
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter') return;
     e.stopImmediatePropagation();
