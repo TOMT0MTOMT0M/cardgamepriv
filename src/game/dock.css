@@ -1,10 +1,11 @@
-/* ═════ MENU DU BAS (téléphone, 14/12 — dock.ts), liste « À faire » de l'accueil (views/todo.ts), bouton « Passer » des
+/* ═════ MENU DU BAS (téléphone droit ou couché, tablette, petite fenêtre : ≤ 1279 px, 14/12 — dock.ts), liste « À faire » de l'accueil (views/todo.ts), bouton « Passer » des
    animations de cartes, et têtes de page compactes au téléphone.
    --dock : place prise en bas (encoche comprise) ; 0 sur ordinateur, et quand le menu est caché. */
 :root { --dock: 0px; }
 .nav-dock, .nav-dock-more { display: none; }
 
-@media (max-width: 600px) {
+/* (14/12) jusqu'à 1279 px les 7 onglets ne tiennent pas à côté de la réserve et des pièces : ils passent en bas */
+@media (max-width: 1279px) {
   :root { --dock: calc(58px + env(safe-area-inset-bottom)); }
   /* le menu s'efface quand la page prend tout l'écran : elle récupère sa place */
   body:is(.opening, .sheet-open, .trading, .duel-on) { --dock: 0px; }
@@ -36,8 +37,9 @@
   /* le chat est dans le menu : plus de touche flottante ; les pages n'ont plus à lui laisser la place */
   .chat > .chat-launch { display: none; }
   html body.chat-on .views > .view:not(.shop) { padding-bottom: 28px; }
-  html body.chat-on .views > .trades.composing { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
-  .shop-home { padding-bottom: 10px; }
+
+  /* Forge : la barre « Brûler » touche le menu, plus de cartes qui dépassent dessous */
+  html body.chat-on .collection .gm-ffoot { bottom: -28px; padding-bottom: 12px; }
 
   /* éléments collés au bas de l'écran (fixes) : au-dessus du menu */
   html body .to-top { right: 12px; bottom: calc(var(--dock) + 12px); }
@@ -48,6 +50,40 @@
   body:not(.opening, .sheet-open, .card-open, .chat-full, .duel-on, .myth-on, .wild-on) .toasts { top: auto; bottom: calc(var(--dock) + 12px); flex-direction: column-reverse; }
   body:not(.opening, .sheet-open, .card-open, .chat-full, .duel-on, .myth-on, .wild-on) .toast:not(.on) { transform: translateY(20px); }
   body.trading:not(.card-open) .toasts { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+}
+
+/* tablette, téléphone couché, petite fenêtre : touches groupées au milieu, sans s'étirer d'un bord à l'autre */
+@media (min-width: 601px) and (max-width: 1279px) {
+  .nav-dock { justify-content: center; }
+  .nav-dock > a, .nav-dock > button { max-width: 128px; }
+  .nav-dock-more { right: max(8px, calc(50% - 384px)); }
+  .topbar .me { margin-left: auto; }
+  /* « À faire » : une seule rangée (sur trois, elle couvrait le booster) */
+  .shop-home > .todo { max-height: 38px; overflow-y: hidden; }
+}
+@media (min-width: 601px) and (max-width: 760px) { .topbar .logo, .topbar .me .demo { display: none; } }
+/* téléphone couché : la hauteur est rare, le menu est plus bas (icône et nom côte à côte) */
+@media (min-width: 601px) and (max-width: 1279px) and (max-height: 500px) {
+  :root { --dock: calc(44px + env(safe-area-inset-bottom)); }
+  .nav-dock { height: calc(44px + env(safe-area-inset-bottom)); }
+  .nav-dock > a, .nav-dock > button { flex-direction: row; gap: 7px; }
+  .nav-dock svg { flex: none; width: 18px; height: 18px; }
+  .nav-dock .badge { position: static; box-shadow: none; }
+  .nav-dock .nb-dot { position: static; box-shadow: none; }
+  /* « À faire » prendrait la place du booster (les pastilles des onglets disent la même chose) */
+  .shop-home > .todo { display: none; }
+}
+/* le chat s'ouvre au-dessus du menu (plein écran au téléphone : chat.css, ≤ 640 px) */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .chat > .chat-panel { bottom: calc(var(--dock) + 10px); height: min(640px, calc(100dvh - var(--top) - env(safe-area-inset-top) - var(--dock) - 20px)); }
+}
+
+@media (max-width: 860px) {
+  html body.chat-on .views > .trades.composing { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px) {
+  .shop-home { padding-bottom: 10px; }
 
   /* têtes de page compactes : le titre, et tout de suite le contenu */
   .rk-head .kicker, .rk-head .muted, .sc-head .kicker, .sc-head > div:first-child > .muted { display: none; }
@@ -73,6 +109,37 @@ html.vt-pages::view-transition-group(vt-dock), html.vt-pages::view-transition-ne
 html.vt-pages::view-transition-old(vt-dock) { display: none; }
 
 @media (max-width: 380px) { .seg.gm-tabs button { padding: 8px 3px; font-size: 11.5px; } }
+
+/* ═════ EN-TÊTE : Abonnement, Mises à jour, Tutoriel et Suggestions se rangent dans « ⋯ » quand la place manque */
+.nx-btn { display: none; }
+.nx-pop { display: flex; align-items: center; gap: 2px; }
+@media (min-width: 601px) and (max-width: 1919px) {
+  .nav-extra { position: relative; }
+  .nx-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: var(--r-ctl); background: none; color: var(--ink-2); cursor: pointer; transition: color var(--dur-rapide) var(--ease-standard), border-color var(--dur-rapide) var(--ease-standard); }
+  .nx-btn:hover, .nx-btn[aria-expanded='true'] { color: #fff; border-color: var(--gm-line-2); }
+  .nx-btn:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+  .nav-extra:has(.nx-pop :is(.nb-dot, .badge):not([hidden])) .nx-btn::after { content: ''; position: absolute; top: 7px; right: 6px; width: 7px; height: 7px; border-radius: var(--r-pill); background: #fff; box-shadow: 0 0 0 2px #000; }
+  .nx-pop { position: absolute; top: calc(100% + 8px); left: 0; display: grid; gap: 0; width: 216px; padding: 6px; box-sizing: border-box; border: 1px solid var(--gm-line-2); border-radius: var(--r-box); background: var(--panel-solid); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--dur-rapide) var(--ease-standard), transform var(--dur-standard) var(--ease-entree), visibility 0s linear var(--dur-standard); }
+  .nx-pop.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav-extra .nx-pop a { display: flex; align-items: center; gap: 12px; width: auto; height: auto; min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); font: 600 15px var(--title); letter-spacing: 0; color: var(--ink); }
+  .nav-extra .nx-pop a:not(.nav-sub)::after { content: attr(title); }
+  .nav-extra .nx-pop a.on { color: #000; }
+  .nav-extra .nx-pop :is(.badge, .nb-dot) { position: static; order: 2; margin-left: auto; box-shadow: none; }
+}
+/* (14/12) ordinateur : les 7 onglets tous visibles dès 1241 px */
+@media (min-width: 1280px) and (max-width: 1919px) {
+  .me .p-next, .me .demo .d-l { display: none; }
+  .me .demo .d-s { display: inline; }
+  .topbar { gap: 10px; }
+  .topbar nav { gap: 0; margin-left: 0; }
+  .topbar nav a { padding: 8px 9px; letter-spacing: 0.04em; }
+  .topbar nav .badge { margin-left: 4px; }
+}
+@media (min-width: 1280px) and (max-width: 1500px) { .topbar nav a { padding: 8px 7px; letter-spacing: 0; } }
+@media (min-width: 1280px) and (max-width: 1400px) {
+  .topbar { gap: 6px; }
+  .topbar nav a { padding: 8px 6px; font-size: 12px; text-transform: none; }
+}
 
 /* ═════ SUCCÈS (téléphone) : une rangée (onglets + menu de filtre), « Encaisser » au-dessus */
 .sc-sel { display: none; }

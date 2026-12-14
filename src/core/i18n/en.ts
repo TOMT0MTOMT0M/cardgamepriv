@@ -662,7 +662,7 @@ export const en: Dict = {
   'fg.nothing': 'Nothing',
   'fg.cancelQuick': 'Cancel the quick selection',
   'fg.maxItems': '{n} different cards at most per batch: burn these, then start again for the rest.',
-  'fg.tapHint': 'Tap duplicates to put them in the fire (tap again to add another copy).',
+  'fg.tapHint': 'Tap the duplicates to burn.',
   'fg.burn': 'Burn{x}',
   'fg.none': 'No duplicates to burn for now{x}.',
   'fg.othersLocked': ' (your other duplicates are committed 🔒)',

@@ -228,7 +228,7 @@ body[data-route='jeux'] .views { pointer-events: auto; }
 .gm-fgrid .tile.burning { box-shadow: 0 0 0 2px #ff7a2a, 0 0 22px -4px #ff7a2a; }
 .gm-fgrid.flash { animation: forge-flash 0.5s ease-out; }
 @keyframes forge-flash { 30% { filter: brightness(1.8) sepia(0.6) saturate(3); } }
-.gm-ffoot { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 2px; background: linear-gradient(transparent, var(--panel-solid) 30%); }
+.gm-ffoot { position: sticky; bottom: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 2px; border-top: 1px solid var(--gm-line); background: var(--panel-solid); }
 /* (v2.1.41) « Forge → vente » : la proposition prend la place du pied de la Forge */
 .gm-ffoot.fg-sell { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 12px; border-top: 1px solid var(--gm-line); background: var(--panel-solid); }
 .fg-sell-q { font-size: 14px; line-height: 1.4; }

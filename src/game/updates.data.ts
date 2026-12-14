@@ -61,6 +61,8 @@ export const UPDATES: UpdateMonth[] = [
           '⏭️ Un bouton « Passer » pendant l’animation d’une carte 6★ que tu regardes dans ta collection.',
           '🏆 Succès : « Encaisser » est tout en haut, et un seul menu remplace les trois rangées de boutons.',
           '🧹 Sur téléphone : titres plus petits, onglets plus coupés, détail par étoile replié dans la collection, et les messages s’affichent en bas au lieu de couvrir les onglets.',
+          '💻 Tablette et téléphone couché : le menu disparaissait, il est maintenant en bas aussi. Sur ordinateur, les 7 onglets sont tous visibles ; Abonnement, Mises à jour, Tutoriel et Suggestions sont rangés dans « ⋯ » si la place manque.',
+          '🔥 Forge : la barre « Brûler » ne se mélange plus avec les cartes.',
           '🔢 La pastille des échanges reçus s’affichait sur Événement au lieu de Marché : c’est corrigé.',
         ],
       },

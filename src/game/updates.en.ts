@@ -25,6 +25,8 @@ export const UPDATES_EN: UpdateMonth[] = [
           '⏭️ A “Skip” button during the animation of a 6★ card you open from your collection.',
           '🏆 Achievements: “Collect” is at the very top, and a single menu replaces the three rows of buttons.',
           '🧹 On phones: smaller titles, no more cut-off tabs, details by star folded in the collection, and messages show at the bottom instead of covering the tabs.',
+          '💻 Tablets and phones held sideways: the menu used to vanish, it is now at the bottom there too. On computers, all 7 tabs are visible; Subscription, Updates, Tutorial and Suggestions move into “⋯” when space is short.',
+          '🔥 Forge: the “Burn” bar no longer blends into the cards.',
           '🔢 The badge for trades received was showing on Event instead of Market: fixed.',
         ],
       },
