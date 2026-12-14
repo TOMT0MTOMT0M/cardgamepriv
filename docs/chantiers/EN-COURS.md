@@ -42,6 +42,13 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps
 - [x] (01/12, Hugo : « tout est bon pour la saison 1 ») **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
 
+### Après v3.0.28 (14/12, master `289197a`)
+- [ ] Prochaine session (Hugo) : liste triée des images à refaire, 6★ d'abord
+- [ ] Au téléphone : tableau d'offres avec une vraie collection, échange complet, menu du bas (iPhone, téléphone couché) — liste dans `v3.0.28.md`
+- [ ] Verso (Clair Obscur) : attend une image de Hugo
+- **Piège** : `publier-patch.cmd` piloté par Claude → envoyer « PUBLIER » seulement quand la sortie affiche « Tape PUBLIER »
+- Vérifs à relancer : `npm run typecheck`, `npm run test:server` (464 OK au 14/12), `npm run check:i18n`
+
 ### Après v3.0.27 (06/12)
 - [ ] Au téléphone (Tom) : profil fluide avec cadre animé (Feu, Vague, Néon) + fond animé (Synthwave, Braise) ; grille des cadres de « Personnaliser » qui défile bien (42 tuiles avec ombres et lueurs)
 - [ ] Si ça rame : version légère (`light`) des cadres dans les tuiles de l'atelier (`atelier.ts`, `tile()`)
