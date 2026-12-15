@@ -11,6 +11,8 @@ export interface UpdateEntry {
   /** (v2.0.1) grosse mise à jour : mise en avant, toujours dépliée, avec un chapeau */
   featured?: boolean;
   lead?: string;
+  /** (16/12, Hugo) écran « Nouveautés » : une rangée de cartes en tête de la note (id de carte + légende), lue au moment de l'affichage */
+  showcase?: { id: string; label: string }[];
   points: string[];
 }
 export interface UpdateMonth {
@@ -35,12 +37,31 @@ export const CARDS_TOKEN = '{CARTES}';
  * (src/game/announce.ts). Changer cet identifiant à chaque nouvelle annonce qui mérite d'être montrée d'office.
  */
 // (30/11) sortie de la V3 : l'annonce « Version 3 » s'ouvre une fois chez chacun après l'écran de sortie (22 h)
-export const ANNOUNCE_ID = 'v3-0-2026-11-30';
+// (16/12) gros patch des 4 thèmes refaits : la note « La grande refonte » s'ouvre une fois chez chacun
+export const ANNOUNCE_ID = 'refonte-themes-2026-12';
 
 export const UPDATES: UpdateMonth[] = [
   {
     month: 'Décembre 2026',
     entries: [
+      {
+        date: '16 déc.', title: '🎉 La grande refonte : Jeux vidéo, Monde, Sport et Pop culture', tag: 'nouveau', featured: true,
+        lead: 'Les quatre thèmes ont été refaits : des centaines de nouvelles cartes, des albums regroupés par univers, de nouveaux titres uniques et une musique pour presque toutes les 6★. Tu gardes toutes tes cartes.',
+        showcase: [
+          { id: 'jv-final-fantasy-sephiroth', label: 'Jeux vidéo' },
+          { id: 'geo-tour-eiffel', label: 'Monde' },
+          { id: 'spt-zinedine-zidane', label: 'Sport' },
+          { id: 'pop-sangoku', label: 'Pop culture' },
+        ],
+        points: [
+          '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums par univers.',
+          '🌍 Monde : 242 nouvelles cartes, albums mieux rangés et une 6★ dans chaque album.',
+          '🏅 Sport : 71 nouvelles cartes de sports moins connus et 57 albums au lieu de 113.',
+          '🎬 Pop culture : les petits albums regroupés en gros albums par univers.',
+          '♪ Musique des 6★ : presque toutes ont maintenant leur musique quand elles tombent — hymne de la Ligue des champions pour le foot, « Parade » des JO de Paris pour les olympiques, le thème du film culte de chaque acteur, l’OST perso des héros de jeux et d’animés, des clins d’œil pour les lieux et les voitures…',
+          '📖 Le détail de chaque thème est juste en dessous.',
+        ],
+      },
       {
         date: '15 déc.', title: '🏅 Sport : 71 nouvelles cartes et des albums regroupés', tag: 'nouveau',
         points: [

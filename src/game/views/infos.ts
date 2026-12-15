@@ -1,13 +1,13 @@
 import { lang, t as tr } from '../../core/i18n';
 import '../../core/i18n/fr/game.views.infos'; // (textes de ce module, version anglaise)
 import type { Shell } from '../shell';
-import { esc, fmtN, h } from '../ui';
+import { esc, fmtN, h, thumbUrl } from '../ui';
 import { CARDS_TOKEN, UPDATES, type UpdateEntry, type UpdateMonth } from '../updates.data';
 import { PACK_CAP, PACK_REGEN_MS } from '../../core/packRegen';
 import { SHOP_PACK_PRICE, fmtCoins } from '../../core/economy';
 import { PITY_LIMIT } from '../../core/pity';
 import { GUARANTEED_WEIGHTS, SLOT_WEIGHTS } from '../../core/dropRates';
-import { BEBOU_SECRETS_LOCKED, GAME_CARD_COUNT, PUBLIC_CARD_COUNT, THEMES } from '../../core/sets/themes';
+import { BEBOU_SECRETS_LOCKED, GAME_CARD_COUNT, PUBLIC_CARD_COUNT, THEMES, catalogEntry } from '../../core/sets/themes';
 
 /**
  * Deux pages d'information (retours 06/11) :
@@ -47,6 +47,13 @@ const GROUPS: Group[] = ['big', 'cards', 'new', 'up', 'fix'];
 const CARDS_RE = /\d[\d\s\u00a0\u202f,]*(?:nouvelles? )?(?:cartes|cards|h[ée]ros|heroes|footballeurs|footballers|artistes|artists|acteurs|actors|chansons|songs|albums)|nouvelles cartes|new cards/i; // i18n-ok (titres FR et EN)
 const groupOf = (e: UpdateEntry): Group => (e.featured ? 'big' : e.tag === 'corrigé' ? 'fix' : e.tag === 'amélioré' ? 'up' : CARDS_RE.test(e.title) ? 'cards' : 'new'); // i18n-ok (valeurs de données)
 
+/** (16/12, Hugo) écran « Nouveautés » : une rangée de cartes en tête d'une grosse note (une 6★ par thème refait) */
+function showcase(e: UpdateEntry): string {
+  const l = (e.showcase ?? []).map((s) => ({ s, c: catalogEntry(s.id) })).filter((x) => x.c);
+  if (!l.length) return '';
+  return `<div class="if-show">${l.map(({ s, c }) => `<figure><img src="${esc(thumbUrl(c!))}" alt="${esc(c!.name)}" loading="lazy" decoding="async"><figcaption>${esc(s.label)}</figcaption></figure>`).join('')}</div>`;
+}
+
 export function createUpdatesView(shell: Shell): InfoView {
   const el = h('section', 'view infos');
   // (version anglaise, lot 7) notes en anglais : fichier à part (updates.en.ts), téléchargé seulement en anglais
@@ -59,6 +66,7 @@ export function createUpdatesView(shell: Shell): InfoView {
             <summary><span class="if-e-h"><span class="if-date">${esc(e.date)}</span>${e.featured ? `<span class="if-tag t-${tag}">${TAG_LABEL()[e.tag]}</span>` : ''}</span>
               <span class="if-e-t"><h3>${esc(e.title)}</h3><span class="if-e-n">${nb} ${tr('if.changeWord', { n: nb })}</span></span></summary>
             ${e.lead ? `<p class="if-lead">${esc(nbsp(e.lead.split(CARDS_TOKEN).join(fmtN(PUBLIC_CARD_COUNT))))}</p>` : ''}
+            ${showcase(e)}
             <ul class="if-points">${e.points.map((x) => point(x.split(CARDS_TOKEN).join(fmtN(PUBLIC_CARD_COUNT)))).join('')}</ul>
           </details>`;
   };

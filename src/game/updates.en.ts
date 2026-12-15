@@ -6,6 +6,24 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '16 Dec', title: '🎉 The big overhaul: Video games, World, Sport and Pop culture', tag: 'nouveau', featured: true,
+        lead: 'All four themes have been rebuilt: hundreds of new cards, albums grouped by universe, new unique titles and music for almost every 6★. You keep all your cards.',
+        showcase: [
+          { id: 'jv-final-fantasy-sephiroth', label: 'Video games' },
+          { id: 'geo-tour-eiffel', label: 'World' },
+          { id: 'spt-zinedine-zidane', label: 'Sport' },
+          { id: 'pop-sangoku', label: 'Pop culture' },
+        ],
+        points: [
+          '🎮 Video games: 857 new cards and 40 big albums by universe.',
+          '🌍 World: 242 new cards, tidier albums and one 6★ in every album.',
+          '🏅 Sport: 71 new cards from lesser-known sports and 57 albums instead of 113.',
+          '🎬 Pop culture: small albums merged into big albums by universe.',
+          '♪ 6★ music: almost all of them now play their own music when they drop — the Champions League anthem for football, “Parade” from the Paris Olympics for Olympians, each actor’s cult film theme, the character themes of game and anime heroes, nods for places and cars…',
+          '📖 Each theme is detailed just below.',
+        ],
+      },
+      {
         date: '15 Dec', title: '🏅 Sport: 71 new cards and merged albums', tag: 'nouveau',
         points: [
           '📚 Small Sport albums are merged: 113 albums become 57 (“Nordic skiing & biathlon”, “Ice sports”, “Water sports”, “Martial arts & fencing”, “Competitions & trophies”…). You keep all your cards.',

@@ -89,14 +89,14 @@ async function fichierDe(e: CatalogEntry): Promise<string> {
 }
 
 const cartes = [];
-// les 6★ et secrètes, plus toute carte ré-illustrée ou déjà notée (À revoir / À refaire montrent aussi les autres étoiles)
+// les 5★, 6★ et secrètes, plus toute carte ré-illustrée ou déjà notée (À revoir / À refaire montrent aussi les autres étoiles)
 const suivies = new Set([...Object.keys(lire(JOURNAL) ?? {}), ...Object.keys(lire(REVUES) ?? {})]);
-const file = ALL_THEMES.flatMap((t) => t.cards as CatalogEntry[]).filter((e) => e.rarity === 'mythic' || e.rarity === 'secret' || suivies.has(e.id));
+const file = ALL_THEMES.flatMap((t) => t.cards as CatalogEntry[]).filter((e) => e.rarity === 'mythic' || e.rarity === 'legendary' || e.rarity === 'secret' || suivies.has(e.id));
 for (let i = 0; i < file.length; i += 8) {
   cartes.push(...(await Promise.all(file.slice(i, i + 8).map(async (e) => {
     const c = { id: e.id, name: e.name, family: cardFamily(e.id)?.family ?? '', rarity: e.rarity, file: e.file, art: hasArt(e) ? artPath(e).split('?')[0] : '', vig: hasArt(e) ? thumbPath(e).split('?')[0] : '', bot: !!autoFixOf(e.id, e.file), w: 0, h: 0, n: 0, pb: [] as string[] };
     // Merveilles (diorama 3D) et Bébous (gabarit à eux) : jamais dans la liste
-    if (isWonderId(e.id) || e.rarity !== 'mythic') return c;
+    if (isWonderId(e.id) || (e.rarity !== 'mythic' && e.rarity !== 'legendary')) return c; // (16/12) 5★ aussi : onglet « 5★ tirées »
     if (!c.art) { c.pb.push('sans'); return c; }
     const f = await fichierDe(e);
     if (!f) { c.pb.push('absente'); return c; }

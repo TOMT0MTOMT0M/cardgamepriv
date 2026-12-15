@@ -387,6 +387,7 @@
     <div class="sous">
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
+      <button data-sous="cinq" aria-pressed="false">🌟 5★ tirées <span class="cpt" id="c-cinq" title="5★ déjà sorties pas en full art"></span></button>
       <button data-sous="revoir" aria-pressed="false">🖼 À revoir <span class="cpt" id="c-revoir"></span></button>
       <button data-sous="refaire" aria-pressed="false">🎨 Design à refaire <span class="cpt" id="c-refaire"></span></button>
       <button data-sous="regler" aria-pressed="false">🛠 6★ à régler <span class="cpt" id="c-regler"></span></button>
@@ -428,6 +429,18 @@
         <p class="sourd" style="margin:10px 0 0">Toutes les 6★ déjà sorties, une fois chacune. « Design OK » : elle ne revient plus. « À refaire » : elle passe dans l'onglet Design à refaire.</p>
       </div>
       <div id="l-drops"><div class="vide">Lecture de la base des joueurs…</div></div>
+    </div>
+
+    <div class="apage" id="a-cinq">
+      <div class="bloc">
+        <div class="filtres">
+          <input class="champ" id="q-cinq" type="search" placeholder="Chercher une carte ou une famille" aria-label="Chercher une carte ou une famille">
+          <span class="filtres" id="f-cinq"></span>
+          <span class="sourd" id="n-cinq" style="margin-left:auto"></span>
+        </div>
+        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image.</p>
+      </div>
+      <div id="l-cinq"><div class="vide">Analyse des images…</div></div>
     </div>
 
     <div class="apage" id="a-revoir">
@@ -872,10 +885,10 @@ function jourDe(t) {
 //   Design à refaire : avis « à refaire » · 6★ à régler : sans image, pas plein écran, floue, à refaire
 // Une nouvelle image posée range la carte dans « prêtes à partir » ; « 🚀 Mettre en ligne » l'envoie et la note Design OK.
 const PB = { sans: 'sans image', absente: 'image introuvable', cadre: 'pas full art', flou: 'floue', refaire: 'à refaire' };
-const ONGLETS_AT = ['drops', 'revoir', 'refaire', 'regler'];
+const ONGLETS_AT = ['drops', 'cinq', 'revoir', 'refaire', 'regler'];
 const PAS = 120;
 let atelier = null; // { at, cartes, par } — par : id → carte
-let filtreAt = { drops: 'tous', regler: 'tous' };
+let filtreAt = { drops: 'tous', cinq: 'cadre', regler: 'tous' };
 const limite = {};
 let lectureAt = '';
 async function lireAtelier() {
@@ -924,6 +937,17 @@ function rendreAtelier() {
     for (const c of l) { const d = dernier.get(c.id), k = d ? jourDe(d.at) : 'Avant'; if (!jours.has(k)) jours.set(k, []); jours.get(k).push(tuile(c, d ? `${esc(d.player)} · ${heure(d.at)} · n° ${d.mint}` : `${esc(c.family)} · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}`, d?.isNew ? '<span class="badge neuf">1re sortie</span>' : '', d?.shot)); }
     return [...jours].map(([j, t]) => `<div class="djour"><h2>${esc(j)}</h2>${grille(t)}</div>`).join('');
   }, 'Rien à juger ici.');
+
+  // (16/12, Hugo) 5★ tirées : toutes les 5★ déjà sorties ; « pas full art » gardées en mémoire (compteur) jusqu'au Design OK
+  const cinq = libres.filter((c) => c.stars === 5 && c.tirees);
+  const cinqCadre = cinq.filter((c) => c.s !== 'ok' && c.pb.includes('cadre'));
+  $('c-cinq').textContent = cinqCadre.length || '';
+  const choixC = [['cadre', 'Pas full art', cinqCadre], ['avis', 'Sans avis', cinq.filter((c) => !c.s)], ['tous', 'Toutes', cinq], ['ok', 'Design OK', cinq.filter((c) => c.s === 'ok')]];
+  poser('f-cinq', choixC.map(([k, t, l]) => `<button class="bouton${filtreAt.cinq === k ? ' actif' : ''}" data-filtre-at="cinq:${k}">${t} <span class="sourd">${l.length}</span></button>`).join(''));
+  const vuesC = (choixC.find((x) => x[0] === filtreAt.cinq) || choixC[0])[2].filter((c) => cherche('cinq', texte(c))).sort((a, b) => b.tirees - a.tirees || a.name.localeCompare(b.name));
+  $('n-cinq').textContent = `${vuesC.length} carte${vuesC.length > 1 ? 's' : ''}`;
+  if (!admin.sorties?.pret && !cinq.length) poser('l-cinq', '<div class="vide">Lecture de la base des joueurs…</div>');
+  else poserListe('cinq', vuesC, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}`))), 'Rien ici.');
 
   const revoir = libres.filter((c) => !c.s && c.refaite > Date.now() - 7 * 86400000).sort((a, b) => b.stars - a.stars || b.refaite - a.refaite);
   $('c-revoir').textContent = revoir.length || '';

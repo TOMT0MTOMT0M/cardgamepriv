@@ -413,7 +413,7 @@ function retenirApercu(carte, url) {
 }
 // ---------- (14/12, Hugo) atelier des 6★ ----------
 const CACHE_ATELIER = join(racine, '.cache', 'atelier-6etoiles.json');
-const CACHE_SORTIES = join(racine, '.cache', 'atelier-sorties.json');
+const CACHE_SORTIES = join(racine, '.cache', 'atelier-sorties-5-6.json'); // (16/12) + les 5★
 const SORTIES_MS = 12 * 3600000;
 const lancer = (args, timeout) => new Promise((ok, ko) => {
   execFile(process.execPath, args, { cwd: racine, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 << 20 }, (err, sortie, serr) =>
@@ -428,7 +428,7 @@ async function lireAtelier() {
   return lireJson(CACHE_ATELIER);
 }
 const requete = async (q) => { const s = await lancer([convexBin, 'run', '--inline-query', q], 90000); return JSON.parse(s.slice(s.search(/[[{]/))); };
-/** toutes les 6★ et secrètes déjà sorties (compteur d'exemplaires) : ≈ 4 Mo lus, donc gardé 12 h ; plus récent = `drops` */
+/** toutes les 5★, 6★ et secrètes déjà sorties (compteur d'exemplaires) : ≈ 4 Mo lus, donc gardé 12 h ; plus récent = `drops` */
 async function lireSorties() {
   const garde = lireJson(CACHE_SORTIES);
   if (garde && Date.now() - garde.at < SORTIES_MS) return garde;
@@ -436,7 +436,7 @@ async function lireSorties() {
   let apres = '';
   for (let tour = 0; tour < 20; tour++) {
     const r = await requete(`const a = await ctx.db.query('cardMints').withIndex('by_card_rarity', (q) => q.gt('cardId', ${JSON.stringify(apres)})).take(15000);
-return { fin: a.length < 15000 ? '' : a[a.length - 1].cardId, l: a.filter((x) => x.rarity === 'mythic' || x.rarity === 'secret').map((x) => [x.cardId, x.lastMintNumber]) };`);
+return { fin: a.length < 15000 ? '' : a[a.length - 1].cardId, l: a.filter((x) => x.rarity === 'mythic' || x.rarity === 'secret' || x.rarity === 'legendary').map((x) => [x.cardId, x.lastMintNumber]) };`);
     for (const [id, n] of r.l) cartes[id] = n;
     if (!r.fin) break;
     apres = r.fin;
