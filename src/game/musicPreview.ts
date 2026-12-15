@@ -37,8 +37,10 @@ async function previewOf(cardId: string): Promise<MusicPreview | null> {
   if (cardId.startsWith('lol-')) return t.screen.lol ?? null;
   const e = catalogEntry(cardId);
   const g = e && subthemeById(e.subthemeId)?.group?.id;
-  if (g === 'anime') return t.anime[e!.subthemeId] ?? null;
-  if (g === 'dessins') return (lang() === 'en' ? t.cartoonEn[e!.subthemeId] : undefined) ?? t.cartoon[e!.subthemeId] ?? null;
+  // (15/12) gros albums Pop : la licence (Fate, Akira…) garde son opening — clé = licence, sinon l'album
+  const key = e?.licence ?? e?.subthemeId ?? '';
+  if (g === 'anime') return t.anime[key] ?? null;
+  if (g === 'dessins') return (lang() === 'en' ? t.cartoonEn[key] : undefined) ?? t.cartoon[key] ?? null;
   if (g === 'series' || g === 'films' || g === 'tele' || g === 'jeux-video') return t.screen[e!.licence ?? e!.subthemeId] ?? null;
   return null;
 }
