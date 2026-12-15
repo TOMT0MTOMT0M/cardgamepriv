@@ -114,7 +114,8 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 
 ### Après v3.0.25 (06/12)
 - [ ] Au téléphone : Tanjiro / Bakugo / Écaflip / Cyril Jonard (petites images), Alice et Ninja (recadrées) ; musiques Rengoku, Giorno, Mario, GTA VI ; « Tanjiro Kamado » sur la fiche
-- [ ] Musiques pas trouvées (Akaza / Doma / Kokushibo, Yami Yugi, génériques FR…) et 96 acteurs 6★ : à trancher par Hugo — liste dans `v3.0.25.md`
+- [ ] Musiques pas trouvées (Akaza / Doma / Kokushibo, Yami Yugi, génériques FR…) — liste dans `v3.0.25.md`
+- [x] (15/12, Hugo a validé `donnees/generiques/propositions-musiques-6etoiles-15-12.xlsx`) musiques des 6★ : 959 → 426 sans musique (dont 58 Pokémon et 5 Berserk qui ont leur scène). Familles par sous-thème (`family` dans `previews-curated.json` → `FAMILY_THEMES`) : foot → hymne Ligue des champions, olympiques / paralympiques / handball / volley / judo → « Parade », hiver → « Bugler's Dream », basket, rugby, F1, boxe, MMA, baseball, foot US, hockey, LoL, Valorant ; par carte : 80 acteurs, 47 lieux / voitures / animaux / nourriture, hymnes des Worlds par joueur, OST de persos JV / animés. Pas trouvés : thème CS2, génériques FR (Caméra café, Bref, Navarro…), Monster. À mettre dans la note du gros patch.
 - Vérifs à relancer : `npm run typecheck`, `npm run test:server` (458 OK au 06/12), `npm run check:i18n`
 
 ### Après v3.0.24 (06/12)

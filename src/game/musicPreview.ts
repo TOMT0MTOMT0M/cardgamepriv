@@ -14,12 +14,12 @@ import type { ViewerScene } from './scenes/viewer';
  * suivante ou à la fermeture ; (15/11) tant qu'on reste sur la carte, il tourne en boucle. Rien à précharger : la table (≈ 200 cartes) arrive à la 1re 6★.
  * Muet si le volume du jeu est à 0 ; suit le volume général.
  */
-type Tables = { cards: Record<string, MusicPreview>; anime: Record<string, MusicPreview>; cartoon: Record<string, MusicPreview>; cartoonEn: Record<string, MusicPreview>; screen: Record<string, MusicPreview>; ambience: Record<string, MusicPreview> };
+type Tables = { cards: Record<string, MusicPreview>; anime: Record<string, MusicPreview>; cartoon: Record<string, MusicPreview>; cartoonEn: Record<string, MusicPreview>; screen: Record<string, MusicPreview>; ambience: Record<string, MusicPreview>; family: Record<string, MusicPreview> };
 let table: Promise<Tables> | null = null;
 const load = () =>
   (table ??= import('./musicPreviews.data')
-    .then((m) => ({ cards: m.MUSIC_PREVIEWS, anime: m.ANIME_OPENINGS, cartoon: m.CARTOON_THEMES, cartoonEn: m.CARTOON_THEMES_EN, screen: m.SCREEN_THEMES, ambience: m.AMBIENCE_PREVIEWS }))
-    .catch(() => ({ cards: {}, anime: {}, cartoon: {}, cartoonEn: {}, screen: {}, ambience: {} }) as Tables));
+    .then((m) => ({ cards: m.MUSIC_PREVIEWS, anime: m.ANIME_OPENINGS, cartoon: m.CARTOON_THEMES, cartoonEn: m.CARTOON_THEMES_EN, screen: m.SCREEN_THEMES, ambience: m.AMBIENCE_PREVIEWS, family: m.FAMILY_THEMES }))
+    .catch(() => ({ cards: {}, anime: {}, cartoon: {}, cartoonEn: {}, screen: {}, ambience: {}, family: {} }) as Tables));
 
 /**
  * (retours Hugo 10/11) Extrait d'une carte : le sien (cartes Musique), sinon — 6★ d'un ANIMÉ — l'opening de son animé,
@@ -39,10 +39,12 @@ async function previewOf(cardId: string): Promise<MusicPreview | null> {
   const g = e && subthemeById(e.subthemeId)?.group?.id;
   // (15/12) gros albums Pop : la licence (Fate, Akira…) garde son opening — clé = licence, sinon l'album
   const key = e?.licence ?? e?.subthemeId ?? '';
-  if (g === 'anime') return t.anime[key] ?? null;
-  if (g === 'dessins') return (lang() === 'en' ? t.cartoonEn[key] : undefined) ?? t.cartoon[key] ?? null;
-  if (g === 'series' || g === 'films' || g === 'tele' || g === 'jeux-video') return t.screen[e!.licence ?? e!.subthemeId] ?? null;
-  return null;
+  let p: MusicPreview | undefined;
+  if (g === 'anime') p = t.anime[key];
+  else if (g === 'dessins') p = (lang() === 'en' ? t.cartoonEn[key] : undefined) ?? t.cartoon[key];
+  else if (g === 'series' || g === 'films' || g === 'tele' || g === 'jeux-video') p = t.screen[key];
+  // (15/12, Hugo) sinon la musique de sa FAMILLE (foot → hymne de la Ligue des champions, olympiques → « Parade », CS / Valorant…)
+  return p ?? (e ? t.family[e.subthemeId] : undefined) ?? null;
 }
 
 /**

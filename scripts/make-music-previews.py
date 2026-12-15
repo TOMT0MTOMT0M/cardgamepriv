@@ -81,6 +81,11 @@ amb = fixed('ambience', [(k.split(':', 1)[1], named('ambience', k.split(':', 1)[
 out += ['};', '', '/** musique d’une ambiance d’ouverture (eclipse : Berserk 5★ / 6★ — game/eclipse.ts), par nom d’ambiance */',
         'export const AMBIENCE_PREVIEWS: Record<string, MusicPreview> = {']
 out += [entry(k, v) for k, v in amb]
+family = hand('family')
+out += ['};', '', '/** (15/12, Hugo) musique d’une FAMILLE de 6★, par sous-thème (foot → hymne de la Ligue des champions, olympiques → « Parade »…) :',
+        ' * jouée quand la carte n’a rien de plus précis (sa musique, l’opening, le générique) */',
+        'export const FAMILY_THEMES: Record<string, MusicPreview> = {']
+out += [entry(k, v) for k, v in family]
 out += ['};', '']
 open(os.path.join(ROOT, 'src', 'game', 'musicPreviews.data.ts'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
-print('cartes', len(cards), '· animés', len(anime), '· dessins animés', len(cartoon), '(+', len(cartoon_en), 'en anglais)', '· séries / films', len(screen), '· ambiances', len(amb))
+print('cartes', len(cards), '· animés', len(anime), '· dessins animés', len(cartoon), '(+', len(cartoon_en), 'en anglais)', '· séries / films', len(screen), '· ambiances', len(amb), '· familles', len(family))
