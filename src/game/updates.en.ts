@@ -6,6 +6,17 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '15 Dec', title: '🎮 Video games: 857 new cards and 40 big albums', tag: 'nouveau', featured: true,
+        lead: 'Video games go from 182 small albums to 40 big albums, with 857 new cards and one unique title per album.',
+        points: [
+          '🆕 857 new cards, all full art: Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Marvel Rivals, GTA VI, Detroit, Hollow Knight, Stardew Valley, Balatro… plus more characters for Zelda, Final Fantasy, Elden Ring, Minecraft and Monster Hunter. In Pop Culture: Winx, Snow White, Inside Out, Billy & Buddy, Kid Paddle…',
+          '📚 The 182 small video game albums become 40 big albums by universe (“GTA, Red Dead & Mafia”, “Dark Souls & Elden Ring”…). You keep all your cards. The game’s name is still printed large on every card.',
+          '✅ A small album you had already finished still counts in your completed albums. Your wishes and searches on an old album still work.',
+          '🏆 35 new unique titles: the first player to finish a big album at 100% wins its title forever (“Triforce Bearer”, “King of Vice City”, “Trailblazer of the Astral”…).',
+          '🖼️ If you had picked the cover of an old small album, pick it again on the big album.',
+        ],
+      },
+      {
         date: '14 Dec', title: '🖼️ Card images fixed faster', tag: 'amélioré',
         points: ['🖼️ When we replace a blurry or broken image, it now shows up in the game right away, without waiting for an update. Keep reporting them with 🖼.'],
       },

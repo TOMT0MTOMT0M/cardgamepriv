@@ -42,6 +42,17 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '15 déc.', title: '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums', tag: 'nouveau', featured: true,
+        lead: 'Les jeux vidéo passent de 182 petits albums à 40 gros albums, avec 857 nouvelles cartes et un titre unique par album.',
+        points: [
+          '🆕 857 nouvelles cartes, toutes en plein écran : Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Marvel Rivals, GTA VI, Detroit, Hollow Knight, Stardew Valley, Balatro… et des personnages en plus pour Zelda, Final Fantasy, Elden Ring, Minecraft ou Monster Hunter. Côté Pop Culture : Winx, Blanche-Neige, Vice-Versa, Boule & Bill, Kid Paddle…',
+          '📚 Les 182 petits albums de jeux vidéo deviennent 40 gros albums par univers (« GTA, Red Dead & Mafia », « Dark Souls & Elden Ring »…). Tu gardes toutes tes cartes. Le nom du jeu reste écrit en grand sur chaque carte.',
+          '✅ Un petit album que tu avais déjà fini compte toujours dans tes albums complétés. Tes envies et tes recherches sur un ancien album marchent toujours.',
+          '🏆 35 nouveaux titres uniques : le premier joueur à finir un gros album à 100 % gagne son titre pour toujours (« Porteur de la Triforce », « Roi de Vice City », « Pionnier de l’Astral »…).',
+          '🖼️ Si tu avais choisi la couverture d’un ancien petit album, choisis-la de nouveau sur le gros album.',
+        ],
+      },
+      {
         date: '14 déc.', title: '🖼️ Images des cartes corrigées plus vite', tag: 'amélioré',
         points: ['🖼️ Une image floue ou ratée que nous remplaçons arrive maintenant tout de suite dans le jeu, sans attendre une mise à jour. Continue à les signaler avec 🖼.'],
       },

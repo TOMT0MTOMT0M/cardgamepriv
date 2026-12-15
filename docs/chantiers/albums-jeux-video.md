@@ -14,6 +14,13 @@ Demande de Hugo : peu d'albums, gros, chacun assez fourni pour porter un **titre
 - Noms et étoiles des idées : proposés par Claude, pas tous vérifiés sur les wikis.
 - Sites qui refusent le robot (Minecraft, Monster Hunter, Stardew, Diablo, Borderlands…) : images à la main.
 
+## Mise en catalogue (15/12)
+- 857 cartes (781 jv, 76 pop) ajoutées en fin de feuille « Cartes » de `donnees/base/Etoiles-8.xlsx` (sauvegarde : `sauvegardes/Etoiles-8-avant-cartes-a-creer-15-12.xlsx`), étoile = `decisions.s` sinon `cartes.s`.
+- 61 licences nouvelles dans `NEW_SUBS` de `scripts/make-etoiles.py` (59 jv dont Honkai: Star Rail, Zenless, Wuthering, Marvel Rivals ; + Boule & Bill, Kid Paddle).
+- Images : `public/art/jv/<id sans jv->.jpg`, `public/art/pop/<id sans pop->.jpg` (≤ 1536×2144), déclarées dans `scripts/data/etoiles-images.json` ; miniatures par `make-thumbs.mjs`. Envoyées sur R2 par `mettre-en-ligne-v2.cmd`.
+- Noms anglais : `scripts/data/en/manuel-cartes-14.json`. **Piège** : `make-catalogue-en.py build` sur ce PC efface des traductions anciennes (Summoners War, Ghibli, monde, sport) : seules les clés nouvelles ont été gardées, le reste remis comme avant.
+- 35 titres uniques ouverts (`uniqueTitles.ts` + `ut.<id>`). Badges d'albums pour ces titres : à créer.
+
 ## Technique (fait)
 - Source du rangement : `src/core/sets/albumsJeux.ts`, tenu à la main (album → licences + cartes isolées). La base Etoiles ne change pas : elle range chaque carte dans sa LICENCE, `applyAlbums` (`themesCore.ts`) la verse dans l'album. Une carte créée dans une licence listée rejoint l'album seule ; les licences à venir (Marvel Rivals, Zenless…) y sont déjà. Honkai: Star Rail = album à elle seule, il suffit de créer la licence (`NEW_SUBS`, `make-etoiles.py`).
 - La carte porte `licence` (« jv-kirby ») et `subthemeId` (« jv-album-nintendo »). `licenceOf(e)` = nom imprimé en grand, musique, indices 6★, réparateur ; album en bas (raccourci au-delà de 34 lettres). Images peintes : `bebou-cartes-v19`.
