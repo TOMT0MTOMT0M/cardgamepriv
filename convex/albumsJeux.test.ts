@@ -67,3 +67,21 @@ describe('gros albums « Jeux vidéo » (14/12)', () => {
     for (const t of UNIQUE_TITLES) expect(uniqueTitleSet(t)?.cards.length, t.id).toBeGreaterThan(0);
   });
 });
+
+describe('gros albums « Pop Culture » (15/12)', () => {
+  it('table propre, chaque licence dans son album, numéros 1..N, licence imprimée sur la carte', async () => {
+    const { ALBUMS_POP } = await import('../src/core/sets/albumsPop');
+    const uniq = (a: readonly string[]) => expect(new Set(a).size).toBe(a.length);
+    uniq([...ALBUMS_JEUX, ...ALBUMS_POP].map((a) => a.id));
+    uniq(ALBUMS_POP.flatMap((a) => a.licences));
+    for (const a of ALBUMS_POP) {
+      const st = subthemeById(a.id)!;
+      expect(st, a.id).toBeTruthy();
+      expect(st.themeId).toBe('pop');
+      expect(st.cards.map((c) => c.num).sort((x, y) => x - y), a.id).toEqual(st.cards.map((_, i) => i + 1));
+      for (const l of a.licences) expect(LICENCES.some((x) => x.id === l), l).toBe(true);
+    }
+    const shrek = LICENCES.find((l) => l.id === 'shrek')!.cards[0];
+    expect(cardFamily(shrek.id).family).toBe('Shrek');
+  });
+});

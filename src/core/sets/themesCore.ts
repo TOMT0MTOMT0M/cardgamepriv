@@ -582,7 +582,7 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
 }
 
 /**
- * (14/12, Hugo) GROS ALBUMS « JEUX VIDÉO » (albumsJeux.ts) : après la couche Etoiles, chaque licence listée verse ses cartes
+ * (14/12, Hugo) GROS ALBUMS « JEUX VIDÉO » (albumsJeux.ts), (15/12) et « POP CULTURE » (albumsPop.ts) : après la couche Etoiles, chaque licence listée verse ses cartes
  * dans son album (placé là où était sa première licence), renumérotées licence par licence ; graine du rendu gardée.
  */
 function applyAlbums(subs: SubTheme[], albums: (typeof BigSets)['ALBUMS_JEUX']): SubTheme[] {
@@ -635,7 +635,7 @@ export function installCatalog(big: typeof BigSets, opts: InstallOptions = {}): 
   // (v2.1.46) les étoiles de la base valent aussi pour le NOYAU (Pokémon, Valorant, LoL, CS) : applyEtoiles ne voit que les gros sets
   if (!opts.noEtoiles) applyCuration(new Set(), new Map(Object.entries(big.ETOILES_RERATE)));
   const bigs = bigSubthemes(big, { purge, rerate });
-  for (const s of opts.noEtoiles ? bigs : applyAlbums(applyEtoiles(bigs, big), big.ALBUMS_JEUX)) SUBTHEMES.push(s);
+  for (const s of opts.noEtoiles ? bigs : applyAlbums(applyEtoiles(bigs, big), [...big.ALBUMS_JEUX, ...big.ALBUMS_POP])) SUBTHEMES.push(s);
   for (const t of THEMES) {
     const subs = subsOf(t.id);
     t.subthemes.length = 0;

@@ -254,5 +254,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (15/12) 242 nouvelles cartes Monde, albums Monde regroupés : idem
   // (15/12) albums Sport regroupés : idem
   // (15/12) 71 cartes Sport de niche : idem
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"29ad4d62ab0c5c1a"`);
+  // (15/12) gros albums Pop Culture (numéros recomptés par album) : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"a09dcacbc9f1b7a5"`);
 });
