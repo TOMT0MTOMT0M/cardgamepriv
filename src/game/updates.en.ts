@@ -6,6 +6,16 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '15 Dec', title: '🌍 World: 242 new cards and tidier albums', tag: 'nouveau',
+        points: [
+          '🆕 242 new cards: two albums, Space and Trees & flowers (new “Nature & space” group), a Dogs & cats album, plus more islands, cities, transport and theme parks.',
+          '📚 Albums merged: islands go into “Seas, islands & lakes”, cities outside Europe into “World cities”, Monster and Red Bull into Drinks, Cheeses and Fruits & vegetables into “Market & local produce”, chefs into “French dishes & chefs”. You keep all your cards.',
+          '🧹 2,163 filler cards removed (small towns, districts, obscure species): every removed card is refunded at the Forge price.',
+          '⭐ Stars reviewed for Mammals and Sea life, and one 6★ in every World album.',
+          '🏆 12 new unique titles: one per big album (“European Citizen”, “Great Traveller”…), one per group (“Noah’s Ark”, “Around the World”…), “Master of the World” for the whole World theme and “Gaming Legend” for the whole Video games theme.',
+        ],
+      },
+      {
         date: '15 Dec', title: '🎮 Video games: 857 new cards and 40 big albums', tag: 'nouveau', featured: true,
         lead: 'Video games go from 182 small albums to 40 big albums, with 857 new cards and one unique title per album.',
         points: [

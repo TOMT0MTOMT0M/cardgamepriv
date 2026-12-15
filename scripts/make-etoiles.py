@@ -49,7 +49,7 @@ NEW_SUBS = {
     'jv-wakfu': ('Wakfu', 'WAK', 'jeux-video', 'Wakfu'),
     'parasite-film': ('Parasite (film)', 'PAF', 'films', 'Parasite (film)'),
     # (lot 7) le groupe doit exister dans le thème : Fruits & légumes avec la nourriture, Transports avec les voitures
-    'fruits-legumes': ('Fruits & légumes', 'FLG', 'nourriture', 'Fruits & vegetables'),
+    # 'fruits-legumes' (Fruits & légumes) : réuni aux Fromages dans « Marché & terroir » le 15/12
     'transports': ('Transports', 'TRN', 'voitures', 'Transport'),
     # (v2.1.62) futures cartes : nouveaux albums
     'jv-bloodborne': ('Bloodborne', 'BDB', 'jeux-video', 'Bloodborne'),
@@ -158,11 +158,16 @@ NEW_SUBS = {
     'boule-et-bill': ('Boule & Bill', 'BOU', 'dessins', 'Billy & Buddy'),
     'kid-paddle': ('Kid Paddle', 'KI1', 'dessins', 'Kid Paddle'),
     # (15/12, Hugo) tri du thème Monde : albums réunis ou nouveaux (les albums à titre unique gardent leur id)
-    'iles': ('Îles', 'ILE', 'lieux', 'Islands'),
-    'villes-des-ameriques': ('Villes des Amériques', 'AMR', 'lieux', 'Cities of the Americas'),
-    'villes-asie-afrique-oceanie': ('Villes d’Asie, d’Afrique & d’Océanie', 'AFO', 'lieux', 'Cities of Asia, Africa & Oceania'),
+    # (15/12, Hugo) regroupés ensuite : Îles → Mers, îles & lacs ; villes hors Europe → Villes du monde ; boissons
+    # énergisantes → Boissons ; Fromages + Fruits & légumes → Marché & terroir ; Chefs → Plats français & chefs
+    'villes-du-monde': ('Villes du monde', 'VDM', 'lieux', 'World cities'),
     'chiens-chats': ('Chiens & chats', 'CHT', 'animaux', 'Dogs & cats'),
-    'boissons-energisantes': ('Boissons énergisantes', 'ENR', 'nourriture', 'Energy drinks'),
+    'marche-terroir': ('Marché & terroir', 'MTR', 'nourriture', 'Market & local produce'),
+    'espace': ('Espace', 'ESA', 'nature', 'Space'),
+    'arbres-fleurs': ('Arbres & fleurs', 'ABF', 'nature', 'Trees & flowers'),
+    # album existant : nouveau libellé seulement (même id, même titre unique)
+    'mers-fleuves-lacs': ('Mers, îles & lacs', 'MFL', 'lieux', 'Seas, islands & lakes'),
+    'plats-francais': ('Plats français & chefs', 'PFR', 'nourriture', 'French dishes & chefs'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {
@@ -256,7 +261,8 @@ MANUAL_REMAP = {
 }
 
 # (01/12) déjà remboursée (REFUND_30_11, convex/purgedCards.ts) : reste retirée sans transfert, même si sa jumelle a baissé
-NO_REMAP = {'spt-yuliya-yefimova',
+NO_REMAP = {'spt-yuliya-yefimova', 'geo-valence', 'zoo-marguerite',  # (15/12) Valence du Venezuela ≠ Valence (Espagne), Marguerite (poisson) ≠ fleur
+   
             # (15/12) tri Monde : même nom qu'une carte d'un autre thème (ville de Salé ≠ « Salé » de la Pop…) : remboursées
             'geo-sale', 'geo-samara', 'zoo-ablette', 'zoo-sanglier'}
 # (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
@@ -359,7 +365,8 @@ def main():
     order = [s['id'] for s in raw['subs']]
     new_subs = []
     for sid, (label, code, group, en) in NEW_SUBS.items():
-        if sid in subs:
+        if sid in subs:  # (15/12) album existant : nouveau libellé (appliqué par applyEtoiles, code inchangé)
+            new_subs.append((subs[sid]['theme'], sid, label, subs[sid].get('code', code), group, '', en))
             continue
         th = next(B[k][2] for k in B if B[k][3] == sid)
         if origin[sid]:

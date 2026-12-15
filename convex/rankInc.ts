@@ -275,7 +275,8 @@ function raceSlots() {
     const [kind, id] = [ut.setId.slice(0, cut), ut.setId.slice(cut + 1)];
     const subs: number[] = [];
     SUBTHEMES.forEach((st, i) => {
-      if ((kind === 'sub' && st.id === id) || (kind === 'grp' && st.group?.id === id)) subs.push(i);
+      // (15/12) `theme:` = tout le thème (Légende du Gaming, Maître du Monde)
+      if ((kind === 'sub' && st.id === id) || (kind === 'grp' && st.group?.id === id) || (kind === 'theme' && st.themeId === id)) subs.push(i);
     });
     const total = subs.reduce((a, i) => a + size[i], 0);
     if (total > 0) out.set(ut.id, { subs, total });

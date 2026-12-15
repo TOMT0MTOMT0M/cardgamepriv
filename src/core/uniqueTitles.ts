@@ -145,6 +145,18 @@ export const UNIQUE_TITLES: readonly UniqueTitle[] = [
   { id: 'conteur-dhistoires', setId: 'sub:jv-album-histoire', label: 'Conteur d’histoires', tint: '#f0c8d8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
   // (15/12) thème Jeux vidéo entier : le titre le plus rare du gaming
   { id: 'legende-du-gaming', setId: 'theme:gaming', label: 'Légende du Gaming', tint: '#ffd86b' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  // (15/12) Monde : albums regroupés, groupes entiers et thème entier
+  { id: 'citoyen-d-europe', setId: 'sub:villes-d-europe', label: 'Citoyen d’Europe', tint: '#9fc4ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'grand-voyageur', setId: 'sub:villes-du-monde', label: 'Grand Voyageur', tint: '#ffcf8a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'ami-des-betes', setId: 'sub:chiens-chats', label: 'Ami des Bêtes', tint: '#f2c9a0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'barman-legendaire', setId: 'sub:boissons', label: 'Barman Légendaire', tint: '#9ff0e0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-du-marche', setId: 'sub:marche-terroir', label: 'Roi du Marché', tint: '#d8e89a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'explorateur', setId: 'grp:nature', label: 'Explorateur', tint: '#b8a8ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'arche-de-noe', setId: 'grp:animaux', label: 'Arche de Noé', tint: '#c8b08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'chef-etoile', setId: 'grp:nourriture', label: 'Chef Étoilé', tint: '#ffd0b0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'pilote-de-legende', setId: 'grp:voitures', label: 'Pilote de Légende', tint: '#ff9f9f' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'tour-du-monde', setId: 'grp:lieux', label: 'Tour du Monde', tint: '#a8e0ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'maitre-du-monde', setId: 'theme:monde', label: 'Maître du Monde', tint: '#ffe08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
 ];
 
 export const uniqueTitle = (id: string) => UNIQUE_TITLES.find((t) => t.id === id);

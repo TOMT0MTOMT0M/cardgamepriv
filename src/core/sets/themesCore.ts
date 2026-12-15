@@ -495,7 +495,9 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   etoilesSubEn = new Map(ETOILES_SUBS.map((d) => [d[1], d[6]]));
   const byId = new Map(subs.map((s) => [s.id, s]));
   for (const [themeId, id, label, code, group, at] of ETOILES_SUBS) {
-    if (byId.has(id)) continue;
+    const have = byId.get(id);
+    // (15/12) album déjà là (Mers, îles & lacs ; Plats français & chefs) : nouveau libellé seulement, id et titre gardés
+    if (have) { have.label = label; continue; }
     // (30/11) groupe « Télé » de la Pop : absent de popculture.ts, créé ici avec son premier album
     // (15/12) idem « Nature & espace » du World (Espace, Arbres & fleurs)
     const own = subs.find((x) => x.themeId === themeId && x.group?.id === group);

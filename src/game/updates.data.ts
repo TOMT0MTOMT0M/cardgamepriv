@@ -42,6 +42,16 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '15 déc.', title: '🌍 Monde : 242 nouvelles cartes et des albums mieux rangés', tag: 'nouveau',
+        points: [
+          '🆕 242 nouvelles cartes : deux albums Espace et Arbres & fleurs (nouveau groupe « Nature & espace »), un album Chiens & chats, et des îles, villes, transports et parcs en plus.',
+          '📚 Albums regroupés : les îles dans « Mers, îles & lacs », les villes hors d’Europe dans « Villes du monde », Monster et Red Bull dans Boissons, Fromages et Fruits & légumes dans « Marché & terroir », les chefs dans « Plats français & chefs ». Tu gardes toutes tes cartes.',
+          '🧹 2 163 cartes bouche-trou retirées (petites villes, quartiers, espèces inconnues) : chaque carte retirée t’est remboursée au prix de la Forge.',
+          '⭐ Étoiles revues pour les Mammifères et la Vie marine, et une 6★ dans chaque album du Monde.',
+          '🏆 12 nouveaux titres uniques : un par grand album (« Citoyen d’Europe », « Grand Voyageur »…), un par groupe (« Arche de Noé », « Tour du Monde »…), « Maître du Monde » pour tout le thème Monde et « Légende du Gaming » pour tout le thème Jeux vidéo.',
+        ],
+      },
+      {
         date: '15 déc.', title: '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums', tag: 'nouveau', featured: true,
         lead: 'Les jeux vidéo passent de 182 petits albums à 40 gros albums, avec 857 nouvelles cartes et un titre unique par album.',
         points: [

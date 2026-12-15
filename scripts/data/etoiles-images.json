@@ -14348,5 +14348,1215 @@
 "file": "monster-hunter-pukei-pukei.jpg",
 "art": "c",
 "src": "https://c.wallhere.com/photos/03/e6/Monster_Hunter_Monster_Hunter_World_Monster_Hunter_World_Iceborne_Coral_Pukei_Pukei_longsword-1943861.jpg!d"
+},
+"esp-soleil": {
+"file": "esp-soleil.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/63/FilamentEruptSun.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-lune": {
+"file": "esp-lune.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/15/c9/Moon_space_artwork_digital_art_stars_Just_Visions_calm-2254132.jpg!d"
+},
+"esp-terre": {
+"file": "esp-terre.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/1280px-The_Blue_Marble_%28remastered%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-mars": {
+"file": "esp-mars.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mars_Valles_Marineris_EDIT.jpg/1280px-Mars_Valles_Marineris_EDIT.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-saturne": {
+"file": "esp-saturne.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/1280px-Saturn_during_Equinox.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-jupiter": {
+"file": "esp-jupiter.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Hubble%E2%80%99s_observation_of_Jupiter_in_2021_%2851688147562%29.jpg/1280px-Hubble%E2%80%99s_observation_of_Jupiter_in_2021_%2851688147562%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-venus": {
+"file": "esp-venus.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/c/c7/PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-mercure": {
+"file": "esp-mercure.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mercury_in_color_-_Prockter07_centered.jpg/1280px-Mercury_in_color_-_Prockter07_centered.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-uranus": {
+"file": "esp-uranus.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Uranus2.jpg/1280px-Uranus2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-neptune": {
+"file": "esp-neptune.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Neptune_Voyager2_color_calibrated.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-pluton": {
+"file": "esp-pluton.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pluto_in_True_Color_-_High-Res.jpg/1280px-Pluto_in_True_Color_-_High-Res.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-voie-lactee": {
+"file": "esp-voie-lactee.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/images/fe/0e/37943830e2ff711493faeb9fd594-2539330.jpg!d"
+},
+"esp-galaxie-d-andromede": {
+"file": "esp-galaxie-d-andromede.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/b7/53/1500x2042_px_Andromeda_ESA_Europe_galaxy_Herschelaeus_image_Infrared-1733267.jpg!d"
+},
+"esp-trou-noir": {
+"file": "esp-trou-noir.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/1280px-Black_hole_-_Messier_87_crop_max_res.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-nebuleuse-d-orion": {
+"file": "esp-nebuleuse-d-orion.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/NGC_1976_DSS.jpg/1280px-NGC_1976_DSS.jpg"
+},
+"esp-piliers-de-la-creation": {
+"file": "esp-piliers-de-la-creation.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ac/be/nebula_space_stars_James_Webb_Space_Telescope_Pillars_of_Creation_NGC_6611_Eagle_Nebula_galaxy-2187625.jpg!d"
+},
+"esp-comete-de-halley": {
+"file": "esp-comete-de-halley.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lspn_comet_halley.jpg/1280px-Lspn_comet_halley.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-station-spatiale-internationale": {
+"file": "esp-station-spatiale-internationale.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/1280px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-telescope-hubble": {
+"file": "esp-telescope-hubble.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/HST-SM4.jpeg/1280px-HST-SM4.jpeg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-telescope-james-webb": {
+"file": "esp-telescope-james-webb.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/James_Webb_Space_Telescope.jpg/1280px-James_Webb_Space_Telescope.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-apollo-11": {
+"file": "esp-apollo-11.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Apollo_11_insignia.png/1280px-Apollo_11_insignia.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-spoutnik-1": {
+"file": "esp-spoutnik-1.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Sputnik_asm.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-voyager-1": {
+"file": "esp-voyager-1.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Voyager_spacecraft.jpg/1280px-Voyager_spacecraft.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-curiosity": {
+"file": "esp-curiosity.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/960px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-etoile-polaire": {
+"file": "esp-etoile-polaire.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/A_Guiding_Star.jpg/960px-A_Guiding_Star.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-sirius": {
+"file": "esp-sirius.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Sirius_A_and_B_Hubble_photo.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-nuages-de-magellan": {
+"file": "esp-nuages-de-magellan.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Eso1021d.jpg/1280px-Eso1021d.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-europe-lune-de-jupiter": {
+"file": "esp-europe-lune-de-jupiter.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/63/JUNO_Europe.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-titan": {
+"file": "esp-titan.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PIA21923-Titan-SaturnMoon-InfraredViews-20180718.jpg/1280px-PIA21923-Titan-SaturnMoon-InfraredViews-20180718.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-io": {
+"file": "esp-io.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Io_highest_resolution_true_color.jpg/1280px-Io_highest_resolution_true_color.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-supernova": {
+"file": "esp-supernova.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/SN1994D.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-meteorite": {
+"file": "esp-meteorite.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Willamette_Meteorite_AMNH.jpg/960px-Willamette_Meteorite_AMNH.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-eclipse-solaire": {
+"file": "esp-eclipse-solaire.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Eclipse-totale-2026-couronne-Luc-Viatour.jpg/1280px-Eclipse-totale-2026-couronne-Luc-Viatour.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-pulsar": {
+"file": "esp-pulsar.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/NASA%E2%80%99s_Fermi_Mission_Finds_300_Gamma-Ray_Pulsars_%28SVS14434_-_pulsar_art_2%29.gif?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-nebuleuse-du-crabe": {
+"file": "esp-nebuleuse-du-crabe.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-anneaux-de-saturne": {
+"file": "esp-anneaux-de-saturne.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Saturn_%28planet%29_large.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"esp-olympus-mons": {
+"file": "esp-olympus-mons.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Olympus_Mons_alt.jpg/1280px-Olympus_Mons_alt.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"esp-astronaute": {
+"file": "esp-astronaute.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/STS41B-35-1613_-_Bruce_McCandless_II_during_EVA_%28Retouched%29.jpg/1280px-STS41B-35-1613_-_Bruce_McCandless_II_during_EVA_%28Retouched%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-baobab": {
+"file": "nat-baobab.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/74/1e/trees_baobabs_madagascar_water_coast-780138.jpg!d"
+},
+"nat-sequoia-geant": {
+"file": "nat-sequoia-geant.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/d8/46/life_park_trees_plants_tree_green_forest_giant-1027360.jpg!d"
+},
+"nat-chene": {
+"file": "nat-chene.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/images/a7/fc/1b8241e3753a9709beda0743b6fc-2487106.jpg!d"
+},
+"nat-erable": {
+"file": "nat-erable.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Maple_leaves.jpg/1280px-Maple_leaves.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-bouleau": {
+"file": "nat-bouleau.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Chaton-de-bouleau.jpg/1280px-Chaton-de-bouleau.jpg"
+},
+"nat-saule-pleureur": {
+"file": "nat-saule-pleureur.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/16/66/park_autumn_trees_light_sun_lake_ny_reflection-964734.jpg!d"
+},
+"nat-olivier": {
+"file": "nat-olivier.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lun_olive_tree_1600_years.jpg/1280px-Lun_olive_tree_1600_years.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-cerisier-du-japon-sakura": {
+"file": "nat-cerisier-du-japon-sakura.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cerisier_du_Japon_Prunus_serrulata.jpg/1280px-Cerisier_du_Japon_Prunus_serrulata.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-cocotier": {
+"file": "nat-cocotier.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6c/10/1600x1000_px_beach_Hammocks_island_landscape_Morning_nature_Palm_Trees-829869.jpg!d"
+},
+"nat-sapin": {
+"file": "nat-sapin.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Picea_abies.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-pin-parasol": {
+"file": "nat-pin-parasol.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pinus_pinea_Wellington_Botanic_Gardens.jpg/1280px-Pinus_pinea_Wellington_Botanic_Gardens.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-cedre-du-liban": {
+"file": "nat-cedre-du-liban.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/C%C3%A8dre_du_Liban_Barouk_2005.jpg/1280px-C%C3%A8dre_du_Liban_Barouk_2005.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-ginkgo-biloba": {
+"file": "nat-ginkgo-biloba.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/7e/12/Ginkgo_biloba_leaves_green_leaf-2195821.jpg!d"
+},
+"nat-bonsai": {
+"file": "nat-bonsai.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/93/Bonsai_fo_Kew_Garden.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-dragonnier-de-socotra": {
+"file": "nat-dragonnier-de-socotra.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6f/61/tree_island_blood_dragon_yemen_socotra-1115786.jpg!d"
+},
+"nat-eucalyptus": {
+"file": "nat-eucalyptus.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Eucalyptus_flowers2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-bambou": {
+"file": "nat-bambou.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Phyllostachys_viridiglaucescens.jpg/1280px-Phyllostachys_viridiglaucescens.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-hetre": {
+"file": "nat-hetre.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/80/54/landscape_forest_sunlight_fall_atmosphere_morning_beech_trees-66340.jpg!d"
+},
+"nat-tilleul": {
+"file": "nat-tilleul.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/80/c0/winter_tree_frost_linden_101_lime_basswood_linde-794058.jpg!d"
+},
+"nat-platane": {
+"file": "nat-platane.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/dd/39/macro_tree_leaf_green-787340.jpg!d"
+},
+"nat-chataignier": {
+"file": "nat-chataignier.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Edelkastanie_%28Castanea_sativa%29_1.jpg/1280px-Edelkastanie_%28Castanea_sativa%29_1.jpg"
+},
+"nat-flamboyant": {
+"file": "nat-flamboyant.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Delonix_regia_4257.jpg/1280px-Delonix_regia_4257.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-jacaranda": {
+"file": "nat-jacaranda.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Jacaranda-mimosifolia-Mascarin.jpg/1280px-Jacaranda-mimosifolia-Mascarin.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-magnolia": {
+"file": "nat-magnolia.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/b8/4b/flower_fleur_bush_blossom_flor_northcarolina_banana_explore-685273.jpg!d"
+},
+"nat-glycine": {
+"file": "nat-glycine.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/2d/31/flowers_wisteria_path_petals_pillar_bricks-80204.jpg!d"
+},
+"nat-arbre-de-noel": {
+"file": "nat-arbre-de-noel.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Weihnachtsbaum_R%C3%B6merberg.jpg/960px-Weihnachtsbaum_R%C3%B6merberg.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-rose": {
+"file": "nat-rose.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Rose_Papa_Meilland.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-tulipe": {
+"file": "nat-tulipe.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/images/3c/d6/c3f0d7d81afe94845d3b45bd3406-2398780.jpg!d"
+},
+"nat-tournesol": {
+"file": "nat-tournesol.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Helianthus_annuus_0001.JPG/1280px-Helianthus_annuus_0001.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-lavande": {
+"file": "nat-lavande.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/R%C3%A9colteuse_de_Lavande.jpg/1280px-R%C3%A9colteuse_de_Lavande.jpg"
+},
+"nat-lys": {
+"file": "nat-lys.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Lilium_longiflorum.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-orchidee": {
+"file": "nat-orchidee.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/7d/b5/orchid_flower_branch_exotic-1062027.jpg!d"
+},
+"nat-coquelicot": {
+"file": "nat-coquelicot.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Fleur_de_Coquelicot_%28Papaver_rhoeas%29.jpg/1280px-Fleur_de_Coquelicot_%28Papaver_rhoeas%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-marguerite": {
+"file": "nat-marguerite.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Leucanthemum_vulgare_2007-06-02_%28plants%29.jpg/960px-Leucanthemum_vulgare_2007-06-02_%28plants%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-pissenlit": {
+"file": "nat-pissenlit.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Pissenlit_commun.jpg/1280px-Pissenlit_commun.jpg"
+},
+"nat-lotus": {
+"file": "nat-lotus.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f3/ff/pink_flowers_lotus_flowers-2070617.jpg!d"
+},
+"nat-hortensia": {
+"file": "nat-hortensia.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/33/dc/Rolls_Royce_Cullinan_4K-2083699.jpg!d"
+},
+"nat-pivoine": {
+"file": "nat-pivoine.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6a/32/plants_nature-2072175.jpg!d"
+},
+"nat-jonquille": {
+"file": "nat-jonquille.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/45/13/1920x1200_px_Daffodils_flowers_macro_Spring-1744625.jpg!d"
+},
+"nat-iris": {
+"file": "nat-iris.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Eriskircher_Ried_037-2.jpg/960px-Eriskircher_Ried_037-2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-edelweiss": {
+"file": "nat-edelweiss.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/LeontopodiumAlpinum-1.jpg/960px-LeontopodiumAlpinum-1.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-muguet": {
+"file": "nat-muguet.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/99/4b/lilys_of_the_valley_flowers_bouquet_vase_spring-706688.jpg!d"
+},
+"nat-bleuet": {
+"file": "nat-bleuet.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/cb/0b/cornflower_flower_field_blue-787350.jpg!d"
+},
+"nat-dahlia": {
+"file": "nat-dahlia.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/65/31/flowers_leaves-2073957.jpg!d"
+},
+"nat-camelia": {
+"file": "nat-camelia.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Camellia_japonica_NBG.jpg/1280px-Camellia_japonica_NBG.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-hibiscus": {
+"file": "nat-hibiscus.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/86/c3/hibiscus_chinese_rose_red-790750.jpg!d"
+},
+"nat-rafflesia-fleur-geante": {
+"file": "nat-rafflesia-fleur-geante.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Rafflesia_sumatra.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-dionee-attrape-mouche": {
+"file": "nat-dionee-attrape-mouche.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Dionaea_muscipula_1.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"nat-saguaro": {
+"file": "nat-saguaro.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/1c/9a/digital_art_digital_painting_nature_desert_sunset-2065431.jpg!d"
+},
+"nat-nenuphar": {
+"file": "nat-nenuphar.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f3/ff/pink_flowers_lotus_flowers-2070617.jpg!d"
+},
+"nat-trefle-a-quatre-feuilles": {
+"file": "nat-trefle-a-quatre-feuilles.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f7/d4/1920x1200_px_Clover_Clovers_coloring_flowers_Four_leaf_Luck-1746177.jpg!d"
+},
+"nat-bruyere": {
+"file": "nat-bruyere.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6f/4b/heather_flowers_sharpness_close_up-641986.jpg!d"
+},
+"nat-chrysantheme": {
+"file": "nat-chrysantheme.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Chrysanthemums.jpg/1280px-Chrysanthemums.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"nat-oeillet": {
+"file": "nat-oeillet.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/92/a7/flowers_pink_purple_decorative-786508.jpg!d"
+},
+"nat-jasmin": {
+"file": "nat-jasmin.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%28MHNT%29_Jasminum_polyanthum_%E2%80%93_flowers_and_buds.jpg/1280px-%28MHNT%29_Jasminum_polyanthum_%E2%80%93_flowers_and_buds.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-labrador": {
+"file": "zoo-labrador.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/2/26/YellowLabradorLooking_new.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-bouledogue-francais": {
+"file": "zoo-bouledogue-francais.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/15/44/dog_muzzle_bulldog_spotted-792038.jpg!d"
+},
+"zoo-chihuahua": {
+"file": "zoo-chihuahua.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/df/0d/1600x1200_px_chihuahua_dog_dogs-1642139.jpg!d"
+},
+"zoo-caniche": {
+"file": "zoo-caniche.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/49/15/poodle_dog_curly_face-658859.jpg!d"
+},
+"zoo-teckel": {
+"file": "zoo-teckel.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a4/ea/dachshund_puppy_dog_medal_award-656128.jpg!d"
+},
+"zoo-beagle": {
+"file": "zoo-beagle.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/2a/48/dog_white_background_beagle_animals_simple_background-2125369.jpg!d"
+},
+"zoo-border-collie": {
+"file": "zoo-border-collie.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/49/fe/dog_pet_swimming_swimming_dog_lake_water_Border_Collie_nature-2152111.jpg!d"
+},
+"zoo-berger-australien": {
+"file": "zoo-berger-australien.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/7e/a5/australian_shepherd_furry_grass_walk_dog-1065371.jpg!d"
+},
+"zoo-yorkshire": {
+"file": "zoo-yorkshire.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a3/d0/dog_biker_jackets_leather_jackets_grass_yorkshire_terrier-1091588.jpg!d"
+},
+"zoo-carlin": {
+"file": "zoo-carlin.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a7/28/animals_dog_pug-2197197.jpg!d"
+},
+"zoo-jack-russell": {
+"file": "zoo-jack-russell.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/30/f1/jack_russell_terrier_dog_funny-1184337.jpg!d"
+},
+"zoo-dalmatien": {
+"file": "zoo-dalmatien.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nova-zembla.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-rottweiler": {
+"file": "zoo-rottweiler.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f1/59/1920x1200_px_dog_dogs_Rottweiler-1642299.jpg!d"
+},
+"zoo-dobermann": {
+"file": "zoo-dobermann.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/02/3d/1600x1200_px_Doberman_dog_dogs_Pinscher-1642221.jpg!d"
+},
+"zoo-saint-bernard": {
+"file": "zoo-saint-bernard.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f6/88/1600x1200_px_Bernard_dog_dogs_puppies_puppy_ST-1640025.jpg!d"
+},
+"zoo-dogue-allemand": {
+"file": "zoo-dogue-allemand.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/df/be/1600x1200_px_Dane_dog_dogs_Great-1642197.jpg!d"
+},
+"zoo-corgi": {
+"file": "zoo-corgi.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/7a/38/dog_puppies_couple_beautiful-791993.jpg!d"
+},
+"zoo-cavalier-king-charles": {
+"file": "zoo-cavalier-king-charles.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/eb/53/dog_puppy_look_bucket-590645.jpg!d"
+},
+"zoo-malinois": {
+"file": "zoo-malinois.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Grupp_1%2C_BELGISK_VALLHUND%2C_MALINOIS%2C_Krokasmedens_Epic_%2824014622180%29.jpg/1280px-Grupp_1%2C_BELGISK_VALLHUND%2C_MALINOIS%2C_Krokasmedens_Epic_%2824014622180%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-levrier-greyhound": {
+"file": "zoo-levrier-greyhound.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/GraceTheGreyhound.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-samoyede": {
+"file": "zoo-samoyede.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/35/7e/1800x1350_px_Canine_dog_dogs_samoyed-1799697.jpg!d"
+},
+"zoo-shih-tzu": {
+"file": "zoo-shih-tzu.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/32/a7/dog_havana_bichon_look-596788.jpg!d"
+},
+"zoo-spitz-nain-loulou-de-pomeranie": {
+"file": "zoo-spitz-nain-loulou-de-pomeranie.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/bb/b8/1920x1200_px_dog_dogs_pomeranian-1640047.jpg!d"
+},
+"zoo-bichon-frise": {
+"file": "zoo-bichon-frise.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bichon_Fris%C3%A9_-_studdogbichon.jpg/1280px-Bichon_Fris%C3%A9_-_studdogbichon.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-bouvier-bernois": {
+"file": "zoo-bouvier-bernois.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/2a/e1/bernese_mountain_dog_berner_sennenhund_dog_winter_snow-1189971.jpg!d"
+},
+"zoo-akita-inu": {
+"file": "zoo-akita-inu.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/00/f0/akita_inu_dog_puppy_fluffy_bandana-737751.jpg!d"
+},
+"zoo-chow-chow": {
+"file": "zoo-chow-chow.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/2b/bf/chow_chow_dog_muzzle-990687.jpg!d"
+},
+"zoo-basset-hound": {
+"file": "zoo-basset-hound.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f9/6d/dog_muzzle_sadness_ears-792056.jpg!d"
+},
+"zoo-cocker": {
+"file": "zoo-cocker.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6c/7c/cocker_spaniel_dog_face_ears_collar-656135.jpg!d"
+},
+"zoo-boxer": {
+"file": "zoo-boxer.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Box07.jpg/1280px-Box07.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-persan": {
+"file": "zoo-persan.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ae/34/nature_illustration_cats_feline_kittens-2072151.jpg!d"
+},
+"zoo-siamois": {
+"file": "zoo-siamois.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/16/Siamese_cat_Vaillante.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-sphynx": {
+"file": "zoo-sphynx.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Sphynx3805.jpg/960px-Sphynx3805.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-ragdoll": {
+"file": "zoo-ragdoll.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ragdoll_Kater%2C_drei_Jahre_alt%2C_RAG_n_21_seal-tabby-colourpoint%2C_Januar_2015.JPG/1280px-Ragdoll_Kater%2C_drei_Jahre_alt%2C_RAG_n_21_seal-tabby-colourpoint%2C_Januar_2015.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-bengal": {
+"file": "zoo-bengal.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/9e/c4/1920x1280_px_Bengal_bengali_cat-1906405.jpg!d"
+},
+"zoo-british-shorthair": {
+"file": "zoo-british-shorthair.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/13/b5/2560x1828_px_British_cat_face_flowers_roses_Shorthair-1912325.jpg!d"
+},
+"zoo-chartreux": {
+"file": "zoo-chartreux.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/39/6f/cat_british_white_muzzle-794617.jpg!d"
+},
+"zoo-bleu-russe": {
+"file": "zoo-bleu-russe.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Bleu_russe_01.jpg/1280px-Bleu_russe_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-sacre-de-birmanie": {
+"file": "zoo-sacre-de-birmanie.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Minerva-25.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-scottish-fold": {
+"file": "zoo-scottish-fold.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Scottish_Fold.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-norvegien": {
+"file": "zoo-norvegien.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Norwegianblackandwhitecat.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-abyssin": {
+"file": "zoo-abyssin.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kamee01.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-savannah": {
+"file": "zoo-savannah.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Savannah_Cat_portrait.jpg/960px-Savannah_Cat_portrait.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-exotic-shorthair": {
+"file": "zoo-exotic-shorthair.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/19/Nipsu-Nappulan_Non-Stop_Exotic_shorthair.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"zoo-angora-turc": {
+"file": "zoo-angora-turc.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Angora_turc_blanc_2.jpg/1280px-Angora_turc_blanc_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"zoo-devon-rex": {
+"file": "zoo-devon-rex.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Syra.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-sicile": {
+"file": "geo-sicile.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/f8/12/travel_sunset_sea_summer_vacation_sky_italy_sun-751914.jpg!d"
+},
+"geo-crete": {
+"file": "geo-crete.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Island_of_Crete%2C_Greece.JPG/1280px-Island_of_Crete%2C_Greece.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-hawai": {
+"file": "geo-hawai.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/85/e2/ocean_trip_blue_trees_sea_sky_mountains_beach-841090.jpg!d"
+},
+"geo-maldives": {
+"file": "geo-maldives.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/5c/16/maldives_beach_tropical_sea_sand_palm_trees_island-1025560.jpg!d"
+},
+"geo-seychelles": {
+"file": "geo-seychelles.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ee/fa/maldives_seychelles_island_resort_rest_height_land_blue_water-1067854.jpg!d"
+},
+"geo-groenland": {
+"file": "geo-groenland.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-capri": {
+"file": "geo-capri.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/32/a2/sea_italy_port_landscape_island_capri_italia_campania-1115576.jpg!d"
+},
+"geo-majorque": {
+"file": "geo-majorque.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ae/d8/ocean_wood_blue_trees_light_sky_sun_mountain-932089.jpg!d"
+},
+"geo-tenerife": {
+"file": "geo-tenerife.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tenerife_LANDSAT-Canary_Islands.png/1280px-Tenerife_LANDSAT-Canary_Islands.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-acores": {
+"file": "geo-acores.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/30/cf/ocean_trip_travel_blue_sea_summer_vacation_sky-693033.jpg!d"
+},
+"geo-phuket": {
+"file": "geo-phuket.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a4/ae/park_phuket_thailand_pool_palms-627173.jpg!d"
+},
+"geo-ko-phi-phi": {
+"file": "geo-ko-phi-phi.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/b7/72/africa_travel_sea_landscape_tanzania_island_islands_paradise-1115484.jpg!d"
+},
+"geo-jeju": {
+"file": "geo-jeju.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Jeju_Island.jpg/1280px-Jeju_Island.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-okinawa": {
+"file": "geo-okinawa.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/c4/22/travel_light_shadow_sea_seascape_nature_colors_japan-964677.jpg!d"
+},
+"geo-ile-de-re": {
+"file": "geo-ile-de-re.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ile-de-Re_vue_du_ciel.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-belle-ile-en-mer": {
+"file": "geo-belle-ile-en-mer.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/ArGerveur.jpg/1280px-ArGerveur.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-porquerolles": {
+"file": "geo-porquerolles.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Courtade_-_01.JPG/1280px-Courtade_-_01.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-ile-d-oleron": {
+"file": "geo-ile-d-oleron.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%C3%8Ele_d%27Ol%C3%A9ron_aerial_view.jpg/960px-%C3%8Ele_d%27Ol%C3%A9ron_aerial_view.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-svalbard": {
+"file": "geo-svalbard.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-ile-de-skye": {
+"file": "geo-ile-de-skye.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/4/47/Skye_landsat.jpeg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-lofoten": {
+"file": "geo-lofoten.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/5b/63/1920x1200_px_island_landscape_Lofoten_mountain_nature_Norway_summer-1104766.jpg!d"
+},
+"geo-zante-navagio": {
+"file": "geo-zante-navagio.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cyclades_navagio_greece.jpg/1280px-Cyclades_navagio_greece.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-corfou": {
+"file": "geo-corfou.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/CorfouSatellite.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-porto": {
+"file": "geo-porto.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-bilbao": {
+"file": "geo-bilbao.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a7/05/1920x1080_px_Bilbao_Guggenheim_river-596900.jpg!d"
+},
+"geo-valence-monde": {
+"file": "geo-valence-monde.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ad/73/valencia_spain_city_hdr-1027157.jpg!d"
+},
+"geo-malaga": {
+"file": "geo-malaga.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/51/db/spain_malaga_city-1030891.jpg!d"
+},
+"geo-grenade": {
+"file": "geo-grenade.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ef/c1/Alhambra_Spain_night_evening_lights_mountains_Granada_Malaga-1595387.jpg!d"
+},
+"geo-anvers": {
+"file": "geo-anvers.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Grote_Markt_in_Antwerpen.jpg/1280px-Grote_Markt_in_Antwerpen.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-gand": {
+"file": "geo-gand.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/44/15/street_boy_sky_guy_church_bike_bicycle_clouds-858236.jpg!d"
+},
+"geo-salzbourg": {
+"file": "geo-salzbourg.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/b9/c1/austria_salzburg_city_river_salzach_bridge_pier_chapel_castle-1059042.jpg!d"
+},
+"geo-dubrovnik": {
+"file": "geo-dubrovnik.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/72/be/croatia_dubrovnik_summer_sea_coastline_ship_city_red-1094768.jpg!d"
+},
+"geo-split": {
+"file": "geo-split.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/e5/c1/sunset_sea_lighthouse_reflection_croatia_split_lanterna_hrvatska-858757.jpg!d"
+},
+"geo-verone": {
+"file": "geo-verone.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/73/61/1920x1200_px_city_Italy_river_Verona-1020190.jpg!d"
+},
+"geo-pise": {
+"file": "geo-pise.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Piazza_dei_miracoli_-_aerial_panorama.jpg/1280px-Piazza_dei_miracoli_-_aerial_panorama.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-oxford": {
+"file": "geo-oxford.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ee/c2/camera_roof_england_building_heritage_classic_college_stone-792335.jpg!d"
+},
+"geo-cambridge": {
+"file": "geo-cambridge.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/KingsCollegeChapelWest.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-bale": {
+"file": "geo-bale.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/99/84/city_longexposure_bridge_wedding_light_holiday_night_canon-944054.jpg!d"
+},
+"geo-lausanne": {
+"file": "geo-lausanne.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/10/a9/3440x1440_px_city_Cityscape_Lausanne_Switzerland-1235937.jpg!d"
+},
+"geo-nuremberg": {
+"file": "geo-nuremberg.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/N%C3%BCrnberg_%28A._B._Spritzer%29.jpg/960px-N%C3%BCrnberg_%28A._B._Spritzer%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-innsbruck": {
+"file": "geo-innsbruck.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Innsbruck-Ville_pano.jpg/1280px-Innsbruck-Ville_pano.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-saint-malo": {
+"file": "geo-saint-malo.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Aerial_image_of_Saint-Malo_%28view_from_the_south%29.jpg/1280px-Aerial_image_of_Saint-Malo_%28view_from_the_south%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-chamonix": {
+"file": "geo-chamonix.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/5c/6d/chamonix_france_resort_skiresort_fujix100_finepixx100_35mm_sunnyday-798454.jpg!d"
+},
+"geo-versailles": {
+"file": "geo-versailles.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/1c/b5/paris_france_fav50_fav20_versailles_fav30_fav10_fav100-798445.jpg!d"
+},
+"geo-lourdes": {
+"file": "geo-lourdes.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Lourdes_basilique_vue_depuis_ch%C3%A2teau_%283%29.JPG/1280px-Lourdes_basilique_vue_depuis_ch%C3%A2teau_%283%29.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-bayonne": {
+"file": "geo-bayonne.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bayonne-Centre_historique-20130811.jpg/1280px-Bayonne-Centre_historique-20130811.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-poitiers": {
+"file": "geo-poitiers.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Poitiers_panorama_01.jpg/1280px-Poitiers_panorama_01.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-calais": {
+"file": "geo-calais.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Calais_hotel_de_ville_face.jpg/1280px-Calais_hotel_de_ville_face.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-colmar": {
+"file": "geo-colmar.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/96/fd/easter_carnival_french_chocolate_makers_incredible_crazy_craziest-1021641.jpg!d"
+},
+"geo-arles": {
+"file": "geo-arles.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/1_arles_france_2016.jpg/1280px-1_arles_france_2016.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-aix-en-provence": {
+"file": "geo-aix-en-provence.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Fontaine_de_la_Rotonde_-_Aix-en-Provence.JPG/1280px-Fontaine_de_la_Rotonde_-_Aix-en-Provence.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-deauville": {
+"file": "geo-deauville.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/France-000638_-_Grand_Casino_%2814974258481%29.jpg/1280px-France-000638_-_Grand_Casino_%2814974258481%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-samarcande": {
+"file": "geo-samarcande.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Registan_square_Samarkand.jpg/1280px-Registan_square_Samarkand.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-boukhara": {
+"file": "geo-boukhara.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bukhara_by_Pouria_Afkhami_aka_pixoos_05.jpg/1280px-Bukhara_by_Pouria_Afkhami_aka_pixoos_05.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-chiang-mai": {
+"file": "geo-chiang-mai.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/32/9d/city_trip_travel_blue_vacation_holiday_reflection_lana-930781.jpg!d"
+},
+"geo-siem-reap": {
+"file": "geo-siem-reap.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/3c/de/poverty_road_street_city_morning_travel_trees_people-1002723.jpg!d"
+},
+"geo-christchurch": {
+"file": "geo-christchurch.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Christchurch_City.jpg/1280px-Christchurch_City.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-queenstown": {
+"file": "geo-queenstown.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/e2/47/1920x1200_px_city_clouds_lake_landscape_mountain_nature_New_Zealand-1104423.jpg!d"
+},
+"geo-nara": {
+"file": "geo-nara.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/3d/19/light_verde_green_luz_lamp_japan_japanese_shrine-930629.jpg!d"
+},
+"geo-tombouctou": {
+"file": "geo-tombouctou.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/88/98/National_Geographic_Timbuktu_children_city-290319.jpg!d"
+},
+"geo-essaouira": {
+"file": "geo-essaouira.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/a8/2f/camera_city_light_summer_color_colour_art_sommer-867682.jpg!d"
+},
+"geo-louxor": {
+"file": "geo-louxor.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-assouan": {
+"file": "geo-assouan.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Panoramic_view_of_Aswan%2C_Egypt.jpg/1280px-Panoramic_view_of_Aswan%2C_Egypt.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-saint-louis-du-senegal": {
+"file": "geo-saint-louis-du-senegal.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Saintlouis_ile_pecheur.jpg/1280px-Saintlouis_ile_pecheur.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-la-nouvelle-orleans": {
+"file": "geo-la-nouvelle-orleans.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/New_Orleans_from_the_Air_September_2019_-_CBD_to_Algiers_Point.jpg/1280px-New_Orleans_from_the_Air_September_2019_-_CBD_to_Algiers_Point.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-atlanta": {
+"file": "geo-atlanta.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Atlanta_Skyline_from_Buckhead.jpg/1280px-Atlanta_Skyline_from_Buckhead.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-salt-lake-city": {
+"file": "geo-salt-lake-city.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Salt_Lake_City%2C_August_2012_%287707261420%29_%28cropped%29.jpg/1280px-Salt_Lake_City%2C_August_2012_%287707261420%29_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-valparaiso": {
+"file": "geo-valparaiso.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/12/e8/chile_city_urban_streetart_port_puerto_graffiti_valparaiso-1000061.jpg!d"
+},
+"geo-tour-de-londres": {
+"file": "geo-tour-de-londres.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/16/39/1600x1200_px_Axe_England_London_mary_of_ST_streets-1737833.jpg!d"
+},
+"geo-moulin-rouge": {
+"file": "geo-moulin-rouge.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/97/Moulin_rouge.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"geo-walt-disney-world": {
+"file": "geo-walt-disney-world.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/7b/ca/longexposure_travel_walter_vacation_usa_colors_america_wonder-936386.jpg!d"
+},
+"geo-universal-studios": {
+"file": "geo-universal-studios.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-efteling": {
+"file": "geo-efteling.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"geo-tivoli-copenhague": {
+"file": "geo-tivoli-copenhague.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Entrance_to_Tivoli.jpg/960px-Entrance_to_Tivoli.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-nigloland": {
+"file": "geo-nigloland.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Entr%C3%A9eNigloland.jpg/1280px-Entr%C3%A9eNigloland.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-ferrari-world": {
+"file": "geo-ferrari-world.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/6d/aa/2560x1600_px_Abu_Dhabi_building_city_Cityscape_Ferrari_Ferrari_World-664976.jpg!d"
+},
+"geo-walibi-belgium": {
+"file": "geo-walibi-belgium.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Walibi_Belgium_Entr%C3%A9e_pour_les_50_ans.jpg/1280px-Walibi_Belgium_Entr%C3%A9e_pour_les_50_ans.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-bobbejaanland": {
+"file": "geo-bobbejaanland.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bobbejaanland_entry.jpg/1280px-Bobbejaanland_entry.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"geo-jardin-d-acclimatation": {
+"file": "geo-jardin-d-acclimatation.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jardin_d%27acclimatation_-_Fondation_Louis_Vuitton.jpg/1280px-Jardin_d%27acclimatation_-_Fondation_Louis_Vuitton.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-bateau-mouche": {
+"file": "auto-bateau-mouche.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Bateau-Mouche-Galere.jpg/1280px-Bateau-Mouche-Galere.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-gondole-venitienne": {
+"file": "auto-gondole-venitienne.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gondola_Ride.jpg/1280px-Gondola_Ride.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-porte-conteneurs": {
+"file": "auto-porte-conteneurs.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/4f/04/maersk_mc_kinney_moller_largest_container_ship_daewoo_shipbuilding_and_marine_engineering-1006679.jpg!d"
+},
+"auto-hydravion": {
+"file": "auto-hydravion.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tailwind_Air_seaplane_arriving_at_the_New_York_Skyport.jpg/1280px-Tailwind_Air_seaplane_arriving_at_the_New_York_Skyport.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-aeroglisseur": {
+"file": "auto-aeroglisseur.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/LCAC_19970620.jpg/1280px-LCAC_19970620.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-transsiberien": {
+"file": "auto-transsiberien.jpg",
+"art": "c",
+"src": "admin-a-creer"
+},
+"auto-locomotive-a-vapeur": {
+"file": "auto-locomotive-a-vapeur.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/87/94/nature_trees_train_photographer_landscape-2073159.jpg!d"
+},
+"auto-caleche": {
+"file": "auto-caleche.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/71/d0/city_horse_cart_rider-604203.jpg!d"
+},
+"auto-taxi-jaune-new-yorkais": {
+"file": "auto-taxi-jaune-new-yorkais.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/NYC_taxis.JPG/960px-NYC_taxis.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-bus-scolaire-americain": {
+"file": "auto-bus-scolaire-americain.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Autob%C3%BAs_escolar%2C_Walker%2C_Indiana%2C_Estados_Unidos%2C_2012-10-20%2C_DD_02.jpg/1280px-Autob%C3%BAs_escolar%2C_Walker%2C_Indiana%2C_Estados_Unidos%2C_2012-10-20%2C_DD_02.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-tramway-de-san-francisco": {
+"file": "auto-tramway-de-san-francisco.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/01/9b/2048x1365_px_Blurred_building_car_city_Cityscape_San_Francisco_street-617123.jpg!d"
+},
+"auto-funiculaire": {
+"file": "auto-funiculaire.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Picswiss_FR-13-64.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"auto-jet-prive": {
+"file": "auto-jet-prive.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/72/50/california_above_camera_shadow_colors_plane_canon_private-964483.jpg!d"
+},
+"auto-yacht": {
+"file": "auto-yacht.jpg",
+"art": "c",
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Yachts_lined_up_in_Monaco_bay.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+},
+"auto-voilier": {
+"file": "auto-voilier.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/48/cb/ship_sailing_ship_sea_clouds_sunset_evening_horizon-2069305.jpg!d"
+},
+"auto-velo": {
+"file": "auto-velo.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/cc/cf/green_field_bicycle_trees_forest-2228666.jpg!d"
+},
+"auto-skateboard": {
+"file": "auto-skateboard.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tony_Hawk_skating_the_Ann_Arbor_skatepark_at_Veteran%27s_Memorial_Park_%28cropped%29.jpg/1280px-Tony_Hawk_skating_the_Ann_Arbor_skatepark_at_Veteran%27s_Memorial_Park_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-jet-ski": {
+"file": "auto-jet-ski.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Vattenskoter2.jpg/1280px-Vattenskoter2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+},
+"auto-motoneige": {
+"file": "auto-motoneige.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/1e/9d/1600x1200_px_Artic_cat_Pro_Sno_Snowmobile_Turbo_winter-1903757.jpg!d"
+},
+"auto-drakkar-viking": {
+"file": "auto-drakkar-viking.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/ab/5c/2560x1568_px_boat_drawing_fantasy_Art_war-605432.jpg!d"
+},
+"auto-galion-espagnol": {
+"file": "auto-galion-espagnol.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/d2/d7/juan_sebastiana_de_el_cano_nikon_espa_a_cadiz-861710.jpg!d"
+},
+"auto-caravelle-santa-maria": {
+"file": "auto-caravelle-santa-maria.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/49/97/sun_rising_morning_ship_sea_birds-780571.jpg!d"
+},
+"auto-sous-marin-nucleaire": {
+"file": "auto-sous-marin-nucleaire.jpg",
+"art": "c",
+"src": "https://c.wallhere.com/photos/c0/98/1920x1080_px_military_Navy_Russian_Navy_submarine_Typhoon_Class_Nuclear_Submarine-675373.jpg!d"
+},
+"auto-drone": {
+"file": "auto-drone.jpg",
+"art": "c",
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/IAI_Heron%28_framed%29.jpg/1280px-IAI_Heron%28_framed%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
 }
 }
