@@ -82,6 +82,6 @@ describe('gros albums « Pop Culture » (15/12)', () => {
       for (const l of a.licences) expect(LICENCES.some((x) => x.id === l), l).toBe(true);
     }
     const shrek = LICENCES.find((l) => l.id === 'shrek')!.cards[0];
-    expect(cardFamily(shrek.id).family).toBe('Shrek');
+    expect(cardFamily(shrek.id)?.family).toBe('Shrek');
   });
 });
