@@ -42,6 +42,15 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '15 déc.', title: '🏅 Sport : 71 nouvelles cartes et des albums regroupés', tag: 'nouveau',
+        points: [
+          '📚 Les petits albums Sport sont regroupés : 113 albums deviennent 57 (« Ski nordique & biathlon », « Sports de glace », « Sports nautiques », « Arts martiaux & escrime », « Compétitions & trophées »…). Tu gardes toutes tes cartes.',
+          '🆕 71 nouvelles cartes de sports moins connus : les grands yokozuna du sumo, la lutte, le kick-boxing, le jiu-jitsu brésilien, la NASCAR et l’endurance, le Dakar, le padel, le trail, l’apnée, la planche à voile, le bowling, le polo, la crosse…',
+          '💪 Nouvel album « Force & fitness » : culturisme, strongman et CrossFit, avec Ronnie Coleman en 6★.',
+          '🏆 21 nouveaux titres uniques : un par grand album (« Special One », « Sensei », « Loup de Mer »…), un par groupe (« Ballon d’Or », « Olympien », « Invaincu »…) et « Légende du Sport » pour tout le thème.',
+        ],
+      },
+      {
         date: '15 déc.', title: '🌍 Monde : 242 nouvelles cartes et des albums mieux rangés', tag: 'nouveau',
         points: [
           '🆕 242 nouvelles cartes : deux albums Espace et Arbres & fleurs (nouveau groupe « Nature & espace »), un album Chiens & chats, et des îles, villes, transports et parcs en plus.',

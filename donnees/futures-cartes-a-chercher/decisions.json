@@ -6396,5 +6396,21 @@
   "ok": 1,
   "par": "Hugo",
   "t": 1797347786
+ },
+ "spt-hafthor-julius-bjornsson": {
+  "ok": 1,
+  "main": 1,
+  "par": "Hugo",
+  "t": 1797352828
+ },
+ "spt-tia-clair-toomey": {
+  "non": 1,
+  "par": "Claude",
+  "t": 1797352854
+ },
+ "spt-jeb-corliss": {
+  "non": 1,
+  "par": "Claude",
+  "t": 1797352854
  }
 }

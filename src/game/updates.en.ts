@@ -6,6 +6,15 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '15 Dec', title: '🏅 Sport: 71 new cards and merged albums', tag: 'nouveau',
+        points: [
+          '📚 Small Sport albums are merged: 113 albums become 57 (“Nordic skiing & biathlon”, “Ice sports”, “Water sports”, “Martial arts & fencing”, “Competitions & trophies”…). You keep all your cards.',
+          '🆕 71 new cards from lesser-known sports: the great sumo yokozuna, wrestling, kickboxing, Brazilian jiu-jitsu, NASCAR and endurance racing, the Dakar, padel, trail running, freediving, windsurfing, bowling, polo, lacrosse…',
+          '💪 New “Strength & fitness” album: bodybuilding, strongman and CrossFit, with Ronnie Coleman at 6★.',
+          '🏆 21 new unique titles: one per big album (“Special One”, “Sensei”, “Old Salt”…), one per group (“Ballon d’Or”, “Olympian”, “Undefeated”…) and “Sports Legend” for the whole theme.',
+        ],
+      },
+      {
         date: '15 Dec', title: '🌍 World: 242 new cards and tidier albums', tag: 'nouveau',
         points: [
           '🆕 242 new cards: two albums, Space and Trees & flowers (new “Nature & space” group), a Dogs & cats album, plus more islands, cities, transport and theme parks.',
