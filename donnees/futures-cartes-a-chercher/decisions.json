@@ -3,7 +3,8 @@
   "ok": 1,
   "main": 1,
   "par": "Hugo",
-  "t": 1797266092
+  "t": 1797334717,
+  "s": 4
  },
  "jv-gta-vice-city-gta-vi": {
   "refusee": 1,
@@ -71,22 +72,26 @@
  "jv-gta-boobie-ike": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285452
+  "t": 1797334717,
+  "s": 4
  },
  "jv-gta-etat-de-leonida": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285453
+  "t": 1797334717,
+  "s": 4
  },
  "jv-gta-grove-street": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285455
+  "t": 1797334717,
+  "s": 4
  },
  "jv-gta-raul-bautista": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285456
+  "t": 1797334717,
+  "s": 4
  },
  "jv-honkai-star-rail-aventurine": {
   "ok": 1,
@@ -211,7 +216,8 @@
  "jv-portal-cube-de-voyage": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285486
+  "t": 1797334717,
+  "s": 4
  },
  "jv-roblox-noob": {
   "ok": 1,
@@ -292,12 +298,14 @@
  "jv-animal-crossing-meli-et-melo": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285497
+  "t": 1797334717,
+  "s": 3
  },
  "jv-animal-crossing-neferti": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285498
+  "t": 1797334717,
+  "s": 3
  },
  "jv-balatro-jimbo": {
   "ok": 1,
@@ -367,12 +375,14 @@
  "jv-digimon-magnamon": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285503
+  "t": 1797334717,
+  "s": 3
  },
  "jv-digimon-metalgreymon": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285503
+  "t": 1797334717,
+  "s": 3
  },
  "jv-digimon-myotismon": {
   "ok": 1,
@@ -403,7 +413,9 @@
  "jv-fallout-deathclaw": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285504
+  "t": 1797334717,
+  "non": 1,
+  "doublon": "Griffemort"
  },
  "jv-goat-simulator-goat-simulator": {
   "ok": 1,
@@ -418,7 +430,8 @@
  "jv-god-of-war-jormungandr": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285505
+  "t": 1797334717,
+  "s": 3
  },
  "jv-gta-aldo-mendez": {
   "ok": 1,
@@ -503,7 +516,8 @@
  "jv-halo-noble-six": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285508
+  "t": 1797334717,
+  "s": 3
  },
  "jv-honkai-star-rail-aglae": {
   "ok": 1,
@@ -778,7 +792,8 @@
  "jv-monster-hunter-nargacuga": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285519
+  "t": 1797334717,
+  "s": 3
  },
  "jv-monster-hunter-palico": {
   "ok": 1,
@@ -803,7 +818,8 @@
  "jv-monster-hunter-valstrax": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285520
+  "t": 1797334717,
+  "s": 3
  },
  "jv-monster-hunter-zinogre": {
   "ok": 1,
@@ -843,7 +859,8 @@
  "jv-portal-atlas-et-p-body": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285522
+  "t": 1797334717,
+  "s": 3
  },
  "jv-rayman-globox": {
   "ok": 1,
@@ -868,7 +885,8 @@
  "jv-starcraft-marine": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285523
+  "t": 1797334717,
+  "s": 3
  },
  "jv-stellar-blade-eve-stellar-blade": {
   "ok": 1,
@@ -888,7 +906,8 @@
  "jv-undertale-deltarune-gaster": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285524
+  "t": 1797334717,
+  "s": 3
  },
  "pop-colere": {
   "ok": 1,
@@ -2133,8 +2152,8 @@
   "ok": 1,
   "main": 1,
   "par": "Hugo",
-  "t": 1797331563,
-  "s": 4
+  "t": 1797334717,
+  "s": 3
  },
  "jv-clair-obscur-la-peintresse": {
   "ok": 1,
@@ -2176,9 +2195,9 @@
  "jv-digimon-imperialdramon": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797331563,
+  "t": 1797334717,
   "lot": 1,
-  "s": 4
+  "s": 3
  },
  "jv-doki-doki-literature-club-yuri": {
   "ok": 1,
@@ -2190,9 +2209,9 @@
  "jv-elden-ring-persos-marika-l-eternelle": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797331563,
+  "t": 1797334717,
   "lot": 1,
-  "s": 4
+  "s": 3
  },
  "jv-final-fantasy-bartz-klauser": {
   "ok": 1,
@@ -4258,171 +4277,803 @@
  "jv-bloodborne-orphelin-de-kos": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-bloodborne-eileen-le-corbeau": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-call-of-duty-frank-woods": {
   "s": 4,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-call-of-duty-russell-adler": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-undertale-deltarune-spamton": {
   "s": 4,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-undertale-deltarune-noelle-holiday": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-five-nights-at-freddy-s-circus-baby": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-five-nights-at-freddy-s-mangle": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-five-nights-at-freddy-s-ennard": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-sekiro-elden-ring-activision-religieuse-corrompue": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-sekiro-elden-ring-activision-gyoubu-masataka-oniwa": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-warhammer-nagash": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-warhammer-archaon-l-elu": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-warhammer-ghazghkull-mag-uruk-thraka": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-warhammer-gotrek-gurnisson": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-starcraft-zergling": {
-  "s": 4,
+  "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334717,
+  "ok": 1
  },
  "jv-the-elder-scrolls-hermaeus-mora": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-digimon-magnaangemon": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-the-last-of-us-colosse-the-last-of-us": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-mass-effect-david-anderson": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-gta-san-andreas": {
   "s": 4,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-minecraft-araignee": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-minecraft-coffre": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-like-a-dragon-yakuza-daigo-dojima": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-like-a-dragon-yakuza-koichi-adachi": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-like-a-dragon-yakuza-yu-nanba": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-like-a-dragon-yakuza-saeko-mukoda": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-like-a-dragon-yakuza-makoto-makimura": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-little-nightmares-the-janitor": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-slay-the-spire-le-silencieux": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-slay-the-spire-le-defectueux": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "pop-derpy": {
   "s": 4,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "pop-celine-kpop-demon-hunters": {
   "s": 2,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
  },
  "jv-the-last-of-us-tess-servopoulos": {
   "s": 3,
   "par": "Hugo",
-  "t": 1797331563
+  "t": 1797334255,
+  "ok": 1
+ },
+ "jv-the-last-of-us-marlene": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-the-last-of-us-tommy-miller": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-sekiro-elden-ring-activision-la-chouette": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-hades-persos-achille": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-hades-persos-artemis-hades": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-hades-persos-athena-hades": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-mass-effect-jaal": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-final-fantasy-jill-warrick": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-final-fantasy-benedikta-harman": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-final-fantasy-luneth": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-final-fantasy-maria-ffii": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-dragon-quest-jade-dqxi": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-dragon-quest-rab": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-god-of-war-brok": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334717,
+  "s": 3
+ },
+ "jv-god-of-war-sindri": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334717,
+  "s": 3
+ },
+ "jv-god-of-war-thrud": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-age-of-empires-roi-guillaume-wallace": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-age-of-empires-archer-long-anglais": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-age-of-empires-villageois-age-of-empires": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-black-myth-erlang-shen": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-spyro-hunter-spyro": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-ni-no-kuni-lumi-drippy": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-detroit-markus-detroit": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-terraria-le-guide": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-lucasarts-tentacule-pourpre": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-warhammer-trazyn-l-infini": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-animal-crossing-rosie": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-animal-crossing-blaise": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-animal-crossing-laura": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-dragon-quest-hendrik": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-slay-the-spire-ironclad": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-terraria-seigneur-de-la-lune": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-diablo-andariel": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-fallout-mister-handy": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-half-life-strider": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-half-life-vortigaunt": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-half-life-pied-de-biche": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-the-last-of-us-bill-the-last-of-us": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-elden-ring-persos-torrent": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-cyberpunk-persos-kerry-eurodyne": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-cyberpunk-persos-viktor-vektor": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-monster-hunter-pukei-pukei": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-dark-souls-siegmeyer-de-catarina": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-five-nights-at-freddy-s-la-marionnette": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-the-elder-scrolls-ciceron": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-warhammer-astra-militarum-garde-imperiale": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-call-of-duty-tank-dempsey": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-cyberpunk-persos-alt-cunningham": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-fortnite-kitsune-fortnite": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-clash-of-clans-supercell-grand-gardien": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-warhammer-ciaphas-cain": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-warhammer-gregor-eisenhorn": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-les-lemmings": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-sussie": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-gwi-ma": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-oogie-boogie": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-zero-l-etrange-noel-de-m-jack": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-nicole-watterson": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-leslie-chow": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-petit-tonnerre": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-penny-fitzgerald": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-meeko": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-tina-rex": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-jerry-totally-spies": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-am-stram-et-gram": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-gta-ballas": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-monster-hunter-arkveld": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-minecraft-squelette-wither": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-minecraft-sorciere": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-minecraft-pomme-doree": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334717,
+  "s": 3
+ },
+ "jv-minecraft-etabli": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-minecraft-totem-d-immortalite": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-minecraft-elytres": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-99-nights-in-the-forest": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-bee-swarm-simulator": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-phantom-forces": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-theme-park-tycoon-2": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-rivals": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-forsaken": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-roblox-the-strongest-battlegrounds": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-fallout-frank-horrigan": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-les-sims-la-faucheuse-sims": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-black-myth-yellow-wind-sage": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-portal-tourelle": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-rayman-barbara-rayman": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-rayman-razorbeard": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-undertale-deltarune-tenna": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-pokemon-tcg-pocket-pokemon-tcg-pocket": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-shadow-of-the-colossus-agro": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-shadow-of-the-colossus-trico": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-detroit-kara-detroit": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-stardew-valley-junimo": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-vampire-survivors-antonio": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-monkey-island-elaine-marley": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-kid-paddle": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-horace-kid-paddle": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-big-bang": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-boule": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-bill-boule-bill": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-caroline-boule-bill": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-icy": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-darcy": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-stormy": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-banana-joe": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-jane-banks": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-george-banks": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-michael-banks": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-bert": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-doug-billings": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-ernesto-de-la-cruz": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-le-maire-d-halloween": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-abuela-alma": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-bobby": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-zip": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-yo-kai-watch-kyubi": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "jv-lies-of-p-geppetto-lies-of-p": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-grand-aigle": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-dormeur": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
+ },
+ "pop-joyeux": {
+  "ok": 1,
+  "par": "Hugo",
+  "t": 1797334255
  }
 }
