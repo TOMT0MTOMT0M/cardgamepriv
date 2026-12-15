@@ -157,6 +157,28 @@ export const UNIQUE_TITLES: readonly UniqueTitle[] = [
   { id: 'pilote-de-legende', setId: 'grp:voitures', label: 'Pilote de Légende', tint: '#ff9f9f' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
   { id: 'tour-du-monde', setId: 'grp:lieux', label: 'Tour du Monde', tint: '#a8e0ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
   { id: 'maitre-du-monde', setId: 'theme:monde', label: 'Maître du Monde', tint: '#ffe08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  // (15/12) Sport : gros albums, groupes entiers et thème entier
+  { id: 'special-one', setId: 'sub:football-entraineurs', label: 'Special One', tint: '#8fd0ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'president-d-honneur', setId: 'sub:football-clubs', label: 'Président d’Honneur', tint: '#e8c07a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'quarterback-de-legende', setId: 'sub:football-americain', label: 'Quarterback de Légende', tint: '#c9a27a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-du-home-run', setId: 'sub:baseball', label: 'Roi du Home Run', tint: '#f0b8a0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-de-la-patinoire', setId: 'sub:hockey-sur-glace', label: 'Roi de la Patinoire', tint: '#b8e4ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'sensei', setId: 'sub:judo', label: 'Sensei', tint: '#f4f0e0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-du-nordique', setId: 'sub:ski-de-fond', label: 'Roi du Nordique', tint: '#cfe6ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'note-parfaite', setId: 'sub:gymnastique', label: 'Note Parfaite', tint: '#ffc8e8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'loup-de-mer', setId: 'sub:aviron', label: 'Loup de Mer', tint: '#8fc8e8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'cavalier-d-or', setId: 'sub:hippisme', label: 'Cavalier d’Or', tint: '#e8d08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'chasseur-de-trophees', setId: 'sub:trophees', label: 'Chasseur de Trophées', tint: '#ffd27a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'ballon-d-or', setId: 'grp:foot', label: 'Ballon d’Or', tint: '#ffd700' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'esprit-d-equipe', setId: 'grp:collectifs', label: 'Esprit d’Équipe', tint: '#a8e8b8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-de-la-raquette', setId: 'grp:raquettes', label: 'Roi de la Raquette', tint: '#d8f08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'invaincu', setId: 'grp:combat', label: 'Invaincu', tint: '#ff9a8a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'champion-des-pilotes', setId: 'grp:meca', label: 'Champion des Pilotes', tint: '#ff8a8a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'olympien', setId: 'grp:olympiques', label: 'Olympien', tint: '#ffe08a' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'roi-de-la-glisse', setId: 'grp:glisse', label: 'Roi de la Glisse', tint: '#bfe8ff' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'oeil-de-lynx', setId: 'grp:precision', label: 'Œil de Lynx', tint: '#c8f0a0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'homme-de-l-ombre', setId: 'grp:coulisses', label: 'Homme de l’Ombre', tint: '#c0b8d8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  { id: 'legende-du-sport', setId: 'theme:sport', label: 'Légende du Sport', tint: '#ffd86b' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
 ];
 
 export const uniqueTitle = (id: string) => UNIQUE_TITLES.find((t) => t.id === id);

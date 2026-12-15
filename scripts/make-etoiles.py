@@ -168,6 +168,25 @@ NEW_SUBS = {
     # album existant : nouveau libellé seulement (même id, même titre unique)
     'mers-fleuves-lacs': ('Mers, îles & lacs', 'MFL', 'lieux', 'Seas, islands & lakes'),
     'plats-francais': ('Plats français & chefs', 'PFR', 'nourriture', 'French dishes & chefs'),
+    # (15/12, Hugo) Sport : petits albums regroupés dans le plus gros (même id, nouveau libellé)
+    'ski-de-fond': ('Ski nordique & biathlon', '', 'glisse', 'Nordic skiing & biathlon'),
+    'snowboard': ('Freestyle & snowboard', '', 'glisse', 'Freestyle & snowboard'),
+    'patinage-artistique': ('Sports de glace', '', 'glisse', 'Ice sports'),
+    'skateboard': ('Glisse & sports extrêmes', '', 'glisse', 'Board & extreme sports'),
+    'escalade': ('Montagne & escalade', '', 'glisse', 'Mountaineering & climbing'),
+    'aviron': ('Sports nautiques', '', 'olympiques', 'Water sports'),
+    'hippisme': ('Équitation & hippisme', '', 'olympiques', 'Equestrian & horse racing'),
+    'triathlon': ('Autres disciplines olympiques', '', 'olympiques', 'Other Olympic sports'),
+    'judo': ('Arts martiaux & escrime', '', 'combat', 'Martial arts & fencing'),
+    'badminton': ('Badminton, ping-pong & squash', '', 'raquettes', 'Badminton, table tennis & squash'),
+    'cricket': ('Autres sports collectifs', '', 'collectifs', 'Other team sports'),
+    'auto-moto': ('Écuries, courses & circuits', '', 'meca', 'Teams, races & circuits'),
+    'billard-snooker': ('Billard, fléchettes & pétanque', '', 'precision', 'Billiards, darts & pétanque'),
+    'esport-jeux-de-combat': ('Esport — Autres jeux', '', 'esport', 'Esports — Other games'),
+    'esport-clubs': ('Esport — Clubs & tournois', '', 'esport', 'Esports — Clubs & tournaments'),
+    'trophees': ('Compétitions & trophées', '', 'coulisses', 'Competitions & trophies'),
+    'presidents-dirigeants': ('Entraîneurs & dirigeants', '', 'coulisses', 'Coaches & executives'),
+    'commentateurs': ('Médias', '', 'coulisses', 'Media'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {

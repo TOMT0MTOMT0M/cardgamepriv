@@ -252,5 +252,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (15/12) tri du thème Monde (2 163 cartes retirées) : idem
   // (15/12) étoiles Mammifères / Vie marine rééquilibrées, une 6★ par album Monde : idem
   // (15/12) 242 nouvelles cartes Monde, albums Monde regroupés : idem
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"d2ee6dd66aad3c4f"`);
+  // (15/12) albums Sport regroupés : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"f6414532a852ca7b"`);
 });
