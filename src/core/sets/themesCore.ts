@@ -483,6 +483,8 @@ export interface InstallOptions {
  * déplacée ou nouvelle prend la suite de son nouvel album (les cartes déjà là gardent le leur).
  * Les albums vidés par les fusions disparaissent de l'affichage.
  */
+/** groupes créés par la couche Etoiles avec leur premier album (absents des sets générés) */
+const NEW_GROUPS: Record<string, string> = { tele: 'Télé', nature: 'Nature & espace' }; // i18n-ok (libellés de groupe : l'anglais est dans themes.en.ts)
 const ETOILES_RARITY: CatalogRarity[] = ['common', 'common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 /** (installé avec les gros sets : la couche arrive avec eux, dans catalogBig — rien dans le noyau téléchargé au démarrage) */
 let etoilesRename: Readonly<Record<string, string>> = {};
@@ -495,10 +497,12 @@ function applyEtoiles(subs: SubTheme[], big: typeof BigSets): SubTheme[] {
   for (const [themeId, id, label, code, group, at] of ETOILES_SUBS) {
     if (byId.has(id)) continue;
     // (30/11) groupe « Télé » de la Pop : absent de popculture.ts, créé ici avec son premier album
+    // (15/12) idem « Nature & espace » du World (Espace, Arbres & fleurs)
     const own = subs.find((x) => x.themeId === themeId && x.group?.id === group);
-    const kin = own ?? (group === 'tele' ? subs.find((x) => x.themeId === themeId && x.group && x.size) : undefined);
+    const extra = NEW_GROUPS[group];
+    const kin = own ?? (extra ? subs.find((x) => x.themeId === themeId && x.group && (group !== 'tele' || x.size)) : undefined);
     if (!kin) continue;
-    const st: SubTheme = { id, label, themeId, code, artDir: kin.artDir, cards: [], group: own ? own.group : { id: 'tele', label: 'Télé' }, ...(kin.size ? { size: kin.size } : {}) };
+    const st: SubTheme = { id, label, themeId, code, artDir: kin.artDir, cards: [], group: own ? own.group : { id: group, label: extra! }, ...(kin.size ? { size: kin.size } : {}) };
     const i = at ? subs.findIndex((x) => x.id === at) : -1;
     if (i >= 0) subs.splice(i, 0, st);
     else subs.splice(subs.map((x) => x.themeId).lastIndexOf(themeId) + 1, 0, st);
