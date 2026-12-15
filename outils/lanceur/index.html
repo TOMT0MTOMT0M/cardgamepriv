@@ -250,6 +250,9 @@
   details.bloc > summary { cursor: pointer; list-style: none; }
   details.bloc > summary::before { content: '▸ '; } details.bloc[open] > summary::before { content: '▾ '; }
   .vignettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+  .vign-main { all: unset; cursor: pointer; display: block; min-width: 0; }
+  .vign-main:hover .carte, .vign-main:focus-visible .carte { outline: 2px solid var(--encre-3); outline-offset: 2px; }
+  .vign-main .etiq { display: inline-block; margin-top: 4px; font-size: 10px; }
   .vignettes small { display: block; font-size: 11px; color: var(--encre-3); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lecons { display: grid; gap: 6px; margin-top: 10px; }
   .lecons .ligne small { white-space: normal; }
@@ -412,7 +415,7 @@
         <div class="titre">Remplacées par le bot <small>déjà chez les joueurs : un coup d'œil, puis 👍 ou ↩</small></div>
         <div class="fiches" id="bot-faites"></div>
       </div>
-      <div class="bloc" id="bot-file-bloc" hidden><div class="titre">File d'attente <small>il les prend une par une</small></div><div class="vignettes" id="bot-file"></div></div>
+      <div class="bloc" id="bot-file-bloc" hidden><div class="titre">File d'attente <small>il les prend une par une · touche une carte pour la réparer toi-même (elle sort de la file dès « 🚀 Mettre en ligne »)</small></div><div class="vignettes" id="bot-file"></div></div>
       <details class="bloc"><summary class="titre">Historique <small>images gardées, validées, annulées</small></summary><div class="fiches" id="bot-histo" style="margin-top:12px"></div></details>
       <details class="bloc" id="bot-memoire-bloc"><summary class="titre">Mémoire du bot <small>les leçons qu'il suit ; ✕ pour en retirer une</small></summary><div class="lecons" id="bot-memoire"><div class="vide">Lecture…</div></div></details>
     </div>
@@ -862,7 +865,9 @@ function rendreBot() {
   poserSaufSaisie('bot-decider', decider.map((j) => ficheBot(j, 'decider')).join(''));
   poserSaufSaisie('bot-faites', faites.map((j) => ficheBot(j, 'faites')).join(''));
   poserSaufSaisie('bot-histo', histo.map((j) => ficheBot(j, 'histo')).join('') || '<div class="vide">Rien encore.</div>');
-  poser('bot-file', file.map((j) => `<div>${carteHtml(j.art, j.stars)}<small>${esc(j.name)}</small></div>`).join(''));
+  // (16/12, Hugo) une carte en file se répare aussi à la main : la toucher ouvre sa fiche (lien, photo, Ctrl+V) ;
+  // « 🚀 Mettre en ligne » la pose chez les joueurs et la sort de la file du bot (convex/imageAgent.ts poserMain)
+  poser('bot-file', file.map((j) => `<button class="vign-main" data-main="${esc(j.id)}" title="Réparer moi-même">${carteHtml(j.art, j.stars)}<small>${esc(j.name)}</small><span class="etiq ${admin?.manuels?.data?.[j.cardId] ? 'vert">✍ prête' : 'gris">✍ réparer'}</span></button>`).join(''));
   if (String(ouverte || '').startsWith('job:')) rendreTiroir();
   $('c-bot').textContent = decider.length ? String(decider.length) : '';
   const m = admin.memoire;

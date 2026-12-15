@@ -57,9 +57,18 @@ export const UPDATES: UpdateMonth[] = [
           '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums par univers.',
           '🌍 Monde : 242 nouvelles cartes, albums mieux rangés et une 6★ dans chaque album.',
           '🏅 Sport : 71 nouvelles cartes de sports moins connus et 57 albums au lieu de 113.',
-          '🎬 Pop culture : les petits albums regroupés en gros albums par univers.',
+          '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums par univers.',
           '♪ Musique des 6★ : presque toutes ont maintenant leur musique quand elles tombent — hymne de la Ligue des champions pour le foot, « Parade » des JO de Paris pour les olympiques, le thème du film culte de chaque acteur, l’OST perso des héros de jeux et d’animés, des clins d’œil pour les lieux et les voitures…',
           '📖 Le détail de chaque thème est juste en dessous.',
+        ],
+      },
+      {
+        date: '16 déc.', title: '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums', tag: 'nouveau',
+        points: [
+          '📚 Les petits albums Pop culture sont regroupés en 34 gros albums par univers (« Fantasy & sagas », « Animation : Disney, DreamWorks & cie », « Horreur & frissons », « Anime classiques »…). Le nom du film ou de la série reste imprimé sur chaque carte. Tu gardes toutes tes cartes.',
+          '🆕 240 nouvelles cartes et 49 nouveaux univers : Divergent, Wicked, Arcane, Le Comte de Monte-Cristo, Les Nouveaux Héros, Mean Girls, High School Musical, Hill House, Shadowhunters, The Penguin, Monster High, My Little Pony, Ninjago, Vagabond, Ashita no Joe… et 21 acteurs (Zoë Kravitz, Colin Farrell, Zac Efron, Lindsay Lohan…).',
+          '✅ Un petit album que tu avais déjà fini compte toujours dans tes albums terminés.',
+          '🏆 40 nouveaux titres uniques : le premier joueur à finir un gros album à 100 % gagne son titre pour toujours.',
         ],
       },
       {

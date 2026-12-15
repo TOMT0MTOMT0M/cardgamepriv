@@ -121,6 +121,9 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 - [ ] Insignes des 108 nouveaux titres (JV, Monde, Sport, Pop) à dessiner avant la fin de la semaine (Hugo) ; en attendant un « ? » (`titleBadges.ts`, `MYSTERE`).
 - [x] (16/12) Lanceur › Admin › « 🌟 5★ tirées » : toutes les 5★ déjà sorties ; celles pas en full art gardées en mémoire (compteur de l'onglet, filtre « Pas full art ») jusqu'au Design OK. L'atelier analyse aussi les 5★ (45 s). Relancer le lanceur pour le voir.
 - [x] (16/12) À créer : 66 cartes Pop sans image écartées (decisions.json, `non`) — base gardée, Hugo l'alimente.
+- [x] (16/12) **Cartes Pop importées** : 240 cartes, 49 licences (`NEW_SUBS` de make-etoiles.py, rangées dans `albumsPop.ts`), noms EN `manuel-cartes-16.json` ; 17 images de Hugo pas au format carte recadrées au centre (liste dans `.claude-tmp/pop-import.json`, à revoir dans l'admin si besoin) ; note Pop FR + EN. **Les 4 thèmes sont sur V3 : reste le gros patch (demander à Hugo).**
+- [x] (16/12) Sovereign Tower 5★ (`jv-narratifs-and-artistiques-sovereign-tower`, album « Life is Strange, Ace Attorney & jeux à histoire ») sans image : notée « à refaire » dans `revues-images.json` → onglet Design à refaire ; Hugo fait le design.
+- [x] (16/12) Lanceur › Réparateur : une carte de la file d'attente se touche → réparation à la main ; « 🚀 Mettre en ligne » la sort de la file (poserMain).
 - Vérifs à relancer : `npm run typecheck`, `npm run test:server` (458 OK au 06/12), `npm run check:i18n`
 
 ### Après v3.0.24 (06/12)

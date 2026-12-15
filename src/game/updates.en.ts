@@ -18,9 +18,18 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🎮 Video games: 857 new cards and 40 big albums by universe.',
           '🌍 World: 242 new cards, tidier albums and one 6★ in every album.',
           '🏅 Sport: 71 new cards from lesser-known sports and 57 albums instead of 113.',
-          '🎬 Pop culture: small albums merged into big albums by universe.',
+          '🎬 Pop culture: 240 new cards and 34 big albums by universe.',
           '♪ 6★ music: almost all of them now play their own music when they drop — the Champions League anthem for football, “Parade” from the Paris Olympics for Olympians, each actor’s cult film theme, the character themes of game and anime heroes, nods for places and cars…',
           '📖 Each theme is detailed just below.',
+        ],
+      },
+      {
+        date: '16 Dec', title: '🎬 Pop culture: 240 new cards and 34 big albums', tag: 'nouveau',
+        points: [
+          '📚 Small Pop culture albums are merged into 34 big albums by universe (“Fantasy & sagas”, “Animation: Disney, DreamWorks & co”, “Horror & thrills”, “Classic anime”…). The film or show name is still printed on every card. You keep all your cards.',
+          '🆕 240 new cards and 49 new universes: Divergent, Wicked, Arcane, The Count of Monte Cristo, Big Hero 6, Mean Girls, High School Musical, Hill House, Shadowhunters, The Penguin, Monster High, My Little Pony, Ninjago, Vagabond, Ashita no Joe… and 21 actors (Zoë Kravitz, Colin Farrell, Zac Efron, Lindsay Lohan…).',
+          '✅ A small album you had already finished still counts in your completed albums.',
+          '🏆 40 new unique titles: the first player to finish a big album at 100% wins its title forever.',
         ],
       },
       {
