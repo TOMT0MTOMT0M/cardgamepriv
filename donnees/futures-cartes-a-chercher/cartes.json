@@ -11828,5 +11828,735 @@
   "w": "https://fr.wikipedia.org/wiki/Drone",
   "q": "Drone",
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/IAI_Heron%28_framed%29.jpg/1280px-IAI_Heron%28_framed%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-hakuho-sho",
+  "n": "Hakuhō Shō",
+  "s": 5,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Hakuh%C5%8D_Sh%C5%8D",
+  "q": "Hakuhō Shō",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sumo_May09_Hakuho.jpg/960px-Sumo_May09_Hakuho.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-asashoryu-akinori",
+  "n": "Asashōryū Akinori",
+  "s": 4,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Asash%C5%8Dry%C5%AB_Akinori",
+  "q": "Asashōryū Akinori",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Asashoryu_2004.jpg/1280px-Asashoryu_2004.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-akebono-taro",
+  "n": "Akebono Tarō",
+  "s": 4,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Akebono_Tar%C5%8D",
+  "q": "Akebono Tarō",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/SumoAkebono.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-chiyonofuji-mitsugu",
+  "n": "Chiyonofuji Mitsugu",
+  "s": 4,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Chiyonofuji_Mitsugu",
+  "q": "Chiyonofuji Mitsugu",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kokonoe.jpg/1280px-Kokonoe.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-terunofuji-haruo",
+  "n": "Terunofuji Haruo",
+  "s": 3,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Terunofuji_Haruo",
+  "q": "Terunofuji Haruo",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Terunofuji-1_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-takanohana-koji",
+  "n": "Takanohana Kōji",
+  "s": 3,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Takanohana_K%C5%8Dji",
+  "q": "Takanohana Kōji",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Takanohana_II_2011.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-alexandre-kareline",
+  "n": "Alexandre Kareline",
+  "s": 5,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Alexandre_Kareline",
+  "q": "Alexandre Kareline",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Aleksandr_Karelin_2018.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-mijain-lopez",
+  "n": "Mijaín López",
+  "s": 4,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Mija%C3%ADn_L%C3%B3pez",
+  "q": "Mijaín López",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/US_Army_51859_Championship_match.jpg/960px-US_Army_51859_Championship_match.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-dan-gable",
+  "n": "Dan Gable",
+  "s": 3,
+  "f": "Sport — Arts martiaux & escrime",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Dan_Gable",
+  "q": "Dan Gable",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Dan_Gable.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-rico-verhoeven",
+  "n": "Rico Verhoeven",
+  "s": 4,
+  "f": "Sport — Boxe",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Rico_Verhoeven",
+  "q": "Rico Verhoeven",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Rico-training.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-peter-aerts",
+  "n": "Peter Aerts",
+  "s": 3,
+  "f": "Sport — Boxe",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Peter_Aerts",
+  "q": "Peter Aerts",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/Peter-Aerts.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-rodtang-jitmuangnon",
+  "n": "Rodtang Jitmuangnon",
+  "s": 3,
+  "f": "Sport — Boxe",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Rodtang_Jitmuangnon",
+  "q": "Rodtang Jitmuangnon",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/fb/%E3%83%AD%E3%83%83%E3%82%BF%E3%83%B3%E3%83%BB%E3%82%B8%E3%83%83%E3%83%88%E3%83%A0%E3%82%A2%E3%83%B3%E3%83%8E%E3%83%B3.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-andy-hug",
+  "n": "Andy Hug",
+  "s": 4,
+  "f": "Sport — Boxe",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Andy_Hug",
+  "q": "Andy Hug",
+  "src": "https://upload.wikimedia.org/wikipedia/en/5/55/Andy_Hug_pic.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-giorgio-petrosyan",
+  "n": "Giorgio Petrosyan",
+  "s": 3,
+  "f": "Sport — Boxe",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Giorgio_Petrosyan",
+  "q": "Giorgio Petrosyan",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/38/Giorgio_Petrosyan.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-rickson-gracie",
+  "n": "Rickson Gracie",
+  "s": 4,
+  "f": "Sport — MMA",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Rickson_Gracie",
+  "q": "Rickson Gracie",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/06/Rickson_gracie_20080608.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-helio-gracie",
+  "n": "Hélio Gracie",
+  "s": 4,
+  "f": "Sport — MMA",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/H%C3%A9lio_Gracie",
+  "q": "Hélio Gracie",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Helio_Gracie_in_2004.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-roger-gracie",
+  "n": "Roger Gracie",
+  "s": 3,
+  "f": "Sport — MMA",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Roger_Gracie",
+  "q": "Roger Gracie",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/47/RogerGracie.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-gordon-ryan",
+  "n": "Gordon Ryan",
+  "s": 3,
+  "f": "Sport — MMA",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Gordon_Ryan",
+  "q": "Gordon Ryan",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/21/ADCC_King_Gordon_Ryan_Gritty_Path_To_Glory_-_YouTube_-_10_12_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-dale-earnhardt",
+  "n": "Dale Earnhardt",
+  "s": 5,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Dale_Earnhardt",
+  "q": "Dale Earnhardt",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Dale_Earnhardt_visits_Langley_AFB.jpg/960px-Dale_Earnhardt_visits_Langley_AFB.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-richard-petty",
+  "n": "Richard Petty",
+  "s": 4,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Richard_Petty",
+  "q": "Richard Petty",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Petty%2C_Richard_%28Whitehouse%29_crop.jpg/960px-Petty%2C_Richard_%28Whitehouse%29_crop.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-jeff-gordon",
+  "n": "Jeff Gordon",
+  "s": 4,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Jeff_Gordon",
+  "q": "Jeff Gordon",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/Jeff_Gordon_wins_Phoenix_-_February_27%2C_2011_cropped.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-jimmie-johnson",
+  "n": "Jimmie Johnson",
+  "s": 3,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Jimmie_Johnson",
+  "q": "Jimmie Johnson",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Jimmie_Johnson_Sonoma_2025.jpg/960px-Jimmie_Johnson_Sonoma_2025.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-a-j-foyt",
+  "n": "A. J. Foyt",
+  "s": 3,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/A._J._Foyt",
+  "q": "A. J. Foyt",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/AJ_Foyt_at_Foyt_Wine_Vault_-_2015_-_Sarah_Stierch_2.jpg/1280px-AJ_Foyt_at_Foyt_Wine_Vault_-_2015_-_Sarah_Stierch_2.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-helio-castroneves",
+  "n": "Hélio Castroneves",
+  "s": 3,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/H%C3%A9lio_Castroneves",
+  "q": "Hélio Castroneves",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/H%C3%A9lio_Castroneves_at_the_2018_Indianapolis_500.jpg/960px-H%C3%A9lio_Castroneves_at_the_2018_Indianapolis_500.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-scott-dixon",
+  "n": "Scott Dixon",
+  "s": 2,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Scott_Dixon",
+  "q": "Scott Dixon",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Scott_Dixon_at_Road_America_in_2021.png/960px-Scott_Dixon_at_Road_America_in_2021.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-tom-kristensen",
+  "n": "Tom Kristensen",
+  "s": 3,
+  "f": "Sport — Écuries, courses & circuits",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Tom_Kristensen",
+  "q": "Tom Kristensen",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Tom_Kristensen_2013_WEC_Silverstone.jpg/1280px-Tom_Kristensen_2013_WEC_Silverstone.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-stephane-peterhansel",
+  "n": "Stéphane Peterhansel",
+  "s": 5,
+  "f": "Sport — Rallye",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/St%C3%A9phane_Peterhansel",
+  "q": "Stéphane Peterhansel",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Dakar_2016_-_Conf%C3%A9rence_de_presse_-_20151118_-_060.jpg/960px-Dakar_2016_-_Conf%C3%A9rence_de_presse_-_20151118_-_060.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-cyril-despres",
+  "n": "Cyril Despres",
+  "s": 3,
+  "f": "Sport — Rallye",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Cyril_Despres",
+  "q": "Cyril Despres",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cyrildespres.jpg/1280px-Cyrildespres.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-alejandro-galan",
+  "n": "Alejandro Galán",
+  "s": 4,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Alejandro_Gal%C3%A1n",
+  "q": "Alejandro Galán",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Alejandro_Gal%C3%A1n_-_240422_192225_%28cropped%29.jpg/960px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Alejandro_Gal%C3%A1n_-_240422_192225_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-arturo-coello",
+  "n": "Arturo Coello",
+  "s": 4,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Arturo_Coello",
+  "q": "Arturo Coello",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/Arturo_Coello.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-agustin-tapia",
+  "n": "Agustín Tapia",
+  "s": 4,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Agust%C3%ADn_Tapia",
+  "q": "Agustín Tapia",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Agustin-tapia.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-fernando-belasteguin",
+  "n": "Fernando Belasteguín",
+  "s": 4,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Fernando_Belastegu%C3%ADn",
+  "q": "Fernando Belasteguín",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/General_san_martin_Club.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-juan-lebron",
+  "n": "Juan Lebrón",
+  "s": 3,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Juan_Lebr%C3%B3n",
+  "q": "Juan Lebrón",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Juan_Lebron.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-ben-johns",
+  "n": "Ben Johns",
+  "s": 2,
+  "f": "Sport — Autres sports de raquette",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Ben_Johns",
+  "q": "Ben Johns",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ben_Johns_and_Collin_Johns.jpg/1280px-Ben_Johns_and_Collin_Johns.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-ronnie-coleman",
+  "n": "Ronnie Coleman",
+  "s": 6,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Ronnie_Coleman",
+  "q": "Ronnie Coleman",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ronnie_Coleman_8_x_Mr_Olympia_-_2009_-_6.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-hafthor-julius-bjornsson",
+  "n": "Hafþór Júlíus Björnsson",
+  "s": 5,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Haf%C3%BE%C3%B3r_J%C3%BAl%C3%ADus_Bj%C3%B6rnsson",
+  "q": "Hafþór Júlíus Björnsson",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hafth%C3%B3r_J%C3%BAl%C3%ADus_Bj%C3%B6rnsson_Scottish_Stone_Put.jpg/1280px-Hafth%C3%B3r_J%C3%BAl%C3%ADus_Bj%C3%B6rnsson_Scottish_Stone_Put.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-eddie-hall",
+  "n": "Eddie Hall",
+  "s": 4,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Eddie_Hall",
+  "q": "Eddie Hall",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Eddie_Hall_%28cropped%29.jpg/1280px-Eddie_Hall_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-mariusz-pudzianowski",
+  "n": "Mariusz Pudzianowski",
+  "s": 4,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Mariusz_Pudzianowski",
+  "q": "Mariusz Pudzianowski",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mariusz_Pudzianowski_3.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-chris-bumstead",
+  "n": "Chris Bumstead",
+  "s": 4,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Chris_Bumstead",
+  "q": "Chris Bumstead",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Chris_Bumstead_on_Gymshark.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-brian-shaw",
+  "n": "Brian Shaw",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Brian_Shaw_%28homme_fort%29",
+  "q": "Brian Shaw",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Brian_Shaw_Arnold_Classic_2017e.jpg/960px-Brian_Shaw_Arnold_Classic_2017e.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-zydrunas-savickas",
+  "n": "Žydrūnas Savickas",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/%C5%BDydr%C5%ABnas_Savickas",
+  "q": "Žydrūnas Savickas",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Zydrunas_Savickas.JPG/960px-Zydrunas_Savickas.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-lee-haney",
+  "n": "Lee Haney",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Lee_Haney",
+  "q": "Lee Haney",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lee_Haney.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-dorian-yates",
+  "n": "Dorian Yates",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Dorian_Yates",
+  "q": "Dorian Yates",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/db/Dorian_yates.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-phil-heath",
+  "n": "Phil Heath",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Phil_Heath",
+  "q": "Phil Heath",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Phil_Heath.JPG/960px-Phil_Heath.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-jay-cutler",
+  "n": "Jay Cutler (culturiste)",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Jay_Cutler_%28culturiste%29",
+  "q": "Jay Cutler (culturiste)",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jay_Cutler_%E2%80%93_Loaded_065_%2815449637712%29.jpg/1280px-Jay_Cutler_%E2%80%93_Loaded_065_%2815449637712%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-mat-fraser",
+  "n": "Mat Fraser",
+  "s": 3,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Mat_Fraser_%28athlete%29",
+  "q": "Mat Fraser",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mathew_Fraser_1.jpg/1280px-Mathew_Fraser_1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-rich-froning",
+  "n": "Rich Froning",
+  "s": 2,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Rich_Froning",
+  "q": "Rich Froning",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Rich_Froning_at_Wodapalooza_2019.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-tia-clair-toomey",
+  "n": "Tia-Clair Toomey",
+  "s": 2,
+  "f": "Sport — Force & fitness",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Tia-Clair_Toomey",
+  "q": "Tia-Clair Toomey",
+  "src": ""
+ },
+ {
+  "id": "spt-francois-d-haene",
+  "n": "François D’Haene",
+  "s": 3,
+  "f": "Sport — Athlétisme",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_D%27Haene",
+  "q": "François D’Haene",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Fran%C3%A7ois_D%27Haene_GR20_2016.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-courtney-dauwalter",
+  "n": "Courtney Dauwalter",
+  "s": 3,
+  "f": "Sport — Athlétisme",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Courtney_Dauwalter",
+  "q": "Courtney Dauwalter",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Courtney_Dauwalter_%282019%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-jim-walmsley",
+  "n": "Jim Walmsley",
+  "s": 2,
+  "f": "Sport — Athlétisme",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Jim_Walmsley",
+  "q": "Jim Walmsley",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jim_Walmsley_2014_%28cropped%29.jpg/960px-Jim_Walmsley_2014_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-xavier-thevenard",
+  "n": "Xavier Thévenard",
+  "s": 2,
+  "f": "Sport — Athlétisme",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Xavier_Th%C3%A9venard",
+  "q": "Xavier Thévenard",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Xavier_Thevenard.JPG/960px-Xavier_Thevenard.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-guillaume-nery",
+  "n": "Guillaume Néry",
+  "s": 4,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Guillaume_N%C3%A9ry",
+  "q": "Guillaume Néry",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Guillaume_Nery.jpg/960px-Guillaume_Nery.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-alexey-molchanov",
+  "n": "Alexey Molchanov",
+  "s": 3,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Alexey_Molchanov",
+  "q": "Alexey Molchanov",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Alexey_Molchanov%2C_Danmark%2C_Aarhus%2C_5th_Individual_freediving_World_Championship%2C_2009.jpg/960px-Alexey_Molchanov%2C_Danmark%2C_Aarhus%2C_5th_Individual_freediving_World_Championship%2C_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-herbert-nitsch",
+  "n": "Herbert Nitsch",
+  "s": 3,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Herbert_Nitsch",
+  "q": "Herbert Nitsch",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Herbert.nitsch.jpg/1280px-Herbert.nitsch.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-natalia-molchanova",
+  "n": "Natalia Molchanova",
+  "s": 3,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Natalia_Molchanova",
+  "q": "Natalia Molchanova",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Molchanova_Natalia_1%2C_Danmark%2C_Aarhus%2C_5th_Individual_freediving_World_Championship%2C_2009.jpg/960px-Molchanova_Natalia_1%2C_Danmark%2C_Aarhus%2C_5th_Individual_freediving_World_Championship%2C_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-enzo-maiorca",
+  "n": "Enzo Maiorca",
+  "s": 3,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Enzo_Maiorca",
+  "q": "Enzo Maiorca",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Enzo_Maiorca_%28Sorrento%2C_1974%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-robby-naish",
+  "n": "Robby Naish",
+  "s": 4,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Robby_Naish",
+  "q": "Robby Naish",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Robby_Naish_a-1.jpg/1280px-Robby_Naish_a-1.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-antoine-albeau",
+  "n": "Antoine Albeau",
+  "s": 3,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Antoine_Albeau",
+  "q": "Antoine Albeau",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Digue_Goisil_2013.JPG/1280px-Digue_Goisil_2013.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-bruno-sroka",
+  "n": "Bruno Sroka",
+  "s": 2,
+  "f": "Sport — Sports nautiques",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Bruno_Sroka",
+  "q": "Bruno Sroka",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bruno_Sroka_kitesurfing_in_the_waves.jpg/1280px-Bruno_Sroka_kitesurfing_in_the_waves.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-tess-ledeux",
+  "n": "Tess Ledeux",
+  "s": 3,
+  "f": "Sport — Freestyle & snowboard",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Tess_Ledeux",
+  "q": "Tess Ledeux",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Tess_Ledeux.jpg/960px-Tess_Ledeux.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-xavier-de-le-rue",
+  "n": "Xavier De Le Rue",
+  "s": 3,
+  "f": "Sport — Freestyle & snowboard",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Xavier_De_Le_Rue",
+  "q": "Xavier De Le Rue",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/XavierDeLeRue.JPG?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-rayssa-leal",
+  "n": "Rayssa Leal",
+  "s": 3,
+  "f": "Sport — Glisse & sports extrêmes",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Rayssa_Leal",
+  "q": "Rayssa Leal",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/2d/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Rayssa_Leal_-_240422_183748_%28cropped01%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-danny-macaskill",
+  "n": "Danny MacAskill",
+  "s": 4,
+  "f": "Sport — Glisse & sports extrêmes",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Danny_MacAskill",
+  "q": "Danny MacAskill",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Danny_MacAskill.jpg/1280px-Danny_MacAskill.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-matthias-dandois",
+  "n": "Matthias Dandois",
+  "s": 2,
+  "f": "Sport — Glisse & sports extrêmes",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Matthias_Dandois",
+  "q": "Matthias Dandois",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Matthias_Dandois_1554647.jpg/1280px-Matthias_Dandois_1554647.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-jeb-corliss",
+  "n": "Jeb Corliss",
+  "s": 2,
+  "f": "Sport — Glisse & sports extrêmes",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Jeb_Corliss",
+  "q": "Jeb Corliss",
+  "src": ""
+ },
+ {
+  "id": "spt-jason-belmonte",
+  "n": "Jason Belmonte",
+  "s": 3,
+  "f": "Sport — Billard, fléchettes & boules",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Jason_Belmonte",
+  "q": "Jason Belmonte",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/43/Jason_Belmonte_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-earl-anthony",
+  "n": "Earl Anthony",
+  "s": 2,
+  "f": "Sport — Billard, fléchettes & boules",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Earl_Anthony",
+  "q": "Earl Anthony",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Earl_Anthony.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-adolfo-cambiaso",
+  "n": "Adolfo Cambiaso",
+  "s": 4,
+  "f": "Sport — Équitation & hippisme",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Adolfo_Cambiaso",
+  "q": "Adolfo Cambiaso",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Adolfo_Cambiaso_and_Alejandro_Diaz_Alberdi.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-paul-rabil",
+  "n": "Paul Rabil",
+  "s": 3,
+  "f": "Sport — Autres sports collectifs",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Paul_Rabil",
+  "q": "Paul Rabil",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Paul_Rabil_Interview.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-lyle-thompson",
+  "n": "Lyle Thompson",
+  "s": 2,
+  "f": "Sport — Autres sports collectifs",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Lyle_Thompson",
+  "q": "Lyle Thompson",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Lyle_Thompson_on_TheAYGList.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+ },
+ {
+  "id": "spt-gary-ablett-jr",
+  "n": "Gary Ablett Jr.",
+  "s": 2,
+  "f": "Sport — Autres sports collectifs",
+  "lot": "sport",
+  "w": "https://en.wikipedia.org/wiki/Gary_Ablett_Jr.",
+  "q": "Gary Ablett Jr.",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Gary_Ablett_2019.1.jpg/960px-Gary_Ablett_2019.1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+ },
+ {
+  "id": "spt-henry-shefflin",
+  "n": "Henry Shefflin",
+  "s": 2,
+  "f": "Sport — Autres sports collectifs",
+  "lot": "sport",
+  "w": "https://fr.wikipedia.org/wiki/Henry_Shefflin",
+  "q": "Henry Shefflin",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Henry_Shefflin.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
  }
 ]
