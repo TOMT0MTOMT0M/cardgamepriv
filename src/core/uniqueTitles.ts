@@ -143,6 +143,8 @@ export const UNIQUE_TITLES: readonly UniqueTitle[] = [
   { id: 'maitre-des-blocs', setId: 'sub:jv-album-entre-amis', label: 'Maître des Blocs', tint: '#a8e8a8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
   { id: 'esprit-independant', setId: 'sub:jv-album-indes', label: 'Esprit indépendant', tint: '#d0c8f0' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
   { id: 'conteur-dhistoires', setId: 'sub:jv-album-histoire', label: 'Conteur d’histoires', tint: '#f0c8d8' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
+  // (15/12) thème Jeux vidéo entier : le titre le plus rare du gaming
+  { id: 'legende-du-gaming', setId: 'theme:gaming', label: 'Légende du Gaming', tint: '#ffd86b' }, // i18n-ok (noms des titres : l'anglais est dans i18n/en/data.ts)
 ];
 
 export const uniqueTitle = (id: string) => UNIQUE_TITLES.find((t) => t.id === id);

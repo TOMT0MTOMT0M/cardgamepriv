@@ -765,6 +765,7 @@ export const enData: Record<string, string> = {
   'ut.maitre-des-blocs': 'Master of Blocks',
   'ut.esprit-independant': 'Indie Spirit',
   'ut.conteur-dhistoires': 'Storyteller',
+  'ut.legende-du-gaming': 'Gaming Legend',
   'rou.red': 'red',
   'rou.black': 'black',
   'rou.green': 'green',
