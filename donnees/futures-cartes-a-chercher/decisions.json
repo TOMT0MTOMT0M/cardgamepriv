@@ -9,9 +9,10 @@
  "jv-gta-vice-city-gta-vi": {
   "refusee": 1,
   "par": "Hugo",
-  "t": 1797285693,
+  "t": 1797335702,
   "ok": 1,
-  "main": 1
+  "main": 1,
+  "s": 4
  },
  "jv-honkai-star-rail-acheron": {
   "ok": 1,
@@ -381,8 +382,8 @@
  "jv-digimon-metalgreymon": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797334717,
-  "s": 3
+  "t": 1797335702,
+  "s": 4
  },
  "jv-digimon-myotismon": {
   "ok": 1,
@@ -1102,7 +1103,8 @@
  "pop-le-tapis-volant": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285532
+  "t": 1797335702,
+  "s": 4
  },
  "jv-alone-in-the-dark-alone-in-the-dark": {
   "ok": 1,
@@ -1212,7 +1214,8 @@
  "pop-x-a-n-a": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285536
+  "t": 1797335702,
+  "s": 4
  },
  "jv-cyberpunk-persos-goro-takemura": {
   "ok": 1,
@@ -2209,9 +2212,9 @@
  "jv-elden-ring-persos-marika-l-eternelle": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797334717,
+  "t": 1797335702,
   "lot": 1,
-  "s": 3
+  "s": 4
  },
  "jv-final-fantasy-bartz-klauser": {
   "ok": 1,
@@ -2519,8 +2522,9 @@
  "jv-fortnite-bus-de-combat": {
   "ok": 1,
   "par": "Hugo",
-  "t": 1797285807,
-  "lot": 1
+  "t": 1797335702,
+  "lot": 1,
+  "s": 3
  },
  "jv-hades-persos-chaos-hades": {
   "ok": 1,
