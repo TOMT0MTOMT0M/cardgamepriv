@@ -249,5 +249,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (v3.0.28) Peon 1★ et Kael'thas 2★ : idem
   // (14/12) gros albums de jeux vidéo : ordre du catalogue et sous-thème noté sur les cartes tirées changés
   // (15/12) 857 cartes à créer ajoutées au catalogue : les boosters tirés par le test changent
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"aa7773ba62650466"`);
+  // (15/12) tri du thème Monde (2 163 cartes retirées) : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"58e9d3759d94ff95"`);
 });

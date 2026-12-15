@@ -157,12 +157,20 @@ NEW_SUBS = {
     'jv-zenless-zone-zero': ('Zenless Zone Zero', 'ZZZ', 'jeux-video', 'Zenless Zone Zero'),
     'boule-et-bill': ('Boule & Bill', 'BOU', 'dessins', 'Billy & Buddy'),
     'kid-paddle': ('Kid Paddle', 'KI1', 'dessins', 'Kid Paddle'),
+    # (15/12, Hugo) tri du thème Monde : albums réunis ou nouveaux (les albums à titre unique gardent leur id)
+    'iles': ('Îles', 'ILE', 'lieux', 'Islands'),
+    'villes-des-ameriques': ('Villes des Amériques', 'AMR', 'lieux', 'Cities of the Americas'),
+    'villes-asie-afrique-oceanie': ('Villes d’Asie, d’Afrique & d’Océanie', 'AFO', 'lieux', 'Cities of Asia, Africa & Oceania'),
+    'chiens-chats': ('Chiens & chats', 'CHT', 'animaux', 'Dogs & cats'),
+    'boissons-energisantes': ('Boissons énergisantes', 'ENR', 'nourriture', 'Energy drinks'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {
     'spt-fc-barcelona': 'spt-fc-barcelone', 'pop-majin-boo': 'pop-boo', 'pop-shen-long': 'pop-shenron',
     'jv-genshin-impact-aether-lumine': 'jv-genshin-impact-voyageur-aether', 'jv-genshin-impact-childe-tartaglia': 'jv-genshin-impact-tartaglia',
     'jv-genshin-impact-wanderer-genshin': 'jv-genshin-impact-nomade-wanderer',
+    # (15/12) tri Monde : même parc, mêmes étoiles
+    'geo-portaventura': 'geo-portaventura-world',
     # (v2.1.49) audit de cohérence
     'spt-liverpool-f-c': 'spt-liverpool-football-club',
     'spt-chelsea-football-club': 'spt-chelsea-f-c',
@@ -248,7 +256,9 @@ MANUAL_REMAP = {
 }
 
 # (01/12) déjà remboursée (REFUND_30_11, convex/purgedCards.ts) : reste retirée sans transfert, même si sa jumelle a baissé
-NO_REMAP = {'spt-yuliya-yefimova'}
+NO_REMAP = {'spt-yuliya-yefimova',
+            # (15/12) tri Monde : même nom qu'une carte d'un autre thème (ville de Salé ≠ « Salé » de la Pop…) : remboursées
+            'geo-sale', 'geo-samara', 'zoo-ablette', 'zoo-sanglier'}
 # (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
 SAME_STARS = {'spt-bayern-munich', 'pop-wankil-studio'}
 # (01/12, Hugo : « n'y touche plus ») étoiles Warcraft FIGÉES : aucun audit ni import ne les change sans sa demande explicite

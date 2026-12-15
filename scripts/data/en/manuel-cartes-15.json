@@ -1,0 +1,21 @@
+{
+"names": {
+"geo-jeddah": "Jeddah",
+"geo-aleppo": "Aleppo",
+"geo-basrah": "Basra",
+"geo-madinah": "Medina",
+"geo-giza": "Giza",
+"geo-tangier": "Tangier",
+"geo-odesa": "Odesa",
+"geo-krakow": "Kraków",
+"geo-zaragoza": "Zaragoza",
+"geo-sevilla": "Seville",
+"geo-frankfurt-am-main": "Frankfurt",
+"geo-palermo": "Palermo",
+"geo-gothenburg": "Gothenburg",
+"zoo-chien-husky-siberien": "Siberian Husky",
+"zoo-chien-berger-allemand": "German Shepherd",
+"zoo-chat-domestique": "European Shorthair"
+},
+"uncertain": {}
+}
