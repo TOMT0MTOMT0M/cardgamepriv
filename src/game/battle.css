@@ -95,29 +95,37 @@
 .bt-p-h > b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bt-lead-b { font-style: normal; font: var(--gm-label); letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 7px; border-radius: var(--r-pill); background: #fff; color: #000; }
 .bt-score { margin-left: auto; font: 700 16px var(--mono); white-space: nowrap; }
-.bt-reel { position: relative; height: 74px; overflow: hidden; border-radius: var(--r-ctl); background: #0a0a0a; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.bt-strip { position: absolute; left: 0; top: 6px; display: flex; gap: 6px; will-change: transform; }
-.bt-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #000; }
-.bt-c { position: relative; flex: 0 0 46px; height: 62px; border-radius: 6px; box-sizing: border-box; border: 2px solid var(--rc); background: var(--rd); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; color: #fff; font: 800 10px Inter, sans-serif; }
-.bt-c.hit { cursor: pointer; }
-.bt-c.hit small { position: absolute; left: 50%; bottom: -2px; transform: translate(-50%, 100%); display: none; }
-.bt-got { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
-.bt-pk { display: inline-flex; gap: 1px; padding: 2px; border: 1px solid var(--gm-line); border-radius: 5px; }
-.bt-c.mini { flex: none; width: 7px; height: 10px; border-width: 0; border-radius: 1.5px; background: var(--rc); padding: 0; }
-.bt-c.mini b { display: none; }
+/* (16/12, Hugo) rubans de VRAIES cartes (tuiles du jeu, design compris), taille par --cw */
+.bt-reel { --cw: 74px; position: relative; height: calc(var(--cw) * 88 / 63 + 16px); overflow: hidden; border-radius: var(--r-ctl); background: #0a0a0a; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.bt-strip { position: absolute; left: 0; top: 8px; display: flex; gap: 8px; will-change: transform; }
+.bt-strip .tile { flex: 0 0 var(--cw); width: var(--cw); content-visibility: visible; padding: 3px; }
+.bt-strip .tile .name, .bt-got .tile .name { font-size: 9px; }
+.bt-strip .tile.bt-hit.on { box-shadow: 0 0 0 2px #fff, 0 0 18px -2px var(--rc); }
+.bt-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; z-index: 4; background: #fff; box-shadow: 0 0 0 1px #000; pointer-events: none; }
+.bt-got { display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; }
+.bt-pk { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
+.bt-got .tile { width: 40px; flex: none; padding: 2px; content-visibility: visible; }
+.bt-got .tile .meta { display: none; }
 .bt-ctl { display: flex; justify-content: center; }
 
-/* ordinateur : une colonne par joueur, rubans verticaux en équipe (VS au milieu) */
+/* ordinateur : arène plus large, cartes plus grandes, une colonne par joueur, rubans verticaux en équipe (VS au milieu) */
+.games > .gm-body:has(.bt-arena-w.desk) { max-width: 1480px; }
+.bt-arena-w.desk .bt-reel { --cw: 112px; }
+.bt-arena-w.desk .bt-got .tile { width: 58px; }
+.bt-arena-w.desk .bt-p-h > b { font-size: 16px; }
+.bt-arena-w.desk .bt-score { font-size: 20px; }
+.bt-arena-w.desk .bt-p-h .bt-ava { width: 32px; height: 32px; }
+.bt-arena-w.desk .bt-room-h > div b { font-size: 22px; }
 .bt-arena-w.desk .bt-arena { flex-direction: row; align-items: stretch; }
 .bt-arena-w.desk .bt-side { flex: 1; flex-direction: row; }
-.bt-arena-w.desk .bt-arena:not(.teams) { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.bt-arena-w.desk .bt-arena:not(.teams) { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .bt-arena-w.desk .bt-arena:not(.teams) .bt-side { display: contents; }
 .bt-arena-w.desk .bt-arena.teams .bt-side { flex-wrap: wrap; }
 .bt-arena-w.desk .bt-arena.teams .bt-side-h { flex-basis: 100%; }
 .bt-arena-w.desk .bt-arena.teams .bt-p { flex: 1; min-width: 0; }
-.bt-arena-w.desk .bt-arena.teams .bt-reel { height: 260px; mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
-.bt-arena-w.desk .bt-arena.teams .bt-strip { flex-direction: column; left: 50%; top: 0; margin-left: -23px; }
-.bt-arena-w.desk .bt-arena.teams .bt-strip .bt-c { flex: 0 0 62px; width: 46px; }
+.bt-arena-w.desk .bt-arena.teams .bt-reel { --cw: 96px; height: 420px; mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.bt-arena-w.desk .bt-arena.teams .bt-strip { flex-direction: column; left: 50%; top: 0; margin-left: calc(var(--cw) / -2); }
+.bt-arena-w.desk .bt-arena.teams .bt-strip .tile { flex: 0 0 auto; }
 .bt-arena-w.desk .bt-arena.teams .bt-mark { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
 
 /* victoire */
@@ -126,6 +134,7 @@
 .bt-win p { margin: 0; color: var(--ink-2, #bdbdbd); }
 .bt-won, .bt-pick-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
 .bt-won .tile { cursor: pointer; }
+.bt-arena-w.desk .bt-won { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .bt-rank { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; counter-reset: r; }
 .bt-rank li { counter-increment: r; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); font-size: 13px; }
 .bt-rank li::before { content: counter(r); font: 600 12px var(--mono); color: var(--ink-3, #8c8c8c); width: 14px; }

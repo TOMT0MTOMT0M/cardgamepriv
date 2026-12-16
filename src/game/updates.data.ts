@@ -46,6 +46,14 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '16 déc.', title: '⚔️ Battle : on voit enfin les cartes', tag: 'amélioré',
+        points: [
+          '🃏 Les rubans de la rediffusion font défiler les vraies cartes tirées, avec leur design, et s’arrêtent sur la meilleure de chaque booster.',
+          '📦 Sous chaque joueur, le booster de la manche s’affiche carte par carte (le dernier en tête), plus seulement sa rareté.',
+          '🖥️ Sur ordinateur, l’arène est plus large et les cartes plus grandes.',
+        ],
+      },
+      {
         date: '16 déc.', title: '⚔️ Nouveau : la Battle remplace Pack Battle et Battle Royale', tag: 'nouveau', featured: true,
         lead: 'Un seul jeu pour s’affronter à l’ouverture : tout le monde ouvre la même suite de boosters, et le plus gros total d’étoiles rafle toutes les cartes. Plus besoin d’être connectés en même temps.',
         points: [

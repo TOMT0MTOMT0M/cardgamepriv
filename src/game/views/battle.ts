@@ -12,7 +12,6 @@ import { BATTLE_DELAYS_H, BATTLE_MAX_PACKS, BATTLE_MAX_SEATS, battlePrice, seatF
 import { CARD_STARS, fmtCoins } from '../../core/economy';
 import { packChoiceLabel, packChoices, type GameCard } from '../../core/games';
 import { liveEvent, type PackEvent } from '../../core/events';
-import { rarity, type RarityId } from '../../core/rarity';
 import { DUR, EASING, STAGGER, reducedMotion } from '../../core/motion';
 import { cardTile, errMsg, esc, fmtDelay, toast } from '../ui';
 import { coinsHtml } from './wallet';
@@ -37,9 +36,11 @@ const packLabel = (p: BattlePack, ev: PackEvent | null) => (p.eventId ? (ev && e
 const packChip = (p: BattlePack, ev: PackEvent | null, cls = '') => `<span class="gm-pack ${p.eventId ? 'ev' : p.kind === 'bebou' ? 'bebou' : `t-${p.themeId}`} ${cls}">${esc(packLabel(p, ev))}</span>`;
 const starsOfPack = (cards: GameCard[]) => cards.reduce((a, c) => a + (CARD_STARS[c.rarity] ?? 0), 0);
 const bestOf = (cards: GameCard[]) => cards.reduce((a, c) => (CARD_STARS[c.rarity] > CARD_STARS[a.rarity] ? c : a), cards[0]);
-const chip = (r: RarityId, extra = '') => {
-  const x = rarity(r);
-  return `<span class="bt-c ${extra}" style="--rc:${x.hex};--rd:${x.deepHex}"><b>★${CARD_STARS[r]}</b></span>`;
+/** (16/12, Hugo) tuile de la vraie carte (design compris) pour les rubans et les boosters gagnés */
+const tileOf = (c: GameCard, cls = '') => {
+  const t = cardTile(c.cardId, c.rarity, { mini: true });
+  if (cls) t.classList.add(cls);
+  return t;
 };
 
 export function createBattlePages(ctx: BattleCtx) {
@@ -291,11 +292,8 @@ export function createBattlePages(ctx: BattleCtx) {
     const totals = b.players.map(() => 0);
     const pEls = new Map<number, HTMLElement>();
     body.querySelectorAll<HTMLElement>('.bt-p').forEach((e) => pEls.set(Number(e.dataset.i), e));
-    const FILL = 26;
-    const filler = (): RarityId => {
-      const x = Math.random();
-      return x < 0.5 ? 'common' : x < 0.75 ? 'uncommon' : x < 0.9 ? 'rare' : x < 0.97 ? 'epic' : x < 0.995 ? 'legendary' : 'mythic';
-    };
+    // (16/12, Hugo) ruban de vraies cartes : celles tirées dans cette manche par tous les joueurs (cartes réelles, nombre borné)
+    const FILL = 18;
     const teamScore = () =>
       Array.from({ length: b.teams }, (_, t) => {
         const m = b.players.map((p, i) => (p.team === t ? i : -1)).filter((i) => i >= 0);
@@ -332,8 +330,13 @@ export function createBattlePages(ctx: BattleCtx) {
       b.players.forEach((_, i) => {
         const pack = res.cards[i][k];
         totals[i] += starsOfPack(pack);
-        const got = pEls.get(i)!.querySelector<HTMLElement>('.bt-got')!;
-        got.insertAdjacentHTML('beforeend', `<span class="bt-pk" title="${esc(pack.map((c) => c.cardName).join(', '))}">${pack.map((c) => chip(c.rarity, 'mini')).join('')}</span>`);
+        const el = pEls.get(i)!;
+        el.querySelector('.bt-hit')?.classList.add('on');
+        // le booster de la manche, meilleure carte d'abord, posé en tête (la dernière manche reste en vue)
+        const g = document.createElement('span');
+        g.className = 'bt-pk';
+        g.append(...pack.slice().sort((x, y) => CARD_STARS[y.rarity] - CARD_STARS[x.rarity]).map((c) => tileOf(c)));
+        el.querySelector<HTMLElement>('.bt-got')!.prepend(g);
       });
       paintScores();
     };
@@ -358,19 +361,18 @@ export function createBattlePages(ctx: BattleCtx) {
       const reel = pEls.get(i)!.querySelector<HTMLElement>('.bt-reel')!;
       const strip = reel.querySelector<HTMLElement>('.bt-strip')!;
       const top = bestOf(res.cards[i][kk]);
-      const list: RarityId[] = Array.from({ length: FILL + 3 }, filler);
-      list[FILL] = top.rarity;
-      strip.innerHTML = list.map((r, j) => chip(r, j === FILL ? 'hit' : '')).join('');
+      const pool = res.cards.flatMap((pc) => pc[kk]);
+      const list = Array.from({ length: FILL + 3 }, () => pool[Math.floor(Math.random() * pool.length)]);
+      list[FILL] = top;
+      strip.replaceChildren(...list.map((c, j) => tileOf(c, j === FILL ? 'bt-hit' : '')));
       const hit = strip.children[FILL] as HTMLElement;
-      hit.insertAdjacentHTML('beforeend', `<small>${esc(top.cardName)}</small>`);
-      hit.dataset.card = top.cardId;
       const vert = desk && b.size > 1;
       const axis = vert ? 'Y' : 'X';
       const box = vert ? reel.clientHeight : reel.clientWidth;
       const at = vert ? hit.offsetTop + hit.offsetHeight / 2 : hit.offsetLeft + hit.offsetWidth / 2;
       const to = Math.round(box / 2 - at);
       strip.style.transform = `translate${axis}(${to}px)`;
-      if (!anim) return;
+      if (!anim) return void hit.classList.add('on');
       const a = strip.animate([{ transform: `translate${axis}(0px)` }, { transform: `translate${axis}(${to}px)` }], { duration: slow ? DUR.ceremonie * 1.6 : DUR.ceremonie, delay, easing: EASING.entree, fill: 'backwards' });
       anims.push(a);
     }
