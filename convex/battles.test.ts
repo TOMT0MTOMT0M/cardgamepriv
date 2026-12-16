@@ -169,4 +169,35 @@ describe('serveur', () => {
     const rows = await t.query(api.feed.bigPulls, {});
     expect(rows.map((r) => r.via ?? null)).toEqual([null, 'battle']);
   });
+
+  test('classement : victoires et plus gros gain (lot 4)', async () => {
+    const { t, u } = await setup(['a', 'b']);
+    for (let k = 0; k < 2; k++) {
+      const id = await t.mutation(api.games.battleCreate, { sessionToken: u.a.token, packs: [{ kind: 'bebou' }], teams: 2, size: 1, hours: 3, friendsOnly: false });
+      await t.mutation(api.games.battleJoin, { sessionToken: u.b.token, battleId: id });
+      await settle(t);
+    }
+    const r = await t.query(api.battles.ranking, {});
+    const rows = await t.run(async (ctx) => ctx.db.query('battleStats').collect());
+    expect(rows.map((x) => x.played)).toEqual([2, 2]);
+    expect(rows.reduce((a, x) => a + x.wins, 0)).toBeGreaterThanOrEqual(2);
+    expect(r.wins.length).toBeGreaterThan(0);
+    expect(r.best[0].best).toBeGreaterThan(0);
+  });
+
+  test('migration : Pack Battle / Battle Royale ouverts annulés, rien d’autre (lot 4)', async () => {
+    const { t, u } = await setup(['a']);
+    const ids = await t.run(async (ctx) => {
+      const side = { userId: u.a.userId, name: 'a', packs: [{ kind: 'bebou' as const }], stake: { coins: 0, cards: [] }, ready: false };
+      const open = await ctx.db.insert('duels', { creatorId: u.a.userId, status: 'open', sides: [side], createdAt: 1 } as never);
+      const done = await ctx.db.insert('duels', { creatorId: u.a.userId, status: 'done', sides: [side], createdAt: 1 } as never);
+      const ro = await ctx.db.insert('royales', { creatorId: u.a.userId, status: 'open', players: [{ userId: u.a.userId, name: 'a', pack: { kind: 'bebou' } }], createdAt: 1 } as never);
+      return { open, done, ro };
+    });
+    expect(await t.mutation(internal.migrations.closeOldGames, {})).toEqual({ duels: 1, royales: 1 });
+    expect(await t.mutation(internal.migrations.closeOldGames, {})).toEqual({ duels: 0, royales: 0 });
+    const st = await t.run(async (ctx) => [(await ctx.db.get(ids.open))!.status, (await ctx.db.get(ids.done))!.status, (await ctx.db.get(ids.ro))!.status]);
+    expect(st).toEqual(['cancelled', 'done', 'cancelled']);
+    expect(await coins(t, u.a.userId)).toBe(10_000);
+  });
 });

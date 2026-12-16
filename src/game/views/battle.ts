@@ -64,18 +64,40 @@ export function createBattlePages(ctx: BattleCtx) {
         .map((b) => `<a class="bt-ready" href="#/jeux/battle/${b.id}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span><b>${tr('bt.readyT')}</b><small>${formatLabel(b)} · ${tr('bt.nPacks', { n: b.packs.length })} · ${tr('bt.hidden')}</small></span><em>${tr('bt.watch')}</em></a>`)
         .join('');
       const lists = [last.open, last.mine.filter((b) => b.status === 'open' || b.status === 'done'), last.mine.filter((b) => b.status !== 'open')];
-      const labels = [tr('bt.tabOpen', { n: last.open.length }), tr('bt.tabMine'), tr('bt.tabDone')];
+      const labels = [`${tr('bt.tabOpen')}${last.open.length ? ` <small>${last.open.length}</small>` : ''}`, tr('bt.tabMine'), tr('bt.tabDone'), tr('bt.tabRank')];
       const nav = body.querySelector<HTMLElement>('.bt-tabs')!;
       nav.innerHTML = labels.map((l, i) => `<button type="button" class="${i === tab ? 'on' : ''}" data-i="${i}">${l}</button>`).join('');
       nav.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => ((tab = Number(b.dataset.i)), draw())));
       const list = body.querySelector<HTMLElement>('.bt-list')!;
+      if (tab === 3) return void rankTab(list);
       const items = tab === 1 ? last.mine.filter((b) => b.status === 'open') : lists[tab];
+      list.classList.remove('bt-rank-w');
       list.innerHTML = items.length ? items.map(card).join('') : `<p class="bt-empty muted">${tab === 0 ? tr('bt.noneOpen') : tr('bt.noneMine')}</p>`;
       list.querySelectorAll<HTMLButtonElement>('[data-join]').forEach((b) => b.addEventListener('click', (e) => (e.preventDefault(), void join(b.dataset.join!, b.dataset.team ? Number(b.dataset.team) : undefined, b))));
     };
     ctx.unsubs.push(backend.eco.watchBattles((l) => ((last = l), draw())));
     const tick = window.setInterval(draw, 30_000);
     ctx.unsubs.push(() => clearInterval(tick));
+  }
+
+  /** (lot 4) classement : lu une fois à l'ouverture de l'onglet (pas d'abonnement), gardé 60 s */
+  let rank: { at: number; data: Awaited<ReturnType<typeof backend.eco.battleRanking>> } | null = null;
+  function rankTab(list: HTMLElement) {
+    list.classList.add('bt-rank-w');
+    const paint = () => {
+      if (!rank || !list.isConnected || !list.classList.contains('bt-rank-w')) return;
+      const me = ctx.myId();
+      type Row = Awaited<ReturnType<typeof backend.eco.battleRanking>>['wins'][number];
+      const col = (title: string, rows: Row[], val: (r: (typeof rows)[number]) => string) =>
+        `<section class="bt-rank-c"><span class="bt-lbl">${title}</span>${rows.length ? `<ol class="bt-rank">${rows.map((r) => `<li class="${r.userId === me ? 'w' : ''}">${ava(r.name, r.avatarUrl)}<b>${esc(r.name)}</b><em>${val(r)}</em></li>`).join('')}</ol>` : `<p class="muted bt-note">${tr('bt.rankEmpty')}</p>`}</section>`;
+      list.innerHTML = col(tr('bt.rankWins'), rank.data.wins, (r) => tr('bt.rankWinsV', { n: r.wins, p: r.played })) + col(tr('bt.rankBest'), rank.data.best, (r) => `${r.best} ★`);
+    };
+    if (rank && Date.now() - rank.at < 60_000) return paint();
+    list.innerHTML = `<p class="muted bt-note">${tr('bt.rankLoading')}</p>`;
+    backend.eco.battleRanking().then(
+      (data) => ((rank = { at: Date.now(), data }), paint()),
+      (e) => (list.innerHTML = `<p class="muted bt-note">${esc(errMsg(e))}</p>`),
+    );
   }
 
   function card(b: BattleView) {
@@ -112,7 +134,7 @@ export function createBattlePages(ctx: BattleCtx) {
   }
 
   // ═════════════════════════════ créer
-  function create() {
+  function create(friendsOnly = false) {
     watchEv();
     const FORMATS = [
       { k: '1v1', teams: 2, size: 1 },
@@ -121,7 +143,7 @@ export function createBattlePages(ctx: BattleCtx) {
       { k: '4v4', teams: 2, size: 4 },
       { k: 'ffa', teams: 0, size: 1 },
     ];
-    const st = { fmt: 0, seats: 4, seq: [] as BattlePack[], delay: 1, friendsOnly: false };
+    const st = { fmt: 0, seats: 4, seq: [] as BattlePack[], delay: 1, friendsOnly };
     body.innerHTML = `<form class="bt bt-form">
       <section><span class="bt-lbl">${tr('bt.s1')}</span><div class="bt-seg bt-fmt"></div><div class="bt-seats" hidden><span>${tr('bt.seats')}</span><span class="bt-step"><button type="button" class="bt-less" aria-label="${tr('bt.less')}">−</button><b></b><button type="button" class="bt-more" aria-label="${tr('bt.more')}">+</button></span></div></section>
       <section><span class="bt-lbl">${tr('bt.s2')} <em class="bt-count"></em></span><div class="bt-seq"></div><div class="bt-add"></div></section>

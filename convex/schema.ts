@@ -608,6 +608,23 @@ export default defineSchema({
   }).index('by_status', ['status', 'deadline']),
 
   /** (16/12) une ligne par joueur et par battle : « Mes battles » sans relire la table */
+  /**
+   * (16/12, Battle lot 4) CLASSEMENT des battles : une ligne par joueur, posée au départ de chaque battle
+   * (convex/games.ts `resolveBattleDoc`) ; lue d'un coup par `battles.ranking` (≈ 50 lignes).
+   * `best` = étoiles des cartes remportées dans une seule battle (le plus gros gain).
+   */
+  battleStats: defineTable({
+    userId: v.id('users'),
+    name: v.string(),
+    avatarUrl: v.optional(v.string()),
+    played: v.number(),
+    wins: v.number(),
+    best: v.number(),
+    bestAt: v.optional(v.number()),
+  })
+    .index('by_user', ['userId'])
+    .index('by_wins', ['wins'])
+    .index('by_best', ['best']),
   battleEntries: defineTable({
     userId: v.id('users'),
     battleId: v.id('battles'),

@@ -16,7 +16,7 @@ import { fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
 import { pityAfter, pityForces } from '../src/core/pity';
 import { themeById } from '../src/core/sets/themes';
-import { cardsValue, rollPackCoins, stakeValue } from '../src/core/economy';
+import { CARD_STARS, cardsValue, rollPackCoins, stakeValue } from '../src/core/economy';
 import {
   DUEL_MAX_PACKS,
   ROYALE_MAX,
@@ -566,6 +566,7 @@ async function resolveBattleDoc(ctx: MutationCtx, b: Doc<'battles'>) {
     const won = res.winners.includes(p.team);
     await patchEcon(ctx, p.userId, (e) => ({ ...e, gamesPlayed: e.gamesPlayed + 1, gamesWon: e.gamesWon + (won ? 1 : 0) }));
     await bumpWeekly(ctx, p.userId, { type: 'game', won });
+    await bumpBattleStats(ctx, p, won, res.awarded[i].reduce((a, c) => a + CARD_STARS[c.rarity], 0), now);
     // les 6★ et secrètes passent dans « Gros tirages », au nom de celui qui les GAGNE, marquées « BATTLE »
     for (const c of res.awarded[i]) if (RARITY_TIER[c.rarity] >= RARITY_TIER.mythic) await announceBattleCard(ctx, p, c, now);
     await notify(ctx, p.userId, { kind: 'game', title: fm('n.battleReady'), body: fm('n.battleReadyBody'), url: `#/jeux/battle/${b._id}`, tag: `battle-${b._id}` });
@@ -582,6 +583,14 @@ async function resolveBattleDoc(ctx: MutationCtx, b: Doc<'battles'>) {
     createdAt: now,
   });
   await ctx.db.patch(b._id, { status: 'done', result: { cards, stars: res.stars, teamScore: res.teamScore, winners: res.winners, awarded: res.awarded }, seenBy: [], resolvedAt: now });
+}
+
+/** (lot 4) classement des battles : parties, victoires, plus gros gain (étoiles remportées en une battle) */
+async function bumpBattleStats(ctx: MutationCtx, p: Doc<'battles'>['players'][number], won: boolean, gain: number, now: number) {
+  const row = await ctx.db.query('battleStats').withIndex('by_user', (q) => q.eq('userId', p.userId)).first();
+  const who = { name: p.name, ...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {}) };
+  if (!row) return void (await ctx.db.insert('battleStats', { userId: p.userId, ...who, played: 1, wins: won ? 1 : 0, best: gain, ...(gain ? { bestAt: now } : {}) }));
+  await ctx.db.patch(row._id, { ...who, played: row.played + 1, wins: row.wins + (won ? 1 : 0), ...(gain > row.best ? { best: gain, bestAt: now } : {}) });
 }
 
 async function announceBattleCard(ctx: MutationCtx, p: Doc<'battles'>['players'][number], c: GameCard, now: number) {

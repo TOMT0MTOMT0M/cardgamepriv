@@ -724,7 +724,7 @@ export const en: Dict = {
   'wk.contract': { one: 'Sign {n} contract', other: 'Sign {n} contracts' },
   'wk.trade': { one: 'Complete or offer {n} trade', other: 'Complete or offer {n} trades' },
   'wk.game': 'Play {n} games in Games',
-  'wk.win': { one: 'Win {n} battle (Pack Battle or Royale)', other: 'Win {n} battles (Pack Battle or Royale)' },
+  'wk.win': { one: 'Win {n} Battle', other: 'Win {n} Battles' },
   'wk.burn': 'Burn {n} duplicates for coins',
 
   // ───── src/game/ui.ts (à la main) ─────

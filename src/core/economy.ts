@@ -425,7 +425,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   A('games-1', 'Joueur', 'Joue une partie dans l’espace Jeux', 1, 'gamesPlayed', 1),
   A('games-25', 'Habitué du casino', 'Joue 25 parties', 2, 'gamesPlayed', 25),
   A('games-100', 'Pilier du casino', 'Joue 100 parties', 3, 'gamesPlayed', 100),
-  A('wins-1', 'Première victoire', 'Gagne un Pack Battle ou une Battle Royale', 1, 'gamesWon', 1),
+  A('wins-1', 'Première victoire', 'Gagne une Battle', 1, 'gamesWon', 1),
   A('wins-10', 'Vainqueur', 'Gagne 10 batailles', 2, 'gamesWon', 10),
   A('wins-50', 'Invaincu', 'Gagne 50 batailles', 3, 'gamesWon', 50),
   A('roulette-1', 'Jackpot', 'Remporte le pot de la roulette', 3, 'rouletteWins', 1),

@@ -30,7 +30,8 @@ export interface FriendsView {
  * (V3, QOL F) « Défier » : l'écran de création d'un Pack Battle, adversaire déjà choisi (boosters et mise au choix,
  * comme d'habitude ; l'invité reçoit la notification de `games:createDuel`). Profil d'un joueur et ligne d'un ami.
  */
-export const challengeHref = (userId: string) => `#/jeux/duel/vs/${encodeURIComponent(userId)}`;
+/** (16/12) « Défier » : une Battle 1v1 « amis seulement » (l'ami la voit dans son lobby et la notification) */
+export const challengeHref = (_userId: string) => '#/jeux/battle/new/amis';
 
 /** « à l'instant », « il y a 12 min », « il y a 3 h », « hier », « il y a 4 j » */
 export function ago(t: number, now = Date.now()): string {

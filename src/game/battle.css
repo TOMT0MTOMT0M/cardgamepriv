@@ -135,3 +135,11 @@
 .bt-win-a > * { flex: 1 1 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 @keyframes bt-in { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .bt-win { animation: none; } }
+
+/* (lot 4) classement des battles : deux colonnes (victoires, plus gros gain) */
+.bt-list.bt-rank-w { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.bt-rank-c { display: flex; flex-direction: column; gap: 8px; }
+.bt-rank li .bt-ava { margin: 0; width: 22px; height: 22px; }
+.bt-tabs { flex-wrap: nowrap; }
+.bt-tabs button small { font: 600 10.5px var(--mono); opacity: 0.7; }
+.bt-tabs button { flex: 1 1 0; min-width: 0; padding: 0 2px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

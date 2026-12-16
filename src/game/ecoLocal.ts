@@ -575,6 +575,21 @@ export function createLocalEco(host: LocalEcoHost) {
         return b.id;
       }),
     joinBattle: () => Promise.reject(new Error(tr('bt.demoJoin'))),
+    // démo : classement recalculé depuis les battles finies de ce navigateur
+    battleRanking: async () => {
+      const m = new Map<string, { userId: string; name: string; played: number; wins: number; best: number }>();
+      for (const b of battles())
+        if (b.status === 'done' && b.result)
+          b.players.forEach((p, i) => {
+            const r = m.get(p.userId) ?? { userId: p.userId, name: p.name, played: 0, wins: 0, best: 0 };
+            r.played++;
+            if (b.result!.winners.includes(p.team)) r.wins++;
+            r.best = Math.max(r.best, b.result!.awarded[i].reduce((a, c) => a + CARD_STARS[c.rarity], 0));
+            m.set(p.userId, r);
+          });
+      const all = [...m.values()];
+      return { wins: all.filter((r) => r.wins).sort((a, b) => b.wins - a.wins).slice(0, 15), best: all.filter((r) => r.best).sort((a, b) => b.best - a.best).slice(0, 15) };
+    },
     seenBattle: (bid) =>
       act(() => {
         const b = battles().find((x) => x.id === bid);

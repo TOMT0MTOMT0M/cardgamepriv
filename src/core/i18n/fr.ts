@@ -647,7 +647,7 @@ export const fr = {
   'wk.contract': { one: 'Signe {n} contrat', other: 'Signe {n} contrats' },
   'wk.trade': { one: 'Conclus ou propose {n} échange', other: 'Conclus ou propose {n} échanges' },
   'wk.game': 'Joue {n} parties dans l’espace Jeux',
-  'wk.win': { one: 'Gagne {n} bataille (Pack Battle ou Royale)', other: 'Gagne {n} batailles (Pack Battle ou Royale)' },
+  'wk.win': { one: 'Gagne {n} Battle', other: 'Gagne {n} Battles' },
   'wk.burn': 'Brûle {n} doublons contre des pièces',
 
   // ───── src/game/ui.ts (à la main) ─────

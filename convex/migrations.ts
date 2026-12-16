@@ -478,6 +478,26 @@ export const markBigPulls = internalMutation({
 });
 
 /**
+ * (16/12, Battle — docs/chantiers/battle.md, lot 4) Pack Battle et Battle Royale remplacés par la Battle : les parties
+ * encore OUVERTES passent en `cancelled`. Rien n'est débité avant leur départ (boosters, pièces et cartes partent au
+ * verrouillage, convex/games.ts `resolveDuel` / `startRoyale`) : rien à rendre. Idempotente (ne lit que `open`, par
+ * l'index `by_status`) ; relancée à chaque mise en ligne, elle ferme aussi une partie créée par un vieil onglet.
+ *
+ *   npx convex run migrations:closeOldGames
+ */
+export const closeOldGames = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now();
+    const duels = await ctx.db.query('duels').withIndex('by_status', (q) => q.eq('status', 'open')).take(500);
+    for (const d of duels) await ctx.db.patch(d._id, { status: 'cancelled', resolvedAt: now });
+    const royales = await ctx.db.query('royales').withIndex('by_status', (q) => q.eq('status', 'open')).take(500);
+    for (const r of royales) await ctx.db.patch(r._id, { status: 'cancelled', resolvedAt: now });
+    return { duels: duels.length, royales: royales.length };
+  },
+});
+
+/**
  * (audit perf 12/11, décision 8) PRÉSENCE : une carte publique par joueur (convex/presence.ts). Crée d'un coup les
  * lignes manquantes — tant que la table est vide, le serveur lit et écrit `users` comme avant. Idempotente.
  *

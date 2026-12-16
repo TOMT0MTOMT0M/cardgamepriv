@@ -122,6 +122,10 @@ export function createOnlineEco(): EcoBackend {
     watchBattle: (id, cb) => net.watch(api.battles.get, { battleId: id as Id<'battles'> }, (b) => cb(b ? battle(b) : null)),
     createBattle: async (o) => String(await net.call(api.games.battleCreate, { ...o, packs: o.packs.map((p) => ({ kind: p.kind, ...(p.themeId ? { themeId: p.themeId } : {}), ...(p.eventId ? { eventId: p.eventId as Id<'packEvents'> } : {}) })) })),
     joinBattle: async (id, team) => void (await net.call(api.games.battleJoin, { battleId: id as Id<'battles'>, ...(team === undefined ? {} : { team }) })),
+    battleRanking: async () => {
+      const r = await net.ask(api.battles.ranking, {}, false);
+      return { wins: r.wins.map((x) => ({ ...x, userId: String(x.userId) })), best: r.best.map((x) => ({ ...x, userId: String(x.userId) })) };
+    },
     seenBattle: async (id) => void (await net.call(api.battles.markSeen, { battleId: id as Id<'battles'> })),
     createRoyale: async (pack, packCount) => await net.call(api.games.createRoyale, { pack, ...(packCount && packCount > 1 ? { packCount } : {}) }),
     joinRoyale: async (id, pack) => void (await net.call(api.games.joinRoyale, { royaleId: id as Id<'royales'>, pack })),

@@ -128,6 +128,15 @@ export interface BattleLobbyView {
   open: BattleView[];
   mine: BattleView[];
 }
+/** (lot 4) classement des battles : victoires, plus gros gain (étoiles remportées en une battle) */
+export interface BattleRankRow {
+  userId: string;
+  name: string;
+  avatarUrl?: string;
+  played: number;
+  wins: number;
+  best: number;
+}
 export interface BattleCreate {
   packs: BattlePack[];
   teams: number;
@@ -202,6 +211,7 @@ export interface EcoBackend extends JeuxBackend, ExtrasBackend {
   createBattle(o: BattleCreate): Promise<string>;
   joinBattle(id: string, team?: number): Promise<void>;
   seenBattle(id: string): Promise<void>;
+  battleRanking(): Promise<{ wins: BattleRankRow[]; best: BattleRankRow[] }>;
   createRoyale(pack: PackChoice, packCount?: number): Promise<string>;
   joinRoyale(id: string, pack: PackChoice): Promise<void>;
   leaveRoyale(id: string): Promise<void>;

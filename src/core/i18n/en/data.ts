@@ -336,7 +336,7 @@ export const enData: Record<string, string> = {
   'ach.games-100': 'Casino pillar',
   'ach.games-100.how': 'Play 100 games',
   'ach.wins-1': 'First win',
-  'ach.wins-1.how': 'Win a Pack Battle or a Battle Royale',
+  'ach.wins-1.how': 'Win a Battle',
   'ach.wins-10': 'Winner',
   'ach.wins-10.how': 'Win 10 battles',
   'ach.wins-50': 'Unbeaten',

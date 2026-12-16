@@ -1,6 +1,6 @@
 # Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
 
-Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **lots 1 à 3 faits (16/12)** ; reste le lot 4.
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **lots 1 à 4 faits (16/12)** ; reste : choix des 6★ par le meilleur de l'équipe, « Revanche » directe, retrait du code serveur des anciens jeux.
 
 ## Pourquoi
 Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
@@ -74,5 +74,11 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
   optionnel) → `BigPull.via` → étiquette `.bp-via` (usinage.css) ; en démo aussi. Notification « Ta battle est prête »
   (lien `#/jeux/battle/<id>`) et pastille Jeux (`gamesNoticeAt`) posées au départ par `resolveBattle` (lot 1) ; tuile
   Battle de l'accueil : « n rediffusions à voir ». En démo, une battle n'avance plus le pity ni les boosters ouverts.
-- [ ] Lot 4 — retrait des anciens lanceurs + migration idempotente (duels / royales `open` → `cancelled`, rien n'est
-  bloqué avant leur départ) ajoutée aux deux lanceurs `mettre-en-ligne-*` ; classement des battles ; succès.
+- [x] Lot 4 (16/12) — anciens jeux retirés de l'interface : `#/jeux/duel` et `#/jeux/royale` → `#/jeux/battle` ;
+  « Défier » un ami (`challengeHref`) → `#/jeux/battle/new/amis` (1v1, amis seulement) ; leurs parties restent
+  consultables dans Mes parties. Migration `closeOldGames` (ouverts → `cancelled`, rien à rendre) dans les deux
+  lanceurs `mettre-en-ligne-*`. Classement : table `battleStats` (parties, victoires, plus gros gain en étoiles)
+  posée au départ, `battles.ranking` lu une fois (onglet Classement du lobby). Succès `wins-*` et défi de la semaine :
+  « Gagne une Battle » (ils comptaient déjà `gamesWon`). Tests : 11 dans `convex/battles.test.ts`.
+  Code serveur des anciens jeux (createDuel, createRoyale…) GARDÉ pour les vieux onglets : à retirer deux patchs
+  après la sortie de la V3 (avec leurs tests de `convex/games.test.ts`).

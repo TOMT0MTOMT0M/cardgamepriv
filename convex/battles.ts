@@ -80,3 +80,17 @@ export const get = query({
     return { ...summary(b, me), result: b.result ?? null };
   },
 });
+
+/**
+ * (lot 4) CLASSEMENT des battles : les plus victorieux et les plus gros gains (étoiles remportées en une battle).
+ * Lecture ponctuelle (le client ne s'y abonne pas) : au plus 2 × 15 lignes par index.
+ */
+export const ranking = query({
+  args: {},
+  handler: async (ctx) => {
+    const row = (r: Doc<'battleStats'>) => ({ userId: r.userId, name: r.name, ...(r.avatarUrl ? { avatarUrl: r.avatarUrl } : {}), played: r.played, wins: r.wins, best: r.best });
+    const wins = await ctx.db.query('battleStats').withIndex('by_wins', (q) => q.gt('wins', 0)).order('desc').take(15);
+    const best = await ctx.db.query('battleStats').withIndex('by_best', (q) => q.gt('best', 0)).order('desc').take(15);
+    return { wins: wins.map(row), best: best.map(row) };
+  },
+});
