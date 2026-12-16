@@ -1,6 +1,6 @@
 # Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
 
-Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **règles validées (16/12), maquette en cours, rien de codé**.
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **maquette validée (16/12) ; lot 1 (règles + serveur) fait, interface à faire**.
 
 ## Pourquoi
 Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
@@ -51,5 +51,20 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
 
 ## Reste
 - [x] Valider les propositions ci-dessus (Hugo, 16/12 : toutes oui).
-- [ ] Maquette visuelle à valider avant le code : https://claude.ai/artifact/TGgQLEFoac9oytfVazDH8Y (16/12 : lobby, créer, battle en cours téléphone, victoire, ordinateur 4v4).
-- [ ] Plan technique : tables Convex (`v.optional`), tirage serveur au départ, rediffusion, migration des anciennes.
+- [x] Maquette visuelle validée par Hugo (16/12) : https://claude.ai/artifact/TGgQLEFoac9oytfVazDH8Y (16/12 : lobby, créer, battle en cours téléphone, victoire, ordinateur 4v4).
+- [x] Lot 1 — règles et serveur (16/12) :
+  - `src/core/battle.ts` : formats, prix, places, départ, partage (6★ au meilleur de l'équipe, reste à parts égales ;
+    équipes incomplètes à l'échéance : MOYENNE par joueur).
+  - Tables `battles` et `battleEntries` ; `activityFeed.via` (marque « BATTLE »). Tout en `v.optional` ou nouveau.
+  - `convex/battles.ts` = lectures seulement (`lobby`, `get`, `markSeen`), sans le catalogue (garde-fou
+    `catalogImports.test.ts`). Écritures dans `convex/games.ts` : `battleCreate`, `battleJoin`, `battleExpire`
+    (programmé à l'échéance), `resolveBattle` (programmé au départ : tirage, partage, fil, notification).
+  - Pièces d'ouverture créditées à celui qui ouvre (comme à la boutique) ; ni pity, ni « boosters ouverts », ni mission
+    booster ; victoire comptée (`gamesWon`, défi de la semaine « gagner des batailles »).
+  - Tests : `convex/battles.test.ts` (8).
+  - Choix laissé pour plus tard : quand l'équipe gagnante a plusieurs 6★, le meilleur les prend TOUTES d'office (pas
+    encore d'écran de choix).
+- [ ] Lot 2 — interface : lobby, créer, rediffusion (rubans), victoire ; ordinateur (colonnes) ; mode démo.
+- [ ] Lot 3 — marque « BATTLE » dans Gros tirages, notification « Ta battle est prête », pastille Jeux.
+- [ ] Lot 4 — retrait des anciens lanceurs + migration idempotente (duels / royales `open` → `cancelled`, rien n'est
+  bloqué avant leur départ) ajoutée aux deux lanceurs `mettre-en-ligne-*` ; classement des battles ; succès.

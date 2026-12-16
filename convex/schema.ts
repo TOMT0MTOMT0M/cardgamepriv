@@ -499,6 +499,8 @@ export default defineSchema({
      *  la langue du joueur. Absent sur les anciennes lignes non reconnues (migrations:i18nMessages). */
     msgKey: v.optional(v.string()),
     msgParams: v.optional(msgParamsValidator),
+    /** (16/12) carte gagnée en Battle : marque « BATTLE » dans Gros tirages */
+    via: v.optional(v.literal('battle')),
   })
     .index('by_createdAt', ['createdAt'])
     .index('by_userId', ['userId', 'createdAt'])
@@ -570,6 +572,45 @@ export default defineSchema({
     createdAt: v.number(),
     resolvedAt: v.optional(v.number()),
   }).index('by_status', ['status', 'createdAt']),
+
+  /**
+   * (16/12) BATTLE : Pack Battle et Battle Royale fusionnés (convex/battles.ts, src/core/battle.ts). Mise en pièces
+   * débitée en entrant ; départ quand c'est plein ou à `deadline` ; tout est tiré au départ, les joueurs regardent la
+   * rediffusion quand ils veulent (`seenBy`).
+   */
+  battles: defineTable({
+    creatorId: v.id('users'),
+    status: v.union(v.literal('open'), v.literal('done'), v.literal('cancelled')),
+    teams: v.number(),
+    size: v.number(),
+    packs: v.array(v.object({ kind: v.union(v.literal('theme'), v.literal('bebou')), themeId: v.optional(v.string()), eventId: v.optional(v.id('packEvents')) })),
+    /** mise par joueur, en pièces */
+    price: v.number(),
+    friendsOnly: v.boolean(),
+    deadline: v.number(),
+    players: v.array(v.object({ userId: v.id('users'), name: v.string(), avatarUrl: v.optional(v.string()), team: v.number() })),
+    result: v.optional(
+      v.object({
+        /** cartes[joueur][manche] = les cartes de son booster de cette manche */
+        cards: v.array(v.array(v.array(gameCardValidator))),
+        stars: v.array(v.number()),
+        teamScore: v.array(v.number()),
+        winners: v.array(v.number()),
+        awarded: v.array(v.array(gameCardValidator)),
+      }),
+    ),
+    /** joueurs qui ont vu la rediffusion (les autres voient « Ta battle est prête ») */
+    seenBy: v.optional(v.array(v.id('users'))),
+    createdAt: v.number(),
+    resolvedAt: v.optional(v.number()),
+  }).index('by_status', ['status', 'deadline']),
+
+  /** (16/12) une ligne par joueur et par battle : « Mes battles » sans relire la table */
+  battleEntries: defineTable({
+    userId: v.id('users'),
+    battleId: v.id('battles'),
+    at: v.number(),
+  }).index('by_user', ['userId', 'at']),
 
   /**
    * ROULETTE À CARTES : deux tirages par jour (10 h et 20 h, heure de Paris ; avant : un à 21 h). Le pot (pièces + cartes)
