@@ -6,6 +6,14 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '16 Dec', title: '⚔️ Battle: you can finally see the cards', tag: 'amélioré',
+        points: [
+          '🃏 The replay reels now spin through the real cards pulled, with their design, and stop on the best one of each booster.',
+          '📦 Under each player, the round’s booster is shown card by card (latest first), not just its rarity.',
+          '🖥️ On computer, the arena is wider and the cards bigger.',
+        ],
+      },
+      {
         date: '16 Dec', title: '⚔️ New: Battle replaces Pack Battle and Battle Royale', tag: 'nouveau', featured: true,
         lead: 'One game to face off at opening: everyone opens the same booster line-up, and the biggest star total takes every card. No need to be online at the same time any more.',
         points: [
