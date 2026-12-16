@@ -116,3 +116,21 @@ rubans au téléphone et sur ordinateur, la lisibilité du lobby, le texte de l'
 - Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance (annulé sans dégât) → n'envoyer
   « PUBLIER » qu'une fois « Tape PUBLIER » affiché dans la sortie.
 - [ ] Deux patchs après : retirer le code serveur de Pack Battle / Battle Royale et leurs tests (`games.test.ts`).
+
+## v3.0.33 — on voit les cartes (16/12 soir, retour de Hugo « comme Hellcase »)
+
+**Fait** (`patch-v3.0.33`, master `8a14f30`, reporté sur `v2` `ff83070` + `38fb6bf`, `merge -s ours` `003da89`) :
+rubans de la rediffusion = vraies tuiles du jeu (`cardTile`, design compris) tirées dans la manche par tous les
+joueurs, arrêt sur la meilleure du booster (agrandie ×1,08, liseré blanc, les autres s'effacent) ; sous chaque joueur
+le booster de la manche carte par carte, le dernier en tête ; PC : arène 1 480 px, cartes 112 px (96 px en ruban
+vertical d'équipe), noms et scores plus gros. Note de patch FR + EN.
+
+**Vérifié** : typecheck 0, `check:i18n` 0. En ligne le 16/12 vers 18 h 10 (oui de Hugo : « balance sur le live »),
+`deployer-prod.log` OK, MP « envoyé » Tom + Hugo. **Rendu jamais vu** (pas de navigateur dans la session).
+
+**À vérifier par Tom / Hugo** : fluidité des rubans au téléphone à 8 joueurs (jusqu'à 21 tuiles par joueur et par
+manche) ; taille sur PC ; arrêt centré du ruban vertical en équipe.
+
+- Piège : `cmd.exe //c "METTRE-EN-LIGNE-v3.0.33.cmd"` lancé depuis Bash en arrière-plan → « n'est pas reconnu » ;
+  passer le chemin Windows complet. Le journal `mise-en-ligne-v3.0.33.log` s'arrête à « [deploiement prod] » malgré
+  la sortie 0 (lire `deployer-prod.log`).
