@@ -50,5 +50,5 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
 
 ## Reste
 - [x] Valider les propositions ci-dessus (Hugo, 16/12 : toutes oui).
-- [ ] Maquette visuelle (lobby, battle en cours, victoire) à valider avant le code.
+- [ ] Maquette visuelle à valider avant le code : https://claude.ai/artifact/TGgQLEFoac9oytfVazDH8Y (16/12 : lobby, créer, battle en cours téléphone, victoire, ordinateur 4v4).
 - [ ] Plan technique : tables Convex (`v.optional`), tirage serveur au départ, rediffusion, migration des anciennes.
