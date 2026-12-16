@@ -8,8 +8,8 @@ import { describe, expect, test } from 'vitest';
 import { api, internal } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
-import { THEMES, subthemeById } from '../src/core/sets/themes';
-import { FAM_ROW, WISH_FAMS_MAX, famCards, famKeysOfCard, wantsCard } from '../src/core/wishFams';
+import { LICENCES, THEMES, subthemeById } from '../src/core/sets/themes';
+import { FAM_ROW, WISH_FAMS_MAX, famCards, famKeyShown, famKeyValid, famKeysOfCard, wantsCard } from '../src/core/wishFams';
 
 const modules = import.meta.glob(['./**/*.ts', './**/*.js', '!./**/*.test.ts', '!./**/*.testlib.ts', '!./**/*.d.ts']);
 // un album avec au moins 3 communes
@@ -75,5 +75,24 @@ describe('envies par famille', () => {
     const keys = [...bySub.keys()].filter((id) => subthemeById(id)?.themeId !== 'bebous').slice(0, WISH_FAMS_MAX + 1).map((id) => `s:${id}`);
     for (const k of keys.slice(0, WISH_FAMS_MAX)) await t.mutation(api.users.toggleWishFam, { sessionToken: ids[0].token, key: k });
     await expect(t.mutation(api.users.toggleWishFam, { sessionToken: ids[0].token, key: keys[WISH_FAMS_MAX] })).rejects.toThrow();
+  });
+
+  test('(v3.0.31) envies sur d’anciens albums devenus licences : invisibles, hors plafond, retirées au prochain clic', async () => {
+    const { t, ids } = await setup();
+    const lic = LICENCES.filter((l) => famKeyValid(`s:${l.id}`) && !famKeyShown(`s:${l.id}`)).slice(0, 5).map((l) => `s:${l.id}`);
+    expect(lic.length).toBe(5);
+    expect(lic.every((k) => famKeysOfCard(famCards(k)[0].id).includes(k))).toBe(true); // toujours lues pour « qui la veut »
+    const shown = [...bySub.keys()].filter((id) => subthemeById(id)?.themeId !== 'bebous').slice(0, 6).map((id) => `s:${id}`);
+    // état d'avant le patch : 5 visibles + 5 licences = 10 (plafond plein)
+    await t.run(async (ctx) => {
+      await ctx.db.patch(ids[0].userId, { wishFams: [...shown.slice(0, 5), ...lic] });
+      for (const k of lic) await ctx.db.insert('wishes', { userId: ids[0].userId, cardId: FAM_ROW + k });
+    });
+    // un 6e album visible passe : les 5 licences partent (liste et index)
+    expect(await t.mutation(api.users.toggleWishFam, { sessionToken: ids[0].token, key: shown[5] })).toEqual(shown);
+    const left = await t.run(async (ctx) => (await ctx.db.query('wishes').collect()).filter((w) => w.cardId.startsWith(FAM_ROW)).map((w) => w.cardId));
+    expect(left.sort()).toEqual([FAM_ROW + shown[5]]);
+    // on ne coche pas une licence à la main
+    await expect(t.mutation(api.users.toggleWishFam, { sessionToken: ids[1].token, key: lic[0] })).rejects.toThrow();
   });
 });

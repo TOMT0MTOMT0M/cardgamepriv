@@ -44,6 +44,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '16 Dec', title: '♥ Wanted albums: the counter is right again', tag: 'corrigé',
+        points: [
+          '♥ Albums you wanted before the overhaul that have since been merged still counted toward your 10 wanted albums without showing in the list. The counter now only counts the albums you can see.',
+          '🧹 Tick or untick any album: those old hidden wishes are removed and you get your slots back.',
+        ],
+      },
+      {
         date: '16 Dec', title: '🎬 Pop culture: 240 new cards and 34 big albums', tag: 'nouveau',
         points: [
           '📚 Small Pop culture albums are merged into 34 big albums by universe (“Fantasy & sagas”, “Animation: Disney, DreamWorks & co”, “Horror & thrills”, “Classic anime”…). The film or show name is still printed on every card. You keep all your cards.',
