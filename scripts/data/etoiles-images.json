@@ -100,14 +100,14 @@
 "src": "fourni-hugo:hayao miyazaki.webp"
 },
 "jv-genshin-impact-alhaitham": {
-"file": "genshin-impact-alhaitham.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Alhatham.png"
+"file": "genshin-impact-alhaitham-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-alhaitham.jpg"
 },
 "jv-genshin-impact-clorinde": {
-"file": "genshin-impact-clorinde.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Clorinde.png"
+"file": "genshin-impact-clorinde-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-clorinde.jpg"
 },
 "jv-genshin-impact-kamisato-ayaka": {
 "file": "genshin-impact-kamisato-ayaka-r2611252257.jpg",
@@ -115,9 +115,9 @@
 "src": "fourni-hugo:kamisato ayaka.webp"
 },
 "jv-genshin-impact-navia": {
-"file": "genshin-impact-navia.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Navia.png"
+"file": "genshin-impact-navia-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-navia.jpg"
 },
 "jv-genshin-impact-sandrone": {
 "file": "genshin-impact-sandrone.png",
@@ -140,24 +140,24 @@
 "src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Varka.png"
 },
 "jv-genshin-impact-wriothesley": {
-"file": "genshin-impact-wriothesley.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Wriothesley.png"
+"file": "genshin-impact-wriothesley-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-wriothesley.jpg"
 },
 "jv-genshin-impact-xilonen": {
-"file": "genshin-impact-xilonen-r2612021627.jpg",
+"file": "genshin-impact-xilonen-r2612160202.jpg",
 "art": "c",
 "src": "reillustre:jv-genshin-impact-xilonen.jpg"
 },
 "jv-genshin-impact-yelan": {
-"file": "genshin-impact-yelan.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Yelan.png"
+"file": "genshin-impact-yelan-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-yelan.jpg"
 },
 "jv-genshin-impact-yoimiya": {
-"file": "genshin-impact-yoimiya.png",
-"art": "i",
-"src": "gi.yatta.moe:https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_Yoimiya.png"
+"file": "genshin-impact-yoimiya-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-genshin-impact-yoimiya.jpg"
 },
 "jv-genshin-impact-zibai": {
 "file": "genshin-impact-zibai.png",
@@ -310,14 +310,14 @@
 "src": "fourni-hugo:dofus xelor.jpg"
 },
 "jv-dofus-osamodas": {
-"file": "dofus-osamodas.png",
+"file": "dofus-osamodas-r2612160202.jpg",
 "art": "i",
-"src": "fourni-hugo:dofus osamoda.webp"
+"src": "reillustre:jv-dofus-osamodas.jpg"
 },
 "jv-dofus-pandawa": {
-"file": "dofus-pandawa.jpg",
-"art": "i",
-"src": "fourni-hugo:dofus pandawa.jpg"
+"file": "dofus-pandawa-r2612160202.jpg",
+"art": "c",
+"src": "reillustre:jv-dofus-pandawa.jpg"
 },
 "jv-dofus-feca": {
 "file": "dofus-feca.jpg",

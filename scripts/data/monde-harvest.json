@@ -41,8 +41,9 @@
 },
 "ard-cascade-du-ray-pic": {
 "art": "c",
-"file": "008-cascade-du-ray-pic.png",
-"src": "v1"
+"file": "008-cascade-du-ray-pic-r2612160202.jpg",
+"src": "reillustre:ard-cascade-du-ray-pic.jpg",
+"t": 1797382963
 },
 "ard-chataigne-d-ardeche-aop": {
 "art": "c",
@@ -9432,9 +9433,9 @@
 },
 "geo-mosquee-bleue": {
 "art": "c",
-"file": "monuments-patrimoine--mosquee-bleue.jpg",
-"src": "url",
-"t": 1793645456
+"file": "monuments-patrimoine--mosquee-bleue-r2612160202.jpg",
+"src": "reillustre:geo-mosquee-bleue.jpg",
+"t": 1797382963
 },
 "geo-mosquee-cathedrale-de-cordoue": {
 "art": "c",
@@ -10168,9 +10169,9 @@
 },
 "geo-parc-guell": {
 "art": "c",
-"file": "monuments-patrimoine--parc-guell.jpg",
-"src": "url",
-"t": 1793645477
+"file": "monuments-patrimoine--parc-guell-r2612160202.jpg",
+"src": "reillustre:geo-parc-guell.jpg",
+"t": 1797382963
 },
 "geo-parc-kruger": {
 "art": "c",
@@ -13212,9 +13213,9 @@
 },
 "geo-viaduc-de-millau": {
 "art": "c",
-"file": "monuments-patrimoine--viaduc-de-millau.jpg",
-"src": "wiki:Viaduc de Millau",
-"t": 1793645496
+"file": "monuments-patrimoine--viaduc-de-millau-r2612160202.jpg",
+"src": "reillustre:geo-viaduc-de-millau.jpg",
+"t": 1797382964
 },
 "geo-viana": {
 "art": "c",
