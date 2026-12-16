@@ -100,11 +100,15 @@
 .bt-strip { position: absolute; left: 0; top: 8px; display: flex; gap: 8px; will-change: transform; }
 .bt-strip .tile { flex: 0 0 var(--cw); width: var(--cw); content-visibility: visible; padding: 3px; }
 .bt-strip .tile .name, .bt-got .tile .name { font-size: 9px; }
-.bt-strip .tile.bt-hit.on { box-shadow: 0 0 0 2px #fff, 0 0 18px -2px var(--rc); }
+.bt-strip .tile { transition: opacity var(--dur-standard) var(--ease-standard), transform var(--dur-standard) var(--ease-entree), box-shadow var(--dur-standard) var(--ease-standard); }
+/* carte posée : les autres s'effacent, la gagnante grossit un peu sous le trait (comme une caisse qui s'arrête) */
+.bt-strip.done .tile:not(.bt-hit) { opacity: 0.35; }
+.bt-strip .tile.bt-hit.on { z-index: 3; transform: scale(1.08); box-shadow: 0 0 0 2px #fff, 0 0 22px -2px var(--rc); }
 .bt-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; z-index: 4; background: #fff; box-shadow: 0 0 0 1px #000; pointer-events: none; }
 .bt-got { display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; }
 .bt-pk { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
-.bt-got .tile { width: 40px; flex: none; padding: 2px; content-visibility: visible; }
+.bt-got .tile { width: 44px; flex: none; padding: 2px; content-visibility: visible; }
+.bt-got .bt-pk:first-child { border-color: var(--gm-line-2); }
 .bt-got .tile .meta { display: none; }
 .bt-ctl { display: flex; justify-content: center; }
 

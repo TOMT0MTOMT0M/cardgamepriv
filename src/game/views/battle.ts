@@ -332,6 +332,7 @@ export function createBattlePages(ctx: BattleCtx) {
         totals[i] += starsOfPack(pack);
         const el = pEls.get(i)!;
         el.querySelector('.bt-hit')?.classList.add('on');
+        el.querySelector('.bt-strip')?.classList.add('done');
         // le booster de la manche, meilleure carte d'abord, posé en tête (la dernière manche reste en vue)
         const g = document.createElement('span');
         g.className = 'bt-pk';
@@ -372,6 +373,7 @@ export function createBattlePages(ctx: BattleCtx) {
       const at = vert ? hit.offsetTop + hit.offsetHeight / 2 : hit.offsetLeft + hit.offsetWidth / 2;
       const to = Math.round(box / 2 - at);
       strip.style.transform = `translate${axis}(${to}px)`;
+      strip.classList.toggle('done', !anim);
       if (!anim) return void hit.classList.add('on');
       const a = strip.animate([{ transform: `translate${axis}(0px)` }, { transform: `translate${axis}(${to}px)` }], { duration: slow ? DUR.ceremonie * 1.6 : DUR.ceremonie, delay, easing: EASING.entree, fill: 'backwards' });
       anims.push(a);
