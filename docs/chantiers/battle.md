@@ -108,6 +108,11 @@ victoire, Gros tirages « BATTLE », redirections, classement, choix des 6★, R
 rubans au téléphone et sur ordinateur, la lisibilité du lobby, le texte de l'annonce.
 
 **Reste**
-- [ ] Publier chez les joueurs le **17/12 après-midi** (Hugo, accord demandé avant le lanceur prod) ; lire
-  `closeOldGames` dans le journal de prod.
+- [x] Publié chez les joueurs le **16/12 vers 16 h 42** (avancé, oui de Hugo) : v3.0.32, master `e89da6f`, tag
+  `v3.0.32`, `deployer-prod.log` « OK », MP « envoyé » ; `closeOldGames` : 1 duel fermé, 0 royale ; sauvegarde
+  `avant-patch-v3.0.32-2026-12-16-1637.zip`. Annonce datée « 16 déc. » (`a3d6096`).
+- [ ] Vérifier en jeu (Tom / Hugo) : annonce ouverte une fois, lobby Battle + créer une partie, Mode léger dans
+  Profil › Paramètres › Affichage.
+- Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance (annulé sans dégât) → n'envoyer
+  « PUBLIER » qu'une fois « Tape PUBLIER » affiché dans la sortie.
 - [ ] Deux patchs après : retirer le code serveur de Pack Battle / Battle Royale et leurs tests (`games.test.ts`).
