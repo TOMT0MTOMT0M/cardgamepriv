@@ -2,6 +2,7 @@ import type { RarityId } from '../core/rarity';
 import type { AchievementStats, EconState, StakeItem } from '../core/economy';
 import type { WeeklyState } from '../core/weekly';
 import type { GameCard, PackChoice, RouletteColor, Stake } from '../core/games';
+import type { BattlePack } from '../core/battle';
 import type { JeuxBackend } from './ecoJeux';
 import type { ExtrasBackend } from './ecoExtras';
 import type { MsgParams } from '../core/msgRefs';
@@ -101,6 +102,40 @@ export interface RouletteView {
   past: Array<{ id: string; day: string; result?: { number: number; winnerId?: string; winnerName?: string; potValue: number; byColor?: boolean }; drawnAt?: number; bets: Array<{ userId: string; name: string; numbers: number[]; color?: RouletteColor }> }>;
 }
 
+/** (16/12) BATTLE (convex/battles.ts, src/core/battle.ts) */
+export interface BattleView {
+  id: string;
+  status: 'open' | 'done' | 'cancelled';
+  teams: number;
+  size: number;
+  packs: BattlePack[];
+  price: number;
+  friendsOnly: boolean;
+  deadline: number;
+  players: Array<{ userId: string; name: string; avatarUrl?: string; team: number }>;
+  createdAt: number;
+  resolvedAt?: number;
+  /** j'y suis */
+  mine: boolean;
+  /** finie, j'y étais, rediffusion pas encore vue */
+  ready: boolean;
+  /** équipes gagnantes (absent tant que ma rediffusion n'est pas vue) */
+  winners?: number[];
+  /** `watchBattle` seulement */
+  result?: { cards: GameCard[][][]; stars: number[]; teamScore: number[]; winners: number[]; awarded: GameCard[][] } | null;
+}
+export interface BattleLobbyView {
+  open: BattleView[];
+  mine: BattleView[];
+}
+export interface BattleCreate {
+  packs: BattlePack[];
+  teams: number;
+  size: number;
+  hours: number;
+  friendsOnly: boolean;
+}
+
 export interface LobbyView {
   duels: DuelView[];
   royales: RoyaleView[];
@@ -161,6 +196,12 @@ export interface EcoBackend extends JeuxBackend, ExtrasBackend {
   setDuelSide(id: string, packs: PackChoice[], stake: Stake): Promise<void>;
   leaveDuel(id: string): Promise<void>;
   readyDuel(id: string): Promise<{ locked: boolean }>;
+  /** (16/12) Battle : lobby, une battle, créer, rejoindre, rediffusion vue */
+  watchBattles(cb: (l: BattleLobbyView | null) => void): () => void;
+  watchBattle(id: string, cb: (b: BattleView | null) => void): () => void;
+  createBattle(o: BattleCreate): Promise<string>;
+  joinBattle(id: string, team?: number): Promise<void>;
+  seenBattle(id: string): Promise<void>;
   createRoyale(pack: PackChoice, packCount?: number): Promise<string>;
   joinRoyale(id: string, pack: PackChoice): Promise<void>;
   leaveRoyale(id: string): Promise<void>;

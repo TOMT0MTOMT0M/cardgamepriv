@@ -13,4 +13,6 @@ export const en: PartOf<typeof fr> = {
   'ab.demoO2': 'French rap',
   'ab.demoO3': 'Formula 1',
   'ab.demoWero': 'Tom (demo number)',
+  // (16/12) Battle (views/battle.ts)
+  'bt.demoJoin': 'In the demo, create your own battle: the bots join it.',
 };

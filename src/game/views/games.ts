@@ -54,6 +54,8 @@ import { mountGridArt } from './gridArt';
 import { yieldToMain } from '../../core/yieldMain';
 import { cardBeat, flyGain, ruleGauge, stamp } from './gameFx';
 import '../jeux-motion.css';
+import { createBattlePages } from './battle';
+import { BATTLE_MAX_PACKS, BATTLE_MAX_SEATS } from '../../core/battle';
 
 /**
  * ESPACE JEUX (#/jeux) : les vrais jeux seulement — 1v1 Pack Battle, Pack Battle Royale, Roulette à cartes —, avec
@@ -69,7 +71,7 @@ import '../jeux-motion.css';
  * engage des cartes ou des pièces demande un second toucher (`confirmTap`) avec l'enjeu affiché.
  */
 
-type Sub = '' | 'duel' | 'royale' | 'roulette' | 'historique';
+type Sub = '' | 'battle' | 'duel' | 'royale' | 'roulette' | 'historique';
 
 const starsTxt = (r: RarityId) => (r === 'secret' ? '✷' : '★'.repeat(starCount(r)));
 const ava = (name: string, url?: string) => (url ? `<img class="gm-ava" src="${esc(url)}" alt="">` : `<span class="gm-ava">${esc(name.slice(0, 1))}</span>`);
@@ -320,11 +322,12 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
     const s = snap();
     // les trois jeux (+ l'accueil et l'historique de mes parties) ; forge, succès, primes, missions : ailleurs (retours live 02)
     // (13/11, décision de Tom et Hugo) Défis et La Presse retirés du jeu : les trois jeux seulement
-    const tabs: Array<[Sub, string]> = [['', tr('notif.k.games')], ['duel', 'Pack Battle'], ['royale', 'Battle Royale'], ['roulette', 'Roulette'], ['historique', tr('gm.myGames')]]; // i18n-ok
-    const at = tabs.findIndex(([k]) => k === sub);
+    // (16/12) Pack Battle + Battle Royale → Battle (views/battle.ts) ; leurs anciennes adresses restent ouvrables
+    const tabs: Array<[Sub, string]> = [['', tr('notif.k.games')], ['battle', 'Battle'], ['roulette', 'Roulette'], ['historique', tr('gm.myGames')]]; // i18n-ok
+    const at = tabs.findIndex(([k]) => k === (sub === 'duel' || sub === 'royale' ? 'battle' : sub));
     const crumb = at > 0 ? `<i>/</i>${String(at).padStart(2, '0')} ${esc(tabs[at][1])}` : '<i>/</i>3 tables';
     head.innerHTML = `<div class="gm-title"><div><span class="gm-kick">${tr('gm.kick', { crumb })}</span><b>${tr('gm.space')}</b></div>${s ? `<div class="gm-bal"><span class="gm-bal-l">${tr('gm.balance')}</span>${coinsHtml(shownCoins ?? s.coins, 'big')}</div>` : ''}</div>
-      <nav class="seg gm-tabs" data-seg-key="gm-tabs">${tabs.map(([k, l]) => `<button data-k="${k}" class="${k === sub ? 'on' : ''}">${l}</button>`).join('')}</nav>`;
+      <nav class="seg gm-tabs" data-seg-key="gm-tabs">${tabs.map(([k, l]) => `<button data-k="${k}" class="${k === sub || (k === 'battle' && (sub === 'duel' || sub === 'royale')) ? 'on' : ''}">${l}</button>`).join('')}</nav>`;
     head.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => b.addEventListener('click', () => (location.hash = `#/jeux${b.dataset.k ? `/${b.dataset.k}` : ''}`)));
     // téléphone : les onglets défilent ; l'onglet actif est ramené au milieu (il était parfois coupé au bord)
     const nav = head.querySelector<HTMLElement>('.gm-tabs');
@@ -348,14 +351,13 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
   // ═════════════════════════════ accueil
   function hub() {
     body.innerHTML = `<div class="gm-hub">
-      <a class="gm-game duel" href="#/jeux/duel"><span class="gm-art-host"></span><span class="gm-idx">01 — 1v1</span><b>Pack Battle</b><span class="gm-desc">${tr('gm.duelD')}</span><dl class="gm-spec"><div><dt>${tr('gm.players')}</dt><dd>2</dd></div><div><dt>${tr('gm.bet')}</dt><dd>1–${DUEL_MAX_PACKS} boosters</dd></div><div><dt>${tr('gm.gain')}</dt><dd>${tr('gm.all')}</dd></div></dl><em class="gm-live"><i class="gm-dot"></i><span data-live="duel">…</span></em><i class="gm-arrow" aria-hidden="true"><i>→</i></i></a>
-      <a class="gm-game royale" href="#/jeux/royale"><span class="gm-art-host"></span><span class="gm-idx">${tr('gm.royaleIdx')}</span><b>Battle Royale</b><span class="gm-desc">${tr('gm.royaleD')}</span><dl class="gm-spec"><div><dt>${tr('gm.players')}</dt><dd>${ROYALE_MIN}–${ROYALE_MAX}</dd></div><div><dt>${tr('gm.bet')}</dt><dd>1–${ROYALE_MAX_PACKS} boosters</dd></div><div><dt>${tr('gm.gain')}</dt><dd>${tr('gm.all')}</dd></div></dl><em class="gm-live"><i class="gm-dot"></i><span data-live="royale">…</span></em><i class="gm-arrow" aria-hidden="true"><i>→</i></i></a>
+      <a class="gm-game duel battle" href="#/jeux/battle"><span class="gm-art-host"></span><span class="gm-idx">${tr('bt.hubIdx')}</span><b>Battle</b><span class="gm-desc">${tr('bt.hubD')}</span><dl class="gm-spec"><div><dt>${tr('gm.players')}</dt><dd>2–${BATTLE_MAX_SEATS}</dd></div><div><dt>${tr('gm.bet')}</dt><dd>1–${BATTLE_MAX_PACKS} boosters</dd></div><div><dt>${tr('gm.gain')}</dt><dd>${tr('gm.all')}</dd></div></dl><em class="gm-live"><i class="gm-dot"></i><span data-live="battle">…</span></em><i class="gm-arrow" aria-hidden="true"><i>→</i></i></a> <!-- i18n-ok -->
       <a class="gm-game roulette" href="#/jeux/roulette"><span class="gm-art-host"></span><span class="gm-idx">${tr('gm.rouletteIdx')}</span><b>Roulette</b><span class="gm-desc">${tr('gm.rouletteD')}</span><dl class="gm-spec"><div><dt>${tr('gm.numbers')}</dt><dd>${ROULETTE_NUMBERS}</dd></div><div><dt>${tr('gm.draws')}</dt><dd>${ROULETTE_HOURS.map(hourLabel).join(' · ')}</dd></div><div><dt>${tr('gm.gain')}</dt><dd>${tr('gm.all')}</dd></div></dl><em class="gm-live"><i class="gm-dot"></i><span data-live="roulette">…</span></em><i class="gm-arrow" aria-hidden="true"><i>→</i></i></a> <!-- i18n-ok -->
       <div class="gm-rules muted">${tr('gm.virtual')}</div>
     </div>`;
     // dessins « courant » alignés sur la trame (views/gridArt.ts). Chaque montage échantillonne ses pistes (~0,5 s sur
     // téléphone) : un par tâche, l'accueil et ses textes étant déjà peints ; même ordre, mêmes délais de tracé.
-    const kinds = ['duel', 'royale', 'roulette'] as const;
+    const kinds = ['duel', 'roulette'] as const;
     const gen = hubGen;
     void (async () => {
       for (let i = 0; i < kinds.length; i++) {
@@ -395,11 +397,10 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       if (e) e.innerHTML = t;
     };
     unsubs.push(
-      backend.eco.watchLobby((l) => {
+      backend.eco.watchBattles((l) => {
         if (!l) return;
-        const mine = l.duels.filter((d) => d.sides.some((s) => s.userId === l.me)).length;
-        live('duel', `${l.duels.length ? plural(l.duels.length, 'duel ouvert', 'duels ouverts') : tr('gm.noDuel')}${mine ? tr('gm.yours', { n: mine }) : ''}`);
-        live('royale', l.royales.length ? tr('gm.royalesWaiting', { games: plural(l.royales.length, 'partie'), list: l.royales.map((r) => `${r.players.length}/${ROYALE_MAX}`).join(', ') }) : tr('gm.noRoyale'));
+        const ready = l.mine.filter((x) => x.ready).length;
+        live('battle', `${l.open.length ? tr('bt.hubLive', { n: l.open.length }) : tr('bt.hubNone')}${ready ? tr('bt.hubReady', { n: ready }) : ''}`);
       }),
       backend.eco.watchRoulette((r) => {
         if (!r) return;
@@ -1456,6 +1457,9 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
 
   // ═════════════════════════════ Admin : alertes anti-abus
 
+  // ═════════════════════════════ (16/12) Battle : pages dans views/battle.ts
+  const battle = () => createBattlePages({ backend, shell, body, myId, unsubs, sfx });
+
   // ═════════════════════════════ routeur
   function soon() {
     head.innerHTML = '';
@@ -1471,7 +1475,8 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       body.innerHTML = '<div class="gm-panel"><b>' + tr('gm.login') + '</b></div>';
       return;
     }
-    if (sub === 'duel') arg ? duelRoom(arg) : duelLobby();
+    if (sub === 'battle') arg === 'new' ? battle().create() : arg ? battle().room(arg) : battle().lobby();
+    else if (sub === 'duel') arg ? duelRoom(arg) : duelLobby();
     else if (sub === 'royale') arg ? royaleRoom(arg) : royaleLobby();
     else if (sub === 'roulette') roulettePage();
     else if (sub === 'historique') void historyPage();
@@ -1493,14 +1498,14 @@ export function createGamesView(backend: GameBackend, shell: Shell) {
       if (parts[1] === 'defis' || parts[1] === 'presse') return void location.replace('#/jeux');
       const prev = { sub, arg, shown: active && !document.documentElement.classList.contains('vt-pages') };
       active = true;
-      sub = (['duel', 'royale', 'roulette', 'historique'].includes(parts[1] ?? '') ? parts[1] : '') as Sub;
+      sub = (['battle', 'duel', 'royale', 'roulette', 'historique'].includes(parts[1] ?? '') ? parts[1] : '') as Sub;
       arg = parts[2] ?? '';
       // (V3, QOL F) #/jeux/duel/vs/<id> = la création de duel, adversaire choisi (pas une salle)
       challenge = sub === 'duel' && arg === 'vs' ? decodeURIComponent(parts[3] ?? '') : '';
       if (challenge) arg = '';
       // (14/11) d'un écran des Jeux à l'autre : le corps glisse dans le sens de la navigation (View Transitions ;
       // sans elles, ou en mouvement réduit : comme avant). Onglet suivant → depuis la droite ; entrer dans une partie ↓
-      const ORDER: string[] = ['', 'duel', 'royale', 'roulette', 'historique'];
+      const ORDER: string[] = ['', 'battle', 'duel', 'royale', 'roulette', 'historique'];
       const dir = !prev.shown || (prev.sub === sub && prev.arg === arg) ? '' : prev.sub === sub ? (arg ? 'in' : 'out') : ORDER.indexOf(sub) > ORDER.indexOf(prev.sub) ? 'next' : 'prev';
       const root = document.documentElement;
       if (dir && typeof document.startViewTransition === 'function' && !reducedMotion() && !document.hidden) {
