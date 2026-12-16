@@ -50,6 +50,10 @@ applyFontVars();
 const langP = initLang();
 import { DUR, EASING, bindMotionVars } from '../core/motion';
 bindMotionVars();
+import { appliquerLeger } from '../core/modeLeger';
+appliquerLeger(); // (16/12) classe `leger` sur <html> avant la 1re peinture (mode léger : décors figés, pas de flou)
+// le téléphone rame même au plus bas (shell.ts) : on propose le mode léger, une fois par appareil
+window.addEventListener('bebou:proposer-leger', () => toast(tr('leger.propose'), 'info'));
 import { installMorph } from '../core/morph';
 import { watchAutoFixes } from './autoFixLoad';
 installMorph();

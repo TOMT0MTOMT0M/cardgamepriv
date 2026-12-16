@@ -685,3 +685,15 @@ body[data-route='profil'] { --accent: #e8927c; }
 .profile.has-accent .pf-top, .profile.has-accent .pf-body { border-color: color-mix(in srgb, var(--pa) 45%, transparent); }
 .profile.has-accent .pf-case { border-color: color-mix(in srgb, var(--pa) 75%, transparent); }
 .profile .pf-case.has-vc { border-color: color-mix(in srgb, var(--vc, var(--pa, #fff)) 75%, transparent); }
+
+/* (16/12, Hugo + Tom) MODE LÉGER (src/core/modeLeger.ts, téléphone seulement, réglage du joueur) : classe `leger` sur
+   <html>. Plus aucun flou d'arrière-plan (les fonds derrière sont déjà sombres à 72-94 %, l'œil ne voit pas la
+   différence ; le navigateur, lui, refloute la zone à chaque image) et les décors en boucle sont figés : cadres, fonds
+   et titres du profil, néon du menu, reflet du logo, lueur du bouton d'ouverture, balayage du chargement.
+   Restent animés : chargements (spin, squelettes), indications (« toucher »), pastilles d'état, et tout ce qui dit la
+   rareté (récap, voile mythique, noms légendaires, fil des gros tirages). */
+html.leger *, html.leger *::before, html.leger *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.leger :is(.cf-spin, .cf-spinr, .cf-tick, .cf-flick, .cf-breath, .cf-float, .cf-tw, .pf-title.ts-neon, .pf-title.ts-glitch, .pf-bg[data-bg='nuages'], .at-pv-bg[data-bg='nuages'], .pfx i, .nav-sub.sub-off, .mm-sub.sub-off, .l-logo, .lc-scan),
+html.leger :is(.pf-ava-wrap.frame-mythic, .pf-ava-wrap.frame-mythic .pf-ring)::before,
+html.leger :is(.me .packs.full, .open-btn)::after { animation: none !important; }
+html.leger .pfx-neige i { top: calc(var(--k) * 60%); }

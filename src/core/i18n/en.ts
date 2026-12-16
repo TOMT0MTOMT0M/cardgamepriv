@@ -176,6 +176,7 @@ export const en: Dict = {
   'common.no': 'no',
   'vol.padTitle': 'A very discreet ambient pad under the menus (it goes quiet during openings)',
   'vol.pad': 'Menu ambience',
+  'leger.propose': 'Your phone seems to be struggling a bit: lite mode (Profile › Settings › Display) can make the game smoother.',
   'vol.silentTitle': 'Sound even in silent mode (iPhone)',
   'vol.silent': 'Even when silent',
   'demo.txt': 'Demo mode: no server, your collection is stored in this browser and your friends are robots.',

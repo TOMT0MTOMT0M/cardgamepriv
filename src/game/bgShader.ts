@@ -11,6 +11,7 @@
  *    session — il reste le fond CSS fixe (« un effet qui fait chuter la fluidité est simplifié »).
  */
 import { AMBIANCE } from '../core/motion';
+import { leger } from '../core/modeLeger';
 
 const NOISE = `
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -111,6 +112,7 @@ const hexRgb = (hex: string): [number, number, number] => {
  * cette session l'a écarté.
  */
 export function mountBgShader(host: HTMLElement, id: string, colorHex: string): () => void {
+  if (leger()) return () => {}; // (16/12) mode léger : le fond CSS fixe seulement
   let stop = startBgShader(host, id, colorHex);
   if (stop || !hasBgShader(id) || off()) return stop ?? (() => {});
   // contexte WebGL refusé au premier essai (le navigateur en libérait un autre) : UNE seconde tentative, un peu plus tard

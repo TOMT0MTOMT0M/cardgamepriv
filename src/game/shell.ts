@@ -12,8 +12,11 @@ import { configureArt } from '../core/art';
 import { setFaceQuality } from './scenes/cardFace';
 import { perfMark } from '../core/perfLog';
 import { padOn, silentOn } from '../core/soundPrefs';
+import { leger, onLegerChange, proposerLeger } from '../core/modeLeger';
 /** `?diag` dans l'adresse : compteurs de mesure activés (rapports de src/game/diag.ts) */
 const DIAG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('diag');
+/** (16/12) mode léger : définition 3D maximale au téléphone (au lieu de ×2) */
+const LEGER_MAX_DPR = 1.5;
 
 /**
  * Configuration du canvas WebGPU, gardée pour la RE-poser au retour d'une autre appli (shell.ts, reviveSurface) :
@@ -220,17 +223,20 @@ export async function createShell(host: HTMLElement, overlayHost: HTMLElement): 
   const nativeDpr = mobile ? Math.min(window.devicePixelRatio || 1, 3) : resolveDpr('auto', quality);
   const capFor = (key: string | null) => {
     const cap = key ? (scenes.get(key)?.exp as Experiment | undefined)?.dprCap : undefined;
-    return Math.min(nativeDpr, cap ?? (mobile ? 2 : nativeDpr));
+    const c = Math.min(nativeDpr, cap ?? (mobile ? 2 : nativeDpr));
+    // (16/12) mode léger (téléphone) : ×1,5 au plus, toutes scènes (la visionneuse aussi) — ≈ 44 % de pixels en moins qu'à ×2
+    return mobile && leger() ? Math.min(c, LEGER_MAX_DPR) : c;
   };
-  let maxDpr = Math.min(nativeDpr, mobile ? 2 : nativeDpr);
+  let maxDpr = capFor(null);
   /**
    * Arrêts mémoire rapprochés (voir bootPressure) : cette session démarre `safe.level` paliers plus bas, et la
    * définition ne remonte pas au-dessus — ce qui a tué la page ne doit pas revenir tout de suite.
    */
   /** paliers de 0,25 retirés par l'adaptatif (0 = plein) */
   let slowSteps = safe.level;
-  const minDpr = mobile ? Math.min(nativeDpr, 1.25) : Math.min(nativeDpr, 1);
-  const applyDpr = () => Math.max(minDpr, Math.round((maxDpr - slowSteps * 0.25) * 4) / 4);
+  /** plancher de l'adaptatif : ×1,25 au téléphone, ×1 en mode léger (et sur ordinateur) */
+  const minDpr = () => (mobile && !leger() ? Math.min(nativeDpr, 1.25) : Math.min(nativeDpr, 1));
+  const applyDpr = () => Math.max(minDpr(), Math.round((maxDpr - slowSteps * 0.25) * 4) / 4);
   let dpr = applyDpr();
   if (safe.level > 0) {
     console.warn(`[jeu] démarrage prudent (niveau ${safe.level}) : ${safe.kills} arrêt(s) brutal(aux) + ${recentReloads().length} perte(s) du GPU récents → définition 3D ×${dpr} pour cette session`);
@@ -282,6 +288,11 @@ export async function createShell(host: HTMLElement, overlayHost: HTMLElement): 
   }
   resize();
   window.addEventListener('resize', resize);
+  // (16/12) mode léger changé dans les Paramètres : nouvelle définition au prochain moment calme (au plus 60 s)
+  onLegerChange(() => {
+    maxDpr = capFor(current);
+    pendingSince = performance.now();
+  });
 
   /**
    * RETOUR DE VEILLE / CHANGEMENT D'APPLI (retours de Tom, 4 nov.) — l'appli est installée sur l'écran d'accueil : pas
@@ -524,7 +535,11 @@ export async function createShell(host: HTMLElement, overlayHost: HTMLElement): 
           // un changement attend déjà son moment calme : pas de décision de plus tant qu'il n'est pas appliqué
           perf.slow = 0;
           fast = 0;
-        } else if (perf.slow >= 2 && dpr > minDpr + 0.01) {
+        } else if (perf.slow >= 2 && dpr <= minDpr() + 0.01) {
+          // (16/12) téléphone déjà au plus bas et toujours à la peine : on propose le mode léger, une fois par appareil
+          perf.slow = 0;
+          if (mobile && proposerLeger()) window.dispatchEvent(new CustomEvent('bebou:proposer-leger'));
+        } else if (perf.slow >= 2 && dpr > minDpr() + 0.01) {
           slowSteps++;
           perf.slow = 0;
           fast = 0;

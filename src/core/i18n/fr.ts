@@ -97,6 +97,7 @@ export const fr = {
   'common.no': 'non',
   'vol.padTitle': 'Une nappe très discrète sous les menus (elle se tait pendant les ouvertures)',
   'vol.pad': 'Nappe des menus',
+  'leger.propose': 'Ton téléphone a l’air un peu juste : le mode léger (Profil › Paramètres › Affichage) peut rendre le jeu plus fluide.',
   'vol.silentTitle': 'Son même en mode silencieux (iPhone)',
   'vol.silent': 'Même en silencieux',
   'demo.txt': 'Mode démo : pas de serveur, ta collection est stockée dans ce navigateur et les amis sont des robots.',
