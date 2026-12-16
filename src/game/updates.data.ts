@@ -63,6 +63,13 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '16 déc.', title: '🪶 Mode léger pour les vieux téléphones', tag: 'nouveau',
+        points: [
+          '📱 Nouveau réglage dans Profil › Paramètres › Affichage : le jeu va jusqu’à deux fois plus vite sur un téléphone ancien. La 3D est un peu moins fine, plus de flou derrière les menus, les décors du profil sont figés.',
+          '✨ Les cartes, les raretés, les animations des 6★ et les sons ne changent pas. Coupé par défaut ; si ton téléphone rame, le jeu te le propose une fois.',
+        ],
+      },
+      {
         date: '16 déc.', title: '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums', tag: 'nouveau',
         points: [
           '📚 Les petits albums Pop culture sont regroupés en 34 gros albums par univers (« Fantasy & sagas », « Animation : Disney, DreamWorks & cie », « Horreur & frissons », « Anime classiques »…). Le nom du film ou de la série reste imprimé sur chaque carte. Tu gardes toutes tes cartes.',

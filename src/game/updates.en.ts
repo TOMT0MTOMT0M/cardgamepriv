@@ -24,6 +24,13 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '16 Dec', title: '🪶 Lite mode for older phones', tag: 'nouveau',
+        points: [
+          '📱 New setting in Profile › Settings › Display: the game runs up to twice as fast on an older phone. The 3D is slightly softer, no more blur behind menus, profile decorations stay still.',
+          '✨ Cards, rarities, 6★ animations and sounds stay the same. Off by default; if your phone struggles, the game suggests it once.',
+        ],
+      },
+      {
         date: '16 Dec', title: '🎬 Pop culture: 240 new cards and 34 big albums', tag: 'nouveau',
         points: [
           '📚 Small Pop culture albums are merged into 34 big albums by universe (“Fantasy & sagas”, “Animation: Disney, DreamWorks & co”, “Horror & thrills”, “Classic anime”…). The film or show name is still printed on every card. You keep all your cards.',
