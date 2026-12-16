@@ -441,7 +441,7 @@
           <span class="filtres" id="f-cinq"></span>
           <span class="sourd" id="n-cinq" style="margin-left:auto"></span>
         </div>
-        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image.</p>
+        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image. Pokémon, skins CS, Valorant et League of Legends n'y sont jamais (toujours bons).</p>
       </div>
       <div id="l-cinq"><div class="vide">Analyse des images…</div></div>
     </div>
@@ -944,7 +944,8 @@ function rendreAtelier() {
   }, 'Rien à juger ici.');
 
   // (16/12, Hugo) 5★ tirées : toutes les 5★ déjà sorties ; « pas full art » gardées en mémoire (compteur) jusqu'au Design OK
-  const cinq = libres.filter((c) => c.stars === 5 && c.tirees);
+  // (16/12, Hugo) Pokémon, skins CS, Valorant et League of Legends (champions + skins) : toujours bons, jamais dans la liste
+  const cinq = libres.filter((c) => c.stars === 5 && c.tirees && !/^(pkm|cs|val|lol)-/.test(c.id));
   const cinqCadre = cinq.filter((c) => c.s !== 'ok' && c.pb.includes('cadre'));
   $('c-cinq').textContent = cinqCadre.length || '';
   const choixC = [['cadre', 'Pas full art', cinqCadre], ['avis', 'Sans avis', cinq.filter((c) => !c.s)], ['tous', 'Toutes', cinq], ['ok', 'Design OK', cinq.filter((c) => c.s === 'ok')]];
