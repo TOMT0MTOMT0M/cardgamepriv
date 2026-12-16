@@ -6,6 +6,63 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '16 Dec', title: '🎉 The big overhaul: Video games, World, Sport and Pop culture', tag: 'nouveau', featured: true,
+        lead: 'All four themes have been rebuilt: hundreds of new cards, albums grouped by universe, new unique titles and music for almost every 6★. You keep all your cards.',
+        showcase: [
+          { id: 'jv-final-fantasy-sephiroth', label: 'Video games' },
+          { id: 'geo-tour-eiffel', label: 'World' },
+          { id: 'spt-zinedine-zidane', label: 'Sport' },
+          { id: 'pop-sangoku', label: 'Pop culture' },
+        ],
+        points: [
+          '🎮 Video games: 857 new cards and 40 big albums by universe.',
+          '🌍 World: 242 new cards, tidier albums and one 6★ in every album.',
+          '🏅 Sport: 71 new cards from lesser-known sports and 57 albums instead of 113.',
+          '🎬 Pop culture: 240 new cards and 34 big albums by universe.',
+          '♪ 6★ music: almost all of them now play their own music when they drop — the Champions League anthem for football, “Parade” from the Paris Olympics for Olympians, each actor’s cult film theme, the character themes of game and anime heroes, nods for places and cars…',
+          '📖 Each theme is detailed just below.',
+        ],
+      },
+      {
+        date: '16 Dec', title: '🎬 Pop culture: 240 new cards and 34 big albums', tag: 'nouveau',
+        points: [
+          '📚 Small Pop culture albums are merged into 34 big albums by universe (“Fantasy & sagas”, “Animation: Disney, DreamWorks & co”, “Horror & thrills”, “Classic anime”…). The film or show name is still printed on every card. You keep all your cards.',
+          '🆕 240 new cards and 49 new universes: Divergent, Wicked, Arcane, The Count of Monte Cristo, Big Hero 6, Mean Girls, High School Musical, Hill House, Shadowhunters, The Penguin, Monster High, My Little Pony, Ninjago, Vagabond, Ashita no Joe… and 21 actors (Zoë Kravitz, Colin Farrell, Zac Efron, Lindsay Lohan…).',
+          '✅ A small album you had already finished still counts in your completed albums.',
+          '🏆 40 new unique titles: the first player to finish a big album at 100% wins its title forever.',
+        ],
+      },
+      {
+        date: '15 Dec', title: '🏅 Sport: 71 new cards and merged albums', tag: 'nouveau',
+        points: [
+          '📚 Small Sport albums are merged: 113 albums become 57 (“Nordic skiing & biathlon”, “Ice sports”, “Water sports”, “Martial arts & fencing”, “Competitions & trophies”…). You keep all your cards.',
+          '🆕 71 new cards from lesser-known sports: the great sumo yokozuna, wrestling, kickboxing, Brazilian jiu-jitsu, NASCAR and endurance racing, the Dakar, padel, trail running, freediving, windsurfing, bowling, polo, lacrosse…',
+          '💪 New “Strength & fitness” album: bodybuilding, strongman and CrossFit, with Ronnie Coleman at 6★.',
+          '🏆 21 new unique titles: one per big album (“Special One”, “Sensei”, “Old Salt”…), one per group (“Ballon d’Or”, “Olympian”, “Undefeated”…) and “Sports Legend” for the whole theme.',
+        ],
+      },
+      {
+        date: '15 Dec', title: '🌍 World: 242 new cards and tidier albums', tag: 'nouveau',
+        points: [
+          '🆕 242 new cards: two albums, Space and Trees & flowers (new “Nature & space” group), a Dogs & cats album, plus more islands, cities, transport and theme parks.',
+          '📚 Albums merged: islands go into “Seas, islands & lakes”, cities outside Europe into “World cities”, Monster and Red Bull into Drinks, Cheeses and Fruits & vegetables into “Market & local produce”, chefs into “French dishes & chefs”. You keep all your cards.',
+          '🧹 2,163 filler cards removed (small towns, districts, obscure species): every removed card is refunded at the Forge price.',
+          '⭐ Stars reviewed for Mammals and Sea life, and one 6★ in every World album.',
+          '🏆 12 new unique titles: one per big album (“European Citizen”, “Great Traveller”…), one per group (“Noah’s Ark”, “Around the World”…), “Master of the World” for the whole World theme and “Gaming Legend” for the whole Video games theme.',
+        ],
+      },
+      {
+        date: '15 Dec', title: '🎮 Video games: 857 new cards and 40 big albums', tag: 'nouveau', featured: true,
+        lead: 'Video games go from 182 small albums to 40 big albums, with 857 new cards and one unique title per album.',
+        points: [
+          '🆕 857 new cards, all full art: Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Marvel Rivals, GTA VI, Detroit, Hollow Knight, Stardew Valley, Balatro… plus more characters for Zelda, Final Fantasy, Elden Ring, Minecraft and Monster Hunter. In Pop Culture: Winx, Snow White, Inside Out, Billy & Buddy, Kid Paddle…',
+          '📚 The 182 small video game albums become 40 big albums by universe (“GTA, Red Dead & Mafia”, “Dark Souls & Elden Ring”…). You keep all your cards. The game’s name is still printed large on every card.',
+          '✅ A small album you had already finished still counts in your completed albums. Your wishes and searches on an old album still work.',
+          '🏆 35 new unique titles: the first player to finish a big album at 100% wins its title forever (“Triforce Bearer”, “King of Vice City”, “Trailblazer of the Astral”…).',
+          '🖼️ If you had picked the cover of an old small album, pick it again on the big album.',
+        ],
+      },
+      {
         date: '14 Dec', title: '🖼️ Card images fixed faster', tag: 'amélioré',
         points: ['🖼️ When we replace a blurry or broken image, it now shows up in the game right away, without waiting for an update. Keep reporting them with 🖼.'],
       },

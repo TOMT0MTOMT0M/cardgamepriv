@@ -299,9 +299,11 @@ function* artSteps(card: CardData, rarityId: RarityId, o: ArtOptions): Generator
   const uni0 = universe(card.universe);
   // (retours 05/11) famille en grand (« POKÉMON »), sous-famille en bas (« JOHTO ») — cartes du catalogue ; labo : inchangé
   const fam = cardFamily(card.id);
+  // (14/12) nom d'un gros album trop long pour le bas de la carte (il toucherait le numéro) : sans son dernier « & … »
+  const famSub = fam?.sub && fam.sub.length > 34 ? fam.sub.replace(/ & [^&]*$/, '') : fam?.sub;
   const uniLabel = fam?.family ?? card.uniName;
   const uni = uniLabel ? { ...uni0, name: uniLabel, short: uniLabel } : uni0;
-  dz.paint(frame.g, masks.g, { card, rar, uni, tier: rar.tier, stars: starCount(rarityId), sub: fam?.sub, byline: catalogEntry(card.id)?.artist, artAspect: im && im.canvas.height ? im.canvas.width / im.canvas.height : undefined, mini: !!o.mini });
+  dz.paint(frame.g, masks.g, { card, rar, uni, tier: rar.tier, stars: starCount(rarityId), sub: famSub, byline: catalogEntry(card.id)?.artist, artAspect: im && im.canvas.height ? im.canvas.width / im.canvas.height : undefined, mini: !!o.mini });
   masks.g.globalCompositeOperation = 'source-over';
   yield;
 

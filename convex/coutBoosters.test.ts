@@ -247,5 +247,14 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (01/12) audit de cohérence : 2 790 étoiles changées, même raison
   // (30/11) étoiles Warcraft et Sakamoto changées : le contenu des boosters tirés par le test change
   // (v3.0.28) Peon 1★ et Kael'thas 2★ : idem
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"25fa67360ffbfb70"`);
+  // (14/12) gros albums de jeux vidéo : ordre du catalogue et sous-thème noté sur les cartes tirées changés
+  // (15/12) 857 cartes à créer ajoutées au catalogue : les boosters tirés par le test changent
+  // (15/12) tri du thème Monde (2 163 cartes retirées) : idem
+  // (15/12) étoiles Mammifères / Vie marine rééquilibrées, une 6★ par album Monde : idem
+  // (15/12) 242 nouvelles cartes Monde, albums Monde regroupés : idem
+  // (15/12) albums Sport regroupés : idem
+  // (15/12) 71 cartes Sport de niche : idem
+  // (15/12) gros albums Pop Culture (numéros recomptés par album) : idem
+  // (16/12) 240 cartes Pop à créer importées : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"fc2244ae5cde138f"`);
 });

@@ -49,7 +49,7 @@ NEW_SUBS = {
     'jv-wakfu': ('Wakfu', 'WAK', 'jeux-video', 'Wakfu'),
     'parasite-film': ('Parasite (film)', 'PAF', 'films', 'Parasite (film)'),
     # (lot 7) le groupe doit exister dans le thème : Fruits & légumes avec la nourriture, Transports avec les voitures
-    'fruits-legumes': ('Fruits & légumes', 'FLG', 'nourriture', 'Fruits & vegetables'),
+    # 'fruits-legumes' (Fruits & légumes) : réuni aux Fromages dans « Marché & terroir » le 15/12
     'transports': ('Transports', 'TRN', 'voitures', 'Transport'),
     # (v2.1.62) futures cartes : nouveaux albums
     'jv-bloodborne': ('Bloodborne', 'BDB', 'jeux-video', 'Bloodborne'),
@@ -95,12 +95,157 @@ NEW_SUBS = {
     'marsupilami': ('Marsupilami', 'MSP', 'dessins', 'Marsupilami'),
     'wandavision': ('WandaVision', 'WDV', 'series', 'WandaVision'),
     'the-punisher': ('The Punisher', 'PNS', 'series', 'The Punisher'),
+    # (15/12, Hugo) cartes à créer : licences nouvelles (les gros albums Jeux vidéo les reprennent, albumsJeux.ts)
+    'jv-age-of-empires': ('Age of Empires', 'AOE', 'jeux-video', 'Age of Empires'),
+    'jv-alone-in-the-dark': ('Alone in the Dark', 'AIT', 'jeux-video', 'Alone in the Dark'),
+    'jv-among-us': ('Among Us', 'AMO', 'jeux-video', 'Among Us'),
+    'jv-another-world': ('Another World', 'ANW', 'jeux-video', 'Another World'),
+    'jv-balatro': ('Balatro', 'BLT', 'jeux-video', 'Balatro'),
+    'jv-batman-arkham': ('Batman Arkham', 'BAA', 'jeux-video', 'Batman Arkham'),
+    'jv-bubsy': ('Bubsy', 'BUB', 'jeux-video', 'Bubsy'),
+    'jv-celeste': ('Celeste', 'CEL', 'jeux-video', 'Celeste'),
+    'jv-chrono-trigger': ('Chrono Trigger', 'CHR', 'jeux-video', 'Chrono Trigger'),
+    'jv-dead-by-daylight': ('Dead by Daylight', 'DAD', 'jeux-video', 'Dead by Daylight'),
+    'jv-death-stranding': ('Death Stranding', 'DTH', 'jeux-video', 'Death Stranding'),
+    'jv-detroit': ('Detroit: Become Human', 'DBH', 'jeux-video', 'Detroit: Become Human'),
+    'jv-earthworm-jim': ('Earthworm Jim', 'EAR', 'jeux-video', 'Earthworm Jim'),
+    'jv-fall-guys': ('Fall Guys', 'FAG', 'jeux-video', 'Fall Guys'),
+    'jv-flashback': ('Flashback', 'FLA', 'jeux-video', 'Flashback'),
+    'jv-goat-simulator': ('Goat Simulator', 'GOA', 'jeux-video', 'Goat Simulator'),
+    'jv-heavy-rain': ('Heavy Rain', 'HVY', 'jeux-video', 'Heavy Rain'),
+    'jv-honkai-star-rail': ('Honkai: Star Rail', 'HSR', 'jeux-video', 'Honkai: Star Rail'),
+    'jv-hotline-miami': ('Hotline Miami', 'HNE', 'jeux-video', 'Hotline Miami'),
+    'jv-infamous': ('inFamous', 'INI', 'jeux-video', 'inFamous'),
+    'jv-infinity-nikki': ('Infinity Nikki', 'INN', 'jeux-video', 'Infinity Nikki'),
+    'jv-katana-zero': ('Katana Zero', 'KAT', 'jeux-video', 'Katana Zero'),
+    'jv-little-nightmares': ('Little Nightmares', 'LIN', 'jeux-video', 'Little Nightmares'),
+    'jv-lords-of-the-fallen': ('Lords of the Fallen', 'LOR', 'jeux-video', 'Lords of the Fallen'),
+    'jv-lucasarts': ('Classiques LucasArts', 'CLL', 'jeux-video', 'LucasArts Classics'),
+    'jv-mafia': ('Mafia', 'MA1', 'jeux-video', 'Mafia'),
+    'jv-marvel-rivals': ('Marvel Rivals', 'MEL', 'jeux-video', 'Marvel Rivals'),
+    'jv-marvel-s-spider-man': ("Marvel's Spider-Man", 'MLS', 'jeux-video', "Marvel's Spider-Man"),
+    'jv-marvel-snap': ('Marvel Snap', 'MSN', 'jeux-video', 'Marvel Snap'),
+    'jv-medal-of-honor': ('Medal of Honor', 'MED', 'jeux-video', 'Medal of Honor'),
+    'jv-megabonk': ('Megabonk', 'MNK', 'jeux-video', 'Megabonk'),
+    'jv-mirror-s-edge': ("Mirror's Edge", 'MIE', 'jeux-video', "Mirror's Edge"),
+    'jv-monkey-island': ('Monkey Island', 'MEY', 'jeux-video', 'Monkey Island'),
+    'jv-ni-no-kuni': ('Ni no Kuni', 'NNK', 'jeux-video', 'Ni no Kuni'),
+    'jv-oddworld': ('Oddworld', 'ODD', 'jeux-video', 'Oddworld'),
+    'jv-okami': ('Okami', 'OKA', 'jeux-video', 'Okami'),
+    'jv-omori': ('Omori', 'OMO', 'jeux-video', 'Omori'),
+    'jv-ori': ('Ori', 'ORI', 'jeux-video', 'Ori'),
+    'jv-peak': ('PEAK', 'PAK', 'jeux-video', 'PEAK'),
+    'jv-pokemon-tcg-pocket': ('Pokémon TCG Pocket', 'PTP', 'jeux-video', 'Pokémon TCG Pocket'),
+    'jv-poppy-playtime': ('Poppy Playtime', 'POP', 'jeux-video', 'Poppy Playtime'),
+    'jv-psychonauts': ('Psychonauts', 'PTS', 'jeux-video', 'Psychonauts'),
+    'jv-returnal': ('Returnal', 'RET', 'jeux-video', 'Returnal'),
+    'jv-rockstar': ('Rockstar', 'RAR', 'jeux-video', 'Rockstar'),
+    'jv-shadow-of-the-colossus': ('Shadow of the Colossus', 'SHC', 'jeux-video', 'Shadow of the Colossus'),
+    'jv-shenmue': ('Shenmue', 'SHS', 'jeux-video', 'Shenmue'),
+    'jv-shovel-knight': ('Shovel Knight', 'SEL', 'jeux-video', 'Shovel Knight'),
+    'jv-skies-of-arcadia': ('Skies of Arcadia', 'SES', 'jeux-video', 'Skies of Arcadia'),
+    'jv-slay-the-spire': ('Slay the Spire', 'STS', 'jeux-video', 'Slay the Spire'),
+    'jv-sleeping-dogs': ('Sleeping Dogs', 'SLE', 'jeux-video', 'Sleeping Dogs'),
+    'jv-soul-reaver': ('Soul Reaver', 'SOR', 'jeux-video', 'Soul Reaver'),
+    'jv-stardew-valley': ('Stardew Valley', 'STV', 'jeux-video', 'Stardew Valley'),
+    'jv-stellar-blade': ('Stellar Blade', 'STB', 'jeux-video', 'Stellar Blade'),
+    'jv-super-meat-boy': ('Super Meat Boy', 'SMB', 'jeux-video', 'Super Meat Boy'),
+    'jv-terraria': ('Terraria', 'TE1', 'jeux-video', 'Terraria'),
+    'jv-ultrakill': ('Ultrakill', 'ULT', 'jeux-video', 'Ultrakill'),
+    'jv-vampire-survivors': ('Vampire Survivors', 'VAM', 'jeux-video', 'Vampire Survivors'),
+    'jv-wuthering-waves': ('Wuthering Waves', 'WUT', 'jeux-video', 'Wuthering Waves'),
+    'jv-zenless-zone-zero': ('Zenless Zone Zero', 'ZZZ', 'jeux-video', 'Zenless Zone Zero'),
+    'boule-et-bill': ('Boule & Bill', 'BOU', 'dessins', 'Billy & Buddy'),
+    'kid-paddle': ('Kid Paddle', 'KI1', 'dessins', 'Kid Paddle'),
+    # (16/12, Hugo) refonte Pop : licences des cartes à créer (rangées dans albumsPop.ts)
+    '20th-century-boys': ('20th Century Boys', '2CB', 'anime', '20th Century Boys'),
+    'arcane': ('Arcane (série)', 'ARS', 'dessins', 'Arcane (TV series)'),
+    'ashita-no-joe': ('Ashita no Joe', 'ANJ', 'anime', 'Ashita no Joe'),
+    'bad-boys': ('Bad Boys', 'BAB', 'films', 'Bad Boys'),
+    'bakugan': ('Bakugan', 'BAK', 'dessins', 'Bakugan'),
+    'descendants': ('Descendants', 'DSC', 'series', 'Descendants'),
+    'destination-finale': ('Destination finale', 'DFI', 'films', 'Final Destination'),
+    'divergent': ('Divergent', 'DIV', 'films', 'Divergent'),
+    'dragon-quest-dai': ('Fly', 'FLY', 'anime', 'Dragon Quest: The Adventure of Dai'),
+    'gachiakuta': ('Gachiakuta', 'GAC', 'anime', 'Gachiakuta'),
+    'gen-v': ('Gen V', 'GEV', 'series', 'Gen V'),
+    'ginny-georgia': ('Ginny & Georgia', 'GIG', 'series', 'Ginny & Georgia'),
+    'helluva-boss': ('Helluva Boss', 'HEB', 'dessins', 'Helluva Boss'),
+    'high-school-musical': ('High School Musical', 'HSM', 'films', 'High School Musical'),
+    'hotel-transylvanie': ('Hôtel Transylvanie', 'HOT', 'films', 'Hotel Transylvania'),
+    'insidious': ('Insidious', 'INS', 'films', 'Insidious'),
+    'jack-ryan': ('Jack Ryan', 'JAR', 'series', 'Jack Ryan'),
+    'kagurabachi': ('Kagurabachi', 'KAG', 'anime', 'Kagurabachi'),
+    'kimi-ni-todoke': ('Sawako', 'SAW', 'anime', 'Kimi ni Todoke'),
+    'le-comte-de-monte-cristo': ('Le Comte de Monte-Cristo', 'LCD', 'films', 'The Count of Monte Cristo'),
+    'le-diable-s-habille-en-prada': ('Le Diable s’habille en Prada', 'LDS', 'films', 'The Devil Wears Prada'),
+    'le-geant-de-fer': ('Le Géant de fer', 'LGD', 'films', 'The Iron Giant'),
+    'le-prince-d-egypte': ('Le Prince d’Égypte', 'LPD', 'films', 'The Prince of Egypt'),
+    'les-croods': ('Les Croods', 'LEC', 'films', 'The Croods'),
+    'les-mondes-de-ralph': ('Les Mondes de Ralph', 'LMD', 'films', 'Wreck-It Ralph'),
+    'les-nouveaux-heros': ('Les Nouveaux Héros', 'LNH', 'films', 'Big Hero 6'),
+    'les-trois-mousquetaires': ('Les Trois Mousquetaires', 'LTM', 'films', 'The Three Musketeers'),
+    'magic-knight-rayearth': ('Magic Knight Rayearth', 'MKR', 'anime', 'Magic Knight Rayearth'),
+    'manifest': ('Manifest', 'MAN', 'series', 'Manifest'),
+    'mean-girls': ('Mean Girls', 'MEG', 'films', 'Mean Girls'),
+    'medalist': ('Medalist', 'MDA', 'anime', 'Medalist'),
+    'monster-high': ('Monster High', 'MOH', 'dessins', 'Monster High'),
+    'my-little-pony': ('My Little Pony', 'MLP', 'dessins', 'My Little Pony'),
+    'ninjago': ('Ninjago', 'NIN', 'dessins', 'Ninjago'),
+    'ouran': ('Host Club : Le Lycée de la séduction', 'HCL', 'anime', 'Ouran High School Host Club'),
+    'paddington': ('Paddington', 'PAD', 'films', 'Paddington'),
+    'pitch-perfect': ('Pitch Perfect', 'PIP', 'films', 'Pitch Perfect'),
+    'scary-movie': ('Scary Movie', 'SCM', 'films', 'Scary Movie'),
+    'shadowhunters': ('Shadowhunters', 'SHA', 'series', 'Shadowhunters'),
+    'terrifier': ('Terrifier', 'TER', 'films', 'Terrifier'),
+    'the-amazing-digital-circus': ('The Amazing Digital Circus', 'TAD', 'dessins', 'The Amazing Digital Circus'),
+    'the-gentlemen-serie': ('The Gentlemen (série)', 'TGS', 'series', 'The Gentlemen (TV series)'),
+    'the-haunting-of-hill-house': ('The Haunting of Hill House', 'THO', 'series', 'The Haunting of Hill House'),
+    'the-originals': ('The Originals', 'TOR', 'series', 'The Originals'),
+    'the-penguin': ('The Penguin', 'THP', 'series', 'The Penguin'),
+    'tous-en-scene': ('Tous en scène', 'TES', 'films', 'Sing'),
+    'two-and-a-half-men': ('Mon oncle Charlie', 'MOC', 'series', 'Two and a Half Men'),
+    'vagabond': ('Vagabond', 'VAG', 'anime', 'Vagabond'),
+    'wicked': ('Wicked', 'WIC', 'films', 'Wicked'),
+    # (15/12, Hugo) tri du thème Monde : albums réunis ou nouveaux (les albums à titre unique gardent leur id)
+    # (15/12, Hugo) regroupés ensuite : Îles → Mers, îles & lacs ; villes hors Europe → Villes du monde ; boissons
+    # énergisantes → Boissons ; Fromages + Fruits & légumes → Marché & terroir ; Chefs → Plats français & chefs
+    'villes-du-monde': ('Villes du monde', 'VDM', 'lieux', 'World cities'),
+    'chiens-chats': ('Chiens & chats', 'CHT', 'animaux', 'Dogs & cats'),
+    'marche-terroir': ('Marché & terroir', 'MTR', 'nourriture', 'Market & local produce'),
+    'espace': ('Espace', 'ESA', 'nature', 'Space'),
+    'arbres-fleurs': ('Arbres & fleurs', 'ABF', 'nature', 'Trees & flowers'),
+    # album existant : nouveau libellé seulement (même id, même titre unique)
+    'mers-fleuves-lacs': ('Mers, îles & lacs', 'MFL', 'lieux', 'Seas, islands & lakes'),
+    'plats-francais': ('Plats français & chefs', 'PFR', 'nourriture', 'French dishes & chefs'),
+    # (15/12, Hugo) Sport : petits albums regroupés dans le plus gros (même id, nouveau libellé)
+    'ski-de-fond': ('Ski nordique & biathlon', '', 'glisse', 'Nordic skiing & biathlon'),
+    'snowboard': ('Freestyle & snowboard', '', 'glisse', 'Freestyle & snowboard'),
+    'patinage-artistique': ('Sports de glace', '', 'glisse', 'Ice sports'),
+    'skateboard': ('Glisse & sports extrêmes', '', 'glisse', 'Board & extreme sports'),
+    'escalade': ('Montagne & escalade', '', 'glisse', 'Mountaineering & climbing'),
+    'aviron': ('Sports nautiques', '', 'olympiques', 'Water sports'),
+    'hippisme': ('Équitation & hippisme', '', 'olympiques', 'Equestrian & horse racing'),
+    'triathlon': ('Autres disciplines olympiques', '', 'olympiques', 'Other Olympic sports'),
+    'judo': ('Arts martiaux & escrime', '', 'combat', 'Martial arts & fencing'),
+    'badminton': ('Autres sports de raquette', '', 'raquettes', 'Other racket sports'),
+    'cricket': ('Autres sports collectifs', '', 'collectifs', 'Other team sports'),
+    'auto-moto': ('Écuries, courses & circuits', '', 'meca', 'Teams, races & circuits'),
+    'billard-snooker': ('Billard, fléchettes & boules', '', 'precision', 'Billiards, darts & bowls'),
+    'force-fitness': ('Force & fitness', 'FOF', 'olympiques', 'Strength & fitness'),
+    'esport-jeux-de-combat': ('Esport — Autres jeux', '', 'esport', 'Esports — Other games'),
+    'esport-clubs': ('Esport — Clubs & tournois', '', 'esport', 'Esports — Clubs & tournaments'),
+    'trophees': ('Compétitions & trophées', '', 'coulisses', 'Competitions & trophies'),
+    'presidents-dirigeants': ('Entraîneurs & dirigeants', '', 'coulisses', 'Coaches & executives'),
+    'commentateurs': ('Médias', '', 'coulisses', 'Media'),
 }
 # doublons sans nom commun (journal de Hugo, vérifiés à la main)
 MANUAL_REMAP = {
     'spt-fc-barcelona': 'spt-fc-barcelone', 'pop-majin-boo': 'pop-boo', 'pop-shen-long': 'pop-shenron',
     'jv-genshin-impact-aether-lumine': 'jv-genshin-impact-voyageur-aether', 'jv-genshin-impact-childe-tartaglia': 'jv-genshin-impact-tartaglia',
     'jv-genshin-impact-wanderer-genshin': 'jv-genshin-impact-nomade-wanderer',
+    # (15/12) tri Monde : même parc, mêmes étoiles
+    'geo-portaventura': 'geo-portaventura-world',
     # (v2.1.49) audit de cohérence
     'spt-liverpool-f-c': 'spt-liverpool-football-club',
     'spt-chelsea-football-club': 'spt-chelsea-f-c',
@@ -186,7 +331,10 @@ MANUAL_REMAP = {
 }
 
 # (01/12) déjà remboursée (REFUND_30_11, convex/purgedCards.ts) : reste retirée sans transfert, même si sa jumelle a baissé
-NO_REMAP = {'spt-yuliya-yefimova'}
+NO_REMAP = {'spt-yuliya-yefimova', 'geo-valence', 'zoo-marguerite',  # (15/12) Valence du Venezuela ≠ Valence (Espagne), Marguerite (poisson) ≠ fleur
+   
+            # (15/12) tri Monde : même nom qu'une carte d'un autre thème (ville de Salé ≠ « Salé » de la Pop…) : remboursées
+            'geo-sale', 'geo-samara', 'zoo-ablette', 'zoo-sanglier'}
 # (v2.1.49) étoiles égales dans la base, seules les étoiles d'import (catalogue brut) diffèrent : transfert sans cadeau
 SAME_STARS = {'spt-bayern-munich', 'pop-wankil-studio'}
 # (01/12, Hugo : « n'y touche plus ») étoiles Warcraft FIGÉES : aucun audit ni import ne les change sans sa demande explicite
@@ -287,7 +435,8 @@ def main():
     order = [s['id'] for s in raw['subs']]
     new_subs = []
     for sid, (label, code, group, en) in NEW_SUBS.items():
-        if sid in subs:
+        if sid in subs:  # (15/12) album existant : nouveau libellé (appliqué par applyEtoiles, code inchangé)
+            new_subs.append((subs[sid]['theme'], sid, label, subs[sid].get('code', code), group, '', en))
             continue
         th = next(B[k][2] for k in B if B[k][3] == sid)
         if origin[sid]:

@@ -250,6 +250,9 @@
   details.bloc > summary { cursor: pointer; list-style: none; }
   details.bloc > summary::before { content: '▸ '; } details.bloc[open] > summary::before { content: '▾ '; }
   .vignettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
+  .vign-main { all: unset; cursor: pointer; display: block; min-width: 0; }
+  .vign-main:hover .carte, .vign-main:focus-visible .carte { outline: 2px solid var(--encre-3); outline-offset: 2px; }
+  .vign-main .etiq { display: inline-block; margin-top: 4px; font-size: 10px; }
   .vignettes small { display: block; font-size: 11px; color: var(--encre-3); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lecons { display: grid; gap: 6px; margin-top: 10px; }
   .lecons .ligne small { white-space: normal; }
@@ -387,9 +390,11 @@
     <div class="sous">
       <button data-sous="bot" aria-pressed="true">🤖 Réparateur d'images <span class="cpt" id="c-bot"></span></button>
       <button data-sous="drops" aria-pressed="false">⭐ 6★ tirés <span class="cpt" id="c-drops"></span></button>
+      <button data-sous="cinq" aria-pressed="false">🌟 5★ tirées <span class="cpt" id="c-cinq" title="5★ déjà sorties pas en full art"></span></button>
       <button data-sous="revoir" aria-pressed="false">🖼 À revoir <span class="cpt" id="c-revoir"></span></button>
       <button data-sous="refaire" aria-pressed="false">🎨 Design à refaire <span class="cpt" id="c-refaire"></span></button>
       <button data-sous="regler" aria-pressed="false">🛠 6★ à régler <span class="cpt" id="c-regler"></span></button>
+      <button data-sous="acreer" aria-pressed="false">🆕 À créer <span class="cpt" id="c-acreer"></span></button>
       <button data-sous="eco" aria-pressed="false">📈 Économie</button>
       <button data-sous="outils" aria-pressed="false">🧰 Outils et autres pages</button>
     </div>
@@ -410,7 +415,7 @@
         <div class="titre">Remplacées par le bot <small>déjà chez les joueurs : un coup d'œil, puis 👍 ou ↩</small></div>
         <div class="fiches" id="bot-faites"></div>
       </div>
-      <div class="bloc" id="bot-file-bloc" hidden><div class="titre">File d'attente <small>il les prend une par une</small></div><div class="vignettes" id="bot-file"></div></div>
+      <div class="bloc" id="bot-file-bloc" hidden><div class="titre">File d'attente <small>il les prend une par une · touche une carte pour la réparer toi-même (elle sort de la file dès « 🚀 Mettre en ligne »)</small></div><div class="vignettes" id="bot-file"></div></div>
       <details class="bloc"><summary class="titre">Historique <small>images gardées, validées, annulées</small></summary><div class="fiches" id="bot-histo" style="margin-top:12px"></div></details>
       <details class="bloc" id="bot-memoire-bloc"><summary class="titre">Mémoire du bot <small>les leçons qu'il suit ; ✕ pour en retirer une</small></summary><div class="lecons" id="bot-memoire"><div class="vide">Lecture…</div></div></details>
     </div>
@@ -427,6 +432,18 @@
         <p class="sourd" style="margin:10px 0 0">Toutes les 6★ déjà sorties, une fois chacune. « Design OK » : elle ne revient plus. « À refaire » : elle passe dans l'onglet Design à refaire.</p>
       </div>
       <div id="l-drops"><div class="vide">Lecture de la base des joueurs…</div></div>
+    </div>
+
+    <div class="apage" id="a-cinq">
+      <div class="bloc">
+        <div class="filtres">
+          <input class="champ" id="q-cinq" type="search" placeholder="Chercher une carte ou une famille" aria-label="Chercher une carte ou une famille">
+          <span class="filtres" id="f-cinq"></span>
+          <span class="sourd" id="n-cinq" style="margin-left:auto"></span>
+        </div>
+        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image.</p>
+      </div>
+      <div id="l-cinq"><div class="vide">Analyse des images…</div></div>
     </div>
 
     <div class="apage" id="a-revoir">
@@ -465,6 +482,18 @@
         <p class="sourd" style="margin:10px 0 0">Classées par l'ordinateur : « floue » est une estimation (petite image, ou peu de détails). Si elle te va, « Design OK » la retire d'ici. Pokémon et armes détourés, Merveilles : laissés de côté.</p>
       </div>
       <div id="l-regler"><div class="vide">Analyse des images (30 s la première fois)…</div></div>
+    </div>
+
+    <div class="apage" id="a-acreer">
+      <div class="bloc">
+        <div class="filtres">
+          <input class="champ" id="q-acreer" type="search" placeholder="Chercher une carte ou une licence" aria-label="Chercher une carte ou une licence">
+          <span class="filtres" id="f-acreer"></span>
+          <select class="champ" id="fam-acreer" aria-label="Licence" style="max-width:230px"></select>
+        </div>
+        <p class="sourd" style="margin:10px 0 0">Des cartes qui n'existent pas encore dans le jeu. Touche une carte, puis colle son image (Ctrl+V), un lien, ou glisse un fichier. Rien ne part chez les joueurs : les cartes validées entrent dans le prochain patch.</p>
+      </div>
+      <div id="l-acreer"><div class="vide">Lecture…</div></div>
     </div>
 
     <div class="apage" id="a-eco">
@@ -836,7 +865,9 @@ function rendreBot() {
   poserSaufSaisie('bot-decider', decider.map((j) => ficheBot(j, 'decider')).join(''));
   poserSaufSaisie('bot-faites', faites.map((j) => ficheBot(j, 'faites')).join(''));
   poserSaufSaisie('bot-histo', histo.map((j) => ficheBot(j, 'histo')).join('') || '<div class="vide">Rien encore.</div>');
-  poser('bot-file', file.map((j) => `<div>${carteHtml(j.art, j.stars)}<small>${esc(j.name)}</small></div>`).join(''));
+  // (16/12, Hugo) une carte en file se répare aussi à la main : la toucher ouvre sa fiche (lien, photo, Ctrl+V) ;
+  // « 🚀 Mettre en ligne » la pose chez les joueurs et la sort de la file du bot (convex/imageAgent.ts poserMain)
+  poser('bot-file', file.map((j) => `<button class="vign-main" data-main="${esc(j.id)}" title="Réparer moi-même">${carteHtml(j.art, j.stars)}<small>${esc(j.name)}</small><span class="etiq ${admin?.manuels?.data?.[j.cardId] ? 'vert">✍ prête' : 'gris">✍ réparer'}</span></button>`).join(''));
   if (String(ouverte || '').startsWith('job:')) rendreTiroir();
   $('c-bot').textContent = decider.length ? String(decider.length) : '';
   const m = admin.memoire;
@@ -859,10 +890,10 @@ function jourDe(t) {
 //   Design à refaire : avis « à refaire » · 6★ à régler : sans image, pas plein écran, floue, à refaire
 // Une nouvelle image posée range la carte dans « prêtes à partir » ; « 🚀 Mettre en ligne » l'envoie et la note Design OK.
 const PB = { sans: 'sans image', absente: 'image introuvable', cadre: 'pas full art', flou: 'floue', refaire: 'à refaire' };
-const ONGLETS_AT = ['drops', 'revoir', 'refaire', 'regler'];
+const ONGLETS_AT = ['drops', 'cinq', 'revoir', 'refaire', 'regler'];
 const PAS = 120;
 let atelier = null; // { at, cartes, par } — par : id → carte
-let filtreAt = { drops: 'tous', regler: 'tous' };
+let filtreAt = { drops: 'tous', cinq: 'cadre', regler: 'tous' };
 const limite = {};
 let lectureAt = '';
 async function lireAtelier() {
@@ -912,6 +943,17 @@ function rendreAtelier() {
     return [...jours].map(([j, t]) => `<div class="djour"><h2>${esc(j)}</h2>${grille(t)}</div>`).join('');
   }, 'Rien à juger ici.');
 
+  // (16/12, Hugo) 5★ tirées : toutes les 5★ déjà sorties ; « pas full art » gardées en mémoire (compteur) jusqu'au Design OK
+  const cinq = libres.filter((c) => c.stars === 5 && c.tirees);
+  const cinqCadre = cinq.filter((c) => c.s !== 'ok' && c.pb.includes('cadre'));
+  $('c-cinq').textContent = cinqCadre.length || '';
+  const choixC = [['cadre', 'Pas full art', cinqCadre], ['avis', 'Sans avis', cinq.filter((c) => !c.s)], ['tous', 'Toutes', cinq], ['ok', 'Design OK', cinq.filter((c) => c.s === 'ok')]];
+  poser('f-cinq', choixC.map(([k, t, l]) => `<button class="bouton${filtreAt.cinq === k ? ' actif' : ''}" data-filtre-at="cinq:${k}">${t} <span class="sourd">${l.length}</span></button>`).join(''));
+  const vuesC = (choixC.find((x) => x[0] === filtreAt.cinq) || choixC[0])[2].filter((c) => cherche('cinq', texte(c))).sort((a, b) => b.tirees - a.tirees || a.name.localeCompare(b.name));
+  $('n-cinq').textContent = `${vuesC.length} carte${vuesC.length > 1 ? 's' : ''}`;
+  if (!admin.sorties?.pret && !cinq.length) poser('l-cinq', '<div class="vide">Lecture de la base des joueurs…</div>');
+  else poserListe('cinq', vuesC, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}`))), 'Rien ici.');
+
   const revoir = libres.filter((c) => !c.s && c.refaite > Date.now() - 7 * 86400000).sort((a, b) => b.stars - a.stars || b.refaite - a.refaite);
   $('c-revoir').textContent = revoir.length || '';
   const vuesV = revoir.filter((c) => cherche('revoir', texte(c)));
@@ -935,6 +977,102 @@ function rendreAtelier() {
     .filter((c) => (!$('regler-sorties').checked || c.tirees) && cherche('regler', texte(c))).sort((a, b) => b.tirees - a.tirees || a.name.localeCompare(b.name));
   poserListe('regler', vuesG, (l) => grille(l.map((c) => tuile(c, `${esc(c.family)} · ${c.w ? `${c.w} × ${c.h}` : 'pas d’image'}${c.tirees ? ` · ${c.tirees} sortie${c.tirees > 1 ? 's' : ''}` : ''}`))), 'Plus rien à régler ici.');
 }
+
+// (14/12, Hugo) CARTES À CRÉER : liste locale (outils/lanceur/acreer.mjs), images gardées sur ce PC jusqu'au patch
+let aCreer = null, filtreCr = 'trouver', choisieCr = null;
+const GROUPES_CR = [
+  ['trouver', 'Image à trouver', (c) => !c.non && !c.img], ['verifier', 'Image trouvée, à vérifier', (c) => !c.non && c.img && !c.ok],
+  ['prete', 'Prêtes pour le patch', (c) => !c.non && c.ok], ['non', 'Écartées', (c) => c.non]];
+const imgCr = (c) => (c.img ? `/api/acreer-img?f=${encodeURIComponent(c.img)}&v=${c.v}&k=${encodeURIComponent(K)}` : '');
+async function lireACreer() {
+  try { const r = await fetch('/api/acreer', { headers: { 'x-jeton': K } }); if (r.ok) { aCreer = await r.json(); rendreACreer(); if (choisieCr) rendreTiroirCr(); } else poser('l-acreer', '<div class="vide">Ferme et rouvre le lanceur : son serveur date d’avant cet onglet.</div>'); } catch {}
+}
+function vuesCr() {
+  const q = $('q-acreer').value.trim().toLowerCase(), fam = $('fam-acreer').value, garde = GROUPES_CR.find((g) => g[0] === filtreCr)[2];
+  return aCreer.filter((c) => garde(c) && (!fam || c.f === fam) && (!q || `${c.n} ${c.f}`.toLowerCase().includes(q))).sort((a, b) => b.s - a.s || a.f.localeCompare(b.f) || a.n.localeCompare(b.n));
+}
+function rendreACreer() {
+  if (!aCreer) return;
+  const nbs = GROUPES_CR.map(([, , g]) => aCreer.filter(g).length);
+  $('c-acreer').textContent = nbs[0] + nbs[1] || '';
+  poser('f-acreer', GROUPES_CR.map(([k, t], i) => `<button class="bouton${filtreCr === k ? ' actif' : ''}" data-filtre-cr="${k}">${t} <span class="sourd">${nbs[i]}</span></button>`).join(''));
+  const garde = GROUPES_CR.find((g) => g[0] === filtreCr)[2], fams = new Map();
+  for (const c of aCreer) if (garde(c)) fams.set(c.f, (fams.get(c.f) || 0) + 1);
+  const choix = $('fam-acreer').value;
+  if (choix && !fams.has(choix)) fams.set(choix, 0);
+  poser('fam-acreer', `<option value="">Toutes les licences</option>` + [...fams].sort((a, b) => a[0].localeCompare(b[0])).map(([f, n]) => `<option value="${esc(f)}"${f === choix ? ' selected' : ''}>${esc(f)} (${n})</option>`).join(''));
+  $('fam-acreer').value = choix;
+  poserListe('acreer', vuesCr(), (l) => grille(l.map((c) => `<div class="at"><button class="tirage" data-cr="${esc(c.id)}" title="Voir, changer l’image">${carteHtml(imgCr(c), c.s).replace('class="carte', 'class="carte entier')}<b>${esc(court(c.n, 40))}</b><small>${esc(c.f)}</small></button>
+    <div class="b2">${c.non ? `<button class="bouton" data-cr-g="remettre" data-id="${esc(c.id)}">↩ Remettre</button>` : c.img && !c.ok ? `<button class="bouton oui" data-cr-g="ok" data-id="${esc(c.id)}">👍 Bonne</button><button class="bouton non" data-cr-g="refuser" data-id="${esc(c.id)}">✕ Mauvaise</button>` : `<button class="bouton" data-cr="${esc(c.id)}">🖼 ${c.img ? 'Changer' : 'Poser l’image'}</button>`}</div></div>`)), 'Rien ici.');
+}
+function rendreTiroirCr() {
+  const c = aCreer?.find((x) => x.id === choisieCr), t = $('tiroir');
+  if (!c) { choisieCr = null; t.classList.remove('vue'); return; }
+  const q = encodeURIComponent(c.q || `${c.n} ${c.f}`);
+  t.classList.add('vue');
+  vus.tiroir = ''; // (l'autre tiroir se redessinera)
+  t.innerHTML = `<div class="filtres" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><h2 style="margin:0;font-size:20px">${esc(c.n)}</h2><div class="meta"><span>${esc(c.f)}</span></div></div><button class="bouton" data-cr-fermer="1" aria-label="Fermer">✕</button></div>
+    <div class="filtres" aria-label="Étoiles">${[1, 2, 3, 4, 5, 6].map((s) => `<button class="bouton${s === c.s ? ' actif' : ''}" data-cr-g="etoiles" data-s="${s}" data-id="${esc(c.id)}">${s}★</button>`).join('')}</div>
+    <div class="depot" id="depot-cr" style="min-height:220px;display:grid;place-items:center;text-align:center">${c.img ? `<img src="${esc(imgCr(c))}" alt="" style="max-width:100%;max-height:46vh">` : '<span class="sourd">Copie une image puis <b>Ctrl+V</b>,<br>ou glisse un fichier ici</span>'}</div>
+    <div class="filtres"><button class="bouton" data-cr-web="images">🔎 Google Images</button>${c.w ? '<button class="bouton" data-cr-web="wiki">📖 Page du wiki</button>' : ''}<button class="bouton" data-cr-fichier="1">Choisir un fichier</button><input type="file" id="fichier-cr" accept="image/*" hidden></div>
+    <form id="f-lien-cr" class="filtres"><input class="champ" id="lien-cr" placeholder="…ou colle un lien d’image" aria-label="Lien d’image" style="flex:1"><button class="bouton">Prendre</button></form>
+    <div class="filtres">${c.img && !c.ok ? `<button class="bouton oui" data-cr-g="ok" data-id="${esc(c.id)}">👍 Bonne image</button>` : ''}${c.img ? `<button class="bouton non" data-cr-g="refuser" data-id="${esc(c.id)}">✕ Mauvaise image</button>` : ''}<button class="bouton" data-cr-g="${c.non ? 'remettre' : 'ecarter'}" data-id="${esc(c.id)}">${c.non ? '↩ Remettre la carte' : '🗑 Pas cette carte'}</button><button class="bouton" data-cr-suivante="1">Suivante →</button></div>
+    ${c.src ? `<p class="sourd" style="overflow-wrap:anywhere">Trouvée sur ${esc(c.src.split('/')[2] || '')}</p>` : ''}`;
+  t.dataset.q = q; t.dataset.w = c.w || '';
+}
+/** la carte d'après dans la liste affichée (calculée AVANT le geste, la carte peut quitter la liste) */
+const suivanteCr = (id) => { const l = vuesCr(), i = l.findIndex((x) => x.id === id); return l[i + 1]?.id || l.find((x) => x.id !== id)?.id || null; };
+function ouvrirCr(id) { ouverte = null; choisieCr = id; rendreTiroirCr(); }
+async function apresImageCr(id, suite) { const c = aCreer.find((x) => x.id === id); avis('Image gardée', c?.n || '', 'vert'); if (choisieCr === id) choisieCr = suite; await lireACreer(); if (!choisieCr) rendreTiroirCr(); }
+async function envoyerCr(fichier) {
+  const id = choisieCr;
+  if (!id || !fichier) return;
+  if (fichier.size > 12 << 20) return avis('Image trop lourde', '12 Mo max.', 'ambre');
+  const suite = suivanteCr(id);
+  try {
+    const r = await fetch(`/api/acreer-photo?carte=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'x-jeton': K, 'content-type': 'application/octet-stream' }, body: fichier });
+    const j = await r.json();
+    if (j.erreur) return avis(j.erreur, '', 'ambre');
+    await apresImageCr(id, suite);
+  } catch { avis('Envoi impossible', 'Lanceur injoignable.', 'ambre'); }
+}
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.carte || d.drop || d.main || d.sous || d.page) choisieCr = null;
+  if (d.sous === 'acreer') return lireACreer();
+  if (d.filtreCr) { filtreCr = d.filtreCr; limite.acreer = 0; return rendreACreer(); }
+  if (d.cr) return ouvrirCr(d.cr);
+  if (d.crFermer) { choisieCr = null; return rendreTiroirCr(); }
+  if (d.crSuivante) { const s = suivanteCr(choisieCr); if (s) ouvrirCr(s); return; }
+  if (d.crFichier) return $('fichier-cr')?.click();
+  if (d.crWeb) { const t = $('tiroir').dataset; window.open(d.crWeb === 'wiki' ? t.w : `https://www.google.com/search?tbm=isch&q=${t.q}`, '_blank', 'noopener'); return; }
+  if (d.crG) {
+    const suite = suivanteCr(d.id), ouvert = choisieCr === d.id;
+    if (!(await agir('acreer', { g: d.crG, id: d.id, ...(d.s ? { s: Number(d.s) } : {}) }))) return;
+    if (ouvert && ['ok', 'ecarter'].includes(d.crG)) choisieCr = suite;
+    await lireACreer();
+    if (!choisieCr && ouvert) rendreTiroirCr();
+  }
+});
+document.addEventListener('submit', async (ev) => {
+  if (ev.target.id !== 'f-lien-cr') return;
+  ev.preventDefault();
+  const id = choisieCr, url = $('lien-cr').value.trim(), suite = suivanteCr(id);
+  if (!url) return;
+  avis('Téléchargement de l’image…', '');
+  if (await agir('acreer-lien', { id, url })) await apresImageCr(id, suite);
+});
+document.addEventListener('paste', (ev) => {
+  if (!choisieCr) return;
+  const f = [...(ev.clipboardData?.files || [])].find((x) => x.type.startsWith('image/'));
+  if (f) { ev.preventDefault(); envoyerCr(f); }
+});
+document.addEventListener('change', (ev) => { if (ev.target.id === 'fichier-cr') envoyerCr(ev.target.files?.[0]); });
+document.addEventListener('dragover', (ev) => { if (ev.target.closest?.('#depot-cr')) ev.preventDefault(); });
+document.addEventListener('drop', (ev) => { if (ev.target.closest?.('#depot-cr')) { ev.preventDefault(); envoyerCr(ev.dataTransfer?.files?.[0]); } });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && choisieCr) { choisieCr = null; rendreTiroirCr(); } });
 const estPb = (c, p) => defauts(c).includes(p) || (p === 'sans' && c.pb.includes('absente'));
 async function donnerAvis(id, statut) {
   const c = atelier?.par.get(id);
@@ -1007,6 +1145,7 @@ function ailleursHtml(d) {
   return lignes.length ? `<details class="plus af" open><summary>Cette carte ailleurs (${lignes.length})</summary><div class="af-liste">${lignes.join('')}</div></details>` : '';
 }
 function rendreTiroir() {
+  if (choisieCr) return; // tiroir pris par une carte à créer
   const t = $('tiroir');
   const d = cible();
   t.classList.toggle('vue', !!d);
@@ -1111,7 +1250,8 @@ async function envoyerPhoto(fichier) {
   } catch { avis('Envoi impossible', 'Lanceur injoignable.', 'ambre'); }
 }
 function recue(d, j) {
-  apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
+  // (16/12) carte pas encore chez les joueurs : image gardée sur ce PC (À créer), pas d'aperçu en ligne
+  if (j.url) apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
   avis('Image reçue', j.msg || '', 'vert');
   vus.tiroir = ''; rendreTiroir();
   forcer.add(d.src); forcer.add('manuels');
@@ -1194,7 +1334,7 @@ document.addEventListener('click', async (ev) => {
     document.querySelectorAll(`[data-filtre-at^="${n}:"]`).forEach((x) => x.classList.toggle('actif', x === b));
     return rendreAtelier();
   }
-  if (b.dataset.suite) { limite[b.dataset.suite] = (limite[b.dataset.suite] || PAS) + PAS; return rendreAtelier(); }
+  if (b.dataset.suite) { limite[b.dataset.suite] = (limite[b.dataset.suite] || PAS) + PAS; return b.dataset.suite === 'acreer' ? rendreACreer() : rendreAtelier(); }
   if (b.dataset.avis !== undefined) return donnerAvis(b.dataset.id, b.dataset.avis);
   if (b.dataset.carte) { ouverte = 'c:' + b.dataset.carte; vus.tiroir = ''; rendreTiroir(); lireAdmin(); return; }
   if (b.dataset.publier) {
@@ -1305,6 +1445,8 @@ document.addEventListener('drop', (ev) => {
   envoyerPhoto(ev.dataTransfer?.files?.[0]);
 });
 for (const n of ONGLETS_AT) $('q-' + n).addEventListener('input', () => { limite[n] = 0; rendreAtelier(); });
+$('q-acreer').addEventListener('input', () => { limite.acreer = 0; rendreACreer(); });
+$('fam-acreer').addEventListener('change', () => { limite.acreer = 0; rendreACreer(); });
 $('regler-sorties').addEventListener('change', rendreAtelier);
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ouverte) { ouverte = null; rendreTiroir(); } });
 try { const s = PARAMS.get('sous') || localStorage.getItem('sousAdmin'); if (s) document.querySelector(`[data-sous="${s}"]`)?.click(); } catch {}

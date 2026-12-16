@@ -2,7 +2,7 @@ import { errText } from '../core/errors';
 import { fmtNum, lang, t as tr, type MsgKey } from '../core/i18n';
 import { rarity, type RarityId } from '../core/rarity';
 import { siteUrl } from '../core/siteRoot';
-import { artPath, catalogEntry, hasArt, isWonderId, subthemeById, thumbPath, wonderCapturePath, type CatalogEntry } from '../core/sets/themes';
+import { artPath, catalogEntry, hasArt, isWonderId, licenceOf, thumbPath, wonderCapturePath, type CatalogEntry } from '../core/sets/themes';
 import { jvThumbSvg } from '../core/art/jvTitle';
 import { autoFixOf } from '../core/art/autoFix';
 import { observeRealCard } from './cardImages';
@@ -90,7 +90,7 @@ export function loadSeen(): Set<string> | null {
 
 /** Miniature : l'image WebP, ou (carte Jeux vidéo sans illustration) le monogramme de son design typographique. */
 export const thumbUrl = (e: CatalogEntry) =>
-  isWonderId(e.id) ? siteUrl(wonderCapturePath(e.id)) : hasArt(e) ? siteUrl(thumbPath(e)) : jvThumbSvg(e.name, subthemeById(e.subthemeId)?.label ?? '');
+  isWonderId(e.id) ? siteUrl(wonderCapturePath(e.id)) : hasArt(e) ? siteUrl(thumbPath(e)) : jvThumbSvg(e.name, licenceOf(e)?.label ?? '');
 export const artUrl = (e: CatalogEntry) => siteUrl(artPath(e));
 
 /**

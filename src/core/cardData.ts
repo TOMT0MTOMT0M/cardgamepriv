@@ -10,7 +10,7 @@ import { VALORANT, VALORANT_INFO, valorantCardId, valorantClass, valorantFile } 
 import { LOL, LOL_INFO, lolCardId, lolFile, lolIsChampion } from './sets/lol';
 import { lolLine } from './sets/lolLines';
 import { CS, CS_INFO, csCardId, csClass, csFile } from './sets/cs';
-import { artKindOf, artPath, catalogEntry, hasArt, onCatalogLang, subthemeById } from './sets/themes';
+import { artKindOf, artPath, catalogEntry, hasArt, licenceOf, onCatalogLang, subthemeById } from './sets/themes';
 import { onAutoFixes } from './art/autoFix';
 
 /** `image` = illustration bitmap (champ `image`), les autres sont peints procéduralement (art/subjects.ts). */
@@ -412,7 +412,7 @@ export function cardById(id: string): CardData {
       id: e.id,
       num: e.num,
       name: e.name,
-      epithet: subthemeById(e.subthemeId)?.label ?? '',
+      epithet: licenceOf(e)?.label ?? '',
       element: '',
       universe: 'monde' as any,
       subject: 'image',
@@ -426,7 +426,7 @@ export function cardById(id: string): CardData {
     if (e.art !== undefined) {
       // Jeux vidéo / Monde V2 / Sport / Pop Culture : le sous-thème tient lieu d'univers (« MARIO », « MAMMIFÈRES ») ; image pleine (jaquette,
       // photo) = bord à bord ; artwork = détouré ; rien de trouvé à la récolte = design typographique (art/jvTitle.ts)
-      const fam = subthemeById(e.subthemeId)?.label ?? '';
+      const fam = licenceOf(e)?.label ?? ''; // (14/12) la licence, pas le gros album
       Object.assign(cd, { universe: e.kind ? 'jv' : e.themeId === 'sport' ? 'sport' : e.themeId === 'pop' ? 'pop' : 'monde', uniName: fam, jvKind: e.kind, typeLabel: e.label || undefined, year: e.year || undefined, seed: 20000 + hashId(e.id) });
       if (!hasArt(e)) Object.assign(cd, { subject: 'jvtitle', image: undefined });
       else if (artKindOf(e) === 'c') cd.cover = true;

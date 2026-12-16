@@ -11,6 +11,8 @@ export interface UpdateEntry {
   /** (v2.0.1) grosse mise à jour : mise en avant, toujours dépliée, avec un chapeau */
   featured?: boolean;
   lead?: string;
+  /** (16/12, Hugo) écran « Nouveautés » : une rangée de cartes en tête de la note (id de carte + légende), lue au moment de l'affichage */
+  showcase?: { id: string; label: string }[];
   points: string[];
 }
 export interface UpdateMonth {
@@ -35,12 +37,70 @@ export const CARDS_TOKEN = '{CARTES}';
  * (src/game/announce.ts). Changer cet identifiant à chaque nouvelle annonce qui mérite d'être montrée d'office.
  */
 // (30/11) sortie de la V3 : l'annonce « Version 3 » s'ouvre une fois chez chacun après l'écran de sortie (22 h)
-export const ANNOUNCE_ID = 'v3-0-2026-11-30';
+// (16/12) gros patch des 4 thèmes refaits : la note « La grande refonte » s'ouvre une fois chez chacun
+export const ANNOUNCE_ID = 'refonte-themes-2026-12';
 
 export const UPDATES: UpdateMonth[] = [
   {
     month: 'Décembre 2026',
     entries: [
+      {
+        date: '16 déc.', title: '🎉 La grande refonte : Jeux vidéo, Monde, Sport et Pop culture', tag: 'nouveau', featured: true,
+        lead: 'Les quatre thèmes ont été refaits : des centaines de nouvelles cartes, des albums regroupés par univers, de nouveaux titres uniques et une musique pour presque toutes les 6★. Tu gardes toutes tes cartes.',
+        showcase: [
+          { id: 'jv-final-fantasy-sephiroth', label: 'Jeux vidéo' },
+          { id: 'geo-tour-eiffel', label: 'Monde' },
+          { id: 'spt-zinedine-zidane', label: 'Sport' },
+          { id: 'pop-sangoku', label: 'Pop culture' },
+        ],
+        points: [
+          '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums par univers.',
+          '🌍 Monde : 242 nouvelles cartes, albums mieux rangés et une 6★ dans chaque album.',
+          '🏅 Sport : 71 nouvelles cartes de sports moins connus et 57 albums au lieu de 113.',
+          '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums par univers.',
+          '♪ Musique des 6★ : presque toutes ont maintenant leur musique quand elles tombent — hymne de la Ligue des champions pour le foot, « Parade » des JO de Paris pour les olympiques, le thème du film culte de chaque acteur, l’OST perso des héros de jeux et d’animés, des clins d’œil pour les lieux et les voitures…',
+          '📖 Le détail de chaque thème est juste en dessous.',
+        ],
+      },
+      {
+        date: '16 déc.', title: '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums', tag: 'nouveau',
+        points: [
+          '📚 Les petits albums Pop culture sont regroupés en 34 gros albums par univers (« Fantasy & sagas », « Animation : Disney, DreamWorks & cie », « Horreur & frissons », « Anime classiques »…). Le nom du film ou de la série reste imprimé sur chaque carte. Tu gardes toutes tes cartes.',
+          '🆕 240 nouvelles cartes et 49 nouveaux univers : Divergent, Wicked, Arcane, Le Comte de Monte-Cristo, Les Nouveaux Héros, Mean Girls, High School Musical, Hill House, Shadowhunters, The Penguin, Monster High, My Little Pony, Ninjago, Vagabond, Ashita no Joe… et 21 acteurs (Zoë Kravitz, Colin Farrell, Zac Efron, Lindsay Lohan…).',
+          '✅ Un petit album que tu avais déjà fini compte toujours dans tes albums terminés.',
+          '🏆 40 nouveaux titres uniques : le premier joueur à finir un gros album à 100 % gagne son titre pour toujours.',
+        ],
+      },
+      {
+        date: '15 déc.', title: '🏅 Sport : 71 nouvelles cartes et des albums regroupés', tag: 'nouveau',
+        points: [
+          '📚 Les petits albums Sport sont regroupés : 113 albums deviennent 57 (« Ski nordique & biathlon », « Sports de glace », « Sports nautiques », « Arts martiaux & escrime », « Compétitions & trophées »…). Tu gardes toutes tes cartes.',
+          '🆕 71 nouvelles cartes de sports moins connus : les grands yokozuna du sumo, la lutte, le kick-boxing, le jiu-jitsu brésilien, la NASCAR et l’endurance, le Dakar, le padel, le trail, l’apnée, la planche à voile, le bowling, le polo, la crosse…',
+          '💪 Nouvel album « Force & fitness » : culturisme, strongman et CrossFit, avec Ronnie Coleman en 6★.',
+          '🏆 21 nouveaux titres uniques : un par grand album (« Special One », « Sensei », « Loup de Mer »…), un par groupe (« Ballon d’Or », « Olympien », « Invaincu »…) et « Légende du Sport » pour tout le thème.',
+        ],
+      },
+      {
+        date: '15 déc.', title: '🌍 Monde : 242 nouvelles cartes et des albums mieux rangés', tag: 'nouveau',
+        points: [
+          '🆕 242 nouvelles cartes : deux albums Espace et Arbres & fleurs (nouveau groupe « Nature & espace »), un album Chiens & chats, et des îles, villes, transports et parcs en plus.',
+          '📚 Albums regroupés : les îles dans « Mers, îles & lacs », les villes hors d’Europe dans « Villes du monde », Monster et Red Bull dans Boissons, Fromages et Fruits & légumes dans « Marché & terroir », les chefs dans « Plats français & chefs ». Tu gardes toutes tes cartes.',
+          '🧹 2 163 cartes bouche-trou retirées (petites villes, quartiers, espèces inconnues) : chaque carte retirée t’est remboursée au prix de la Forge.',
+          '⭐ Étoiles revues pour les Mammifères et la Vie marine, et une 6★ dans chaque album du Monde.',
+          '🏆 12 nouveaux titres uniques : un par grand album (« Citoyen d’Europe », « Grand Voyageur »…), un par groupe (« Arche de Noé », « Tour du Monde »…), « Maître du Monde » pour tout le thème Monde et « Légende du Gaming » pour tout le thème Jeux vidéo.',
+        ],
+      },
+      {
+        date: '15 déc.', title: '🎮 Jeux vidéo : 857 nouvelles cartes et 40 gros albums', tag: 'nouveau', featured: true,
+        lead: 'Les jeux vidéo passent de 182 petits albums à 40 gros albums, avec 857 nouvelles cartes et un titre unique par album.',
+        points: [
+          '🆕 857 nouvelles cartes, toutes en plein écran : Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves, Marvel Rivals, GTA VI, Detroit, Hollow Knight, Stardew Valley, Balatro… et des personnages en plus pour Zelda, Final Fantasy, Elden Ring, Minecraft ou Monster Hunter. Côté Pop Culture : Winx, Blanche-Neige, Vice-Versa, Boule & Bill, Kid Paddle…',
+          '📚 Les 182 petits albums de jeux vidéo deviennent 40 gros albums par univers (« GTA, Red Dead & Mafia », « Dark Souls & Elden Ring »…). Tu gardes toutes tes cartes. Le nom du jeu reste écrit en grand sur chaque carte.',
+          '✅ Un petit album que tu avais déjà fini compte toujours dans tes albums complétés. Tes envies et tes recherches sur un ancien album marchent toujours.',
+          '🏆 35 nouveaux titres uniques : le premier joueur à finir un gros album à 100 % gagne son titre pour toujours (« Porteur de la Triforce », « Roi de Vice City », « Pionnier de l’Astral »…).',
+          '🖼️ Si tu avais choisi la couverture d’un ancien petit album, choisis-la de nouveau sur le gros album.',
+        ],
+      },
       {
         date: '14 déc.', title: '🖼️ Images des cartes corrigées plus vite', tag: 'amélioré',
         points: ['🖼️ Une image floue ou ratée que nous remplaçons arrive maintenant tout de suite dans le jeu, sans attendre une mise à jour. Continue à les signaler avec 🖼.'],

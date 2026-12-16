@@ -1153,7 +1153,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
   const subFold = new Map<string, string>();
   const foldSub = (s: SubTheme) => {
     let v = subFold.get(s.id);
-    if (v === undefined) subFold.set(s.id, (v = `${fold(s.label)}\n${s.group ? fold(s.group.label) : ''}`));
+    if (v === undefined) subFold.set(s.id, (v = `${fold(s.label)}\n${s.group ? fold(s.group.label) : ''}${(s.licences ?? []).map((l) => `\n${fold(l.label)}`).join('')}`));
     return v;
   };
   let searchShown: CatalogEntry[] = [];
@@ -1389,7 +1389,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       alGrid.append(frag);
       return;
     }
-    let subs = theme.subthemes.filter((s) => (albumQuery ? true : s.group?.id === famId) && (!albumQuery || fold(s.label).includes(albumQuery) || (s.group && fold(s.group.label).includes(albumQuery))));
+    let subs = theme.subthemes.filter((s) => (albumQuery ? true : s.group?.id === famId) && (!albumQuery || fold(s.label).includes(albumQuery) || s.licences?.some((l) => fold(l.label).includes(albumQuery)) || (s.group && fold(s.group.label).includes(albumQuery))));
     const st = (s: SubTheme) => albumStat(s, mine);
     const grpLabel = (s: SubTheme) => s.group?.label ?? '';
     // « En cours » : commencés (le plus de cartes d'abord), puis complets (les gros d'abord), puis à 0 %, puis « bientôt »

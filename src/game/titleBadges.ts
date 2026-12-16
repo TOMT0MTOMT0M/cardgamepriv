@@ -250,6 +250,8 @@ export const TITLE_SYM: Record<string, string> = {
   'drift-king': 'drift',
 };
 
+/** (16/12, Hugo) insigne pas encore dessiné (nouveaux titres des thèmes refaits) : un « ? » en attendant le vrai symbole */
+const MYSTERE = S('M-9,-9 C-9,-20 9,-20 9,-9 C9,-2 0,-1 0,7', 3.6) + CF(0, 17, 3);
 /** Médaillon d'un titre unique, dans sa teinte (`tint` de uniqueTitles.ts). `px` : taille (sinon 100 % du parent). */
 export const titleBadge = (id: string, tint: string, px?: number, cls = 'bd'): string =>
-  medaillon(SYMBOLES[TITLE_SYM[id]] ?? CS(0, 0, 14, 3), tint, px, cls);
+  medaillon(SYMBOLES[TITLE_SYM[id]] ?? MYSTERE, tint, px, cls);

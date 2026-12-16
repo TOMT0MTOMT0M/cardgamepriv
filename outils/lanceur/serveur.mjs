@@ -9,8 +9,10 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EN_LIGNE_MS, etatLanceur, lirePresence, moi, nomAuteur, racine, sessionsLocales, titreSession } from './presence.mjs';
+import { creerACreer } from './acreer.mjs';
 
 const ici = dirname(fileURLToPath(import.meta.url));
+const aCreer = creerACreer(racine, moi); // (14/12, Hugo) Admin › 🆕 À créer
 const master = join(racine, '.wt-master');
 const tmp = join(racine, '.claude-tmp');
 const fichierEnCours = join(racine, 'docs', 'chantiers', 'EN-COURS.md');
@@ -411,7 +413,7 @@ function retenirApercu(carte, url) {
 }
 // ---------- (14/12, Hugo) atelier des 6★ ----------
 const CACHE_ATELIER = join(racine, '.cache', 'atelier-6etoiles.json');
-const CACHE_SORTIES = join(racine, '.cache', 'atelier-sorties.json');
+const CACHE_SORTIES = join(racine, '.cache', 'atelier-sorties-5-6.json'); // (16/12) + les 5★
 const SORTIES_MS = 12 * 3600000;
 const lancer = (args, timeout) => new Promise((ok, ko) => {
   execFile(process.execPath, args, { cwd: racine, encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 32 << 20 }, (err, sortie, serr) =>
@@ -426,7 +428,7 @@ async function lireAtelier() {
   return lireJson(CACHE_ATELIER);
 }
 const requete = async (q) => { const s = await lancer([convexBin, 'run', '--inline-query', q], 90000); return JSON.parse(s.slice(s.search(/[[{]/))); };
-/** toutes les 6★ et secrètes déjà sorties (compteur d'exemplaires) : ≈ 4 Mo lus, donc gardé 12 h ; plus récent = `drops` */
+/** toutes les 5★, 6★ et secrètes déjà sorties (compteur d'exemplaires) : ≈ 4 Mo lus, donc gardé 12 h ; plus récent = `drops` */
 async function lireSorties() {
   const garde = lireJson(CACHE_SORTIES);
   if (garde && Date.now() - garde.at < SORTIES_MS) return garde;
@@ -434,7 +436,7 @@ async function lireSorties() {
   let apres = '';
   for (let tour = 0; tour < 20; tour++) {
     const r = await requete(`const a = await ctx.db.query('cardMints').withIndex('by_card_rarity', (q) => q.gt('cardId', ${JSON.stringify(apres)})).take(15000);
-return { fin: a.length < 15000 ? '' : a[a.length - 1].cardId, l: a.filter((x) => x.rarity === 'mythic' || x.rarity === 'secret').map((x) => [x.cardId, x.lastMintNumber]) };`);
+return { fin: a.length < 15000 ? '' : a[a.length - 1].cardId, l: a.filter((x) => x.rarity === 'mythic' || x.rarity === 'secret' || x.rarity === 'legendary').map((x) => [x.cardId, x.lastMintNumber]) };`);
     for (const [id, n] of r.l) cartes[id] = n;
     if (!r.fin) break;
     apres = r.fin;
@@ -550,6 +552,8 @@ async function mettreEnLigne(liste) {
   images.at = 0; lireImages();
   publication.enCours = false; publication.at = Date.now();
 }
+/** (16/12) carte de la liste À créer : pas encore connue du serveur des joueurs → son image reste sur ce PC */
+const pasEnLigne = (id) => aCreer.etat().some((c) => c.id === id);
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
 const idConvex = (x) => (typeof x === 'string' && /^[a-z0-9]{10,40}$/.test(x) ? x : undefined);
 /** photo choisie dans le lanceur → stockage Convex → proposition (même chemin que /admin/) */
@@ -618,6 +622,8 @@ async function action(id, arg) {
     case 'image-lien': {
       const a = arg || {};
       if (typeof a.cardId !== 'string' || !a.cardId || !/^https?:\/\/\S+$/i.test(String(a.url || '').trim())) return 'Colle un lien d’image (http…)';
+      // (16/12, Hugo) carte pas encore chez les joueurs (Sovereign Tower…) : image gardée sur ce PC (À créer), posée au patch
+      if (pasEnLigne(a.cardId)) { const err = await aCreer.lien(a.cardId, a.url); return err || { msg: 'Image gardée sur ce PC (onglet À créer) : la carte n’existe pas encore chez les joueurs, elle part avec le patch.' }; }
       const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
       retenirApercu(a.cardId, r.url);
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
@@ -630,6 +636,9 @@ async function action(id, arg) {
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
       return { msg };
     }
+    // (14/12, Hugo) cartes à créer : image par lien, valider, refuser, écarter, étoiles
+    case 'acreer-lien': return aCreer.lien(arg?.id, arg?.url);
+    case 'acreer': return aCreer.geste(arg);
     case 'cadrage': {
       const a = arg || {};
       const n = [a.fx, a.fy, a.zoom];
@@ -693,7 +702,7 @@ let port = RELAIS ? Number(RELAIS[1]) : PORT;
 // (30/11) le lanceur se met à jour tout seul : un `git pull` (garde-fous au démarrage d'une session) qui change ce
 // fichier ou presence.mjs relance le serveur sur le même port avec le même jeton. La page, elle, se recharge déjà
 // quand index.html change. Avant : il fallait fermer et rouvrir le lanceur (« Action inconnue » sinon).
-const fichiersServeur = [fileURLToPath(import.meta.url), join(ici, 'presence.mjs')];
+const fichiersServeur = [fileURLToPath(import.meta.url), join(ici, 'presence.mjs'), join(ici, 'acreer.mjs')];
 const versionServeur = () => fichiersServeur.map((f) => { try { return statSync(f).mtimeMs; } catch { return 0; } }).join(':');
 const versionDepart = versionServeur();
 let relance = false;
@@ -761,12 +770,27 @@ const serveur = createServer(async (req, res) => {
         if (taille > 12 << 20) return repondre(res, 413, { erreur: 'Image trop lourde (12 Mo max)' });
         bouts.push(bout);
       }
+      if (pasEnLigne(carte)) { const err = aCreer.poserImage(carte, Buffer.concat(bouts)); return err ? repondre(res, 400, { erreur: err }) : repondre(res, 200, { ok: true, msg: 'Image gardée sur ce PC (onglet À créer) : la carte n’existe pas encore chez les joueurs, elle part avec le patch.' }); }
       try {
         const r = await envoyerPhoto(carte, type, Buffer.concat(bouts));
         return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, cadre-la puis « Mettre en ligne ».`, url: r.url });
       } catch (e) {
         return repondre(res, 400, { erreur: e.message });
       }
+    }
+    if (url.pathname === '/api/acreer' && req.method === 'GET') return repondre(res, 200, aCreer.etat());
+    if (url.pathname === '/api/acreer-img') {
+      const im = aCreer.image(url.searchParams.get('f') || '');
+      if (!im) return repondre(res, 404, { erreur: 'image absente' });
+      res.writeHead(200, { 'content-type': im.type, 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff' });
+      return res.end(im.octets);
+    }
+    if (url.pathname === '/api/acreer-photo' && req.method === 'POST') {
+      const bouts = [];
+      let taille = 0;
+      for await (const bout of req) { taille += bout.length; if (taille > 12 << 20) return repondre(res, 413, { erreur: 'Image trop lourde (12 Mo max)' }); bouts.push(bout); }
+      const err = aCreer.poserImage(url.searchParams.get('carte') || '', Buffer.concat(bouts));
+      return err ? repondre(res, 400, { erreur: err }) : repondre(res, 200, { ok: true });
     }
     if (url.pathname === '/api/atelier') return repondre(res, 200, atelier());
     if (url.pathname === '/api/revoir' && req.method === 'POST') {

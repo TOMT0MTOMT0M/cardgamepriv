@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 14/12/2026 (Hugo : **v3.0.28 EN LIGNE** vers 15 h 40, master `289197a` : refonte des échanges, bandeau d'album en boucle, + images de l'admin à venir — `v3.0.28.md` ; avant : Tom : **v3.0.27 EN LIGNE** vers 18 h 15, master `d6fa854` : profil — 42 cadres redessinés (volume, lumière, matière : `src/game/frameArt.ts`), fonds + shaders, vitrines, bannières, accords gardés autour de la photo ; mêmes ids et déblocages ; reste : avis de Tom au téléphone (fluidité cadre + fond animés) — `v3.0.27.md` ; avant : Hugo : **v3.0.26 EN LIGNE** vers 4 h 55, master `cd9b4d2` : 27 cartes 6★ récentes en plein écran (18 de v3.0.25 + 9 de v3.0.18) — `v3.0.26.md` ; avant : **v3.0.25 EN LIGNE** vers 4 h 45, master `b3f5bbd` : 1 110 noms d'animés à l'européenne (`renomRomaji.ts`), 25 images de l'admin, 95 musiques de 6★ — `v3.0.25.md` ; avant : **v3.0.24 EN LIGNE** à 2 h 20, master `ceffcba` : « Tout acheter » du marché en un appel (`market:buyMany`), dernière carte 1★–3★ qui ne part plus au rythme des touchers — `v3.0.24.md` ; avant : **v3.0.23 EN LIGNE** à 1 h 43, master `54e6cd7` : échanges triés par envies, pastille « ♥ N » par joueur, Forge 🤝 vendre / échanger, récap ♥ / 🤝 + « Proposer », dernière carte en grand avant le récap — `v3.0.23.md` ; avant : **v3.0.22 EN LIGNE** vers 15 h, master `312bc21` : gros patch échanges / marché / albums / classement par thème / récap à chaque saison / notifications Marché / économie de données + lanceur Économie, À revoir, fiche unifiée — `v3.0.22.md` ; avant : **v3.0.21 EN LIGNE** le 03/12 à 20 h 50, master `268d286` : classement redessiné, roulette des abonnés numéro + couleur, boutique à 300, 17 images de l'admin en plein écran ; avant : **v3.0.19 et v3.0.20 EN LIGNE** à 19 h 11 et 19 h 28, master `b14e430` : 5★ à 1 sur 9, God pack 1 sur 2 000 ; avant : v3.0.18 le 02/12 à 16 h 50, v3.0.17 le 01/12 vers 17 h 55, v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
+_Mis à jour : 14/12/2026 (Hugo : **v3.0.29 EN LIGNE** vers 16 h 30, master `d7842b4` : « 🚀 Mettre en ligne » dans le lanceur — `v3.0.29.md`, `admin-6etoiles.md` ; avant : **v3.0.28 EN LIGNE** vers 15 h 40, master `289197a` : refonte des échanges, bandeau d'album en boucle, + images de l'admin à venir — `v3.0.28.md` ; avant : Tom : **v3.0.27 EN LIGNE** vers 18 h 15, master `d6fa854` : profil — 42 cadres redessinés (volume, lumière, matière : `src/game/frameArt.ts`), fonds + shaders, vitrines, bannières, accords gardés autour de la photo ; mêmes ids et déblocages ; reste : avis de Tom au téléphone (fluidité cadre + fond animés) — `v3.0.27.md` ; avant : Hugo : **v3.0.26 EN LIGNE** vers 4 h 55, master `cd9b4d2` : 27 cartes 6★ récentes en plein écran (18 de v3.0.25 + 9 de v3.0.18) — `v3.0.26.md` ; avant : **v3.0.25 EN LIGNE** vers 4 h 45, master `b3f5bbd` : 1 110 noms d'animés à l'européenne (`renomRomaji.ts`), 25 images de l'admin, 95 musiques de 6★ — `v3.0.25.md` ; avant : **v3.0.24 EN LIGNE** à 2 h 20, master `ceffcba` : « Tout acheter » du marché en un appel (`market:buyMany`), dernière carte 1★–3★ qui ne part plus au rythme des touchers — `v3.0.24.md` ; avant : **v3.0.23 EN LIGNE** à 1 h 43, master `54e6cd7` : échanges triés par envies, pastille « ♥ N » par joueur, Forge 🤝 vendre / échanger, récap ♥ / 🤝 + « Proposer », dernière carte en grand avant le récap — `v3.0.23.md` ; avant : **v3.0.22 EN LIGNE** vers 15 h, master `312bc21` : gros patch échanges / marché / albums / classement par thème / récap à chaque saison / notifications Marché / économie de données + lanceur Économie, À revoir, fiche unifiée — `v3.0.22.md` ; avant : **v3.0.21 EN LIGNE** le 03/12 à 20 h 50, master `268d286` : classement redessiné, roulette des abonnés numéro + couleur, boutique à 300, 17 images de l'admin en plein écran ; avant : **v3.0.19 et v3.0.20 EN LIGNE** à 19 h 11 et 19 h 28, master `b14e430` : 5★ à 1 sur 9, God pack 1 sur 2 000 ; avant : v3.0.18 le 02/12 à 16 h 50, v3.0.17 le 01/12 vers 17 h 55, v3.0.16 à 17 h 36, v3.0.15 à 17 h 01, v3.0.14 à 16 h 25, v3.0.13 à 6 h 20, v3.0.12 à 2 h 18, v3.0.10 et v3.0.11 à 1 h 28 et 1 h 36 ; saison 1 ouverte et contrôlée ; « Reste à faire » et chantiers triés, anciens dans `archive/` ; audit de cohérence appliqué ; taux baissés, vus avec Tom)._
 
 ## Chantiers ouverts
 
@@ -9,8 +9,12 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
-| Hugo + Claude | `v2` → v3.0.29 | « 🚀 Mettre en ligne » : images posées à la main chez les joueurs sans patch, cadrage ; propositions du bot écartées par « C'est bon » récupérées | Testé sur le staging, PAS en ligne : attend le oui de Hugo (`publier-patch.cmd`, numéro 3.0.29) — `v3.0.29.md` |
-| Hugo + Claude | `v2` (lanceur) | Admin : « Design OK » / « À refaire », toutes les 6★ sorties, « 6★ à régler » ; plus de « Valider » | Fait le 14/12 ; reste : garde-fou « Corrigée » de `convex/adminDash.ts` à prendre dans le prochain patch — `admin-6etoiles.md` |
+| Hugo + Claude | `v2` | Gros albums Jeux vidéo : 182 familles → 40 albums (`src/core/sets/albumsJeux.ts`) ; **857 cartes à créer AJOUTÉES au catalogue le 15/12** (base Etoiles + 61 licences dans `make-etoiles.py`, images `public/art/jv|pop`) ; 35 titres uniques ouverts ; note FR + EN | Sur le lien V3 le 15/12, prod à faire sur le oui de Hugo — `albums-jeux-video.md` |
+| Hugo + Claude | `v2` | Refonte du thème Monde (15/12), **sur le lien V3** : 2 163 cartes bouche-trou retirées et remboursées (`convex/refundMonde15_12.ts`) ; 242 nouvelles cartes (Espace, Arbres & fleurs = groupe « Nature & espace », Chiens & chats, îles, villes, transports, parcs ; 19 écartées faute d'image) ; albums regroupés (Mers, îles & lacs ; Villes du monde ; Boissons ; Marché & terroir ; Plats français & chefs) ; étoiles Mammifères / Vie marine rééquilibrées, une 6★ par album ; 12 titres uniques (5 albums, 5 groupes, `theme:monde`, `theme:gaming`) | **Pas chez les joueurs** : un seul gros patch après Pop Culture et Sport (Sport ensuite). Badges d'albums des nouveaux titres toujours à créer |
+| Hugo + Claude | `v2` | Refonte du thème Sport (15/12), **sur le lien V3** : aucune carte retirée (choix de Hugo) ; 113 → 57 albums (petits albums regroupés dans le plus gros, même id, nouveau libellé) ; 21 titres uniques (11 albums, 9 groupes, `theme:sport`) ; Adam Ondra 6★ ; 71 cartes de niche importées (sumo, lutte, kick, JJB, NASCAR / endurance, Dakar, padel, nouvel album « Force & fitness », trail, apnée, windsurf, glisse, bowling, polo, lacrosse…) ; note de patch FR + EN | **Pas chez les joueurs** : reste la Pop Culture, puis un seul gros patch (demander avant) |
+| Hugo + Claude | `v2` | Refonte de la Pop Culture (15/12) : 34 gros albums (`src/core/sets/albumsPop.ts`, même mécanisme que les jeux vidéo : la licence reste imprimée), 871 → 224 albums, 40 titres uniques ; 306 cartes à créer dans l'admin, lot `pop` (53 licences manquantes dont Divergent + 21 acteurs) — plan d'import : `donnees/futures-cartes-a-chercher/plans/pop-*.{py,json}` | 62 images seulement (personnages introuvables en libre) : Hugo complète ou écarte. À l'import : NEW_SUBS des 53 licences (groupes films / series / dessins / anime) + leurs ids dans `albumsPop.ts`, note de patch Pop. Puis le gros patch (demander) |
+| Hugo + Claude | `v2` → v3.0.29 | « 🚀 Mettre en ligne » : images posées à la main chez les joueurs sans patch, cadrage ; propositions du bot écartées par « C'est bon » récupérées | EN LIGNE le 14/12 vers 16 h 30 (master `d7842b4`), MP « envoyé » à Tom et Hugo ; reste : premier vrai clic de Hugo sur 🚀, avis de Tom (change sa règle du 30/11) — `v3.0.29.md` |
+| Hugo + Claude | `v2` (lanceur) | Admin : « Design OK » / « À refaire », toutes les 6★ sorties, « 6★ à régler » ; plus de « Valider » | Fait le 14/12 ; garde-fou « Corrigée » en ligne avec v3.0.29 ; reste : 4 images perdues le 30/11 à remettre (Hugo) — `admin-6etoiles.md` |
 | Hugo + Claude | `patch-v3.0.28` → `v2` | Gros patch de mi-décembre : refonte des échanges (envies d'abord, 3 étapes au téléphone, échange groupé, expiration à 7 jours), bandeau « Album terminé » en boucle, menu en bas + « À faire » + écrans plus simples au téléphone, « Passer » l'animation d'une carte, tableau d'offres réparé, 48 images, Peon / Kael'thas | EN LIGNE le 14/12 ; reste : avis au téléphone, badge Fondateur, liste triée des images — `v3.0.28.md` |
 | Tom + Claude | `patch-v3.0.27` → `v2` | Profil : rendu des 42 cadres refait (`src/game/frameArt.ts`), 13 fonds + 4 shaders, 16 vitrines, bannières (oklch) ; accords gardés autour de la photo ; mêmes ids et déblocages | EN LIGNE le 06/12 vers 18 h 15 (`59223a7`, master `d6fa854`), MP « Hugo : envoyé » ; fluidité au téléphone à voir — `v3.0.27.md` |
 | Hugo + Claude | `patch-v3.0.26` → `v2` | 27 cartes 6★ récentes recadrées en plein écran (768:1072) : les 18 de v3.0.25 + 9 de v3.0.18 | EN LIGNE le 06/12 vers 4 h 55 (`8e7d17b`, master `cd9b4d2`), MP envoyés ; cadrage à voir au téléphone — `v3.0.26.md` |
@@ -40,6 +44,52 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste, cases cochées et détails compris : `archive/reste-a-faire-30-11.md`._
 
+### Nouveaux succès d'albums : titres uniques (Hugo, 14/12)
+**Les 35 sont OUVERTS le 15/12** (`uniqueTitles.ts`, 118 titres en tout). Le premier joueur à 100 % de l'album gagne le titre. À ouvrir quand l'album a ses cartes (une ligne dans `src/core/uniqueTitles.ts` + anglais `ut.<id>`). Les 5 déjà en jeu (Mario, Genshin, Summoners War, Palworld, Dofus) ne sont pas listés.
+- [x] **Porteur de la Triforce** — Zelda (69 cartes, 82 avec les cartes à créer)
+- [x] **Légende de Nintendo** — Héros Nintendo (139 cartes, 151 avec les cartes à créer)
+- [x] **Dompteur de monstres** — Digimon, Monster Hunter & Yo-kai (46 cartes, 81 avec les cartes à créer)
+- [x] **Plus rapide que le son** — Sonic, Yakuza & Sega (83 cartes, 90 avec les cartes à créer)
+- [x] **Guerrier de la Lumière** — Final Fantasy (79 cartes, 101 avec les cartes à créer)
+- [x] **Élu de la prophétie** — Dragon Quest, Kingdom Hearts & Persona (124 cartes, 138 avec les cartes à créer)
+- [x] **Roi de l'Arène** — Brawl Stars, Clash Royale & mobile (108 cartes, 113 avec les cartes à créer)
+- [x] **Pionnier de l'Astral** — Honkai: Star Rail (0 cartes, 78 avec les cartes à créer)
+- [x] **Proxy légendaire** — Zenless Zone Zero & Wuthering Waves (0 cartes, 97 avec les cartes à créer)
+- [x] **Champion d'Azeroth** — Warcraft, Overwatch, Diablo & MMO (172 cartes, 198 avec les cartes à créer)
+- [x] **Roi du Poing de Fer** — Tekken & Soulcalibur (85 cartes)
+- [x] **Maître de la Fatalité** — Street Fighter & Mortal Kombat (88 cartes)
+- [x] **Roi des combattants** — King of Fighters, Guilty Gear & combat (80 cartes)
+- [x] **Roi de Vice City** — GTA, Red Dead & Mafia (55 cartes, 173 avec les cartes à créer)
+- [x] **Chef de Rainbow** — Rainbow Six & Splinter Cell (89 cartes)
+- [x] **Top 1** — Fortnite, Apex & battle royale (88 cartes, 90 avec les cartes à créer)
+- [x] **Spartan d'élite** — Call of Duty, Halo & Battlefield (89 cartes, 109 avec les cartes à créer)
+- [x] **Doom Slayer** — Half-Life, Doom, BioShock & Borderlands (111 cartes, 130 avec les cartes à créer)
+- [x] **Gardien du Multivers** — Marvel Rivals, Star Wars & super-héros (45 cartes, 103 avec les cartes à créer)
+- [x] **Seigneur d'Elden** — Dark Souls & Elden Ring (51 cartes, 94 avec les cartes à créer)
+- [x] **Enfant de dragon** — Skyrim, Fallout & The Witcher (75 cartes, 112 avec les cartes à créer)
+- [x] **Maître du jeu** — Baldur's Gate, Mass Effect & Clair Obscur (62 cartes, 93 avec les cartes à créer)
+- [x] **Dernier survivant** — Resident Evil, Silent Hill & horreur (105 cartes, 123 avec les cartes à créer)
+- [x] **As de la plateforme** — Crash, Rayman, Ratchet & plateforme (88 cartes, 104 avec les cartes à créer)
+- [x] **Dieu de la Guerre** — God of War, The Last of Us & Uncharted (75 cartes, 96 avec les cartes à créer)
+- [x] **Maître Assassin** — Assassin's Creed, Far Cry & Tomb Raider (89 cartes, 98 avec les cartes à créer)
+- [x] **Big Boss** — Metal Gear, Devil May Cry & samouraïs (81 cartes, 87 avec les cartes à créer)
+- [x] **Roi de l'Arcade** — Tetris, Pac-Man, Mega Man & rétro (81 cartes, 83 avec les cartes à créer)
+- [x] **Ballon d'Or virtuel** — FIFA, NBA 2K & sports (80 cartes)
+- [x] **Roi du Bitume** — Gran Turismo, Need for Speed & courses (96 cartes, 97 avec les cartes à créer)
+- [x] **Empereur suprême** — Age of Empires, Warhammer & stratégie (58 cartes, 90 avec les cartes à créer)
+- [x] **Maire de la ville** — Les Sims, Stardew Valley & gestion (68 cartes, 82 avec les cartes à créer)
+- [x] **Maître des Blocs** — Minecraft, Roblox & jeux entre amis (113 cartes, 147 avec les cartes à créer)
+- [x] **Esprit indépendant** — Hollow Knight, Undertale & indés (98 cartes, 139 avec les cartes à créer)
+- [x] **Conteur d'histoires** — Life is Strange, Ace Attorney & jeux à histoire (100 cartes, 111 avec les cartes à créer)
+- [ ] **Badges d'albums à créer** pour ces 35 nouveaux succès d'albums (titres uniques) : pas encore de badge, à dessiner (Hugo, 15/12)
+
+### Gros albums Jeux vidéo (14/12, sur `v2`, PAS chez les joueurs)
+- [x] (14/12) Images des cartes à créer, faites par Claude (Hugo n'a plus de crédit Gemini) : 703 sur 922 en plein écran 768:1072, à trier par Hugo ; anciennes images dans `images/avant-gemini/` (PC de Hugo). 219 à trouver à la main. wallpaperflare a fini par refuser le robot (403) : ne pas relancer. La tâche Gemini `/images-a-creer` reste possible pour la suite.
+- [ ] Hugo : finir les images à la main (lanceur › Admin › 🆕 À créer), puis « importe les cartes à créer »
+- [ ] Au patch : note de patch FR + EN, ouvrir les titres des albums assez remplis, relire l'affichage au téléphone
+- **Piège** : `v2` porte ce classement → `publier-patch.cmd` l'enverrait chez les joueurs. Tout correctif d'ici là = branche depuis `master` (`/patch`)
+- Vérifs à relancer : `npm run typecheck`, `npm run test:server` (472 OK au 14/12), `npm run check:i18n`
+
 ### Au 01/12
 - [x] (01/12 0 h 02, Claude) Saison 1 ouverte par le cron (`2026-12`, 0 h 00 min 49), `seasons:status` `rollover: false`, saison 0 close à 22 h (28 récompensés), 37 récaps
 - [x] (01/12, Hugo : « tout est bon pour la saison 1 ») **Au réveil le 01/12** : God pack du 1er de la saison 0 (Hugo + Bébou Magizz ex æquo) et sa séquence ; onglet Événement cliquable sans recharger ; Avent, 1re case ouverte en vrai ; Forge « Rendement plein : encore 3 000 pièces », calendrier jour 1 = 250 ; plus d'onglet Contrats, `#/contrats` → Forge, mission « contrat » de la semaine « à récupérer » ; récap « N doublons · à forger ou à échanger »
@@ -64,7 +114,20 @@ _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste
 
 ### Après v3.0.25 (06/12)
 - [ ] Au téléphone : Tanjiro / Bakugo / Écaflip / Cyril Jonard (petites images), Alice et Ninja (recadrées) ; musiques Rengoku, Giorno, Mario, GTA VI ; « Tanjiro Kamado » sur la fiche
-- [ ] Musiques pas trouvées (Akaza / Doma / Kokushibo, Yami Yugi, génériques FR…) et 96 acteurs 6★ : à trancher par Hugo — liste dans `v3.0.25.md`
+- [ ] Musiques pas trouvées (Akaza / Doma / Kokushibo, Yami Yugi, génériques FR…) — liste dans `v3.0.25.md`
+- [x] (15/12, Hugo a validé `donnees/generiques/propositions-musiques-6etoiles-15-12.xlsx`) musiques des 6★ : 959 → 426 sans musique (dont 58 Pokémon et 5 Berserk qui ont leur scène). Familles par sous-thème (`family` dans `previews-curated.json` → `FAMILY_THEMES`) : foot → hymne Ligue des champions, olympiques / paralympiques / handball / volley / judo → « Parade », hiver → « Bugler's Dream », basket, rugby, F1, boxe, MMA, baseball, foot US, hockey, LoL, Valorant ; par carte : 80 acteurs, 47 lieux / voitures / animaux / nourriture, hymnes des Worlds par joueur, OST de persos JV / animés. Pas trouvés : thème CS2, génériques FR (Caméra café, Bref, Navarro…), Monster. À mettre dans la note du gros patch.
+- [x] (16/12, Hugo) 2e vague : CS (reprise du thème CS:GO, pas de thème CS 1 en boutique), voitures (Tokyo Drift pour les japonaises, Fast & Furious / Le Mans 66 / Cars pour les autres), esport (Apex, Hearthstone, Rocket League, Smash, Fortnite), Ardèche (« La Montagne »), clins d'œil (échecs → One Night in Bangkok, Tour de France → Kraftwerk, youtubeurs chanteurs…). Reste 217 6★ muettes hors Pokémon / Berserk (animaux : Hugo laisse muets).
+- [x] (16/12) Note « 🎉 La grande refonte » en tête de décembre (FR + EN) avec une rangée de 4 6★ (`showcase` dans updates.data.ts) ; `ANNOUNCE_ID` = `refonte-themes-2026-12` : s'ouvre une fois chez chacun au gros patch (à compléter avec les chiffres Pop à l'import).
+- [ ] Insignes des 108 nouveaux titres (JV, Monde, Sport, Pop) à dessiner avant la fin de la semaine (Hugo) ; en attendant un « ? » (`titleBadges.ts`, `MYSTERE`).
+- [x] (16/12) Lanceur › Admin › « 🌟 5★ tirées » : toutes les 5★ déjà sorties ; celles pas en full art gardées en mémoire (compteur de l'onglet, filtre « Pas full art ») jusqu'au Design OK. L'atelier analyse aussi les 5★ (45 s). Relancer le lanceur pour le voir.
+- [x] (16/12) À créer : 66 cartes Pop sans image écartées (decisions.json, `non`) — base gardée, Hugo l'alimente.
+- [x] (16/12) **Cartes Pop importées** : 240 cartes, 49 licences (`NEW_SUBS` de make-etoiles.py, rangées dans `albumsPop.ts`), noms EN `manuel-cartes-16.json` ; 17 images de Hugo pas au format carte recadrées au centre (liste dans `.claude-tmp/pop-import.json`, à revoir dans l'admin si besoin) ; note Pop FR + EN. **Les 4 thèmes sont sur V3 : reste le gros patch (demander à Hugo).**
+- [x] (16/12) Sovereign Tower 5★ (`jv-narratifs-and-artistiques-sovereign-tower`, album « Life is Strange, Ace Attorney & jeux à histoire ») sans image : notée « à refaire » dans `revues-images.json` → onglet Design à refaire ; Hugo fait le design.
+- [x] (16/12) Lanceur › Réparateur : une carte de la file d'attente se touche → réparation à la main ; « 🚀 Mettre en ligne » la sort de la file (poserMain).
+- [x] (16/12) 5★ tirées pas full art : 48 ré-illustrées (zerochan / Wikipédia) puis **annulées : Hugo les trouve horribles**. Il veut seulement un zoom (recadrage) de l'image actuelle quand c'est possible, pas de nouveaux designs.
+- [x] (16/12) Aucune 6★ nouvelle (absente du live) pas full art : les 92 restantes sont toutes déjà en ligne.
+- [ ] Sovereign Tower : Hugo colle son design (Design à refaire ou À créer : une carte de la liste À créer garde son image sur ce PC, `pasEnLigne` dans serveur.mjs ; après le gros patch, retirer de cartes.json les cartes importées), puis Claude pose l'image (`public/art/jv/`, etoiles-images.json).
+- **Piège** `scripts/reillustrer.py` régénère popculture.ts depuis pop-harvest et renomme l'album `harry-potter` en `pop-harry-potter` : remettre la ligne à la main (make-etoiles casse sinon).
 - Vérifs à relancer : `npm run typecheck`, `npm run test:server` (458 OK au 06/12), `npm run check:i18n`
 
 ### Après v3.0.24 (06/12)

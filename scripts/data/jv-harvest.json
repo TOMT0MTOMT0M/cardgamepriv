@@ -1983,9 +1983,9 @@
 },
 "jv-brawl-stars-shelly": {
 "art": "c",
-"file": "brawl-stars--shelly.jpg",
-"src": "brawlify:16000000",
-"t": 1796010081
+"file": "brawl-stars--shelly-r2612160225.jpg",
+"src": "reillustre:jv-brawl-stars-shelly.jpg",
+"t": 1797384340
 },
 "jv-brawl-stars-spike": {
 "art": "i",
@@ -3507,9 +3507,9 @@
 },
 "jv-dark-souls-solaire": {
 "art": "c",
-"file": "dark-souls--solaire.jpg",
-"src": "fill:fandom:dark-souls.fandom.com/fr:Solaire d'Astora",
-"t": 1793768769
+"file": "dark-souls--solaire-r2612160230.jpg",
+"src": "reillustre:jv-dark-souls-solaire.jpg",
+"t": 1797384624
 },
 "jv-dead-rising-dead-rising": {
 "art": "c",
@@ -11403,9 +11403,9 @@
 },
 "jv-mobile-mmo-competitif-fall-guys": {
 "art": "c",
-"file": "mobile-mmo-competitif--fall-guys.jpg",
-"src": "fill:piste:https://static.wikia.nocookie.net/fallguysultimateknockout_gamepedia_en/images/e/ee/Mobile_Release_Keyart.png/revision/l",
-"t": 1793914150
+"file": "mobile-mmo-competitif--fall-guys-r2612160225.jpg",
+"src": "reillustre:jv-mobile-mmo-competitif-fall-guys.jpg",
+"t": 1797384340
 },
 "jv-mobile-mmo-competitif-forge-of-empires": {
 "art": "i",
@@ -21921,9 +21921,9 @@
 },
 "jv-the-elder-scrolls-dovahkiin": {
 "art": "c",
-"file": "the-elder-scrolls--dovahkiin.jpg",
-"src": "fill:fandom:teslore.fandom.com/fr:Dovahkiin",
-"t": 1793768771
+"file": "the-elder-scrolls--dovahkiin-r2612160225.jpg",
+"src": "reillustre:jv-the-elder-scrolls-dovahkiin.jpg",
+"t": 1797384340
 },
 "jv-the-elder-scrolls-jarl-balgruuf-le-grand": {
 "art": "c",
@@ -23354,11 +23354,9 @@
 },
 "jv-warcraft-thrall": {
 "art": "c",
-"file": "warcraft--thrall.jpg",
-"fx": 1,
-"ok2": 1,
-"src": "wiki:warcraft.wiki.gg:Thrall",
-"t": 1793638447
+"file": "warcraft--thrall-r2612160225.jpg",
+"src": "reillustre:jv-warcraft-thrall.jpg",
+"t": 1797384340
 },
 "jv-warcraft-turalyon": {
 "art": "c",

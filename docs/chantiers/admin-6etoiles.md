@@ -14,7 +14,7 @@ Un seul avis par carte, « Design OK » ou « À refaire », lu par tous les ong
 Comptes le 14/12 : 1 151 à juger, 48 à revoir, 758 à régler (181 pas full art, 656 floues, 0 sans image). Onglets et tiroir vus sur la vraie base dans Edge sans fenêtre. Pas essayé : envoi d'une image, « Retirer cette image ».
 
 ## Reste
-- [ ] Prochain patch : reprendre `convex/adminDash.ts` (+ test) de `v2` sur la branche du patch
+- [x] `convex/adminDash.ts` en ligne avec v3.0.29
 - [ ] Hugo : remettre une image sur Bellingham, Fort Boyard, Rémi Gaillard, « Je t'aimais… » (perdues le 30/11, notées « à refaire »)
 - [ ] « Floue » est une estimation (largeur utile < 350 px ou peu de détails) : seuils dans le script
-- [ ] À décider à deux : image posée à la main en ligne tout de suite, sans patch (le réparateur sait déjà le faire ; Tom avait choisi « au patch » le 30/11)
+- [x] Image posée à la main en ligne sans patch : « 🚀 Mettre en ligne », v3.0.29 (demande de Hugo)

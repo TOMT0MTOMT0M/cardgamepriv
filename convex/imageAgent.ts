@@ -2,7 +2,7 @@ import { v } from 'convex/values';
 import { internalMutation, internalQuery, type MutationCtx, type QueryCtx } from './_generated/server';
 import { internal } from './_generated/api';
 import type { Doc, Id } from './_generated/dataModel';
-import { artPath, catalogEntry, cardFamily, hasArt, subthemeById, themeById, thumbPath } from '../src/core/sets/themes';
+import { artPath, catalogEntry, cardFamily, hasArt, licenceOf, subthemeById, themeById, thumbPath } from '../src/core/sets/themes';
 import {
   CONFIRM_AFTER_MS,
   CONSOLIDATE_OVER,
@@ -158,7 +158,7 @@ export async function enqueueImageReport(
 function cardContext(cardId: string, live: Doc<'imageFixes'> | null): CardCtx | null {
   const e = catalogEntry(cardId);
   if (!e) return null;
-  const st = subthemeById(e.subthemeId);
+  const st = licenceOf(e); // (14/12) la licence, pas le gros album
   const fam = cardFamily(cardId);
   const site = SITE();
   const siblings = (st?.cards ?? [])
@@ -173,7 +173,7 @@ function cardContext(cardId: string, live: Doc<'imageFixes'> | null): CardCtx | 
     theme: themeById(e.themeId)?.label ?? e.themeId,
     family: fam?.family ?? st?.label ?? '',
     sub: fam?.sub ?? '',
-    subthemeId: e.subthemeId,
+    subthemeId: e.licence ?? e.subthemeId,
     groupId: st?.group?.id ?? '',
     stars: starsOf(e.rarity),
     num: e.num,
@@ -324,7 +324,7 @@ export const applyLessonOps = internalMutation({
   args: { ops: v.array(lessonOpV), origin: originV, cardId: v.string() },
   handler: async (ctx, { ops, origin, cardId }) => {
     const e = catalogEntry(cardId);
-    const allowed = e ? scopesOf({ themeId: e.themeId, groupId: subthemeById(e.subthemeId)?.group?.id ?? '', subthemeId: e.subthemeId }) : ['tout'];
+    const allowed = e ? scopesOf({ themeId: e.themeId, groupId: subthemeById(e.subthemeId)?.group?.id ?? '', subthemeId: e.licence ?? e.subthemeId }) : ['tout'];
     return (await applyOps(ctx, ops, origin, allowed)).map((c) => ({ ...c, id: c.id as string }));
   },
 });
