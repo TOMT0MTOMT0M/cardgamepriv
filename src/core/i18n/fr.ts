@@ -97,6 +97,7 @@ export const fr = {
   'common.no': 'non',
   'vol.padTitle': 'Une nappe très discrète sous les menus (elle se tait pendant les ouvertures)',
   'vol.pad': 'Nappe des menus',
+  'leger.propose': 'Ton téléphone a l’air un peu juste : le mode léger (Profil › Paramètres › Affichage) peut rendre le jeu plus fluide.',
   'vol.silentTitle': 'Son même en mode silencieux (iPhone)',
   'vol.silent': 'Même en silencieux',
   'demo.txt': 'Mode démo : pas de serveur, ta collection est stockée dans ce navigateur et les amis sont des robots.',
@@ -440,6 +441,7 @@ export const fr = {
   'bp.sub': '5★ et + du groupe · aujourd’hui',
   'bp.empty': 'Personne n’a encore tiré de Légendaire… à toi de jouer.',
   'bp.see': 'Voir {name} en grand',
+  'bp.viaBattle': 'Gagnée en Battle',
   'bp.subLatest': '5★ et + du groupe · les derniers',
 
   // ───── src/game/views/safety.ts ─────
@@ -645,7 +647,7 @@ export const fr = {
   'wk.contract': { one: 'Signe {n} contrat', other: 'Signe {n} contrats' },
   'wk.trade': { one: 'Conclus ou propose {n} échange', other: 'Conclus ou propose {n} échanges' },
   'wk.game': 'Joue {n} parties dans l’espace Jeux',
-  'wk.win': { one: 'Gagne {n} bataille (Pack Battle ou Royale)', other: 'Gagne {n} batailles (Pack Battle ou Royale)' },
+  'wk.win': { one: 'Gagne {n} Battle', other: 'Gagne {n} Battles' },
   'wk.burn': 'Brûle {n} doublons contre des pièces',
 
   // ───── src/game/ui.ts (à la main) ─────

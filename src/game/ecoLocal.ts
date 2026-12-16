@@ -5,6 +5,7 @@ import type { Mission } from '../core/missions';
 import { missionDay } from '../core/missions';
 import { touchStreak, type StreakState } from '../core/streak';
 import {
+  CARD_STARS,
   CARD_VALUE,
   achievementPacks,
   achievementReward,
@@ -49,7 +50,8 @@ import {
   type PackChoice,
   type Stake,
 } from '../core/games';
-import type { CoinTx, DuelView, EcoBackend, EcoSnapshot, LobbyView, PotCard, RoyaleView, RouletteView } from './eco';
+import type { BattleView, CoinTx, DuelView, EcoBackend, EcoSnapshot, LobbyView, PotCard, RoyaleView, RouletteView } from './eco';
+import { BATTLE_PICK_MS, battlePickShare, battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf } from '../core/battle';
 import { createLocalJeux, type LocalJeuxSave } from './ecoLocalJeux';
 import { createLocalExtras, type LocalExtrasSave } from './ecoLocalExtras';
 import { fm, type Msg } from '../core/msgs';
@@ -68,6 +70,8 @@ export interface LocalEcoSave extends LocalJeuxSave, LocalExtrasSave {
   weekly?: WeeklyState;
   duels: DuelView[];
   royales: RoyaleView[];
+  /** (16/12) Battle en démo (absent des anciennes sauvegardes) */
+  battles?: Array<BattleView & { seen?: boolean }>;
   round: NonNullable<RouletteView['round']> | null;
   past: RouletteView['past'];
   tx: CoinTx[];
@@ -94,6 +98,8 @@ export interface LocalEcoHost {
   setStreak(s: StreakState): void;
   bots(): Array<{ id: string; name: string }>;
   feed(message: string | Msg): void;
+  /** (16/12) une 6★ gagnée en Battle entre dans Gros tirages, marquée */
+  battlePull(who: { id: string; name: string }, c: GameCard): void;
   changed(): void;
 }
 
@@ -241,6 +247,52 @@ export function createLocalEco(host: LocalEcoHost) {
     }
     host.feed(res.winners.length === 1 ? fm('f.royaleWin', { name: r.players[res.winners[0]].name, players: r.players.length, best: Math.max(...res.stars), cards: r.players.length * 10 }) : fm('f.royaleTie', { players: r.players.length, best: Math.max(...res.stars), names: res.winners.map((i) => r.players[i].name) }));
     Object.assign(r, { status: 'done', result: { packs, ...res }, resolvedAt: Date.now() });
+  }
+
+  // ───────────────────── (16/12) Battle : les robots prennent les places libres, une par une
+  const battles = () => (d().battles ??= []);
+  const battleView = (b: BattleView & { seen?: boolean }): BattleView => {
+    const mine = b.players.some((p) => p.userId === ME);
+    const { seen, ...rest } = b;
+    return { ...rest, mine, ready: b.status === 'done' && mine && !seen, winners: b.status === 'done' && (!mine || seen) ? b.result?.winners : undefined };
+  };
+  function resolveBattleLocal(b: BattleView & { seen?: boolean }) {
+    const cards = b.players.map((p) =>
+      b.packs.map((pk) => {
+        // `who` neutre : une battle n'avance ni le pity ni le compteur de boosters ouverts
+        const c = host.roll(pk.eventId ? { kind: 'bebou' } : pk.kind === 'theme' ? { kind: 'theme', themeId: pk.themeId } : { kind: 'bebou' }, 'battle');
+        if (p.userId === ME) coins(rollPackCoins(pk.kind, Math.random), 'pack', fm('c.openBattle', { n: b.packs.length }), true, true);
+        return c;
+      }),
+    );
+    const res = battleResult(cards.map((m) => m.flat()), b.players.map((p) => p.team), b.teams, Math.random);
+    b.players.forEach((p, i) => giveAll(p.userId, res.awarded[i]));
+    b.players.forEach((p, i) => res.awarded[i].filter((c) => CARD_STARS[c.rarity] >= CARD_STARS.mythic).forEach((c) => host.battlePull({ id: p.userId, name: p.name }, c)));
+    const me = b.players.find((p) => p.userId === ME);
+    if (me) {
+      const won = res.winners.includes(me.team);
+      d().econ.gamesPlayed++;
+      if (won) d().econ.gamesWon++;
+      weekly({ type: 'game', won });
+    }
+    const w = b.players.filter((p) => res.winners.includes(p.team));
+    host.feed(w.length === 1 ? fm('f.battleWon', { name: w[0].name, players: b.players.length, best: Math.max(...res.stars), cards: cards.flat(2).length }) : fm('f.battleWinMany', { names: w.map((x) => x.name), best: Math.max(...res.stars), cards: cards.flat(2).length }));
+    Object.assign(b, { status: 'done', result: { cards, ...res, ...(res.pick ? { pick: { ...res.pick, until: Date.now() + BATTLE_PICK_MS } } : {}) }, resolvedAt: Date.now(), seen: false });
+    // démo : un robot meilleur de son équipe garde toutes ses 6★ tout de suite ; si c'est moi, j'ai le choix
+    if (res.pick && b.players[res.pick.by].userId !== ME) pickLocal(b, res.pick.cards.map((_, k) => k));
+  }
+  function pickLocal(b: BattleView, keep: number[]) {
+    const r = b.result;
+    if (!r?.pick) return;
+    const by = b.players[r.pick.by];
+    const team = b.players.map((p, i) => (p.team === by.team ? i : -1)).filter((i) => i >= 0);
+    const add = battlePickShare(r.pick, team, r.awarded, keep);
+    b.players.forEach((p, i) => {
+      giveAll(p.userId, add[i]);
+      add[i].forEach((c) => host.battlePull({ id: p.userId, name: p.name }, c));
+    });
+    r.awarded = r.awarded.map((a, i) => [...a, ...add[i]]);
+    delete r.pick;
   }
 
   // ───────────────────── roulette
@@ -499,6 +551,71 @@ export function createLocalEco(host: LocalEcoHost) {
         if (!du.sides.every((s) => s.ready)) return { locked: false };
         resolveDuel(du);
         return { locked: true };
+      }),
+    watchBattles: (cb) => watch(() => ({ open: battles().filter((b) => b.status === 'open').map(battleView), mine: battles().slice().reverse().slice(0, 20).map(battleView) }), cb),
+    watchBattle: (bid, cb) =>
+      watch(() => {
+        const b = battles().find((x) => x.id === bid);
+        return b ? { ...battleView(b), result: b.result ?? null } : null;
+      }, cb),
+    createBattle: (o) =>
+      act(() => {
+        const bad = formatProblem(o) ?? delayProblem(o.hours) ?? packsProblem(o.packs);
+        if (bad) throw new Error(bad);
+        const price = battlePrice(o.packs);
+        coins(-price, 'battle', fm('c.battleBet', { n: o.packs.length }));
+        const b: BattleView & { seen?: boolean } = { id: id('bt'), status: 'open', teams: o.teams, size: o.size, packs: o.packs, price, friendsOnly: o.friendsOnly, deadline: Date.now() + o.hours * 3600_000, players: [{ userId: ME, name: tr('chat.me'), team: 0 }], createdAt: Date.now(), mine: true, ready: false };
+        battles().push(b);
+        const bots = host.bots();
+        // démo : les robots arrivent un par un ; plus assez de robots → « échéance » quelques secondes après le dernier
+        bots.forEach((bot, i) =>
+          setTimeout(() => {
+            if (b.status !== 'open') return;
+            const seat = seatFor(b, b.players);
+            if (seat === null) return;
+            b.players.push({ userId: bot.id, name: bot.name, team: seat });
+            if (b.players.length >= seatsOf(b)) resolveBattleLocal(b);
+            emit();
+          }, 900 + i * 1100),
+        );
+        setTimeout(() => {
+          if (b.status !== 'open') return;
+          if (canStart(b, b.players)) resolveBattleLocal(b);
+          else {
+            coins(price, 'battle', fm('c.battleRefund'));
+            Object.assign(b, { status: 'cancelled', resolvedAt: Date.now() });
+          }
+          emit();
+        }, 900 + bots.length * 1100 + 2500);
+        return b.id;
+      }),
+    joinBattle: () => Promise.reject(new Error(tr('bt.demoJoin'))),
+    // démo : classement recalculé depuis les battles finies de ce navigateur
+    battleRanking: async () => {
+      const m = new Map<string, { userId: string; name: string; played: number; wins: number; best: number }>();
+      for (const b of battles())
+        if (b.status === 'done' && b.result)
+          b.players.forEach((p, i) => {
+            const r = m.get(p.userId) ?? { userId: p.userId, name: p.name, played: 0, wins: 0, best: 0 };
+            r.played++;
+            if (b.result!.winners.includes(p.team)) r.wins++;
+            r.best = Math.max(r.best, b.result!.awarded[i].reduce((a, c) => a + CARD_STARS[c.rarity], 0));
+            m.set(p.userId, r);
+          });
+      const all = [...m.values()];
+      return { wins: all.filter((r) => r.wins).sort((a, b) => b.wins - a.wins).slice(0, 15), best: all.filter((r) => r.best).sort((a, b) => b.best - a.best).slice(0, 15) };
+    },
+    pickBattle: (bid, keep) =>
+      act(() => {
+        const b = battles().find((x) => x.id === bid);
+        if (!b?.result?.pick) throw new Error(fe('battle.10'));
+        if (b.players[b.result.pick.by].userId !== ME) throw new Error(fe('battle.11'));
+        pickLocal(b, keep);
+      }),
+    seenBattle: (bid) =>
+      act(() => {
+        const b = battles().find((x) => x.id === bid);
+        if (b) b.seen = true;
       }),
     createRoyale: (pack, packCount) =>
       act(() => {

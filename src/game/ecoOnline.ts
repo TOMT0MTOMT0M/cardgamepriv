@@ -1,7 +1,7 @@
 import { net } from '../core/net/client';
 import { api } from '../../convex/_generated/api';
 import type { Doc, Id } from '../../convex/_generated/dataModel';
-import type { DuelView, EcoBackend, EcoSnapshot, RoyaleView, RouletteView } from './eco';
+import type { BattleView, DuelView, EcoBackend, EcoSnapshot, RoyaleView, RouletteView } from './eco';
 import type { WeeklyState } from '../core/weekly';
 import { achievementStats, claimableAchievements, claimableCompletions } from '../core/economy';
 import { statsFrom } from '../core/cosmetics';
@@ -70,6 +70,11 @@ export function createOnlineEco(): EcoBackend {
     createdAt: d.createdAt,
     resolvedAt: d.resolvedAt,
   });
+  // (16/12) Battle : le serveur rend `_id` ; l'interface lit `id`
+  const battle = (b: { _id: string } & Omit<BattleView, 'id'>): BattleView => {
+    const { _id, ...rest } = b;
+    return { id: _id, ...rest };
+  };
   const royale = (r: Doc<'royales'>): RoyaleView => ({ id: r._id, creatorId: r.creatorId, status: r.status, ...(r.packCount ? { packCount: r.packCount } : {}), players: r.players, result: r.result, createdAt: r.createdAt, resolvedAt: r.resolvedAt });
 
   return {
@@ -113,6 +118,16 @@ export function createOnlineEco(): EcoBackend {
     setDuelSide: async (id, packs, stake) => void (await net.call(api.games.setDuelSide, { duelId: id as Id<'duels'>, packs, stake })),
     leaveDuel: async (id) => void (await net.call(api.games.leaveDuel, { duelId: id as Id<'duels'> })),
     readyDuel: (id) => net.call(api.games.readyDuel, { duelId: id as Id<'duels'> }),
+    watchBattles: (cb) => net.watch(api.battles.lobby, {}, (l) => cb(l ? { open: l.open.map(battle), mine: l.mine.map(battle) } : null)),
+    watchBattle: (id, cb) => net.watch(api.battles.get, { battleId: id as Id<'battles'> }, (b) => cb(b ? battle(b) : null)),
+    createBattle: async (o) => String(await net.call(api.games.battleCreate, { ...o, packs: o.packs.map((p) => ({ kind: p.kind, ...(p.themeId ? { themeId: p.themeId } : {}), ...(p.eventId ? { eventId: p.eventId as Id<'packEvents'> } : {}) })) })),
+    joinBattle: async (id, team) => void (await net.call(api.games.battleJoin, { battleId: id as Id<'battles'>, ...(team === undefined ? {} : { team }) })),
+    battleRanking: async () => {
+      const r = await net.ask(api.battles.ranking, {}, false);
+      return { wins: r.wins.map((x) => ({ ...x, userId: String(x.userId) })), best: r.best.map((x) => ({ ...x, userId: String(x.userId) })) };
+    },
+    pickBattle: async (id, keep) => void (await net.call(api.games.battlePick, { battleId: id as Id<'battles'>, keep })),
+    seenBattle: async (id) => void (await net.call(api.battles.markSeen, { battleId: id as Id<'battles'> })),
     createRoyale: async (pack, packCount) => await net.call(api.games.createRoyale, { pack, ...(packCount && packCount > 1 ? { packCount } : {}) }),
     joinRoyale: async (id, pack) => void (await net.call(api.games.joinRoyale, { royaleId: id as Id<'royales'>, pack })),
     leaveRoyale: async (id) => void (await net.call(api.games.leaveRoyale, { royaleId: id as Id<'royales'> })),

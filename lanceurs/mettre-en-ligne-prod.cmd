@@ -42,6 +42,8 @@ rem (v2.1.18) photos de profil importees : recopiees dans avatarUrl, lu par tous
 call npx convex run migrations:applyAvatarMedia >> "%LOG%" 2>&1 || goto :err
 rem (26/11) retention : boosters ouverts et fil d'activite de plus de 30 jours retires (idempotent, par lots ; aussi en cron)
 call npx convex run migrations:purgeOld >> "%LOG%" 2>&1 || goto :err
+rem (16/12, Battle) Pack Battle / Battle Royale encore ouverts : annules (rien n'est debite avant le depart ; idempotent)
+call npx convex run migrations:closeOldGames >> "%LOG%" 2>&1 || goto :err
 call npx convex run admin:setModerators >> "%LOG%" 2>&1
 rem cle de lecture des retours du labo (fichier local .feedback-key, jamais publie) -> environnement Convex
 if exist ".feedback-key" (

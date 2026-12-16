@@ -34,6 +34,7 @@ import '../../core/i18n/fr/game.views.friends'; // (« Message » : am.message)
 import { feedText } from '../msgView';
 import { REFERRAL } from '../../core/referral';
 import { saveDataPref, setSaveDataPref } from '../../core/saveData';
+import { legerDispo, legerPref, setLegerPref } from '../../core/modeLeger';
 
 /**
  * PROFIL (refonte complète, retours du 3 nov.) — le mien (avatar de l'en-tête) ou celui d'un ami.
@@ -589,6 +590,14 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
         haptics.enabled = !haptics.enabled;
         hp.set(haptics.enabled);
         haptics.pulse([40, 60, 40]);
+      });
+    }
+    // (16/12) affichage : mode léger, au téléphone seulement (src/core/modeLeger.ts)
+    if (legerDispo()) {
+      const lgr = sw(sec(tr('pf.set.display')), tr('pf.leger'), legerPref(), tr('pf.legerT'), tr('pf.legerD'));
+      lgr.b.addEventListener('click', () => {
+        setLegerPref(!legerPref());
+        lgr.set(legerPref());
       });
     }
     // notifications, hors connexion : les fiches d'origine

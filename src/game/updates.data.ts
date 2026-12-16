@@ -38,12 +38,26 @@ export const CARDS_TOKEN = '{CARTES}';
  */
 // (30/11) sortie de la V3 : l'annonce « Version 3 » s'ouvre une fois chez chacun après l'écran de sortie (22 h)
 // (16/12) gros patch des 4 thèmes refaits : la note « La grande refonte » s'ouvre une fois chez chacun
-export const ANNOUNCE_ID = 'refonte-themes-2026-12';
+// (17/12) la Battle remplace Pack Battle et Battle Royale : la note s'ouvre une fois chez chacun
+export const ANNOUNCE_ID = 'battle-2026-12';
 
 export const UPDATES: UpdateMonth[] = [
   {
     month: 'Décembre 2026',
     entries: [
+      {
+        date: '16 déc.', title: '⚔️ Nouveau : la Battle remplace Pack Battle et Battle Royale', tag: 'nouveau', featured: true,
+        lead: 'Un seul jeu pour s’affronter à l’ouverture : tout le monde ouvre la même suite de boosters, et le plus gros total d’étoiles rafle toutes les cartes. Plus besoin d’être connectés en même temps.',
+        points: [
+          '🎮 Jeux › Battle : en 1v1, en équipe (2v2, 3v3, 4v4) ou en chacun pour soi jusqu’à 8 joueurs.',
+          '🪙 On mise des pièces (le prix des boosters en boutique) et plus ses boosters en réserve. Ta mise est bloquée dès que tu crées ou rejoins.',
+          '📦 Le créateur choisit la suite (1 à 10 boosters, celui de l’événement pendant l’événement) et l’heure de départ au plus tard (1 à 24 h). Pleine avant : elle part tout de suite. À l’heure : elle part avec les joueurs présents (2 minimum, sinon tout le monde est remboursé).',
+          '📺 Tu n’as pas besoin d’être là : « Ta battle est prête » t’attend dans le jeu, avec la rediffusion manche par manche et le résultat caché jusqu’à ce que tu la regardes.',
+          '🤝 En équipe, le butin est partagé à parts égales. Le meilleur score de l’équipe choisit les 6★ à garder, les autres vont aux coéquipiers.',
+          '🏆 Tes 6★ gagnées passent dans les Gros tirages avec la marque BATTLE, et un classement des battles (victoires, plus gros gain) est dans le lobby.',
+          '🔒 Publique ou amis seulement, bouton « Revanche » à la fin, et « Défier » un ami ouvre une battle entre amis. Les Pack Battle et Battle Royale encore en attente sont annulés (rien n’avait été débité) ; tes anciennes parties restent dans Mes parties.',
+        ],
+      },
       {
         date: '16 déc.', title: '🎉 La grande refonte : Jeux vidéo, Monde, Sport et Pop culture', tag: 'nouveau', featured: true,
         lead: 'Les quatre thèmes ont été refaits : des centaines de nouvelles cartes, des albums regroupés par univers, de nouveaux titres uniques et une musique pour presque toutes les 6★. Tu gardes toutes tes cartes.',
@@ -60,6 +74,13 @@ export const UPDATES: UpdateMonth[] = [
           '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums par univers.',
           '♪ Musique des 6★ : presque toutes ont maintenant leur musique quand elles tombent — hymne de la Ligue des champions pour le foot, « Parade » des JO de Paris pour les olympiques, le thème du film culte de chaque acteur, l’OST perso des héros de jeux et d’animés, des clins d’œil pour les lieux et les voitures…',
           '📖 Le détail de chaque thème est juste en dessous.',
+        ],
+      },
+      {
+        date: '16 déc.', title: '🪶 Mode léger pour les vieux téléphones', tag: 'nouveau',
+        points: [
+          '📱 Nouveau réglage dans Profil › Paramètres › Affichage : le jeu va jusqu’à deux fois plus vite sur un téléphone ancien. La 3D est un peu moins fine, plus de flou derrière les menus, les décors du profil sont figés.',
+          '✨ Les cartes, les raretés, les animations des 6★ et les sons ne changent pas. Coupé par défaut ; si ton téléphone rame, le jeu te le propose une fois.',
         ],
       },
       {

@@ -183,6 +183,7 @@ export function createOnlineBackend(): GameBackend {
           mintNumber: f.mintNumber,
           createdAt: f.createdAt,
           mine: !!n.user && f.userId === n.user._id,
+          ...('via' in f && f.via === 'battle' ? { via: 'battle' as const } : {}),
         }),
       );
     }

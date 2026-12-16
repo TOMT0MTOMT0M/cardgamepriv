@@ -4,6 +4,7 @@ import { missionDay } from '../src/core/missions';
 import { v, ConvexError } from 'convex/values';
 import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
+import { internal } from './_generated/api';
 import { getUserIdByToken, requireUser } from './auth';
 import { notify } from './push';
 import { RARITY_TIER, type RarityId } from './cardsCatalog';
@@ -15,7 +16,7 @@ import { fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
 import { pityAfter, pityForces } from '../src/core/pity';
 import { themeById } from '../src/core/sets/themes';
-import { cardsValue, rollPackCoins, stakeValue } from '../src/core/economy';
+import { CARD_STARS, cardsValue, rollPackCoins, stakeValue } from '../src/core/economy';
 import {
   DUEL_MAX_PACKS,
   ROYALE_MAX,
@@ -46,6 +47,8 @@ import {
 import { syncPresence } from './presence';
 import { pushBigPull } from './feed';
 import { fm, feedMsg, type Msg } from '../src/core/msgs';
+import { BATTLE_PICK_MS, battlePickShare, battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf, type BattlePack } from '../src/core/battle';
+import { friendIds } from './battles';
 
 /**
  * ESPACE JEUX (V1) : 1v1 Pack Battle · Pack Battle Royale · Roulette à cartes. Règles : src/core/games.ts.
@@ -411,6 +414,245 @@ async function resolveRoyale(ctx: MutationCtx, r: Doc<'royales'>) {
       : fm(n > 1 ? 'f.royaleTieN' : 'f.royaleTie', { players: r.players.length, n, best, names }),
   );
   await ctx.db.patch(r._id, { status: 'done', result: { packs, stars: res.stars, winners: res.winners, awarded: res.awarded }, resolvedAt: now });
+}
+
+
+// ═════════════════════════════════════════════ BATTLE (16/12) : créer, rejoindre, échéance, tirage (lectures : convex/battles.ts)
+type BattlePackDoc = Doc<'battles'>['packs'][number];
+
+/** une même personne ne peut pas être dans plus de 5 battles en attente (pièces bloquées, lobby lisible) */
+const MAX_OPEN_PER_USER = 5;
+
+const battlePackValidator = v.object({ kind: v.union(v.literal('theme'), v.literal('bebou')), themeId: v.optional(v.string()), eventId: v.optional(v.id('packEvents')) });
+
+/** suite de boosters propre : thèmes ouverts, bébou pack, ou booster de l'événement EN COURS */
+async function cleanBattlePacks(ctx: MutationCtx, packs: BattlePack[]): Promise<BattlePackDoc[]> {
+  const p = packsProblem(packs);
+  if (p) throw new ConvexError(p);
+  const out: BattlePackDoc[] = [];
+  const now = Date.now();
+  for (const x of packs) {
+    if (x.eventId) {
+      const ev = await ctx.db.get(x.eventId as Id<'packEvents'>);
+      if (!ev || now < ev.startAt || now >= ev.endAt) throw new ConvexError(fe('battle.9'));
+      out.push({ kind: 'theme', eventId: ev._id });
+    } else if (x.kind === 'bebou') out.push({ kind: 'bebou' });
+    else {
+      const id = themeById(x.themeId ?? '')?.id;
+      if (!id || !validPackChoice({ kind: 'theme', themeId: id })) throw new ConvexError(fe('battle.3'));
+      out.push({ kind: 'theme', themeId: id });
+    }
+  }
+  return out;
+}
+
+async function battleOpenCount(ctx: QueryCtx, userId: Id<'users'>) {
+  const open = await ctx.db.query('battles').withIndex('by_status', (q) => q.eq('status', 'open')).take(200);
+  return open.filter((b) => b.players.some((p) => p.userId === userId)).length;
+}
+
+const battlePlayer = (u: Doc<'users'>, team: number) => ({ userId: u._id, name: u.displayName, ...(u.avatarUrl ? { avatarUrl: u.avatarUrl } : {}), team });
+
+export const battleCreate = mutation({
+  args: { sessionToken: v.string(), packs: v.array(battlePackValidator), teams: v.number(), size: v.number(), hours: v.number(), friendsOnly: v.boolean() },
+  handler: async (ctx, { sessionToken, packs, teams, size, hours, friendsOnly }) => {
+    const u = await requireUser(ctx, sessionToken);
+    const f = { teams, size };
+    const bad = formatProblem(f) ?? delayProblem(hours);
+    if (bad) throw new ConvexError(bad);
+    const clean = await cleanBattlePacks(ctx, packs);
+    if ((await battleOpenCount(ctx, u._id)) >= MAX_OPEN_PER_USER) throw new ConvexError(fe('battle.7'));
+    const price = battlePrice(clean);
+    const now = Date.now();
+    await addCoins(ctx, u._id, -price, 'battle', fm('c.battleBet', { n: clean.length }));
+    const deadline = now + hours * 3600_000;
+    const id = await ctx.db.insert('battles', { creatorId: u._id, status: 'open', teams, size, packs: clean, price, friendsOnly, deadline, players: [battlePlayer(u, 0)], createdAt: now });
+    await ctx.db.insert('battleEntries', { userId: u._id, battleId: id, at: now });
+    await ctx.scheduler.runAt(deadline, internal.games.battleExpire, { battleId: id });
+    return id;
+  },
+});
+
+export const battleJoin = mutation({
+  args: { sessionToken: v.string(), battleId: v.id('battles'), team: v.optional(v.number()) },
+  handler: async (ctx, { sessionToken, battleId, team }) => {
+    const u = await requireUser(ctx, sessionToken);
+    const b = await ctx.db.get(battleId);
+    if (!b || b.status !== 'open') throw new ConvexError(fe('battle.5'));
+    if (b.players.some((p) => p.userId === u._id)) throw new ConvexError(fe('battle.6'));
+    if (b.friendsOnly && !(await friendIds(ctx, b.creatorId)).has(u._id)) throw new ConvexError(fe('battle.8'));
+    const seat = seatFor(b, b.players, team);
+    if (seat === null) throw new ConvexError(fe('battle.7'));
+    if ((await battleOpenCount(ctx, u._id)) >= MAX_OPEN_PER_USER) throw new ConvexError(fe('battle.7'));
+    const now = Date.now();
+    await addCoins(ctx, u._id, -b.price, 'battle', fm('c.battleBet', { n: b.packs.length }));
+    const players = [...b.players, battlePlayer(u, seat)];
+    await ctx.db.patch(battleId, { players });
+    await ctx.db.insert('battleEntries', { userId: u._id, battleId, at: now });
+    if (players.length >= seatsOf(b)) await ctx.scheduler.runAfter(0, internal.games.resolveBattle, { battleId });
+  },
+});
+
+/** échéance (tâche programmée à la création) : départ avec les présents, ou annulation remboursée */
+export const battleExpire = internalMutation({
+  args: { battleId: v.id('battles') },
+  handler: async (ctx, { battleId }) => {
+    const b = await ctx.db.get(battleId);
+    if (!b || b.status !== 'open') return;
+    if (canStart(b, b.players)) await ctx.scheduler.runAfter(0, internal.games.resolveBattle, { battleId });
+    else await cancelBattle(ctx, b);
+  },
+});
+
+async function cancelBattle(ctx: MutationCtx, b: Doc<'battles'>) {
+  for (const p of b.players) await addCoins(ctx, p.userId, b.price, 'battle', fm('c.battleRefund'));
+  await ctx.db.patch(b._id, { status: 'cancelled', resolvedAt: Date.now() });
+}
+
+/** départ d'une battle (pleine, ou échéance) : tout est tiré et partagé ici, une seule fois */
+export const resolveBattle = internalMutation({
+  args: { battleId: v.id('battles') },
+  handler: async (ctx, { battleId }) => {
+    const b = await ctx.db.get(battleId);
+    if (!b || b.status !== 'open') return;
+    await resolveBattleDoc(ctx, b);
+  },
+});
+
+async function battleRequest(ctx: MutationCtx, p: BattlePackDoc): Promise<PackRequest> {
+  if (p.eventId) {
+    const ev = await ctx.db.get(p.eventId);
+    if (!ev) throw new ConvexError(fe('battle.9'));
+    return { kind: 'theme', event: { id: ev._id, subthemes: ev.subthemes, cards: ev.cards } };
+  }
+  return p.kind === 'bebou' ? { kind: 'bebou' } : { kind: 'theme', themeId: p.themeId };
+}
+
+/**
+ * DÉPART : chaque joueur ouvre la suite, manche par manche (même tirage qu'à la boutique, n° d'impression réels, sans
+ * pity ni mission « booster »). Pièces d'ouverture créditées à celui qui ouvre, comme à la boutique. Puis partage.
+ */
+async function resolveBattleDoc(ctx: MutationCtx, b: Doc<'battles'>) {
+  const reqs = await Promise.all(b.packs.map((p) => battleRequest(ctx, p)));
+  if (reqs.some((r) => !isValidPackRequest(r))) {
+    // thème fermé entre-temps (vérifié ici seulement : convex/battles.ts ne charge pas le catalogue) → annulée, rendue
+    for (const p of b.players) await addCoins(ctx, p.userId, b.price, 'battle', fm('c.battleRefund'));
+    await ctx.db.patch(b._id, { status: 'cancelled', resolvedAt: Date.now() });
+    return;
+  }
+  const cards: GameCard[][][] = [];
+  for (const p of b.players) {
+    const mine: GameCard[][] = [];
+    let coins = 0;
+    for (const [k, req] of reqs.entries()) {
+      const pack: GameCard[] = [];
+      for (const { card, rarity } of rollPack(req, secureRandom))
+        pack.push({ cardId: card.id, cardName: card.name, rarity: rarity as RarityId, mintNumber: await mint(ctx, card.id, rarity as RarityId), foilSeed: Math.floor(secureRandom() * 900000) + 100000 });
+      mine.push(pack);
+      coins += rollPackCoins(b.packs[k].kind, secureRandom);
+    }
+    if (coins) await addForgeCoins(ctx, p.userId, coins, 'pack', fm('c.openBattle', { n: b.packs.length }));
+    cards.push(mine);
+  }
+  const flat = cards.map((m) => m.flat());
+  const res = battleResult(flat, b.players.map((p) => p.team), b.teams, secureRandom);
+  const now = Date.now();
+  for (const [i, p] of b.players.entries()) if (res.awarded[i].length) await giveCards(ctx, p.userId, res.awarded[i]);
+  const winners = b.players.filter((p) => res.winners.includes(p.team));
+  // anti-abus : valeur qui passe des perdants au(x) gagnant(s)
+  if (winners.length === 1)
+    for (const [i, p] of b.players.entries()) if (!res.winners.includes(p.team)) await recordFlow(ctx, p.userId, winners[0].userId, cardsValue(flat[i].map((c) => ({ rarity: c.rarity, count: 1 }))), 'battle');
+  for (const [i, p] of b.players.entries()) {
+    const won = res.winners.includes(p.team);
+    await patchEcon(ctx, p.userId, (e) => ({ ...e, gamesPlayed: e.gamesPlayed + 1, gamesWon: e.gamesWon + (won ? 1 : 0) }));
+    await bumpWeekly(ctx, p.userId, { type: 'game', won });
+    await bumpBattleStats(ctx, p, won, res.awarded[i].reduce((a, c) => a + CARD_STARS[c.rarity], 0), now);
+    // les 6★ et secrètes passent dans « Gros tirages », au nom de celui qui les GAGNE, marquées « BATTLE »
+    for (const c of res.awarded[i]) if (RARITY_TIER[c.rarity] >= RARITY_TIER.mythic) await announceBattleCard(ctx, p, c, now);
+    await notify(ctx, p.userId, { kind: 'game', title: fm('n.battleReady'), body: fm('n.battleReadyBody'), url: `#/jeux/battle/${b._id}`, tag: `battle-${b._id}` });
+    await ctx.db.patch(p.userId, { gamesNoticeAt: now });
+  }
+  const best = Math.max(...res.stars);
+  const lead = winners.reduce((a, p) => (res.stars[b.players.indexOf(p)] > res.stars[b.players.indexOf(a)] ? p : a), winners[0]);
+  await ctx.db.insert('activityFeed', {
+    userId: lead.userId,
+    displayName: lead.name,
+    ...(lead.avatarUrl ? { avatarUrl: lead.avatarUrl } : {}),
+    kind: 'game',
+    ...feedMsg(winners.length === 1 ? fm('f.battleWon', { name: lead.name, players: b.players.length, best, cards: flat.flat().length }) : fm('f.battleWinMany', { names: winners.map((w) => w.name), best, cards: flat.flat().length })),
+    createdAt: now,
+  });
+  // plusieurs 6★ dans l'équipe gagnante : elles attendent le choix du meilleur (24 h, sinon il les garde toutes)
+  const pick = res.pick ? { ...res.pick, until: now + BATTLE_PICK_MS } : undefined;
+  await ctx.db.patch(b._id, { status: 'done', result: { cards, stars: res.stars, teamScore: res.teamScore, winners: res.winners, awarded: res.awarded, ...(pick ? { pick } : {}) }, seenBy: [], resolvedAt: now });
+  if (pick) await ctx.scheduler.runAt(pick.until, internal.games.battlePickExpire, { battleId: b._id });
+}
+
+/** le choix des 6★ est fait (ou son délai passé) : cartes données, Gros tirages, classement, résultat mis à jour */
+async function applyBattlePick(ctx: MutationCtx, b: Doc<'battles'>, keep: number[]) {
+  const r = b.result;
+  if (!r?.pick) return;
+  const by = b.players[r.pick.by];
+  const team = b.players.map((p, i) => (p.team === by.team ? i : -1)).filter((i) => i >= 0);
+  const add = battlePickShare(r.pick, team, r.awarded, keep);
+  const now = Date.now();
+  for (const [i, p] of b.players.entries()) {
+    if (!add[i].length) continue;
+    await giveCards(ctx, p.userId, add[i]);
+    for (const c of add[i]) await announceBattleCard(ctx, p, c, now);
+    const total = [...r.awarded[i], ...add[i]].reduce((a, c) => a + CARD_STARS[c.rarity], 0);
+    const row = await ctx.db.query('battleStats').withIndex('by_user', (q) => q.eq('userId', p.userId)).first();
+    if (row && total > row.best) await ctx.db.patch(row._id, { best: total, bestAt: now });
+  }
+  const { pick: _done, ...rest } = r;
+  await ctx.db.patch(b._id, { result: { ...rest, awarded: r.awarded.map((a, i) => [...a, ...add[i]]) } });
+}
+
+/** (16/12) le meilleur de l'équipe gagnante choisit les 6★ qu'il garde (`keep` = indices dans `pick.cards`) */
+export const battlePick = mutation({
+  args: { sessionToken: v.string(), battleId: v.id('battles'), keep: v.array(v.number()) },
+  handler: async (ctx, { sessionToken, battleId, keep }) => {
+    const u = await requireUser(ctx, sessionToken);
+    const b = await ctx.db.get(battleId);
+    if (!b?.result?.pick) throw new ConvexError(fe('battle.10'));
+    if (b.players[b.result.pick.by]?.userId !== u._id) throw new ConvexError(fe('battle.11'));
+    await applyBattlePick(ctx, b, keep);
+  },
+});
+
+/** délai du choix passé : le meilleur garde toutes les 6★ */
+export const battlePickExpire = internalMutation({
+  args: { battleId: v.id('battles') },
+  handler: async (ctx, { battleId }) => {
+    const b = await ctx.db.get(battleId);
+    if (b?.result?.pick) await applyBattlePick(ctx, b, b.result.pick.cards.map((_, k) => k));
+  },
+});
+
+/** (lot 4) classement des battles : parties, victoires, plus gros gain (étoiles remportées en une battle) */
+async function bumpBattleStats(ctx: MutationCtx, p: Doc<'battles'>['players'][number], won: boolean, gain: number, now: number) {
+  const row = await ctx.db.query('battleStats').withIndex('by_user', (q) => q.eq('userId', p.userId)).first();
+  const who = { name: p.name, ...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {}) };
+  if (!row) return void (await ctx.db.insert('battleStats', { userId: p.userId, ...who, played: 1, wins: won ? 1 : 0, best: gain, ...(gain ? { bestAt: now } : {}) }));
+  await ctx.db.patch(row._id, { ...who, played: row.played + 1, wins: row.wins + (won ? 1 : 0), ...(gain > row.best ? { best: gain, bestAt: now } : {}) });
+}
+
+async function announceBattleCard(ctx: MutationCtx, p: Doc<'battles'>['players'][number], c: GameCard, now: number) {
+  const feedId = await ctx.db.insert('activityFeed', {
+    userId: p.userId,
+    displayName: p.name,
+    ...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {}),
+    kind: c.rarity === 'secret' ? 'secret_pull' : 'mythic_pull',
+    big: true,
+    via: 'battle',
+    cardId: c.cardId,
+    cardName: c.cardName,
+    rarity: c.rarity,
+    mintNumber: c.mintNumber,
+    ...feedMsg(fm('f.pullBattleWon', { name: p.name, card: c.cardName, cardId: c.cardId, rarity: c.rarity === 'secret' ? 'Secrète' : 'Mythique', rarityId: c.rarity, mint: c.mintNumber })), // i18n-ok
+    createdAt: now,
+  });
+  await pushBigPull(ctx, feedId);
 }
 
 // ═════════════════════════════════════════════ ROULETTE À CARTES

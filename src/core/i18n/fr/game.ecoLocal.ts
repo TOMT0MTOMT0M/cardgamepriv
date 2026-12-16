@@ -12,5 +12,7 @@ export const fr = {
   'ab.demoO2': 'Rap français',
   'ab.demoO3': 'Formule 1',
   'ab.demoWero': 'Tom (numéro de démo)',
+  // (16/12) Battle (views/battle.ts)
+  'bt.demoJoin': 'En démo, crée ta propre battle : les robots la rejoignent.',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

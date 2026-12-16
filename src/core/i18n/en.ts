@@ -176,6 +176,7 @@ export const en: Dict = {
   'common.no': 'no',
   'vol.padTitle': 'A very discreet ambient pad under the menus (it goes quiet during openings)',
   'vol.pad': 'Menu ambience',
+  'leger.propose': 'Your phone seems to be struggling a bit: lite mode (Profile › Settings › Display) can make the game smoother.',
   'vol.silentTitle': 'Sound even in silent mode (iPhone)',
   'vol.silent': 'Even when silent',
   'demo.txt': 'Demo mode: no server, your collection is stored in this browser and your friends are robots.',
@@ -519,6 +520,7 @@ export const en: Dict = {
   'bp.sub': 'the group’s 5★+ · today',
   'bp.empty': 'Nobody has pulled a Legendary yet… your turn.',
   'bp.see': 'See {name} big',
+  'bp.viaBattle': 'Won in a Battle',
   'bp.subLatest': 'the group’s 5★+ · latest',
 
   // ───── src/game/views/safety.ts ─────
@@ -722,7 +724,7 @@ export const en: Dict = {
   'wk.contract': { one: 'Sign {n} contract', other: 'Sign {n} contracts' },
   'wk.trade': { one: 'Complete or offer {n} trade', other: 'Complete or offer {n} trades' },
   'wk.game': 'Play {n} games in Games',
-  'wk.win': { one: 'Win {n} battle (Pack Battle or Royale)', other: 'Win {n} battles (Pack Battle or Royale)' },
+  'wk.win': { one: 'Win {n} Battle', other: 'Win {n} Battles' },
   'wk.burn': 'Burn {n} duplicates for coins',
 
   // ───── src/game/ui.ts (à la main) ─────

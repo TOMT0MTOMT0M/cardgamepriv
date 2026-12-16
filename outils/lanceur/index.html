@@ -441,7 +441,7 @@
           <span class="filtres" id="f-cinq"></span>
           <span class="sourd" id="n-cinq" style="margin-left:auto"></span>
         </div>
-        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image.</p>
+        <p class="sourd" style="margin:10px 0 0">(16/12, Hugo) Toutes les 5★ déjà sorties chez les joueurs, les plus sorties d'abord. Celles qui ne sont pas en full art sont gardées en mémoire ici (filtre « Pas full art », compteur de l'onglet) jusqu'à un « Design OK » ou une nouvelle image. Pokémon, skins CS, Valorant et League of Legends sont rangés d'office en « Design OK » (toujours bons).</p>
       </div>
       <div id="l-cinq"><div class="vide">Analyse des images…</div></div>
     </div>
@@ -944,10 +944,12 @@ function rendreAtelier() {
   }, 'Rien à juger ici.');
 
   // (16/12, Hugo) 5★ tirées : toutes les 5★ déjà sorties ; « pas full art » gardées en mémoire (compteur) jusqu'au Design OK
+  // (16/12, Hugo) Pokémon, skins CS, Valorant et League of Legends (champions + skins) : toujours bons, rangés d'office en « Design OK » (sauf si notés « À refaire »)
   const cinq = libres.filter((c) => c.stars === 5 && c.tirees);
-  const cinqCadre = cinq.filter((c) => c.s !== 'ok' && c.pb.includes('cadre'));
+  const okC = (c) => c.s === 'ok' || (!c.s && /^(pkm|cs|val|lol)-/.test(c.id));
+  const cinqCadre = cinq.filter((c) => !okC(c) && c.pb.includes('cadre'));
   $('c-cinq').textContent = cinqCadre.length || '';
-  const choixC = [['cadre', 'Pas full art', cinqCadre], ['avis', 'Sans avis', cinq.filter((c) => !c.s)], ['tous', 'Toutes', cinq], ['ok', 'Design OK', cinq.filter((c) => c.s === 'ok')]];
+  const choixC = [['cadre', 'Pas full art', cinqCadre], ['avis', 'Sans avis', cinq.filter((c) => !c.s && !okC(c))], ['tous', 'Toutes', cinq], ['ok', 'Design OK', cinq.filter(okC)]];
   poser('f-cinq', choixC.map(([k, t, l]) => `<button class="bouton${filtreAt.cinq === k ? ' actif' : ''}" data-filtre-at="cinq:${k}">${t} <span class="sourd">${l.length}</span></button>`).join(''));
   const vuesC = (choixC.find((x) => x[0] === filtreAt.cinq) || choixC[0])[2].filter((c) => cherche('cinq', texte(c))).sort((a, b) => b.tirees - a.tirees || a.name.localeCompare(b.name));
   $('n-cinq').textContent = `${vuesC.length} carte${vuesC.length > 1 ? 's' : ''}`;

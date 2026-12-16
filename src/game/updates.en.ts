@@ -6,6 +6,19 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '16 Dec', title: '⚔️ New: Battle replaces Pack Battle and Battle Royale', tag: 'nouveau', featured: true,
+        lead: 'One game to face off at opening: everyone opens the same booster line-up, and the biggest star total takes every card. No need to be online at the same time any more.',
+        points: [
+          '🎮 Games › Battle: 1v1, teams (2v2, 3v3, 4v4) or free-for-all with up to 8 players.',
+          '🪙 You stake coins (the shop price of the boosters), no longer your stored boosters. Your stake is locked as soon as you create or join.',
+          '📦 The creator picks the line-up (1 to 10 boosters, the event booster during the event) and the latest start (1 to 24 h). Full before then: it starts right away. On time: it starts with the players present (2 minimum, otherwise everyone is refunded).',
+          '📺 You don’t need to be there: “Your battle is ready” waits for you in the game, with a round-by-round replay and the result hidden until you watch it.',
+          '🤝 In teams, the loot is split evenly. The team’s best player picks the 6★ cards they keep, the others go to their teammates.',
+          '🏆 Your won 6★ cards show up in Big pulls with the BATTLE mark, and a battle ranking (wins, biggest win) is in the lobby.',
+          '🔒 Public or friends only, a “Rematch” button at the end, and “Challenge” on a friend opens a friends battle. Pack Battles and Battle Royales still waiting are cancelled (nothing had been charged); your past games stay in My games.',
+        ],
+      },
+      {
         date: '16 Dec', title: '🎉 The big overhaul: Video games, World, Sport and Pop culture', tag: 'nouveau', featured: true,
         lead: 'All four themes have been rebuilt: hundreds of new cards, albums grouped by universe, new unique titles and music for almost every 6★. You keep all your cards.',
         showcase: [
@@ -21,6 +34,13 @@ export const UPDATES_EN: UpdateMonth[] = [
           '🎬 Pop culture: 240 new cards and 34 big albums by universe.',
           '♪ 6★ music: almost all of them now play their own music when they drop — the Champions League anthem for football, “Parade” from the Paris Olympics for Olympians, each actor’s cult film theme, the character themes of game and anime heroes, nods for places and cars…',
           '📖 Each theme is detailed just below.',
+        ],
+      },
+      {
+        date: '16 Dec', title: '🪶 Lite mode for older phones', tag: 'nouveau',
+        points: [
+          '📱 New setting in Profile › Settings › Display: the game runs up to twice as fast on an older phone. The 3D is slightly softer, no more blur behind menus, profile decorations stay still.',
+          '✨ Cards, rarities, 6★ animations and sounds stay the same. Off by default; if your phone struggles, the game suggests it once.',
         ],
       },
       {

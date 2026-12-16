@@ -100,7 +100,7 @@ export function createBigPulls(backend: GameBackend, view: (card: PackCard) => v
       </button>
       <div class="bp-info">
         <a class="bp-who" href="#/profil/${encodeURIComponent(p.userId)}"${clone ? ' tabindex="-1"' : ''}><span class="bp-ava">${ava}</span><span class="bp-user">${esc(p.userName || '?')}${p.mine ? ' <em>(moi)</em>' : ''}</span></a>
-        <span class="bp-time" data-ts="${p.createdAt}">${ago(p.createdAt)}</span>
+        ${p.via === 'battle' ? `<span class="bp-via" title="${esc(tr('bp.viaBattle'))}">BATTLE</span>` : ''}<span class="bp-time" data-ts="${p.createdAt}">${ago(p.createdAt)}</span>
       </div>`;
     if (e) {
       const card = it.querySelector<HTMLElement>('.bp-card')!;
