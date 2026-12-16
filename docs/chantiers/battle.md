@@ -1,6 +1,6 @@
 # Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
 
-Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **règles décidées, visuel à maquetter, rien de codé**.
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **règles validées (16/12), maquette en cours, rien de codé**.
 
 ## Pourquoi
 Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
@@ -24,9 +24,11 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
 - **Très visuel** : bandes de défilement par joueur, manches, total qui monte (voir « Visuel »).
 - **Gros tirages** : les grosses cartes gagnées en battle y passent avec une marque « gagnée en battle ».
 
-## Proposé par Claude (à valider)
+## Validé ensuite (Hugo, 16/12, propositions de Claude)
 - Égalité en tête : cartes partagées au hasard entre les ex æquo (comme la Royale aujourd'hui).
 - Équipes : chaque membre de l'équipe gagnante reçoit une part égale en étoiles (répartition alternée par valeur).
+  **6★ (Hugo)** : le membre qui a fait le plus d'étoiles dans l'équipe gagnante choisit d'abord la ou les 6★ qu'il veut
+  s'il y en a plusieurs ; s'il n'y en a qu'une, elle est à lui. Le reste est partagé à parts égales.
 - Délai au choix : 1 h, 3 h, 6 h, 12 h, 24 h. Moins de 2 joueurs (créateur seul ou formats en équipe incomplets) à
   l'échéance : battle annulée, pièces rendues.
 - Suite de 1 à 10 boosters.
@@ -47,6 +49,6 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
 - Lobby : cartes de battle avec la suite de boosters en icônes, prix, places (5/8), temps restant, « Rejoindre ».
 
 ## Reste
-- [ ] Valider les propositions ci-dessus (Hugo, Tom).
+- [x] Valider les propositions ci-dessus (Hugo, 16/12 : toutes oui).
 - [ ] Maquette visuelle (lobby, battle en cours, victoire) à valider avant le code.
 - [ ] Plan technique : tables Convex (`v.optional`), tirage serveur au départ, rediffusion, migration des anciennes.
