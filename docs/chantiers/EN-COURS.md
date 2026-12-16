@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 16/12/2026 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
+_Mis à jour : 16/12/2026 14 h 40 (**v3.0.31 EN LIGNE**, master `e942c55` : albums voulus, envies invisibles d'avant la refonte — `v3.0.31.md` ; reporté sur `v2` `4f046b7`, la Battle part donc avec) ; avant : 16/12 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Hugo + Claude | `patch-v3.0.31` → `v2` | Albums voulus : envies posées sur d'anciens albums devenus licences (refonte) invisibles mais comptées dans les 10 → compteur sur les albums montrés, retirées au premier clic | EN LIGNE le 16/12 vers 14 h 39 (master `e942c55`), MP envoyés ; reste : vérifier chez le joueur (♥ 5, 6ᵉ album accepté) — `v3.0.31.md` |
 | Hugo + Claude | `v2` (V3) | **Battle** : Pack Battle + Battle Royale fusionnés (mise en pièces, 1v1 à 4v4 et chacun pour soi jusqu'à 8, départ à l'échéance sans être connectés, rediffusion, Gros tirages « BATTLE », classement, choix des 6★ en équipe, Revanche) ; migration `closeOldGames` dans les deux lanceurs ; annonce prête ; + mode léger (`b77ca0a`) | Fait le 16/12 (`1a6a9bc`), lien V3 à jour ; **à publier le 17/12 après-midi** (accord de Hugo avant le lanceur prod) ; tests 487/1 ignoré — `battle.md` |
 | Hugo + Claude | `v2` → v3.0.30 | Grande refonte : JV (40 gros albums, 857 cartes), Monde (2 163 retirées et remboursées, 242 nouvelles), Sport (57 albums, 71 cartes), Pop (34 gros albums, 240 cartes, 49 licences) ; 108 titres uniques ; musiques des 6★ (959 → 217 muettes) ; 150 cartes 5★ zoomées en plein écran ; Sovereign Tower 5★ ; note « La grande refonte » | **EN LIGNE le 16/12 vers 3 h** (master `d311985`), MP envoyés. Reste : insignes des 108 titres (« ? »), voir `v3.0.30.md` |
 | Hugo + Claude | `v2` → v3.0.29 | « 🚀 Mettre en ligne » : images posées à la main chez les joueurs sans patch, cadrage ; propositions du bot écartées par « C'est bon » récupérées | EN LIGNE le 14/12 vers 16 h 30 (master `d7842b4`), MP « envoyé » à Tom et Hugo ; reste : premier vrai clic de Hugo sur 🚀, avis de Tom (change sa règle du 30/11) — `v3.0.29.md` |
