@@ -599,7 +599,7 @@ const RAW: Array<[number, string, string, keyof typeof K, keyof typeof R, number
   [24, "adam-smasher", "Adam Smasher", 'p', 'u', 0, "cyberpunk-persos--adam-smasher.jpg", "c"],
   [25, "dark-souls", "Dark Souls", 'j', 'm', 2011, "dark-souls--dark-souls.jpg", "c"],
   [25, "artorias", "Artorias", 'p', 'l', 0, "dark-souls--artorias.png", "i"],
-  [25, "solaire", "Solaire", 'p', 'l', 0, "dark-souls--solaire.jpg", "c"],
+  [25, "solaire", "Solaire", 'p', 'l', 0, "dark-souls--solaire-r2612160230.jpg", "c"],
   [25, "dark-souls-iii", "Dark Souls III", 'j', 'e', 2016, "dark-souls--dark-souls-iii.jpg", "c"],
   [25, "ornstein", "Ornstein", 'p', 'r', 0, "dark-souls--ornstein.jpg", "c"],
   [25, "dark-souls-ii", "Dark Souls II", 'j', 'u', 2014, "dark-souls--dark-souls-ii.jpg", "c"],

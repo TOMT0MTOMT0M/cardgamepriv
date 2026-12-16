@@ -43,8 +43,9 @@
 },
 "ard-cascade-du-ray-pic": {
 "art": "c",
-"file": "008-cascade-du-ray-pic.png",
-"src": "v1"
+"file": "008-cascade-du-ray-pic-r2612160230.jpg",
+"src": "reillustre:ard-cascade-du-ray-pic.jpg",
+"t": 1797384625
 },
 "ard-chataigne-d-ardeche-aop": {
 "art": "c",
@@ -9522,9 +9523,9 @@
 },
 "geo-musee-de-l-ermitage": {
 "art": "c",
-"file": "monuments-patrimoine--musee-de-l-ermitage-r2611132242.jpg",
+"file": "monuments-patrimoine--musee-de-l-ermitage-r2612160230.jpg",
 "src": "reillustre:geo-musee-de-l-ermitage.jpg",
-"t": 1794609747
+"t": 1797384625
 },
 "geo-musee-du-louvre": {
 "art": "c",
@@ -10057,9 +10058,9 @@
 },
 "geo-palais-royal-de-bangkok": {
 "art": "c",
-"file": "monuments-patrimoine--palais-royal-de-bangkok.jpg",
-"src": "fill:wikipedia-search:fr:Palais royal (Bangkok)",
-"t": 1793768971
+"file": "monuments-patrimoine--palais-royal-de-bangkok-r2612160230.jpg",
+"src": "reillustre:geo-palais-royal-de-bangkok.jpg",
+"t": 1797384625
 },
 "geo-palembang": {
 "art": "c",
@@ -10087,9 +10088,9 @@
 },
 "geo-palm-jumeirah": {
 "art": "c",
-"file": "monuments-patrimoine--palm-jumeirah.jpg",
-"src": "url",
-"t": 1793645476
+"file": "monuments-patrimoine--palm-jumeirah-r2612160230.jpg",
+"src": "reillustre:geo-palm-jumeirah.jpg",
+"t": 1797384625
 },
 "geo-pamukkale-chateaux-de-coton": {
 "art": "c",
@@ -11387,9 +11388,9 @@
 },
 "geo-pompei": {
 "art": "c",
-"file": "monuments-patrimoine--pompei.jpg",
-"src": "url",
-"t": 1793645500
+"file": "monuments-patrimoine--pompei-r2612160230.jpg",
+"src": "reillustre:geo-pompei.jpg",
+"t": 1797384625
 },
 "geo-pompei-le-vesuve": {
 "art": "c",
@@ -12444,9 +12445,9 @@
 },
 "geo-sigiriya-rocher-du-lion": {
 "art": "c",
-"file": "monuments-patrimoine--sigiriya-rocher-du-lion.jpg",
-"src": "wiki:Sigirîya",
-"t": 1793645555
+"file": "monuments-patrimoine--sigiriya-rocher-du-lion-r2612160230.jpg",
+"src": "reillustre:geo-sigiriya-rocher-du-lion.jpg",
+"t": 1797384625
 },
 "geo-singapour": {
 "art": "i",
@@ -13194,9 +13195,9 @@
 },
 "geo-vallee-de-la-mort": {
 "art": "c",
-"file": "sites-naturels--vallee-de-la-mort.jpg",
-"src": "wiki:Vallée de la Mort",
-"t": 1793645571
+"file": "sites-naturels--vallee-de-la-mort-r2612160230.jpg",
+"src": "reillustre:geo-vallee-de-la-mort.jpg",
+"t": 1797384625
 },
 "geo-vallee-des-rois": {
 "art": "c",
@@ -13216,8 +13217,9 @@
 },
 "geo-vatican-basilique-saint-pierre": {
 "art": "c",
-"file": "126-vatican-basilique-saint-pierre.png",
-"src": "v1"
+"file": "126-vatican-basilique-saint-pierre-r2612160230.jpg",
+"src": "reillustre:geo-vatican-basilique-saint-pierre.jpg",
+"t": 1797384625
 },
 "geo-venise": {
 "art": "c",
@@ -13232,9 +13234,9 @@
 },
 "geo-viaduc-de-millau": {
 "art": "c",
-"file": "monuments-patrimoine--viaduc-de-millau.jpg",
-"src": "wiki:Viaduc de Millau",
-"t": 1793645496
+"file": "monuments-patrimoine--viaduc-de-millau-r2612160230.jpg",
+"src": "reillustre:geo-viaduc-de-millau.jpg",
+"t": 1797384625
 },
 "geo-viana": {
 "art": "c",
@@ -14501,9 +14503,9 @@
 },
 "miam-butter-chicken": {
 "art": "c",
-"file": "plats-du-monde--butter-chicken.jpg",
-"src": "wiki:Butter chicken",
-"t": 1793645484
+"file": "plats-du-monde--butter-chicken-r2612160230.jpg",
+"src": "reillustre:miam-butter-chicken.jpg",
+"t": 1797384625
 },
 "miam-cachou": {
 "art": "c",
@@ -17141,9 +17143,9 @@
 },
 "miam-parmesan": {
 "art": "c",
-"file": "fromages--parmesan.jpg",
-"src": "url",
-"t": 1793645877
+"file": "fromages--parmesan-r2612160230.jpg",
+"src": "reillustre:miam-parmesan.jpg",
+"t": 1797384625
 },
 "miam-pastel-de-nata": {
 "art": "c",
@@ -25628,8 +25630,9 @@
 },
 "zoo-iguane-marin-des-galapagos": {
 "art": "c",
-"file": "151-iguane-marin-des-galapagos.png",
-"src": "v1"
+"file": "151-iguane-marin-des-galapagos-r2612160230.jpg",
+"src": "reillustre:zoo-iguane-marin-des-galapagos.jpg",
+"t": 1797384625
 },
 "zoo-iguanodon": {
 "art": "c",
