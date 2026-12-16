@@ -5,7 +5,7 @@
  * carte obtenue sort toute seule des envies (les lectures « qui la veut » écartent ceux qui l'ont déjà).
  * Partagé par le serveur (convex/users.ts, deals.ts) et le jeu (collection, « Pour toi »).
  */
-import { ALL_THEMES, catalogEntry, subthemeById, type CatalogEntry } from './sets/themes';
+import { ALL_THEMES, LICENCES, catalogEntry, subthemeById, type CatalogEntry } from './sets/themes';
 
 /** familles voulues au plus par joueur (« Pour toi » reste rapide) */
 export const WISH_FAMS_MAX = 10;
@@ -37,6 +37,28 @@ export function famCards(key: string): CatalogEntry[] {
   return key.startsWith('g:') ? groupCards().get(id) ?? [] : [];
 }
 export const famKeyValid = (key: string): boolean => famCards(key).length > 0;
+
+/**
+ * (v3.0.31) Famille encore MONTRÉE dans la collection : pas un ancien petit album devenu licence par la refonte (« Kirby »).
+ * Une envie posée avant la refonte sur une licence reste lue (famKeysOfCard), mais elle n'avait plus de tuile : invisible,
+ * impossible à décocher, et comptée dans les 10 (retour d'un joueur, 16/12).
+ */
+export function famKeyShown(key: string): boolean {
+  if (!famKeyValid(key)) return false;
+  if (!key.startsWith('s:')) return true;
+  const id = key.slice(2);
+  return !LICENCES.some((l) => l.id === id) || ALL_THEMES.some((t) => t.subthemes.some((s) => s.id === id));
+}
+
+/**
+ * Coche / décoche `key` : les envies invisibles (licences d'avant la refonte) sont retirées au passage, pour que la
+ * liste et le compteur disent la même chose. `dropped` = clés retirées en plus (à sortir aussi de l'index `wishes`).
+ */
+export function toggleFamList(list: readonly string[], key: string): { next: string[]; dropped: string[] } {
+  const dropped = list.filter((k) => k !== key && !famKeyShown(k));
+  const kept = list.filter((k) => !dropped.includes(k));
+  return { next: kept.includes(key) ? kept.filter((k) => k !== key) : [...kept, key], dropped };
+}
 
 /** Les familles dont fait partie une carte : son album, puis sa famille d'albums s'il en a une. */
 export function famKeysOfCard(cardId: string): string[] {

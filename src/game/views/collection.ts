@@ -1,5 +1,5 @@
 import '../../core/i18n/fr/game.views.collection'; // (textes de ce module, version anglaise)
-import { WISH_FAMS_MAX, famCards, famKeyValid } from '../../core/wishFams';
+import { WISH_FAMS_MAX, famCards, famKeyShown, famKeyValid } from '../../core/wishFams';
 import { lang, locale, t as tr } from '../../core/i18n';
 import { collectionSig, lockedCards, type Binder, type GameBackend, type PlayerCard } from '../backend';
 import type { Shell } from '../shell';
@@ -1345,7 +1345,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     // des albums à part entière, mêlés aux familles)
     // (patch v2.1.30) « Par groupe » servait à chercher dans un thème : la recherche couvre maintenant les 5 thèmes
     el.querySelector<HTMLElement>('.al-sort [data-s="group"]')!.hidden = true;
-    const wanted = backend.state.wishFams.filter(famKeyValid);
+    const wanted = backend.state.wishFams.filter(famKeyShown); // (v3.0.31) même compte que la liste dessinée
     const wBtn = q<HTMLButtonElement>('.al-wanted');
     wBtn.hidden = !!albumQuery || !backend.state.user;
     wBtn.textContent = `♥ ${tr('coll.wantedOnly')}${wanted.length ? ` ${wanted.length}` : ''}`;

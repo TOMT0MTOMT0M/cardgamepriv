@@ -1,6 +1,7 @@
 import { t as tr } from '../core/i18n';
 import '../core/i18n/fr/game.localBackend'; // (textes de ce module, version anglaise)
 import { fe } from '../core/errors';
+import { toggleFamList } from '../core/wishFams';
 import { rollPack, rollPackEx, type PackRequest } from '../core/packRoll';
 import { demoEvent, eventCapOf, eventLive, eventRegen, fmtLeft, type EventStore, type PackEvent } from '../core/events';
 import { SURVEYS, cleanSurvey, surveyFilled, type SurveyAnswer } from '../core/survey';
@@ -1283,8 +1284,7 @@ export function createLocalBackend(): GameBackend {
       return { surveyId: id, total: a ? 1 : 0, universes, features, ratings, texts: a && (a.names || a.comment) ? [{ author: tr('lb.meDemo'), names: a.names, comment: a.comment, rating: a.rating, createdAt: a.createdAt }] : [] };
     },
     async toggleWishFam(key) {
-      const list = save.wishFams ?? [];
-      save.wishFams = list.includes(key) ? list.filter((k) => k !== key) : [...list, key].slice(0, 10);
+      save.wishFams = toggleFamList(save.wishFams ?? [], key).next.slice(0, 10);
       sync();
     },
     async toggleWish(cardId) {
