@@ -63,13 +63,6 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
-        date: '16 déc.', title: '♥ Albums voulus : le compteur dit juste', tag: 'corrigé',
-        points: [
-          '♥ Les albums voulus avant la refonte qui ont été regroupés comptaient encore dans tes 10 albums voulus, sans apparaître dans la liste. Le compteur ne compte plus que les albums que tu vois.',
-          '🧹 Coche ou décoche n’importe quel album : ces anciennes envies invisibles sont retirées et tu récupères tes places.',
-        ],
-      },
-      {
         date: '16 déc.', title: '🎬 Pop culture : 240 nouvelles cartes et 34 gros albums', tag: 'nouveau',
         points: [
           '📚 Les petits albums Pop culture sont regroupés en 34 gros albums par univers (« Fantasy & sagas », « Animation : Disney, DreamWorks & cie », « Horreur & frissons », « Anime classiques »…). Le nom du film ou de la série reste imprimé sur chaque carte. Tu gardes toutes tes cartes.',
@@ -106,6 +99,13 @@ export const UPDATES: UpdateMonth[] = [
           '✅ Un petit album que tu avais déjà fini compte toujours dans tes albums complétés. Tes envies et tes recherches sur un ancien album marchent toujours.',
           '🏆 35 nouveaux titres uniques : le premier joueur à finir un gros album à 100 % gagne son titre pour toujours (« Porteur de la Triforce », « Roi de Vice City », « Pionnier de l’Astral »…).',
           '🖼️ Si tu avais choisi la couverture d’un ancien petit album, choisis-la de nouveau sur le gros album.',
+        ],
+      },
+      {
+        date: '16 déc.', title: '♥ Albums voulus : le compteur dit juste', tag: 'corrigé',
+        points: [
+          '♥ Les albums voulus avant la refonte qui ont été regroupés comptaient encore dans tes 10 albums voulus, sans apparaître dans la liste. Le compteur ne compte plus que les albums que tu vois.',
+          '🧹 Coche ou décoche n’importe quel album : ces anciennes envies invisibles sont retirées et tu récupères tes places.',
         ],
       },
       {
