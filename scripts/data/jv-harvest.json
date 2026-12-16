@@ -1030,10 +1030,11 @@
 "t": 1793635411
 },
 "jv-baldur-s-gate-astarion": {
-"art": "c",
-"file": "baldur-s-gate--astarion-r2612160202.jpg",
-"src": "reillustre:jv-baldur-s-gate-astarion.jpg",
-"t": 1797382962
+"art": "i",
+"file": "baldur-s-gate--astarion.png",
+"ok2": 1,
+"src": "wiki:Astarion",
+"t": 1793635410
 },
 "jv-baldur-s-gate-baldur-s-gate": {
 "art": "c",
@@ -1165,9 +1166,9 @@
 },
 "jv-baldur-s-gate-lae-zel-2": {
 "art": "i",
-"file": "baldur-s-gate--lae-zel-2-r2612160202.jpg",
-"src": "reillustre:jv-baldur-s-gate-lae-zel-2.jpg",
-"t": 1797382962
+"file": "baldur-s-gate--lae-zel-2.png",
+"src": "wiki:bg3.wiki:Lae'zel",
+"t": 1796010081
 },
 "jv-baldur-s-gate-minsc": {
 "art": "i",
@@ -2509,10 +2510,11 @@
 "t": 1793768773
 },
 "jv-castlevania-dracula-castlevania": {
-"art": "c",
-"file": "castlevania--dracula-castlevania-r2612160202.jpg",
-"src": "reillustre:jv-castlevania-dracula-castlevania.jpg",
-"t": 1797382962
+"art": "i",
+"file": "castlevania--dracula-castlevania.png",
+"ok2": 1,
+"src": "wiki:Dracula (Castlevania)",
+"t": 1793635579
 },
 "jv-castlevania-lords-of-shadow": {
 "art": "c",
@@ -3347,10 +3349,10 @@
 "t": 1796010081
 },
 "jv-cuphead-mugman": {
-"art": "c",
-"file": "cuphead--mugman-r2612160202.jpg",
-"src": "reillustre:jv-cuphead-mugman.jpg",
-"t": 1797382962
+"art": "i",
+"file": "cuphead--mugman.png",
+"src": "wiki:cuphead.wiki.gg:Mugman",
+"t": 1796010081
 },
 "jv-cyberpunk-persos-adam-smasher": {
 "art": "c",
@@ -3639,10 +3641,11 @@
 "t": 1793771527
 },
 "jv-devil-may-cry-vergil": {
-"art": "c",
-"file": "devil-may-cry--vergil-r2612160202.jpg",
-"src": "reillustre:jv-devil-may-cry-vergil.jpg",
-"t": 1797382962
+"art": "i",
+"file": "devil-may-cry--vergil.png",
+"ok2": 1,
+"src": "wiki:Vergil (Devil May Cry)",
+"t": 1793635687
 },
 "jv-diablo-baal": {
 "art": "i",
@@ -4858,10 +4861,11 @@
 "t": 1793635779
 },
 "jv-elden-ring-persos-malenia": {
-"art": "c",
-"file": "elden-ring-persos--malenia-r2612160202.jpg",
-"src": "reillustre:jv-elden-ring-persos-malenia.jpg",
-"t": 1797382962
+"art": "i",
+"file": "elden-ring-persos--malenia.png",
+"s2": 1,
+"src": "wikidata:Q111995972:enwiki:Malenia",
+"t": 1793635774
 },
 "jv-elden-ring-persos-margit": {
 "art": "",
@@ -5499,9 +5503,10 @@
 },
 "jv-final-fantasy-aerith": {
 "art": "i",
-"file": "final-fantasy--aerith-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-aerith.jpg",
-"t": 1797382962
+"file": "final-fantasy--aerith.png",
+"s2": 1,
+"src": "wikidata:Q2294772:enwiki:Aerith Gainsborough",
+"t": 1793635850
 },
 "jv-final-fantasy-alphinaud-leveilleur": {
 "art": "c",
@@ -5581,9 +5586,10 @@
 },
 "jv-final-fantasy-chocobo": {
 "art": "i",
-"file": "final-fantasy--chocobo-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-chocobo.jpg",
-"t": 1797382962
+"file": "final-fantasy--chocobo.png",
+"ok2": 1,
+"src": "wiki:Chocobo",
+"t": 1793635850
 },
 "jv-final-fantasy-cid": {
 "art": "i",
@@ -5617,10 +5623,10 @@
 "t": 1796010081
 },
 "jv-final-fantasy-djidane-tribal": {
-"art": "c",
-"file": "final-fantasy--djidane-tribal-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-djidane-tribal.jpg",
-"t": 1797382962
+"art": "i",
+"file": "final-fantasy--djidane-tribal.png",
+"src": "wiki:Zidane Tribal",
+"t": 1796010081
 },
 "jv-final-fantasy-emet-selch": {
 "art": "c",
@@ -5822,10 +5828,10 @@
 "t": 1793635869
 },
 "jv-final-fantasy-mog-2": {
-"art": "c",
-"file": "final-fantasy--mog-2-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-mog-2.jpg",
-"t": 1797382962
+"art": "i",
+"file": "final-fantasy--mog-2.png",
+"src": "wiki:www.khwiki.com:Moogle",
+"t": 1796010081
 },
 "jv-final-fantasy-noctis": {
 "art": "i",
@@ -5903,10 +5909,10 @@
 "t": 1793635869
 },
 "jv-final-fantasy-terra-branford": {
-"art": "c",
-"file": "final-fantasy--terra-branford-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-terra-branford.jpg",
-"t": 1797382962
+"art": "i",
+"file": "final-fantasy--terra-branford.png",
+"src": "wiki:Terra Branford",
+"t": 1796010081
 },
 "jv-final-fantasy-thancred-waters": {
 "art": "c",
@@ -5923,9 +5929,9 @@
 },
 "jv-final-fantasy-tifa": {
 "art": "i",
-"file": "final-fantasy--tifa-r2612160202.jpg",
-"src": "reillustre:jv-final-fantasy-tifa.jpg",
-"t": 1797382962
+"file": "final-fantasy--tifa.png",
+"src": "fill:fandom:finalfantasy.fandom.com/fr:Tifa Lockhart",
+"t": 1793768769
 },
 "jv-final-fantasy-vanille": {
 "art": "i",
@@ -6019,9 +6025,10 @@
 },
 "jv-fire-emblem-fire-emblem-awakening": {
 "art": "c",
-"file": "fire-emblem--fire-emblem-awakening-r2612160202.jpg",
-"src": "reillustre:jv-fire-emblem-fire-emblem-awakening.jpg",
-"t": 1797382962
+"file": "fire-emblem--fire-emblem-awakening.jpg",
+"ok2": 1,
+"src": "wiki:Fire Emblem Awakening",
+"t": 1793635877
 },
 "jv-fire-emblem-fire-emblem-blazing-blade": {
 "art": "c",
@@ -6095,9 +6102,10 @@
 },
 "jv-fire-emblem-marth": {
 "art": "i",
-"file": "fire-emblem--marth-r2612160202.jpg",
-"src": "reillustre:jv-fire-emblem-marth.jpg",
-"t": 1797382962
+"file": "fire-emblem--marth.png",
+"ok2": 1,
+"src": "wiki:Marth (Fire Emblem)",
+"t": 1793635916
 },
 "jv-fire-emblem-roy": {
 "art": "i",
@@ -6403,10 +6411,11 @@
 "t": 1796010081
 },
 "jv-fortnite-peely": {
-"art": "c",
-"file": "fortnite--peely-r2612160202.jpg",
-"src": "reillustre:jv-fortnite-peely.jpg",
-"t": 1797382962
+"art": "i",
+"file": "fortnite--peely.png",
+"s2": 1,
+"src": "fortnite-api:CID_349_Athena_Commando_M_Banana",
+"t": 1793635987
 },
 "jv-fortnite-poiscaille": {
 "art": "i",
@@ -6830,10 +6839,11 @@
 "t": 1793636061
 },
 "jv-genshin-impact-paimon": {
-"art": "c",
-"file": "genshin-impact--paimon-r2612160202.jpg",
-"src": "reillustre:jv-genshin-impact-paimon.jpg",
-"t": 1797382962
+"art": "i",
+"file": "genshin-impact--paimon.png",
+"ok2": 1,
+"src": "wiki:Paimon (Genshin Impact)",
+"t": 1793636045
 },
 "jv-genshin-impact-raid-shadow-legends": {
 "art": "c",
@@ -9022,10 +9032,11 @@
 "t": 1796010081
 },
 "jv-kingdom-hearts-riku": {
-"art": "c",
-"file": "kingdom-hearts--riku-r2612160202.jpg",
-"src": "reillustre:jv-kingdom-hearts-riku.jpg",
-"t": 1797382962
+"art": "i",
+"file": "kingdom-hearts--riku.png",
+"ok2": 1,
+"src": "wiki:www.khwiki.com:Riku",
+"t": 1793636328
 },
 "jv-kingdom-hearts-roxas": {
 "art": "i",
@@ -9637,10 +9648,11 @@
 "t": 1793636414
 },
 "jv-like-a-dragon-yakuza-kazuma-kiryu": {
-"art": "c",
-"file": "like-a-dragon-yakuza--kazuma-kiryu-r2612160202.jpg",
-"src": "reillustre:jv-like-a-dragon-yakuza-kazuma-kiryu.jpg",
-"t": 1797382962
+"art": "i",
+"file": "like-a-dragon-yakuza--kazuma-kiryu.png",
+"ok2": 1,
+"src": "wiki:Kazuma Kiryu",
+"t": 1793636412
 },
 "jv-like-a-dragon-yakuza-like-a-dragon-gaiden": {
 "art": "",
@@ -10423,10 +10435,11 @@
 "t": 1793636465
 },
 "jv-mario-toad": {
-"art": "c",
-"file": "mario--toad-r2612160202.jpg",
-"src": "reillustre:jv-mario-toad.jpg",
-"t": 1797382963
+"art": "i",
+"file": "mario--toad.png",
+"ok2": 1,
+"src": "wiki:www.mariowiki.com:Toad",
+"t": 1793636429
 },
 "jv-mario-waluigi": {
 "art": "i",
@@ -16699,10 +16712,11 @@
 "t": 1793637208
 },
 "jv-resident-evil-ada-wong": {
-"art": "c",
-"file": "resident-evil--ada-wong-r2612160202.jpg",
-"src": "reillustre:jv-resident-evil-ada-wong.jpg",
-"t": 1797382963
+"art": "i",
+"file": "resident-evil--ada-wong.png",
+"ok2": 1,
+"src": "wiki:Ada Wong",
+"t": 1793637242
 },
 "jv-resident-evil-albert-wesker": {
 "art": "c",
@@ -18074,9 +18088,11 @@
 },
 "jv-silent-hill-pyramid-head": {
 "art": "c",
-"file": "silent-hill--pyramid-head-r2612160202.jpg",
-"src": "reillustre:jv-silent-hill-pyramid-head.jpg",
-"t": 1797382963
+"file": "silent-hill--pyramid-head.jpg",
+"fx": 1,
+"ok2": 1,
+"src": "wiki:Pyramid Head",
+"t": 1793637362
 },
 "jv-silent-hill-robbie-le-lapin": {
 "art": "",
@@ -18259,10 +18275,11 @@
 "t": 1793637390
 },
 "jv-sonic-dr-eggman": {
-"art": "c",
-"file": "sonic--dr-eggman-r2612160202.jpg",
-"src": "reillustre:jv-sonic-dr-eggman.jpg",
-"t": 1797382963
+"art": "i",
+"file": "sonic--dr-eggman.png",
+"ok2": 1,
+"src": "wiki:info.sonicretro.org:Dr. Eggman",
+"t": 1793637380
 },
 "jv-sonic-espio": {
 "art": "i",
@@ -19961,10 +19978,11 @@
 "t": 1793771548
 },
 "jv-street-fighter-akuma": {
-"art": "c",
-"file": "street-fighter--akuma-r2612160202.jpg",
-"src": "reillustre:jv-street-fighter-akuma.jpg",
-"t": 1797382963
+"art": "i",
+"file": "street-fighter--akuma.png",
+"ok2": 1,
+"src": "wiki:Akuma (Street Fighter)",
+"t": 1793638042
 },
 "jv-street-fighter-balrog": {
 "art": "i",
@@ -21623,9 +21641,10 @@
 },
 "jv-tekken-paul-phoenix": {
 "art": "c",
-"file": "tekken--paul-phoenix-r2612160202.jpg",
-"src": "reillustre:jv-tekken-paul-phoenix.jpg",
-"t": 1797382963
+"file": "tekken--paul-phoenix.jpg",
+"s2": 1,
+"src": "wikidata:Q1179645:enwiki:Paul Phoenix (Tekken)",
+"t": 1793638153
 },
 "jv-tekken-raven-tekken": {
 "art": "i",
@@ -22843,9 +22862,10 @@
 },
 "jv-undertale-deltarune-papyrus": {
 "art": "i",
-"file": "undertale-deltarune--papyrus-r2612160202.jpg",
-"src": "reillustre:jv-undertale-deltarune-papyrus.jpg",
-"t": 1797382963
+"file": "undertale-deltarune--papyrus.png",
+"ok2": 1,
+"src": "wiki:Papyrus (Undertale)",
+"t": 1793638398
 },
 "jv-undertale-deltarune-ralsei": {
 "art": "c",
