@@ -1250,7 +1250,8 @@ async function envoyerPhoto(fichier) {
   } catch { avis('Envoi impossible', 'Lanceur injoignable.', 'ambre'); }
 }
 function recue(d, j) {
-  apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
+  // (16/12) carte pas encore chez les joueurs : image gardée sur ce PC (À créer), pas d'aperçu en ligne
+  if (j.url) apercus[d.cardId] = { url: j.url, at: Date.now(), src: d.src };
   avis('Image reçue', j.msg || '', 'vert');
   vus.tiroir = ''; rendreTiroir();
   forcer.add(d.src); forcer.add('manuels');

@@ -552,6 +552,8 @@ async function mettreEnLigne(liste) {
   images.at = 0; lireImages();
   publication.enCours = false; publication.at = Date.now();
 }
+/** (16/12) carte de la liste À créer : pas encore connue du serveur des joueurs → son image reste sur ce PC */
+const pasEnLigne = (id) => aCreer.etat().some((c) => c.id === id);
 const ACTIONS_BOT = new Set(['annuler', 'reessayer', 'valider', 'relancer', 'publier', 'oublier', 'cestbon']);
 const idConvex = (x) => (typeof x === 'string' && /^[a-z0-9]{10,40}$/.test(x) ? x : undefined);
 /** photo choisie dans le lanceur → stockage Convex → proposition (même chemin que /admin/) */
@@ -620,6 +622,8 @@ async function action(id, arg) {
     case 'image-lien': {
       const a = arg || {};
       if (typeof a.cardId !== 'string' || !a.cardId || !/^https?:\/\/\S+$/i.test(String(a.url || '').trim())) return 'Colle un lien d’image (http…)';
+      // (16/12, Hugo) carte pas encore chez les joueurs (Sovereign Tower…) : image gardée sur ce PC (À créer), posée au patch
+      if (pasEnLigne(a.cardId)) { const err = await aCreer.lien(a.cardId, a.url); return err || { msg: 'Image gardée sur ce PC (onglet À créer) : la carte n’existe pas encore chez les joueurs, elle part avec le patch.' }; }
       const r = await convexRun('lanceurAdmin:proposer', { cardId: a.cardId, url: String(a.url).trim().slice(0, 1000), by: moi() });
       retenirApercu(a.cardId, r.url);
       rafraichirVue('drops', true); rafraichirVue('manuels', true); images.at = 0; lireImages();
@@ -766,6 +770,7 @@ const serveur = createServer(async (req, res) => {
         if (taille > 12 << 20) return repondre(res, 413, { erreur: 'Image trop lourde (12 Mo max)' });
         bouts.push(bout);
       }
+      if (pasEnLigne(carte)) { const err = aCreer.poserImage(carte, Buffer.concat(bouts)); return err ? repondre(res, 400, { erreur: err }) : repondre(res, 200, { ok: true, msg: 'Image gardée sur ce PC (onglet À créer) : la carte n’existe pas encore chez les joueurs, elle part avec le patch.' }); }
       try {
         const r = await envoyerPhoto(carte, type, Buffer.concat(bouts));
         return repondre(res, 200, { ok: true, msg: `${r.name} : photo reçue, cadre-la puis « Mettre en ligne ».`, url: r.url });
