@@ -176,7 +176,7 @@
  },
  "pop-andrew-neiman": {
   "s": "ok",
-  "t": 1796517928,
+  "t": 1797384912,
   "par": "Hugo"
  },
  "pop-carlito": {
@@ -10530,8 +10530,8 @@
   "par": "Hugo"
  },
  "jv-dofus-pandawa": {
-  "s": "ok",
-  "t": 1797384017,
+  "s": "refaire",
+  "t": 1797384963,
   "par": "Hugo"
  },
  "jv-genshin-impact-alhaitham": {
@@ -10575,8 +10575,8 @@
   "par": "Hugo"
  },
  "jv-resident-evil-ada-wong": {
-  "s": "ok",
-  "t": 1797384027,
+  "s": "refaire",
+  "t": 1797384949,
   "par": "Hugo"
  },
  "jv-silent-hill-pyramid-head": {
@@ -10600,8 +10600,8 @@
   "par": "Hugo"
  },
  "pop-elastigirl": {
-  "s": "ok",
-  "t": 1797384062,
+  "s": "refaire",
+  "t": 1797384979,
   "par": "Hugo"
  },
  "pop-lilo": {
@@ -10620,8 +10620,8 @@
   "par": "Hugo"
  },
  "geo-parc-guell": {
-  "s": "ok",
-  "t": 1797384046,
+  "s": "refaire",
+  "t": 1797384929,
   "par": "Hugo"
  },
  "jv-baldur-s-gate-astarion": {
@@ -10640,8 +10640,8 @@
   "par": "Hugo"
  },
  "jv-elden-ring-persos-malenia": {
-  "s": "ok",
-  "t": 1797384048,
+  "s": "refaire",
+  "t": 1797384961,
   "par": "Hugo"
  },
  "jv-final-fantasy-aerith": {
@@ -10650,8 +10650,8 @@
   "par": "Hugo"
  },
  "jv-final-fantasy-chocobo": {
-  "s": "ok",
-  "t": 1797384048,
+  "s": "refaire",
+  "t": 1797384972,
   "par": "Hugo"
  },
  "jv-final-fantasy-tifa": {
@@ -10660,8 +10660,8 @@
   "par": "Hugo"
  },
  "jv-final-fantasy-djidane-tribal": {
-  "s": "ok",
-  "t": 1797384050,
+  "s": "refaire",
+  "t": 1797384977,
   "par": "Hugo"
  },
  "jv-mario-toad": {
@@ -10725,13 +10725,13 @@
   "par": "Hugo"
  },
  "jv-devil-may-cry-vergil": {
-  "s": "ok",
-  "t": 1797384054,
+  "s": "refaire",
+  "t": 1797384944,
   "par": "Hugo"
  },
  "jv-fire-emblem-fire-emblem-awakening": {
-  "s": "ok",
-  "t": 1797384055,
+  "s": "refaire",
+  "t": 1797384939,
   "par": "Hugo"
  },
  "jv-fire-emblem-marth": {
@@ -10740,8 +10740,8 @@
   "par": "Hugo"
  },
  "jv-castlevania-dracula-castlevania": {
-  "s": "ok",
-  "t": 1797384057,
+  "s": "refaire",
+  "t": 1797384978,
   "par": "Hugo"
  },
  "jv-like-a-dragon-yakuza-kazuma-kiryu": {
@@ -10912,6 +10912,556 @@
  "zoo-scarabee-hercule": {
   "s": "ok",
   "t": 1797384868,
+  "par": "Hugo"
+ },
+ "zoo-mouche-domestique": {
+  "s": "ok",
+  "t": 1797384868,
+  "par": "Hugo"
+ },
+ "zoo-iguane-commun": {
+  "s": "ok",
+  "t": 1797384868,
+  "par": "Hugo"
+ },
+ "zoo-grenouille-rousse": {
+  "s": "ok",
+  "t": 1797384868,
+  "par": "Hugo"
+ },
+ "zoo-tortue-d-hermann": {
+  "s": "ok",
+  "t": 1797384869,
+  "par": "Hugo"
+ },
+ "zoo-tortue-luth": {
+  "s": "ok",
+  "t": 1797384869,
+  "par": "Hugo"
+ },
+ "zoo-tortue-verte": {
+  "s": "ok",
+  "t": 1797384869,
+  "par": "Hugo"
+ },
+ "zoo-moloch-diable-cornu": {
+  "s": "ok",
+  "t": 1797384869,
+  "par": "Hugo"
+ },
+ "zoo-monstre-de-gila": {
+  "s": "ok",
+  "t": 1797384869,
+  "par": "Hugo"
+ },
+ "zoo-python-reticule": {
+  "s": "ok",
+  "t": 1797384870,
+  "par": "Hugo"
+ },
+ "zoo-rainette-aux-yeux-rouges": {
+  "s": "ok",
+  "t": 1797384870,
+  "par": "Hugo"
+ },
+ "zoo-megalodon": {
+  "s": "ok",
+  "t": 1797384870,
+  "par": "Hugo"
+ },
+ "zoo-diable-de-tasmanie": {
+  "s": "ok",
+  "t": 1797384871,
+  "par": "Hugo"
+ },
+ "zoo-bison-d-amerique": {
+  "s": "ok",
+  "t": 1797384871,
+  "par": "Hugo"
+ },
+ "zoo-flamant-rose": {
+  "s": "ok",
+  "t": 1797384871,
+  "par": "Hugo"
+ },
+ "zoo-cygne-chanteur": {
+  "s": "ok",
+  "t": 1797384871,
+  "par": "Hugo"
+ },
+ "zoo-fou-de-bassan": {
+  "s": "ok",
+  "t": 1797384871,
+  "par": "Hugo"
+ },
+ "zoo-albatros-hurleur": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-cigogne-noire": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-cygne-tubercule": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-faisan-de-colchide": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-coq-gaulois": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-coccinelle-a-sept-points": {
+  "s": "ok",
+  "t": 1797384872,
+  "par": "Hugo"
+ },
+ "zoo-abeille-mellifere": {
+  "s": "ok",
+  "t": 1797384873,
+  "par": "Hugo"
+ },
+ "zoo-escargot-de-bourgogne": {
+  "s": "ok",
+  "t": 1797384873,
+  "par": "Hugo"
+ },
+ "zoo-fourmi-rousse": {
+  "s": "ok",
+  "t": 1797384873,
+  "par": "Hugo"
+ },
+ "zoo-crocodil-du-nil": {
+  "s": "ok",
+  "t": 1797384873,
+  "par": "Hugo"
+ },
+ "zoo-boa-constricteur": {
+  "s": "ok",
+  "t": 1797384873,
+  "par": "Hugo"
+ },
+ "zoo-dendrobate-bleu-grenouille-poison": {
+  "s": "ok",
+  "t": 1797384874,
+  "par": "Hugo"
+ },
+ "zoo-gavial-du-gange": {
+  "s": "ok",
+  "t": 1797384874,
+  "par": "Hugo"
+ },
+ "zoo-crapaud-commun": {
+  "s": "ok",
+  "t": 1797384874,
+  "par": "Hugo"
+ },
+ "zoo-crotale-serpent-a-sonnette": {
+  "s": "ok",
+  "t": 1797384874,
+  "par": "Hugo"
+ },
+ "zoo-gecko-leopard": {
+  "s": "ok",
+  "t": 1797384874,
+  "par": "Hugo"
+ },
+ "zoo-dodo": {
+  "s": "ok",
+  "t": 1797384875,
+  "par": "Hugo"
+ },
+ "miam-cuisses-de-grenouille": {
+  "s": "ok",
+  "t": 1797384875,
+  "par": "Hugo"
+ },
+ "miam-croissant-pur-beurre": {
+  "s": "ok",
+  "t": 1797384875,
+  "par": "Hugo"
+ },
+ "miam-pates-au-pesto": {
+  "s": "ok",
+  "t": 1797384875,
+  "par": "Hugo"
+ },
+ "miam-quesadilla": {
+  "s": "ok",
+  "t": 1797384875,
+  "par": "Hugo"
+ },
+ "miam-ribs-barbecue": {
+  "s": "ok",
+  "t": 1797384876,
+  "par": "Hugo"
+ },
+ "miam-samossa": {
+  "s": "ok",
+  "t": 1797384876,
+  "par": "Hugo"
+ },
+ "miam-paella-valenciana": {
+  "s": "ok",
+  "t": 1797384876,
+  "par": "Hugo"
+ },
+ "miam-lasagnes-a-la-bolognaise": {
+  "s": "ok",
+  "t": 1797384876,
+  "par": "Hugo"
+ },
+ "miam-macaron-parisien": {
+  "s": "ok",
+  "t": 1797384877,
+  "par": "Hugo"
+ },
+ "ard-vogue": {
+  "s": "ok",
+  "t": 1797384877,
+  "par": "Hugo"
+ },
+ "ard-pont-du-diable-de-thueyts": {
+  "s": "ok",
+  "t": 1797384877,
+  "par": "Hugo"
+ },
+ "geo-nice": {
+  "s": "ok",
+  "t": 1797384877,
+  "par": "Hugo"
+ },
+ "geo-maracana": {
+  "s": "ok",
+  "t": 1797384877,
+  "par": "Hugo"
+ },
+ "geo-marina-bay-sands": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-mosquee-hassan-ii": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-acropole-d-athenes-parthenon": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-angkor-wat": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-hawa-mahal-jaipur": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-teotihuacan": {
+  "s": "ok",
+  "t": 1797384878,
+  "par": "Hugo"
+ },
+ "geo-chateau-de-neuschwanstein": {
+  "s": "ok",
+  "t": 1797384879,
+  "par": "Hugo"
+ },
+ "geo-mont-saint-michel": {
+  "s": "ok",
+  "t": 1797384879,
+  "par": "Hugo"
+ },
+ "geo-ile-de-paques-moai": {
+  "s": "ok",
+  "t": 1797384879,
+  "par": "Hugo"
+ },
+ "geo-stonehenge": {
+  "s": "ok",
+  "t": 1797384879,
+  "par": "Hugo"
+ },
+ "geo-sanctuaire-fushimi-inari": {
+  "s": "ok",
+  "t": 1797384879,
+  "par": "Hugo"
+ },
+ "geo-sagrada-familia": {
+  "s": "ok",
+  "t": 1797384880,
+  "par": "Hugo"
+ },
+ "geo-times-square": {
+  "s": "ok",
+  "t": 1797384880,
+  "par": "Hugo"
+ },
+ "geo-sphinx-de-gizeh": {
+  "s": "ok",
+  "t": 1797384880,
+  "par": "Hugo"
+ },
+ "geo-cite-interdite": {
+  "s": "ok",
+  "t": 1797384881,
+  "par": "Hugo"
+ },
+ "geo-mont-fuji": {
+  "s": "ok",
+  "t": 1797384881,
+  "par": "Hugo"
+ },
+ "geo-salar-d-uyuni": {
+  "s": "ok",
+  "t": 1797384881,
+  "par": "Hugo"
+ },
+ "geo-allee-des-baobabs-madagascar": {
+  "s": "ok",
+  "t": 1797384881,
+  "par": "Hugo"
+ },
+ "geo-mont-blanc": {
+  "s": "ok",
+  "t": 1797384881,
+  "par": "Hugo"
+ },
+ "geo-aiguille-du-midi": {
+  "s": "ok",
+  "t": 1797384882,
+  "par": "Hugo"
+ },
+ "geo-triangle-des-bermudes": {
+  "s": "ok",
+  "t": 1797384882,
+  "par": "Hugo"
+ },
+ "geo-puy-du-fou": {
+  "s": "ok",
+  "t": 1797384882,
+  "par": "Hugo"
+ },
+ "geo-europa-park": {
+  "s": "ok",
+  "t": 1797384882,
+  "par": "Hugo"
+ },
+ "miam-comte-aop-24-mois": {
+  "s": "ok",
+  "t": 1797384882,
+  "par": "Hugo"
+ },
+ "miam-choucroute-garnie": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "miam-cassoulet-de-castelnaudary": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "miam-crepe-au-nutella": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "pop-curse-of-dragon": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "pop-gaia-the-fierce-knight": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "pop-jinzo": {
+  "s": "ok",
+  "t": 1797384883,
+  "par": "Hugo"
+ },
+ "pop-kuriboh": {
+  "s": "ok",
+  "t": 1797384884,
+  "par": "Hugo"
+ },
+ "pop-pot-de-cupidite": {
+  "s": "ok",
+  "t": 1797384884,
+  "par": "Hugo"
+ },
+ "pop-summoned-skull": {
+  "s": "ok",
+  "t": 1797384884,
+  "par": "Hugo"
+ },
+ "pop-winged-kuriboh": {
+  "s": "ok",
+  "t": 1797384884,
+  "par": "Hugo"
+ },
+ "pop-la-bete": {
+  "s": "ok",
+  "t": 1797384884,
+  "par": "Hugo"
+ },
+ "pop-nebula": {
+  "s": "ok",
+  "t": 1797384885,
+  "par": "Hugo"
+ },
+ "pop-jeremy-belpois": {
+  "s": "ok",
+  "t": 1797384885,
+  "par": "Hugo"
+ },
+ "pop-yugo": {
+  "s": "refaire",
+  "t": 1797384900,
+  "par": "Hugo"
+ },
+ "pop-les-huguenots": {
+  "s": "ok",
+  "t": 1797384903,
+  "par": "Hugo"
+ },
+ "pop-opera-bastille": {
+  "s": "ok",
+  "t": 1797384903,
+  "par": "Hugo"
+ },
+ "pop-compton-california": {
+  "s": "ok",
+  "t": 1797384903,
+  "par": "Hugo"
+ },
+ "pop-queens-of-the-stone-age": {
+  "s": "ok",
+  "t": 1797384903,
+  "par": "Hugo"
+ },
+ "pop-marilyn-manson": {
+  "s": "ok",
+  "t": 1797384904,
+  "par": "Hugo"
+ },
+ "pop-moman": {
+  "s": "ok",
+  "t": 1797384905,
+  "par": "Hugo"
+ },
+ "pop-rubius": {
+  "s": "ok",
+  "t": 1797384905,
+  "par": "Hugo"
+ },
+ "spt-kofi-kingston": {
+  "s": "ok",
+  "t": 1797384906,
+  "par": "Hugo"
+ },
+ "spt-alvaro-bautista": {
+  "s": "ok",
+  "t": 1797384906,
+  "par": "Hugo"
+ },
+ "spt-stade-bollaert-delelis": {
+  "s": "ok",
+  "t": 1797384906,
+  "par": "Hugo"
+ },
+ "spt-stade-geoffroy-guichard": {
+  "s": "ok",
+  "t": 1797384907,
+  "par": "Hugo"
+ },
+ "spt-stade-karaiskakis": {
+  "s": "ok",
+  "t": 1797384907,
+  "par": "Hugo"
+ },
+ "ard-mont-gerbier-de-jonc": {
+  "s": "ok",
+  "t": 1797384907,
+  "par": "Hugo"
+ },
+ "ard-mont-mezenc": {
+  "s": "ok",
+  "t": 1797384907,
+  "par": "Hugo"
+ },
+ "ard-balazuc": {
+  "s": "ok",
+  "t": 1797384908,
+  "par": "Hugo"
+ },
+ "ard-bombine-ardechoise": {
+  "s": "ok",
+  "t": 1797384908,
+  "par": "Hugo"
+ },
+ "jv-brawl-stars-shelly": {
+  "s": "ok",
+  "t": 1797384908,
+  "par": "Hugo"
+ },
+ "jv-the-elder-scrolls-dovahkiin": {
+  "s": "ok",
+  "t": 1797384909,
+  "par": "Hugo"
+ },
+ "jv-mobile-mmo-competitif-fall-guys": {
+  "s": "ok",
+  "t": 1797384909,
+  "par": "Hugo"
+ },
+ "jv-warcraft-thrall": {
+  "s": "ok",
+  "t": 1797384910,
+  "par": "Hugo"
+ },
+ "pop-baby-dragon": {
+  "s": "ok",
+  "t": 1797384910,
+  "par": "Hugo"
+ },
+ "pop-blue-eyes-ultimate-dragon": {
+  "s": "ok",
+  "t": 1797384912,
+  "par": "Hugo"
+ },
+ "pop-buster-blader": {
+  "s": "ok",
+  "t": 1797384912,
+  "par": "Hugo"
+ },
+ "pop-celtic-guardian": {
+  "s": "ok",
+  "t": 1797384912,
+  "par": "Hugo"
+ },
+ "pop-bulle": {
+  "s": "ok",
+  "t": 1797384913,
+  "par": "Hugo"
+ },
+ "pop-barbamama": {
+  "s": "ok",
+  "t": 1797384913,
   "par": "Hugo"
  }
 }
