@@ -88,3 +88,26 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
   Une seule 6★ : il l'a d'office (ascendant). Gros tirages et « plus gros gain » posés à l'attribution. Écran : choix
   dans la victoire (cartes cochées = gardées) ; les coéquipiers voient « X choisit ses 6★ ». « Revanche » :
   création pré-remplie (format, boosters, délai, visibilité). Tests : 14 dans `convex/battles.test.ts`.
+
+## Compte rendu (16/12, fin de session)
+**Fait** (`v2`, dernier commit `1a6a9bc`) : lots 1 à 5 ci-dessus + annonce « ⚔️ Nouveau : la Battle… » en tête de
+décembre (FR + EN), `ANNOUNCE_ID = 'battle-2026-12'` (page des nouveautés ouverte une fois chez chacun). Mode léger
+sous la refonte, inchangé. Lien V3 à jour (avec la migration : 1 duel + 1 royale annulés sur le staging).
+
+**Écarts avec les règles ci-dessus** (choix de Claude, à confirmer si besoin) : « Revanche » pré-remplit la création
+(mêmes réglages) au lieu d'inviter les mêmes joueurs (pas d'invitations dans le jeu) ; classement dans le lobby de la
+Battle, pas dans l'onglet Classement ; choix des 6★ limité à 24 h (sinon le meilleur garde tout) ; équipes de tailles
+différentes à l'échéance : moyenne d'étoiles par joueur ; aucune pièce à rendre aux anciennes parties (rien n'était
+débité avant leur départ) ; « Défier » un ami = battle 1v1 amis seulement, sans notification à l'ami.
+
+**Vérifié** : typecheck 0, `check:i18n` 0, `test:server` 487 réussis / 1 ignoré (14 tests Battle), garde-fou
+`catalogImports` ≤ 33. Démo (Playwright, 412 px et 1280 px) : chacun pour soi à 4, 2v2 ordinateur, rubans,
+victoire, Gros tirages « BATTLE », redirections, classement, choix des 6★, Revanche, annonce ; aucune erreur.
+
+**À vérifier par Tom / Hugo** : sur le lien V3 (`?demo` : robots ; sans : staging à deux comptes) le rendu des
+rubans au téléphone et sur ordinateur, la lisibilité du lobby, le texte de l'annonce.
+
+**Reste**
+- [ ] Publier chez les joueurs le **17/12 après-midi** (Hugo, accord demandé avant le lanceur prod) ; lire
+  `closeOldGames` dans le journal de prod.
+- [ ] Deux patchs après : retirer le code serveur de Pack Battle / Battle Royale et leurs tests (`games.test.ts`).
