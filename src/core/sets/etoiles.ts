@@ -7691,7 +7691,7 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["tele-star-academy", "pop-tele-chateau-de-dammarie-les-lys", "Château de Dammarie-les-Lys", 5, "tele-chateau-de-dammarie-les-lys.jpg", "c"],
   ["tele-star-academy", "pop-tele-danse-avec-les-stars", "Danse avec les stars", 5, "tele-danse-avec-les-stars.jpg", "c"],
   ["tele-star-academy", "pop-tele-fauteuil-rouge-de-the-voice", "Fauteuil rouge de The Voice", 5, "tele-fauteuil-rouge-de-the-voice.jpg", "c"],
-  ["tele-star-academy", "pop-tele-golden-buzzer", "Golden Buzzer", 5, "tele-golden-buzzer-r2612060413.jpg", "c"],
+  ["tele-star-academy", "pop-tele-golden-buzzer", "Golden Buzzer", 5, "tele-golden-buzzer-r2612160225.jpg", "c"],
   ["tele-star-academy", "pop-tele-mask-singer", "Mask Singer", 5, "tele-mask-singer.jpg", "c"],
   ["tele-star-academy", "pop-tele-nrj-music-awards", "NRJ Music Awards", 5, "tele-nrj-music-awards.jpg", "c"],
   ["tele-star-academy", "pop-tele-nouvelle-star", "Nouvelle Star", 5, "tele-nouvelle-star.jpg", "c"],
@@ -9816,5 +9816,5 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["acteurs", "pop-ashton-kutcher", "Ashton Kutcher", 4, "ashton-kutcher.jpg", "c"],
   ["acteurs", "pop-anna-kendrick", "Anna Kendrick", 4, "anna-kendrick.jpg", "c"],
   ["acteurs", "pop-dove-cameron", "Dove Cameron", 3, "dove-cameron.jpg", "c"],
-  ["jv-narratifs-and-artistiques", "jv-narratifs-and-artistiques-sovereign-tower", "Sovereign Tower", 5, "", ""],
+  ["jv-narratifs-and-artistiques", "jv-narratifs-and-artistiques-sovereign-tower", "Sovereign Tower", 5, "narratifs-and-artistiques-sovereign-tower-r2612160225.jpg", "c"],
 ];
