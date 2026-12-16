@@ -32,6 +32,7 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
 - Délai au choix : 1 h, 3 h, 6 h, 12 h, 24 h. Moins de 2 joueurs (créateur seul ou formats en équipe incomplets) à
   l'échéance : battle annulée, pièces rendues.
 - Suite de 1 à 10 boosters.
+- Booster d'événement (3 000 pièces) : seulement pendant l'événement, comme dans la boutique (Hugo, 16/12).
 - Les boosters d'une battle ne comptent pas pour le pity ni pour les missions « ouvrir des boosters » ; une mission ou
   un succès « gagner des battles » à la place.
 - Battle privée (sur invitation d'amis) ou publique (dans le lobby).
