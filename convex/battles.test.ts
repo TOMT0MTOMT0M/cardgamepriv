@@ -8,7 +8,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { api, internal } from './_generated/api';
 import schema from './schema';
 import type { Id } from './_generated/dataModel';
-import { battlePrice, battleResult, canStart, formatProblem, seatFor } from '../src/core/battle';
+import { battlePickShare, battlePrice, battleResult, canStart, formatProblem, seatFor } from '../src/core/battle';
 import type { GameCard } from '../src/core/games';
 import type { RarityId } from '../src/core/rarity';
 
@@ -83,6 +83,26 @@ describe('règles pures', () => {
     const r = battleResult([[card('rare')], [card('rare')], [card('legendary')]], [0, 0, 1], 2, Math.random);
     expect(r.teamScore).toEqual([3, 5]);
     expect(r.winners).toEqual([1]);
+  });
+});
+
+describe('choix des 6★ (Hugo, 16/12)', () => {
+  test('plusieurs 6★ : mises de côté pour le meilleur ; une seule : il a l’ascendant', () => {
+    const two = battleResult([[card('mythic', 'm1'), card('secret', 's1'), card('rare')], [card('common')], [card('common')], [card('common')]], [0, 0, 1, 1], 2, () => 0.5);
+    expect(two.pick?.by).toBe(0);
+    expect(two.pick?.cards.map((c) => c.cardId).sort()).toEqual(['m1', 's1']);
+    expect(two.awarded.flat().some((c) => c.cardId === 'm1' || c.cardId === 's1')).toBe(false);
+    const one = battleResult([[card('mythic', 'm1'), card('rare')], [card('common')], [card('common')], [card('common')]], [0, 0, 1, 1], 2, () => 0.5);
+    expect(one.pick).toBeUndefined();
+    expect(one.awarded[0].some((c) => c.cardId === 'm1')).toBe(true);
+  });
+  test('il garde ce qu’il veut, le reste va au coéquipier le moins servi', () => {
+    const pick = { by: 0, cards: [card('mythic', 'm1'), card('secret', 's1'), card('mythic', 'm2')] };
+    const add = battlePickShare(pick, [0, 1, 2], [[card('rare')], [card('rare')], [card('common')]], [1]);
+    expect(add[0].map((c) => c.cardId)).toEqual(['s1']);
+    expect([...add[1], ...add[2]].map((c) => c.cardId).sort()).toEqual(['m1', 'm2']);
+    expect(add[1].length).toBe(1);
+    expect(add[2].length).toBe(1);
   });
 });
 
@@ -199,5 +219,30 @@ describe('serveur', () => {
     const st = await t.run(async (ctx) => [(await ctx.db.get(ids.open))!.status, (await ctx.db.get(ids.done))!.status, (await ctx.db.get(ids.ro))!.status]);
     expect(st).toEqual(['cancelled', 'done', 'cancelled']);
     expect(await coins(t, u.a.userId)).toBe(10_000);
+  });
+
+  test('choix des 6★ : seul le meilleur choisit, une fois ; sinon il garde tout à l’échéance', async () => {
+    const { t, u } = await setup(['a', 'b', 'c', 'd']);
+    const mk = (keepPick: boolean) =>
+      t.run(async (ctx) => {
+        const players = (['a', 'b', 'c', 'd'] as const).map((n, i) => ({ userId: u[n].userId, name: n, team: i < 2 ? 0 : 1 }));
+        const pick = { by: 0, cards: [card('mythic', 'm1'), card('secret', 's1')], until: Date.now() + 1000 };
+        return ctx.db.insert('battles', { creatorId: u.a.userId, status: 'done', teams: 2, size: 2, packs: [{ kind: 'bebou' }], price: 300, friendsOnly: false, deadline: 0, players, result: { cards: [], stars: [13, 1, 1, 1], teamScore: [14, 2], winners: [0], awarded: [[], [], [], []], ...(keepPick ? { pick } : {}) }, seenBy: [], createdAt: 0 } as never);
+      });
+    const id = await mk(true);
+    await expect(t.mutation(api.games.battlePick, { sessionToken: u.b.token, battleId: id, keep: [0] })).rejects.toThrow();
+    await t.mutation(api.games.battlePick, { sessionToken: u.a.token, battleId: id, keep: [1] });
+    const r = (await t.run(async (ctx) => ctx.db.get(id)))!.result!;
+    expect(r.pick).toBeUndefined();
+    expect(r.awarded[0].map((c) => c.cardId)).toEqual(['s1']);
+    expect(r.awarded[1].map((c) => c.cardId)).toEqual(['m1']);
+    await expect(t.mutation(api.games.battlePick, { sessionToken: u.a.token, battleId: id, keep: [0, 1] })).rejects.toThrow();
+    const feed = await t.run(async (ctx) => ctx.db.query('activityFeed').collect());
+    expect(feed.filter((f) => f.via === 'battle').map((f) => f.cardId).sort()).toEqual(['m1', 's1']);
+    // échéance : il garde tout
+    const id2 = await mk(true);
+    await t.mutation(internal.games.battlePickExpire, { battleId: id2 });
+    const r2 = (await t.run(async (ctx) => ctx.db.get(id2)))!.result!;
+    expect(r2.awarded[0].map((c) => c.cardId)).toEqual(['m1', 's1']);
   });
 });

@@ -124,7 +124,7 @@
 .bt-win { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid #fff; border-radius: var(--r-box); animation: bt-in var(--dur-emphatique) var(--ease-entree) both; }
 .bt-win h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
 .bt-win p { margin: 0; color: var(--ink-2, #bdbdbd); }
-.bt-won { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.bt-won, .bt-pick-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
 .bt-won .tile { cursor: pointer; }
 .bt-rank { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; counter-reset: r; }
 .bt-rank li { counter-increment: r; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); font-size: 13px; }
@@ -143,3 +143,10 @@
 .bt-tabs { flex-wrap: nowrap; }
 .bt-tabs button small { font: 600 10.5px var(--mono); opacity: 0.7; }
 .bt-tabs button { flex: 1 1 0; min-width: 0; padding: 0 2px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* (16/12) choix des 6★ par le meilleur de l'équipe gagnante : cochées = gardées, les autres vont à l'équipe */
+.bt-pick { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px dashed var(--gm-line-2); border-radius: var(--r-ctl); }
+.bt-pick p { margin: 0; font-size: 13px; }
+.bt-pick-c .bt-pk { padding: 0; border: 0; background: none; border-radius: var(--r-ctl); cursor: pointer; opacity: 0.4; transition: opacity var(--dur-rapide) var(--ease-standard); outline-offset: 2px; }
+.bt-pick-c .bt-pk .tile { pointer-events: none; width: 100%; }
+.bt-pick-c .bt-pk.bt-pk-on { opacity: 1; outline: 2px solid #fff; }

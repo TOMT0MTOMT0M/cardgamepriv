@@ -311,6 +311,8 @@ export const enErrors: { readonly [K in keyof typeof ERR_FR]: string } = {
   'battle.7': 'This battle is full.',
   'battle.8': 'This battle is for its creator’s friends only.',
   'battle.9': 'The event is over: its booster is no longer available.',
+  'battle.10': 'Nothing to choose: this battle’s 6★ cards are already handed out.',
+  'battle.11': 'Only the best player of the winning team picks the 6★ cards.',
   'presse.5': 'Unknown album.',
   'presse.6': 'Game not found.',
   'presse.7': 'Game not found.',

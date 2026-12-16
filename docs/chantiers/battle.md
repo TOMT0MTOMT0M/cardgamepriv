@@ -1,6 +1,6 @@
 # Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
 
-Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **lots 1 à 4 faits (16/12)** ; reste : choix des 6★ par le meilleur de l'équipe, « Revanche » directe, retrait du code serveur des anciens jeux.
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **terminé côté code (16/12)** : lots 1 à 5. Reste seulement le retrait du code serveur des anciens jeux, deux patchs après la sortie de la V3.
 
 ## Pourquoi
 Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
@@ -82,3 +82,9 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
   « Gagne une Battle » (ils comptaient déjà `gamesWon`). Tests : 11 dans `convex/battles.test.ts`.
   Code serveur des anciens jeux (createDuel, createRoyale…) GARDÉ pour les vieux onglets : à retirer deux patchs
   après la sortie de la V3 (avec leurs tests de `convex/games.test.ts`).
+- [x] Lot 5 (16/12) — choix des 6★ (règle de Hugo) : équipe gagnante avec PLUSIEURS 6★ → mises de côté
+  (`result.pick`, `battleResult`) ; le meilleur garde celles qu'il veut (`games.battlePick`), les autres vont au
+  coéquipier le moins servi (`battlePickShare`) ; sans choix sous 24 h (`battlePickExpire`) il les garde toutes.
+  Une seule 6★ : il l'a d'office (ascendant). Gros tirages et « plus gros gain » posés à l'attribution. Écran : choix
+  dans la victoire (cartes cochées = gardées) ; les coéquipiers voient « X choisit ses 6★ ». « Revanche » :
+  création pré-remplie (format, boosters, délai, visibilité). Tests : 14 dans `convex/battles.test.ts`.

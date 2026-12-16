@@ -289,4 +289,12 @@ export const en: PartOf<typeof fr> = {
   'bt.rankBest': 'Biggest win',
   'bt.rankEmpty': 'No finished battle yet.',
   'bt.rankLoading': 'Loading…',
+  'bt.revenge': 'Rematch',
+  'bt.pickT': 'Pick your 6★ ({n})',
+  'bt.pickD': 'Best of your team: keep the ones you want, the others go to your teammates. No choice within {t}: you keep them all.',
+  'bt.pickAll': 'Keep them all',
+  'bt.pickSome': 'Keep {n}, give {g} to the team',
+  'bt.pickDone': 'Done: the 6★ cards are handed out.',
+  'bt.pickWaitT': '6★ pending',
+  'bt.pickWait': '{name}, best of the team, is picking their 6★ ({t} left). The ones left go to the team.',
 };

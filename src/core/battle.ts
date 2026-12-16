@@ -81,6 +81,12 @@ export interface BattleResult {
   winners: number[];
   /** cartes reçues par chaque joueur */
   awarded: GameCard[][];
+  /**
+   * (Hugo, 16/12) équipe gagnante avec PLUSIEURS 6★ : elles attendent le choix du meilleur de l'équipe (`by`), hors
+   * `awarded` ; il garde celles qu'il veut, les autres vont à ses coéquipiers (`battlePickShare`). Une seule 6★ :
+   * il a l'ascendant, elle est déjà dans sa part.
+   */
+  pick?: { by: number; cards: GameCard[] };
 }
 
 const isTop = (r: RarityId) => CARD_STARS[r] >= CARD_STARS.mythic;
@@ -125,12 +131,40 @@ export function battleResult(cards: GameCard[][], teams: readonly number[], nTea
   // faible, va chaque fois au membre qui a le moins d'étoiles REÇUES hors 6★ → parts égales au plus près
   const lead = team.reduce((a, i) => (stars[i] > stars[a] ? i : a), team[0]);
   const got = new Map(team.map((i) => [i, 0]));
-  for (const c of pot.filter((c) => isTop(c.rarity))) awarded[lead].push(c);
+  const tops = pot.filter((c) => isTop(c.rarity));
+  const pick = tops.length >= 2 ? { by: lead, cards: tops } : undefined;
+  if (!pick) awarded[lead].push(...tops);
   const rest = pot.filter((c) => !isTop(c.rarity)).sort((a, b) => CARD_STARS[b.rarity] - CARD_STARS[a.rarity]);
   for (const c of rest) {
     const to = team.reduce((a, i) => (got.get(i)! < got.get(a)! ? i : a), team[0]);
     awarded[to].push(c);
     got.set(to, got.get(to)! + CARD_STARS[c.rarity]);
   }
-  return { stars, teamScore, winners, awarded };
+  return { stars, teamScore, winners, awarded, ...(pick ? { pick } : {}) };
+}
+
+/** délai du choix des 6★ ; passé ce délai, le meilleur les garde toutes (comme avant le choix) */
+export const BATTLE_PICK_MS = 24 * 3600_000;
+
+/**
+ * Choix des 6★ fait : `keep` = indices (dans `pick.cards`) que le meilleur garde ; les autres, de la plus forte à la
+ * plus faible, vont chaque fois au coéquipier qui a le moins d'étoiles reçues. Renvoie les cartes à AJOUTER à chacun.
+ */
+export function battlePickShare(pick: { by: number; cards: GameCard[] }, team: readonly number[], awarded: readonly GameCard[][], keep: readonly number[]): GameCard[][] {
+  const add: GameCard[][] = awarded.map(() => []);
+  const mates = team.filter((i) => i !== pick.by);
+  const got = new Map(mates.map((i) => [i, awarded[i].reduce((a, c) => a + CARD_STARS[c.rarity], 0)]));
+  const kept = new Set(keep.filter((k) => Number.isInteger(k) && k >= 0 && k < pick.cards.length));
+  const give = pick.cards.filter((_, k) => !kept.has(k)).sort((a, b) => CARD_STARS[b.rarity] - CARD_STARS[a.rarity]);
+  pick.cards.forEach((c, k) => kept.has(k) && add[pick.by].push(c));
+  for (const c of give) {
+    if (!mates.length) {
+      add[pick.by].push(c);
+      continue;
+    }
+    const to = mates.reduce((a, i) => (got.get(i)! < got.get(a)! ? i : a), mates[0]);
+    add[to].push(c);
+    got.set(to, got.get(to)! + CARD_STARS[c.rarity]);
+  }
+  return add;
 }

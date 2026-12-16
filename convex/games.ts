@@ -47,7 +47,7 @@ import {
 import { syncPresence } from './presence';
 import { pushBigPull } from './feed';
 import { fm, feedMsg, type Msg } from '../src/core/msgs';
-import { battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf, type BattlePack } from '../src/core/battle';
+import { BATTLE_PICK_MS, battlePickShare, battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf, type BattlePack } from '../src/core/battle';
 import { friendIds } from './battles';
 
 /**
@@ -582,8 +582,52 @@ async function resolveBattleDoc(ctx: MutationCtx, b: Doc<'battles'>) {
     ...feedMsg(winners.length === 1 ? fm('f.battleWon', { name: lead.name, players: b.players.length, best, cards: flat.flat().length }) : fm('f.battleWinMany', { names: winners.map((w) => w.name), best, cards: flat.flat().length })),
     createdAt: now,
   });
-  await ctx.db.patch(b._id, { status: 'done', result: { cards, stars: res.stars, teamScore: res.teamScore, winners: res.winners, awarded: res.awarded }, seenBy: [], resolvedAt: now });
+  // plusieurs 6★ dans l'équipe gagnante : elles attendent le choix du meilleur (24 h, sinon il les garde toutes)
+  const pick = res.pick ? { ...res.pick, until: now + BATTLE_PICK_MS } : undefined;
+  await ctx.db.patch(b._id, { status: 'done', result: { cards, stars: res.stars, teamScore: res.teamScore, winners: res.winners, awarded: res.awarded, ...(pick ? { pick } : {}) }, seenBy: [], resolvedAt: now });
+  if (pick) await ctx.scheduler.runAt(pick.until, internal.games.battlePickExpire, { battleId: b._id });
 }
+
+/** le choix des 6★ est fait (ou son délai passé) : cartes données, Gros tirages, classement, résultat mis à jour */
+async function applyBattlePick(ctx: MutationCtx, b: Doc<'battles'>, keep: number[]) {
+  const r = b.result;
+  if (!r?.pick) return;
+  const by = b.players[r.pick.by];
+  const team = b.players.map((p, i) => (p.team === by.team ? i : -1)).filter((i) => i >= 0);
+  const add = battlePickShare(r.pick, team, r.awarded, keep);
+  const now = Date.now();
+  for (const [i, p] of b.players.entries()) {
+    if (!add[i].length) continue;
+    await giveCards(ctx, p.userId, add[i]);
+    for (const c of add[i]) await announceBattleCard(ctx, p, c, now);
+    const total = [...r.awarded[i], ...add[i]].reduce((a, c) => a + CARD_STARS[c.rarity], 0);
+    const row = await ctx.db.query('battleStats').withIndex('by_user', (q) => q.eq('userId', p.userId)).first();
+    if (row && total > row.best) await ctx.db.patch(row._id, { best: total, bestAt: now });
+  }
+  const { pick: _done, ...rest } = r;
+  await ctx.db.patch(b._id, { result: { ...rest, awarded: r.awarded.map((a, i) => [...a, ...add[i]]) } });
+}
+
+/** (16/12) le meilleur de l'équipe gagnante choisit les 6★ qu'il garde (`keep` = indices dans `pick.cards`) */
+export const battlePick = mutation({
+  args: { sessionToken: v.string(), battleId: v.id('battles'), keep: v.array(v.number()) },
+  handler: async (ctx, { sessionToken, battleId, keep }) => {
+    const u = await requireUser(ctx, sessionToken);
+    const b = await ctx.db.get(battleId);
+    if (!b?.result?.pick) throw new ConvexError(fe('battle.10'));
+    if (b.players[b.result.pick.by]?.userId !== u._id) throw new ConvexError(fe('battle.11'));
+    await applyBattlePick(ctx, b, keep);
+  },
+});
+
+/** délai du choix passé : le meilleur garde toutes les 6★ */
+export const battlePickExpire = internalMutation({
+  args: { battleId: v.id('battles') },
+  handler: async (ctx, { battleId }) => {
+    const b = await ctx.db.get(battleId);
+    if (b?.result?.pick) await applyBattlePick(ctx, b, b.result.pick.cards.map((_, k) => k));
+  },
+});
 
 /** (lot 4) classement des battles : parties, victoires, plus gros gain (étoiles remportées en une battle) */
 async function bumpBattleStats(ctx: MutationCtx, p: Doc<'battles'>['players'][number], won: boolean, gain: number, now: number) {

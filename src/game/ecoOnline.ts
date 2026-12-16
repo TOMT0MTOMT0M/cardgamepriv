@@ -126,6 +126,7 @@ export function createOnlineEco(): EcoBackend {
       const r = await net.ask(api.battles.ranking, {}, false);
       return { wins: r.wins.map((x) => ({ ...x, userId: String(x.userId) })), best: r.best.map((x) => ({ ...x, userId: String(x.userId) })) };
     },
+    pickBattle: async (id, keep) => void (await net.call(api.games.battlePick, { battleId: id as Id<'battles'>, keep })),
     seenBattle: async (id) => void (await net.call(api.battles.markSeen, { battleId: id as Id<'battles'> })),
     createRoyale: async (pack, packCount) => await net.call(api.games.createRoyale, { pack, ...(packCount && packCount > 1 ? { packCount } : {}) }),
     joinRoyale: async (id, pack) => void (await net.call(api.games.joinRoyale, { royaleId: id as Id<'royales'>, pack })),

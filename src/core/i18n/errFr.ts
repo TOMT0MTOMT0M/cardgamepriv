@@ -312,6 +312,8 @@ export const ERR_FR = {
   'battle.7': 'Plus de place dans cette battle.',
   'battle.8': 'Cette battle est réservée aux amis de son créateur.',
   'battle.9': 'L’événement est terminé : son booster n’est plus disponible.',
+  'battle.10': 'Rien à choisir : les 6★ de cette battle sont déjà attribuées.',
+  'battle.11': 'Seul le meilleur de l’équipe gagnante choisit les 6★.',
   'presse.5': 'Album inconnu.',
   'presse.6': 'Partie introuvable.',
   'presse.7': 'Partie introuvable.',

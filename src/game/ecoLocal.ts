@@ -51,7 +51,7 @@ import {
   type Stake,
 } from '../core/games';
 import type { BattleView, CoinTx, DuelView, EcoBackend, EcoSnapshot, LobbyView, PotCard, RoyaleView, RouletteView } from './eco';
-import { battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf } from '../core/battle';
+import { BATTLE_PICK_MS, battlePickShare, battlePrice, battleResult, canStart, delayProblem, formatProblem, packsProblem, seatFor, seatsOf } from '../core/battle';
 import { createLocalJeux, type LocalJeuxSave } from './ecoLocalJeux';
 import { createLocalExtras, type LocalExtrasSave } from './ecoLocalExtras';
 import { fm, type Msg } from '../core/msgs';
@@ -277,7 +277,22 @@ export function createLocalEco(host: LocalEcoHost) {
     }
     const w = b.players.filter((p) => res.winners.includes(p.team));
     host.feed(w.length === 1 ? fm('f.battleWon', { name: w[0].name, players: b.players.length, best: Math.max(...res.stars), cards: cards.flat(2).length }) : fm('f.battleWinMany', { names: w.map((x) => x.name), best: Math.max(...res.stars), cards: cards.flat(2).length }));
-    Object.assign(b, { status: 'done', result: { cards, ...res }, resolvedAt: Date.now(), seen: false });
+    Object.assign(b, { status: 'done', result: { cards, ...res, ...(res.pick ? { pick: { ...res.pick, until: Date.now() + BATTLE_PICK_MS } } : {}) }, resolvedAt: Date.now(), seen: false });
+    // démo : un robot meilleur de son équipe garde toutes ses 6★ tout de suite ; si c'est moi, j'ai le choix
+    if (res.pick && b.players[res.pick.by].userId !== ME) pickLocal(b, res.pick.cards.map((_, k) => k));
+  }
+  function pickLocal(b: BattleView, keep: number[]) {
+    const r = b.result;
+    if (!r?.pick) return;
+    const by = b.players[r.pick.by];
+    const team = b.players.map((p, i) => (p.team === by.team ? i : -1)).filter((i) => i >= 0);
+    const add = battlePickShare(r.pick, team, r.awarded, keep);
+    b.players.forEach((p, i) => {
+      giveAll(p.userId, add[i]);
+      add[i].forEach((c) => host.battlePull({ id: p.userId, name: p.name }, c));
+    });
+    r.awarded = r.awarded.map((a, i) => [...a, ...add[i]]);
+    delete r.pick;
   }
 
   // ───────────────────── roulette
@@ -590,6 +605,13 @@ export function createLocalEco(host: LocalEcoHost) {
       const all = [...m.values()];
       return { wins: all.filter((r) => r.wins).sort((a, b) => b.wins - a.wins).slice(0, 15), best: all.filter((r) => r.best).sort((a, b) => b.best - a.best).slice(0, 15) };
     },
+    pickBattle: (bid, keep) =>
+      act(() => {
+        const b = battles().find((x) => x.id === bid);
+        if (!b?.result?.pick) throw new Error(fe('battle.10'));
+        if (b.players[b.result.pick.by].userId !== ME) throw new Error(fe('battle.11'));
+        pickLocal(b, keep);
+      }),
     seenBattle: (bid) =>
       act(() => {
         const b = battles().find((x) => x.id === bid);

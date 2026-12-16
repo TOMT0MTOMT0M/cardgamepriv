@@ -28,6 +28,8 @@ export interface BattleCtx {
   sfx: (k: 'tick' | 'chime' | 'big', pan?: number) => void;
 }
 
+/** « Revanche » : réglages repris par la création (sessionStorage, lu une fois) */
+const REMATCH_KEY = 'bebou.battleRevanche';
 const TEAM = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const ava = (name: string, url?: string) => (url ? `<img class="bt-ava" src="${esc(url)}" alt="">` : `<span class="bt-ava">${esc(name.slice(0, 1).toUpperCase())}</span>`);
 export const formatLabel = (b: { teams: number; size: number }) => (b.size > 1 ? `${b.size}v${b.size}` : b.teams === 2 ? '1v1' : tr('bt.ffa', { n: b.teams }));
@@ -144,6 +146,20 @@ export function createBattlePages(ctx: BattleCtx) {
       { k: 'ffa', teams: 0, size: 1 },
     ];
     const st = { fmt: 0, seats: 4, seq: [] as BattlePack[], delay: 1, friendsOnly };
+    // « Revanche » (victoire) : mêmes réglages que la battle d'avant, lus une fois
+    try {
+      const re = JSON.parse(sessionStorage.getItem(REMATCH_KEY) ?? 'null') as { teams: number; size: number; packs: BattlePack[]; hours: number; friendsOnly: boolean } | null;
+      sessionStorage.removeItem(REMATCH_KEY);
+      if (re) {
+        st.fmt = re.size > 1 ? FORMATS.findIndex((f) => f.size === re.size) : re.teams === 2 ? 0 : FORMATS.length - 1;
+        if (re.size === 1 && re.teams > 2) st.seats = re.teams;
+        st.seq = re.packs.slice(0, BATTLE_MAX_PACKS);
+        st.delay = Math.max(0, BATTLE_DELAYS_H.indexOf(re.hours as (typeof BATTLE_DELAYS_H)[number]));
+        st.friendsOnly = re.friendsOnly;
+      }
+    } catch {
+      /* rien à reprendre */
+    }
     body.innerHTML = `<form class="bt bt-form">
       <section><span class="bt-lbl">${tr('bt.s1')}</span><div class="bt-seg bt-fmt"></div><div class="bt-seats" hidden><span>${tr('bt.seats')}</span><span class="bt-step"><button type="button" class="bt-less" aria-label="${tr('bt.less')}">−</button><b></b><button type="button" class="bt-more" aria-label="${tr('bt.more')}">+</button></span></div></section>
       <section><span class="bt-lbl">${tr('bt.s2')} <em class="bt-count"></em></span><div class="bt-seq"></div><div class="bt-add"></div></section>
@@ -203,6 +219,7 @@ export function createBattlePages(ctx: BattleCtx) {
   function room(id: string) {
     watchEv();
     let played = false;
+    let pickSig = '';
     let stopReplay: (() => void) | null = null;
     ctx.unsubs.push(() => stopReplay?.());
     ctx.unsubs.push(
@@ -216,9 +233,14 @@ export function createBattlePages(ctx: BattleCtx) {
           body.innerHTML = `<div class="bt"><p class="bt-empty">${tr('bt.cancelledLong')}</p><a class="bt-back" href="#/jeux/battle">${tr('bt.back')}</a></div>`;
           return;
         }
-        if (played || !b.result) return;
+        if (!b.result) return;
+        // (16/12) choix des 6★ fait pendant que la page est ouverte : la victoire est redessinée (sans rejouer)
+        const sig = b.result.pick ? 'pick' : 'final';
+        if (played && sig === pickSig) return;
+        stopReplay?.();
+        stopReplay = replay(b, !played && b.ready && !reducedMotion());
         played = true;
-        stopReplay = replay(b, b.ready && !reducedMotion());
+        pickSig = sig;
       }),
     );
   }
@@ -352,6 +374,54 @@ export function createBattlePages(ctx: BattleCtx) {
       const a = strip.animate([{ transform: `translate${axis}(0px)` }, { transform: `translate${axis}(${to}px)` }], { duration: slow ? DUR.ceremonie * 1.6 : DUR.ceremonie, delay, easing: EASING.entree, fill: 'backwards' });
       anims.push(a);
     }
+    /** (Hugo, 16/12) 6★ de l'équipe gagnante en attente : le meilleur choisit, les autres voient qui choisit */
+    function pickHtml() {
+      const pk = res.pick;
+      if (!pk) return '';
+      const by = b.players[pk.by];
+      const left = fmtDelay(pk.until - Date.now());
+      if (by.userId !== me) return `<div class="bt-pick wait"><span class="bt-lbl">${tr('bt.pickWaitT')}</span><p>${tr('bt.pickWait', { name: esc(by.name), t: left })}</p></div>`;
+      return `<div class="bt-pick"><span class="bt-lbl">${tr('bt.pickT', { n: pk.cards.length })}</span><p>${tr('bt.pickD', { t: left })}</p><div class="bt-pick-c"></div><button type="button" class="btn-primary bt-pick-go"></button></div>`;
+    }
+    function wirePick(box: HTMLElement) {
+      const pk = res.pick;
+      const host = box.querySelector<HTMLElement>('.bt-pick-c');
+      if (!pk || !host) return;
+      const keep = new Set(pk.cards.map((_, k) => k));
+      const go = box.querySelector<HTMLButtonElement>('.bt-pick-go')!;
+      const label = () => (go.textContent = keep.size === pk.cards.length ? tr('bt.pickAll') : tr('bt.pickSome', { n: keep.size, g: pk.cards.length - keep.size }));
+      pk.cards.forEach((c, k) => {
+        // la carte dans un bouton (les tuiles ouvrent la vue de carte du jeu) ; toucher = garder / donner
+        const t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'bt-pk bt-pk-on';
+        t.setAttribute('role', 'checkbox');
+        t.setAttribute('aria-checked', 'true');
+        t.setAttribute('aria-label', c.cardName);
+        t.append(cardTile(c.cardId, c.rarity, { mini: true }));
+        const flipIt = () => {
+          if (keep.has(k)) keep.delete(k);
+          else keep.add(k);
+          t.classList.toggle('bt-pk-on', keep.has(k));
+          t.setAttribute('aria-checked', String(keep.has(k)));
+          label();
+        };
+        t.addEventListener('click', (e) => (e.stopPropagation(), flipIt()));
+        host.append(t);
+      });
+      label();
+      go.addEventListener('click', async () => {
+        if (go.disabled) return;
+        go.disabled = true;
+        try {
+          await backend.eco.pickBattle(b.id, [...keep]);
+          toast(tr('bt.pickDone'), 'ok');
+        } catch (e) {
+          toast(errMsg(e), 'err');
+          go.disabled = false;
+        }
+      });
+    }
     function victory() {
       const box = body.querySelector<HTMLElement>('.bt-win')!;
       const wins = res.winners;
@@ -365,9 +435,10 @@ export function createBattlePages(ctx: BattleCtx) {
       box.innerHTML = `<span class="bt-lbl">${iWon ? tr('bt.youWin') : tr('bt.victory')}</span>
         <h2>${winners.map((w) => esc(w.p.name)).join(' · ')}</h2>
         <p>${tr('bt.winLine', { stars: Math.max(...winners.map((w) => res.stars[w.i])), n: res.cards.flat(2).length })}</p>
+        ${pickHtml()}
         ${mine.length ? `<span class="bt-lbl">${tr('bt.yourCards', { n: mine.length })}</span><div class="bt-won"></div>` : ''}
         <span class="bt-lbl">${tr('bt.ranking')}</span><ol class="bt-rank">${rank.map((r) => `<li class="${wins.includes(r.p.team) ? 'w' : ''}"><b>${esc(r.p.name)}</b>${b.size > 1 ? `<span class="muted">${tr('bt.team', { t: TEAM[r.p.team] })}</span>` : ''}<em>${r.s} ★</em></li>`).join('')}</ol>
-        <div class="bt-win-a"><a class="btn-primary" href="#/jeux/battle/new">${tr('bt.rematch')}</a><button type="button" class="btn-ghost bt-again">${tr('bt.replay')}</button><a class="btn-ghost" href="#/jeux/battle">${tr('bt.back')}</a></div>`;
+        <div class="bt-win-a">${meIdx >= 0 ? `<button type="button" class="btn-primary bt-revenge">${tr('bt.revenge')}</button><a class="btn-ghost" href="#/jeux/battle/new">${tr('bt.rematch')}</a>` : `<a class="btn-primary" href="#/jeux/battle/new">${tr('bt.rematch')}</a>`}<button type="button" class="btn-ghost bt-again">${tr('bt.replay')}</button><a class="btn-ghost" href="#/jeux/battle">${tr('bt.back')}</a></div>`;
       const won = box.querySelector<HTMLElement>('.bt-won');
       if (won)
         for (const c of top) {
@@ -375,6 +446,17 @@ export function createBattlePages(ctx: BattleCtx) {
           t.addEventListener('click', () => showCardPanel(backend, c.cardId));
           won.append(t);
         }
+      box.querySelector('.bt-revenge')?.addEventListener('click', () => {
+        // Revanche : la création reprend le même format, les mêmes boosters, le même délai et la même visibilité
+        const hours = BATTLE_DELAYS_H.reduce((a, x) => (Math.abs(x * 3600_000 - (b.deadline - b.createdAt)) < Math.abs(a * 3600_000 - (b.deadline - b.createdAt)) ? x : a), BATTLE_DELAYS_H[0]);
+        try {
+          sessionStorage.setItem(REMATCH_KEY, JSON.stringify({ teams: b.teams, size: b.size, packs: b.packs, hours, friendsOnly: b.friendsOnly }));
+        } catch {
+          /* stockage indisponible : création vide */
+        }
+        location.hash = '#/jeux/battle/new';
+      });
+      wirePick(box);
       box.querySelector('.bt-again')!.addEventListener('click', () => {
         stop();
         stopFn = replay(b, true);

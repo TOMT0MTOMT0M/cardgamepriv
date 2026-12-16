@@ -599,6 +599,8 @@ export default defineSchema({
         teamScore: v.array(v.number()),
         winners: v.array(v.number()),
         awarded: v.array(v.array(gameCardValidator)),
+        /** (16/12) 6★ de l'équipe gagnante en attente du choix du meilleur (`by` = indice joueur), jusqu'à `until` */
+        pick: v.optional(v.object({ by: v.number(), cards: v.array(gameCardValidator), until: v.number() })),
       }),
     ),
     /** joueurs qui ont vu la rediffusion (les autres voient « Ta battle est prête ») */

@@ -288,5 +288,13 @@ export const fr = {
   'bt.rankBest': 'Plus gros gain',
   'bt.rankEmpty': 'Pas encore de battle terminée.',
   'bt.rankLoading': 'Chargement…',
+  'bt.revenge': 'Revanche',
+  'bt.pickT': 'Choisis tes 6★ ({n})',
+  'bt.pickD': 'Meilleur de l’équipe : garde celles que tu veux, les autres vont à tes coéquipiers. Sans choix d’ici {t}, tu les gardes toutes.',
+  'bt.pickAll': 'Tout garder',
+  'bt.pickSome': 'Garder {n}, donner {g} à l’équipe',
+  'bt.pickDone': 'C’est fait : les 6★ sont distribuées.',
+  'bt.pickWaitT': '6★ en attente',
+  'bt.pickWait': '{name} (meilleur score de l’équipe) choisit ses 6★, encore {t}. Celles non gardées iront à l’équipe.',
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

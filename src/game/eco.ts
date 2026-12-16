@@ -122,7 +122,7 @@ export interface BattleView {
   /** équipes gagnantes (absent tant que ma rediffusion n'est pas vue) */
   winners?: number[];
   /** `watchBattle` seulement */
-  result?: { cards: GameCard[][][]; stars: number[]; teamScore: number[]; winners: number[]; awarded: GameCard[][] } | null;
+  result?: { cards: GameCard[][][]; stars: number[]; teamScore: number[]; winners: number[]; awarded: GameCard[][]; pick?: { by: number; cards: GameCard[]; until: number } } | null;
 }
 export interface BattleLobbyView {
   open: BattleView[];
@@ -211,6 +211,8 @@ export interface EcoBackend extends JeuxBackend, ExtrasBackend {
   createBattle(o: BattleCreate): Promise<string>;
   joinBattle(id: string, team?: number): Promise<void>;
   seenBattle(id: string): Promise<void>;
+  /** (16/12) le meilleur de l'équipe gagnante garde ces 6★ (indices dans `result.pick.cards`) */
+  pickBattle(id: string, keep: number[]): Promise<void>;
   battleRanking(): Promise<{ wins: BattleRankRow[]; best: BattleRankRow[] }>;
   createRoyale(pack: PackChoice, packCount?: number): Promise<string>;
   joinRoyale(id: string, pack: PackChoice): Promise<void>;
