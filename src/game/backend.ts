@@ -137,6 +137,8 @@ export interface BigPull {
   createdAt: number;
   /** tiré par moi */
   mine?: boolean;
+  /** (16/12) gagnée en Battle : marque « BATTLE » */
+  via?: 'battle';
 }
 
 /** Raretés qui comptent comme « gros tirage » (5★ et plus). */

@@ -154,4 +154,19 @@ describe('serveur', () => {
     for (const f of feed.filter((x) => x.big)) expect(f.via).toBe('battle');
     expect(feed.some((f) => f.kind === 'game')).toBe(true);
   });
+
+  test('Gros tirages : une 6★ gagnée en battle garde sa marque (lot 3)', async () => {
+    const { t, u: users } = await setup(['zoe']);
+    const u = users.zoe.userId;
+    const card = { cardId: 'x1', cardName: 'X', rarity: 'mythic' as const, mintNumber: 3 };
+    await t.run(async (ctx) => {
+      const { pushBigPull } = await import('./feed');
+      const id = await ctx.db.insert('activityFeed', { userId: u, displayName: 'Zoé', kind: 'mythic_pull', big: true, via: 'battle', ...card, message: 'm', createdAt: 1 } as never);
+      await pushBigPull(ctx, id); // première fois : résumé construit depuis l'index
+      const id2 = await ctx.db.insert('activityFeed', { userId: u, displayName: 'Zoé', kind: 'mythic_pull', big: true, ...card, message: 'm', createdAt: 2 } as never);
+      await pushBigPull(ctx, id2); // ensuite : ajoutée en tête
+    });
+    const rows = await t.query(api.feed.bigPulls, {});
+    expect(rows.map((r) => r.via ?? null)).toEqual([null, 'battle']);
+  });
 });

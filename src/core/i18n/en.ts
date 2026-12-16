@@ -520,6 +520,7 @@ export const en: Dict = {
   'bp.sub': 'the group’s 5★+ · today',
   'bp.empty': 'Nobody has pulled a Legendary yet… your turn.',
   'bp.see': 'See {name} big',
+  'bp.viaBattle': 'Won in a Battle',
   'bp.subLatest': 'the group’s 5★+ · latest',
 
   // ───── src/game/views/safety.ts ─────

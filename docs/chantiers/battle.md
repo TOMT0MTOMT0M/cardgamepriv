@@ -1,6 +1,6 @@
 # Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
 
-Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **lots 1 (serveur) et 2 (interface) faits (16/12)** ; reste lots 3 et 4.
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **lots 1 à 3 faits (16/12)** ; reste le lot 4.
 
 ## Pourquoi
 Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
@@ -70,6 +70,9 @@ réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une s
   « en tête », « Passer au résultat »), victoire (cartes gagnées, classement, « Nouvelle battle », « Revoir »).
   Ordinateur : colonnes, rubans verticaux en équipe, VS. Démo : les robots prennent les places.
   Accueil et onglets Jeux : la tuile Battle remplace Pack Battle et Battle Royale (anciennes adresses encore ouvrables).
-- [ ] Lot 3 — marque « BATTLE » dans Gros tirages, notification « Ta battle est prête », pastille Jeux.
+- [x] Lot 3 (16/12) — marque « BATTLE » dans Gros tirages : `via` gardé dans le résumé `bigPullsDigest` (champ
+  optionnel) → `BigPull.via` → étiquette `.bp-via` (usinage.css) ; en démo aussi. Notification « Ta battle est prête »
+  (lien `#/jeux/battle/<id>`) et pastille Jeux (`gamesNoticeAt`) posées au départ par `resolveBattle` (lot 1) ; tuile
+  Battle de l'accueil : « n rediffusions à voir ». En démo, une battle n'avance plus le pity ni les boosters ouverts.
 - [ ] Lot 4 — retrait des anciens lanceurs + migration idempotente (duels / royales `open` → `cancelled`, rien n'est
   bloqué avant leur départ) ajoutée aux deux lanceurs `mettre-en-ligne-*` ; classement des battles ; succès.

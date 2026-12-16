@@ -320,6 +320,8 @@ export default defineSchema({
         rarity: rarityValidator,
         mintNumber: v.optional(v.number()),
         createdAt: v.number(),
+        /** (16/12) gagnée en Battle (marque « BATTLE » dans Gros tirages) */
+        via: v.optional(v.literal('battle')),
       }),
     ),
   }).index('by_key', ['key']),

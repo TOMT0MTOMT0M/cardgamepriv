@@ -572,8 +572,8 @@ export function createLocalBackend(): GameBackend {
     save.regenAt = r.regenAt;
   };
   // ── gros tirages du mode démo : les robots ouvrent aussi des boosters (une belle carte de temps en temps)
-  const bigPull = (who: { id: string; name: string }, card: { id: string; name: string }, r: RarityId, mint: number, at = Date.now()) => {
-    (save.bigPulls ??= []).unshift({ id: `bp${save.seq++}`, userId: who.id, userName: who.name, cardId: card.id, cardName: card.name, rarity: r, mintNumber: mint, createdAt: at, mine: who.id === 'me' });
+  const bigPull = (who: { id: string; name: string }, card: { id: string; name: string }, r: RarityId, mint: number, at = Date.now(), via?: 'battle') => {
+    (save.bigPulls ??= []).unshift({ id: `bp${save.seq++}`, userId: who.id, userName: who.name, cardId: card.id, cardName: card.name, rarity: r, mintNumber: mint, createdAt: at, mine: who.id === 'me', ...(via ? { via } : {}) });
     save.bigPulls.sort((a, b) => b.createdAt - a.createdAt);
     save.bigPulls.length = Math.min(save.bigPulls.length, 40);
   };
@@ -651,6 +651,7 @@ export function createLocalBackend(): GameBackend {
     setStreak: (st) => (save.streak = st),
     bots: () => save.bots.map((b) => ({ id: b.id, name: b.name })),
     feed: (message) => feed('game', message),
+    battlePull: (who, c) => bigPull(who, { id: c.cardId, name: c.cardName }, c.rarity, c.mintNumber, Date.now(), 'battle'),
     changed: () => sync(),
   });
 

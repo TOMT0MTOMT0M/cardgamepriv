@@ -3,9 +3,9 @@ import { query, type MutationCtx } from './_generated/server';
 import type { Doc, Id } from './_generated/dataModel';
 
 /** une ligne de « Gros tirages » : seulement les champs que le jeu lit (src/game/onlineBackend.ts) */
-export type BigRow = Pick<Doc<'activityFeed'>, '_id' | 'userId' | 'displayName' | 'avatarUrl' | 'cardName' | 'mintNumber' | 'createdAt'> & { cardId: string; rarity: NonNullable<Doc<'activityFeed'>['rarity']> };
+export type BigRow = Pick<Doc<'activityFeed'>, '_id' | 'userId' | 'displayName' | 'avatarUrl' | 'cardName' | 'mintNumber' | 'createdAt' | 'via'> & { cardId: string; rarity: NonNullable<Doc<'activityFeed'>['rarity']> };
 const DIGEST_MAX = 40;
-const rowOf = (f: Doc<'activityFeed'>): BigRow => ({ _id: f._id, userId: f.userId, displayName: f.displayName, avatarUrl: f.avatarUrl, cardId: f.cardId!, cardName: f.cardName, rarity: f.rarity!, mintNumber: f.mintNumber, createdAt: f.createdAt });
+const rowOf = (f: Doc<'activityFeed'>): BigRow => ({ _id: f._id, userId: f.userId, displayName: f.displayName, avatarUrl: f.avatarUrl, cardId: f.cardId!, cardName: f.cardName, rarity: f.rarity!, mintNumber: f.mintNumber, createdAt: f.createdAt, ...(f.via ? { via: f.via } : {}) });
 
 /**
  * (v2.1.32, coût Convex, piste 7) à appeler juste après l'insertion d'un gros tirage dans le fil (`big: true`) : il

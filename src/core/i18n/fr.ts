@@ -441,6 +441,7 @@ export const fr = {
   'bp.sub': '5★ et + du groupe · aujourd’hui',
   'bp.empty': 'Personne n’a encore tiré de Légendaire… à toi de jouer.',
   'bp.see': 'Voir {name} en grand',
+  'bp.viaBattle': 'Gagnée en Battle',
   'bp.subLatest': '5★ et + du groupe · les derniers',
 
   // ───── src/game/views/safety.ts ─────

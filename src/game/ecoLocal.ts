@@ -5,6 +5,7 @@ import type { Mission } from '../core/missions';
 import { missionDay } from '../core/missions';
 import { touchStreak, type StreakState } from '../core/streak';
 import {
+  CARD_STARS,
   CARD_VALUE,
   achievementPacks,
   achievementReward,
@@ -97,6 +98,8 @@ export interface LocalEcoHost {
   setStreak(s: StreakState): void;
   bots(): Array<{ id: string; name: string }>;
   feed(message: string | Msg): void;
+  /** (16/12) une 6★ gagnée en Battle entre dans Gros tirages, marquée */
+  battlePull(who: { id: string; name: string }, c: GameCard): void;
   changed(): void;
 }
 
@@ -256,13 +259,15 @@ export function createLocalEco(host: LocalEcoHost) {
   function resolveBattleLocal(b: BattleView & { seen?: boolean }) {
     const cards = b.players.map((p) =>
       b.packs.map((pk) => {
-        const c = host.roll(pk.eventId ? { kind: 'bebou' } : pk.kind === 'theme' ? { kind: 'theme', themeId: pk.themeId } : { kind: 'bebou' }, p.userId);
+        // `who` neutre : une battle n'avance ni le pity ni le compteur de boosters ouverts
+        const c = host.roll(pk.eventId ? { kind: 'bebou' } : pk.kind === 'theme' ? { kind: 'theme', themeId: pk.themeId } : { kind: 'bebou' }, 'battle');
         if (p.userId === ME) coins(rollPackCoins(pk.kind, Math.random), 'pack', fm('c.openBattle', { n: b.packs.length }), true, true);
         return c;
       }),
     );
     const res = battleResult(cards.map((m) => m.flat()), b.players.map((p) => p.team), b.teams, Math.random);
     b.players.forEach((p, i) => giveAll(p.userId, res.awarded[i]));
+    b.players.forEach((p, i) => res.awarded[i].filter((c) => CARD_STARS[c.rarity] >= CARD_STARS.mythic).forEach((c) => host.battlePull({ id: p.userId, name: p.name }, c)));
     const me = b.players.find((p) => p.userId === ME);
     if (me) {
       const won = res.winners.includes(me.team);
