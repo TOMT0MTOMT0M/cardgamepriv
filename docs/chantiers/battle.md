@@ -1,0 +1,52 @@
+# Battle : Pack Battle + Battle Royale fusionnés (refonte V3)
+
+Chantier : racine / `v2`. Qui : Hugo + Claude. Ouvert le 16/12/2026. État : **règles décidées, visuel à maquetter, rien de codé**.
+
+## Pourquoi
+Pack Battle et Battle Royale ne sont plus joués : il faut être connectés en même temps, la mise en boosters de la
+réserve fait peur, le pot annexe à ±5 % est compliqué, tout se joue en une seule ouverture, et l'écran est fouillis.
+
+## Règles décidées (Hugo, 16/12)
+- **Un seul jeu « Battle »** dans l'espace Jeux, à la place des deux lanceurs.
+- **Mise en pièces**, plus en boosters de la réserve. Prix = somme des boosters choisis au prix de la boutique
+  (`SHOP_PACK_PRICE`, 300 ; booster d'événement : `EVENT_PACK_PRICE`).
+- **Les pièces sont bloquées** dès qu'on crée ou qu'on rejoint : plus de retrait possible.
+- **Mêmes boosters pour tout le monde** : le créateur choisit une suite (ex. Pop, Sport, Pop, Premium), chacun ouvre
+  exactement la même, manche par manche.
+- **Gagne le plus haut total d'étoiles** (mode Classique seulement). Le gagnant (ou l'équipe gagnante) prend
+  toutes les cartes de tout le monde. Le perdant ne récupère rien.
+- **Formats** : 1v1, 2v2, 3v3, 4v4 ; chacun pour soi de 3 à 8 joueurs (1v1v1 … 8 joueurs).
+- **Pas de bots.**
+- **Délai d'attente choisi par le créateur** : quand il est écoulé, la battle part avec les joueurs présents
+  (ex. 8 places, 5 joueurs après 12 h → elle part à 5). Pleine avant → elle part tout de suite.
+- **Pas besoin d'être connecté** : au départ, le serveur tire tout ; chacun voit sa battle se jouer en rediffusion à
+  sa prochaine connexion (résultat caché jusque-là, notification « Ta battle est prête »).
+- **Très visuel** : bandes de défilement par joueur, manches, total qui monte (voir « Visuel »).
+- **Gros tirages** : les grosses cartes gagnées en battle y passent avec une marque « gagnée en battle ».
+
+## Proposé par Claude (à valider)
+- Égalité en tête : cartes partagées au hasard entre les ex æquo (comme la Royale aujourd'hui).
+- Équipes : chaque membre de l'équipe gagnante reçoit une part égale en étoiles (répartition alternée par valeur).
+- Délai au choix : 1 h, 3 h, 6 h, 12 h, 24 h. Moins de 2 joueurs (créateur seul ou formats en équipe incomplets) à
+  l'échéance : battle annulée, pièces rendues.
+- Suite de 1 à 10 boosters.
+- Les boosters d'une battle ne comptent pas pour le pity ni pour les missions « ouvrir des boosters » ; une mission ou
+  un succès « gagner des battles » à la place.
+- Battle privée (sur invitation d'amis) ou publique (dans le lobby).
+- « Revanche » : recrée la même battle avec les mêmes joueurs invités.
+- Classement des battles (victoires, plus gros gain) dans l'onglet Classement.
+- Anciennes parties : plus de création de Pack Battle / Royale ; celles en attente sont annulées et remboursées en
+  boosters par une migration idempotente. Tables gardées (schéma V1 compatible).
+
+## Visuel (à maquetter avant tout code)
+- Une colonne par joueur (téléphone : 2 colonnes visibles, les autres en glissant ; tableau d'équipes en haut).
+- À chaque manche : chaque colonne fait défiler un ruban de cartes qui ralentit et s'arrête sur la carte tirée
+  (style ouverture de caisse), en 2D : fluide même en mode léger.
+- Total d'étoiles qui monte en gros sous chaque joueur ; meneur mis en avant ; dernière manche ralentie.
+- Fin : les cartes de tous glissent vers le gagnant, écran de victoire.
+- Lobby : cartes de battle avec la suite de boosters en icônes, prix, places (5/8), temps restant, « Rejoindre ».
+
+## Reste
+- [ ] Valider les propositions ci-dessus (Hugo, Tom).
+- [ ] Maquette visuelle (lobby, battle en cours, victoire) à valider avant le code.
+- [ ] Plan technique : tables Convex (`v.optional`), tirage serveur au départ, rediffusion, migration des anciennes.
