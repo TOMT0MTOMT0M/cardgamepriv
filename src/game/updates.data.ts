@@ -46,7 +46,7 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '17 déc.', title: '⚔️ Nouveau : la Battle remplace Pack Battle et Battle Royale', tag: 'nouveau', featured: true,
+        date: '16 déc.', title: '⚔️ Nouveau : la Battle remplace Pack Battle et Battle Royale', tag: 'nouveau', featured: true,
         lead: 'Un seul jeu pour s’affronter à l’ouverture : tout le monde ouvre la même suite de boosters, et le plus gros total d’étoiles rafle toutes les cartes. Plus besoin d’être connectés en même temps.',
         points: [
           '🎮 Jeux › Battle : en 1v1, en équipe (2v2, 3v3, 4v4) ou en chacun pour soi jusqu’à 8 joueurs.',

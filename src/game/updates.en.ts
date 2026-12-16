@@ -6,7 +6,7 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
-        date: '17 Dec', title: '⚔️ New: Battle replaces Pack Battle and Battle Royale', tag: 'nouveau', featured: true,
+        date: '16 Dec', title: '⚔️ New: Battle replaces Pack Battle and Battle Royale', tag: 'nouveau', featured: true,
         lead: 'One game to face off at opening: everyone opens the same booster line-up, and the biggest star total takes every card. No need to be online at the same time any more.',
         points: [
           '🎮 Games › Battle: 1v1, teams (2v2, 3v3, 4v4) or free-for-all with up to 8 players.',
