@@ -44,13 +44,6 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
-        date: '16 Dec', title: '♥ Wanted albums: the counter is right again', tag: 'corrigé',
-        points: [
-          '♥ Albums you wanted before the overhaul that have since been merged still counted toward your 10 wanted albums without showing in the list. The counter now only counts the albums you can see.',
-          '🧹 Tick or untick any album: those old hidden wishes are removed and you get your slots back.',
-        ],
-      },
-      {
         date: '16 Dec', title: '🎬 Pop culture: 240 new cards and 34 big albums', tag: 'nouveau',
         points: [
           '📚 Small Pop culture albums are merged into 34 big albums by universe (“Fantasy & sagas”, “Animation: Disney, DreamWorks & co”, “Horror & thrills”, “Classic anime”…). The film or show name is still printed on every card. You keep all your cards.',
@@ -87,6 +80,13 @@ export const UPDATES_EN: UpdateMonth[] = [
           '✅ A small album you had already finished still counts in your completed albums. Your wishes and searches on an old album still work.',
           '🏆 35 new unique titles: the first player to finish a big album at 100% wins its title forever (“Triforce Bearer”, “King of Vice City”, “Trailblazer of the Astral”…).',
           '🖼️ If you had picked the cover of an old small album, pick it again on the big album.',
+        ],
+      },
+      {
+        date: '16 Dec', title: '♥ Wanted albums: the counter is right again', tag: 'corrigé',
+        points: [
+          '♥ Albums you wanted before the overhaul that have since been merged still counted toward your 10 wanted albums without showing in the list. The counter now only counts the albums you can see.',
+          '🧹 Tick or untick any album: those old hidden wishes are removed and you get your slots back.',
         ],
       },
       {
