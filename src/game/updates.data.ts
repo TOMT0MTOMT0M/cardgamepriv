@@ -46,6 +46,10 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '17 déc.', title: '🏅 Succès d’albums : chaque titre a son insigne', tag: 'amélioré',
+        points: ['🏅 Les 108 titres uniques des thèmes refaits avaient un « ? » à la place de leur insigne : chacun a maintenant le sien (la Triforce, le palmier de Vice City, le sabre laser, la tour Eiffel…).'],
+      },
+      {
         date: '16 déc.', title: '⚔️ Battle : on voit enfin les cartes', tag: 'amélioré',
         points: [
           '🃏 Les rubans de la rediffusion font défiler les vraies cartes tirées, avec leur design, et s’arrêtent sur la meilleure de chaque booster.',

@@ -6,6 +6,10 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '17 Dec', title: '🏅 Album achievements: every title has its badge', tag: 'amélioré',
+        points: ['🏅 The 108 unique titles from the rebuilt themes showed a “?” instead of their badge: each one now has its own (the Triforce, the Vice City palm tree, the lightsaber, the Eiffel Tower…).'],
+      },
+      {
         date: '16 Dec', title: '⚔️ Battle: you can finally see the cards', tag: 'amélioré',
         points: [
           '🃏 The replay reels now spin through the real cards pulled, with their design, and stop on the best one of each booster.',
