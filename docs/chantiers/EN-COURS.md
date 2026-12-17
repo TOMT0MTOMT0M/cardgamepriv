@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 16/12/2026 18 h 15 (**v3.0.33 EN LIGNE** : Battle avec les vraies cartes dans les rubans et les boosters, arène plus grande sur PC, master `8a14f30`, tag `v3.0.33`, oui de Hugo, MP « envoyé », reporté sur `v2` ; rendu pas vu — `battle.md` ; avant : **v3.0.32 EN LIGNE** : Battle + mode léger + annonce, master `e89da6f`, tag `v3.0.32`, oui de Hugo ; `closeOldGames` : 1 duel fermé, 0 royale ; MP « envoyé » ; sauvegarde `avant-patch-v3.0.32-2026-12-16-1637.zip`. Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance → l'envoyer seulement quand la sortie affiche « Tape PUBLIER » (boucle `grep` sur la sortie) ; avant : 14 h 40 (**v3.0.31 EN LIGNE**, master `e942c55` : albums voulus, envies invisibles d'avant la refonte — `v3.0.31.md` ; reporté sur `v2` `4f046b7`, la Battle part donc avec) ; avant : 16/12 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
+_Mis à jour : 17/12/2026 21 h 45 (Tom : **v3.0.34 EN LIGNE** : insignes des 108 titres uniques des thèmes refaits (plus de « ? »), master `662b4fe`, tag `v3.0.34`, MP « Hugo : envoyé », reporté sur `v2` — `v3.0.34.md` ; avant : **v3.0.33 EN LIGNE** : Battle avec les vraies cartes dans les rubans et les boosters, arène plus grande sur PC, master `8a14f30`, tag `v3.0.33`, oui de Hugo, MP « envoyé », reporté sur `v2` ; rendu pas vu — `battle.md` ; avant : **v3.0.32 EN LIGNE** : Battle + mode léger + annonce, master `e89da6f`, tag `v3.0.32`, oui de Hugo ; `closeOldGames` : 1 duel fermé, 0 royale ; MP « envoyé » ; sauvegarde `avant-patch-v3.0.32-2026-12-16-1637.zip`. Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance → l'envoyer seulement quand la sortie affiche « Tape PUBLIER » (boucle `grep` sur la sortie) ; avant : 14 h 40 (**v3.0.31 EN LIGNE**, master `e942c55` : albums voulus, envies invisibles d'avant la refonte — `v3.0.31.md` ; reporté sur `v2` `4f046b7`, la Battle part donc avec) ; avant : 16/12 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
 
 ## Chantiers ouverts
 
@@ -9,6 +9,7 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 
 | Qui | Dossier / branche | Chantier | État |
 |---|---|---|---|
+| Tom + Claude | `patch-v3.0.34` → `v2` | Succès d'albums : un insigne dessiné pour chacun des 108 titres des thèmes refaits (`src/game/titleBadges.ts`), le « ? » reste en repli | EN LIGNE le 17/12 vers 21 h 40 (`7b39cd3`, master `662b4fe`), MP envoyé ; lisibilité au téléphone à voir — `v3.0.34.md` |
 | Hugo + Claude | `patch-v3.0.31` → `v2` | Albums voulus : envies posées sur d'anciens albums devenus licences (refonte) invisibles mais comptées dans les 10 → compteur sur les albums montrés, retirées au premier clic | EN LIGNE le 16/12 vers 14 h 39 (master `e942c55`), MP envoyés ; reste : vérifier chez le joueur (♥ 5, 6ᵉ album accepté) — `v3.0.31.md` |
 | Hugo + Claude | `patch-v3.0.33` → `v2` | Battle : vraies cartes (design) dans les rubans et sous chaque joueur, carte gagnante mise en avant, arène et cartes plus grandes sur PC | EN LIGNE le 16/12 vers 18 h 10 (master `8a14f30`), MP envoyés ; reste : rendu au téléphone à 8 joueurs et sur PC (jamais vu) — `battle.md` |
 | Hugo + Claude | `v2` (V3) | **Battle** : Pack Battle + Battle Royale fusionnés (mise en pièces, 1v1 à 4v4 et chacun pour soi jusqu'à 8, départ à l'échéance sans être connectés, rediffusion, Gros tirages « BATTLE », classement, choix des 6★ en équipe, Revanche) ; migration `closeOldGames` dans les deux lanceurs ; annonce prête ; + mode léger (`b77ca0a`) | **EN LIGNE le 16/12 vers 16 h 42** (v3.0.32, master `e89da6f`), `closeOldGames` passé (1 duel fermé), MP envoyés ; reste : rendu au téléphone, retrait du code des anciens jeux deux patchs après — `battle.md` |
@@ -43,6 +44,11 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 ## Reste à faire
 
 _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste, cases cochées et détails compris : `archive/reste-a-faire-30-11.md`._
+
+### Après v3.0.34 (17/12)
+- [ ] Au téléphone (Tom) : Succès › Succès d'albums sans aucun « ? » ; petits insignes lisibles (Seigneur d'Elden, Enfant de dragon, Vétéran de l'Animé, Palme d'Or)
+- **Règle** : tout nouveau titre de `uniqueTitles.ts` = son symbole dans `SYMBOLES` + `TITLE_SYM` (`titleBadges.ts`), sinon « ? »
+- Vérifs à relancer : `npm run typecheck`, `npm run test:server` (488 OK au 17/12), `npm run check:i18n`
 
 ### Nouveaux succès d'albums : titres uniques (Hugo, 14/12)
 **Les 35 sont OUVERTS le 15/12** (`uniqueTitles.ts`, 118 titres en tout). Le premier joueur à 100 % de l'album gagne le titre. À ouvrir quand l'album a ses cartes (une ligne dans `src/core/uniqueTitles.ts` + anglais `ut.<id>`). Les 5 déjà en jeu (Mario, Genshin, Summoners War, Palworld, Dofus) ne sont pas listés.
