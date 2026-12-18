@@ -1,7 +1,7 @@
 # En cours — fichier de passation
 
 Lu au début de chaque session (règle de CLAUDE.md), réécrit à la fin par `/cr`. Une page max.
-_Mis à jour : 17/12/2026 21 h 45 (Tom : **v3.0.34 EN LIGNE** : insignes des 108 titres uniques des thèmes refaits (plus de « ? »), master `662b4fe`, tag `v3.0.34`, MP « Hugo : envoyé », reporté sur `v2` — `v3.0.34.md` ; avant : **v3.0.33 EN LIGNE** : Battle avec les vraies cartes dans les rubans et les boosters, arène plus grande sur PC, master `8a14f30`, tag `v3.0.33`, oui de Hugo, MP « envoyé », reporté sur `v2` ; rendu pas vu — `battle.md` ; avant : **v3.0.32 EN LIGNE** : Battle + mode léger + annonce, master `e89da6f`, tag `v3.0.32`, oui de Hugo ; `closeOldGames` : 1 duel fermé, 0 royale ; MP « envoyé » ; sauvegarde `avant-patch-v3.0.32-2026-12-16-1637.zip`. Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance → l'envoyer seulement quand la sortie affiche « Tape PUBLIER » (boucle `grep` sur la sortie) ; avant : 14 h 40 (**v3.0.31 EN LIGNE**, master `e942c55` : albums voulus, envies invisibles d'avant la refonte — `v3.0.31.md` ; reporté sur `v2` `4f046b7`, la Battle part donc avec) ; avant : 16/12 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
+_Mis à jour : 18/12/2026 4 h 45 (Hugo : **v3.0.35 EN LIGNE** : Nouvel An programmé (×2 recharge 31/12 12 h → 01/01 12 h, god pack au 1er booster de 2027, note cachée jusqu'au 31/12 8 h), master `71f827b`, tag `v3.0.35`, MP envoyés — `v3.0.35.md` ; avant : 17/12/2026 21 h 45 (Tom : **v3.0.34 EN LIGNE** : insignes des 108 titres uniques des thèmes refaits (plus de « ? »), master `662b4fe`, tag `v3.0.34`, MP « Hugo : envoyé », reporté sur `v2` — `v3.0.34.md` ; avant : **v3.0.33 EN LIGNE** : Battle avec les vraies cartes dans les rubans et les boosters, arène plus grande sur PC, master `8a14f30`, tag `v3.0.33`, oui de Hugo, MP « envoyé », reporté sur `v2` ; rendu pas vu — `battle.md` ; avant : **v3.0.32 EN LIGNE** : Battle + mode léger + annonce, master `e89da6f`, tag `v3.0.32`, oui de Hugo ; `closeOldGames` : 1 duel fermé, 0 royale ; MP « envoyé » ; sauvegarde `avant-patch-v3.0.32-2026-12-16-1637.zip`. Piège : `publier-patch.cmd` piloté par Claude perd « PUBLIER » envoyé d'avance → l'envoyer seulement quand la sortie affiche « Tape PUBLIER » (boucle `grep` sur la sortie) ; avant : 14 h 40 (**v3.0.31 EN LIGNE**, master `e942c55` : albums voulus, envies invisibles d'avant la refonte — `v3.0.31.md` ; reporté sur `v2` `4f046b7`, la Battle part donc avec) ; avant : 16/12 soir (Hugo : Battle + mode léger prêts sur `v2` `1a6a9bc`, **publication prévue le 17/12 après-midi** ; avant : **v3.0.30 EN LIGNE**, master `d311985`, tag `v3.0.30` : grande refonte des 4 thèmes — `v3.0.30.md` ; avant : v3.0.29 le 14/12, master `d7842b4`)._
 
 ## Chantiers ouverts
 
@@ -45,6 +45,13 @@ _Archivé le 30/11 : lignes déjà en ligne ou terminées dans `archive/chantier
 ## Reste à faire
 
 _Tri complet avec Hugo le 30/11 à 23 h (36 points, un par un). L'ancienne liste, cases cochées et détails compris : `archive/reste-a-faire-30-11.md`._
+
+### Après v3.0.35 (18/12) — Nouvel An programmé, rien à relancer
+- [ ] 31/12 8 h : note « 🎆 Nouvel An » visible dans Mises à jour + pastille (pas avant : surprise voulue par Hugo)
+- [ ] 31/12 12 h → 01/01 12 h : bulle « ×2 » dans l'en-tête, un booster toutes les 2 min 30
+- [ ] 01/01 après 0 h : le premier booster de chaque joueur est un god pack, le suivant normal
+- **Piège** : lanceur prod lancé en arrière-plan → donner son chemin complet (`cmd.exe //c "C:\...\.wt-master\METTRE-EN-LIGNE-v3.0.X.cmd"`), sinon « n'est pas reconnu » (cwd de la session = racine)
+- Stash `e3c4301e` (autostash de `.wt-master` : vieux `artRev.json` + `_generated`) gardé, à jeter si personne n'en veut
 
 ### Après v3.0.34 (17/12)
 - [ ] Au téléphone (Tom) : Succès › Succès d'albums sans aucun « ? » ; petits insignes lisibles (Seigneur d'Elden, Enfant de dragon, Vétéran de l'Animé, Palme d'Or)
