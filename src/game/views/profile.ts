@@ -35,6 +35,7 @@ import { feedText } from '../msgView';
 import { REFERRAL } from '../../core/referral';
 import { saveDataPref, setSaveDataPref } from '../../core/saveData';
 import { legerDispo, legerPref, setLegerPref } from '../../core/modeLeger';
+import { createOpeningPicker } from './openingPicker';
 
 /**
  * PROFIL (refonte complète, retours du 3 nov.) — le mien (avatar de l'en-tête) ou celui d'un ami.
@@ -154,6 +155,8 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
   const editBar = q('.pf-edit-bar');
   const picker = q('.pf-picker');
   const setEl = q('.pf-set');
+  // (18/12, Hugo) animation d'ouverture des boosters : dans les Paramètres (avant : fiche d'un booster) — créé une fois
+  const openingPicker = createOpeningPicker(backend, shell);
   const activityEl = q('.pf-activity');
   // (v3.0.15) toute la page Amis (parrainage, ajout, demandes, liste) vit dans cet onglet ; active seulement quand on le regarde
   const friends = createFriendsView(backend, shell);
@@ -600,6 +603,9 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
         lgr.set(legerPref());
       });
     }
+    // (18/12, Hugo) ouverture des boosters : le style, pour tous les boosters
+    sec(tr('ps.anim')).append(openingPicker.el);
+    openingPicker.render();
     // notifications, hors connexion : les fiches d'origine
     sec(tr('pf.set.notifs')).append(notifPanel(backend));
     const off = sec(tr('pf.set.offline'));

@@ -23,7 +23,7 @@ export const en: PartOf<typeof fr> = {
   'sc.primesA': 'Completion bonuses',
   'sc.toast': 'Achievements: +{coins} coins{packs}!',
   'sc.collected': 'Achievements collected!',
-  'sc.openUnlocked': 'Opening animation unlocked: {list}. Pick it from a booster’s sheet.',
+  'sc.openUnlocked': 'Opening animation unlocked: {list}. Pick it in Profile › Settings.',
   'sc.unlockedFor': 'Unlocked for your profile: {list}',
   'sc.equip': 'Equip →',
   'sc.coinsAdded': 'Coins added to your purse.',

@@ -22,7 +22,7 @@ export const fr = {
   'sc.primesA': 'Primes de complétion',
   'sc.toast': 'Succès : +{coins} pièces{packs} !',
   'sc.collected': 'Succès encaissés !',
-  'sc.openUnlocked': 'Animation d’ouverture débloquée : {list}. Choisis-la dans la fiche d’un booster.',
+  'sc.openUnlocked': 'Animation d’ouverture débloquée : {list}. Choisis-la dans Profil › Paramètres.',
   'sc.unlockedFor': 'Débloqué pour ton profil : {list}',
   'sc.equip': 'Équiper →',
   'sc.coinsAdded': 'Pièces ajoutées à ta bourse.',

@@ -17,6 +17,10 @@ export const UPDATES_EN: UpdateMonth[] = [
         points: ['🎯 With ×5, ×10, event boosters or when switching booster, the pity counter in the header moved as soon as you tapped “Open”: it now waits again for the opening to finish.'],
       },
       {
+        date: '18 Dec', title: '⚙️ The opening animation is now in Settings', tag: 'amélioré',
+        points: ['⚙️ The booster opening style (the tear and the ones earned with achievements) is now set in Profile › Settings, no longer in a booster’s sheet.'],
+      },
+      {
         date: '17 Dec', title: '🏅 Album achievements: every title has its badge', tag: 'amélioré',
         points: ['🏅 The 108 unique titles from the rebuilt themes showed a “?” instead of their badge: each one now has its own (the Triforce, the Vice City palm tree, the lightsaber, the Eiffel Tower…).'],
       },
