@@ -35,6 +35,8 @@ import { feedText } from '../msgView';
 import { REFERRAL } from '../../core/referral';
 import { saveDataPref, setSaveDataPref } from '../../core/saveData';
 import { legerDispo, legerPref, setLegerPref } from '../../core/modeLeger';
+import { setTextSizePref, textSizeDispo, textSizePref, type TextSize } from '../../core/uiScale';
+import { canPrompt, installed, isIos, onInstallChange, promptInstall } from '../../core/install';
 import { createOpeningPicker } from './openingPicker';
 
 /**
@@ -597,7 +599,17 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     }
     // (16/12) affichage : mode léger, au téléphone seulement (src/core/modeLeger.ts)
     if (legerDispo()) {
-      const lgr = sw(sec(tr('pf.set.display')), tr('pf.leger'), legerPref(), tr('pf.legerT'), tr('pf.legerD'));
+      const disp = sec(tr('pf.set.display'));
+      // (18/12, Hugo) taille du texte : toute l'interface grossit d'un cran (src/core/uiScale.ts)
+      if (textSizeDispo()) {
+        const row = h('div', 'pf-set-row pf-txt');
+        row.innerHTML = `<span>${tr('pf.txt')}<small>${tr('pf.txtD')}</small></span><div class="seg" role="radiogroup" aria-label="${tr('pf.txt')}">${(['n', 'l', 'xl'] as const).map((k) => `<button type="button" role="radio" data-k="${k}">${tr(`pf.txt.${k}`)}</button>`).join('')}</div>`;
+        const mark = () => row.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => { b.classList.toggle('on', b.dataset.k === textSizePref()); b.setAttribute('aria-checked', String(b.dataset.k === textSizePref())); });
+        row.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => b.addEventListener('click', () => { setTextSizePref(b.dataset.k as TextSize); mark(); }));
+        mark();
+        disp.append(row);
+      }
+      const lgr = sw(disp, tr('pf.leger'), legerPref(), tr('pf.legerT'), tr('pf.legerD'));
       lgr.b.addEventListener('click', () => {
         setLegerPref(!legerPref());
         lgr.set(legerPref());
@@ -606,6 +618,19 @@ export function createProfileView(backend: GameBackend, shell: Shell, getViewer:
     // (18/12, Hugo) ouverture des boosters : le style, pour tous les boosters
     sec(tr('ps.anim')).append(openingPicker.el);
     openingPicker.render();
+    // (18/12, Hugo) installer l'app : bouton du navigateur (Android, ordinateur) ou le geste à faire (iPhone) — src/core/install.ts
+    if (!installed()) {
+      const row = h('div', 'pf-set-row pf-inst');
+      const paint = () => {
+        if (installed()) return void row.closest('.pf-set-sec')?.remove();
+        const how = canPrompt() ? '' : `<p class="pf-inst-how">${isIos() ? tr('pf.installIos') : tr('pf.installOther')}</p>`;
+        row.innerHTML = `<span>${tr('pf.install')}<small>${tr('pf.installD')}</small></span>${canPrompt() ? `<button type="button" class="btn sm accent pf-inst-b">${tr('pf.installBtn')}</button>` : ''}${how}`;
+        row.querySelector('.pf-inst-b')?.addEventListener('click', () => void promptInstall().then((ok) => { if (ok) toast(tr('pf.installDone')); paint(); }));
+      };
+      paint();
+      const unsub = onInstallChange(() => (row.isConnected ? paint() : unsub()));
+      sec(tr('pf.install')).append(row);
+    }
     // notifications, hors connexion : les fiches d'origine
     sec(tr('pf.set.notifs')).append(notifPanel(backend));
     const off = sec(tr('pf.set.offline'));

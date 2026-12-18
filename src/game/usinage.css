@@ -639,6 +639,12 @@ body[data-route='profil'] { --accent: #e8927c; }
 .pf-set-sw small { color: var(--ink-3); font-size: 12px; }
 .pf-set-sw i { font-style: normal; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .pf-set-sw[aria-checked='true'] i { color: var(--ink); }
+/* (18/12) taille du texte, installer l'app : même ligne que les interrupteurs, un choix à droite */
+.pf-set-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); color: var(--ink); font: 400 14px var(--mono); }
+.pf-set-row > span { display: flex; flex-direction: column; }
+.pf-set-row small { color: var(--ink-3); font-size: 12px; }
+.pf-set-row .seg button { padding: 6px 10px; font-size: 12px; }
+.pf-set-row .pf-inst-how { flex-basis: 100%; margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
 .pf-set-vol { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--gm-line); border-radius: var(--r-ctl); }
 .pf-set-vol input { flex: 1; min-width: 0; }
 .pf-set-vol b { min-width: 3ch; text-align: right; font: 500 14px var(--mono); }

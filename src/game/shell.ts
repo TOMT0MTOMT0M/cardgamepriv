@@ -13,6 +13,7 @@ import { setFaceQuality } from './scenes/cardFace';
 import { perfMark } from '../core/perfLog';
 import { padOn, silentOn } from '../core/soundPrefs';
 import { leger, onLegerChange, proposerLeger } from '../core/modeLeger';
+import { textScale } from '../core/uiScale';
 /** `?diag` dans l'adresse : compteurs de mesure activés (rapports de src/game/diag.ts) */
 const DIAG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('diag');
 /** (16/12) mode léger : définition 3D maximale au téléphone (au lieu de ×2) */
@@ -278,7 +279,8 @@ export async function createShell(host: HTMLElement, overlayHost: HTMLElement): 
   };
   function resize() {
     const { w, h } = size();
-    renderer.setPixelRatio(dpr);
+    // (18/12) texte agrandi au téléphone : la page compte moins de px CSS, la 3D remonte d'autant sa définition (uiScale.ts)
+    renderer.setPixelRatio(dpr * textScale());
     renderer.setSize(w, h, false);
     for (const m of scenes.values()) {
       m.ctx.width = w;

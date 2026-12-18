@@ -13,6 +13,16 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 Dec', title: '🍀 Luck, price curve, text size', tag: 'nouveau',
+        points: [
+          '🍀 Achievements › Luck: from luckiest to unluckiest. Your 6★ pulls compared with what the true odds of your boosters promised, counted from today (ranked after 50 boosters).',
+          '📈 Card sheet: the curve of its last 20 market sales, with the lowest, the highest and the trend.',
+          '🔠 Profile › Settings › Display: text size Normal, Large or Extra large, on phones (the whole game gets bigger).',
+          '📲 Profile › Settings: “Install the app” puts the game on your home screen (on iPhone, the gesture is explained).',
+          '🖤 On phones, the installed game now opens on the BÉBOU logo instead of the old grey pack.',
+        ],
+      },
+      {
         date: '18 Dec', title: '🎯 The pity counter no longer gives things away early', tag: 'corrigé',
         points: ['🎯 With ×5, ×10, event boosters or when switching booster, the pity counter in the header moved as soon as you tapped “Open”: it now waits again for the opening to finish.'],
       },

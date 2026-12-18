@@ -257,5 +257,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (15/12) gros albums Pop Culture (numéros recomptés par album) : idem
   // (16/12) 240 cartes Pop à créer importées : idem
   // (18/12) audit des raretés, 49 cartes renotées : idem
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"fda6edc049bf32fe"`);
+  // (18/12, v3.0.37) chance : `packOpens.ex` (6★ / 5★ promises) et `users.luck`, écrits dans les mêmes écritures qu'avant
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"7003f8636237de23"`);
 });

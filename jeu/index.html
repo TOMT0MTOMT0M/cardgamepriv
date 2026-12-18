@@ -50,6 +50,17 @@
             if (mf) mf.setAttribute('href', '../manifest.en.webmanifest');
           }
         } catch (e) {}
+        // (18/12) taille du texte choisie dans les Paramètres, au téléphone : posée avant le premier affichage
+        // (même calcul que src/core/uiScale.ts, applyTextSize)
+        try {
+          var t = localStorage.getItem('bebou.texte');
+          var k = t === 'l' ? 1.12 : t === 'xl' ? 1.25 : 1;
+          if (k !== 1 && matchMedia('(pointer: coarse)').matches) {
+            var a = screen.width, b = screen.height;
+            var w = innerHeight >= innerWidth ? Math.min(a, b) : Math.max(a, b);
+            document.querySelector('meta[name=viewport]').content = 'width=' + Math.round(w / k) + ', initial-scale=' + k + ', viewport-fit=cover, interactive-widget=resizes-content';
+          }
+        } catch (e) {}
       })();
     </script>
   </head>

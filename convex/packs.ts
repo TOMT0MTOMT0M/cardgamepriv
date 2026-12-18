@@ -8,6 +8,7 @@ import { getUserIdByToken, requireUser } from './auth';
 import { scheduleReserveFull } from './push';
 import { RARITY_LABEL, RARITY_TIER, packKindValidator, rarityValidator, type RarityId } from './cardsCatalog';
 import { isValidPackRequest, rollPackEx, type PackRequest } from '../src/core/packRoll';
+import { addLuck, packExpect } from '../src/core/luck';
 import { artPath, bebouOddsLabel, catalogEntry, hasArt, subthemeById, themeById, BEBOU_PACK } from '../src/core/sets/themes';
 import { fmtCountdown } from '../src/core/packRegen';
 import { bumpMissions } from './missions';
@@ -277,6 +278,8 @@ async function prepareOne(ctx: MutationCtx, user: Doc<'users'>, packKind: 'theme
     ...(rolled.god ? { god: true } : {}),
     ...(ev ? { eventId: ev._id, eventName: ev.name } : {}),
     ...(ahead ? { ahead: true } : {}),
+    // (18/12, chance) ce que ses vrais taux promettaient ; un god pack offert (Avent, Nouvel An) n'est pas compté
+    ...(req.forceGod ? {} : { ex: packExpect(req) }),
   };
   const packId = await ctx.db.insert('packOpens', doc);
 
@@ -355,6 +358,8 @@ async function revealOne(ctx: MutationCtx, user: Doc<'users'>, packId: Id<'packO
 
   await patchLive(ctx, user, {
     totalPacksOpened: user.totalPacksOpened + 1,
+    // (18/12, chance) 6★ / 5★ sorties contre promises, dans la même écriture (src/core/luck.ts)
+    ...(pack.ex ? { luck: addLuck(user.luck, pack.ex, pack.cards.map((c) => c.rarity)) } : {}),
     lastSeenAt: now,
     // (V3, coût Convex, piste 10) plus de « Contemple son tirage » : le statut reste « Ouvre un … », et une série de
     // boosters n'écrit plus la présence à chaque booster (convex/presence.ts)

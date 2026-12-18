@@ -82,6 +82,10 @@ const backendP: Promise<GameBackend> = ONLINE
   ? catalogP.then(() => import('./onlineBackend')).then((m) => ((serverDown = m.serverDown), m.createOnlineBackend()))
   : catalogP.then(() => import('./localBackend')).then((m) => m.createLocalBackend());
 
+// (18/12) taille du texte (téléphone) : déjà posée par jeu/index.html ; ici, recalée à chaque rotation
+initTextSize();
+// (18/12) « Installer l'app » (Paramètres) : l'annonce du navigateur n'arrive qu'une fois, au chargement
+watchInstall();
 const app = document.getElementById('app')!;
 const glHost = h('div', 'gl-host');
 const sceneOverlays = h('div', 'scene-overlays');
@@ -136,6 +140,8 @@ void shellP.then(enableMythicReplay, () => undefined); // (08/11) « Rejouer » 
 import { promptPush, syncPush } from './notif';
 import { setBubbleSound, watchBubbles } from './bubble';
 import { saveData } from '../core/saveData';
+import { initTextSize } from '../core/uiScale';
+import { watchInstall } from '../core/install';
 // (V2) toutes les pastilles grandissent et éclatent en bulle de savon (bubble.ts) — rien à changer dans les pages
 watchBubbles();
 await langP;

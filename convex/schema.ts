@@ -198,6 +198,12 @@ export default defineSchema({
     /** (18/12) God pack du Nouvel An déjà reçu : année (2027) — le premier booster ouvert de l'année en est un (convex/packs.ts) */
     nyGod: v.optional(v.number()),
     /**
+     * (18/12, Hugo) CHANCE, comptée depuis le patch v3.0.37 : boosters comptés `p`, 6★ / 5★ réellement tirées (`n6`, `n5`)
+     * et celles que les vrais taux promettaient (`e6`, `e5`, src/core/luck.ts). Tenue au dévoilement d'un booster
+     * (convex/packs.ts, revealOne) ; classement « Chance » des Succès (ligne de classement, convex/profiles.ts).
+     */
+    luck: v.optional(v.object({ p: v.number(), n6: v.number(), e6: v.number(), n5: v.number(), e5: v.number() })),
+    /**
      * (20/11, convex/abo.ts) ABONNEMENT : actif jusqu'à `subUntil` (activé à la main par l'équipe après un paiement Wero) ;
      * `subSince` : premier mois ; `subAskAt` : le joueur a déclaré avoir payé (en attente d'activation) ; `subRemindJob` :
      * le rappel programmé 5 jours avant la fin (pour l'annuler quand la date change).
@@ -289,6 +295,8 @@ export default defineSchema({
      * débité à son ouverture ; jamais jeté (anti-reroll), rendu à la prochaine ouverture de ce type
      */
     ahead: v.optional(v.boolean()),
+    /** (18/12, chance) 6★ (`m`) et 5★ (`l`) que les vrais taux de CE booster promettaient — absent : booster offert (god pack de l'Avent, du Nouvel An), pas compté */
+    ex: v.optional(v.object({ m: v.number(), l: v.number() })),
     createdAt: v.number(),
     revealedAt: v.optional(v.number()),
   })

@@ -226,6 +226,8 @@ async function rankRowOf(ctx: QueryCtx, u: Doc<'users'>, known?: PlayerStats) {
     earned: econOf(u).earned,
     // (05/12, Hugo) classement « Par thème » : cartes différentes par thème (déjà comptées dans les stats)
     th: { gaming: stats.gamingUniques ?? 0, pop: stats.popUniques ?? 0, sport: stats.sportUniques ?? 0, monde: stats.worldUniques ?? 0 },
+    // (18/12, Hugo) classement « Chance » des Succès : 6★ / 5★ tirées contre promises (src/core/luck.ts), depuis la v3.0.37
+    ...(u.luck ? { luck: u.luck } : {}),
   };
 }
 type RankRow = Awaited<ReturnType<typeof rankRowOf>>;

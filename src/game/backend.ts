@@ -466,6 +466,8 @@ export interface LeaderRow {
   earned?: number;
   /** (05/12) cartes différentes par thème (gaming, pop, sport, monde) — classement « Par thème » */
   th?: Record<string, number>;
+  /** (18/12) chance : 6★ / 5★ tirées contre promises depuis la v3.0.37 (src/core/luck.ts) — absente : pas encore comptée */
+  luck?: import('../core/luck').Luck;
 }
 
 /** Entrée du fil d'activité d'un joueur. */

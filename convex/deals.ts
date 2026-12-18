@@ -193,7 +193,9 @@ export const cardPanel = query({
       .map((p) => ({ userId: p.u._id as string, name: p.u.displayName, avatarUrl: p.u.avatarUrl, online: p.online }))
       .sort((a, b) => Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
     const recent = soldRows.slice(0, SOLD_RECENT_N).map((m) => ({ price: m.price, rarity: m.rarity, at: m.resolvedAt ?? m.createdAt }));
-    return { owners, sellers, wanters, protected: !!me?.tradeProtected?.includes(cardId), ...(sold ? { sold, recent } : {}), reads: reads() };
+    // (18/12, Hugo) courbe des prix sur la fiche : les mêmes ventes (déjà lues), de la plus ancienne à la plus récente — aucune lecture en plus
+    const curve = soldRows.map((m) => [m.resolvedAt ?? m.createdAt, m.price] as [number, number]).reverse();
+    return { owners, sellers, wanters, protected: !!me?.tradeProtected?.includes(cardId), ...(sold ? { sold, recent, ...(curve.length >= 3 ? { curve } : {}) } : {}), reads: reads() };
   },
 });
 
