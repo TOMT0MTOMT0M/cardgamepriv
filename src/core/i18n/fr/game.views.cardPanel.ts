@@ -62,6 +62,9 @@ export const fr = {
   'cp.forSaleT': 'En vente',
   'cp.avgT': 'Prix moyen des ventes :',
   'cp.histT': 'Dernières ventes',
+  'cp.curveT': 'Courbe des prix · {n} ventes',
+  'cp.curveRange': 'de {lo} à {hi}',
+  'cp.curveTitle': 'Ventes au marché depuis {from}, de la plus ancienne à la plus récente',
   'cp.avgD': { one: 'sur {n} vente · dernière {last}', other: 'sur {n} ventes · dernière {last}' },
 } as const satisfies Record<string, string | { one?: string; other: string }>;
 addFr(fr);

@@ -63,5 +63,8 @@ export const en: PartOf<typeof fr> = {
   'cp.forSaleT': 'For sale',
   'cp.avgT': 'Average sale price:',
   'cp.histT': 'Latest sales',
+  'cp.curveT': 'Price curve · {n} sales',
+  'cp.curveRange': 'from {lo} to {hi}',
+  'cp.curveTitle': 'Market sales since {from}, oldest to newest',
   'cp.avgD': { one: 'over {n} sale · last {last}', other: 'over {n} sales · last {last}' },
 };

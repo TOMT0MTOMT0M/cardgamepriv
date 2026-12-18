@@ -60,6 +60,16 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 déc.', title: '🍀 Chance, courbe des prix, taille du texte', tag: 'nouveau',
+        points: [
+          '🍀 Succès › Chance : du plus chanceux au plus malchanceux. Tes 6★ tirées comparées à celles que les vrais taux de tes boosters promettaient, comptées à partir d’aujourd’hui (classé après 50 boosters).',
+          '📈 Fiche d’une carte : la courbe de ses 20 dernières ventes au marché, avec le plus bas, le plus haut et la tendance.',
+          '🔠 Profil › Paramètres › Affichage : taille du texte Normal, Grand ou Très grand, au téléphone (tout le jeu grossit).',
+          '📲 Profil › Paramètres : « Installer l’app » met le jeu sur ton écran d’accueil (sur iPhone, le geste est expliqué).',
+          '🖤 Au téléphone, le jeu installé s’ouvre sur le logo BÉBOU au lieu de l’ancien sachet gris.',
+        ],
+      },
+      {
         date: '18 déc.', title: '🎯 Le compteur pity ne se dévoile plus en avance', tag: 'corrigé',
         points: ['🎯 En ×5, ×10, en booster d’événement ou en changeant de booster, le compteur pity de l’en-tête bougeait dès le clic sur « Ouvrir » : il attend de nouveau la fin de l’ouverture.'],
       },

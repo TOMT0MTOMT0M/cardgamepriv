@@ -2,7 +2,8 @@ import '../../core/i18n/fr/game.views.succes'; // (textes de ce module, version 
 import { locale, t, type MsgKey, t as tr } from '../../core/i18n';
 /** (version anglaise) genre de cosmétique affiché (« Cadre » → « Frame ») ; le genre lui-même reste l'identifiant français */
 const kindLabel = (k: string) => t(`cos.kind.${k}` as MsgKey);
-import type { GameBackend } from '../backend';
+import type { GameBackend, LeaderRow } from '../backend';
+import { LUCK_MIN, luckScore } from '../../core/luck';
 import type { Shell } from '../shell';
 import { ACHIEVEMENTS, ACHIEVEMENT_TIERS, achievementDone, achievementPacks, achievementReward, fmtCoins, ladderLevel, visibleAchievements, visibleLadders, type Achievement, type AchievementLadder, type AchievementStats } from '../../core/economy';
 import type { FriendAch } from '../eco';
@@ -94,7 +95,7 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
         <div class="sc-score"></div>
       </header>
       <div class="sc-row">
-        <div class="seg sc-tabs" role="tablist" aria-label="${t('sc.tabsA')}"><button role="tab" data-tab="normal" class="on" aria-selected="true">${t('sc.tabNormal')}</button><button role="tab" data-tab="albums" aria-selected="false">${t('sc.tabAlbums')}</button></div>
+        <div class="seg sc-tabs" role="tablist" aria-label="${t('sc.tabsA')}"><button role="tab" data-tab="normal" class="on" aria-selected="true">${t('sc.tabNormal')}</button><button role="tab" data-tab="albums" aria-selected="false">${t('sc.tabAlbums')}</button><button role="tab" data-tab="chance" aria-selected="false">${t('lk.tab')}</button></div>
         <select class="sc-sel" data-in="normal" aria-label="${t('sc.filterA')}"><option value="f:all">${t('sc.all')}</option><option value="f:ready">${t('sc.toCollect')}</option><option value="f:got">${t('sc.earned')}</option><option value="f:todo">${t('sc.ongoing')}</option><option value="w:friends">${t('nav.friends.aria')}</option></select>
         <select class="sc-sel" data-in="albums" aria-label="${t('ut.filterA')}" hidden><option value="uf:all">${t('sc.all')}</option><option value="uf:lead">${t('ut.fLead')}</option><option value="uf:want">${t('ut.fWant')}</option></select>
       </div>
@@ -108,6 +109,7 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       <section class="ut-sec" data-in="albums" aria-label="${t('ut.sec')}" hidden></section>
       <section class="sc-primes" data-in="albums" id="primes" aria-label="${t('sc.primesA')}" hidden></section>
       <div class="sc-grid" data-in="normal"></div>
+      <section class="lk-sec" data-in="chance" aria-label="${t('lk.tab')}" hidden></section>
     </div>`;
   const score = el.querySelector<HTMLElement>('.sc-score')!;
   const grid = el.querySelector<HTMLElement>('.sc-grid')!;
@@ -119,9 +121,40 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
    * (23/11, retours Tom) DEUX ONGLETS : « Succès » (les succès à paliers) et « Succès d'albums » (les titres uniques et
    * les primes de complétion : tout ce qui se gagne en bouclant un album). #/succes/albums (et l'ancien #/succes/primes).
    */
-  let tab: 'normal' | 'albums' = 'normal';
+  let tab: 'normal' | 'albums' | 'chance' = 'normal';
   const primesBlock = el.querySelector<HTMLElement>('.sc-primes')!;
-  function setTab(next: 'normal' | 'albums') {
+  const luckEl = el.querySelector<HTMLElement>('.lk-sec')!;
+  /**
+   * (18/12, Hugo) CHANCE : du plus chanceux au plus malchanceux — 6★ tirées ÷ 6★ promises par les vrais taux de chaque
+   * booster (src/core/luck.ts), comptées depuis la v3.0.37. Lignes du classement (lecture ponctuelle, déjà en cache).
+   */
+  let luckRows: LeaderRow[] | null = null;
+  function renderLuck() {
+    const me = backend.state.user?.id;
+    const rows = (luckRows ?? []).map((r) => ({ r, s: luckScore(r.luck) })).filter((x) => x.r.luck);
+    const ranked = rows.filter((x) => x.s !== null).sort((a, b) => b.s! - a.s! || b.r.luck!.p - a.r.luck!.p);
+    const waiting = rows.filter((x) => x.s === null).sort((a, b) => b.r.luck!.p - a.r.luck!.p);
+    const pct = (s: number) => (s >= 1 ? `+${Math.round((s - 1) * 100)} %` : `−${Math.round((1 - s) * 100)} %`);
+    const line = (x: { r: LeaderRow; s: number | null }, i: number | null) => {
+      const l = x.r.luck!;
+      const cls = x.s === null ? '' : x.s >= 1.15 ? ' up' : x.s <= 0.85 ? ' down' : '';
+      return `<li class="lk-row${x.r.id === me ? ' me' : ''}"><span class="lk-rk">${i === null ? '·' : i + 1}</span><span class="lk-who"><b>${esc(x.r.id === me ? t('chat.me') : x.r.name)}</b><small>${t('lk.detail', { n6: l.n6, e6: l.e6.toFixed(1), n5: l.n5, e5: l.e5.toFixed(1), p: l.p })}</small></span><span class="lk-sc${cls}">${x.s === null ? t('lk.wait', { n: LUCK_MIN - l.p }) : pct(x.s)}</span></li>`;
+    };
+    luckEl.innerHTML = `<div class="ut-sec-h"><b>${t('lk.title')}</b><span>${t('lk.intro', { n: LUCK_MIN })}</span></div>${
+      luckRows === null ? `<div class="muted">${t('common.loading2')}</div>`
+      : !rows.length ? `<div class="muted">${t('lk.none')}</div>`
+      : `<ol class="lk-list">${ranked.map((x, i) => line(x, i)).join('')}${waiting.map((x) => line(x, null)).join('')}</ol>`}`;
+  }
+  async function loadLuck() {
+    renderLuck();
+    try {
+      luckRows = await backend.leaderboard((fresh) => ((luckRows = fresh), el.isConnected && tab === 'chance' && renderLuck()));
+    } catch {
+      luckRows = luckRows ?? [];
+    }
+    if (el.isConnected && tab === 'chance') renderLuck();
+  }
+  function setTab(next: 'normal' | 'albums' | 'chance') {
     tab = next;
     el.querySelectorAll<HTMLButtonElement>('.sc-tabs button').forEach((x) => {
       const on = x.dataset.tab === tab;
@@ -132,6 +165,10 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
     if (tab === 'albums') {
       recap.hidden = true;
       void loadRace();
+    }
+    if (tab === 'chance') {
+      recap.hidden = true;
+      void loadLuck();
     }
   }
   /**
@@ -156,8 +193,8 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
   el.querySelectorAll<HTMLButtonElement>('.sc-tabs button').forEach((b) =>
     b.addEventListener('click', () => {
       if (b.dataset.tab === tab) return;
-      setTab(b.dataset.tab as 'normal' | 'albums');
-      history.replaceState(null, '', tab === 'albums' ? '#/succes/albums' : '#/succes');
+      setTab(b.dataset.tab as 'normal' | 'albums' | 'chance');
+      history.replaceState(null, '', tab === 'normal' ? '#/succes' : `#/succes/${tab}`);
       render();
     }),
   );
@@ -515,7 +552,7 @@ export function createSuccesView(backend: GameBackend, shell: Shell): SuccesView
       shell.setDimmed(true);
       el.scrollTo({ top: 0 });
       // #/succes/albums : l'onglet des succès d'albums ; #/succes/primes (ancien #/jeux/primes) : droit aux primes
-      setTab(sub === 'albums' || sub === 'primes' ? 'albums' : 'normal');
+      setTab(sub === 'albums' || sub === 'primes' ? 'albums' : sub === 'chance' ? 'chance' : 'normal');
       render();
       if (sub === 'primes') requestAnimationFrame(() => primesEl.scrollIntoView({ block: 'start' }));
     },

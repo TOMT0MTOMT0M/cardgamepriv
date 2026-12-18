@@ -27,6 +27,29 @@ const agoShort = (t: number) => ago(t);
 
 const TTL = 120_000;
 const cache = new Map<string, { at: number; p: Promise<CardPanel> }>();
+/**
+ * (18/12, Hugo) COURBE DES PRIX de la fiche : une ligne blanche au pixel (direction usinage), un point par vente, le plus
+ * haut et le plus bas notés à gauche, l'écart entre la première et la dernière vente à droite. SVG sans bibliothèque.
+ */
+function priceCurve(curve: Array<[number, number]>): HTMLElement {
+  const W = 300, H = 64, P = 4;
+  const prices = curve.map(([, p]) => p);
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  const span = hi - lo || 1;
+  const x = (i: number) => P + (i * (W - 2 * P)) / (curve.length - 1);
+  const y = (p: number) => (hi === lo ? H / 2 : P + ((hi - p) * (H - 2 * P)) / span);
+  const pts = curve.map(([, p], i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ');
+  const first = prices[0], last = prices[prices.length - 1];
+  const pct = first ? Math.round(((last - first) / first) * 100) : 0;
+  const trend = pct > 0 ? `+${pct} %` : pct < 0 ? `${pct} %` : '=';
+  const el = h('div', 'cp-curve');
+  el.innerHTML = `<span class="cp-hist-t">${tr('cp.curveT', { n: curve.length })}</span>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" />${curve.map(([, p], i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p).toFixed(1)}" r="1.6" />`).join('')}</svg>
+    <div class="cp-curve-k"><small>${tr('cp.curveRange', { lo: fmtCoins(lo), hi: fmtCoins(hi) })}</small><small class="cp-curve-tr${pct > 0 ? ' up' : pct < 0 ? ' down' : ''}">${trend}</small></div>`;
+  el.title = tr('cp.curveTitle', { from: agoShort(curve[0][0]) });
+  return el;
+}
+
 export function loadPanel(backend: GameBackend, cardId: string, force = false): Promise<CardPanel> {
   const hit = cache.get(cardId);
   if (!force && hit && Date.now() - hit.at < TTL) return hit.p;
@@ -295,6 +318,8 @@ export function showCardPanel(backend: GameBackend, cardId: string, hint?: strin
     if (p.sold) list.append(h('p', 'cp-avg', `${tr('cp.avgT')} <span class="cp-c">${COIN_ICON}<b>${fmtCoins(p.sold.avg)}</b></span> <small>${tr('cp.avgD', { n: p.sold.n, last: fmtCoins(p.sold.last) })}</small>`));
     // (05/12, Hugo) les dernières ventes une à une : prix, étoiles, il y a combien de temps
     if (p.recent?.length) list.append(h('div', 'cp-hist', `<span class="cp-hist-t">${tr('cp.histT')}</span>${p.recent.map((s) => `<span class="cp-hist-i" style="--rc:${rarity(s.rarity as RarityId).hex}"><b>${fmtCoins(s.price)}</b><small>${starsTxtOf(s.rarity as RarityId)} · ${agoShort(s.at)}</small></span>`).join('')}`));
+    // (18/12, Hugo) la courbe des prix : les 20 dernières ventes, de la plus ancienne à la plus récente
+    if (p.curve && p.curve.length >= 3) list.append(priceCurve(p.curve));
     // en vente
     if (p.sellers.length) {
       sec(tr('cp.forSaleT'), p.sellers.length);

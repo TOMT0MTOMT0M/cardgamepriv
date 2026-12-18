@@ -14,6 +14,7 @@ import { bumpMissions } from './missions';
 import { heldAhead } from './packs';
 import { fmtCountdown } from '../src/core/packRegen';
 import { isValidPackRequest, rollPack, type PackRequest } from '../src/core/packRoll';
+import { addLuck, packExpect } from '../src/core/luck';
 import { pityAfter, pityForces } from '../src/core/pity';
 import { themeById } from '../src/core/sets/themes';
 import { CARD_STARS, cardsValue, rollPackCoins, stakeValue } from '../src/core/economy';
@@ -99,7 +100,8 @@ async function openGamePack(ctx: MutationCtx, userId: Id<'users'>, choice: PackC
   for (const { card, rarity } of rollPack(req, secureRandom)) {
     cards.push({ cardId: card.id, cardName: card.name, rarity: rarity as RarityId, mintNumber: await mint(ctx, card.id, rarity as RarityId), foilSeed: Math.floor(secureRandom() * 900000) + 100000 });
   }
-  await ctx.db.patch(userId, { pityCount: pityAfter(pity, cards.map((c) => c.rarity)), totalPacksOpened: u.totalPacksOpened + 1 });
+  // (18/12, chance) un booster ouvert dans un jeu compte aussi (src/core/luck.ts)
+  await ctx.db.patch(userId, { pityCount: pityAfter(pity, cards.map((c) => c.rarity)), totalPacksOpened: u.totalPacksOpened + 1, luck: addLuck(u.luck, packExpect(req), cards.map((c) => c.rarity)) });
   const coins = rollPackCoins(choice.kind, secureRandom);
   // (v2.1.39) pièces d'ouverture : rendement dégressif du jour, comme à la boutique
   await addForgeCoins(ctx, userId, coins, 'pack', fm('c.openGame', { pack: packChoiceLabel(choice), ...packRef(choice) }));

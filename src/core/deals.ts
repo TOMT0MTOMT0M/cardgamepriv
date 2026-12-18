@@ -152,6 +152,8 @@ export interface CardPanel {
   sold?: { avg: number; n: number; last: number };
   /** (05/12, Hugo) les dernières ventes une à une (prix, étoiles, date), les plus récentes d'abord — mêmes lignes que `sold` */
   recent?: Array<{ price: number; rarity: string; at: number }>;
+  /** (18/12, Hugo) courbe des prix : les SOLD_AVG_N ventes déjà lues pour `sold`, [date, prix], de la plus ancienne à la plus récente */
+  curve?: Array<[number, number]>;
   reads: number;
 }
 /** (05/12) ventes montrées une à une sur la fiche */
