@@ -24,6 +24,11 @@ import { syncPresence } from './presence';
 import { patchLive } from './liveUser';
 import { fm, feedMsg } from '../src/core/msgs';
 
+/** (18/12, Hugo) god pack du Nouvel An : premier booster de 2027 (heure de Paris, UTC+1 en hiver), une fois par joueur */
+export const NEW_YEAR_GOD_YEAR = 2027;
+export const NEW_YEAR_GOD_AT = Date.UTC(2026, 11, 31, 23);
+export const NEW_YEAR_GOD_END = Date.UTC(2027, 11, 31, 23);
+
 function secureRandomFloat(): number {
   const arr = new Uint32Array(1);
   crypto.getRandomValues(arr);
@@ -148,8 +153,12 @@ async function prepareOne(ctx: MutationCtx, user: Doc<'users'>, packKind: 'theme
   req.forceMythic = pityForces(pity);
   // (20/11) god pack offert en attente (case 24 de l'Avent, convex/avent.ts) : ce booster en est un — (26/11, coût)
   // lu sur la copie tenue à jour (convex/liveUser.ts) : dans une série, `user` suit déjà chaque booster
-  const godLeft = user.godPacks ?? 0;
-  if (godLeft > 0) req.forceGod = true;
+  // (18/12, Hugo) Nouvel An : le PREMIER booster scellé à partir du 01/01/2027 0 h (Paris) est un god pack, une fois par
+  // joueur ; passe avant un god pack de l'Avent en attente (celui-là reste pour le booster suivant)
+  const nyNow = Date.now();
+  const nyGod = nyNow >= NEW_YEAR_GOD_AT && nyNow < NEW_YEAR_GOD_END && (user.nyGod ?? 0) < NEW_YEAR_GOD_YEAR;
+  const godLeft = nyGod ? 0 : user.godPacks ?? 0;
+  if (godLeft > 0 || nyGod) req.forceGod = true;
   if (!isValidPackRequest(req)) {
     throw new ConvexError(fe('packs.1'));
   }
@@ -184,6 +193,7 @@ async function prepareOne(ctx: MutationCtx, user: Doc<'users'>, packKind: 'theme
     ...reserve,
     lastSeenAt: now,
     ...(godLeft > 0 ? { godPacks: godLeft - 1 } : {}),
+    ...(nyGod ? { nyGod: NEW_YEAR_GOD_YEAR } : {}),
     ...(ahead ? {} : { statusText: `Ouvre un ${ev ? `booster ${ev.name}` : req.kind === 'bebou' ? BEBOU_PACK.booster : `booster ${themeById(req.themeId!)!.booster}`}…` }),
   });
   if (tail) await prepareTail(ctx, user);

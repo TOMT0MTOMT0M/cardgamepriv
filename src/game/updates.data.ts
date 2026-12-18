@@ -46,6 +46,13 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
+        date: '18 déc.', title: '🎆 Nouvel An : recharge ×2 et un god pack pour 2027', tag: 'nouveau',
+        points: [
+          '⚡ Du 31 décembre à 12 h au 1er janvier à 12 h : recharge ×2 pour tout le monde, un booster toutes les 2 min 30.',
+          '✨ Ton tout premier booster ouvert en 2027 est un god pack (une seule fois).',
+        ],
+      },
+      {
         date: '17 déc.', title: '🏅 Succès d’albums : chaque titre a son insigne', tag: 'amélioré',
         points: ['🏅 Les 108 titres uniques des thèmes refaits avaient un « ? » à la place de leur insigne : chacun a maintenant le sien (la Triforce, le palmier de Vice City, le sabre laser, la tour Eiffel…).'],
       },
