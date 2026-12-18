@@ -68,6 +68,15 @@ export const UPDATES: UpdateMonth[] = [
         points: ['⚙️ Le style d’ouverture des boosters (déchirure et celles gagnées avec les succès) se règle maintenant dans Profil › Paramètres, et plus dans la fiche d’un booster.'],
       },
       {
+        date: '18 déc.', title: '⭐ 49 cartes changent d’étoiles', tag: 'amélioré',
+        points: [
+          '⭐ Légendes remontées : Senna, Fangio, Lauda, Graf, Sampras, Agassi, Coppi, Indurain et Di Stéfano passent 6★ ; Stewart, Clark, Häkkinen, Piquet et Fignon 5★ ; Kerber et Goolagong 4★.',
+          '🎮 Dragon Quest : le Gluant passe 6★, Dragonlord et Zoma 5★, Erdrick 4★. Les 5 skins Hextech à 1★ rejoignent le reste de la gamme à 5★. Hawkeye, Black Widow et Star-Lord (Marvel Rivals) passent 4★.',
+          '📺 Merry rejoint Pippin à 6★. Koh-Lanta : moins de 6★ (Dartois, Castel, Boucher et l’épreuve des poteaux à 5★). Friends : les seconds rôles remontent (Gunther et Janice 4★).',
+          '🔁 Les cartes que tu possèdes prennent leur nouvelle étoile toutes seules.',
+        ],
+      },
+      {
         date: '18 déc.', title: '📚 Albums : les cartes renotées sont à leur place', tag: 'corrigé',
         points: ['📚 Une carte qui avait changé d’étoiles restait rangée avec son ancien palier (une ex-2★ devenue 6★ au milieu des 2★), et les cartes ajoutées tombaient en fin d’album : chaque album est de nouveau rangé des 6★ aux 1★. Pokémon (ordre du Pokédex), Valorant, LoL et CS ne changent pas.'],
       },

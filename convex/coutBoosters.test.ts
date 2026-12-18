@@ -256,5 +256,6 @@ test('boosters : mêmes valeurs en base, quel que soit le chemin de lecture / é
   // (15/12) 71 cartes Sport de niche : idem
   // (15/12) gros albums Pop Culture (numéros recomptés par album) : idem
   // (16/12) 240 cartes Pop à créer importées : idem
-  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"fc2244ae5cde138f"`);
+  // (18/12) audit des raretés, 49 cartes renotées : idem
+  expect(createHash('sha256').update(json).digest('hex').slice(0, 16)).toMatchInlineSnapshot(`"fda6edc049bf32fe"`);
 });

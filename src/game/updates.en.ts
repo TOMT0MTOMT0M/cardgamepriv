@@ -21,6 +21,15 @@ export const UPDATES_EN: UpdateMonth[] = [
         points: ['⚙️ The booster opening style (the tear and the ones earned with achievements) is now set in Profile › Settings, no longer in a booster’s sheet.'],
       },
       {
+        date: '18 Dec', title: '⭐ 49 cards change stars', tag: 'amélioré',
+        points: [
+          '⭐ Legends moved up: Senna, Fangio, Lauda, Graf, Sampras, Agassi, Coppi, Indurain and Di Stéfano become 6★; Stewart, Clark, Häkkinen, Piquet and Fignon 5★; Kerber and Goolagong 4★.',
+          '🎮 Dragon Quest: the Slime becomes 6★, Dragonlord and Zoma 5★, Erdrick 4★. The 5 Hextech skins at 1★ join the rest of the line at 5★. Hawkeye, Black Widow and Star-Lord (Marvel Rivals) become 4★.',
+          '📺 Merry joins Pippin at 6★. Koh-Lanta: fewer 6★ (Dartois, Castel, Boucher and the poles challenge at 5★). Friends: supporting roles moved up (Gunther and Janice 4★).',
+          '🔁 Cards you own get their new stars automatically.',
+        ],
+      },
+      {
         date: '18 Dec', title: '📚 Albums: re-rated cards are back in their place', tag: 'corrigé',
         points: ['📚 A card whose stars had changed stayed with its old tier (a former 2★ turned 6★ among the 2★), and added cards ended up at the end of the album: every album is sorted from 6★ down to 1★ again. Pokémon (Pokédex order), Valorant, LoL and CS are unchanged.'],
       },
