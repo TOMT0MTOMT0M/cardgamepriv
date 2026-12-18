@@ -13,6 +13,20 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 Dec', title: '🆕 20 new Pop cards', tag: 'nouveau',
+        showcase: [
+          { id: 'pop-la-panthere-rose-la-panthere-rose', label: 'The Pink Panther' },
+          { id: 'pop-darling-in-the-franxx-zero-two', label: 'Zero Two' },
+        ],
+        points: [
+          '🖍️ Classic cartoons & preschool shows: The Pink Panther (6★) and the Inspector, Hello Kitty, The Muppet Show (Kermit, Miss Piggy, Fozzie), Betty Boop, Woody Woodpecker, Calvin and Hobbes, Mafalda, Little Brown Bear, Trotro.',
+          '🐑 Animation: Wallace & Gromit, Shaun the Sheep.',
+          '💗 Anime: action & dark fantasy: Darling in the Franxx — Zero Two (6★), Hiro, Ichigo.',
+          '🎤 French music: Christine and the Queens.',
+          '♪ New 6★ music: Mancini’s theme for the Pink Panther, “Kiss of Death” for Zero Two, the Roland-Garros jingle for the tennis 6★, the Dragon Quest Overture.',
+        ],
+      },
+      {
         date: '18 Dec', title: '🍀 Luck, price curve, text size', tag: 'nouveau',
         points: [
           '🍀 Achievements › Luck: from luckiest to unluckiest. Your 6★ pulls compared with what the true odds of your boosters promised, counted from today (ranked after 50 boosters).',

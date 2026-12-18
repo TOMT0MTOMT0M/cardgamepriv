@@ -1,7 +1,7 @@
 /**
  * COUCHE « ETOILES » (base maître de Hugo) — GÉNÉRÉ par scripts/make-etoiles.py depuis donnees/base/Etoiles-8.xlsx.
  * Ne pas éditer à la main : modifier la base, relancer le script. Appliquée en dernier par installCatalog (themesCore.ts).
- * 3407 étoiles · 66 noms · 97 albums déplacés · 2508 cartes déplacées · 3489 nouvelles cartes · 2392 retirées (51 transférées à leur double)
+ * 3407 étoiles · 66 noms · 97 albums déplacés · 2508 cartes déplacées · 3509 nouvelles cartes · 2392 retirées (51 transférées à leur double)
  */
 import type { CatalogRarity } from './themesCore';
 
@@ -126,6 +126,18 @@ export const ETOILES_SUBS: ReadonlyArray<readonly [EtoilesTheme, string, string,
   ["gaming", "jv-zenless-zone-zero", "Zenless Zone Zero", "ZZZ", "jeux-video", "", "Zenless Zone Zero"],
   ["pop", "boule-et-bill", "Boule & Bill", "BOU", "dessins", "capitaine-flam", "Billy & Buddy"],
   ["pop", "kid-paddle", "Kid Paddle", "KI1", "dessins", "kim-possible", "Kid Paddle"],
+  ["pop", "la-panthere-rose", "La Panthère rose", "PNR", "dessins", "le-bus-magique", "The Pink Panther"],
+  ["pop", "hello-kitty", "Hello Kitty", "HKT", "dessins", "il-etait-une-fois-la-vie", "Hello Kitty"],
+  ["pop", "le-muppet-show", "Le Muppet Show", "MPS", "dessins", "les-animaniacs", "The Muppet Show"],
+  ["pop", "betty-boop", "Betty Boop", "BBP", "dessins", "big-city-greens", "Betty Boop"],
+  ["pop", "woody-woodpecker", "Woody Woodpecker", "WWP", "dessins", "zig-et-sharko", "Woody Woodpecker"],
+  ["pop", "calvin-et-hobbes", "Calvin et Hobbes", "CEH", "dessins", "capitaine-flam", "Calvin and Hobbes"],
+  ["pop", "mafalda", "Mafalda", "MFD", "dessins", "martin-mystere", "Mafalda"],
+  ["pop", "petit-ours-brun", "Petit Ours Brun", "POB", "dessins", "phineas-et-ferb", "Little Brown Bear"],
+  ["pop", "trotro", "Trotro", "TTR", "dessins", "ulysse-31", "Trotro"],
+  ["pop", "wallace-et-gromit", "Wallace et Gromit", "WEG", "films", "wasabi", "Wallace & Gromit"],
+  ["pop", "shaun-le-mouton", "Shaun le mouton", "SLM", "films", "shining", "Shaun the Sheep"],
+  ["pop", "darling-in-the-franxx", "Darling in the Franxx", "DFX", "anime", "darwin-s-game", "Darling in the Franxx"],
   ["pop", "20th-century-boys", "20th Century Boys", "2CB", "anime", "86", "20th Century Boys"],
   ["pop", "arcane", "Arcane (série)", "ARS", "dessins", "avatar-le-dernier-maitre-de-l-air", "Arcane (TV series)"],
   ["pop", "ashita-no-joe", "Ashita no Joe", "ANJ", "anime", "assassination-classroom", "Ashita no Joe"],
@@ -9846,4 +9858,24 @@ export const ETOILES_ADD: ReadonlyArray<readonly [string, string, string, number
   ["acteurs", "pop-anna-kendrick", "Anna Kendrick", 4, "anna-kendrick.jpg", "c"],
   ["acteurs", "pop-dove-cameron", "Dove Cameron", 3, "dove-cameron.jpg", "c"],
   ["jv-narratifs-and-artistiques", "jv-narratifs-and-artistiques-sovereign-tower", "Sovereign Tower", 5, "narratifs-and-artistiques-sovereign-tower-r2612160225.jpg", "c"],
+  ["la-panthere-rose", "pop-la-panthere-rose-la-panthere-rose", "La Panthère rose", 6, "la-panthere-rose-la-panthere-rose.jpg", "c"],
+  ["la-panthere-rose", "pop-la-panthere-rose-l-inspecteur", "L’Inspecteur", 2, "la-panthere-rose-l-inspecteur.jpg", "c"],
+  ["hello-kitty", "pop-hello-kitty-hello-kitty", "Hello Kitty", 5, "hello-kitty-hello-kitty.jpg", "c"],
+  ["le-muppet-show", "pop-le-muppet-show-kermit-la-grenouille", "Kermit la grenouille", 5, "le-muppet-show-kermit-la-grenouille.jpg", "c"],
+  ["le-muppet-show", "pop-le-muppet-show-miss-piggy", "Miss Piggy", 4, "le-muppet-show-miss-piggy.jpg", "c"],
+  ["le-muppet-show", "pop-le-muppet-show-fozzie", "Fozzie", 2, "le-muppet-show-fozzie.jpg", "c"],
+  ["betty-boop", "pop-betty-boop-betty-boop", "Betty Boop", 5, "betty-boop-betty-boop.jpg", "c"],
+  ["woody-woodpecker", "pop-woody-woodpecker-woody-woodpecker", "Woody Woodpecker", 4, "woody-woodpecker-woody-woodpecker.jpg", "c"],
+  ["calvin-et-hobbes", "pop-calvin-et-hobbes-calvin", "Calvin", 4, "calvin-et-hobbes-calvin.jpg", "c"],
+  ["calvin-et-hobbes", "pop-calvin-et-hobbes-hobbes", "Hobbes", 4, "calvin-et-hobbes-hobbes.jpg", "c"],
+  ["mafalda", "pop-mafalda-mafalda", "Mafalda", 4, "mafalda-mafalda.jpg", "c"],
+  ["petit-ours-brun", "pop-petit-ours-brun-petit-ours-brun", "Petit Ours Brun", 3, "petit-ours-brun-petit-ours-brun.jpg", "c"],
+  ["trotro", "pop-trotro-trotro", "Trotro", 3, "trotro-trotro.jpg", "c"],
+  ["wallace-et-gromit", "pop-wallace-et-gromit-gromit", "Gromit", 5, "wallace-et-gromit-gromit.jpg", "c"],
+  ["wallace-et-gromit", "pop-wallace-et-gromit-wallace", "Wallace", 4, "wallace-et-gromit-wallace.jpg", "c"],
+  ["shaun-le-mouton", "pop-shaun-le-mouton-shaun-le-mouton", "Shaun le mouton", 4, "shaun-le-mouton-shaun-le-mouton.jpg", "c"],
+  ["darling-in-the-franxx", "pop-darling-in-the-franxx-zero-two", "Zero Two", 6, "darling-in-the-franxx-zero-two.jpg", "c"],
+  ["darling-in-the-franxx", "pop-darling-in-the-franxx-hiro", "Hiro", 5, "darling-in-the-franxx-hiro.jpg", "c"],
+  ["darling-in-the-franxx", "pop-darling-in-the-franxx-ichigo", "Ichigo", 4, "darling-in-the-franxx-ichigo.jpg", "c"],
+  ["musique-fr", "pop-christine-and-the-queens", "Christine and the Queens", 4, "christine-and-the-queens.jpg", "c"],
 ];

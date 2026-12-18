@@ -8348,5 +8348,17 @@
 "track": "Entrée des joueurs",
 "artist": "Sixième Son",
 "link": "https://music.apple.com/fr/album/entr%C3%A9e-des-joueurs/1843067201?i=1843067517&uo=4"
+},
+"anime:darling-in-the-franxx": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/4b/37/104b37fb-c832-5629-eeda-63bf6f930e27/mzaf_4008200493543927996.plus.aac.p.m4a",
+"track": "KISS OF DEATH(Produced by HYDE)",
+"artist": "Mika Nakashima",
+"link": "https://music.apple.com/fr/album/kiss-of-death-produced-by-hyde/1535548883?i=1535548884&uo=4"
+},
+"cartoon:la-panthere-rose": {
+"url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/52/ec/e152ecb7-8e7f-8cff-8487-1867db90a119/mzaf_18383120263238186034.plus.aac.p.m4a",
+"track": "Pink Panther Theme",
+"artist": "Henry Mancini",
+"link": "https://music.apple.com/fr/album/pink-panther-theme/256343145?i=256343171&uo=4"
 }
 }
