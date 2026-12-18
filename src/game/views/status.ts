@@ -6,6 +6,7 @@ import { PITY_LIMIT, pityLeft } from '../../core/pity';
 import { CLOSE_X, busyButton, errMsg, fmtN, h, keepFocus, loginPrompt, panelHidden, panelShown, plural, toast } from '../ui';
 import { fmtCoins } from '../../core/economy';
 import { calendarHtml } from './wallet';
+import { pityFrozen } from '../pityFreeze';
 
 /**
  * ICÔNES DE STATUT de l'en-tête (à côté de la réserve et des missions).
@@ -31,7 +32,7 @@ const pityKey = (id: string) => `bebou.pity.${id}`;
 export function shownPity(state: GameBackend['state']): number | null {
   const u = state.user;
   if (!u) return null;
-  if (document.body.classList.contains('opening') || state.sealed) {
+  if (document.body.classList.contains('opening') || state.sealed || pityFrozen()) {
     const seen = pitySeen.get(u.id);
     if (seen !== undefined) return seen;
     try {

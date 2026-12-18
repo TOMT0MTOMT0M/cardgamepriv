@@ -13,6 +13,10 @@ export const UPDATES_EN: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 Dec', title: '🎯 The pity counter no longer gives things away early', tag: 'corrigé',
+        points: ['🎯 With ×5, ×10, event boosters or when switching booster, the pity counter in the header moved as soon as you tapped “Open”: it now waits again for the opening to finish.'],
+      },
+      {
         date: '17 Dec', title: '🏅 Album achievements: every title has its badge', tag: 'amélioré',
         points: ['🏅 The 108 unique titles from the rebuilt themes showed a “?” instead of their badge: each one now has its own (the Triforce, the Vice City palm tree, the lightsaber, the Eiffel Tower…).'],
       },

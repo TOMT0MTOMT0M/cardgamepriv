@@ -60,6 +60,10 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 déc.', title: '🎯 Le compteur pity ne se dévoile plus en avance', tag: 'corrigé',
+        points: ['🎯 En ×5, ×10, en booster d’événement ou en changeant de booster, le compteur pity de l’en-tête bougeait dès le clic sur « Ouvrir » : il attend de nouveau la fin de l’ouverture.'],
+      },
+      {
         date: '17 déc.', title: '🏅 Succès d’albums : chaque titre a son insigne', tag: 'amélioré',
         points: ['🏅 Les 108 titres uniques des thèmes refaits avaient un « ? » à la place de leur insigne : chacun a maintenant le sien (la Triforce, le palmier de Vice City, le sabre laser, la tour Eiffel…).'],
       },

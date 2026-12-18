@@ -14,6 +14,7 @@ import { api } from '../../convex/_generated/api';
 import type { Doc } from '../../convex/_generated/dataModel';
 import type { ChatInbox, ChatMsg } from '../core/chat';
 import { localEvent, type PackEvent } from '../core/events';
+import { whileSealing } from './pityFreeze';
 
 /** demande de booster → arguments du serveur (booster du moment : l'id de l'événement suffit, le serveur relit le reste) */
 const packArgs = (req: PackRequest) => (req.event ? { packKind: 'theme' as const, eventId: req.event.id as Id<'packEvents'> } : { packKind: req.kind, themeId: req.themeId });
@@ -211,7 +212,7 @@ export function createOnlineBackend(): GameBackend {
     markAtelierSeen: () => net.markAtelierSeen(),
     logout: () => net.logout(),
     async preparePack(req: PackRequest) {
-      const p = await net.preparePack(packArgs(req));
+      const p = await whileSealing(() => net.preparePack(packArgs(req)));
       keepSealed(p.packId, p.cards);
       return {
         id: p.packId,
@@ -233,7 +234,7 @@ export function createOnlineBackend(): GameBackend {
       await net.buyEventPack(eventId as Id<'packEvents'>);
     },
     async preparePacks(req, count) {
-      const packs = await net.preparePacks(packArgs(req), count);
+      const packs = await whileSealing(() => net.preparePacks(packArgs(req), count));
       for (const p of packs) keepSealed(p._id, p.cards);
       return packs.map((p) => ({
         id: p._id,
