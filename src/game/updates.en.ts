@@ -1,12 +1,12 @@
 /** English patch notes (same order and structure as updates.data.ts : month → entries → points). Loaded only in English (views/infos.ts). */
-import type { UpdateMonth } from './updates.data';
+import { NEW_YEAR_NOTE_AT, type UpdateMonth } from './updates.data';
 
 export const UPDATES_EN: UpdateMonth[] = [
   {
     month: 'December 2026',
     entries: [
       {
-        date: '18 Dec', title: '🎆 New Year: ×2 recharge and a god pack for 2027', tag: 'nouveau',
+        date: '31 Dec', title: '🎆 New Year: ×2 recharge and a god pack for 2027', tag: 'nouveau', showFrom: NEW_YEAR_NOTE_AT,
         points: [
           '⚡ From 31 December 12:00 to 1 January 12:00 (Paris time): ×2 recharge for everyone, one booster every 2 min 30.',
           '✨ Your very first booster opened in 2027 is a god pack (once only).',
