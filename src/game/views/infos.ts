@@ -2,12 +2,12 @@ import { lang, t as tr } from '../../core/i18n';
 import '../../core/i18n/fr/game.views.infos'; // (textes de ce module, version anglaise)
 import type { Shell } from '../shell';
 import { esc, fmtN, h, thumbUrl } from '../ui';
-import { CARDS_TOKEN, UPDATES, type UpdateEntry, type UpdateMonth } from '../updates.data';
+import { CARDS_TOKEN, UPDATES, visibleUpdates, type UpdateEntry, type UpdateMonth } from '../updates.data';
 import { PACK_CAP, PACK_REGEN_MS } from '../../core/packRegen';
 import { SHOP_PACK_PRICE, fmtCoins } from '../../core/economy';
 import { PITY_LIMIT } from '../../core/pity';
 import { GUARANTEED_WEIGHTS, SLOT_WEIGHTS } from '../../core/dropRates';
-import { BEBOU_SECRETS_LOCKED, GAME_CARD_COUNT, PUBLIC_CARD_COUNT, THEMES, catalogEntry } from '../../core/sets/themes';
+import { BEBOU_SECRETS_LOCKED, GAME_CARD_COUNT, PUBLIC_CARD_COUNT, THEMES, catalogEntry } from '../../core/sets/themes';
 
 /**
  * Deux pages d'information (retours 06/11) :
@@ -83,8 +83,8 @@ export function createUpdatesView(shell: Shell): InfoView {
     </section>`).join('')}
   </div>`;
   };
-  render(UPDATES);
-  if (lang() === 'en') void import('../updates.en').then((m) => lang() === 'en' && render(m.UPDATES_EN));
+  render(visibleUpdates(UPDATES));
+  if (lang() === 'en') void import('../updates.en').then((m) => lang() === 'en' && render(visibleUpdates(m.UPDATES_EN)));
   return { el, enter: () => (shell.show(null), shell.setDimmed(true)), leave() {} };
 }
 

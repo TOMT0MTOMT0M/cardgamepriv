@@ -1,6 +1,6 @@
 import { t } from '../core/i18n';
 import { liveRegen, type GameBackend } from './backend';
-import { UPDATES } from './updates.data';
+import { UPDATES, visibleUpdates } from './updates.data';
 
 /**
  * PASTILLES AJOUTÉES (V2, docs/IDEES-V2.md §1 bis « bulles à ajouter ») — des points dorés `.nb-dot`, animés par
@@ -36,7 +36,7 @@ const set = (k: string, v: string) => {
 };
 /** dernière entrée du journal des mises à jour */
 export const latestUpdate = (): string => {
-  const e = UPDATES[0]?.entries[0];
+  const e = visibleUpdates(UPDATES)[0]?.entries[0];
   return e ? `${e.date}|${e.title}` : '';
 };
 

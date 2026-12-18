@@ -14,12 +14,19 @@ export interface UpdateEntry {
   /** (16/12, Hugo) écran « Nouveautés » : une rangée de cartes en tête de la note (id de carte + légende), lue au moment de l'affichage */
   showcase?: { id: string; label: string }[];
   points: string[];
+  /** (18/12, Hugo) note cachée jusqu'à cet instant (surprise mise en ligne d'avance) : journal et pastille l'ignorent avant */
+  showFrom?: number;
 }
 export interface UpdateMonth {
   month: string;
   intro?: string;
   entries: UpdateEntry[];
 }
+/** Notes visibles à `now` (sans les entrées `showFrom` à venir, ni les mois devenus vides). */
+export const visibleUpdates = (list: UpdateMonth[], now = Date.now()): UpdateMonth[] =>
+  list.map((m) => ({ ...m, entries: m.entries.filter((e) => !e.showFrom || now >= e.showFrom) })).filter((m) => m.entries.length);
+/** (18/12) Nouvel An : la note se montre le 31/12 à 8 h (Paris) */
+export const NEW_YEAR_NOTE_AT = Date.UTC(2026, 11, 31, 7);
 
 /**
  * `{CARTES}` dans un point = le nombre total de cartes à collectionner, lu dans le catalogue AU MOMENT DE L'AFFICHAGE
@@ -46,7 +53,7 @@ export const UPDATES: UpdateMonth[] = [
     month: 'Décembre 2026',
     entries: [
       {
-        date: '18 déc.', title: '🎆 Nouvel An : recharge ×2 et un god pack pour 2027', tag: 'nouveau',
+        date: '31 déc.', title: '🎆 Nouvel An : recharge ×2 et un god pack pour 2027', tag: 'nouveau', showFrom: NEW_YEAR_NOTE_AT,
         points: [
           '⚡ Du 31 décembre à 12 h au 1er janvier à 12 h : recharge ×2 pour tout le monde, un booster toutes les 2 min 30.',
           '✨ Ton tout premier booster ouvert en 2027 est un god pack (une seule fois).',
