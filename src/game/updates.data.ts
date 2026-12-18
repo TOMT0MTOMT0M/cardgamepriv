@@ -60,6 +60,20 @@ export const UPDATES: UpdateMonth[] = [
         ],
       },
       {
+        date: '18 déc.', title: '🆕 20 nouvelles cartes Pop', tag: 'nouveau',
+        showcase: [
+          { id: 'pop-la-panthere-rose-la-panthere-rose', label: 'La Panthère rose' },
+          { id: 'pop-darling-in-the-franxx-zero-two', label: 'Zero Two' },
+        ],
+        points: [
+          '🖍️ Cartoons classiques & dessins animés des petits : La Panthère rose (6★) et l’Inspecteur, Hello Kitty, le Muppet Show (Kermit, Miss Piggy, Fozzie), Betty Boop, Woody Woodpecker, Calvin et Hobbes, Mafalda, Petit Ours Brun, Trotro.',
+          '🐑 Animation : Wallace et Gromit, Shaun le mouton.',
+          '💗 Anime : action & dark fantasy : Darling in the Franxx — Zero Two (6★), Hiro, Ichigo.',
+          '🎤 Musique FR : Christine and the Queens.',
+          '♪ Nouvelles musiques de 6★ : le thème de Mancini pour la Panthère rose, « Kiss of Death » pour Zero Two, le jingle de Roland-Garros pour les 6★ du tennis, l’Ouverture de Dragon Quest.',
+        ],
+      },
+      {
         date: '18 déc.', title: '🍀 Chance, courbe des prix, taille du texte', tag: 'nouveau',
         points: [
           '🍀 Succès › Chance : du plus chanceux au plus malchanceux. Tes 6★ tirées comparées à celles que les vrais taux de tes boosters promettaient, comptées à partir d’aujourd’hui (classé après 50 boosters).',
