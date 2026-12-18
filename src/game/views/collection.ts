@@ -55,6 +55,34 @@ type Mode = 'cards' | 'albums' | 'grid' | 'binders' | 'binder' | 'forge';
 type CardSort = 'rarity' | 'date' | 'alpha' | 'album';
 const STAR_ORDER: RarityId[] = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 const RANK: Record<string, number> = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, mythic: 5, secret: 6 };
+
+/**
+ * (18/12, Hugo) ORDRE D'UN ALBUM (tri « par numéro ») : dans les gros thèmes, les numéros suivaient les étoiles, mais une
+ * carte renotée garde son numéro (il est imprimé sur la carte et sert à son tirage visuel : on n'y touche pas) et restait
+ * parmi son ancien palier — une ancienne 2★ passée 6★ au milieu des 2★ ; les cartes ajoutées tombaient en fin d'album.
+ * Affichage seulement : chaque licence garde sa place, ses cartes sont rangées par étoiles puis par numéro. Pokémon
+ * (ordre du Pokédex), Valorant, LoL et CS gardent l'ordre de leurs numéros. Calculé une fois par thème (index par id).
+ */
+const NUM_ORDER = /^(pkm|val|lol|cs)-/;
+const orderMemo = new Map<string, Map<string, number> | null>();
+function albumOrder(t: { id: string; cards: CatalogEntry[] }): Map<string, number> | null {
+  const k = `${t.id}|${t.cards.length}`;
+  if (orderMemo.has(k)) return orderMemo.get(k)!;
+  const seg = new Map<string, number>();
+  const segOf = (e: CatalogEntry) => `${e.subthemeId}|${e.licence ?? ''}`;
+  for (const e of t.cards) if (!seg.has(segOf(e))) seg.set(segOf(e), seg.size);
+  const ranked = t.cards.map((e, i) => ({ e, i, s: seg.get(segOf(e))!, r: NUM_ORDER.test(e.licence ?? e.subthemeId) ? 0 : RANK[e.rarity] ?? 0 }));
+  ranked.sort((a, b) => a.s - b.s || b.r - a.r || a.i - b.i);
+  const moved = ranked.some((x, i) => x.i !== i);
+  const idx = moved ? new Map(ranked.map((x, i) => [x.e.id, i])) : null;
+  orderMemo.set(k, idx);
+  return idx;
+}
+/** place d'une carte dans son album (ordre ci-dessus ; à défaut, son numéro) */
+function albumPos(e: CatalogEntry): number {
+  const t = themeById(e.themeId);
+  return (t && albumOrder(t)?.get(e.id)) ?? e.num;
+}
 const PAGE = 60;
 /**
  * (15/11, demande de Tom) AFFICHAGE DE LA GRILLE, au choix du joueur, retenu sur l'appareil : sur ordinateur, des
@@ -1470,7 +1498,10 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     return true;
   }
   function sortList(list: CatalogEntry[], mine: Map<string, PlayerCard>): CatalogEntry[] {
-    if (sort === 'num') return list;
+    if (sort === 'num') {
+      const idx = albumOrder(theme);
+      return idx ? [...list].sort((a, b) => (idx.get(a.id) ?? 0) - (idx.get(b.id) ?? 0)) : list;
+    }
     const out = [...list];
     if (sort === 'stars') out.sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.num - b.num);
     else out.sort((a, b) => (mine.get(b.id)?.firstPulledAt ?? -1) - (mine.get(a.id)?.firstPulledAt ?? -1) || a.num - b.num);
@@ -1698,7 +1729,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
       else more++;
     }
     const subLabel = (e: CatalogEntry) => subthemeById(e.subthemeId)?.label ?? '';
-    out.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || a.num - b.num);
+    out.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || albumPos(a) - albumPos(b));
     return { list: out, more };
   }
   /** (patch v2.1.30, QOL 2) l'intertitre d'album de la vue Cartes ouvre l'album */
@@ -1741,7 +1772,7 @@ export function createCollectionView(backend: GameBackend, shell: Shell, getView
     if (cSort === 'rarity') list.sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || date(b) - date(a) || a.name.localeCompare(b.name, locale()));
     else if (cSort === 'date') list.sort((a, b) => date(b) - date(a) || RANK[b.rarity] - RANK[a.rarity]);
     else if (cSort === 'alpha') list.sort((a, b) => a.name.localeCompare(b.name, locale()));
-    else list.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || a.num - b.num);
+    else list.sort((a, b) => (THEME_ORDER.get(a.themeId) ?? 9) - (THEME_ORDER.get(b.themeId) ?? 9) || subLabel(a).localeCompare(subLabel(b), locale()) || albumPos(a) - albumPos(b));
     const key = `cards|${cTheme}|${cStar}|${cSort}|${cQuery}|${cDups}|${cNew}|${fresh.size}|${page}|${dens}`;
     // (V3, lot 06) contenu changé : FLIP des tuiles gardées (flipPlay) au lieu du fondu rejoué par mise en page forcée
     const changed = key !== lastKey && !!lastKey;

@@ -68,6 +68,10 @@ export const UPDATES: UpdateMonth[] = [
         points: ['⚙️ Le style d’ouverture des boosters (déchirure et celles gagnées avec les succès) se règle maintenant dans Profil › Paramètres, et plus dans la fiche d’un booster.'],
       },
       {
+        date: '18 déc.', title: '📚 Albums : les cartes renotées sont à leur place', tag: 'corrigé',
+        points: ['📚 Une carte qui avait changé d’étoiles restait rangée avec son ancien palier (une ex-2★ devenue 6★ au milieu des 2★), et les cartes ajoutées tombaient en fin d’album : chaque album est de nouveau rangé des 6★ aux 1★. Pokémon (ordre du Pokédex), Valorant, LoL et CS ne changent pas.'],
+      },
+      {
         date: '17 déc.', title: '🏅 Succès d’albums : chaque titre a son insigne', tag: 'amélioré',
         points: ['🏅 Les 108 titres uniques des thèmes refaits avaient un « ? » à la place de leur insigne : chacun a maintenant le sien (la Triforce, le palmier de Vice City, le sabre laser, la tour Eiffel…).'],
       },
