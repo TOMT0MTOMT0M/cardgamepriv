@@ -195,6 +195,8 @@ export default defineSchema({
     advent: v.optional(v.record(v.string(), v.array(v.number()))),
     /** (20/11) GOD PACKS offerts en attente (case 24 de l'Avent) : le prochain booster scellé en est un (convex/packs.ts) */
     godPacks: v.optional(v.number()),
+    /** (18/12) God pack du Nouvel An déjà reçu : année (2027) — le premier booster ouvert de l'année en est un (convex/packs.ts) */
+    nyGod: v.optional(v.number()),
     /**
      * (20/11, convex/abo.ts) ABONNEMENT : actif jusqu'à `subUntil` (activé à la main par l'équipe après un paiement Wero) ;
      * `subSince` : premier mois ; `subAskAt` : le joueur a déclaré avoir payé (en attente d'activation) ; `subRemindJob` :

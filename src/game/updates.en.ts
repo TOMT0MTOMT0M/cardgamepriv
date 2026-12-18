@@ -6,6 +6,13 @@ export const UPDATES_EN: UpdateMonth[] = [
     month: 'December 2026',
     entries: [
       {
+        date: '18 Dec', title: '🎆 New Year: ×2 recharge and a god pack for 2027', tag: 'nouveau',
+        points: [
+          '⚡ From 31 December 12:00 to 1 January 12:00 (Paris time): ×2 recharge for everyone, one booster every 2 min 30.',
+          '✨ Your very first booster opened in 2027 is a god pack (once only).',
+        ],
+      },
+      {
         date: '17 Dec', title: '🏅 Album achievements: every title has its badge', tag: 'amélioré',
         points: ['🏅 The 108 unique titles from the rebuilt themes showed a “?” instead of their badge: each one now has its own (the Triforce, the Vice City palm tree, the lightsaber, the Eiffel Tower…).'],
       },
