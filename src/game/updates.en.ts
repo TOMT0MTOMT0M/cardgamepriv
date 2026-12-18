@@ -21,6 +21,10 @@ export const UPDATES_EN: UpdateMonth[] = [
         points: ['⚙️ The booster opening style (the tear and the ones earned with achievements) is now set in Profile › Settings, no longer in a booster’s sheet.'],
       },
       {
+        date: '18 Dec', title: '📚 Albums: re-rated cards are back in their place', tag: 'corrigé',
+        points: ['📚 A card whose stars had changed stayed with its old tier (a former 2★ turned 6★ among the 2★), and added cards ended up at the end of the album: every album is sorted from 6★ down to 1★ again. Pokémon (Pokédex order), Valorant, LoL and CS are unchanged.'],
+      },
+      {
         date: '17 Dec', title: '🏅 Album achievements: every title has its badge', tag: 'amélioré',
         points: ['🏅 The 108 unique titles from the rebuilt themes showed a “?” instead of their badge: each one now has its own (the Triforce, the Vice City palm tree, the lightsaber, the Eiffel Tower…).'],
       },
